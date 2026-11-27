@@ -383,5 +383,22 @@
     <color name="fee_blue_bg">#E9EEF8</color>
     <color name="fee_orange_bg">#FEF3E2</color>
 
+    <!-- Student One View Report -->
+    <color name="one_view_bg">#F4F5F7</color>
+    <color name="one_view_text">#0F1E33</color>
+    <color name="one_view_text_secondary">#45526A</color>
+    <color name="one_view_text_muted">#5B677B</color>
+    <color name="one_view_border">#E3E7ED</color>
+    <color name="one_view_divider">#EEF1F5</color>
+    <color name="one_view_blue_dark">#305EB7</color>
+    <color name="one_view_blue_light">#E8F1FF</color>
+    <color name="one_view_track">#D6E5FF</color>
+    <color name="one_view_orange">#F47230</color>
+    <color name="one_view_green">#00B894</color>
+    <color name="one_view_pending_text">#AA4600</color>
+    <color name="one_view_tile_bg">#F7F8FA</color>
+    <color name="one_view_chip_bg">#2E0F1E33</color>
+    <color name="one_view_pill_stroke">#73FFFFFF</color>
+
 
 </resources>

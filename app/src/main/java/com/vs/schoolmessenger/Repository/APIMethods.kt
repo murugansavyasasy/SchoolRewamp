@@ -288,6 +288,12 @@ object APIMethods {
     const val get_fineamount_report = "lms/api/library/book-reports/fine-amount-report"
     const val lib_payment_details = "lms/api/library-payment-details"
 
+    // Student One View Report
+    const val one_view_profile = "api/student-one-view-report/profile"
+    const val one_view_attendance_wellbeing = "api/student-one-view-report/attendance-wellbeing-summary"
+    const val one_view_certificate_exam = "api/student-one-view-report/certificate-exam-summary"
+    const val one_view_fee_summary = "api/student-one-view-report/fee-summary"
+
 }
 
 

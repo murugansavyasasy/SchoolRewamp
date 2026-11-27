@@ -211,6 +211,10 @@ import com.vs.schoolmessenger.School.StudentReport.ProfileUpdateModel.StudentPro
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.Model.FeeDetailsResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewAttendanceWellbeingResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewCertificateExamResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewFeeSummaryResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewProfileResponse
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -1785,4 +1789,39 @@ interface ApiInterfaces {
         @Query("id") id : Int,
         @Query("receipt_id") receipt_id : Int,
     ): Call<PaymentDetailsResponse?>
+
+    // Student One View Report (null optional params are left out of the URL by Retrofit)
+    @GET(APIMethods.one_view_profile)
+    fun getOneViewProfile(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+    ): Call<OneViewProfileResponse?>
+
+    @GET(APIMethods.one_view_attendance_wellbeing)
+    fun getOneViewAttendanceWellbeing(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+        @Query("country_id") country_id: Int,
+    ): Call<OneViewAttendanceWellbeingResponse?>
+
+    @GET(APIMethods.one_view_certificate_exam)
+    fun getOneViewCertificateExam(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+        @Query("country_id") country_id: Int,
+    ): Call<OneViewCertificateExamResponse?>
+
+    @GET(APIMethods.one_view_fee_summary)
+    fun getOneViewFeeSummary(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("student_type") student_type: String,
+        @Query("country_id") country_id: Int,
+    ): Call<OneViewFeeSummaryResponse?>
 }

@@ -1503,4 +1503,48 @@
     <string name="send_voice_beyond_10_pm">Do you want to send this voice message beyond 10 PM?</string>
     <string name="after_10_pm_note">Note : If the voice message is sent after 10 PM, your school management will be responsible for the after 10 PM voice message.</string>
 
+    <!-- Student One View Report -->
+    <string name="one_view_profile">Profile</string>
+    <string name="one_view_fee">Fee</string>
+    <string name="one_view_exam">Exam</string>
+    <string name="one_view_attendance">Attendance</string>
+    <string name="one_view_transport">Transport</string>
+    <string name="one_view_hostel">Hostel</string>
+    <string name="one_view_certificates">Certificates</string>
+    <string name="one_view_wellbeing">Well-being</string>
+    <string name="one_view_at_a_glance">At a glance</string>
+    <string name="one_view_details">Details</string>
+    <string name="one_view_percent">%1$s%%</string>
+    <string name="one_view_present_this_year">present this year</string>
+    <string name="one_view_absent_percent">Absent %1$s%%</string>
+    <string name="one_view_total_school_fee">Total school fee</string>
+    <string name="one_view_paid">Paid</string>
+    <string name="one_view_pending">Pending</string>
+    <string name="one_view_discount_percent">Discount · %1$s%%</string>
+    <string name="one_view_amount_paid">%1$s paid</string>
+    <string name="one_view_amount_pending">%1$s pending</string>
+    <string name="one_view_latest_exam">Latest exam</string>
+    <string name="one_view_marks_scored">marks scored · %1$s</string>
+    <string name="one_view_issued">issued</string>
+    <string name="one_view_issued_list">issued · %1$s</string>
+    <string name="one_view_positive_count">%1$d positive</string>
+    <string name="one_view_negative_count">%1$d negative</string>
+    <string name="one_view_positive_behaviour">Positive behaviour</string>
+    <string name="one_view_accomplishments">Accomplishments</string>
+    <string name="one_view_negative_incidents">Negative incidents</string>
+    <string name="one_view_indisciplinary">Indisciplinary</string>
+    <string name="one_view_family">Family</string>
+    <string name="one_view_father">Father</string>
+    <string name="one_view_mother">Mother</string>
+    <string name="one_view_guardian">Guardian</string>
+    <string name="one_view_sibling_in_school">Sibling in this school</string>
+    <string name="one_view_bus_student">Bus student</string>
+    <string name="one_view_hostel_student">Hostel student</string>
+    <string name="one_view_student_type">%1$s student</string>
+    <string name="one_view_blood_group">Blood group %1$s</string>
+    <string name="one_view_class_admission">%1$s · Adm. no. %2$s</string>
+    <string name="one_view_change_year">Change academic year</string>
+    <string name="one_view_call">Call</string>
+    <string name="one_view_back">Back</string>
+    <string name="one_view_empty_value" translatable="false">—</string>
 </resources>

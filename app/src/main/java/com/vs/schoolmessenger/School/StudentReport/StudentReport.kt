@@ -50,6 +50,7 @@ import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.DailyCollection.FeeDiscount.FeeDiscount
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.StudentFeeDetails
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.StudentOneViewReport
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
 import com.vs.schoolmessenger.Utils.FileItem
@@ -468,15 +469,27 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
         showBottomDialog()
     }
 
+    // Student card tap → Student One View report
     override fun onClickStudentFee(data: StudentReportData) {
-//        val intent = Intent(this, StudentFeeDetails::class.java)
+        //        val intent = Intent(this, StudentFeeDetails::class.java)
 //        intent.putExtra("student_id", data.id)
 //        intent.putExtra("acadamic_year_id", isAcademicYearId)
 //        intent.putExtra("student_name", data.name)
 //        intent.putExtra("student_class", data.class_name)
 //        intent.putExtra("student_section", data.section_name)
 //        startActivity(intent)
-        Log.d("StudentFeeDetails","StudentFeeDetails")
+
+        val intent = Intent(this, StudentOneViewReport::class.java)
+        intent.putExtra(StudentOneViewReport.EXTRA_STUDENT_ID, data.id)
+        intent.putExtra(StudentOneViewReport.EXTRA_ACADEMIC_YEAR_ID, isAcademicYearId)
+        intent.putExtra(StudentOneViewReport.EXTRA_STUDENT_NAME, data.name)
+        intent.putExtra(
+            StudentOneViewReport.EXTRA_CLASS_SECTION,
+            listOf(data.class_name, data.section_name)
+                .filter { !it.isNullOrBlank() }
+                .joinToString(" – ")
+        )
+        startActivity(intent)
     }
 
     private fun showBottomDialog() {

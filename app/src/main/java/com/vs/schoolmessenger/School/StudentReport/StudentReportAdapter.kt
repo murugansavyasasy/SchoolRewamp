@@ -119,9 +119,9 @@ class StudentReportAdapter(
                 listener.onMailClick(data)
             }
 
-//            rlaEntireCard.setOnClickListener {
-//                listener.onClickStudentFee(data)
-//            }
+            rlaEntireCard.setOnClickListener {
+                listener.onClickStudentFee(data)
+            }
 
             lnrSms.setOnClickListener {
                 listener.onMessageClick(data)

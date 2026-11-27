@@ -200,6 +200,10 @@ import com.vs.schoolmessenger.School.StaffLeaveRequest.Model.StaffUpdateLeaveReq
 import com.vs.schoolmessenger.School.StudentReport.GetStudentReportData
 import com.vs.schoolmessenger.School.StudentReport.ProfileUpdateModel.StudentProfileUpdateResponse
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.Model.FeeDetailsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewAttendanceWellbeingResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewCertificateExamResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewFeeSummaryResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewProfileResponse
 import com.vs.schoolmessenger.Utils.SharedPreference
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -544,6 +548,10 @@ class App(application: Application) : AndroidViewModel(application) {
     var gettransactionhistory: LiveData<LibraryTransactionResponse?>? = null
     var getfineamountreport: LiveData<LibraryFineAmountResponse?>? = null
     var libpaymentdetails: LiveData<PaymentDetailsResponse?>? = null
+    var oneViewProfile: LiveData<OneViewProfileResponse?>? = null
+    var oneViewAttendanceWellbeing: LiveData<OneViewAttendanceWellbeingResponse?>? = null
+    var oneViewCertificateExam: LiveData<OneViewCertificateExamResponse?>? = null
+    var oneViewFeeSummary: LiveData<OneViewFeeSummaryResponse?>? = null
 
     var isFirstLocationSynced = false
 
@@ -780,6 +788,10 @@ class App(application: Application) : AndroidViewModel(application) {
         gettransactionhistory = apiSchoolRepositoriesTwo.gettransactionhistoryLiveData
         getfineamountreport = apiSchoolRepositoriesTwo.getfineamountreportLiveData
         libpaymentdetails = apiSchoolRepositoriesTwo.libpaymentdetailsLiveData
+        oneViewProfile = apiSchoolRepositoriesTwo.oneViewProfileLiveData
+        oneViewAttendanceWellbeing = apiSchoolRepositoriesTwo.oneViewAttendanceWellbeingLiveData
+        oneViewCertificateExam = apiSchoolRepositoriesTwo.oneViewCertificateExamLiveData
+        oneViewFeeSummary = apiSchoolRepositoriesTwo.oneViewFeeSummaryLiveData
     }
 
     fun isDashBoardData(
@@ -2596,6 +2608,46 @@ class App(application: Application) : AndroidViewModel(application) {
         val base_url = SharedPreference.getBaseUrl(activity)
         RestClient.changeApiBaseUrl(base_url!!)
         apiSchoolRepositoriesTwo.libpaymentdetails(isToken,id, receipt_id)
+    }
+
+    // Student One View Report — base URL, same as the sibling StudentFeeDetails screen
+    fun getOneViewProfile(isToken: String, studentId: Int, academicYearId: Int, activity: Activity) {
+        val base_url = SharedPreference.getBaseUrl(activity)
+        RestClient.changeApiBaseUrl(base_url!!)
+        apiSchoolRepositoriesTwo.getOneViewProfile(isToken, studentId, academicYearId, activity)
+    }
+
+    fun getOneViewAttendanceWellbeing(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?,
+        countryId: Int, activity: Activity
+    ) {
+        val base_url = SharedPreference.getBaseUrl(activity)
+        RestClient.changeApiBaseUrl(base_url!!)
+        apiSchoolRepositoriesTwo.getOneViewAttendanceWellbeing(
+            isToken, studentId, academicYearId, isOlderDetails, countryId, activity
+        )
+    }
+
+    fun getOneViewCertificateExam(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?,
+        countryId: Int, activity: Activity
+    ) {
+        val base_url = SharedPreference.getBaseUrl(activity)
+        RestClient.changeApiBaseUrl(base_url!!)
+        apiSchoolRepositoriesTwo.getOneViewCertificateExam(
+            isToken, studentId, academicYearId, isOlderDetails, countryId, activity
+        )
+    }
+
+    fun getOneViewFeeSummary(
+        isToken: String, studentId: Int, academicYearId: Int, studentType: String,
+        countryId: Int, activity: Activity
+    ) {
+        val base_url = SharedPreference.getBaseUrl(activity)
+        RestClient.changeApiBaseUrl(base_url!!)
+        apiSchoolRepositoriesTwo.getOneViewFeeSummary(
+            isToken, studentId, academicYearId, studentType, countryId, activity
+        )
     }
 
 

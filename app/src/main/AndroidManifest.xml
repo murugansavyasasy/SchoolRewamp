@@ -951,6 +951,11 @@
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".School.StudentReport.StudentOneViewReport.StudentOneViewReport"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
             android:name=".School.DailyCollection.FeeDiscount.FeeDiscount"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"

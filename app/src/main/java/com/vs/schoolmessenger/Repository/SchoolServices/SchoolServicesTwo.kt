@@ -47,6 +47,10 @@ import com.vs.schoolmessenger.School.Library.PaymentDetailsModel.PaymentDetailsR
 import com.vs.schoolmessenger.School.Library.TransactionhistoryModel.LibraryTransactionResponse
 import com.vs.schoolmessenger.School.StudentReport.ProfileUpdateModel.StudentProfileUpdateResponse
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.Model.FeeDetailsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewAttendanceWellbeingResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewCertificateExamResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewFeeSummaryResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewProfileResponse
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -93,6 +97,10 @@ class SchoolServicesTwo {
     var gettransactionhistory: MutableLiveData<LibraryTransactionResponse?>
     var getfineamountreport: MutableLiveData<LibraryFineAmountResponse?>
     var libpaymentdetails: MutableLiveData<PaymentDetailsResponse?>
+    var oneViewProfile: MutableLiveData<OneViewProfileResponse?>
+    var oneViewAttendanceWellbeing: MutableLiveData<OneViewAttendanceWellbeingResponse?>
+    var oneViewCertificateExam: MutableLiveData<OneViewCertificateExamResponse?>
+    var oneViewFeeSummary: MutableLiveData<OneViewFeeSummaryResponse?>
 
 
     init {
@@ -137,6 +145,10 @@ class SchoolServicesTwo {
         gettransactionhistory = MutableLiveData()
         getfineamountreport = MutableLiveData()
         libpaymentdetails = MutableLiveData()
+        oneViewProfile = MutableLiveData()
+        oneViewAttendanceWellbeing = MutableLiveData()
+        oneViewCertificateExam = MutableLiveData()
+        oneViewFeeSummary = MutableLiveData()
 
     }
 
@@ -1384,6 +1396,83 @@ class SchoolServicesTwo {
 
     val libpaymentdetailsLiveData: LiveData<PaymentDetailsResponse?>
         get() = libpaymentdetails
+
+
+    // ---------------- Student One View Report ----------------
+
+    // Same rule as the other calls here: 200 with a body -> post body, anything else -> post null.
+    private fun <T> enqueueOneView(call: Call<T?>?, target: MutableLiveData<T?>, tag: String) {
+        call?.enqueue(object : Callback<T?> {
+            override fun onResponse(call: Call<T?>, response: Response<T?>) {
+                Log.d(tag, response.code().toString() + " - " + response.toString())
+                if (response.code() == 200 && response.body() != null) {
+                    target.postValue(response.body())
+                } else {
+                    target.postValue(null)
+                }
+            }
+
+            override fun onFailure(call: Call<T?>, t: Throwable) {
+                target.postValue(null)
+                t.printStackTrace()
+            }
+        })
+    }
+
+    fun getOneViewProfile(isToken: String, studentId: Int, academicYearId: Int, activity: Activity) {
+        enqueueOneView(
+            RestClient.Companion.apiInterfaces.getOneViewProfile(isToken, studentId, academicYearId),
+            oneViewProfile, "OneViewProfile"
+        )
+    }
+
+    val oneViewProfileLiveData: LiveData<OneViewProfileResponse?>
+        get() = oneViewProfile
+
+    fun getOneViewAttendanceWellbeing(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?,
+        countryId: Int, activity: Activity
+    ) {
+        enqueueOneView(
+            RestClient.Companion.apiInterfaces.getOneViewAttendanceWellbeing(
+                isToken, studentId, academicYearId, isOlderDetails, countryId
+            ),
+            oneViewAttendanceWellbeing, "OneViewAttendance"
+        )
+    }
+
+    val oneViewAttendanceWellbeingLiveData: LiveData<OneViewAttendanceWellbeingResponse?>
+        get() = oneViewAttendanceWellbeing
+
+    fun getOneViewCertificateExam(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?,
+        countryId: Int, activity: Activity
+    ) {
+        enqueueOneView(
+            RestClient.Companion.apiInterfaces.getOneViewCertificateExam(
+                isToken, studentId, academicYearId, isOlderDetails, countryId
+            ),
+            oneViewCertificateExam, "OneViewCertificateExam"
+        )
+    }
+
+    val oneViewCertificateExamLiveData: LiveData<OneViewCertificateExamResponse?>
+        get() = oneViewCertificateExam
+
+    fun getOneViewFeeSummary(
+        isToken: String, studentId: Int, academicYearId: Int, studentType: String,
+        countryId: Int, activity: Activity
+    ) {
+        enqueueOneView(
+            RestClient.Companion.apiInterfaces.getOneViewFeeSummary(
+                isToken, studentId, academicYearId, studentType, countryId
+            ),
+            oneViewFeeSummary, "OneViewFeeSummary"
+        )
+    }
+
+    val oneViewFeeSummaryLiveData: LiveData<OneViewFeeSummaryResponse?>
+        get() = oneViewFeeSummary
 
 
 }
