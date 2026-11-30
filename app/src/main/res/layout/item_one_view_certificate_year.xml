@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One year: "2026 · 2 certificates" header + white card with certificate rows -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="true"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblYear"
+            style="@style/CustomTextStylePoppinsMedium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:layout_weight="1"
+            android:letterSpacing="0.08"
+            android:textAllCaps="true"
+            android:textColor="@color/one_view_text_muted"
+            android:textSize="12sp"
+            tools:text="2026" />
+
+        <TextView
+            android:id="@+id/lblYearCount"
+            style="@style/CustomTextStylePoppinsRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/one_view_text_muted"
+            android:textSize="12sp"
+            tools:text="2 certificates" />
+    </LinearLayout>
+
+    <!-- Rows (item_one_view_certificate) are added here by the adapter -->
+    <LinearLayout
+        android:id="@+id/lytCertificates"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_one_view_card"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp" />
+</LinearLayout>

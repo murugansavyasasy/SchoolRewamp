@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One paid_details row: "₹370.00 paid" · date, "Given · Discount · Balance" (all as sent) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_one_view_payment_row"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_one_view_circle_blue"
+        android:importantForAccessibility="no"
+        android:padding="8dp"
+        android:src="@drawable/ic_one_view_status_approved"
+        app:tint="@color/one_view_blue_dark" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblPaymentPaid"
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:layout_weight="1"
+                android:textColor="@color/one_view_text"
+                android:textSize="14sp"
+                tools:text="₹370.00 paid" />
+
+            <TextView
+                android:id="@+id/lblPaymentDate"
+                style="@style/CustomTextStylePoppinsRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/one_view_text_secondary"
+                android:textSize="13sp"
+                tools:text="20 Aug 2026" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblPaymentMeta"
+            style="@style/CustomTextStylePoppinsRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:lineSpacingMultiplier="1.2"
+            android:textColor="@color/one_view_text_muted"
+            android:textSize="12sp"
+            tools:text="Given ₹370.00 · Discount ₹0.00 · Balance ₹250.00" />
+    </LinearLayout>
+</LinearLayout>

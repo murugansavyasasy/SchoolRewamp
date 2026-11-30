@@ -4,12 +4,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.DailyCollection.FeeDiscount.Model.DiscountReport.DiscountItem
 import com.vs.schoolmessenger.databinding.ItemFeeDiscountStudentBinding
 
 /** Rows inside one category card (nested RecyclerView). */
 class FeeDiscountStudentAdapter(
-    private val items: List<DiscountItem>
+    private val items: List<DiscountItem>,
+    private val isSubsidy: Boolean          // category type_name == "Subsidy"
 ) : RecyclerView.Adapter<FeeDiscountStudentAdapter.VH>() {
 
     inner class VH(val b: ItemFeeDiscountStudentBinding) : RecyclerView.ViewHolder(b.root)
@@ -27,6 +29,10 @@ class FeeDiscountStudentAdapter(
         b.tvFeeName.text = "${s.feeGroupName ?: ""}  ·  ${s.feeName ?: ""}"
         b.tvGivenDate.text = s.givenDate ?: ""
         b.tvAmount.text = s.amount ?: ""          // shown exactly as the API sends it
+        // Subsidy -> blue, Discount -> orange (same colours as the category tag)
+        b.tvAmount.setTextColor(
+            b.root.context.getColor(if (isSubsidy) R.color.fee_blue else R.color.fee_orange)
+        )
         b.viewDivider.visibility = if (position == items.lastIndex) View.GONE else View.VISIBLE
     }
 }

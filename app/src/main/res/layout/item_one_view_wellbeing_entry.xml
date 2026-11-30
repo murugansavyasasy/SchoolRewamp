@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Shown for every row except the first -->
+    <View
+        android:id="@+id/viewDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/one_view_divider"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="72dp"
+        android:orientation="horizontal">
+
+        <!-- Positive: blue circle + medal; negative: orange circle + warning (set in adapter) -->
+        <ImageView
+            android:id="@+id/imgEntryIcon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_one_view_circle_blue"
+            android:importantForAccessibility="no"
+            android:padding="9dp"
+            android:src="@drawable/ic_one_view_certificate"
+            app:tint="@color/one_view_blue_dark" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblEntryType"
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/one_view_text"
+                android:textSize="14sp"
+                tools:text="Good Behaviour" />
+
+            <TextView
+                android:id="@+id/lblEntryReport"
+                style="@style/CustomTextStylePoppinsRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:textColor="@color/one_view_text_muted"
+                android:textSize="12sp"
+                tools:text="Positive Behaviour" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblEntryDate"
+            style="@style/CustomTextStylePoppinsRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/one_view_text_secondary"
+            android:textSize="13sp"
+            tools:text="20 Oct 2026" />
+    </LinearLayout>
+</LinearLayout>

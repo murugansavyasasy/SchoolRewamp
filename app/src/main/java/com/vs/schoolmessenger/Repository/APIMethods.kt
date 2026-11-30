@@ -288,6 +288,24 @@ object APIMethods {
     const val get_fineamount_report = "lms/api/library/book-reports/fine-amount-report"
     const val lib_payment_details = "lms/api/library/library-payment-details"
 
+    // Student One View Report
+    const val one_view_profile = "admin/api/student-one-view-report/profile"
+    const val one_view_attendance_wellbeing = "admin/api/student-one-view-report/attendance-wellbeing-summary"
+    const val one_view_certificate_exam = "admin/api/student-one-view-report/certificate-exam-summary"
+    const val one_view_fee_summary = "admin/api/student-one-view-report/fee-summary"
+    const val one_view_leave_requests = "admin/api/student-one-view-report/leave-requests"
+    const val one_view_attendance_percentage = "admin/api/student-one-view-report/attendance-percentage"
+    const val one_view_transport = "admin/api/student-one-view-report/transport"
+    const val one_view_hostel = "admin/api/student-one-view-report/hostel"
+    const val one_view_certificates = "admin/api/student-one-view-report/certificates"
+    const val one_view_accomplishments = "admin/api/student-one-view-report/accomplishments"
+    const val one_view_incidents = "admin/api/student-one-view-report/incidents"
+    const val one_view_exam_analytics = "admin/api/student-one-view-report/exam-analytics"
+    const val one_view_fee_details = "admin/api/student-one-view-report/fee-details"
+    const val one_view_receipts = "admin/api/student-one-view-report/receipts"
+    const val one_view_online_payments = "admin/api/student-one-view-report/online-payments"
+    const val one_view_discounts = "admin/api/student-one-view-report/discounts"
+
 }
 
 

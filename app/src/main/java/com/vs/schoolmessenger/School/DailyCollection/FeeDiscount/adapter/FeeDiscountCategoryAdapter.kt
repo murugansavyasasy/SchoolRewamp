@@ -46,9 +46,10 @@ class FeeDiscountCategoryAdapter(
         // tag text = type_name from the API ("Discount" / "Subsidy")
         // Subsidy -> blue text + light blue background, otherwise (Discount) -> orange + light orange
         val typeName = item.type_name ?: ""
+        val isSubsidy = typeName.equals("Subsidy", ignoreCase = true)
         b.tvTag.text = typeName
         b.tvTag.visibility = if (typeName.isBlank()) View.GONE else View.VISIBLE
-        if (typeName.equals("Subsidy", ignoreCase = true)) {
+        if (isSubsidy) {
             b.tvTag.setTextColor(ctx.getColor(R.color.fee_blue))
             b.tvTag.setBackgroundColor(Color.parseColor("#E3EDFF"))
         } else {
@@ -63,7 +64,7 @@ class FeeDiscountCategoryAdapter(
         )
         b.tvCategoryTotal.text = item.total ?: ""
 
-        b.rcyStudents.adapter = FeeDiscountStudentAdapter(item.discountData)
+        b.rcyStudents.adapter = FeeDiscountStudentAdapter(item.discountData, isSubsidy)
 
         applyExpanded(b, !collapsed.contains(position))
 

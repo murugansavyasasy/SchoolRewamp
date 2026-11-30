@@ -25,6 +25,9 @@ data class StudentReportData(
     @SerializedName(APIKeyNames.father_name) val father_name: String,
     @SerializedName(APIKeyNames.class_teacher) val class_teacher: String,
     @SerializedName(APIKeyNames.is_profile_edit) val is_profile_edit: Boolean,
+    // Passed on to Student One View requests (get-student-report → e.g. "29854", "0")
+    @SerializedName("fee_category_id") val fee_category_id: String? = null,
+    @SerializedName("is_older_details") val is_older_details: String? = null,
 
 
 //existing code

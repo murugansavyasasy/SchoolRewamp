@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strongest subject (numbered blue circle) or needs-attention subject (orange circle with !) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="36dp"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/lytRankCircle"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:background="@drawable/bg_one_view_circle_blue">
+
+        <TextView
+            android:id="@+id/lblRankNumber"
+            style="@style/CustomTextStylePoppinsBold"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textColor="@color/one_view_blue_dark"
+            android:textSize="12sp"
+            tools:text="1" />
+
+        <ImageView
+            android:id="@+id/imgAttention"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_one_view_exclamation"
+            android:visibility="gone"
+            app:tint="@color/one_view_pending_text" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/lblRankSubject"
+        style="@style/CustomTextStylePoppinsBold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textAlignment="viewStart"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:textColor="@color/one_view_text"
+        android:textSize="14sp"
+        tools:text="TAMIL" />
+
+    <TextView
+        android:id="@+id/lblRankAverage"
+        style="@style/CustomTextStylePoppinsBold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/one_view_text"
+        android:textSize="14sp"
+        tools:text="98.5%" />
+</LinearLayout>
