@@ -1538,21 +1538,93 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
      * whether the call can be delivered after 10 PM. Text message (type 3) goes straight on.
      */
     private fun isGoToRecipient() {
-        // 10 PM popup is hidden for now (pending confirmation): allow_10pm_call is sent as false.
-        // To bring the popup back, set SHOW_AFTER_10PM_POPUP = true.
-        if (SHOW_AFTER_10PM_POPUP &&
-            (Constant.isCommunicationType == 1 || Constant.isCommunicationType == 2)
-        ) {
-            showCallAfter10PmPopup()
-        } else {
-            isAllowAfter10Pm = false
-            openRecipientScreen()
+        // To hide the 10 PM popup completely (allow_10pm_call sent as false),
+        // set SHOW_AFTER_10PM_POPUP = false.
+        if (!SHOW_AFTER_10PM_POPUP) {
+            goWithoutPopup()
+            return
         }
+        when (Constant.isCommunicationType) {
+            // Instant / Emergency call: popup only if the real local time is 10:00 PM or later
+            1 -> {
+                Constant.showLoading(this)
+                fetchOfficialTimeMillis { serverMillis ->
+                    Constant.hideLoading(this)
+                    if (isFinishing || isDestroyed) return@fetchOfficialTimeMillis
+                    val now = Calendar.getInstance().apply {
+                        timeInMillis = serverMillis ?: System.currentTimeMillis()
+                    }
+                    val nowMinutes = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
+                    if (nowMinutes >= TEN_PM_MINUTES) showCallAfter10PmPopup() else goWithoutPopup()
+                }
+            }
+
+            // Schedule call: popup only if "Do not dial beyond" is 10:00 PM or later
+            2 -> if (isDoNotDialBeyondAfter10Pm()) showCallAfter10PmPopup() else goWithoutPopup()
+
+            // Text message: never
+            else -> goWithoutPopup()
+        }
+    }
+
+    private fun goWithoutPopup() {
+        isAllowAfter10Pm = false
+        openRecipientScreen()
+    }
+
+    /**
+     * true when the schedule call's end time ("Do not dial beyond") is 10:00 PM or later.
+     * An end time earlier than the start time means it runs past midnight -> also beyond 10 PM.
+     */
+    private fun isDoNotDialBeyondAfter10Pm(): Boolean {
+        val toH = toHour24 ?: return false
+        val toM = toMinute ?: 0
+        val endMinutes = toH * 60 + toM
+        val fromH = fromHour24
+        val startMinutes = if (fromH != null) fromH * 60 + (fromMinute ?: 0) else null
+        val crossesMidnight = startMinutes != null && endMinutes < startMinutes
+        return endMinutes >= TEN_PM_MINUTES || crossesMidnight
+    }
+
+    /**
+     * Current time from the server (HTTP "Date" header of our own API host), so a wrong or
+     * changed phone clock does not decide the popup. Shown in the phone's time zone.
+     * Returns null on failure -> caller falls back to the device clock.
+     */
+    private fun fetchOfficialTimeMillis(onResult: (Long?) -> Unit) {
+        val baseUrl = SharedPreference.getBaseUrl(this)
+        if (baseUrl.isNullOrBlank()) {
+            onResult(null)
+            return
+        }
+        val client = okhttp3.OkHttpClient.Builder()
+            .connectTimeout(5, java.util.concurrent.TimeUnit.SECONDS)
+            .readTimeout(5, java.util.concurrent.TimeUnit.SECONDS)
+            .build()
+        val request = try {
+            okhttp3.Request.Builder().url(baseUrl).head().build()
+        } catch (e: Exception) {
+            onResult(null)
+            return
+        }
+        client.newCall(request).enqueue(object : okhttp3.Callback {
+            override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {
+                runOnUiThread { onResult(null) }
+            }
+
+            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
+                val millis = response.use { it.headers.getDate("Date")?.time }
+                runOnUiThread { onResult(millis) }
+            }
+        })
     }
 
     private companion object {
         /** Master switch for the "beyond 10 PM" confirmation popup on NEXT (voice calls). */
-        const val SHOW_AFTER_10PM_POPUP = false
+        const val SHOW_AFTER_10PM_POPUP = true
+
+        /** 10:00 PM as minutes of the day */
+        const val TEN_PM_MINUTES = 22 * 60
     }
 
     private fun showCallAfter10PmPopup() {
