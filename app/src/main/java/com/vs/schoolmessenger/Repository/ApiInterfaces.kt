@@ -211,10 +211,22 @@ import com.vs.schoolmessenger.School.StudentReport.ProfileUpdateModel.StudentPro
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.Model.FeeDetailsResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewAttendanceWellbeingResponse
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewCertificateExamResponse
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewFeeSummaryResponse
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewProfileResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Attendance.OneViewAttendancePercentageResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Attendance.OneViewLeaveRequestsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewAttendanceWellbeingResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Transport.OneViewTransportResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Hostel.OneViewHostelResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Certificates.OneViewCertificatesResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Wellbeing.OneViewAccomplishmentsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Wellbeing.OneViewIncidentsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Exam.OneViewExamAnalyticsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewDiscountsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewFeeDetailsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewOnlinePaymentsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewReceiptsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewCertificateExamResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewFeeSummaryResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileResponse
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -1790,12 +1802,15 @@ interface ApiInterfaces {
         @Query("receipt_id") receipt_id : Int,
     ): Call<PaymentDetailsResponse?>
 
-    // Student One View Report (null optional params are left out of the URL by Retrofit)
+    // Student One View Report
+    // Optional params (is_older_details, fee_category_id) are nullable: Retrofit leaves a null
+    // @Query out of the URL, so they are only sent when the value is known (OneViewOptionalParams).
     @GET(APIMethods.one_view_profile)
     fun getOneViewProfile(
         @Header(APIKeyNames.Authorization) token: String,
         @Query("student_id") student_id: Int,
         @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
     ): Call<OneViewProfileResponse?>
 
     @GET(APIMethods.one_view_attendance_wellbeing)
@@ -1804,7 +1819,6 @@ interface ApiInterfaces {
         @Query("student_id") student_id: Int,
         @Query("academic_year_id") academic_year_id: Int,
         @Query("is_older_details") is_older_details: String?,
-        @Query("country_id") country_id: Int,
     ): Call<OneViewAttendanceWellbeingResponse?>
 
     @GET(APIMethods.one_view_certificate_exam)
@@ -1813,7 +1827,6 @@ interface ApiInterfaces {
         @Query("student_id") student_id: Int,
         @Query("academic_year_id") academic_year_id: Int,
         @Query("is_older_details") is_older_details: String?,
-        @Query("country_id") country_id: Int,
     ): Call<OneViewCertificateExamResponse?>
 
     @GET(APIMethods.one_view_fee_summary)
@@ -1821,7 +1834,116 @@ interface ApiInterfaces {
         @Header(APIKeyNames.Authorization) token: String,
         @Query("student_id") student_id: Int,
         @Query("academic_year_id") academic_year_id: Int,
-        @Query("student_type") student_type: String,
         @Query("country_id") country_id: Int,
+        @Query("fee_category_id") fee_category_id: String?,
     ): Call<OneViewFeeSummaryResponse?>
+
+    // One View → Attendance screen
+    @GET(APIMethods.one_view_leave_requests)
+    fun getOneViewLeaveRequests(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewLeaveRequestsResponse?>
+
+    @GET(APIMethods.one_view_attendance_percentage)
+    fun getOneViewAttendancePercentage(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewAttendancePercentageResponse?>
+
+    // One View → Transport screen
+    @GET(APIMethods.one_view_transport)
+    fun getOneViewTransport(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+        @Query("country_id") country_id: Int,
+    ): Call<OneViewTransportResponse?>
+
+    // One View → Hostel screen
+    @GET(APIMethods.one_view_hostel)
+    fun getOneViewHostel(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+        @Query("country_id") country_id: Int,
+    ): Call<OneViewHostelResponse?>
+
+    // One View → Certificates screen (no optional params in its doc)
+    @GET(APIMethods.one_view_certificates)
+    fun getOneViewCertificates(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewCertificatesResponse?>
+
+    // One View → Well-being screen
+    @GET(APIMethods.one_view_accomplishments)
+    fun getOneViewAccomplishments(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewAccomplishmentsResponse?>
+
+    @GET(APIMethods.one_view_incidents)
+    fun getOneViewIncidents(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewIncidentsResponse?>
+
+    // One View → Exam screens (only these two params are read by the API)
+    @GET(APIMethods.one_view_exam_analytics)
+    fun getOneViewExamAnalytics(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+    ): Call<OneViewExamAnalyticsResponse?>
+
+    // One View → Fee screen (country_id sent for currency formatting of money fields)
+    @GET(APIMethods.one_view_fee_details)
+    fun getOneViewFeeDetails(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("country_id") country_id: Int,
+        @Query("fee_category_id") fee_category_id: String?,
+    ): Call<OneViewFeeDetailsResponse?>
+
+    @GET(APIMethods.one_view_receipts)
+    fun getOneViewReceipts(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("country_id") country_id: Int,
+        @Query("fee_category") fee_category: String?,     // 1 school, 2 transport, 3 hostel, null = all
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewReceiptsResponse?>
+
+    @GET(APIMethods.one_view_online_payments)
+    fun getOneViewOnlinePayments(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("country_id") country_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewOnlinePaymentsResponse?>
+
+    @GET(APIMethods.one_view_discounts)
+    fun getOneViewDiscounts(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("student_id") student_id: Int,
+        @Query("academic_year_id") academic_year_id: Int,
+        @Query("country_id") country_id: Int,
+        @Query("is_older_details") is_older_details: String?,
+    ): Call<OneViewDiscountsResponse?>
 }

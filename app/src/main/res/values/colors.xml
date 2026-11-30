@@ -399,6 +399,22 @@
     <color name="one_view_tile_bg">#F7F8FA</color>
     <color name="one_view_chip_bg">#2E0F1E33</color>
     <color name="one_view_pill_stroke">#73FFFFFF</color>
+    <color name="one_view_switch_off">#C9D1DC</color>
+    <color name="one_view_chip_border">#D3D9E2</color>
+    <color name="one_view_approved_bg">#E3F5EA</color>
+    <color name="one_view_approved_text">#146C3A</color>
+    <color name="one_view_rejected_bg">#FDE8E8</color>
+    <color name="one_view_rejected_text">#B42318</color>
+    <color name="one_view_waiting_bg">#FEF3DA</color>
+    <color name="one_view_waiting_text">#8A5300</color>
+    <color name="one_view_negative_bg">#FFEBDE</color>
+    <color name="one_view_chart_selection">#9AA4B2</color>
+    <color name="one_view_bar_older">#84B9F3</color>
+    <color name="one_view_segment_bg">#E6EAF0</color>
+    <color name="one_view_discount_bg">#DDF6EF</color>
+    <color name="one_view_discount_text">#00785F</color>
+    <color name="one_view_empty_icon_bg">#EEF0FD</color>
+    <color name="one_view_empty_icon">#4A5BD4</color>
 
 
 </resources>

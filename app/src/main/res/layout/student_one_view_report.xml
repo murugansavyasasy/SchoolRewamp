@@ -31,22 +31,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
 
+        <!-- Holds only the hidden academic-year pill now (back arrow moved next to the avatar) -->
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:visibility="gone">
 
-            <ImageView
-                android:id="@+id/imgBack"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="-10dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/one_view_back"
-                android:padding="10dp"
-                android:src="@drawable/ic_one_view_back"
-                app:tint="@color/white" />
-
+            <!-- Academic-year dropdown: not shown for now (always gone). One View uses the
+                 academic year picked in StudentReport. See setupAcademicYearPill(). -->
             <LinearLayout
                 android:id="@+id/lytYearPill"
                 android:layout_width="wrap_content"
@@ -57,19 +49,19 @@
                 android:contentDescription="@string/one_view_change_year"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="14dp"
+                android:paddingStart="8dp"
                 android:paddingEnd="12dp"
-                android:visibility="gone"
-                tools:visibility="visible">
+                android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/lblAcademicYear"
-                    style="@style/CustomTextStylePoppinsMedium"
+                <!-- Same tick dropdown as the other academic-year spinners (NewAcademicYearAdapter) -->
+                <Spinner
+                    android:id="@+id/spinnerAcademicYear"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
-                    android:textSize="13sp"
-                    tools:text="2025-2026" />
+                    android:background="@null"
+                    android:dropDownVerticalOffset="40dp"
+                    android:popupBackground="@color/white"
+                    android:spinnerMode="dropdown" />
 
                 <ImageView
                     android:layout_width="16dp"
@@ -81,16 +73,27 @@
             </LinearLayout>
         </RelativeLayout>
 
+        <!-- Back arrow · avatar · name and class, in one row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="8dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imgBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/one_view_back"
+                android:src="@drawable/ic_one_view_back"
+                app:tint="@color/white" />
 
             <FrameLayout
                 android:layout_width="64dp"
                 android:layout_height="64dp"
+                android:layout_marginStart="4dp"
                 android:background="@drawable/bg_one_view_avatar">
 
                 <TextView
@@ -124,6 +127,7 @@
                     style="@style/CustomTextStylePoppinsBold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:textAlignment="viewStart"
                     android:ellipsize="end"
                     android:maxLines="2"
                     android:textColor="@color/white"
@@ -135,6 +139,8 @@
                     style="@style/CustomTextStylePoppinsRegular"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:textAlignment="viewStart"
+                    android:textDirection="locale"
                     android:layout_marginTop="4dp"
                     android:textColor="@color/white"
                     android:textSize="14sp"
@@ -148,8 +154,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:visibility="gone"
-            app:flexWrap="wrap"
-            tools:visibility="visible" />
+            app:flexWrap="wrap" />
+        <!-- flexChips not needed for now: kept gone; bindChips() is commented out in StudentOneViewReport -->
+
     </LinearLayout>
 
     <!-- ================= Content ================= -->
@@ -201,6 +208,14 @@
                 android:textAllCaps="true"
                 android:textColor="@color/one_view_text_muted"
                 android:textSize="12sp" />
+
+            <!-- shown instead when there is no data (OneViewEmptyState) -->
+            <include
+                android:id="@+id/emptyAttendance"
+                layout="@layout/layout_one_view_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
             <!-- Attendance card -->
             <LinearLayout
@@ -294,6 +309,15 @@
                     android:textSize="13sp"
                     tools:text="Absent 2.5%" />
             </LinearLayout>
+
+            <!-- shown instead when there is no data (OneViewEmptyState) -->
+            <include
+                android:id="@+id/emptyFee"
+                layout="@layout/layout_one_view_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
 
             <!-- Fee card -->
             <LinearLayout
@@ -421,6 +445,7 @@
                         style="@style/CustomTextStylePoppinsRegular"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:textAlignment="viewStart"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:text="@string/one_view_paid"
@@ -454,6 +479,7 @@
                         style="@style/CustomTextStylePoppinsRegular"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:textAlignment="viewStart"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:text="@string/one_view_pending"
@@ -488,6 +514,7 @@
                         style="@style/CustomTextStylePoppinsRegular"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:textAlignment="viewStart"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:textColor="@color/one_view_text_secondary"
@@ -680,6 +707,15 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- shown instead when there is no data (OneViewEmptyState) -->
+            <include
+                android:id="@+id/emptyExamCertificates"
+                layout="@layout/layout_one_view_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+
             <!-- Exam + Certificates tiles -->
             <LinearLayout
                 android:id="@+id/lytExamCertificates"
@@ -712,6 +748,7 @@
                             style="@style/CustomTextStylePoppinsMedium"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:textAlignment="viewStart"
                             android:layout_weight="1"
                             android:text="@string/one_view_latest_exam"
                             android:textColor="@color/one_view_text_secondary"
@@ -767,6 +804,7 @@
                             style="@style/CustomTextStylePoppinsMedium"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:textAlignment="viewStart"
                             android:layout_weight="1"
                             android:text="@string/one_view_certificates"
                             android:textColor="@color/one_view_text_secondary"
@@ -801,6 +839,15 @@
                         tools:text="issued · Bonafide × 3" />
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- shown instead when there is no data (OneViewEmptyState) -->
+            <include
+                android:id="@+id/emptyWellbeing"
+                layout="@layout/layout_one_view_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
 
             <!-- Well-being card -->
             <LinearLayout
@@ -1038,6 +1085,15 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- shown instead when there is no data (OneViewEmptyState) -->
+            <include
+                android:id="@+id/emptyFamily"
+                layout="@layout/layout_one_view_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+
             <!-- Family card -->
             <LinearLayout
                 android:id="@+id/cardFamily"
@@ -1267,22 +1323,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/lytHeader">
 
-        <ImageView
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/no_data_found" />
-
-        <TextView
-            android:id="@+id/txtNoData"
-            style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:textColor="@color/one_view_text_secondary"
-            android:textSize="15sp"
-            tools:text="Student Not Found." />
+        <!-- whole-page no-data state (OneViewEmptyState) -->
+        <include
+            android:id="@+id/emptyState"
+            layout="@layout/layout_one_view_empty_page"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

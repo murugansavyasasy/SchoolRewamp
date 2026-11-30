@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Term filter chip; background/text colour switch on selection in OneViewTermChipAdapter -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lblTermChip"
+    style="@style/CustomTextStylePoppinsBold"
+    android:layout_width="wrap_content"
+    android:layout_height="44dp"
+    android:layout_marginEnd="8dp"
+    android:background="@drawable/bg_one_view_term_chip"
+    android:gravity="center"
+    android:maxLines="1"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:textColor="@color/one_view_text_secondary"
+    android:textSize="14sp"
+    tools:text="All terms" />

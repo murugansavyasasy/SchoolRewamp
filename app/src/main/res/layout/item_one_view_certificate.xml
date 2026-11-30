@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Shown for every row except the first in a year -->
+    <View
+        android:id="@+id/viewDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginEnd="8dp"
+        android:background="@color/one_view_divider"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="68dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_one_view_icon_tile_grey"
+            android:importantForAccessibility="no"
+            android:padding="9dp"
+            android:src="@drawable/ic_one_view_document"
+            app:tint="@color/one_view_text_secondary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblCertificateName"
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/one_view_text"
+                android:textSize="14sp"
+                tools:text="Bonafide" />
+
+            <TextView
+                android:id="@+id/lblIssuedOn"
+                style="@style/CustomTextStylePoppinsRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/one_view_text_muted"
+                android:textSize="12sp"
+                tools:text="Issued 1 Aug 2026" />
+        </LinearLayout>
+
+        <!-- Eye: opens the file in FilesViewActivity (no download button, per requirement) -->
+        <ImageView
+            android:id="@+id/imgViewCertificate"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/one_view_cert_view"
+            android:padding="12dp"
+            android:src="@drawable/ic_one_view_eye"
+            app:tint="@color/one_view_blue_dark" />
+
+        <TextView
+            android:id="@+id/lblNoFile"
+            style="@style/CustomTextStylePoppinsRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingEnd="8dp"
+            android:text="@string/one_view_cert_no_file"
+            android:textColor="@color/one_view_text_muted"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

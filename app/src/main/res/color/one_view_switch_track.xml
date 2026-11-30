@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Show empty fields" switch track: blue when on, grey when off -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/PrimaryColor" android:state_checked="true" />
+    <item android:color="@color/one_view_switch_off" />
+</selector>

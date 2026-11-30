@@ -200,10 +200,22 @@ import com.vs.schoolmessenger.School.StaffLeaveRequest.Model.StaffUpdateLeaveReq
 import com.vs.schoolmessenger.School.StudentReport.GetStudentReportData
 import com.vs.schoolmessenger.School.StudentReport.ProfileUpdateModel.StudentProfileUpdateResponse
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.Model.FeeDetailsResponse
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewAttendanceWellbeingResponse
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewCertificateExamResponse
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewFeeSummaryResponse
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewProfileResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Attendance.OneViewAttendancePercentageResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Attendance.OneViewLeaveRequestsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewAttendanceWellbeingResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Transport.OneViewTransportResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Hostel.OneViewHostelResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Certificates.OneViewCertificatesResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Wellbeing.OneViewAccomplishmentsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Wellbeing.OneViewIncidentsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Exam.OneViewExamAnalyticsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewDiscountsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewFeeDetailsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewOnlinePaymentsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewReceiptsResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewCertificateExamResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewFeeSummaryResponse
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileResponse
 import com.vs.schoolmessenger.Utils.SharedPreference
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -552,6 +564,18 @@ class App(application: Application) : AndroidViewModel(application) {
     var oneViewAttendanceWellbeing: LiveData<OneViewAttendanceWellbeingResponse?>? = null
     var oneViewCertificateExam: LiveData<OneViewCertificateExamResponse?>? = null
     var oneViewFeeSummary: LiveData<OneViewFeeSummaryResponse?>? = null
+    var oneViewLeaveRequests: LiveData<OneViewLeaveRequestsResponse?>? = null
+    var oneViewAttendancePercentage: LiveData<OneViewAttendancePercentageResponse?>? = null
+    var oneViewTransport: LiveData<OneViewTransportResponse?>? = null
+    var oneViewHostel: LiveData<OneViewHostelResponse?>? = null
+    var oneViewCertificates: LiveData<OneViewCertificatesResponse?>? = null
+    var oneViewAccomplishments: LiveData<OneViewAccomplishmentsResponse?>? = null
+    var oneViewIncidents: LiveData<OneViewIncidentsResponse?>? = null
+    var oneViewExamAnalytics: LiveData<OneViewExamAnalyticsResponse?>? = null
+    var oneViewFeeDetails: LiveData<OneViewFeeDetailsResponse?>? = null
+    var oneViewReceipts: LiveData<OneViewReceiptsResponse?>? = null
+    var oneViewOnlinePayments: LiveData<OneViewOnlinePaymentsResponse?>? = null
+    var oneViewDiscounts: LiveData<OneViewDiscountsResponse?>? = null
 
     var isFirstLocationSynced = false
 
@@ -792,6 +816,18 @@ class App(application: Application) : AndroidViewModel(application) {
         oneViewAttendanceWellbeing = apiSchoolRepositoriesTwo.oneViewAttendanceWellbeingLiveData
         oneViewCertificateExam = apiSchoolRepositoriesTwo.oneViewCertificateExamLiveData
         oneViewFeeSummary = apiSchoolRepositoriesTwo.oneViewFeeSummaryLiveData
+        oneViewLeaveRequests = apiSchoolRepositoriesTwo.oneViewLeaveRequestsLiveData
+        oneViewAttendancePercentage = apiSchoolRepositoriesTwo.oneViewAttendancePercentageLiveData
+        oneViewTransport = apiSchoolRepositoriesTwo.oneViewTransportLiveData
+        oneViewHostel = apiSchoolRepositoriesTwo.oneViewHostelLiveData
+        oneViewCertificates = apiSchoolRepositoriesTwo.oneViewCertificatesLiveData
+        oneViewAccomplishments = apiSchoolRepositoriesTwo.oneViewAccomplishmentsLiveData
+        oneViewIncidents = apiSchoolRepositoriesTwo.oneViewIncidentsLiveData
+        oneViewExamAnalytics = apiSchoolRepositoriesTwo.oneViewExamAnalyticsLiveData
+        oneViewFeeDetails = apiSchoolRepositoriesTwo.oneViewFeeDetailsLiveData
+        oneViewReceipts = apiSchoolRepositoriesTwo.oneViewReceiptsLiveData
+        oneViewOnlinePayments = apiSchoolRepositoriesTwo.oneViewOnlinePaymentsLiveData
+        oneViewDiscounts = apiSchoolRepositoriesTwo.oneViewDiscountsLiveData
     }
 
     fun isDashBoardData(
@@ -2537,7 +2573,7 @@ class App(application: Application) : AndroidViewModel(application) {
     fun isStudentFeeDetails(
         isToken: String, student_id: Int,academic_year_id : Int,country_id  : Int, activity: Activity
     ) {
-        val reporting_url = SharedPreference.getBaseUrl(activity)
+        val reporting_url = SharedPreference.getReportingUrl(activity)
         Log.d("reporting_url",reporting_url.toString())
         RestClient.changeApiBaseUrl(reporting_url!!)
         apiSchoolRepositoriesTwo.StudentFeeDetails(isToken,student_id,academic_year_id,country_id,activity)
@@ -2610,49 +2646,140 @@ class App(application: Application) : AndroidViewModel(application) {
         apiSchoolRepositoriesTwo.libpaymentdetails(isToken,id, receipt_id,activity)
     }
 
-    // Student One View Report — base URL, same as the sibling StudentFeeDetails screen
-    fun getOneViewProfile(isToken: String, studentId: Int, academicYearId: Int, activity: Activity) {
+    // Student One View Report — all One View APIs are on the base URL.
+    // isOlderDetails / feeCategoryId are optional: null = not sent (see OneViewOptionalParams).
+    private fun useOneViewBaseUrl(activity: Activity) {
         val base_url = SharedPreference.getBaseUrl(activity)
         RestClient.changeApiBaseUrl(base_url!!)
-        apiSchoolRepositoriesTwo.getOneViewProfile(isToken, studentId, academicYearId, activity)
+    }
+
+    fun getOneViewProfile(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewProfile(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     fun getOneViewAttendanceWellbeing(
-        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?,
-        countryId: Int, activity: Activity
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
-        apiSchoolRepositoriesTwo.getOneViewAttendanceWellbeing(
-            isToken, studentId, academicYearId, isOlderDetails, countryId, activity
-        )
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewAttendanceWellbeing(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     fun getOneViewCertificateExam(
-        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?,
-        countryId: Int, activity: Activity
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
-        apiSchoolRepositoriesTwo.getOneViewCertificateExam(
-            isToken, studentId, academicYearId, isOlderDetails, countryId, activity
-        )
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewCertificateExam(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     fun getOneViewFeeSummary(
-        isToken: String, studentId: Int, academicYearId: Int, studentType: String,
-        countryId: Int, activity: Activity
+        isToken: String, studentId: Int, academicYearId: Int,
+        countryId: Int, feeCategoryId: String?, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
+        useOneViewBaseUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewFeeSummary(
-            isToken, studentId, academicYearId, studentType, countryId, activity
+            isToken, studentId, academicYearId, countryId, feeCategoryId, activity
         )
     }
 
+    // One View → Attendance screen
+    fun getOneViewLeaveRequests(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewLeaveRequests(isToken, studentId, academicYearId, isOlderDetails, activity)
+    }
 
+    fun getOneViewAttendancePercentage(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewAttendancePercentage(isToken, studentId, academicYearId, isOlderDetails, activity)
+    }
 
+    // One View → Transport screen
+    fun getOneViewTransport(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, countryId: Int,
+        activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewTransport(isToken, studentId, academicYearId, isOlderDetails, countryId, activity)
+    }
+
+    // One View → Hostel screen
+    fun getOneViewHostel(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, countryId: Int,
+        activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewHostel(isToken, studentId, academicYearId, isOlderDetails, countryId, activity)
+    }
+
+    // One View → Certificates screen
+    fun getOneViewCertificates(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewCertificates(isToken, studentId, academicYearId, isOlderDetails, activity)
+    }
+
+    // One View → Well-being screen
+    fun getOneViewAccomplishments(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewAccomplishments(isToken, studentId, academicYearId, isOlderDetails, activity)
+    }
+
+    fun getOneViewIncidents(
+        isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewIncidents(isToken, studentId, academicYearId, isOlderDetails, activity)
+    }
+
+    // One View → Exam screens
+    fun getOneViewExamAnalytics(isToken: String, studentId: Int, academicYearId: Int, activity: Activity) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewExamAnalytics(isToken, studentId, academicYearId, activity)
+    }
+
+    // One View → Fee screen
+    fun getOneViewFeeDetails(
+        isToken: String, studentId: Int, academicYearId: Int, countryId: Int,
+        feeCategoryId: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewFeeDetails(
+            isToken, studentId, academicYearId, countryId, feeCategoryId, activity
+        )
+    }
+
+    fun getOneViewReceipts(
+        isToken: String, studentId: Int, academicYearId: Int, countryId: Int, feeCategory: String?,
+        isOlderDetails: String?, activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewReceipts(
+            isToken, studentId, academicYearId, countryId, feeCategory, isOlderDetails, activity
+        )
+    }
+
+    fun getOneViewOnlinePayments(
+        isToken: String, studentId: Int, academicYearId: Int, countryId: Int, isOlderDetails: String?,
+        activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewOnlinePayments(isToken, studentId, academicYearId, countryId, isOlderDetails, activity)
+    }
+
+    fun getOneViewDiscounts(
+        isToken: String, studentId: Int, academicYearId: Int, countryId: Int, isOlderDetails: String?,
+        activity: Activity
+    ) {
+        useOneViewBaseUrl(activity)
+        apiSchoolRepositoriesTwo.getOneViewDiscounts(isToken, studentId, academicYearId, countryId, isOlderDetails, activity)
+    }
 }
-
-
-

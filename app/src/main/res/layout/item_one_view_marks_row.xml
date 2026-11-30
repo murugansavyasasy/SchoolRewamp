@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marks table row: Subject | Marks | % | Grade | Result. Also used for the header and Total row. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/lytMarksCells"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="11dp"
+        android:paddingBottom="11dp">
+
+        <TextView
+            android:id="@+id/lblMarksSubject"
+            style="@style/CustomTextStylePoppinsBold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:layout_weight="2.3"
+            android:textColor="@color/one_view_text"
+            android:textSize="13sp"
+            tools:text="GENERAL SCIENCE" />
+
+        <TextView
+            android:id="@+id/lblMarksObtained"
+            style="@style/CustomTextStylePoppinsRegular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.5"
+            android:gravity="end"
+            android:paddingStart="8dp"
+            android:textColor="@color/one_view_text"
+            android:textSize="13sp"
+            tools:text="30 / 30" />
+
+        <TextView
+            android:id="@+id/lblMarksPercent"
+            style="@style/CustomTextStylePoppinsRegular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.8"
+            android:gravity="end"
+            android:paddingStart="8dp"
+            android:textColor="@color/one_view_text"
+            android:textSize="13sp"
+            tools:text="100" />
+
+        <TextView
+            android:id="@+id/lblMarksGrade"
+            style="@style/CustomTextStylePoppinsBold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:paddingStart="8dp"
+            android:textColor="@color/one_view_text"
+            android:textSize="13sp"
+            tools:text="A+" />
+
+        <TextView
+            android:id="@+id/lblMarksResult"
+            style="@style/CustomTextStylePoppinsBold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.1"
+            android:gravity="end"
+            android:paddingStart="8dp"
+            android:textColor="@color/one_view_approved_text"
+            android:textSize="13sp"
+            tools:text="Pass" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/viewMarksDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/one_view_divider" />
+</LinearLayout>

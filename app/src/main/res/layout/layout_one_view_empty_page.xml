@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Student One View: whole-page "no data" state — centred icon tile, title and message
+     (no card). Section-level empties use layout_one_view_empty_state instead.
+     Filled from code with OneViewEmptyState.show(...). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lytEmptyPage"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_one_view_empty_icon_large">
+
+        <ImageView
+            android:id="@+id/imgEmptyIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_one_view_inbox"
+            app:tint="@color/one_view_empty_icon" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/lblEmptyTitle"
+        style="@style/CustomTextStylePoppinsBold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:textColor="@color/one_view_text"
+        android:textSize="20sp"
+        tools:text="Certificates" />
+
+    <TextView
+        android:id="@+id/lblEmptyMessage"
+        style="@style/CustomTextStylePoppinsRegular"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textColor="@color/one_view_text_secondary"
+        android:textSize="15sp"
+        tools:text="No certificates found for the student." />
+</LinearLayout>

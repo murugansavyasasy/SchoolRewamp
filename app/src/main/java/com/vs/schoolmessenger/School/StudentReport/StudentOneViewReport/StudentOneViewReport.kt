@@ -1,7 +1,9 @@
 package com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.AdapterView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
@@ -10,16 +12,27 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.OneView.OneViewAcademicYearAdapter
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewEmptyState
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.OneViewSectionAdapter
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.OneViewSiblingAdapter
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.OneView.OneViewSectionAdapter
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.OneView.OneViewSiblingAdapter
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Listener.OneViewSectionClickListener
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewAttendanceWellbeingData
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewCertificateExamData
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewFeeSummaryData
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewProfileData
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneViewSection
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewAttendanceWellbeingData
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewCertificateExamData
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewFeeSummaryData
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileData
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewSection
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewAttendance
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewCertificates
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewExam
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewFee
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewHostel
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewProfile
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewTransport
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports.StudentOneViewWellbeing
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewReportBinding
@@ -28,7 +41,7 @@ import kotlin.math.roundToInt
 /**
  * Student One View — overview screen opened from a student card in StudentReport.
  *
- * Flow: profile API first (it tells us is_older_details), then attendance/well-being,
+ * Flow: profile API first, then attendance/well-being,
  * certificate/exam and fee summaries in parallel. Changing the academic year reloads all four.
  */
 class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.OnClickListener,
@@ -39,10 +52,6 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
         const val EXTRA_ACADEMIC_YEAR_ID = "academic_year_id"
         const val EXTRA_STUDENT_NAME = "student_name"
         const val EXTRA_CLASS_SECTION = "student_class_section"
-
-        // TODO confirm with backend: fee-summary needs student_type as digits/commas
-        //  (the profile API only returns the name, e.g. "Old").
-        private const val FEE_STUDENT_TYPE = "1,2"
     }
 
     override fun getViewBinding(): StudentOneViewReportBinding {
@@ -55,6 +64,12 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
     private var academicYearId = -1
     private var countryId = 0
     private var academicYearList: List<AcademicYear>? = null
+    private var currentClassSection = ""
+
+    // Optional params (is_older_details, fee_category_id): see OneViewOptionalParams
+    private var passedInParams = OneViewOptionalParams.NONE   // from StudentReport (get-student-report)
+    private var passedInYearId = -1                           // the year those values belong to
+    private var optionalParams = OneViewOptionalParams.NONE   // resolved for the selected year
 
     // Shared loader for the 4 calls; hidden when the last one returns.
     private var pendingCalls = 0
@@ -73,6 +88,8 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
         countryId = SharedPreference.getCountryId(this)
         studentId = intent.getIntExtra(EXTRA_STUDENT_ID, -1)
         academicYearId = intent.getIntExtra(EXTRA_ACADEMIC_YEAR_ID, -1)
+        passedInParams = OneViewOptionalParams.fromIntent(intent)
+        passedInYearId = academicYearId
 
         // Show what we already know from the student list while the profile loads.
         bindHeaderNameAndClass(
@@ -86,7 +103,7 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
         binding.rcySiblings.layoutManager = LinearLayoutManager(this)
 
         binding.imgBack.setOnClickListener(this)
-        binding.lytYearPill.setOnClickListener(this)
+        // binding.lytYearPill.setOnClickListener(this)   // year dropdown hidden for now
         binding.lblAttendanceDetails.setOnClickListener(this)
         binding.lblFeeDetails.setOnClickListener(this)
         binding.rowTransport.setOnClickListener(this)
@@ -96,7 +113,11 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
         binding.lblWellbeingDetails.setOnClickListener(this)
         binding.lblFamilyProfile.setOnClickListener(this)
 
-        setupAcademicYearPill()
+        // Academic-year dropdown hidden for now: header shows back arrow, avatar and details.
+        // Every API uses the academic year selected in StudentReport (EXTRA_ACADEMIC_YEAR_ID).
+        // To bring the dropdown back, uncomment setupAcademicYearPill() and the click above.
+        // setupAcademicYearPill()
+        binding.lytYearPill.visibility = View.GONE
         observeResponses()
 
         if (studentId == -1 || academicYearId == -1) {
@@ -112,23 +133,32 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
         binding.lytNoData.visibility = View.GONE
         pendingCalls = 1
         Constant.showLoading(this)
-        appViewModel!!.getOneViewProfile(isAccessToken, studentId, academicYearId, this)
+        // is_older_details from StudentReport (only for the year it was given for)
+        val passedIn = if (academicYearId == passedInYearId) passedInParams else OneViewOptionalParams.NONE
+        appViewModel!!.getOneViewProfile(isAccessToken, studentId, academicYearId, passedIn.isOlderDetails, this)
     }
 
+    /**
+     * Request params (nothing assumed — values come from the profile API response or StudentReport):
+     *  - attendance-wellbeing / certificate-exam: + optional is_older_details
+     *  - fee-summary: + country_id (SharedPreference), optional fee_category_id
+     * Optional values: StudentReport's extras win for the year it opened One View with;
+     * otherwise the profile response is used (OneViewOptionalParams.resolve). null = not sent.
+     */
     private fun loadSummaries(profile: OneViewProfileData) {
-        val older = profile.is_older_details
-        val isOlderDetails =
-            if (older.equals("Yes", true) || older == "1") "1" else null
+        val passedIn = if (academicYearId == passedInYearId) passedInParams else OneViewOptionalParams.NONE
+        optionalParams = OneViewOptionalParams.resolve(passedIn, profile)
 
         pendingCalls += 3
         appViewModel!!.getOneViewAttendanceWellbeing(
-            isAccessToken, studentId, academicYearId, isOlderDetails, countryId, this
+            isAccessToken, studentId, academicYearId, optionalParams.isOlderDetails, this
         )
         appViewModel!!.getOneViewCertificateExam(
-            isAccessToken, studentId, academicYearId, isOlderDetails, countryId, this
+            isAccessToken, studentId, academicYearId, optionalParams.isOlderDetails, this
         )
         appViewModel!!.getOneViewFeeSummary(
-            isAccessToken, studentId, academicYearId, FEE_STUDENT_TYPE, countryId, this
+            isAccessToken, studentId, academicYearId, countryId,
+            optionalParams.feeCategoryId, this
         )
     }
 
@@ -159,6 +189,10 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
                     binding.cardWellbeing.visibility = View.GONE
                     binding.cardFee.visibility = View.GONE
                     binding.lytExamCertificates.visibility = View.GONE
+                    OneViewEmptyState.hide(binding.emptyAttendance)
+                    OneViewEmptyState.hide(binding.emptyWellbeing)
+                    OneViewEmptyState.hide(binding.emptyFee)
+                    OneViewEmptyState.hide(binding.emptyExamCertificates)
                     bindProfile(profile)
                     loadSummaries(profile)
                 }
@@ -171,7 +205,13 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
             if (data == null) {
                 binding.cardAttendance.visibility = View.GONE
                 binding.cardWellbeing.visibility = View.GONE
+                OneViewEmptyState.show(binding.emptyAttendance, R.drawable.ic_one_view_attendance,
+                    getString(R.string.one_view_attendance), getString(R.string.one_view_empty_attendance))
+                OneViewEmptyState.show(binding.emptyWellbeing, R.drawable.ic_one_view_wellbeing,
+                    getString(R.string.one_view_wellbeing), getString(R.string.one_view_empty_wellbeing))
             } else {
+                OneViewEmptyState.hide(binding.emptyAttendance)
+                OneViewEmptyState.hide(binding.emptyWellbeing)
                 bindAttendance(data)
                 bindWellbeing(data)
             }
@@ -182,7 +222,10 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
             val data = response?.takeIf { it.status }?.data?.firstOrNull()
             if (data == null) {
                 binding.lytExamCertificates.visibility = View.GONE
+                OneViewEmptyState.show(binding.emptyExamCertificates, R.drawable.ic_one_view_certificate,
+                    getString(R.string.one_view_exam_certificates), getString(R.string.one_view_empty_exam_certificates))
             } else {
+                OneViewEmptyState.hide(binding.emptyExamCertificates)
                 bindExamAndCertificates(data)
             }
         }
@@ -192,7 +235,10 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
             val data = response?.takeIf { it.status }?.data?.firstOrNull()
             if (data == null) {
                 binding.cardFee.visibility = View.GONE
+                OneViewEmptyState.show(binding.emptyFee, R.drawable.ic_one_view_fee,
+                    getString(R.string.one_view_fee), getString(R.string.one_view_empty_fee))
             } else {
+                OneViewEmptyState.hide(binding.emptyFee)
                 bindFee(data)
             }
         }
@@ -201,11 +247,13 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        binding.txtNoData.text = message
+        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_student, getString(R.string.one_view_student_details), message)
     }
 
     // ---------------------------------------------------------------- academic year
 
+    // Academic-year dropdown with the tick on the selected year (same look as ClassList's);
+    // the current academic year is labelled "Current year".
     private fun setupAcademicYearPill() {
         academicYearList = Constant.isAcademicYearList
         val years = academicYearList
@@ -214,28 +262,39 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
             return
         }
         binding.lytYearPill.visibility = View.VISIBLE
-        updateYearLabel()
-    }
 
-    private fun updateYearLabel() {
-        binding.lblAcademicYear.text =
-            academicYearList?.find { it.id == academicYearId }?.year
-                ?: getString(R.string.one_view_change_year)
-    }
+        // current_academic_year = true → shown as "Current year"
+        val adapter = OneViewAcademicYearAdapter(this, years)
+        binding.spinnerAcademicYear.adapter = adapter
 
-    private fun onAcademicYearClick() {
-        showAcademicDropdown(binding.lytYearPill, this, academicYearList) { year ->
-            if (year.id != academicYearId) {
-                academicYearId = year.id
-                updateYearLabel()
-                loadOneView()
+        // Pre-select the year that was chosen in StudentReport.
+        val startPosition = years.indexOfFirst { it.id == academicYearId }.coerceAtLeast(0)
+        adapter.selectedPosition = startPosition
+        binding.spinnerAcademicYear.setSelection(startPosition, false)
+
+        binding.spinnerAcademicYear.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: AdapterView<*>, view: View?, position: Int, id: Long
+                ) {
+                    adapter.selectedPosition = position
+                    adapter.notifyDataSetChanged()
+                    val selectedYear = years[position]
+                    // The spinner also fires once on setup; reload only on a real change.
+                    if (selectedYear.id != academicYearId) {
+                        academicYearId = selectedYear.id
+                        loadOneView()
+                    }
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {}
             }
-        }
     }
 
     // ---------------------------------------------------------------- binding
 
     private fun bindHeaderNameAndClass(name: String, classSection: String, admissionNo: String) {
+        currentClassSection = classSection
         binding.lblStudentName.text = name
         binding.lblInitials.text = initialsOf(name)
         binding.lblClassAdmission.text = when {
@@ -263,35 +322,38 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
             binding.imgStudentPhoto.visibility = View.GONE
         }
 
-        bindChips(profile)
+        // Chips (house / bus / hostel / student type / blood group) not needed for now.
+        // bindChips(profile)
+        binding.flexChips.visibility = View.GONE
         bindFamily(profile)
     }
 
-    private fun bindChips(profile: OneViewProfileData) {
-        val chips = mutableListOf<String>()
-        profile.house_group_name?.takeIf { it.isNotBlank() }?.let { chips.add(it) }
-        if (profile.is_bus_student.equals("Yes", true)) {
-            chips.add(getString(R.string.one_view_bus_student))
-        }
-        if (profile.is_hostel_student.equals("Yes", true)) {
-            chips.add(getString(R.string.one_view_hostel_student))
-        }
-        profile.student_type?.takeIf { it.isNotBlank() }?.let {
-            chips.add(getString(R.string.one_view_student_type, it))
-        }
-        profile.blood_group_name?.takeIf { it.isNotBlank() }?.let {
-            chips.add(getString(R.string.one_view_blood_group, it))
-        }
-
-        binding.flexChips.removeAllViews()
-        val inflater = LayoutInflater.from(this)
-        chips.forEach { label ->
-            val chip = inflater.inflate(R.layout.item_one_view_chip, binding.flexChips, false) as TextView
-            chip.text = label
-            binding.flexChips.addView(chip)
-        }
-        binding.flexChips.visibility = if (chips.isEmpty()) View.GONE else View.VISIBLE
-    }
+    // Header chips — not needed for now (flexChips stays GONE). Uncomment with the call in bindProfile().
+    // private fun bindChips(profile: OneViewProfileData) {
+    //     val chips = mutableListOf<String>()
+    //     profile.house_group_name?.takeIf { it.isNotBlank() }?.let { chips.add(it) }
+    //     if (profile.is_bus_student.equals("Yes", true)) {
+    //         chips.add(getString(R.string.one_view_bus_student))
+    //     }
+    //     if (profile.is_hostel_student.equals("Yes", true)) {
+    //         chips.add(getString(R.string.one_view_hostel_student))
+    //     }
+    //     profile.student_type?.takeIf { it.isNotBlank() }?.let {
+    //         chips.add(getString(R.string.one_view_student_type, it))
+    //     }
+    //     profile.blood_group_name?.takeIf { it.isNotBlank() }?.let {
+    //         chips.add(getString(R.string.one_view_blood_group, it))
+    //     }
+    //
+    //     binding.flexChips.removeAllViews()
+    //     val inflater = LayoutInflater.from(this)
+    //     chips.forEach { label ->
+    //         val chip = inflater.inflate(R.layout.item_one_view_chip, binding.flexChips, false) as TextView
+    //         chip.text = label
+    //         binding.flexChips.addView(chip)
+    //     }
+    //     binding.flexChips.visibility = if (chips.isEmpty()) View.GONE else View.VISIBLE
+    // }
 
     private fun bindFamily(profile: OneViewProfileData) {
         val extra = profile.additional_details
@@ -316,6 +378,8 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
 
         val anyFamily = fatherShown || motherShown || guardianShown || siblings.isNotEmpty()
         binding.cardFamily.visibility = if (anyFamily) View.VISIBLE else View.GONE
+        OneViewEmptyState.toggle(binding.emptyFamily, !anyFamily, R.drawable.ic_one_view_family,
+            getString(R.string.one_view_family), getString(R.string.one_view_empty_family))
     }
 
     /**
@@ -347,8 +411,21 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
     }
 
     private fun bindAttendance(data: OneViewAttendanceWellbeingData) {
-        val presentText = data.attendance?.present_percentage.orZero()
-        val absentText = data.attendance?.absent_percentage.orZero()
+        // No attendance marked: attendance missing, or present and absent are both empty / 0.
+        // Show the "No attendance marked yet." card instead of a 0% bar.
+        val attendance = data.attendance
+        if (attendance == null ||
+            (isEmptyOrZero(attendance.present_percentage) && isEmptyOrZero(attendance.absent_percentage))
+        ) {
+            binding.cardAttendance.visibility = View.GONE
+            OneViewEmptyState.show(binding.emptyAttendance, R.drawable.ic_one_view_attendance,
+                getString(R.string.one_view_attendance), getString(R.string.one_view_empty_attendance))
+            return
+        }
+        OneViewEmptyState.hide(binding.emptyAttendance)
+
+        val presentText = attendance.present_percentage.orZero()
+        val absentText = attendance.absent_percentage.orZero()
 
         binding.lblPresentPercent.text = getString(R.string.one_view_percent, presentText)
         binding.lblAbsentPercent.text = getString(R.string.one_view_absent_percent, absentText)
@@ -489,7 +566,7 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.imgBack -> onBackPressedDispatcher.onBackPressed()
-            R.id.lytYearPill -> onAcademicYearClick()
+            R.id.lytYearPill -> binding.spinnerAcademicYear.performClick()
             R.id.lblAttendanceDetails -> onSectionClick(OneViewSection.ATTENDANCE)
             R.id.lblFeeDetails -> onSectionClick(OneViewSection.FEE)
             R.id.rowTransport -> onSectionClick(OneViewSection.TRANSPORT)
@@ -502,7 +579,18 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
     }
 
     override fun onSectionClick(section: OneViewSection) {
-        // TODO open the detail screen for each section once its design is ready.
+        when (section) {
+            OneViewSection.PROFILE -> { openProfile(); return }
+            OneViewSection.ATTENDANCE -> { openAttendance(); return }
+            OneViewSection.TRANSPORT -> { openTransport(); return }
+            OneViewSection.HOSTEL -> { openHostel(); return }
+            OneViewSection.CERTIFICATES -> { openCertificates(); return }
+            OneViewSection.WELLBEING -> { openWellbeing(); return }
+            OneViewSection.EXAM -> { openExam(); return }
+            OneViewSection.FEE -> { openFee(); return }
+            else -> Unit
+        }
+        // TODO open the detail screen for the other sections once their designs are ready.
         //  Until then the tile scrolls to the matching card on this overview.
         val target: View = when (section) {
             OneViewSection.PROFILE -> binding.cardFamily
@@ -514,6 +602,85 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
         if (target.visibility == View.VISIBLE) {
             binding.svContent.smoothScrollTo(0, target.top)
         }
+    }
+
+    // "Name · Class – Section" for the detail screens' toolbar subtitle.
+    private fun detailSubtitle(): String = listOf(
+        binding.lblStudentName.text?.toString().orEmpty(),
+        currentClassSection
+    ).filter { it.isNotBlank() }.joinToString(" · ")
+
+    // Detail screens make their own API calls for the year currently selected here.
+    private fun openProfile() {
+        val intent = Intent(this, StudentOneViewProfile::class.java)
+        intent.putExtra(StudentOneViewProfile.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewProfile.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewProfile.EXTRA_SUBTITLE, detailSubtitle())
+        optionalParams.putInto(intent)
+        startActivity(intent)
+    }
+
+    private fun openAttendance() {
+        val intent = Intent(this, StudentOneViewAttendance::class.java)
+        intent.putExtra(StudentOneViewAttendance.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewAttendance.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewAttendance.EXTRA_SUBTITLE, detailSubtitle())
+        optionalParams.putInto(intent)
+        startActivity(intent)
+    }
+
+    private fun openTransport() {
+        val intent = Intent(this, StudentOneViewTransport::class.java)
+        intent.putExtra(StudentOneViewTransport.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewTransport.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewTransport.EXTRA_SUBTITLE, detailSubtitle())
+        optionalParams.putInto(intent)
+        startActivity(intent)
+    }
+
+    private fun openHostel() {
+        val intent = Intent(this, StudentOneViewHostel::class.java)
+        intent.putExtra(StudentOneViewHostel.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewHostel.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewHostel.EXTRA_SUBTITLE, detailSubtitle())
+        optionalParams.putInto(intent)
+        startActivity(intent)
+    }
+
+    private fun openCertificates() {
+        val intent = Intent(this, StudentOneViewCertificates::class.java)
+        intent.putExtra(StudentOneViewCertificates.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewCertificates.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewCertificates.EXTRA_SUBTITLE, detailSubtitle())
+        optionalParams.putInto(intent)
+        startActivity(intent)
+    }
+
+    private fun openWellbeing() {
+        val intent = Intent(this, StudentOneViewWellbeing::class.java)
+        intent.putExtra(StudentOneViewWellbeing.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewWellbeing.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewWellbeing.EXTRA_SUBTITLE, detailSubtitle())
+        optionalParams.putInto(intent)
+        startActivity(intent)
+    }
+
+    private fun openFee() {
+        val intent = Intent(this, StudentOneViewFee::class.java)
+        intent.putExtra(StudentOneViewFee.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewFee.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewFee.EXTRA_SUBTITLE, detailSubtitle())
+        optionalParams.putInto(intent)
+        startActivity(intent)
+    }
+
+    private fun openExam() {
+        val intent = Intent(this, StudentOneViewExam::class.java)
+        intent.putExtra(StudentOneViewExam.EXTRA_STUDENT_ID, studentId)
+        intent.putExtra(StudentOneViewExam.EXTRA_ACADEMIC_YEAR_ID, academicYearId)
+        intent.putExtra(StudentOneViewExam.EXTRA_SUBTITLE, detailSubtitle())
+        intent.putExtra(StudentOneViewExam.EXTRA_STUDENT_NAME, binding.lblStudentName.text?.toString().orEmpty())
+        startActivity(intent)
     }
 
     // ---------------------------------------------------------------- helpers
@@ -534,6 +701,12 @@ class StudentOneViewReport : BaseActivity<StudentOneViewReportBinding>(), View.O
 
     private fun joinNonBlank(separator: String, vararg parts: String?): String =
         parts.filterNot { it.isNullOrBlank() }.joinToString(separator) { it!!.trim() }
+
+    // "", null, "0", "0.00" → true (a percentage, not money)
+    private fun isEmptyOrZero(raw: String?): Boolean {
+        val value = raw?.trim().orEmpty()
+        return value.isEmpty() || value.toFloatOrNull() == 0f
+    }
 
     private fun String?.toFloatSafe(): Float = this?.trim()?.toFloatOrNull() ?: 0f
     private fun String?.toIntSafe(): Int = this?.trim()?.toFloatOrNull()?.toInt() ?: 0

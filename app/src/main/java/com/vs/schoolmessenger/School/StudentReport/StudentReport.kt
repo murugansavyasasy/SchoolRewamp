@@ -51,6 +51,7 @@ import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.DailyCollection.FeeDiscount.FeeDiscount
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.StudentFeeDetails
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.StudentOneViewReport
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
 import com.vs.schoolmessenger.Utils.FileItem
@@ -163,10 +164,10 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
         binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
         setupGenderCaterotyType(filterGenderCaterotyType)
 
-//        binding.toolbarLayout.lblSchoolName.setOnClickListener {
-//            val intent = Intent(this, FeeDiscount::class.java)
-//            startActivity(intent)
-//        }
+        binding.toolbarLayout.lblSchoolName.setOnClickListener {
+            val intent = Intent(this, FeeDiscount::class.java)
+            startActivity(intent)
+        }
 
         isLoadAcademicYear(isAcademicYearList)
         isValidAcademicYear =
@@ -471,25 +472,31 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
 
     // Student card tap → Student One View report
     override fun onClickStudentFee(data: StudentReportData) {
-        //        val intent = Intent(this, StudentFeeDetails::class.java)
-//        intent.putExtra("student_id", data.id)
-//        intent.putExtra("acadamic_year_id", isAcademicYearId)
-//        intent.putExtra("student_name", data.name)
-//        intent.putExtra("student_class", data.class_name)
-//        intent.putExtra("student_section", data.section_name)
-//        startActivity(intent)
-
-        val intent = Intent(this, StudentOneViewReport::class.java)
-        intent.putExtra(StudentOneViewReport.EXTRA_STUDENT_ID, data.id)
-        intent.putExtra(StudentOneViewReport.EXTRA_ACADEMIC_YEAR_ID, isAcademicYearId)
-        intent.putExtra(StudentOneViewReport.EXTRA_STUDENT_NAME, data.name)
-        intent.putExtra(
-            StudentOneViewReport.EXTRA_CLASS_SECTION,
-            listOf(data.class_name, data.section_name)
-                .filter { !it.isNullOrBlank() }
-                .joinToString(" – ")
-        )
+                val intent = Intent(this, StudentFeeDetails::class.java)
+        intent.putExtra("student_id", data.id)
+        intent.putExtra("acadamic_year_id", isAcademicYearId)
+        intent.putExtra("student_name", data.name)
+        intent.putExtra("student_class", data.class_name)
+        intent.putExtra("student_section", data.section_name)
         startActivity(intent)
+
+//        val intent = Intent(this, StudentOneViewReport::class.java)
+//        intent.putExtra(StudentOneViewReport.EXTRA_STUDENT_ID, data.id)
+//        intent.putExtra(StudentOneViewReport.EXTRA_ACADEMIC_YEAR_ID, isAcademicYearId)
+//        intent.putExtra(StudentOneViewReport.EXTRA_STUDENT_NAME, data.name)
+//        intent.putExtra(
+//            StudentOneViewReport.EXTRA_CLASS_SECTION,
+//            listOf(data.class_name, data.section_name)
+//                .filter { !it.isNullOrBlank() }
+//                .joinToString(" – ")
+//        )
+//        // is_older_details / fee_category_id from get-student-report (this student, this year),
+//        // sent as received by the One View APIs that take them.
+//        OneViewOptionalParams(
+//            isOlderDetails = data.is_older_details?.trim()?.takeIf { it.isNotEmpty() },
+//            feeCategoryId = data.fee_category_id?.trim()?.takeIf { it.isNotEmpty() }
+//        ).putInto(intent)
+//        startActivity(intent)
     }
 
     private fun showBottomDialog() {

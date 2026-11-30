@@ -956,6 +956,51 @@
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustPan" />
         <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewProfile"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewAttendance"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewTransport"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewHostel"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewCertificates"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewWellbeing"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewExam"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewExamDetail"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".School.StudentReport.StudentOneViewReport.Reports.StudentOneViewFee"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
             android:name=".School.DailyCollection.FeeDiscount.FeeDiscount"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
