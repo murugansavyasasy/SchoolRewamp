@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/lib_bg_card"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvBookTile"
+            style="@style/LibBookTile"
+            tools:text="TY" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvBookName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_bold"
+                android:textColor="@color/lib_text"
+                android:textSize="17sp"
+                tools:text="tyry" />
+
+            <TextView
+                android:id="@+id/tvBookRef"
+                style="@style/LibMono"
+                android:layout_marginTop="2dp"
+                tools:text="4482-TY-AC-EN2" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            style="@style/LibPill"
+            android:layout_marginStart="8dp"
+            tools:text="Overdue" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@null"
+            android:src="@drawable/lib_ic_person"
+            app:tint="@color/lib_text_secondary" />
+
+        <TextView
+            android:id="@+id/tvBorrower"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/inter_bold"
+            android:maxLines="1"
+            android:textColor="@color/lib_text"
+            android:textSize="14sp"
+            tools:text="APSAR M" />
+
+        <TextView
+            android:id="@+id/tvBorrowerMeta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/inter_regular"
+            android:maxLines="1"
+            android:textColor="@color/lib_text_secondary"
+            android:textSize="14sp"
+            tools:text="Student · SS-348 · PrKG – A6" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/LibSoftBox"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/LibBoxLabel"
+                android:text="@string/lib_issued" />
+
+            <TextView
+                android:id="@+id/tvIssued"
+                style="@style/LibBoxValue"
+                tools:text="12 Jun 2026" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/LibBoxLabel"
+                android:text="@string/lib_due" />
+
+            <TextView
+                android:id="@+id/tvDue"
+                style="@style/LibBoxValue"
+                tools:text="11 Jul 2026" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/LibBoxLabel"
+                android:text="@string/lib_returned" />
+
+            <TextView
+                android:id="@+id/tvReturned"
+                style="@style/LibBoxValue"
+                tools:text="—" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvRenewed"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:drawablePadding="6dp"
+        android:fontFamily="@font/inter_regular"
+        android:gravity="center_vertical"
+        android:textColor="@color/lib_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone"
+        tools:text="Renewed on 12 Jul 2025"
+        tools:visibility="visible" />
+</LinearLayout>

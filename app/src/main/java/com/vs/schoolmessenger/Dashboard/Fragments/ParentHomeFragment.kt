@@ -74,9 +74,11 @@ import com.vs.schoolmessenger.Parent.PTM.PTM
 import com.vs.schoolmessenger.Parent.ParentClassTestExamAnalysis.ParentExamselection.ParentSelectExamActivity
 import com.vs.schoolmessenger.Parent.QuizExam.Quiz
 import com.vs.schoolmessenger.Parent.RaiseConcern.RaiseConcernActivity
+import com.vs.schoolmessenger.Parent.StudentLibrary.StudentLibrary
 import com.vs.schoolmessenger.Parent.Timetable.TimeTable
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Library.LibraryActivity
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FestivalPopup
 import com.vs.schoolmessenger.Utils.Constant.FrequentParentlyUsedMenuItems
@@ -206,13 +208,13 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
                     //Hardcode from here
                     //Added the hardcode data
-//                    originalMenuList.add(
-//                        MenuDetail(
-//                            id = Constant.M_RAISECONCERN,
-//                            name = "Raise Concern",
-//                            description = "Student exam review and marks"
-//                        )
-//                    )
+                    originalMenuList.add(
+                        MenuDetail(
+                            id = Constant.M_EXAMREVIEW,
+                            name = "Library",
+                            description = "The new library module"
+                        )
+                    )
 
 
                     filteredMenuList.clear()
@@ -753,6 +755,11 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
             Constant.M_RAISECONCERN -> Intent(
                 requireActivity(),
                 RaiseConcernActivity::class.java
+            )
+
+            Constant.M_EXAMREVIEW -> Intent(
+                requireActivity(),
+                StudentLibrary::class.java
             )
 
 

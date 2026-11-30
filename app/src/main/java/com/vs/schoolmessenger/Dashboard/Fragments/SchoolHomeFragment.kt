@@ -77,6 +77,7 @@ import com.vs.schoolmessenger.School.InteractionWithStudent.InteractionWithStude
 import com.vs.schoolmessenger.School.LSRW.LsrwMain
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveRequests
 import com.vs.schoolmessenger.School.LessonPlan.LessonPlanSummary.LessonPlan
+import com.vs.schoolmessenger.School.Library.LibraryActivity
 import com.vs.schoolmessenger.School.MarkYourAttendance.MarkYourAttendance
 import com.vs.schoolmessenger.School.MessageFromManagement.MessageFromManagement
 import com.vs.schoolmessenger.School.NoticeBoard.CreateNoticeBoard
@@ -247,13 +248,13 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                     //Hardcode from here
                     //Added the hardcode data
 
-//                                        originalMenuList.add(
-//                        MenuDetail(
-//                            id = Constant.M_RAISECONCERN,
-//                            name = "Raise Concern",
-//                            description = "Student exam review and marks"
-//                        )
-//                    )
+                                        originalMenuList.add(
+                        MenuDetail(
+                            id = Constant.M_EXAMREVIEW,
+                            name = "Library",
+                            description = "Library for staff"
+                        )
+                    )
 
                     //Hardcode till here
                     filteredMenuList.clear()
@@ -1068,6 +1069,19 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                         SchoolList::class.java
                     } else {
                         SchoolRaiseConcernActivity::class.java
+                    }
+                }
+            }
+
+            Constant.M_EXAMREVIEW-> {
+
+                if (userDetails!!.staff_role == Constant.isStaffRole) {
+                    LibraryActivity::class.java
+                } else {
+                    if (userDetails!!.staff_details.size > 1) {
+                        SchoolList::class.java
+                    } else {
+                        LibraryActivity::class.java
                     }
                 }
             }

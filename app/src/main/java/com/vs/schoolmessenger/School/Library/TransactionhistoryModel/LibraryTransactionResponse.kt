@@ -5,11 +5,11 @@ import com.google.gson.annotations.SerializedName
 data class LibraryTransactionResponse(
 
     @SerializedName("status")
-    val status: Boolean,
+    val status: Boolean = false,
 
     @SerializedName("message")
-    val message: String,
+    val message: String? = null,
 
     @SerializedName("data")
-    val data: List<LibraryTransactionData>
+    val data: List<LibraryTransactionData>? = null
 )

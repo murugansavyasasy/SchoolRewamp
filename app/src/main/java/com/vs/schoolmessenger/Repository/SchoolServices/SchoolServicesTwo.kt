@@ -1299,7 +1299,7 @@ class SchoolServicesTwo {
 
 
     fun gettransactionhistory(
-        isToken: String,date_filter_type: String, from_date: String, to_date: String ,activity: Activity) {
+        isToken: String,date_filter_type: String?, from_date: String?, to_date: String? ,activity: Activity) {
         RestClient.Companion.apiInterfaces.gettransactionhistory(isToken,date_filter_type,from_date,to_date)
             ?.enqueue(object : Callback<LibraryTransactionResponse?> {
                 override fun onResponse(
@@ -1358,8 +1358,8 @@ class SchoolServicesTwo {
 
 
     fun libpaymentdetails(
-        isToken: String,id: Int,receipt_id: Int,activity: Activity) {
-        RestClient.Companion.apiInterfaces.libpaymentdetails(isToken,id,receipt_id)
+        isToken: String,id: Int,activity: Activity) {
+        RestClient.Companion.apiInterfaces.libpaymentdetails(isToken,id)
             ?.enqueue(object : Callback<PaymentDetailsResponse?> {
                 override fun onResponse(
                     call: Call<PaymentDetailsResponse?>, response: Response<PaymentDetailsResponse?>
