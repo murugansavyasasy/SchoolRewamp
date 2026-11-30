@@ -89,8 +89,7 @@ class LibraryDashboard(
 
         // ---- header card ----
         binding.tvBooksOutCount.text = total.toString()
-        binding.tvBooksOutLabel.text =
-            res.getQuantityString(R.plurals.lib_books_count, total, total).substringAfter(' ')
+        binding.tvBooksOutLabel.text = res.getQuantityString(R.plurals.lib_books_word, total)
         binding.tvOnLoanLegend.text = activity.getString(R.string.lib_n_on_loan, onLoan)
         binding.tvOverdueLegend.text = activity.getString(R.string.lib_n_overdue, overdue)
         // overdue legend only when something is overdue (as in the design)

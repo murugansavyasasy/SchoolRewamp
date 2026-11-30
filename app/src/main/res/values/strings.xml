@@ -1809,6 +1809,11 @@
         <item quantity="one">%d book</item>
         <item quantity="other">%d books</item>
     </plurals>
+    <!-- just the word, used next to the big number on the Library home -->
+    <plurals name="lib_books_word">
+        <item quantity="one">book</item>
+        <item quantity="other">books</item>
+    </plurals>
     <plurals name="lib_students_count">
         <item quantity="one">%d student</item>
         <item quantity="other">%d students</item>
