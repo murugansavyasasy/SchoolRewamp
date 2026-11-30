@@ -1,18 +1,18 @@
 package com.vs.schoolmessenger.School.Library.Model
 
 data class BookDetail (
-    val book_name: String,
-    val book_id: String,
-    val book_ref: String,
-    val validity_date: String,
-    val issued_on: String,
-    val due_days: Int,
-    val category_name: String,
-    val author: String,
-    val publisher: String,
-    val shelf_number: String,
-    val edition: String,
-    val book_cost: String,
-    val classification: String,
-    val language_name: String
+    val book_name: String? = null,
+    val book_id: String? = null,
+    val book_ref: String? = null,
+    val validity_date: String? = null,   // dd-MM-yyyy
+    val issued_on: String? = null,       // dd-MM-yyyy
+    val due_days: Int? = null,
+    val category_name: String? = null,
+    val author: String? = null,
+    val publisher: String? = null,
+    val shelf_number: String? = null,
+    val edition: String? = null,
+    val book_cost: String? = null,
+    val classification: String? = null,
+    val language_name: String? = null
 )

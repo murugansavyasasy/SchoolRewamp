@@ -2610,8 +2610,8 @@ class App(application: Application) : AndroidViewModel(application) {
     fun getissuedbookstaff(
         isToken: String, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
+        val reporting_url = SharedPreference.getReportingUrl(activity)
+        RestClient.changeApiBaseUrl(reporting_url!!)
         apiSchoolRepositoriesTwo.getissuedbookstaff(isToken, activity)
     }
 
@@ -2619,31 +2619,31 @@ class App(application: Application) : AndroidViewModel(application) {
     fun getissuedbookstudents(
         isToken: String, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
+        val reporting_url = SharedPreference.getReportingUrl(activity)
+        RestClient.changeApiBaseUrl(reporting_url!!)
         apiSchoolRepositoriesTwo.getissuedbookstudents(isToken, activity)
     }
     fun gettransactionhistory(
-        isToken: String,date_filter_type: String, from_date: String, to_date: String, activity: Activity
+        isToken: String,date_filter_type: String?, from_date: String?, to_date: String?, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
+        val reporting_url = SharedPreference.getReportingUrl(activity)
+        RestClient.changeApiBaseUrl(reporting_url!!)
         apiSchoolRepositoriesTwo.gettransactionhistory(isToken,date_filter_type,from_date,to_date, activity)
     }
     fun getfineamountreport(
         isToken: String,country_id: String, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
+        val reporting_url = SharedPreference.getReportingUrl(activity)
+        RestClient.changeApiBaseUrl(reporting_url!!)
         apiSchoolRepositoriesTwo.getfineamountreport(isToken,country_id, activity)
     }
 
     fun libpaymentdetails(
-        isToken: String,id : Int,receipt_id : Int, activity: Activity
+        isToken: String,id : Int, activity: Activity
     ) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
-        apiSchoolRepositoriesTwo.libpaymentdetails(isToken,id, receipt_id,activity)
+        val reporting_url = SharedPreference.getReportingUrl(activity)
+        RestClient.changeApiBaseUrl(reporting_url!!)
+        apiSchoolRepositoriesTwo.libpaymentdetails(isToken,id,activity)
     }
 
     // Student One View Report — all One View APIs are on the base URL.

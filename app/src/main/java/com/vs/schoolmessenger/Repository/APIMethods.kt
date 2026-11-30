@@ -284,9 +284,9 @@ object APIMethods {
 
     const val get_issued_book_staff = "lms/api/library/issued-book-list-staff"
     const val get_issued_book_students = "lms/api/library/issued-book-list-students"
-    const val get_transaction_history = "lms/api/library/booktransactionhistory"
+    const val get_transaction_history = "lms/api/library/book-reports/transaction-history"
     const val get_fineamount_report = "lms/api/library/book-reports/fine-amount-report"
-    const val lib_payment_details = "lms/api/library-payment-details"
+    const val lib_payment_details = "lms/api/library/library-payment-details"
 
     // Student One View Report
     const val one_view_profile = "admin/api/student-one-view-report/profile"

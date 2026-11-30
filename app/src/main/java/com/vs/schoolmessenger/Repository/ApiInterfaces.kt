@@ -1783,9 +1783,10 @@ interface ApiInterfaces {
     @GET(APIMethods.get_transaction_history)
     fun gettransactionhistory(
         @Header(APIKeyNames.Authorization) token: String,
-        @Query("date_filter_type") date_filter_type: String,
-        @Query("from_date") from_date: String,
-        @Query("to_date") to_date: String,
+        // all optional (Swagger): null values are not sent
+        @Query("date_filter_type") date_filter_type: String? = null,   // "created" | "issue"
+        @Query("from_date") from_date: String? = null,                 // dd/MM/yyyy
+        @Query("to_date") to_date: String? = null,                     // dd/MM/yyyy
     ): Call<LibraryTransactionResponse?>
 
 
@@ -1798,8 +1799,7 @@ interface ApiInterfaces {
     @GET(APIMethods.lib_payment_details)
     fun libpaymentdetails(
         @Header(APIKeyNames.Authorization) token: String,
-        @Query("id") id : Int,
-        @Query("receipt_id") receipt_id : Int,
+        @Query("id") id : Int,          // closure_id
     ): Call<PaymentDetailsResponse?>
 
     // Student One View Report

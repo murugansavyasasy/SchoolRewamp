@@ -1006,6 +1006,41 @@
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize" />
 
+
+        <activity
+            android:name=".School.Library.LibraryActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Parent.StudentLibrary.StudentLibrary"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".School.Library.IssuedBooksActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".School.Library.BorrowerActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".School.Library.TransactionHistoryActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".School.Library.TransactionDetailActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".School.Library.FineReportActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>
