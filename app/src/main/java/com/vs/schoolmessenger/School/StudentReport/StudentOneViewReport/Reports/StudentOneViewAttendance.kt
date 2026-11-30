@@ -21,7 +21,7 @@ import com.vs.schoolmessenger.databinding.StudentOneViewAttendanceBinding
 import java.math.BigDecimal
 
 /**
- * Student One View → Attendance. Two APIs (base URL, access token, required params only):
+ * Student One View → Attendance. Two APIs (reporting URL, access token, required params only):
  *  - attendance-percentage → term chips ("All terms" + each term in its terms list),
  *                            hero card (overall or picked term) + "By term" card
  *  - leave-requests        → stats + leave cards

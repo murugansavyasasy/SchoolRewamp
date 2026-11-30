@@ -31,7 +31,7 @@ import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewFeeBinding
 
 /**
- * Student One View → Fee (base URL, access token, country_id on every call).
+ * Student One View → Fee (reporting URL, access token, country_id on every call).
  *  - Fee details tab: fee-details (totals, fee breakdown with payments) and discounts
  *  - Payments tab: receipts (fee_category chips: All / 1 school / 2 transport / 3 hostel) and
  *    online-payments

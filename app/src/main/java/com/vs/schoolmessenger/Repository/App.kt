@@ -2582,7 +2582,7 @@ class App(application: Application) : AndroidViewModel(application) {
     fun isFeeDiscount(
         isToken: String, academic_year_id : String, country_id  : String?, class_id:String?, type:String?, section_id: String?,discount_type_id: String?,from_date: String?,to_date: String?, activity: Activity
     ) {
-        val reporting_url = SharedPreference.getBaseUrl(activity)
+        val reporting_url = SharedPreference.getReportingUrl(activity)
         Log.d("reporting_url",reporting_url.toString())
         RestClient.changeApiBaseUrl(reporting_url!!)
         apiSchoolRepositoriesTwo.FeeDiscountDetails(isToken,academic_year_id,country_id,class_id,type,section_id,discount_type_id,from_date,to_date,activity)
@@ -2591,7 +2591,7 @@ class App(application: Application) : AndroidViewModel(application) {
     fun isDiscountType(
         isToken: String, type : String, activity: Activity
     ) {
-        val reporting_url = SharedPreference.getBaseUrl(activity)
+        val reporting_url = SharedPreference.getReportingUrl (activity)
         Log.d("reporting_url",reporting_url.toString())
         RestClient.changeApiBaseUrl(reporting_url!!)
         apiSchoolRepositoriesTwo.DiscountType(isToken,type,activity)
@@ -2646,31 +2646,31 @@ class App(application: Application) : AndroidViewModel(application) {
         apiSchoolRepositoriesTwo.libpaymentdetails(isToken,id,activity)
     }
 
-    // Student One View Report — all One View APIs are on the base URL.
+    // Student One View Report — all One View APIs are on the reporting URL.
     // isOlderDetails / feeCategoryId are optional: null = not sent (see OneViewOptionalParams).
-    private fun useOneViewBaseUrl(activity: Activity) {
-        val base_url = SharedPreference.getBaseUrl(activity)
-        RestClient.changeApiBaseUrl(base_url!!)
+    private fun useOneViewReportingUrl(activity: Activity) {
+        val reporting_url = SharedPreference.getReportingUrl(activity)
+        RestClient.changeApiBaseUrl(reporting_url!!)
     }
 
     fun getOneViewProfile(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewProfile(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     fun getOneViewAttendanceWellbeing(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewAttendanceWellbeing(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     fun getOneViewCertificateExam(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewCertificateExam(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
@@ -2678,7 +2678,7 @@ class App(application: Application) : AndroidViewModel(application) {
         isToken: String, studentId: Int, academicYearId: Int,
         countryId: Int, feeCategoryId: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewFeeSummary(
             isToken, studentId, academicYearId, countryId, feeCategoryId, activity
         )
@@ -2688,14 +2688,14 @@ class App(application: Application) : AndroidViewModel(application) {
     fun getOneViewLeaveRequests(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewLeaveRequests(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     fun getOneViewAttendancePercentage(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewAttendancePercentage(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
@@ -2704,7 +2704,7 @@ class App(application: Application) : AndroidViewModel(application) {
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, countryId: Int,
         activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewTransport(isToken, studentId, academicYearId, isOlderDetails, countryId, activity)
     }
 
@@ -2713,7 +2713,7 @@ class App(application: Application) : AndroidViewModel(application) {
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, countryId: Int,
         activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewHostel(isToken, studentId, academicYearId, isOlderDetails, countryId, activity)
     }
 
@@ -2721,7 +2721,7 @@ class App(application: Application) : AndroidViewModel(application) {
     fun getOneViewCertificates(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewCertificates(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
@@ -2729,20 +2729,20 @@ class App(application: Application) : AndroidViewModel(application) {
     fun getOneViewAccomplishments(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewAccomplishments(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     fun getOneViewIncidents(
         isToken: String, studentId: Int, academicYearId: Int, isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewIncidents(isToken, studentId, academicYearId, isOlderDetails, activity)
     }
 
     // One View → Exam screens
     fun getOneViewExamAnalytics(isToken: String, studentId: Int, academicYearId: Int, activity: Activity) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewExamAnalytics(isToken, studentId, academicYearId, activity)
     }
 
@@ -2751,7 +2751,7 @@ class App(application: Application) : AndroidViewModel(application) {
         isToken: String, studentId: Int, academicYearId: Int, countryId: Int,
         feeCategoryId: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewFeeDetails(
             isToken, studentId, academicYearId, countryId, feeCategoryId, activity
         )
@@ -2761,7 +2761,7 @@ class App(application: Application) : AndroidViewModel(application) {
         isToken: String, studentId: Int, academicYearId: Int, countryId: Int, feeCategory: String?,
         isOlderDetails: String?, activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewReceipts(
             isToken, studentId, academicYearId, countryId, feeCategory, isOlderDetails, activity
         )
@@ -2771,7 +2771,7 @@ class App(application: Application) : AndroidViewModel(application) {
         isToken: String, studentId: Int, academicYearId: Int, countryId: Int, isOlderDetails: String?,
         activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewOnlinePayments(isToken, studentId, academicYearId, countryId, isOlderDetails, activity)
     }
 
@@ -2779,7 +2779,7 @@ class App(application: Application) : AndroidViewModel(application) {
         isToken: String, studentId: Int, academicYearId: Int, countryId: Int, isOlderDetails: String?,
         activity: Activity
     ) {
-        useOneViewBaseUrl(activity)
+        useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewDiscounts(isToken, studentId, academicYearId, countryId, isOlderDetails, activity)
     }
 }
