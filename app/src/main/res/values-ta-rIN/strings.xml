@@ -1931,4 +1931,25 @@
         <item quantity="one">%d முடிவைக் காட்டு</item>
         <item quantity="other">%d முடிவுகளைக் காட்டு</item>
     </plurals>
+    <!-- Student One View Report: Fee details (summary B timeline) -->
+    <string name="one_view_fee_still_due">%1$s நிலுவையில் உள்ளது</string>
+    <string name="one_view_fee_fully_paid">முழுவதும் செலுத்தப்பட்டது</string>
+    <string name="one_view_fee_collected">காலப்போக்கில் வசூல்</string>
+    <string name="one_view_fee_payable">செலுத்த வேண்டியது %1$s</string>
+    <string name="one_view_fee_due">%1$s நிலுவை</string>
+    <string name="one_view_fee_collected_note">%1$s · சமீபத்தியது %2$s, %3$s அன்று</string>
+    <string name="one_view_fee_no_payments_yet">இன்னும் கட்டணம் செலுத்தப்படவில்லை.</string>
+    <string name="one_view_fee_position">%2$s இல் %1$s</string>
+    <string name="one_view_fee_one_fee">1 கட்டணம்</string>
+    <string name="one_view_fee_of">%1$s இல்</string>
+    <string name="one_view_fee_nothing_pending">நிலுவை எதுவும் இல்லை</string>
+    <string name="one_view_fee_cleared">செலுத்தியது &amp; தள்ளுபடி · %1$s%%</string>
+    <string name="one_view_fee_left">நிலுவை · %1$s%%</string>
+    <string name="one_view_fee_payment_history">கட்டண வரலாறு</string>
+    <string name="one_view_fee_carried_over">கடந்த ஆண்டிலிருந்து கொண்டுவரப்பட்டது</string>
+    <string name="one_view_fee_n_carried">%1$s கொண்டுவரப்பட்டது</string>
+    <string name="one_view_fee_n_fees">%1$s கட்டணங்கள்</string>
+    <string name="one_view_fee_not_paid_yet">இன்னும் செலுத்தப்படவில்லை</string>
+    <string name="one_view_fee_no_payments">இன்னும் கட்டணம் இல்லை</string>
+    <string name="one_view_fee_show_fewer">குறைவான கட்டணங்களைக் காட்டு</string>
 </resources>

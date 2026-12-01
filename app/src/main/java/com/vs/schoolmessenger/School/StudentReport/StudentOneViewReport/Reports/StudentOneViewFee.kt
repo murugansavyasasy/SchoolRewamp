@@ -16,19 +16,31 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.On
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewEmptyState
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.Fee.OneViewDiscountAdapter
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.Fee.OneViewFeeBreakdownAdapter
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.Fee.OneViewOnlinePaymentAdapter
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.Fee.OneViewReceiptAdapter
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewDiscountsData
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewFeeDetailsData
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewOnlinePayment
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewReceiptItem
-import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewFeeBar
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewMoneySum
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewFeeBinding
+import android.content.res.ColorStateList
+import android.view.LayoutInflater
+import android.widget.LinearLayout
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.Fee.OneViewFeeCardBinder
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Chart.OneViewCollectedChartView
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewFeeItem
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewFeePaidDetail
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewFeeFormat
+import com.vs.schoolmessenger.databinding.ItemOneViewFeeCardBinding
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 /**
  * Student One View → Fee (reporting URL, access token, country_id on every call).
@@ -38,8 +50,10 @@ import com.vs.schoolmessenger.databinding.StudentOneViewFeeBinding
  * Each tab's 2 APIs are called only the first time that tab is opened; re-tapping a tab or
  * switching back to an already-loaded tab makes no call.
  *
- * NO money is calculated on the device — every amount is shown exactly as the API formats it
- * for the country (₹, $, KD ...). The totals bar uses paid_percentage from the API.
+ * Fee details tab follows the "summary B timeline" design: summary card with a collected-over-
+ * time chart, swipeable fee cards, discounts with their share. Amounts are always shown exactly
+ * as the API formats them (₹, $, KD ...); derived values (chart, %, totals) use exact BigDecimal
+ * maths via OneViewMoneySum and are hidden when the amounts cannot be read safely.
  */
 class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
 
@@ -111,7 +125,6 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
             onBackPressedDispatcher.onBackPressed()
         }
 
-        binding.rcyFeeBreakdown.layoutManager = LinearLayoutManager(this)
         binding.rcyDiscounts.layoutManager = LinearLayoutManager(this)
         binding.rcyReceipts.layoutManager = LinearLayoutManager(this)
         binding.rcyOnlinePayments.layoutManager = LinearLayoutManager(this)
@@ -257,48 +270,202 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
 
     // ---------------------------------------------------------------- fee details tab
 
+    // Design: "Fee details · summary B timeline".
     private fun bindFeeDetails(data: OneViewFeeDetailsData?) {
         if (data == null) {
             binding.cardFeeTotals.visibility = View.GONE
-            binding.lblBreakdownHeader.visibility = View.GONE
-            binding.rcyFeeBreakdown.visibility = View.GONE
+            binding.lytBreakdownHeader.visibility = View.GONE
+            binding.scrollFeeCards.visibility = View.GONE
+            binding.lytFeeDots.visibility = View.GONE
             OneViewEmptyState.show(binding.emptyFees, R.drawable.ic_one_view_fee,
                 getString(R.string.one_view_fee_breakdown), getString(R.string.one_view_fee_no_fees))
             return
         }
+        bindSummary(data)
+        bindFeeCards(data.fees.orEmpty())
+    }
+
+    // ---- summary card: total · still due / fully paid · % paid · collected over time · tiles
+
+    private fun bindSummary(data: OneViewFeeDetailsData) {
         binding.cardFeeTotals.visibility = View.VISIBLE
         binding.lblFeeTotal.text = data.total_fee_amount.orDash()
         binding.lblTotalPaid.text = data.total_paid_amount.orDash()
         binding.lblTotalPending.text = data.total_pending_amount.orDash()
         binding.lblTotalDiscount.text = data.total_discount_amount.orDash()
 
-        // Blue / orange / green bar + "Discount · x%": each amount ÷ total, exact (OneViewFeeBar).
-        // Hidden if the amounts cannot be read safely or the total is 0.
-        val split = OneViewFeeBar.split(
-            data.total_fee_amount, data.total_paid_amount, data.total_pending_amount, data.total_discount_amount
-        )
-        OneViewFeeBar.bind(
-            binding.lytFeePaidBar, binding.segTotalPaid, binding.segTotalPending, binding.segTotalDiscount,
-            split, showLabels = true
-        )
-        binding.lblTotalDiscountLabel.text = if (split != null && split.discount.signum() > 0) {
-            getString(R.string.one_view_discount_percent, OneViewMoneySum.percentLabel(split.discount))
-        } else {
-            getString(R.string.one_view_discount)
-        }
+        // "₹10,500.00 still due" (pending as sent) or "Fully paid" when pending is 0
+        val pendingText = data.total_pending_amount?.trim().orEmpty()
+        val hasPendingText = pendingText.isNotEmpty()
+        val fullyPaid = hasPendingText && OneViewFeeFormat.isZeroAmount(pendingText)
+        binding.lblFeeDue.visibility = if (hasPendingText && !fullyPaid) View.VISIBLE else View.GONE
+        binding.lblFeeDue.text = getString(R.string.one_view_fee_still_due, pendingText)
+        binding.lblFeeFullyPaid.visibility = if (fullyPaid) View.VISIBLE else View.GONE
 
-        // "66.67% paid" pill: paid_percentage from the API; calculated share only if it is missing.
+        // Collected-over-time chart. Every amount (totals + each payment) is read together so they
+        // share one currency format; if that is not possible the chart is hidden.
+        val payments = data.fees.orEmpty().flatMap { it.paid_details.orEmpty() }
+        val money = OneViewMoneySum.money(
+            listOf(data.total_fee_amount, data.total_paid_amount, data.total_pending_amount, data.total_discount_amount) +
+                    payments.map { it.paid_amount }
+        )
+        // Shown only when there is at least one payment (design: no chart for "0% paid")
+        val chart = if (payments.isEmpty()) null else money?.let { buildCollectedChart(it, payments) }
+        binding.lytCollected.visibility = if (chart == null) View.GONE else View.VISIBLE
+        binding.chartCollected.setData(chart?.first)
+        binding.lblCollectedNote.text = chart?.second.orEmpty()
+
+        // "71.43% paid": paid_percentage from the API; calculated share only if it is missing
         val paidPct = data.paid_percentage?.trim()?.takeIf { it.isNotEmpty() }
-            ?: split?.let { OneViewMoneySum.percentLabel(it.paid) }
+            ?: money?.values?.let { v ->
+                if (v[0].signum() > 0) OneViewMoneySum.percentLabel(OneViewMoneySum.percent(v[1], v[0])) else null
+            }
         binding.lblFeePaidPercent.visibility = if (paidPct == null) View.GONE else View.VISIBLE
         binding.lblFeePaidPercent.text = paidPct?.let { getString(R.string.one_view_fee_paid_pct, it) }.orEmpty()
+    }
 
-        val fees = data.fees.orEmpty()
-        binding.lblBreakdownHeader.visibility = View.VISIBLE
-        binding.rcyFeeBreakdown.adapter = OneViewFeeBreakdownAdapter(fees)
-        binding.rcyFeeBreakdown.visibility = if (fees.isEmpty()) View.GONE else View.VISIBLE
-        OneViewEmptyState.toggle(binding.emptyFees, fees.isEmpty(), R.drawable.ic_one_view_fee,
+    /**
+     * Chart data + caption. values: [total, paid, pending, discount, payment 1, payment 2 …].
+     * Payable = total − discount. Money collected steps up on each payment date (paid_details),
+     * from the first payment's month to the current month.
+     */
+    private fun buildCollectedChart(
+        money: OneViewMoneySum.Money, payments: List<OneViewFeePaidDetail>
+    ): Pair<OneViewCollectedChartView.Data, String>? {
+        val v = money.values
+        val total = v[0]
+        if (total.signum() <= 0) return null
+        val paidTotal = v[1]
+        val pending = v[2]
+        val payable = total.subtract(v[3]).max(BigDecimal.ZERO)
+
+        // Dated payments, oldest first
+        val dated = payments.mapIndexedNotNull { i, p ->
+            OneViewFeeCardBinder.parseDate(p.paid_date)?.let { it to v[4 + i] }
+        }.sortedBy { it.first.timeInMillis }
+
+        val today = Calendar.getInstance()
+        val first = dated.firstOrNull()?.first ?: today
+        val last = dated.lastOrNull()?.first?.takeIf { it.after(today) } ?: today
+        fun monthIndex(c: Calendar) = (c.get(Calendar.YEAR) - first.get(Calendar.YEAR)) * 12 +
+                (c.get(Calendar.MONTH) - first.get(Calendar.MONTH))
+        val monthsCount = maxOf(1, monthIndex(last) + 1)
+        val monthFormat = SimpleDateFormat("MMM", Locale.getDefault())
+        val monthLabels = (0 until monthsCount).map { i ->
+            val c = (first.clone() as Calendar).apply { set(Calendar.DAY_OF_MONTH, 1); add(Calendar.MONTH, i) }
+            monthFormat.format(c.time)
+        }
+
+        var cumulative = BigDecimal.ZERO
+        val points = dated.map { (date, value) ->
+            cumulative = cumulative.add(value)
+            OneViewCollectedChartView.Point(
+                monthPos = monthIndex(date) + (date.get(Calendar.DAY_OF_MONTH) - 1) / 30f,
+                cumulative = cumulative.toFloat()
+            )
+        }
+
+        val ticks = listOf(
+            BigDecimal.ZERO,
+            total.divide(BigDecimal(3), 2, RoundingMode.HALF_UP),
+            total.multiply(BigDecimal(2)).divide(BigDecimal(3), 2, RoundingMode.HALF_UP),
+            total
+        ).map { money.formatCompact(it) }
+
+        val data = OneViewCollectedChartView.Data(
+            total = total.toFloat(),
+            payable = payable.toFloat(),
+            collected = paidTotal.toFloat(),
+            points = points,
+            monthLabels = monthLabels,
+            tickLabels = ticks,
+            payableLabel = getString(R.string.one_view_fee_payable, money.formatWhole(payable)),
+            gapLabel = if (pending.signum() > 0) getString(R.string.one_view_fee_due, money.formatWhole(pending))
+            else getString(R.string.one_view_fee_fully_paid)
+        )
+
+        // Caption: "4 payments · latest ₹6,000 on 15 Oct 2026" (one line instead of a label per dot)
+        val latest = dated.lastOrNull()
+        val note = if (latest == null) {
+            getString(R.string.one_view_fee_no_payments_yet)
+        } else {
+            val count = if (dated.size == 1) getString(R.string.one_view_fee_one_payment)
+            else getString(R.string.one_view_fee_n_payments, dated.size.toString())
+            getString(
+                R.string.one_view_fee_collected_note, count, money.formatWhole(latest.second),
+                SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(latest.first.time)
+            )
+        }
+        return data to note
+    }
+
+    // ---- fee breakdown carousel
+
+    private fun bindFeeCards(fees: List<OneViewFeeItem>) {
+        val container = binding.lytFeeCards
+        container.removeAllViews()
+        val hasFees = fees.isNotEmpty()
+        binding.lytBreakdownHeader.visibility = View.VISIBLE
+        binding.scrollFeeCards.visibility = if (hasFees) View.VISIBLE else View.GONE
+        OneViewEmptyState.toggle(binding.emptyFees, !hasFees, R.drawable.ic_one_view_fee,
             getString(R.string.one_view_fee_breakdown), getString(R.string.one_view_fee_no_fees))
+
+        // 2+ fees → cards (screen − 72dp) wide so the next one peeks in; 1 fee → full width
+        val density = resources.displayMetrics.density
+        val screen = resources.displayMetrics.widthPixels
+        val many = fees.size > 1
+        val gap = (12 * density).toInt()
+        val cardWidth = if (many) screen - (72 * density).toInt() else screen - (32 * density).toInt()
+
+        val inflater = LayoutInflater.from(this)
+        val collapseActions = mutableListOf<() -> Unit>()
+        fees.forEachIndexed { i, fee ->
+            val card = ItemOneViewFeeCardBinding.inflate(inflater, container, false)
+            collapseActions += OneViewFeeCardBinder.bind(card, fee)
+            card.root.layoutParams = LinearLayout.LayoutParams(cardWidth, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                marginEnd = if (i < fees.lastIndex) gap else 0
+            }
+            container.addView(card.root)
+        }
+
+        binding.scrollFeeCards.step = cardWidth + gap
+        binding.scrollFeeCards.count = fees.size
+        // Swiping to another fee closes every opened Payment history
+        binding.scrollFeeCards.onPageChanged = { index ->
+            collapseActions.forEach { it() }
+            showFeePosition(index, fees.size)
+        }
+        showFeePosition(0, fees.size)
+        binding.scrollFeeCards.reset()
+    }
+
+    /** "1 of 3" + dots (2+ fees); "1 fee" for a single fee. */
+    private fun showFeePosition(index: Int, count: Int) {
+        binding.lblFeePosition.visibility = if (count == 0) View.GONE else View.VISIBLE
+        binding.lblFeePosition.text = if (count > 1)
+            getString(R.string.one_view_fee_position, (index + 1).toString(), count.toString())
+        else getString(R.string.one_view_fee_one_fee)
+
+        val dots = binding.lytFeeDots
+        dots.visibility = if (count > 1) View.VISIBLE else View.GONE
+        if (count <= 1) return
+        if (dots.childCount != count) {
+            dots.removeAllViews()
+            repeat(count) {
+                dots.addView(View(this).apply { setBackgroundResource(R.drawable.bg_one_view_pager_dot) })
+            }
+        }
+        val density = resources.displayMetrics.density
+        for (i in 0 until count) {
+            val dot = dots.getChildAt(i)
+            val active = i == index
+            dot.layoutParams = LinearLayout.LayoutParams(
+                ((if (active) 18 else 6) * density).toInt(), (6 * density).toInt()
+            ).apply { marginStart = (3 * density).toInt(); marginEnd = (3 * density).toInt() }
+            dot.backgroundTintList = ColorStateList.valueOf(
+                ContextCompat.getColor(this, if (active) R.color.PrimaryColor else R.color.one_view_switch_off)
+            )
+        }
     }
 
     private fun bindDiscounts(data: OneViewDiscountsData?) {

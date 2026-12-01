@@ -415,6 +415,8 @@
     <color name="one_view_discount_text">#00785F</color>
     <color name="one_view_empty_icon_bg">#EEF0FD</color>
     <color name="one_view_empty_icon">#4A5BD4</color>
+    <color name="one_view_pending_light">#FCD9C4</color>
+    <color name="one_view_step_line">#DDE2E9</color>
 
     <!-- ===== Library module ===== -->
     <!-- Library module -->

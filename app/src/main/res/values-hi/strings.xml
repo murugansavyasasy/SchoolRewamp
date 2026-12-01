@@ -1931,4 +1931,25 @@
         <item quantity="one">%d परिणाम दिखाएँ</item>
         <item quantity="other">%d परिणाम दिखाएँ</item>
     </plurals>
+    <!-- Student One View Report: Fee details (summary B timeline) -->
+    <string name="one_view_fee_still_due">%1$s बकाया</string>
+    <string name="one_view_fee_fully_paid">पूरा भुगतान</string>
+    <string name="one_view_fee_collected">समय के साथ संग्रह</string>
+    <string name="one_view_fee_payable">देय %1$s</string>
+    <string name="one_view_fee_due">%1$s बकाया</string>
+    <string name="one_view_fee_collected_note">%1$s · नवीनतम %2$s, %3$s को</string>
+    <string name="one_view_fee_no_payments_yet">अभी तक कोई भुगतान नहीं।</string>
+    <string name="one_view_fee_position">%2$s में से %1$s</string>
+    <string name="one_view_fee_one_fee">1 शुल्क</string>
+    <string name="one_view_fee_of">%1$s में से</string>
+    <string name="one_view_fee_nothing_pending">कुछ भी बकाया नहीं</string>
+    <string name="one_view_fee_cleared">भुगतान और छूट · %1$s%%</string>
+    <string name="one_view_fee_left">बकाया · %1$s%%</string>
+    <string name="one_view_fee_payment_history">भुगतान इतिहास</string>
+    <string name="one_view_fee_carried_over">पिछले वर्ष से आगे लाया गया</string>
+    <string name="one_view_fee_n_carried">%1$s आगे लाया गया</string>
+    <string name="one_view_fee_n_fees">%1$s शुल्क</string>
+    <string name="one_view_fee_not_paid_yet">अभी तक भुगतान नहीं</string>
+    <string name="one_view_fee_no_payments">अभी तक कोई भुगतान नहीं</string>
+    <string name="one_view_fee_show_fewer">कम भुगतान दिखाएँ</string>
 </resources>

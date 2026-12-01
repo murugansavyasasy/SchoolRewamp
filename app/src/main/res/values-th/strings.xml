@@ -1923,4 +1923,25 @@
     <plurals name="lib_show_results">
         <item quantity="other">แสดง %d รายการ</item>
     </plurals>
+    <!-- Student One View Report: Fee details (summary B timeline) -->
+    <string name="one_view_fee_still_due">ค้างชำระ %1$s</string>
+    <string name="one_view_fee_fully_paid">ชำระครบแล้ว</string>
+    <string name="one_view_fee_collected">ยอดเก็บตามช่วงเวลา</string>
+    <string name="one_view_fee_payable">ต้องชำระ %1$s</string>
+    <string name="one_view_fee_due">ค้าง %1$s</string>
+    <string name="one_view_fee_collected_note">%1$s · ล่าสุด %2$s เมื่อ %3$s</string>
+    <string name="one_view_fee_no_payments_yet">ยังไม่มีการชำระเงิน</string>
+    <string name="one_view_fee_position">%1$s จาก %2$s</string>
+    <string name="one_view_fee_one_fee">1 รายการ</string>
+    <string name="one_view_fee_of">จาก %1$s</string>
+    <string name="one_view_fee_nothing_pending">ไม่มียอดค้าง</string>
+    <string name="one_view_fee_cleared">ชำระและส่วนลด · %1$s%%</string>
+    <string name="one_view_fee_left">ค้างชำระ · %1$s%%</string>
+    <string name="one_view_fee_payment_history">ประวัติการชำระเงิน</string>
+    <string name="one_view_fee_carried_over">ยกมาจากปีที่แล้ว</string>
+    <string name="one_view_fee_n_carried">ยกมา %1$s</string>
+    <string name="one_view_fee_n_fees">%1$s รายการ</string>
+    <string name="one_view_fee_not_paid_yet">ยังไม่ได้ชำระ</string>
+    <string name="one_view_fee_no_payments">ยังไม่มีการชำระเงิน</string>
+    <string name="one_view_fee_show_fewer">แสดงการชำระน้อยลง</string>
 </resources>

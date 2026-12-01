@@ -1963,4 +1963,25 @@
         <item quantity="many">عرض %d نتيجة</item>
         <item quantity="other">عرض %d نتيجة</item>
     </plurals>
+    <!-- Student One View Report: Fee details (summary B timeline) -->
+    <string name="one_view_fee_still_due">%1$s مستحق</string>
+    <string name="one_view_fee_fully_paid">مدفوع بالكامل</string>
+    <string name="one_view_fee_collected">المحصّل بمرور الوقت</string>
+    <string name="one_view_fee_payable">المستحق الدفع %1$s</string>
+    <string name="one_view_fee_due">%1$s مستحق</string>
+    <string name="one_view_fee_collected_note">%1$s · الأخيرة %2$s في %3$s</string>
+    <string name="one_view_fee_no_payments_yet">لا توجد مدفوعات بعد.</string>
+    <string name="one_view_fee_position">%1$s من %2$s</string>
+    <string name="one_view_fee_one_fee">رسم واحد</string>
+    <string name="one_view_fee_of">من %1$s</string>
+    <string name="one_view_fee_nothing_pending">لا شيء معلق</string>
+    <string name="one_view_fee_cleared">مدفوع وخصم · %1$s%%</string>
+    <string name="one_view_fee_left">معلق · %1$s%%</string>
+    <string name="one_view_fee_payment_history">سجل المدفوعات</string>
+    <string name="one_view_fee_carried_over">مُرحّل من العام الماضي</string>
+    <string name="one_view_fee_n_carried">%1$s مُرحّل</string>
+    <string name="one_view_fee_n_fees">%1$s رسوم</string>
+    <string name="one_view_fee_not_paid_yet">لم يُدفع بعد</string>
+    <string name="one_view_fee_no_payments">لا توجد مدفوعات بعد</string>
+    <string name="one_view_fee_show_fewer">عرض مدفوعات أقل</string>
 </resources>

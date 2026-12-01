@@ -97,4 +97,27 @@ class OneViewMoneySumTest {
         assertEquals("12.5", OneViewMoneySum.percentLabel(java.math.BigDecimal("12.50")))
         assertEquals("0", OneViewMoneySum.percentLabel(java.math.BigDecimal("0.00")))
     }
+
+    // ---- chart labels in the API's currency style (Fee details summary)
+
+    @Test fun moneyFormatsLikeTheApi() {
+        val m = OneViewMoneySum.money(listOf("₹42,000.00", "₹30,000.00", "₹10,500.00", "₹1,500.00"))!!
+        assertEquals("₹40,500", m.formatWhole(java.math.BigDecimal("40500")))      // Payable ₹40,500
+        assertEquals("₹10,500", m.formatWhole(java.math.BigDecimal("10500.00")))   // ₹10,500 due
+        assertEquals("₹1,05,000.00", m.format(java.math.BigDecimal("105000")))
+        assertEquals("₹0", m.formatCompact(java.math.BigDecimal.ZERO))
+        assertEquals("₹14K", m.formatCompact(java.math.BigDecimal("14000")))
+        assertEquals("₹28K", m.formatCompact(java.math.BigDecimal("28000")))
+        assertEquals("₹42K", m.formatCompact(java.math.BigDecimal("42000")))
+        assertEquals("₹10.5K", m.formatCompact(java.math.BigDecimal("10500")))
+        assertEquals("₹500", m.formatCompact(java.math.BigDecimal("500")))
+    }
+
+    @Test fun moneyFormatsOtherCurrencies() {
+        val kd = OneViewMoneySum.money(listOf("KD 1.500", "KD 2.250"))!!
+        assertEquals("KD 3.750", kd.format(java.math.BigDecimal("3.75")))
+        assertEquals("KD 4", kd.formatWhole(java.math.BigDecimal("3.75")))
+        val eur = OneViewMoneySum.money(listOf("1.234,56 €"))!!
+        assertEquals("1,2K €", eur.formatCompact(java.math.BigDecimal("1234.56")))
+    }
 }
