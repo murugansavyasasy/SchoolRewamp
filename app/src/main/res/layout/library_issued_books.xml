@@ -8,6 +8,8 @@
     android:orientation="vertical">
 
     <!-- ============ Blue header ============ -->
+
+    <!-- ============ Filter chips ============ -->
     <LinearLayout
         android:id="@+id/lytHeader"
         android:layout_width="match_parent"
@@ -89,7 +91,7 @@
 
                 <TextView
                     android:id="@+id/tvTabStaff"
-                    android:layout_width="wrap_content"
+                    android:layout_width="38dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_bold"
                     android:text="@string/lib_staff"
@@ -97,7 +99,7 @@
 
                 <TextView
                     android:id="@+id/tvTabStaffCount"
-                    android:layout_width="wrap_content"
+                    android:layout_width="19dp"
                     android:layout_height="24dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/lib_bg_pill"
@@ -120,7 +122,6 @@
             android:hint="@string/lib_search_students" />
     </LinearLayout>
 
-    <!-- ============ Filter chips ============ -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

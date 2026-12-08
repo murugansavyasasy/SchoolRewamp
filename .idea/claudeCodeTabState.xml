@@ -14,6 +14,7 @@
               <option name="claudeSupplierId" value="__local_settings_json__" />
               <option name="codexSupplierId" value="__codex_cli_login__" />
               <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="c6fc1639-894f-427c-831c-550bec60deea" />
             </TabSessionState>
           </value>
         </entry>

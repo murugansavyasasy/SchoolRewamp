@@ -541,7 +541,7 @@
     <string name="time">Time</string>
     <string name="cancel">Cancel</string>
     <string name="please_enter_the_reason">Please enter a Reason</string>
-    <string name="reason_2">Reason : </string>
+    <string name="reason_2">Reason :  </string>
     <string name="see_more_2">see more</string>
     <string name="days"> days</string>
     <string name="Invalid_date"> Invalid date</string>
