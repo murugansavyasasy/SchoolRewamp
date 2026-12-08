@@ -76,6 +76,8 @@ class StudentReportAdapter(
         private val lnrSms: LinearLayout = itemView.findViewById(R.id.lnrSMS)
         private val lnrMail: LinearLayout = itemView.findViewById(R.id.lnrEmail)
         private val rlaEntireCard: RelativeLayout = itemView.findViewById(R.id.rlaEntireCard)
+        private val lnrStudentFeeDetails: LinearLayout = itemView.findViewById(R.id.lnrStudentFeeDetails)
+        private val lnrOneViewReport: LinearLayout = itemView.findViewById(R.id.lnrOneViewReport)
         private val lnrUpdateProfile: LinearLayout = itemView.findViewById(R.id.lnrUpdateProfile)
 
         fun bind(data: StudentReportData, listener: StudentReportClickListener) {
@@ -119,8 +121,12 @@ class StudentReportAdapter(
                 listener.onMailClick(data)
             }
 
-            rlaEntireCard.setOnClickListener {
+            lnrStudentFeeDetails.setOnClickListener {
                 listener.onClickStudentFee(data)
+            }
+
+            lnrOneViewReport.setOnClickListener {
+                listener.onClickStudentOneViewReport(data)
             }
 
             lnrSms.setOnClickListener {

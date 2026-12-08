@@ -6,4 +6,5 @@ interface StudentReportClickListener {
     fun onMessageClick(data: StudentReportData)
     fun onCamerClick(data: StudentReportData)
     fun onClickStudentFee(data: StudentReportData)
+    fun onClickStudentOneViewReport(data: StudentReportData)
 }

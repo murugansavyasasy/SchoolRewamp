@@ -381,6 +381,7 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/rlaEntireSend"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/rlaNames"
@@ -483,12 +484,75 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/five"
-                        android:text="@string/update_profile"
+                        android:text="@string/update_photo"
                         android:textColor="@color/white">
 
                     </TextView>
                 </LinearLayout>
             </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="1"
+                android:layout_below="@+id/rlaEntireSend"
+                android:layout_marginStart="@dimen/five"
+                android:layout_marginTop="@dimen/ten"
+                android:layout_marginEnd="@dimen/five"
+                android:layout_marginBottom="@dimen/five">
+
+                <LinearLayout
+                    android:id="@+id/lnrStudentFeeDetails"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="@dimen/five"
+                    android:layout_marginHorizontal="@dimen/ten"
+                    android:layout_weight="0.5"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="@drawable/primary_rect_radius"
+                    android:gravity="center">
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsMedium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/five"
+                        android:drawableStart="@drawable/fee_report_icon"
+                        android:text="@string/fee_report"
+                        android:drawablePadding="@dimen/five"
+                        android:textColor="@color/white">
+
+                    </TextView>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lnrOneViewReport"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/ten"
+                    android:clickable="true"
+                    android:layout_weight="0.5"
+                    android:focusable="true"
+                    android:paddingVertical="@dimen/five"
+                    android:background="@drawable/primary_rect_radius"
+                    android:gravity="center">
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsMedium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/five"
+                        android:drawableStart="@drawable/one_view_report_icon"
+                        android:drawablePadding="@dimen/five"
+                        android:text="@string/one_view_report"
+                        android:textColor="@color/white">
+
+                    </TextView>
+                </LinearLayout>
+            </LinearLayout>
+
+
         </RelativeLayout>
     </RelativeLayout>
 </RelativeLayout>

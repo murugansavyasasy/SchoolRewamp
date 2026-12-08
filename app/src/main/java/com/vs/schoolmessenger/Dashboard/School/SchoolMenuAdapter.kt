@@ -139,6 +139,7 @@ class SchoolMenuAdapter(
                 Constant.M_STUDENTDATE -> imgMenu.setImageResource(R.drawable.student_report)
                 Constant.M_CLASSTEST -> imgMenu.setImageResource(R.drawable.classtestprofile)
                 Constant.M_RAISECONCERN -> imgMenu.setImageResource(R.drawable.rasieconcernlogo)
+                Constant.M_PRINCIPAL_DISCOUNT -> imgMenu.setImageResource(R.drawable.principal_discount_icon)
 
             }
 

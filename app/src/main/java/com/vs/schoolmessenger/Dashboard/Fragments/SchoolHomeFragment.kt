@@ -66,6 +66,7 @@ import com.vs.schoolmessenger.School.AttendanceReportFromStaff.AttendanceReportF
 import com.vs.schoolmessenger.School.ClassTest.Standard.StandardActivity
 import com.vs.schoolmessenger.School.Communication.CommunicationSchool
 import com.vs.schoolmessenger.School.DailyCollection.DailyCollection
+import com.vs.schoolmessenger.School.DailyCollection.FeeDiscount.FeeDiscount
 import com.vs.schoolmessenger.School.Event.CreateEvent
 import com.vs.schoolmessenger.School.ExamMarkUpload.ClassList.ClassList
 import com.vs.schoolmessenger.School.ExamReview.Activity.ExamStandardActivity
@@ -253,6 +254,14 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                             id = Constant.M_EXAMREVIEW,
                             name = "Library",
                             description = "Library for staff"
+                        )
+                    )
+
+                    originalMenuList.add(
+                        MenuDetail(
+                            id = Constant.M_PRINCIPAL_DISCOUNT,
+                            name = "Principal Discount",
+                            description = "Allows the Principal to manage and provide special discounts or fee concessions to students based on eligibility, approval, or institutional policies"
                         )
                     )
 
@@ -1082,6 +1091,19 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                         SchoolList::class.java
                     } else {
                         LibraryActivity::class.java
+                    }
+                }
+            }
+
+            Constant.M_PRINCIPAL_DISCOUNT-> {
+
+                if (userDetails!!.staff_role == Constant.isStaffRole) {
+                    FeeDiscount::class.java
+                } else {
+                    if (userDetails!!.staff_details.size > 1) {
+                        SchoolList::class.java
+                    } else {
+                        FeeDiscount::class.java
                     }
                 }
             }
