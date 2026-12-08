@@ -382,10 +382,10 @@
 
             <RelativeLayout
                 android:id="@+id/rlaEntireSend"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/rlaNames"
-                android:layout_centerInParent="true"
+                android:gravity="center"
                 android:layout_marginStart="@dimen/five"
                 android:layout_marginTop="@dimen/fifteen"
                 android:layout_marginEnd="@dimen/five"
@@ -484,7 +484,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/five"
-                        android:text="@string/update_photo"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:text="@string/update_profile_photo"
                         android:textColor="@color/white">
 
                     </TextView>

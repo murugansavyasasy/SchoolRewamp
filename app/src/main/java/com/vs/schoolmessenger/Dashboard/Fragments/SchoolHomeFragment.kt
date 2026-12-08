@@ -251,7 +251,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
                                         originalMenuList.add(
                         MenuDetail(
-                            id = Constant.M_EXAMREVIEW,
+                            id = Constant.M_LIBRARY,
                             name = "Library",
                             description = "Library for staff"
                         )
@@ -1082,7 +1082,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 }
             }
 
-            Constant.M_EXAMREVIEW-> {
+            Constant.M_LIBRARY-> {
 
                 if (userDetails!!.staff_role == Constant.isStaffRole) {
                     LibraryActivity::class.java

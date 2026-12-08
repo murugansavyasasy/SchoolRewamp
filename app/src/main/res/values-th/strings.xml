@@ -1944,4 +1944,8 @@
     <string name="one_view_fee_not_paid_yet">ยังไม่ได้ชำระ</string>
     <string name="one_view_fee_no_payments">ยังไม่มีการชำระเงิน</string>
     <string name="one_view_fee_show_fewer">แสดงการชำระน้อยลง</string>
+    <string name="update_photo">อัปเดตรูปภาพ</string>
+    <string name="one_view_report">รายงานมุมมองเดียว</string>
+    <string name="fee_report">รายงานค่าธรรมเนียม</string>
+    <string name="update_profile_photo">อัปเดตรูปโปรไฟล์</string>
 </resources>

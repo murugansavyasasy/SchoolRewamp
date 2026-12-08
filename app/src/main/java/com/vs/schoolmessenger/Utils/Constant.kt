@@ -216,6 +216,7 @@ object Constant {
     val M_CLASSTEST = 206
     val M_RAISECONCERN = 207
     val M_EXAMREVIEW =222
+    val M_LIBRARY =998
     val M_PRINCIPAL_DISCOUNT =999
     //    val M_STUDENTDATE = 996
     var SELECTED_MENU_ID = 0

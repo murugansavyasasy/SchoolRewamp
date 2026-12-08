@@ -1952,4 +1952,8 @@
     <string name="one_view_fee_not_paid_yet">இன்னும் செலுத்தப்படவில்லை</string>
     <string name="one_view_fee_no_payments">இன்னும் கட்டணம் இல்லை</string>
     <string name="one_view_fee_show_fewer">குறைவான கட்டணங்களைக் காட்டு</string>
+    <string name="update_photo">புகைப்படத்தைப் புதுப்பிக்கவும்</string>
+    <string name="one_view_report">ஒரு பார்வை அறிக்கை</string>
+    <string name="fee_report">கட்டண அறிக்கை</string>
+    <string name="update_profile_photo">சுயவிவரப் புகைப்படத்தைப் புதுப்பிக்கவும்</string>
 </resources>

@@ -1984,4 +1984,8 @@
     <string name="one_view_fee_not_paid_yet">لم يُدفع بعد</string>
     <string name="one_view_fee_no_payments">لا توجد مدفوعات بعد</string>
     <string name="one_view_fee_show_fewer">عرض مدفوعات أقل</string>
+    <string name="update_photo">تحديث الصورة</string>
+    <string name="one_view_report">تقرير العرض الواحد</string>
+    <string name="fee_report">تقرير الرسوم</string>
+    <string name="update_profile_photo">تحديث صورة الملف الشخصي</string>
 </resources>

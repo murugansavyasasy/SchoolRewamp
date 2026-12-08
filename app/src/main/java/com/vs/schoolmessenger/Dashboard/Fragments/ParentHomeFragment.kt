@@ -210,7 +210,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                     //Added the hardcode data
                     originalMenuList.add(
                         MenuDetail(
-                            id = Constant.M_EXAMREVIEW,
+                            id = Constant.M_LIBRARY,
                             name = "Library",
                             description = "The new library module"
                         )
@@ -757,7 +757,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 RaiseConcernActivity::class.java
             )
 
-            Constant.M_EXAMREVIEW -> Intent(
+            Constant.M_LIBRARY -> Intent(
                 requireActivity(),
                 StudentLibrary::class.java
             )

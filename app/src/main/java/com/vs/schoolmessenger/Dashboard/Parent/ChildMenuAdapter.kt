@@ -137,6 +137,8 @@ class ChildMenuAdapter(
                 Constant.M_STUDENTDATE -> imgMenu.setImageResource(R.drawable.student_report)
                 Constant.M_CLASSTEST -> imgMenu.setImageResource(R.drawable.classtestprofile)
                 Constant.M_RAISECONCERN -> imgMenu.setImageResource(R.drawable.rasieconcernlogo)
+                Constant.M_LIBRARY -> imgMenu.setImageResource(R.drawable.library_icon)
+
             }
 
             rlaMenu.setOnClickListener {

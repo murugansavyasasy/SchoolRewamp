@@ -1952,4 +1952,8 @@
     <string name="one_view_fee_not_paid_yet">अभी तक भुगतान नहीं</string>
     <string name="one_view_fee_no_payments">अभी तक कोई भुगतान नहीं</string>
     <string name="one_view_fee_show_fewer">कम भुगतान दिखाएँ</string>
+    <string name="update_photo">फोटो अपडेट करें</string>
+    <string name="one_view_report">एक दृश्य रिपोर्ट</string>
+    <string name="fee_report">शुल्क रिपोर्ट</string>
+    <string name="update_profile_photo">प्रोफ़ाइल फ़ोटो अपडेट करें</string>
 </resources>
