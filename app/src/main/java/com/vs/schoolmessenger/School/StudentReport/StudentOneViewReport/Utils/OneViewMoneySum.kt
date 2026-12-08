@@ -34,7 +34,7 @@ object OneViewMoneySum {
     )
 
     /** Result of reading a set of formatted amounts with one consistent format. */
-    private class Reading(
+    internal class Reading(
         val values: List<BigDecimal>,
         val scale: Int,
         val decimal: Char,
@@ -62,6 +62,38 @@ object OneViewMoneySum {
     fun percent(part: BigDecimal, total: BigDecimal): BigDecimal =
         if (total.signum() <= 0) BigDecimal.ZERO
         else part.multiply(BigDecimal(100)).divide(total, 2, RoundingMode.HALF_UP)
+
+    /**
+     * Reads [amounts] with one consistent format and returns their exact values plus a writer
+     * that formats new amounts in the same currency style (charts, "due" labels). Null when the
+     * amounts cannot be read safely.
+     */
+    fun money(amounts: List<String?>): Money? = read(amounts)?.let { Money(it) }
+
+    /** Exact values of a set of API amounts + their currency style. */
+    class Money internal constructor(private val r: Reading) {
+        val values: List<BigDecimal> get() = r.values
+
+        /** Same decimals as the API amounts: 10500 → "₹10,500.00". */
+        fun format(value: BigDecimal): String =
+            OneViewMoneySum.format(value.setScale(r.scale, RoundingMode.HALF_UP), r.scale, r.decimal, r.group, r.indian, r.zero, r.prefix, r.suffix)
+
+        /** Whole number (half-up), for chart labels: 10500.5 → "₹10,501". */
+        fun formatWhole(value: BigDecimal): String =
+            OneViewMoneySum.format(value.setScale(0, RoundingMode.HALF_UP), 0, r.decimal, r.group, r.indian, r.zero, r.prefix, r.suffix)
+
+        /** Axis labels: below 1,000 whole ("₹500"), else thousands with 1 decimal ("₹5K", "₹10.5K"). */
+        fun formatCompact(value: BigDecimal): String {
+            if (value.abs() < BigDecimal(1000)) return formatWhole(value)
+            val k = value.divide(BigDecimal(1000), 1, RoundingMode.HALF_UP).stripTrailingZeros()
+            var text = (if (k.scale() < 0) k.setScale(0) else k).abs().toPlainString()
+            val dec = if (r.decimal == NO_DECIMAL) DOT else r.decimal
+            text = text.replace('.', dec)
+            if (r.zero != '0') text = text.map { if (it in '0'..'9') r.zero + (it - '0') else it }.joinToString("")
+            val sign = if (value.signum() < 0) "-" else ""
+            return sign + r.prefix + text + "K" + r.suffix
+        }
+    }
 
     /** 3.33 → "3.33", 5.00 → "5" — for labels such as "Discount · 3.33%". */
     fun percentLabel(percent: BigDecimal): String =

@@ -1947,4 +1947,25 @@
     <string name="lib_no_fines">No fine payments found</string>
     <string name="lib_receipt_failed">Unable to load the receipt</string>
     <string name="lib_no_app_to_open">No app found to open the receipt</string>
+    <!-- Student One View Report: Fee details (summary B timeline) -->
+    <string name="one_view_fee_still_due">%1$s still due</string>
+    <string name="one_view_fee_fully_paid">Fully paid</string>
+    <string name="one_view_fee_collected">Collected over time</string>
+    <string name="one_view_fee_payable">Payable %1$s</string>
+    <string name="one_view_fee_due">%1$s due</string>
+    <string name="one_view_fee_collected_note">%1$s · latest %2$s on %3$s</string>
+    <string name="one_view_fee_no_payments_yet">No payments yet.</string>
+    <string name="one_view_fee_position">%1$s of %2$s</string>
+    <string name="one_view_fee_one_fee">1 fee</string>
+    <string name="one_view_fee_of">of %1$s</string>
+    <string name="one_view_fee_nothing_pending">Nothing pending</string>
+    <string name="one_view_fee_cleared">Paid &amp; discount · %1$s%%</string>
+    <string name="one_view_fee_left">Pending · %1$s%%</string>
+    <string name="one_view_fee_payment_history">Payment history</string>
+    <string name="one_view_fee_carried_over">Carried over from last year</string>
+    <string name="one_view_fee_n_carried">%1$s carried over</string>
+    <string name="one_view_fee_n_fees">%1$s fees</string>
+    <string name="one_view_fee_not_paid_yet">Not paid yet</string>
+    <string name="one_view_fee_no_payments">No payments yet</string>
+    <string name="one_view_fee_show_fewer">Show fewer payments</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded bar outline (segments clipped to it) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/one_view_tile_bg" />
+    <corners android:radius="999dp" />
+</shape>

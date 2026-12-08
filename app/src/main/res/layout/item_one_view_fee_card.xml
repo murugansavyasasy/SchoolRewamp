@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fee breakdown card (design: summary B). One per fee-details → fees[], swiped in a carousel.
+     Header · pending panel (amount, bar, how pending is worked out) · payment history. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="318dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_one_view_card"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Header: icon · name / group · status pill -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_one_view_icon_tile">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_one_view_receipt"
+                app:tint="@color/one_view_blue_dark" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblFeeName"
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:textColor="@color/one_view_text"
+                android:textSize="16sp"
+                tools:text="Tuition Fee" />
+
+            <TextView
+                android:id="@+id/lblFeeGroup"
+                style="@style/CustomTextStylePoppinsRegular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/one_view_text_muted"
+                android:textSize="13sp"
+                tools:text="Term 1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lytFeeStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_one_view_status_rejected"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="5dp">
+
+            <ImageView
+                android:id="@+id/imgFeeStatus"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginEnd="4dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_one_view_alert_circle"
+                app:tint="@color/one_view_rejected_text" />
+
+            <TextView
+                android:id="@+id/lblFeeStatus"
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/one_view_rejected_text"
+                android:textSize="12sp"
+                tools:text="Unpaid" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Pending panel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_one_view_fee_panel"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/CustomTextStylePoppinsMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.08"
+            android:text="@string/one_view_pending"
+            android:textAllCaps="true"
+            android:textColor="@color/one_view_text_muted"
+            android:textSize="11sp" />
+
+        <!-- "₹4,500.00 of ₹15,000.00" -->
+        <LinearLayout
+            android:id="@+id/lytPendingAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:baselineAligned="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblCardPending"
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/one_view_text"
+                android:textSize="22sp"
+                tools:text="₹4,500.00" />
+
+            <TextView
+                android:id="@+id/lblCardOf"
+                style="@style/CustomTextStylePoppinsRegular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/one_view_text_muted"
+                android:textSize="13sp"
+                tools:text="of ₹15,000.00" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblNothingPending"
+            style="@style/CustomTextStylePoppinsBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:text="@string/one_view_fee_nothing_pending"
+            android:textColor="@color/one_view_approved_text"
+            android:textSize="20sp"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/ic_one_view_check"
+            app:drawableTint="@color/one_view_approved_text" />
+
+        <!-- Paid (blue) · discount (green) · pending (light orange), sized by amount -->
+        <LinearLayout
+            android:id="@+id/lytCardBar"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_one_view_pill_track"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/segCardPaid"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:background="@color/PrimaryColor"
+                tools:layout_weight="10" />
+
+            <View
+                android:id="@+id/segCardDiscount"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="2dp"
+                android:layout_weight="0"
+                android:background="@color/one_view_green"
+                tools:layout_weight="0.5" />
+
+            <View
+                android:id="@+id/segCardPending"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="2dp"
+                android:layout_weight="0"
+                android:background="@color/one_view_pending_light"
+                tools:layout_weight="4.5" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lytCardBarText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblCardCleared"
+                style="@style/CustomTextStylePoppinsMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/one_view_text_secondary"
+                android:textSize="12sp"
+                tools:text="Paid &amp; discount · 70%" />
+
+            <TextView
+                android:id="@+id/lblCardLeft"
+                style="@style/CustomTextStylePoppinsMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:textColor="@color/one_view_text_secondary"
+                android:textSize="12sp"
+                tools:text="Pending · 30%" />
+        </LinearLayout>
+
+        <!-- How the pending amount is worked out. The block reaches 12dp into the panel padding so
+             the highlighted "Pending" row can be wider than the other rows without being clipped. -->
+        <!-- RelativeLayout: the line is tied to the top/bottom of the rows, so it is exactly as tall
+             as the steps (a match_parent line in a FrameLayout grew to the whole card height). -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-12dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="-12dp">
+
+            <!-- Line from the first dot to the last; declared first so the dots draw on top -->
+            <View
+                android:layout_width="2dp"
+                android:layout_height="0dp"
+                android:layout_alignTop="@+id/lytSteps"
+                android:layout_alignBottom="@+id/lytSteps"
+                android:layout_marginStart="17dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="22dp"
+                android:background="@color/one_view_step_line" />
+
+            <LinearLayout
+                android:id="@+id/lytSteps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="40dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_one_view_step_ring_dark" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/one_view_fee_amount"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/one_view_text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/lblStepAmount"
+                        style="@style/CustomTextStylePoppinsMedium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/one_view_text"
+                        android:textSize="14sp"
+                        tools:text="₹15,000.00" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="40dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_one_view_step_dot_blue" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/one_view_paid"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/one_view_text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/lblStepPaid"
+                        style="@style/CustomTextStylePoppinsMedium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/one_view_text"
+                        android:textSize="14sp"
+                        tools:text="₹10,000.00" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="40dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_one_view_step_dot_green" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/one_view_discount"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/one_view_text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/lblStepDiscount"
+                        style="@style/CustomTextStylePoppinsMedium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/one_view_text"
+                        android:textSize="14sp"
+                        tools:text="₹500.00" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_one_view_step_highlight"
+                    android:gravity="center_vertical"
+                    android:minHeight="44dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:background="@drawable/bg_one_view_step_ring_orange" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/one_view_pending"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/one_view_text"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/lblStepPending"
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/one_view_text"
+                        android:textSize="15sp"
+                        tools:text="₹4,500.00" />
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <!-- Payment history (collapsed by default): "34 payments · 1 carried over" + round toggle -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="18dp"
+        android:background="@color/one_view_divider" />
+
+    <LinearLayout
+        android:id="@+id/lytHistoryHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="16dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/one_view_fee_payment_history"
+                android:textAlignment="viewStart"
+                android:textColor="@color/one_view_text"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/lblHistorySummary"
+                style="@style/CustomTextStylePoppinsRegular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/one_view_text_muted"
+                android:textSize="13sp"
+                tools:text="34 payments · 1 carried over" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/btnHistoryToggle"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_one_view_toggle_circle">
+
+            <ImageView
+                android:id="@+id/imgHistoryToggle"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_one_view_chevron_down"
+                app:tint="@color/one_view_blue_dark" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Shown when the header is opened -->
+    <LinearLayout
+        android:id="@+id/lytHistoryBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/lytHistoryRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <!-- "Show all 5 payments" / "Show fewer payments" -->
+        <TextView
+            android:id="@+id/lblHistoryShowAll"
+            style="@style/CustomTextStylePoppinsBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="?attr/selectableItemBackground"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/one_view_blue_dark"
+            android:textSize="15sp"
+            android:visibility="gone"
+            tools:text="Show all 5 payments"
+            tools:visibility="visible" />
+
+        <!-- Carried over from last year (carry_over_fee) -->
+        <LinearLayout
+            android:id="@+id/lytCarrySection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:background="@color/one_view_divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/one_view_fee_carried_over"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/one_view_text"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/lblCarryCount"
+                    style="@style/CustomTextStylePoppinsRegular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="@color/one_view_text_muted"
+                    android:textSize="13sp"
+                    tools:text="1 fee" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lytCarryRows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
