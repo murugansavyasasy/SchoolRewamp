@@ -6,15 +6,15 @@
         <entry key="0">
           <value>
             <TabSessionState>
-              <option name="projectPath" value="E:\SchoolRewamp" />
+              <option name="projectPath" value="D:\SchoolChimes" />
               <option name="provider" value="claude" />
-              <option name="cwd" value="E:\SchoolRewamp" />
+              <option name="cwd" value="D:\SchoolChimes" />
               <option name="model" value="claude-sonnet-5[1m]" />
               <option name="permissionMode" value="default" />
               <option name="claudeSupplierId" value="__local_settings_json__" />
               <option name="codexSupplierId" value="__codex_cli_login__" />
               <option name="ompApprovalMode" value="" />
-              <option name="reviewTargetId" value="c6fc1639-894f-427c-831c-550bec60deea" />
+              <option name="reviewTargetId" value="1dc0e349-6449-478a-9543-e3d1348b2ed0" />
             </TabSessionState>
           </value>
         </entry>
