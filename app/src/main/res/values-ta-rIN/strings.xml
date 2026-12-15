@@ -583,6 +583,7 @@
     <string name="ppt">PPT</string>
     <string name="exc">EXC</string>
     <string name="pptx">PPTX</string>
+    <string name="aud">AUD</string>
     <string name="no_matching_list_found">பொருந்தும் பட்டியல் இல்லை</string>
     <string name="please_allow_exact_alarm_permission_to_schedule_reminders">நினைவூட்டல்களை அமைக்க சரியான அலாரம் அனுமதியை வழங்கவும்</string>
     <string name="Hey_You_set_this_reminder">ஹே! நீங்கள் இந்த நினைவூட்டலை அமைத்துள்ளீர்கள்</string>
@@ -1956,4 +1957,10 @@
     <string name="one_view_report">ஒரு பார்வை அறிக்கை</string>
     <string name="fee_report">கட்டண அறிக்கை</string>
     <string name="update_profile_photo">சுயவிவரப் புகைப்படத்தைப் புதுப்பிக்கவும்</string>
+    <string name="only_wav_m4a_mp3_allowed">WAV, M4A அல்லது MP3 ஒலிக் கோப்புகள் மட்டுமே அனுமதிக்கப்படும்</string>
+    <!-- What's New showcase (SchoolHomeFragment) -->
+    <string name="whats_new_showcase_title">புதியவை என்ன!</string>
+    <string name="whats_new_showcase_message">சமீபத்திய அம்சங்களையும் மேம்பாடுகளையும் கண்டறியுங்கள்.</string>
+    <string name="explore_now">இப்போது பாருங்கள்</string>
+    <string name="whats_new_button">புதியவை என்ன</string>
 </resources>

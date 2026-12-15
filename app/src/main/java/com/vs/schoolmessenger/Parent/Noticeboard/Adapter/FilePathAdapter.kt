@@ -120,6 +120,12 @@ class FilePathAdapter(
                     DefaultImage.setImageResource(R.drawable.video_icon_2)
                     openDocumentInWebView(data.url)
                 }
+
+                // Same audio icon as the homework file grid (HomeWorkChildAdapter)
+                Constant.AUDIO -> {
+                    DefaultImage.setImageResource(R.drawable.audio_icon2)
+                    openDocumentInWebView(data.url)
+                }
             }
         }
 

@@ -22,6 +22,7 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -31,6 +32,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
@@ -53,7 +55,9 @@ import com.vs.schoolmessenger.Dashboard.Parent.ChildMenuAdapter
 import com.vs.schoolmessenger.Dashboard.Parent.ExamMark
 import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
 import com.vs.schoolmessenger.Dashboard.School.AutoScrollAdapterWithDots
+import com.vs.schoolmessenger.Dashboard.School.WhatsNewShowcase
 import com.vs.schoolmessenger.Dashboard.Settings.Notification.Notification
+import com.vs.schoolmessenger.Dashboard.Settings.WhatsNew.WhatsNewActivity
 import com.vs.schoolmessenger.Parent.Assignment.Assignment
 import com.vs.schoolmessenger.Parent.Attachment.Attachment
 import com.vs.schoolmessenger.Parent.Attendance.Attendance
@@ -119,6 +123,9 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
     private var filteredMenuList = ArrayList<MenuDetail>()
     private var adSlider: AdSlider? = null
 
+    // What's New sparkle button + showcase bubble (once per new home screen, nothing saved)
+    private var whatsNewShowcase: WhatsNewShowcase? = null
+
 
     @SuppressLint("ClickableViewAccessibility", "SetTextI18n")
     override fun onCreateView(
@@ -179,6 +186,15 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         binding.imgBurgerMenu.setOnClickListener(this)
         binding.imgBurgerMenu.setOnClickListener {
             (activity as? ParentDashboard)?.openDrawer()
+        }
+
+        // What's New: sparkle button opens the same screen as Settings -> What's New
+        binding.lottieWhatsNew.setOnClickListener { openWhatsNew() }
+        // dimBackground: grey out the rest of the screen so the focus is on the button + bubble
+        whatsNewShowcase = WhatsNewShowcase(
+            requireActivity(), binding.lottieWhatsNew, dimBackground = true
+        ) {
+            openWhatsNew()
         }
 
         appViewModel!!.isDashBoardData?.observe(requireActivity()) { response ->
@@ -245,6 +261,8 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 val safeActivity = activity ?: return@observe
 
                 Constant.hideLoadingEnable(safeActivity)
+                // screen is touchable again -> the showcase can be closed by a tap
+                showWhatsNewShowcaseIfNeeded()
                 val status = response.status
                 response.message
                 if (status) {
@@ -278,6 +296,11 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         val callback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                // Back first closes the What's New showcase
+                if (whatsNewShowcase?.isShowing == true) {
+                    whatsNewShowcase?.dismiss()
+                    return
+                }
                 if (userDetails!!.is_parent && userDetails!!.is_staff || userDetails!!.staff_details.size > 1) {
                     val intent = Intent(requireActivity(), PrioritySelection::class.java)
                     intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -684,12 +707,96 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         super.onPause()
         Log.d("Status", "onPause")
         adSlider?.stop()
+        // left without closing it -> shown again when this screen comes back
+        stopWatchingPopups()
+        whatsNewShowcase?.remove()
     }
 
     override fun onDestroyView() {
         adSlider?.stop()
         adSlider = null
+        stopWatchingPopups()
+        whatsNewShowcase?.remove()
+        whatsNewShowcase = null
         super.onDestroyView()
+    }
+
+    private fun openWhatsNew() {
+        // parent side -> WhatsNewActivity uses the child access token (same as the bell)
+        Constant.isParentChoose = true
+        startActivity(Intent(requireActivity(), WhatsNewActivity::class.java))
+    }
+
+    /**
+     * Shows the What's New showcase once per new home screen (nothing saved), always LAST:
+     * it waits until the loader, app tour, festival, birthday and save-contact popups are all
+     * closed. Those popups are not changed; they are only detected on screen.
+     */
+    private fun showWhatsNewShowcaseIfNeeded() {
+        if (activity == null || !isResumed || view == null) return
+        // closed by the user on this screen -> not again until a new home screen is created
+        if (whatsNewShowcase?.isClosedByUser != false) return
+        startWatchingPopups()
+        updateWhatsNewShowcase()
+    }
+
+    // a popup added or removed changes the layout; the tour closing gives the window focus back
+    private val popupLayoutWatcher = ViewTreeObserver.OnGlobalLayoutListener {
+        updateWhatsNewShowcase()
+    }
+    private val popupFocusWatcher = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
+        if (hasFocus) updateWhatsNewShowcase()
+    }
+    private var isWatchingPopups = false
+
+    private fun startWatchingPopups() {
+        if (isWatchingPopups) return
+        val observer = activity?.window?.decorView?.viewTreeObserver ?: return
+        observer.addOnGlobalLayoutListener(popupLayoutWatcher)
+        observer.addOnWindowFocusChangeListener(popupFocusWatcher)
+        isWatchingPopups = true
+    }
+
+    private fun stopWatchingPopups() {
+        if (!isWatchingPopups) return
+        isWatchingPopups = false
+        val observer = activity?.window?.decorView?.viewTreeObserver ?: return
+        if (!observer.isAlive) return
+        observer.removeOnGlobalLayoutListener(popupLayoutWatcher)
+        observer.removeOnWindowFocusChangeListener(popupFocusWatcher)
+    }
+
+    /** Show when nothing else is on screen; step aside (not counted as closed) if another popup comes up. */
+    private fun updateWhatsNewShowcase() {
+        if (activity == null) return
+        val showcase = whatsNewShowcase ?: return
+        if (!isResumed || view == null || showcase.isClosedByUser) {
+            stopWatchingPopups()
+            return
+        }
+        if (isOtherPopupOnScreen()) {
+            if (showcase.isShowing) showcase.remove()
+        } else if (!showcase.isShowing) {
+            binding.lottieWhatsNew.post {
+                if (isResumed && !isOtherPopupOnScreen()) whatsNewShowcase?.show()
+            }
+        }
+    }
+
+    /** True while the loader, app tour, festival, birthday or save-contact popup is open. */
+    private fun isOtherPopupOnScreen(): Boolean {
+        val safeActivity = activity ?: return false
+        val content = safeActivity.findViewById<ViewGroup>(android.R.id.content) ?: return false
+
+        // app tour (ParentDashboard.showTourIfNeeded): TourDialog shown with this tag
+        val tour = safeActivity.supportFragmentManager
+            .findFragmentByTag(Constant.parent_dashboard_tour) as? DialogFragment
+        if (tour?.dialog?.isShowing == true) return true
+
+        return content.findViewWithTag<View>(Constant.LOADER_TAG) != null ||   // loader
+                content.findViewById<View>(R.id.festivalRoot) != null ||       // festival_popup.xml
+                content.findViewById<View>(R.id.lottieBirthday) != null ||     // birthday_popup.xml
+                content.findViewById<View>(R.id.lblSave) != null               // save_contact_popup.xml
     }
 
     override fun onClick(data: MenuDetail) {

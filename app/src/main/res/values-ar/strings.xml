@@ -583,6 +583,7 @@
     <string name="ppt">PPT</string>
     <string name="exc">EXC</string>
     <string name="pptx">PPTX</string>
+    <string name="aud">AUD</string>
     <string name="no_matching_list_found">لم يتم العثور على قائمة مطابقة</string>
     <string name="please_allow_exact_alarm_permission_to_schedule_reminders">يرجى السماح بإذن المنبه الدقيق لجدولة التذكيرات</string>
     <string name="Hey_You_set_this_reminder">مرحبًا! لقد قمت بتعيين هذا التذكير</string>
@@ -1988,4 +1989,10 @@
     <string name="one_view_report">تقرير العرض الواحد</string>
     <string name="fee_report">تقرير الرسوم</string>
     <string name="update_profile_photo">تحديث صورة الملف الشخصي</string>
+    <string name="only_wav_m4a_mp3_allowed">يُسمح فقط بملفات الصوت WAV أو M4A أو MP3</string>
+    <!-- What's New showcase (SchoolHomeFragment) -->
+    <string name="whats_new_showcase_title">ما الجديد!</string>
+    <string name="whats_new_showcase_message">اكتشف أحدث الميزات والتحسينات.</string>
+    <string name="explore_now">استكشف الآن</string>
+    <string name="whats_new_button">ما الجديد</string>
 </resources>

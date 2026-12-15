@@ -583,6 +583,7 @@
     <string name="ppt">PPT</string>
     <string name="exc">EXC</string>
     <string name="pptx">PPTX</string>
+    <string name="aud">AUD</string>
     <string name="no_matching_list_found">ไม่พบรายการที่ตรงกัน</string>
     <string name="please_allow_exact_alarm_permission_to_schedule_reminders">กรุณาอนุญาตการปลุกแบบแม่นยำเพื่อกำหนดการเตือนความจำ</string>
     <string name="Hey_You_set_this_reminder">เฮ้! คุณตั้งการเตือนความจำนี้ไว้</string>
@@ -1948,4 +1949,10 @@
     <string name="one_view_report">รายงานมุมมองเดียว</string>
     <string name="fee_report">รายงานค่าธรรมเนียม</string>
     <string name="update_profile_photo">อัปเดตรูปโปรไฟล์</string>
+    <string name="only_wav_m4a_mp3_allowed">อนุญาตเฉพาะไฟล์เสียง WAV, M4A หรือ MP3 เท่านั้น</string>
+    <!-- What's New showcase (SchoolHomeFragment) -->
+    <string name="whats_new_showcase_title">มีอะไรใหม่!</string>
+    <string name="whats_new_showcase_message">ค้นพบฟีเจอร์และการปรับปรุงล่าสุด</string>
+    <string name="explore_now">สำรวจเลย</string>
+    <string name="whats_new_button">มีอะไรใหม่</string>
 </resources>

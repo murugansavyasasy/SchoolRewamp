@@ -77,6 +77,8 @@ class AttachmentFileView(
                 Constant.PPT, Constant.PPTX -> imgAttachment.setBackgroundResource(R.drawable.ppt_icon)
                 Constant.EXCEL -> imgAttachment.setBackgroundResource(R.drawable.excel_icon)
                 Constant.VIDEO -> imgAttachment.setBackgroundResource(R.drawable.video_icon_2)
+                // Same audio icon as the homework file grid (HomeWorkChildAdapter)
+                Constant.AUDIO -> imgAttachment.setBackgroundResource(R.drawable.audio_icon2)
                 else -> imgAttachment.setBackgroundResource(R.drawable.image_pdf_icon)
             }
 

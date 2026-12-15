@@ -584,6 +584,7 @@
     <string name="ppt">PPT</string>
     <string name="exc">EXC</string>
     <string name="pptx">PPTX</string>
+    <string name="aud">AUD</string>
     <string name="no_matching_list_found"> No matching results found</string>
     <string name="please_allow_exact_alarm_permission_to_schedule_reminders">Please allow exact alarm permission to schedule reminders</string>
     <string name="Hey_You_set_this_reminder">Hey! You set this reminder.</string>
@@ -1972,4 +1973,10 @@
     <string name="one_view_report">One View Report</string>
     <string name="fee_report">Fee Report</string>
     <string name="update_profile_photo">Update Profile Photo</string>
+    <string name="only_wav_m4a_mp3_allowed">Only WAV, M4A or MP3 audio files are allowed</string>
+    <!-- What's New showcase (SchoolHomeFragment) -->
+    <string name="whats_new_showcase_title">What\'s New!</string>
+    <string name="whats_new_showcase_message">Discover the latest features and improvements.</string>
+    <string name="explore_now">Explore Now</string>
+    <string name="whats_new_button">What\'s new</string>
 </resources>

@@ -153,6 +153,17 @@ class HomeWorkChildAdapter(
                         binding.progressBar.visibility = View.GONE
                     }
 
+                    // Assignment audio (picked / recorded in AssignmentCreate) — tap opens FilesViewActivity, which plays it
+                    Constant.AUDIO -> {
+                        binding.imgFileType.text = context.getString(R.string.aud)
+                        val fileName = item.url.substringAfterLast("/")
+                        binding.txtFileName.text = fileName
+                        getFileSize(item.url) { size ->
+                            binding.txtFileSize.text = size
+                        }
+                        binding.progressBar.visibility = View.GONE
+                    }
+
                     else -> {
                         binding.imgFileType.text = context.getString(R.string.exc)
                         binding.progressBar.visibility = View.GONE

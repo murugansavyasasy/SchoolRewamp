@@ -88,6 +88,19 @@
             android:layout_alignParentEnd="true"
             android:orientation="horizontal">
 
+            <!-- What's New: animated sparkle (raw/whats_new_sparkle.json), opens WhatsNewActivity.
+                 52dp with 6dp top margin keeps it centred with the 25dp bell (20dp top margin). -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/lottieWhatsNew"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="@dimen/eight"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/whats_new_button"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/whats_new_sparkle" />
 
             <ImageView
                 android:id="@+id/imgNotification"

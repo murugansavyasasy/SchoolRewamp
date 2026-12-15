@@ -25,7 +25,7 @@
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:layout_centerVertical="true"
-                android:padding="12dp"
+                android:padding="10dp"
                 android:src="@drawable/play_icon_2" />
 
             <!-- Running / Current Time (start side) -->
@@ -67,7 +67,7 @@
                 android:layout_toStartOf="@id/lblDuration"
                 android:layout_toEndOf="@id/lblCurrentTime"
                 android:max="100"
-                android:paddingStart="0dp"
+                android:paddingStart="9dp"
                 android:paddingEnd="0dp" />
 
         </RelativeLayout>

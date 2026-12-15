@@ -59,6 +59,10 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // Android Studio's default build type (Build Variants "(default)")
+            isDefault = true
+        }
         release {
             isMinifyEnabled = false
             isShrinkResources = false
@@ -96,6 +100,10 @@ android {
     flavorDimensions += "school"
     productFlavors {
         create("defaultFlavor") {
+            // Android Studio's default flavor -> defaultFlavorDebug is the "(default)" variant.
+            // Without this Studio picks the first name alphabetically (capitals first), e.g. SRIKALAIVANI.
+            // Only this flavor may have isDefault = true (schools.json flavors must not).
+            isDefault = true
             dimension = "school"
             applicationId = "com.vs.schoolmessenger"
             buildConfigField(

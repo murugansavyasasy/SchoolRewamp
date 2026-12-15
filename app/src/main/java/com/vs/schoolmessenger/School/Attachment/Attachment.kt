@@ -12,6 +12,8 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.drawable.ColorDrawable
 import android.media.ExifInterface
+import android.media.MediaPlayer
+import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -83,7 +85,17 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
     companion object {
         private const val PICK_DOCUMENT_REQUEST = 1003
         private const val CAMERA_IMAGE_REQUEST = 1004
+        // Voice picker / recorder (same flow as HomeWorkCreate)
+        private const val PICK_AUDIO_REQUEST = 1005
+        private const val RECORD_AUDIO_PERMISSION_REQUEST_CODE = 201
+        private const val MAX_AUDIO_DURATION_MS = 180_000   // picked audio: 3 minutes max
     }
+
+    // Voice recorder state
+    private var mediaRecorder: MediaRecorder? = null
+    private var recordingFilePath: String? = null
+    private var isRecording = false
+    private var audioPermissionDeniedCount = 0
 
     private var attachmentDataList: List<AttachmentDataReport>? = null
     private var isUserDetails: UserDetails? = null
@@ -333,6 +345,24 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
                     ).show()
                 }
             }
+        } else if (requestCode == RECORD_AUDIO_PERMISSION_REQUEST_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                startVoiceRecording()
+            } else {
+                audioPermissionDeniedCount++
+                if (!ActivityCompat.shouldShowRequestPermissionRationale(
+                        this, Manifest.permission.RECORD_AUDIO
+                    )
+                ) {
+                    showAudioPermissionSettingsDialog()
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.microphone_permission_is_required),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
         }
     }
 
@@ -384,6 +414,15 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
                 )
             )
         }
+        else if (isFileType == Constant.AUDIO) {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "audio/*"
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+            }
+            startActivityForResult(intent, PICK_AUDIO_REQUEST)
+        }
     }
 
     private fun openSystemDocumentPicker() {
@@ -406,6 +445,11 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
         val rlaDocument = dialog.findViewById<RelativeLayout>(R.id.rlaVideo)
         val rlaVoice = dialog.findViewById<RelativeLayout>(R.id.rlaVoice)
         val rlaVideoPick = dialog.findViewById<RelativeLayout>(R.id.rlaVideoPick)
+        val rlaVoiceRecorder = dialog.findViewById<RelativeLayout>(R.id.rlavoicerecorder)
+
+        // Voice picker + voice recorder (hidden in the shared sheet by default), as in HomeWorkCreate
+        rlaVoiceRecorder.visibility = View.VISIBLE
+        rlaVoice.visibility = View.VISIBLE
 
         rlaGallery.setOnClickListener {
             Constant.isFileLimit = 10
@@ -413,10 +457,25 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
             dialog.dismiss()
         }
 
+        // Only one audio per attachment (picked or recorded)
         rlaVoice.setOnClickListener {
-            Constant.isFileLimit = 10
-            openAlbumSelectActivity(Constant.AUDIO)
-            dialog.dismiss()
+            if (hasAudioSelected()) {
+                Toast.makeText(this, getString(R.string.audio_limit), Toast.LENGTH_SHORT).show()
+            } else {
+                Constant.isFileLimit = 10
+                openAlbumSelectActivity(Constant.AUDIO)
+                dialog.dismiss()
+            }
+        }
+
+        rlaVoiceRecorder.setOnClickListener {
+            if (hasAudioSelected()) {
+                Toast.makeText(this, getString(R.string.audio_limit), Toast.LENGTH_SHORT).show()
+            } else {
+                Constant.isFileLimit = 10
+                checkRecordPermissionAndStartRecording()
+                dialog.dismiss()
+            }
         }
 
         rlaVideoPick.setOnClickListener {
@@ -621,8 +680,231 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
 
                 }
             }
+
+            PICK_AUDIO_REQUEST -> {
+                val uri = data?.data ?: return
+                addPickedAudio(uri)
+            }
         }
         mAdapter?.notifyDataSetChanged()
+    }
+
+    // ---------------------------------------------------------------- voice picker (as HomeWorkCreate)
+
+    private fun hasAudioSelected(): Boolean = Constant.selectedFiles.any { it.type == FileType.AUDIO }
+
+    /** "+" placeholder is item 0, so used slots = size − 1. */
+    private fun updateRemainingCount() {
+        val usedSlots = Constant.selectedFiles.size - 1
+        Constant.Remaining = (MAX_FILES - usedSlots).coerceAtLeast(0)
+    }
+
+    /**
+     * Picked audio: WAV / M4A / MP3 only, max 3 minutes, copied into the cache as
+     * Communication_<time>.<ext> and added as FileType.AUDIO. Upload/send is the existing flow
+     * (create → RecipientActivity, edit → isUploadFilesInServer → isUpdateAttachment).
+     */
+    private fun addPickedAudio(uri: Uri) {
+        if (!isAllowedAudio(uri)) {
+            Toast.makeText(this, getString(R.string.only_wav_m4a_mp3_allowed), Toast.LENGTH_SHORT).show()
+            return
+        }
+        try {
+            contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        } catch (e: SecurityException) {
+            Log.w("AttachmentAudio", "No persistable permission for $uri", e)
+        }
+
+        val mediaPlayer = MediaPlayer()
+        try {
+            mediaPlayer.setDataSource(this, uri)
+            mediaPlayer.prepare()
+            val durationInMillis = mediaPlayer.duration
+            mediaPlayer.release()
+            if (durationInMillis > MAX_AUDIO_DURATION_MS) {
+                showDurationLimitDialog(getString(R.string.Audio_below_3_minutes))
+                return
+            }
+
+            val extension = getAudioExtension(uri)
+            val timeStamp = SimpleDateFormat(Constant.yyyyMMdd_HHmmssSSS, Locale.getDefault()).format(Date())
+            val outputFile = File(cacheDir, "${Constant.Communication_}${timeStamp}.$extension")
+            contentResolver.openInputStream(uri)?.use { input ->
+                FileOutputStream(outputFile).use { output -> input.copyTo(output) }
+            }
+
+            if (Constant.selectedFiles.size < MAX_FILES + 1) {
+                Constant.selectedFiles.add(FileItem(outputFile.absolutePath, FileType.AUDIO))
+                updateRemainingCount()
+            } else {
+                Toast.makeText(this, getString(R.string.max_10_files_allowed), Toast.LENGTH_SHORT).show()
+                outputFile.delete()
+            }
+        } catch (e: Exception) {
+            mediaPlayer.release()
+            e.printStackTrace()
+            Toast.makeText(this, getString(R.string.Failed_load_audio), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun isAllowedAudio(uri: Uri): Boolean {
+        val mimeType = contentResolver.getType(uri)
+        val name = getFileName(uri).lowercase()
+        return mimeType == "audio/wav" || mimeType == "audio/x-wav" ||
+                mimeType == "audio/mp4" || mimeType == "audio/mpeg" ||
+                name.endsWith(".wav") || name.endsWith(".m4a") || name.endsWith(".mp3")
+    }
+
+    private fun getAudioExtension(uri: Uri): String {
+        return when (contentResolver.getType(uri)) {
+            "audio/wav", "audio/x-wav" -> "wav"
+            "audio/mp4" -> "m4a"
+            "audio/mpeg" -> "mp3"
+            else -> {
+                val name = getFileName(uri).lowercase()
+                when {
+                    name.endsWith(".wav") -> "wav"
+                    name.endsWith(".m4a") -> "m4a"
+                    name.endsWith(".mp3") -> "mp3"
+                    else -> ""
+                }
+            }
+        }
+    }
+
+    private fun showDurationLimitDialog(message: String) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.Invalid_Duration))
+            .setMessage(message)
+            .setPositiveButton(getString(R.string.permission_ok)) { dialog, _ -> dialog.dismiss() }
+            .setCancelable(false)
+            .show()
+    }
+
+    // ---------------------------------------------------------------- voice recorder (as HomeWorkCreate)
+
+    private fun checkRecordPermissionAndStartRecording() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            == PackageManager.PERMISSION_GRANTED
+        ) {
+            startVoiceRecording()
+        } else if (audioPermissionDeniedCount >= 2 &&
+            !ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.RECORD_AUDIO)
+        ) {
+            showAudioPermissionSettingsDialog()
+        } else {
+            ActivityCompat.requestPermissions(
+                this, arrayOf(Manifest.permission.RECORD_AUDIO), RECORD_AUDIO_PERMISSION_REQUEST_CODE
+            )
+        }
+    }
+
+    private fun showAudioPermissionSettingsDialog() {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.permission_required))
+            .setMessage(getString(R.string.microphone_permission_is_permanently_denied_please_enable_it_from_app_settings))
+            .setCancelable(false)
+            .setPositiveButton(getString(R.string.go_to_settings)) { _, _ ->
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                    data = Uri.parse("package:$packageName")
+                })
+            }
+            .setNegativeButton(getString(R.string.Cancel)) { dialog, _ -> dialog.dismiss() }
+            .show()
+    }
+
+    /**
+     * Records with MediaRecorder (MPEG-4 / AAC) into recordings/ and shows the shared
+     * "listening… Stop" dialog. The file is named .m4a to match what is recorded, so S3 gets
+     * audio/mp4 and the parent preview can play it.
+     */
+    private fun startVoiceRecording() {
+        if (isRecording) return
+
+        val timeStamp = SimpleDateFormat(Constant.yyyyMMdd_HHmmssSSS, Locale.getDefault()).format(Date())
+        val storageDir: File = getExternalFilesDir("recordings") ?: cacheDir
+        val audioFile: File = try {
+            File.createTempFile("${Constant.Communication_}${timeStamp}_", ".m4a", storageDir)
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+            Toast.makeText(this, getString(R.string.could_not_create_file_for_audio), Toast.LENGTH_SHORT).show()
+            return
+        }
+        recordingFilePath = audioFile.absolutePath
+
+        mediaRecorder = MediaRecorder().apply {
+            setAudioSource(MediaRecorder.AudioSource.MIC)
+            setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            setOutputFile(recordingFilePath)
+            try {
+                prepare()
+                start()
+                isRecording = true
+            } catch (e: Exception) {
+                e.printStackTrace()
+                releaseRecorder()
+                Toast.makeText(
+                    this@Attachment, getString(R.string.failed_to_start_recording), Toast.LENGTH_SHORT
+                ).show()
+                return
+            }
+        }
+
+        val dialogView = layoutInflater.inflate(R.layout.dialog_voice_recording, null)
+        val stopBtn = dialogView.findViewById<TextView>(R.id.btnStop)
+        val dialog = AlertDialog.Builder(this).setView(dialogView).setCancelable(false).create()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.show()
+        stopBtn.setOnClickListener {
+            stopVoiceRecording()
+            dialog.dismiss()
+        }
+    }
+
+    private fun stopVoiceRecording() {
+        if (!isRecording) return
+        isRecording = false
+        try {
+            mediaRecorder?.stop()
+        } catch (e: RuntimeException) {
+            Log.w("AttachmentRecorder", "stop() failed", e)
+        }
+        mediaRecorder?.release()
+        mediaRecorder = null
+
+        recordingFilePath?.let { path ->
+            val file = File(path)
+            if (file.exists() && file.length() > 0) {
+                if (Constant.selectedFiles.size < MAX_FILES + 1) {
+                    Constant.selectedFiles.add(FileItem(path, FileType.AUDIO))
+                    mAdapter?.notifyDataSetChanged()
+                    updateRemainingCount()
+                    Toast.makeText(this, getString(R.string.audio_recorded_and_added), Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, getString(R.string.max_10_files_allowed), Toast.LENGTH_SHORT).show()
+                    file.delete()
+                }
+            } else {
+                Toast.makeText(this, getString(R.string.recording_failed_file_empty), Toast.LENGTH_SHORT).show()
+                file.delete()
+            }
+        }
+        recordingFilePath = null
+    }
+
+    private fun releaseRecorder() {
+        if (isRecording) {
+            stopVoiceRecording()
+        } else {
+            mediaRecorder?.release()
+            mediaRecorder = null
+        }
+    }
+
+    override fun onDestroy() {
+        releaseRecorder()
+        super.onDestroy()
     }
 
     private fun getPathFromUri(uri: Uri): File? {

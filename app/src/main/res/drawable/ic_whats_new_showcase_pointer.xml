@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Up-pointing tip of the What's New showcase bubble (same colour + 0.5dp stroke as bg_whats_new_showcase).
+    1 viewport unit = 1dp. The bubble overlaps the bottom 1dp of this tip (WhatsNewShowcase.place) and the
+    tip is drawn above it, so the fill hides the bubble's top stroke under the tip; the stroke runs only
+    along the two slanted sides and stops on the bubble's stroke line (y 9.25), so the outline is continuous.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="10dp"
+    android:viewportWidth="20"
+    android:viewportHeight="10">
+    <path
+        android:fillColor="@color/dark_blue_color"
+        android:pathData="M0.5,10 L8.6,1.1 Q10,-0.3 11.4,1.1 L19.5,10 Z" />
+    <path
+        android:pathData="M1.18,9.25 L8.6,1.1 Q10,-0.3 11.4,1.1 L18.82,9.25"
+        android:strokeWidth="0.2"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+</vector>

@@ -85,8 +85,8 @@ class EventFilePathAdapter(
                 }
 
                 Constant.AUDIO -> {
-                    Glide.with(context).load(R.drawable.voice).into(DefaultImage)
-                    DefaultImage.setImageResource(R.drawable.voice)
+                    Glide.with(context).load(R.drawable.audio_icon2).into(DefaultImage)
+                    DefaultImage.setImageResource(R.drawable.audio_icon2)
                 }
 
                 Constant.PDF, Constant.DOC, Constant.DOCX, Constant.TXT, Constant.PPT, Constant.PPTX, Constant.EXCEL, Constant.VIDEO -> {

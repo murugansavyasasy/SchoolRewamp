@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    What's New showcase (SchoolHomeFragment / WhatsNewShowcase).
+    Full-screen transparent layer: a tap outside the bubble hides it.
+    Pointer and bubble are positioned in code (absolute x/y under the sparkle button),
+    so both use top|left gravity and are moved with translationX/Y.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lytShowcaseRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="@android:color/transparent"
+    tools:ignore="RtlHardcoded">
+
+    <LinearLayout
+        android:id="@+id/lytShowcaseBubble"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|left"
+        android:background="@drawable/bg_whats_new_showcase"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/twenty"
+        android:paddingTop="@dimen/eighteen"
+        android:paddingEnd="@dimen/twenty"
+        android:paddingBottom="@dimen/eighteen">
+
+        <TextView
+            android:id="@+id/lblShowcaseTitle"
+            style="@style/CustomTextStylePoppinsBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/whats_new_showcase_title"
+            android:textAlignment="viewStart"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/eighteen_sp" />
+
+        <TextView
+            android:id="@+id/lblShowcaseMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/five"
+            android:maxWidth="260dp"
+            android:text="@string/whats_new_showcase_message"
+            android:textAlignment="viewStart"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/fifteen_sp" />
+
+        <LinearLayout
+            android:id="@+id/lytShowcaseExplore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fifteen"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/two"
+            android:paddingBottom="@dimen/two">
+
+            <TextView
+                android:id="@+id/lblShowcaseExplore"
+                style="@style/CustomTextStylePoppinsBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/explore_now"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/fifteen_sp" />
+
+            <!-- ic_arrow_forward is autoMirrored, so it points the right way in Arabic -->
+            <ImageView
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
+                android:layout_marginStart="@dimen/eight"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_arrow_forward"
+                app:tint="@android:color/white" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- after the bubble so it is drawn on top: hides the bubble's top stroke under the tip -->
+    <ImageView
+        android:id="@+id/imgShowcasePointer"
+        android:layout_width="20dp"
+        android:layout_height="10dp"
+        android:layout_gravity="top|left"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_whats_new_showcase_pointer" />
+</FrameLayout>
