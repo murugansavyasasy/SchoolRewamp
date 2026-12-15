@@ -124,6 +124,15 @@ class AttachmentMediaAdapter(
                 Constant.VIDEO -> {
                     DefaultImage.setImageResource(R.drawable.video_icon_2)
                 }
+
+                // Same audio icon as the homework file grid (HomeWorkChildAdapter); no web thumbnail.
+                // Tap opens FilesViewActivity, which plays it (FileViewerAdapter AUDIO branch).
+                Constant.AUDIO -> {
+                    WebViewThumbnail.visibility = View.GONE
+                    loadingBar.visibility = View.GONE
+                    DefaultImage.setImageResource(R.drawable.audio_icon2)
+                    DefaultImage.visibility = View.VISIBLE
+                }
             }
 
             fileItem.setOnClickListener {
