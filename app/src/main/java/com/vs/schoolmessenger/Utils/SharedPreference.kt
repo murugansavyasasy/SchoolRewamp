@@ -40,6 +40,10 @@ object SharedPreference {
     private const val KEY_FINGER_PRINT_SETUP_SKIP = "finger_print_setup_skip"
     const val KEY_SCHOOL_DASHBOARD_TOUR = "school_dashboard_tour"
     const val KEY_PARENT_DASHBOARD_TOUR = "parent_dashboard_tour"
+    // NEW feature icon: last feature version the user clicked, separate for school and parent
+    // (compared with Constant.currentSchoolVersion / Constant.currentParentVersion)
+    private const val KEY_SAVED_SCHOOL_FEATURE_VERSION = "saved_school_feature_version"
+    private const val KEY_SAVED_PARENT_FEATURE_VERSION = "saved_parent_feature_version"
 
     // Lazy master key — only created when first accessed, with try-catch
     private val masterKeyAlias: String? by lazy {
@@ -260,5 +264,23 @@ object SharedPreference {
 
     fun setTourShown(context: Context, key: String) {
         prefs(context).edit().putBoolean(key, true).apply()
+    }
+
+    // NEW feature icon: saved versions (default 0 = never clicked). Stored like the tour flags, so
+    // they survive app close / kill / reopen / device restart and are never reset on launch.
+    fun getSavedSchoolFeatureVersion(context: Context): Int {
+        return prefs(context).getInt(KEY_SAVED_SCHOOL_FEATURE_VERSION, 0)
+    }
+
+    fun setSavedSchoolFeatureVersion(context: Context, version: Int) {
+        prefs(context).edit().putInt(KEY_SAVED_SCHOOL_FEATURE_VERSION, version).apply()
+    }
+
+    fun getSavedParentFeatureVersion(context: Context): Int {
+        return prefs(context).getInt(KEY_SAVED_PARENT_FEATURE_VERSION, 0)
+    }
+
+    fun setSavedParentFeatureVersion(context: Context, version: Int) {
+        prefs(context).edit().putInt(KEY_SAVED_PARENT_FEATURE_VERSION, version).apply()
     }
 }

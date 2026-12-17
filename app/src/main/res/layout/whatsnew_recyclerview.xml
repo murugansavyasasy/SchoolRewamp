@@ -20,12 +20,23 @@
             android:orientation="vertical"
             android:paddingBottom="@dimen/twenty">
 
-            <ImageView
-                android:id="@+id/banner_image"
+            <!-- file_path files (same as Message From Management preview: rcAttachement + indicator) -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rcAttachement"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:adjustViewBounds="true"
-                android:scaleType="centerCrop" />
+                android:layout_height="@dimen/two_hundred"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_marginEnd="@dimen/ten"
+                android:layout_marginBottom="@dimen/ten"
+                android:visibility="gone" />
+
+            <me.relex.circleindicator.CircleIndicator2
+                android:id="@+id/indicator"
+                style="@style/IndicatorStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/twenty"
+                android:layout_gravity="center_horizontal"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/menu_name"

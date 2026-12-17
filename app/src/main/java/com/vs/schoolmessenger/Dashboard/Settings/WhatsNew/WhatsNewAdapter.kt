@@ -6,15 +6,17 @@ import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.vs.schoolmessenger.Dashboard.Settings.WhatsNew.Model.WhatsNewUpdateData
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.MessageFromManagement.Adapter.AttachmentMediaAdapter
+import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.ShimmerUtil
+import me.relex.circleindicator.CircleIndicator2
 
 class WhatsNewAdapter(
     private var itemList: List<WhatsNewUpdateData>?,
@@ -59,7 +61,8 @@ class WhatsNewAdapter(
 
         private val titleText = itemView.findViewById<TextView>(R.id.menu_name)
         private val descText = itemView.findViewById<TextView>(R.id.description_value)
-        private val bannerImage = itemView.findViewById<ImageView>(R.id.banner_image)
+        private val rcAttachement = itemView.findViewById<RecyclerView>(R.id.rcAttachement)
+        private val indicator = itemView.findViewById<CircleIndicator2>(R.id.indicator)
         private val btnLearnMore = itemView.findViewById<TextView>(R.id.btnLearnMore)
         private val explore_linearlayout =
             itemView.findViewById<LinearLayout>(R.id.explore_linearlayout)
@@ -71,10 +74,28 @@ class WhatsNewAdapter(
             titleText.text = data.name
             descText.text = data.description
 
-            Glide.with(itemView.context)
-                .load(data.downloadable_image)
-                .fitCenter()
-                .into(bannerImage)
+            // file_path files (downloadable_image no longer used) — same as Message From Management:
+            // none -> hidden, 1 -> list only, more -> list + indicator. Tap opens FilesViewActivity.
+            if (data.file_path.isNullOrEmpty()) {
+                indicator.visibility = View.GONE
+                rcAttachement.visibility = View.GONE
+            } else {
+                if (data.file_path.size == 1) {
+                    rcAttachement.visibility = View.VISIBLE
+                    indicator.visibility = View.GONE
+                } else {
+                    indicator.visibility = View.VISIBLE
+                    rcAttachement.visibility = View.VISIBLE
+                }
+                rcAttachement.layoutManager =
+                    LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+                rcAttachement.adapter = AttachmentMediaAdapter(
+                    data.file_path,
+                    context,
+                    Constant.isShimmerViewDisable
+                )
+                indicator.attachToRecyclerView(rcAttachement)
+            }
 
             if (data.app_redirect_link.isNullOrEmpty()) {
                 explore_linearlayout.visibility = View.GONE
@@ -167,4 +188,28 @@ class WhatsNewAdapter(
             ShimmerUtil.startShimmer(itemView)
         }
     }
+}
+
+/**
+ * Same helper as MessageFromManagement.attachToRecyclerView (dots follow the first visible file).
+ * Old scroll listeners are cleared first because the page view is reused for other updates.
+ */
+private fun CircleIndicator2.attachToRecyclerView(recyclerView: RecyclerView) {
+    val adapter = recyclerView.adapter ?: return
+    this.createIndicators(adapter.itemCount, 0)
+
+    recyclerView.clearOnScrollListeners()
+    recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+        override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+            val layoutManager = rv.layoutManager as? LinearLayoutManager ?: return
+            val firstVisible = layoutManager.findFirstVisibleItemPosition()
+            this@attachToRecyclerView.animatePageSelected(firstVisible)
+        }
+    })
+
+    adapter.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
+        override fun onChanged() {
+            this@attachToRecyclerView.createIndicators(adapter.itemCount, 0)
+        }
+    })
 }

@@ -486,7 +486,7 @@
                         android:layout_marginStart="@dimen/five"
                         android:gravity="center"
                         android:textSize="12sp"
-                        android:text="@string/update_profile_photo"
+                        android:text="@string/update_student_photo"
                         android:textColor="@color/white">
 
                     </TextView>

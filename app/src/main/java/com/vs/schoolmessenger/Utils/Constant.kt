@@ -133,6 +133,20 @@ object Constant {
     var isDeviceType = "Android"
     var isVersionId = 228
 
+    // ---------------- NEW feature icon (What's New sparkle in the home header) ----------------
+    // Independent of isVersionId (app version) -> changing one never affects the other.
+    // School and Parent are tracked separately. Increase a value ONLY when a new feature should
+    // show the NEW icon on that side (1 -> 2 -> 3 ...), not for every app release.
+    //   currentXVersion >  saved version -> NEW icon shown
+    //   currentXVersion <= saved version -> NEW icon hidden
+    // Saved version (default 0) is stored automatically in SharedPreference when the user taps the
+    // NEW icon: getSavedSchoolFeatureVersion / getSavedParentFeatureVersion. It survives app kill,
+    // reopen and device restart, and is never reset on app launch or dashboard load.
+    // A user who skipped releases still sees NEW (e.g. current 2 > saved 0).
+    // Used in: SchoolHomeFragment / ParentHomeFragment (lottieWhatsNew).
+    val currentSchoolVersion = 1
+    val currentParentVersion = 1
+
 
     var terms_condition = "https://schoolchimes.com/vs_web/terms_conditions/"
     var isShimmerViewShow = true

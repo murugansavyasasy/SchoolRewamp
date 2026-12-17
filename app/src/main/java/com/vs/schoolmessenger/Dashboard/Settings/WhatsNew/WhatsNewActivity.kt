@@ -66,8 +66,7 @@ class WhatsNewActivity : BaseActivity<ActivityWhatsNewBinding>(), View.OnClickLi
             } else {
                 binding.rcywhatsnew.visibility = View.GONE
                 binding.lytList.visibility = View.VISIBLE
-                binding.txtNoData.text =
-                    getString(R.string.something_went_wrong_please_try_again_later)
+                binding.txtNoData.text =response?.message?:getString(R.string.something_went_wrong_please_try_again_later)
             }
         }
     }
