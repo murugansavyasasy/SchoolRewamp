@@ -3,7 +3,9 @@
      adapter inflates sc_onboarding_art_N into frmArt and scales it to fit; pages without one show the
      API image in imgOnboard), then the title from the API (txtTitle) and the page's feature chips
      (sc_onboarding_chips_N into frmChips) in a fixed-height block; the stage ends 24dp above the title, like the design, so the page indicator in
-     new_features.xml always sits just above the title. txtDesc stays hidden, as before. -->
+     new_features.xml always sits just above the title. Between title and chips: the page's description from the
+     features API (txtDesc), in full; the block is 268dp (was 170) and scrolls (scrollTitleBlock) when a long title or
+     description does not fit, with a fading edge to show there is more. The art scales to the rest. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -15,7 +17,7 @@
         android:layout_height="@dimen/zero"
         android:layout_marginBottom="@dimen/twenty_four"
         android:clipChildren="false"
-        app:layout_constraintBottom_toTopOf="@id/lnrTitleBlock"
+        app:layout_constraintBottom_toTopOf="@id/scrollTitleBlock"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -42,26 +44,48 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <LinearLayout
-        android:id="@+id/lnrTitleBlock"
+    <!-- Safety for long API text: the title block keeps its fixed height and scrolls inside it -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollTitleBlock"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/one_seventy"
+        android:layout_height="@dimen/two_sixty_eight"
         android:layout_marginStart="@dimen/twenty_four"
         android:layout_marginEnd="@dimen/twenty_four"
         android:layout_marginBottom="@dimen/sixteen"
-        android:orientation="vertical"
+        android:fadingEdgeLength="@dimen/twenty_four"
+        android:overScrollMode="ifContentScrolls"
+        android:requiresFadingEdge="vertical"
+        android:scrollbars="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
+
+    <LinearLayout
+        android:id="@+id/lnrTitleBlock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/eight">
 
         <TextView
             android:id="@+id/txtTitle"
             style="@style/SC.Text.Display"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="3"
             android:text="" />
+
+        <!-- Description from the features API (GetFeatureData.description); hidden when the API sends none -->
+        <TextView
+            android:id="@+id/txtDesc"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ten"
+            android:lineHeight="@dimen/twenty_two_sp"
+            android:text=""
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fifteen_sp" />
 
         <!-- Chips wrap onto more lines when a translation is too wide (design: wrap, gap 8) -->
         <FrameLayout
@@ -70,12 +94,5 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/fourteen" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/txtDesc"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

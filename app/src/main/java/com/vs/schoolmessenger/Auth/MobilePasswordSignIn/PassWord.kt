@@ -7,6 +7,7 @@ import android.content.Intent
 import android.graphics.Paint
 import android.text.InputType
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.JsonObject
@@ -49,6 +50,7 @@ class PassWord : BaseActivity<PassWordNewBinding>(), View.OnClickListener {
         // Redesign: white header (dark status-bar icons) and the number being signed in, tap = change it
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
         binding.frmSigninArt.fitSigninArt()
+        showAccountOnCard()
         if (!Constant.isMobileNumber.isNullOrEmpty()) {
             binding.lblMobilePill.text = Constant.isMobileNumber
             Glide.with(this).load(Constant.country_details?.flag_url)
@@ -259,5 +261,37 @@ class PassWord : BaseActivity<PassWordNewBinding>(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
+    }
+
+    // Account card in the illustration: first name, role and school from the validate-user response that the
+    // mobile number step kept in Constant.user_details (the staff record first, else the first child's school).
+    // A value the API leaves empty keeps its placeholder bar.
+    private fun showAccountOnCard() {
+        val details = Constant.user_details ?: return
+        val staffList: List<StaffDetails>? = details.staff_details // Gson can leave a missing list null
+        val childList: List<ChildDetails>? = details.child_details
+        val staff = staffList?.firstOrNull()
+        val child = childList?.firstOrNull()
+        val firstName = staff?.name?.trim()?.substringBefore(' ')
+        val role = staff?.role?.takeIf { it.isNotBlank() } ?: details.role_name
+        val school = staff?.school_name?.takeIf { it.isNotBlank() } ?: child?.school_name
+        val logo = staff?.school_logo?.takeIf { it.isNotBlank() } ?: child?.school_logo_url
+        with(binding.incSigninArt) {
+            showOnCard(lblArtName, barArtName, firstName)
+            showOnCard(lblArtRole, barArtRole, role)
+            showOnCard(lblArtSchool, barArtSchool, school)
+            if (!logo.isNullOrBlank()) {
+                Glide.with(this@PassWord).load(logo)
+                    .placeholder(R.drawable.school_sample).error(R.drawable.school_sample)
+                    .into(imgArtSchoolLogo)
+            }
+        }
+    }
+
+    private fun showOnCard(label: TextView, bar: View, value: String?) {
+        val text = value?.trim().orEmpty()
+        label.text = text
+        label.visibility = if (text.isEmpty()) View.GONE else View.VISIBLE
+        bar.visibility = if (text.isEmpty()) View.VISIBLE else View.GONE
     }
 }

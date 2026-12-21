@@ -6,8 +6,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/sixteen"
     android:background="@drawable/sc_drawer_header_bg"
     android:clipChildren="false">
+    <!-- Design (Principal-Menu): panel ends 300dp from the top (50 under the chips); the first row starts 18 below
+         it (16 margin + the row's 2dp inset) -->
 
     <ImageView
         android:layout_width="match_parent"
@@ -24,7 +27,7 @@
         android:paddingStart="@dimen/twenty_four"
         android:paddingTop="@dimen/twenty_eight"
         android:paddingEnd="@dimen/twenty_four"
-        android:paddingBottom="@dimen/twenty_four">
+        android:paddingBottom="@dimen/fifty">
 
         <FrameLayout
             android:layout_width="@dimen/ninety_four"
@@ -67,9 +70,10 @@
             style="@style/SC.Text.Bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/sixteen"
+            android:layout_marginTop="@dimen/fourteen"
             android:ellipsize="end"
             android:letterSpacing="-0.012"
+            android:lineHeight="@dimen/thirty_sp"
             android:maxLines="1"
             android:text=""
             android:textAlignment="viewStart"

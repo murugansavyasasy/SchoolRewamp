@@ -32,6 +32,7 @@ class OnboardingAdapter(
         val stage: FrameLayout = itemView.findViewById(R.id.frmStage)
         val art: FrameLayout = itemView.findViewById(R.id.frmArt)
         val chips: FrameLayout = itemView.findViewById(R.id.frmChips)
+        val textScroll: View = itemView.findViewById(R.id.scrollTitleBlock)
     }
 
     companion object {
@@ -58,6 +59,7 @@ class OnboardingAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
+        holder.textScroll.scrollTo(0, 0) // a recycled page starts at the top of its text
 
         holder.art.removeAllViews()
         holder.chips.removeAllViews()
@@ -80,7 +82,7 @@ class OnboardingAdapter(
                 }
             }
             holder.title.text = item.title
-            holder.desc.text = item.description
+            bindDescription(holder, item)
             return
         }
         holder.art.visibility = View.GONE
@@ -102,6 +104,13 @@ class OnboardingAdapter(
 
 
         holder.title.text = item.title
-        holder.desc.text = item.description
+        bindDescription(holder, item)
+    }
+
+    // Description as the features API sends it; the line is hidden when it is empty
+    private fun bindDescription(holder: ViewHolder, item: GetFeatureData) {
+        val description: String? = item.description // Gson can leave a missing field null
+        holder.desc.text = description?.trim().orEmpty()
+        holder.desc.visibility = if (description.isNullOrBlank()) View.GONE else View.VISIBLE
     }
 }

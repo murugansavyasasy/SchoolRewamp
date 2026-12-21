@@ -118,14 +118,14 @@
 
 
             <!-- Page indicator: bars hang from a thin rail (bars are added in code). The page title block
-                 (item_onboarding) is 170dp tall with a 16dp bottom margin, so its top is 186dp above Next;
-                 204 = 186 + 8 (design gap) + 7 (dot) + 3 (dot margin), so the dot no longer touches the title -->
+                 (item_onboarding) is 268dp tall with a 16dp bottom margin, so its top is 284dp above Next;
+                 302 = 284 + 8 (design gap) + 7 (dot) + 3 (dot margin), so the dot no longer touches the title -->
             <LinearLayout
                 android:id="@+id/layoutDots"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/twenty_six"
                 android:layout_marginStart="@dimen/twenty"
-                android:layout_marginBottom="@dimen/two_hundred_four"
+                android:layout_marginBottom="@dimen/three_hundred_two"
                 android:background="@drawable/sc_chime_rail"
                 android:gravity="top"
                 android:orientation="horizontal"
