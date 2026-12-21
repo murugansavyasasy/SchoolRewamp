@@ -1056,7 +1056,7 @@
     <string name="max_mark">"คะแนนสูงสุด : "</string>
     <string name="are_you_want_to_save_the_marks">คุณต้องการบันทึกคะแนนหรือไม่</string>
     <string name="failed_to_process_marksheet">ไม่สามารถประมวลผลเอกสารคะแนนได้</string>
-    <string name="max_mark_is">คะแนนสูงสุดคือ %1$d</string>
+    <string name="max_mark_is">คะแนนสูงสุดคือ %1$s</string>
     <string name="existing_marks_differ_from_the_newly_uploaded_data">คะแนนที่มีอยู่แตกต่างจากข้อมูลที่อัปโหลดใหม่</string>
     <string name="are_you_sure_you_want_to_delete_this_assignment">คุณแน่ใจหรือไม่ว่าต้องการลบงานนี้?</string>
     <string name="note_the_following_students_are_marked_as_absent_their_parents_will_receive_an_automatic_call_please_double_check_before_confirming_attendance2">📢 หมายเหตุ: นักเรียนต่อไปนี้ถูกทำเครื่องหมายว่าขาดเรียน 📞 ผู้ปกครองจะได้รับสายอัตโนมัติ กรุณาตรวจสอบก่อนยืนยันการเข้าเรียน</string>

@@ -1056,7 +1056,7 @@
     <string name="max_mark">"अधिकतम अंक : "</string>
     <string name="are_you_want_to_save_the_marks">क्या आप अंक सहेजना चाहते हैं</string>
     <string name="failed_to_process_marksheet">मार्कशीट संसाधित करने में विफल</string>
-    <string name="max_mark_is">अधिकतम अंक %1$d है</string>
+    <string name="max_mark_is">अधिकतम अंक %1$s है</string>
     <string name="existing_marks_differ_from_the_newly_uploaded_data">मौजूदा अंक नए अपलोड किए गए डेटा से भिन्न हैं।</string>
     <string name="are_you_sure_you_want_to_delete_this_assignment">क्या आप वाकई इस असाइनमेंट को हटाना चाहते हैं?</string>
     <string name="note_the_following_students_are_marked_as_absent_their_parents_will_receive_an_automatic_call_please_double_check_before_confirming_attendance2">📢 नोट: निम्नलिखित छात्रों को अनुपस्थित चिह्नित किया गया है। 📞 उनके अभिभावकों को स्वचालित कॉल प्राप्त होगी। उपस्थिति की पुष्टि से पहले कृपया दोबारा जाँच करें</string>

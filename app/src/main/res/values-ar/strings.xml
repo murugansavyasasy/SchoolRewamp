@@ -1056,7 +1056,7 @@
     <string name="max_mark">"الدرجة القصوى : "</string>
     <string name="are_you_want_to_save_the_marks">هل تريد حفظ الدرجات</string>
     <string name="failed_to_process_marksheet">فشل في معالجة كشف الدرجات</string>
-    <string name="max_mark_is">الدرجة القصوى هي %1$d</string>
+    <string name="max_mark_is">الدرجة القصوى هي %1$s</string>
     <string name="existing_marks_differ_from_the_newly_uploaded_data">الدرجات الحالية تختلف عن البيانات المرفوعة حديثًا.</string>
     <string name="are_you_sure_you_want_to_delete_this_assignment">هل أنت متأكد أنك تريد حذف هذا الواجب؟</string>
     <string name="note_the_following_students_are_marked_as_absent_their_parents_will_receive_an_automatic_call_please_double_check_before_confirming_attendance2">📢 ملاحظة: تم تحديد الطلاب التاليين كغائبين. 📞 سيتلقى أولياء أمورهم مكالمة تلقائية. يرجى التحقق قبل تأكيد الحضور</string>

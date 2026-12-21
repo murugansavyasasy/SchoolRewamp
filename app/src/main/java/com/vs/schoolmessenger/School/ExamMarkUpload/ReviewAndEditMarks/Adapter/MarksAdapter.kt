@@ -26,6 +26,7 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.ExamMarkUpload.Interface.OnMarksChangedListener
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.MarkColumn
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.StudentMarkList
+import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.toMarkText
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.HorizontalScrollSync
 
@@ -439,7 +440,8 @@ class MarksAdapter(
                             InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
                     // Attendance is a plain day-count field (e.g. Total Working Days,
                     // Present Days) — numeric keyboard, no cap-characters flag.
-                    column.isAttendance -> InputType.TYPE_CLASS_NUMBER
+                    column.isAttendance -> InputType.TYPE_CLASS_NUMBER or
+                            InputType.TYPE_NUMBER_FLAG_DECIMAL
                     else -> InputType.TYPE_CLASS_TEXT
                 }
                 setPadding(10, 10, 10, 4)
@@ -533,11 +535,11 @@ class MarksAdapter(
             return
         }
 
-        if (column.maxMark > 0 && doubleValue != null && doubleValue > column.maxMark) {
+        if (column.maxMark > 0.0 && doubleValue != null && doubleValue > column.maxMark) {
             showError(
                 et,
                 icon,
-                context.getString(R.string.max_mark_is, column.maxMark)
+                context.getString(R.string.max_mark_is, column.maxMark.toMarkText())
             )
             return
         }

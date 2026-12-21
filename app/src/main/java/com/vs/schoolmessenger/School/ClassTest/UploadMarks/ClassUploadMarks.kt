@@ -52,6 +52,7 @@ import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.Issu
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.MarkColumn
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.MaxMarkIssue
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.StudentMarkList
+import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.toMarkText
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.HorizontalScrollSync
 import com.vs.schoolmessenger.Utils.SharedPreference
@@ -431,7 +432,7 @@ class ClassUploadMarks : BaseActivity<ClassUploadReviewBinding>(), View.OnClickL
                     activityId = activity.classTestSubjectId,
                     activityName = activity.activityName,
                     selected_name = activity.activityName,
-                    maxMark = activity.maxMark.toIntOrNull() ?: 100
+                    maxMark = activity.maxMark.trim().toDoubleOrNull() ?: 100.0
                 )
                 result.add(column to activity)
             }
@@ -508,7 +509,7 @@ class ClassUploadMarks : BaseActivity<ClassUploadReviewBinding>(), View.OnClickL
             })
 
             layout.addView(TextView(this).apply {
-                text = context.getString(R.string.max_mark) + col.maxMark
+                text = context.getString(R.string.max_mark) + col.maxMark.toMarkText()
                 gravity = Gravity.CENTER
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
                 setTextColor(Color.GRAY)
@@ -885,7 +886,7 @@ class ClassUploadMarks : BaseActivity<ClassUploadReviewBinding>(), View.OnClickL
                     summary.total++
                     summary.maxMarkCount++
                     summary.details.add(
-                        IssueDetail(subject, selected, "Max mark exceeded (${value}/${column.maxMark})")
+                        IssueDetail(subject, selected, "Max mark exceeded (${value}/${column.maxMark.toMarkText()})")
                     )
                 }
             }

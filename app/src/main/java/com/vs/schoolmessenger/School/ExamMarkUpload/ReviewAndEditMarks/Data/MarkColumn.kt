@@ -7,7 +7,7 @@ data class MarkColumn(
     val activityId: String,
     val activityName: String,
     val selected_name: String,
-    val maxMark: Int,
+    val maxMark: Double,
     val isRubric: Boolean = false,
     val rubricId: String? = null,
     val rubricName: String? = null,
