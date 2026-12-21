@@ -17,3 +17,4 @@ local.properties
 *.local.md
 .claude
 local.*/
+skills-lock.json
