@@ -306,6 +306,9 @@ object APIMethods {
     const val one_view_online_payments = "admin/api/student-one-view-report/online-payments"
     const val one_view_discounts = "admin/api/student-one-view-report/discounts"
 
+    // Principal Request (base URL)
+    const val principal_request_list = "admin/api/principal-request-list"
+
 }
 
 

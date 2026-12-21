@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Principal Request: one request card (Student leave / Staff leave / Parent concern) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_pr_card"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/lytCardBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/lytTypeIcon"
+                android:layout_width="40dp"
+                android:layout_height="40dp">
+
+                <ImageView
+                    android:id="@+id/imgTypeIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    tools:src="@drawable/ic_pr_student" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/lblTypeLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/inter_bold"
+                        android:letterSpacing="0.055"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textAllCaps="true"
+                        android:textSize="11sp"
+                        tools:text="Student Leave" />
+
+                    <TextView
+                        android:id="@+id/lblDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/inter_regular"
+                        android:singleLine="true"
+                        android:textColor="@color/pr_text_muted"
+                        android:textSize="12sp"
+                        tools:text="13 Nov" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/lblName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/inter_medium"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/pr_text"
+                        android:textSize="16sp"
+                        tools:text="Sathish G" />
+
+                    <LinearLayout
+                        android:id="@+id/lytStatusPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="9dp"
+                        android:paddingEnd="9dp">
+
+                        <View
+                            android:id="@+id/viewStatusDot"
+                            android:layout_width="6dp"
+                            android:layout_height="6dp" />
+
+                        <TextView
+                            android:id="@+id/lblStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:fontFamily="@font/inter_medium"
+                            android:singleLine="true"
+                            android:textSize="12sp"
+                            tools:text="Pending" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/lblMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/inter_regular"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/pr_text_muted"
+                    android:textSize="13sp"
+                    tools:text="LKG - flower" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/lytInfoBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_pr_info_box"
+            android:paddingStart="11dp"
+            android:paddingTop="9dp"
+            android:paddingEnd="11dp"
+            android:paddingBottom="9dp"
+            app:alignItems="center"
+            app:flexWrap="wrap">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgPrimary"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_pr_calendar"
+                    app:tint="@color/pr_text" />
+
+                <TextView
+                    android:id="@+id/lblPrimary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="@color/pr_text"
+                    android:textSize="13sp"
+                    tools:text="12 – 18 Nov 2026" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lytSecondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgSecondary"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_pr_paperclip"
+                    app:tint="@color/pr_text_muted" />
+
+                <TextView
+                    android:id="@+id/lblSecondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_regular"
+                    android:textColor="@color/pr_text_muted"
+                    android:textSize="13sp"
+                    tools:text="7 days · Casual Leave" />
+            </LinearLayout>
+        </com.google.android.flexbox.FlexboxLayout>
+
+        <TextView
+            android:id="@+id/lblText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/inter_regular"
+            android:lineSpacingExtra="1dp"
+            android:maxLines="2"
+            android:textAlignment="viewStart"
+            android:textColor="@color/pr_text_sub"
+            android:textSize="13.5sp"
+            tools:text="This is sbasyacbvhbchcsa" />
+
+        <LinearLayout
+            android:id="@+id/lytNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imgNote"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_pr_check" />
+
+            <TextView
+                android:id="@+id/lblNote"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/inter_medium"
+                android:textAlignment="viewStart"
+                android:textSize="12.5sp"
+                tools:text="Approved by Sathish · 15 Dec 2026" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Buttons come from the API "actions" array (added in code) -->
+    <LinearLayout
+        android:id="@+id/lytActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp"
+        android:visibility="gone" />
+</LinearLayout>

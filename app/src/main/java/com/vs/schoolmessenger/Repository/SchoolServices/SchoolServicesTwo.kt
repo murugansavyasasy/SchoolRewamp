@@ -63,6 +63,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fe
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewCertificateExamResponse
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewFeeSummaryResponse
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileResponse
+import com.vs.schoolmessenger.School.PrincipalRequest.Model.RequestList.PrincipalRequestResponse
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -125,6 +126,7 @@ class SchoolServicesTwo {
     var oneViewReceipts: MutableLiveData<OneViewReceiptsResponse?>
     var oneViewOnlinePayments: MutableLiveData<OneViewOnlinePaymentsResponse?>
     var oneViewDiscounts: MutableLiveData<OneViewDiscountsResponse?>
+    var principalRequestList: MutableLiveData<PrincipalRequestResponse?>
 
 
     init {
@@ -185,6 +187,7 @@ class SchoolServicesTwo {
         oneViewReceipts = MutableLiveData()
         oneViewOnlinePayments = MutableLiveData()
         oneViewDiscounts = MutableLiveData()
+        principalRequestList = MutableLiveData()
 
     }
 
@@ -1673,5 +1676,37 @@ class SchoolServicesTwo {
     val oneViewDiscountsLiveData: LiveData<OneViewDiscountsResponse?>
         get() = oneViewDiscounts
 
+
+
+    // ---------------- Principal Request ----------------
+
+    // 200 with a body -> post body, anything else -> post null (same rule as the other calls here)
+    fun getPrincipalRequestList(
+        isToken: String, requestType: String, status: String, monthId: Int, yearId: Int,
+        activity: Activity
+    ) {
+        RestClient.Companion.apiInterfaces.getPrincipalRequestList(
+            isToken, requestType, status, monthId, yearId
+        )?.enqueue(object : Callback<PrincipalRequestResponse?> {
+            override fun onResponse(
+                call: Call<PrincipalRequestResponse?>, response: Response<PrincipalRequestResponse?>
+            ) {
+                Log.d("PrincipalRequestList", response.code().toString() + " - " + response.toString())
+                if (response.code() == 200 && response.body() != null) {
+                    principalRequestList.postValue(response.body())
+                } else {
+                    principalRequestList.postValue(null)
+                }
+            }
+
+            override fun onFailure(call: Call<PrincipalRequestResponse?>, t: Throwable) {
+                principalRequestList.postValue(null)
+                t.printStackTrace()
+            }
+        })
+    }
+
+    val principalRequestListLiveData: LiveData<PrincipalRequestResponse?>
+        get() = principalRequestList
 
 }

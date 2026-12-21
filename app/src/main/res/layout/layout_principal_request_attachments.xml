@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Principal Request: attachment strip, same UI as the raise concern attachments
+     (EventFilePathAdapter thumbnails + "+N"; tap opens FilesViewActivity) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lytAttachmentStrip"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_radiantwhite1"
+    android:orientation="horizontal">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcyAttachments"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/five"
+        android:paddingEnd="@dimen/five" />
+
+    <TextView
+        android:id="@+id/lblAttachmentsMore"
+        style="@style/CustomTextStylePoppinsBold"
+        android:layout_width="@dimen/thirty_six"
+        android:layout_height="@dimen/thirty_six"
+        android:layout_marginStart="@dimen/minus_fifteen"
+        android:layout_marginTop="@dimen/five"
+        android:layout_marginEnd="@dimen/five"
+        android:layout_marginBottom="@dimen/five"
+        android:background="@drawable/bg_image_background_white_coupon"
+        android:gravity="center"
+        android:textSize="@dimen/fifteen_sp"
+        android:visibility="gone"
+        tools:text="+6" />
+</LinearLayout>

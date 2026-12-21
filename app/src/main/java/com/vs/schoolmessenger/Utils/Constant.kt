@@ -232,6 +232,7 @@ object Constant {
     val M_EXAMREVIEW =222
     val M_LIBRARY =998
     val M_PRINCIPAL_DISCOUNT =999
+    val M_PRINCIPAL_REQUEST =995
     //    val M_STUDENTDATE = 996
     var SELECTED_MENU_ID = 0
     var isEmergencyVoiceNoticeBoard: Boolean? = false

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Principal Request empty state illustration -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="176dp"
+    android:height="128dp"
+    android:viewportWidth="176"
+    android:viewportHeight="128">
+    <path
+        android:fillColor="#DBE8EC"
+        android:pathData="M44,12h88a32,32 0,0 1,32 32v36a32,32 0,0 1,-32 32h-88a32,32 0,0 1,-32 -32v-36a32,32 0,0 1,32 -32z" />
+    <path
+        android:fillColor="#C2D7DE"
+        android:pathData="M29,34a5,5 0,1 0,10 0a5,5 0,1 0,-10 0" />
+    <path
+        android:fillColor="#C2D7DE"
+        android:pathData="M139.5,96a6.5,6.5 0,1 0,13 0a6.5,6.5 0,1 0,-13 0" />
+    <path
+        android:fillColor="#C2D7DE"
+        android:pathData="M138.5,28a3.5,3.5 0,1 0,7 0a3.5,3.5 0,1 0,-7 0" />
+    <path
+        android:fillColor="#C2D7DE"
+        android:pathData="M23,88a3,3 0,1 0,6 0a3,3 0,1 0,-6 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,66L60,42h56l10,24v24a6,6 0,0 1,-6 6H56a6,6 0,0 1,-6 -6V66Z"
+        android:strokeWidth="3"
+        android:strokeColor="#E06714"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M50,66h22a16,16 0,0 0,32 0h22"
+        android:strokeWidth="3"
+        android:strokeColor="#E06714"
+        android:strokeLineJoin="round" />
+</vector>

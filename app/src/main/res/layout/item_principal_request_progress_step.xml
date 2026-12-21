@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Principal Request detail: one step of the parent concern "Progress" timeline -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <FrameLayout
+        android:id="@+id/lytStepDot"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgStepCheck"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_pr_check"
+            app:tint="@color/white" />
+    </FrameLayout>
+
+    <View
+        android:id="@+id/viewStepLine"
+        android:layout_width="2dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:minHeight="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/lytStepDot"
+        app:layout_constraintStart_toStartOf="@id/lytStepDot"
+        app:layout_constraintTop_toBottomOf="@id/lytStepDot" />
+
+    <LinearLayout
+        android:id="@+id/lytStepBody"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/lytStepDot"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/lblStepTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:minHeight="24dp"
+            android:gravity="center_vertical"
+            android:textAlignment="viewStart"
+            android:textColor="@color/pr_text"
+            android:textSize="14.5sp"
+            tools:text="Acknowledged by Sathish" />
+
+        <TextView
+            android:id="@+id/lblStepMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_regular"
+            android:textAlignment="viewStart"
+            android:textColor="@color/pr_text_muted"
+            android:textSize="12.5sp"
+            tools:text="13 Nov 2026, 2:53 PM" />
+
+        <TextView
+            android:id="@+id/lblStepNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_pr_info_box"
+            android:fontFamily="@font/inter_regular"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/pr_text"
+            android:textIsSelectable="true"
+            android:textSize="13.5sp"
+            android:visibility="gone"
+            tools:text="Concern acknowledged by staff"
+            tools:visibility="visible" />
+
+        <!-- Action taken files: same attachment UI as the raise concern list -->
+        <include
+            android:id="@+id/lytStepFiles"
+            layout="@layout/layout_principal_request_attachments"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

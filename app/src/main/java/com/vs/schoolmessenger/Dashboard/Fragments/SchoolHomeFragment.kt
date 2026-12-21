@@ -88,6 +88,7 @@ import com.vs.schoolmessenger.School.MessageFromManagement.MessageFromManagement
 import com.vs.schoolmessenger.School.NoticeBoard.CreateNoticeBoard
 import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardReport
 import com.vs.schoolmessenger.School.PTM.Activity.PTM
+import com.vs.schoolmessenger.School.PrincipalRequest.PrincipalRequest
 import com.vs.schoolmessenger.School.QuizExam.ExamQuiz
 import com.vs.schoolmessenger.School.SchoolNeeds.SchoolNeeds
 import com.vs.schoolmessenger.School.SchoolRaiseConcern.SchoolRaiseConcernActivity
@@ -284,6 +285,17 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                             name = "Principal Discount",
                             description = "Allows the Principal to manage and provide special discounts or fee concessions to students based on eligibility, approval, or institutional policies"
                         )
+
+                    )
+
+
+                    originalMenuList.add(
+                        MenuDetail(
+                            id = Constant.M_PRINCIPAL_REQUEST,
+                            name = "Principal Request",
+                            description = "Allows the Principal to manage the request"
+                        )
+
                     )
 
                     //Hardcode till here
@@ -1234,7 +1246,18 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 }
             }
 
+            Constant.M_PRINCIPAL_REQUEST-> {
 
+                if (userDetails!!.staff_role == Constant.isStaffRole) {
+                    PrincipalRequest::class.java
+                } else {
+                    if (userDetails!!.staff_details.size > 1) {
+                        SchoolList::class.java
+                    } else {
+                        PrincipalRequest::class.java
+                    }
+                }
+            }
 
 
             else -> null

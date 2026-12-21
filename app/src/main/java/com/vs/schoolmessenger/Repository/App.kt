@@ -216,6 +216,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fe
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewCertificateExamResponse
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.OneView.OneViewFeeSummaryResponse
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileResponse
+import com.vs.schoolmessenger.School.PrincipalRequest.Model.RequestList.PrincipalRequestResponse
 import com.vs.schoolmessenger.Utils.SharedPreference
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -576,6 +577,7 @@ class App(application: Application) : AndroidViewModel(application) {
     var oneViewReceipts: LiveData<OneViewReceiptsResponse?>? = null
     var oneViewOnlinePayments: LiveData<OneViewOnlinePaymentsResponse?>? = null
     var oneViewDiscounts: LiveData<OneViewDiscountsResponse?>? = null
+    var principalRequestList: LiveData<PrincipalRequestResponse?>? = null
 
     var isFirstLocationSynced = false
 
@@ -828,6 +830,7 @@ class App(application: Application) : AndroidViewModel(application) {
         oneViewReceipts = apiSchoolRepositoriesTwo.oneViewReceiptsLiveData
         oneViewOnlinePayments = apiSchoolRepositoriesTwo.oneViewOnlinePaymentsLiveData
         oneViewDiscounts = apiSchoolRepositoriesTwo.oneViewDiscountsLiveData
+        principalRequestList = apiSchoolRepositoriesTwo.principalRequestListLiveData
     }
 
     fun isDashBoardData(
@@ -2781,5 +2784,15 @@ class App(application: Application) : AndroidViewModel(application) {
     ) {
         useOneViewReportingUrl(activity)
         apiSchoolRepositoriesTwo.getOneViewDiscounts(isToken, studentId, academicYearId, countryId, isOlderDetails, activity)
+    }
+
+    // Principal Request list: BASE URL
+    fun getPrincipalRequestList(
+        isToken: String, requestType: String, status: String, monthId: Int, yearId: Int,
+        activity: Activity
+    ) {
+        val base_url = SharedPreference.getBaseUrl(activity)
+        RestClient.changeApiBaseUrl(base_url!!)
+        apiSchoolRepositoriesTwo.getPrincipalRequestList(isToken, requestType, status, monthId, yearId, activity)
     }
 }

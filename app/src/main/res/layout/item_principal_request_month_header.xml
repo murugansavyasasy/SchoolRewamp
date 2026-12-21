@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Principal Request: month header (shown only for "All months") -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="16dp">
+
+    <FrameLayout
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_pr_month_tile">
+
+        <ImageView
+            android:layout_width="17dp"
+            android:layout_height="17dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_pr_calendar"
+            app:tint="@color/pr_primary" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/lblMonthName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/inter_bold"
+        android:textColor="@color/pr_text"
+        android:textSize="17sp"
+        tools:text="December" />
+
+    <TextView
+        android:id="@+id/lblMonthYear"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_weight="1"
+        android:fontFamily="@font/inter_medium"
+        android:textAlignment="viewStart"
+        android:textColor="@color/pr_text_muted"
+        android:textSize="17sp"
+        tools:text="2026" />
+
+    <TextView
+        android:id="@+id/lblMonthCount"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_pr_count_pill"
+        android:fontFamily="@font/inter_medium"
+        android:gravity="center"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:textColor="@color/pr_text_sub"
+        android:textSize="12sp"
+        tools:text="2 requests" />
+</LinearLayout>

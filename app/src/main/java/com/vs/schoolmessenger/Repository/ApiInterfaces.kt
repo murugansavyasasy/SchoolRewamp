@@ -4,6 +4,7 @@ package com.vs.schoolmessenger.Repository
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.AWS.PreSignedUrl
+import com.vs.schoolmessenger.School.PrincipalRequest.Model.RequestList.PrincipalRequestResponse
 import com.vs.schoolmessenger.Auth.Country.CountryResponse
 import com.vs.schoolmessenger.Auth.CreateResetChangePassword.PasswordCreationResponse
 import com.vs.schoolmessenger.Auth.CreateResetChangePassword.PasswordResetResponse
@@ -1946,4 +1947,14 @@ interface ApiInterfaces {
         @Query("country_id") country_id: Int,
         @Query("is_older_details") is_older_details: String?,
     ): Call<OneViewDiscountsResponse?>
+
+    // Principal Request list (Pending / All requests of one month or all months of a year)
+    @GET(APIMethods.principal_request_list)
+    fun getPrincipalRequestList(
+        @Header(APIKeyNames.Authorization) token: String,
+        @Query("request_type") request_type: String,   // ALL, STUDENT_LEAVE, STAFF_LEAVE, PARENT_CONCERN
+        @Query("status") status: String,               // ALL, PENDING, COMPLETED
+        @Query("month_id") month_id: Int,              // 0 = all months, 1-12 = January to December
+        @Query("year_id") year_id: Int,
+    ): Call<PrincipalRequestResponse?>
 }
