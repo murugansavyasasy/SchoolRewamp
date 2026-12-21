@@ -10,6 +10,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
@@ -25,6 +26,7 @@ import com.vs.schoolmessenger.School.PrincipalRequest.Utils.PrincipalRequestAtta
 import com.vs.schoolmessenger.School.PrincipalRequest.Utils.PrincipalRequestDisplay
 import com.vs.schoolmessenger.School.PrincipalRequest.Utils.PrincipalRequestFormat
 import com.vs.schoolmessenger.School.PrincipalRequest.Utils.PrincipalRequestKeys
+import com.vs.schoolmessenger.School.PrincipalRequest.Utils.PrincipalRequestLineDrawable
 import com.vs.schoolmessenger.School.PrincipalRequest.Utils.PrincipalRequestStyle
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.ItemPrincipalRequestDetailRowBinding
@@ -99,13 +101,13 @@ class PrincipalRequestDetail : BaseActivity<PrincipalRequestDetailBinding>() {
         val leave = PrincipalRequestDisplay.leave(item)
         val concern = PrincipalRequestDisplay.concern(item)
 
-        // Header: type label + "Request #id · Applied / Raised <date>"
+        // Header: type label + "Applied / Raised <date>" (no request id)
         binding.toolbarLayout.lblParentToolBar.text = item.request_type_label ?: getString(type.label)
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+        val requestedOn = PrincipalRequestFormat.date(item.requested_on)
+        binding.toolbarLayout.lblSchoolName.visibility = if (requestedOn.isBlank()) View.GONE else View.VISIBLE
         binding.toolbarLayout.lblSchoolName.text = getString(
-            if (leave != null) R.string.pr_request_applied else R.string.pr_request_raised,
-            item.id.orEmpty(),
-            PrincipalRequestFormat.date(item.requested_on)
+            if (leave != null) R.string.pr_applied else R.string.pr_raised,
+            requestedOn
         )
 
         renderProfile(item, type)
@@ -126,19 +128,17 @@ class PrincipalRequestDetail : BaseActivity<PrincipalRequestDetailBinding>() {
         PrincipalRequestStyle.textColor(binding.lblAvatar, type.ink)
         binding.lblDetailName.text = name
 
-        // Meta: sub_title of the request (+ staff / student id from request_details)
+        // Meta: no staff / student id
         val subTitle = item.sub_title.orEmpty()
         val meta = when (item.request_type) {
-            PrincipalRequestKeys.TYPE_STAFF_LEAVE -> {
-                val staff = item.staffLeave()
-                val role = subTitle.ifBlank { staff?.role.orEmpty() }
-                val staffId = staff?.staff_id.orEmpty()
-                if (staffId.isBlank()) role else getString(R.string.pr_staff_meta, role, staffId)
-            }
+            // Role only (no staff id)
+            PrincipalRequestKeys.TYPE_STAFF_LEAVE -> subTitle.ifBlank { item.staffLeave()?.role.orEmpty() }
 
+            // "LKG - flower" from request_details (sub_title is the concern type, shown in the concern card)
             PrincipalRequestKeys.TYPE_PARENT_CONCERN -> {
-                val studentId = item.parentConcern()?.student_id.orEmpty()
-                if (studentId.isBlank()) subTitle else getString(R.string.pr_student_meta, subTitle, studentId)
+                val concern = item.parentConcern()
+                listOf(concern?.class_name.orEmpty(), concern?.section_name.orEmpty())
+                    .filter { it.isNotBlank() }.joinToString(" - ").ifBlank { subTitle }
             }
 
             else -> subTitle
@@ -314,10 +314,12 @@ class PrincipalRequestDetail : BaseActivity<PrincipalRequestDetailBinding>() {
         PrincipalRequestAttachments.bind(this, files, strip.root, strip.rcyAttachments, strip.lblAttachmentsMore)
     }
 
+    private enum class StepKind { DONE, SKIPPED, TODO }
+
     private data class Step(
+        val kind: StepKind,
         val title: String,
         val meta: String,
-        val done: Boolean,
         val note: String,
         val files: List<RequestFile>
     )
@@ -325,72 +327,165 @@ class PrincipalRequestDetail : BaseActivity<PrincipalRequestDetailBinding>() {
     private fun renderProgress(item: PrincipalRequestItem, concern: ParentConcernDetails?) {
         binding.lytProgressCard.visibility = View.VISIBLE
 
-        // Done steps from request_details: acknowledged_by / action_taken_by (or the is_ flags)
+        // Progress follows the data of request_details: acknowledged_by / acknowledged_on / acknowledgement
+        // and action_taken_by / action_taken_on / action_taken / action_file_path. Empty = not done yet.
+        // (is_acknowledged / is_action are not used: they are true while that step is still open.)
         val ackBy = concern?.acknowledged_by.orEmpty().trim()
         val actBy = concern?.action_taken_by.orEmpty().trim()
-        val ackDone = ackBy.isNotEmpty() || concern?.is_acknowledged == true
-        val actDone = actBy.isNotEmpty() || concern?.is_action == true
+        val ackDone = ackBy.isNotEmpty()
+        val actDone = actBy.isNotEmpty()
 
         val steps = listOf(
             Step(
+                StepKind.DONE,
                 getString(R.string.pr_step_raised_by_parent),
                 PrincipalRequestFormat.dateTime(concern?.raised_on ?: item.requested_on),
-                true, "", emptyList()
+                "", emptyList()
             ),
-            Step(
-                if (ackDone && ackBy.isNotEmpty()) getString(R.string.pr_acknowledged_by, ackBy)
-                else getString(R.string.pr_step_acknowledgement),
-                when {
-                    ackDone -> PrincipalRequestFormat.dateTime(concern?.acknowledged_on)
-                    actDone -> getString(R.string.pr_step_skipped)
-                    else -> getString(R.string.pr_step_waiting)
-                },
-                ackDone, concern?.acknowledgement.orEmpty().trim(), emptyList()
-            ),
-            Step(
-                if (actDone && actBy.isNotEmpty()) getString(R.string.pr_action_taken_by, actBy)
-                else getString(R.string.pr_step_action_taken),
-                if (actDone) PrincipalRequestFormat.dateTime(concern?.action_taken_on)
-                else getString(R.string.pr_step_waiting),
-                actDone, concern?.action_taken.orEmpty().trim(),
-                concern?.action_file_path.orEmpty().filter { !it.url.isNullOrBlank() }
-            )
+            when {
+                ackDone -> Step(
+                    StepKind.DONE,
+                    getString(R.string.pr_acknowledged_by, ackBy),
+                    PrincipalRequestFormat.dateTime(concern?.acknowledged_on),
+                    concern?.acknowledgement.orEmpty().trim(), emptyList()
+                )
+
+                actDone -> Step(
+                    StepKind.SKIPPED,
+                    getString(R.string.pr_step_acknowledgement),
+                    getString(R.string.pr_step_skipped),
+                    "", emptyList()
+                )
+
+                else -> Step(
+                    StepKind.TODO,
+                    getString(R.string.pr_step_acknowledgement),
+                    getString(R.string.pr_step_not_acknowledged),
+                    "", emptyList()
+                )
+            },
+            if (actDone) {
+                Step(
+                    StepKind.DONE,
+                    getString(R.string.pr_action_taken_by, actBy),
+                    PrincipalRequestFormat.dateTime(concern?.action_taken_on),
+                    concern?.action_taken.orEmpty().trim(),
+                    concern?.action_file_path.orEmpty().filter { !it.url.isNullOrBlank() }
+                )
+            } else {
+                Step(
+                    StepKind.TODO,
+                    getString(R.string.pr_step_action_taken),
+                    getString(R.string.pr_step_no_action),
+                    "", emptyList()
+                )
+            }
         )
-        val current = steps.indexOfFirst { !it.done }
+        val current = steps.indexOfFirst { it.kind == StepKind.TODO }
+        val doneCount = steps.count { it.kind == StepKind.DONE }
+
+        // Pill: Completed (green) / "n of 3 done" (blue when acknowledged, amber when not)
+        binding.lblProgressPill.text = if (actDone) getString(R.string.pr_progress_completed)
+        else getString(R.string.pr_progress_done, doneCount, steps.size)
+        val (pillBg, pillFg) = when {
+            actDone -> R.color.pr_approved_bg to R.color.pr_approved_fg
+            ackDone -> R.color.pr_ack_bg to R.color.pr_ack_fg
+            else -> R.color.pr_pending_bg to R.color.pr_pending_fg
+        }
+        binding.lblProgressPill.background = PrincipalRequestStyle.rounded(this, pillBg, 12f)
+        PrincipalRequestStyle.textColor(binding.lblProgressPill, pillFg)
+
+        // Segment bar: done green, next step light blue, rest grey
+        binding.lytProgressBar.removeAllViews()
+        steps.forEachIndexed { index, step ->
+            val segment = View(this)
+            segment.background = PrincipalRequestStyle.rounded(
+                this,
+                when {
+                    step.kind == StepKind.DONE -> R.color.pr_success
+                    index == current -> R.color.pr_primary_border
+                    else -> R.color.pr_border
+                },
+                3f
+            )
+            val params = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+            if (index > 0) params.marginStart = PrincipalRequestStyle.dp(this, 4f)
+            binding.lytProgressBar.addView(segment, params)
+        }
 
         binding.lytSteps.removeAllViews()
         steps.forEachIndexed { index, step ->
             val b = ItemPrincipalRequestProgressStepBinding.inflate(layoutInflater, binding.lytSteps, false)
             val isLast = index == steps.size - 1
+            val isDone = step.kind == StepKind.DONE
             val isCurrent = index == current
+            val isSkipped = step.kind == StepKind.SKIPPED
 
+            // Dot: done = green + check, next step = blue ring + dot, skipped = dashed + dash, to do = dashed
             b.lytStepDot.background = stepDot(
-                fill = if (step.done) R.color.pr_success else R.color.white,
+                fill = if (isDone) R.color.pr_success else R.color.white,
                 stroke = when {
-                    step.done -> R.color.pr_success
+                    isDone -> R.color.pr_success
                     isCurrent -> R.color.pr_primary
                     else -> R.color.pr_dot_idle
-                }
+                },
+                dashed = !isDone && !isCurrent
             )
-            b.imgStepCheck.visibility = if (step.done) View.VISIBLE else View.GONE
+            b.imgStepCheck.visibility = if (isDone) View.VISIBLE else View.GONE
+            when {
+                isCurrent -> {
+                    b.viewStepInner.visibility = View.VISIBLE
+                    b.viewStepInner.background = PrincipalRequestStyle.oval(this, R.color.pr_primary)
+                }
 
+                isSkipped -> {
+                    b.viewStepInner.visibility = View.VISIBLE
+                    b.viewStepInner.layoutParams = b.viewStepInner.layoutParams.apply {
+                        height = PrincipalRequestStyle.dp(this@PrincipalRequestDetail, 2f)
+                    }
+                    b.viewStepInner.background = PrincipalRequestStyle.rounded(this, R.color.pr_text_hint, 1f)
+                }
+
+                else -> b.viewStepInner.visibility = View.GONE
+            }
+
+            // Line to the next step: solid green when it is done, dashed blue (next step) / grey otherwise
             if (isLast) {
                 b.viewStepLine.visibility = View.GONE
             } else {
+                val nextDone = steps[index + 1].kind == StepKind.DONE
+                val nextCurrent = index + 1 == current
                 b.viewStepLine.visibility = View.VISIBLE
-                b.viewStepLine.background = PrincipalRequestStyle.rounded(
-                    this, if (steps[index + 1].done) R.color.pr_success else R.color.pr_line_idle, 1f
+                b.viewStepLine.background = PrincipalRequestLineDrawable(
+                    ContextCompat.getColor(
+                        this, when {
+                            nextDone -> R.color.pr_success
+                            nextCurrent -> R.color.pr_primary
+                            else -> R.color.pr_dot_idle
+                        }
+                    ),
+                    PrincipalRequestStyle.dp(this, 2f).toFloat(),
+                    dashed = !nextDone,
+                    dashPx = PrincipalRequestStyle.dp(this, 4f).toFloat(),
+                    gapPx = PrincipalRequestStyle.dp(this, 3f).toFloat()
                 )
             }
 
+            // Title (+ "Next step" chip on the current step)
             b.lblStepTitle.text = step.title
-            PrincipalRequestStyle.textColor(
-                b.lblStepTitle, if (step.done || isCurrent) R.color.pr_text else R.color.pr_text_muted
+            val strong = isDone || isCurrent
+            PrincipalRequestStyle.textColor(b.lblStepTitle, if (strong) R.color.pr_text else R.color.pr_text_muted)
+            b.lblStepTitle.typeface = ResourcesCompat.getFont(
+                this, if (strong) R.font.inter_medium else R.font.inter_regular
             )
+            b.lblStepNext.visibility = if (isCurrent) View.VISIBLE else View.GONE
+            b.lblStepNext.background = PrincipalRequestStyle.rounded(this, R.color.pr_ack_bg, 10f)
+
             b.lblStepMeta.text = step.meta
             b.lblStepMeta.visibility = if (step.meta.isBlank()) View.GONE else View.VISIBLE
             b.lblStepNote.text = step.note
             b.lblStepNote.visibility = if (step.note.isEmpty()) View.GONE else View.VISIBLE
+            // Action taken files: same attachment strip as before (unchanged)
             bindFiles(step.files, b.lytStepFiles)
 
             b.lytStepBody.setPadding(0, 0, 0, if (isLast) 0 else PrincipalRequestStyle.dp(this, 18f))
@@ -398,11 +493,21 @@ class PrincipalRequestDetail : BaseActivity<PrincipalRequestDetailBinding>() {
         }
     }
 
-    private fun stepDot(@ColorRes fill: Int, @ColorRes stroke: Int): GradientDrawable = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        setColor(ContextCompat.getColor(this@PrincipalRequestDetail, fill))
-        setStroke(PrincipalRequestStyle.dp(this@PrincipalRequestDetail, 2f), ContextCompat.getColor(this@PrincipalRequestDetail, stroke))
-    }
+    private fun stepDot(@ColorRes fill: Int, @ColorRes stroke: Int, dashed: Boolean): GradientDrawable =
+        GradientDrawable().apply {
+            val context = this@PrincipalRequestDetail
+            shape = GradientDrawable.OVAL
+            setColor(ContextCompat.getColor(context, fill))
+            val width = PrincipalRequestStyle.dp(context, 2f)
+            if (dashed) {
+                setStroke(
+                    width, ContextCompat.getColor(context, stroke),
+                    PrincipalRequestStyle.dp(context, 3f).toFloat(), PrincipalRequestStyle.dp(context, 2f).toFloat()
+                )
+            } else {
+                setStroke(width, ContextCompat.getColor(context, stroke))
+            }
+        }
 
     // ---------------- actions ----------------
 

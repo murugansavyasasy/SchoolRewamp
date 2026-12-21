@@ -1,81 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Principal Request toolbar. Keeps the ids isToolBarPrimarySchool() looks up:
+<!-- Principal Request toolbar: same header as school_side_tool_bar (StudentReport etc.),
+     only the views this feature uses. Keeps the ids isToolBarPrimarySchool() looks up:
      include id "toolbarLayout" (set where it is included) and "rytHeader". -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <LinearLayout
+    <RelativeLayout
         android:id="@+id/rytHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_pr_header"
-        android:orientation="vertical"
-        android:paddingStart="6dp"
-        android:paddingTop="18dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="20dp">
+        android:background="@drawable/bg_header_rounded"
+        android:paddingTop="@dimen/twenty"
+        android:paddingBottom="@dimen/fifteen">
 
-        <LinearLayout
+        <RelativeLayout
+            android:id="@+id/rlaHeaderTab"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content">
 
             <ImageView
                 android:id="@+id/imgBack"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="@dimen/thirty_five"
+                android:layout_height="@dimen/thirty_five"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/fifteen"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/back"
-                android:padding="9dp"
-                android:src="@drawable/ic_pr_chevron_left"
-                app:tint="@color/white" />
+                android:src="@drawable/arrow_left_white" />
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:id="@+id/lytTitleAndName"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_weight="1"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="@dimen/twenty"
+                android:layout_marginEnd="@dimen/ten"
+                android:layout_toEndOf="@+id/imgBack"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/lblParentToolBar"
-                    android:layout_width="match_parent"
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
-                    android:fontFamily="@font/inter_bold"
                     android:singleLine="true"
                     android:textAlignment="viewStart"
                     android:textColor="@color/white"
-                    android:textSize="21sp"
-                    tools:text="Requests" />
+                    android:textSize="@dimen/fifteen_sp"
+                    tools:text="Principal Request" />
 
                 <TextView
                     android:id="@+id/lblSchoolName"
-                    android:layout_width="match_parent"
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
                     android:ellipsize="end"
-                    android:fontFamily="@font/inter_bold"
-                    android:letterSpacing="0.02"
                     android:singleLine="true"
                     android:textAlignment="viewStart"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/twele_sp"
                     android:visibility="gone"
-                    tools:text="SAVYASASY SALES SCHOOL"
+                    tools:text="Savyasasy Sales School"
                     tools:visibility="visible" />
             </LinearLayout>
-        </LinearLayout>
+        </RelativeLayout>
 
         <!-- List screen only: extra space so the Pending / All card can overlap the header -->
         <View
             android:id="@+id/viewHeaderOverlapSpace"
             android:layout_width="match_parent"
             android:layout_height="28dp"
+            android:layout_below="@+id/rlaHeaderTab"
             android:visibility="gone" />
-    </LinearLayout>
+    </RelativeLayout>
 </RelativeLayout>

@@ -2007,11 +2007,7 @@
     <string name="pr_empty_all_type">%2$s में कोई %1$s अनुरोध नहीं है।</string>
     <string name="pr_view_all_requests">सभी अनुरोध देखें</string>
     <string name="pr_go_to">%1$s पर जाएं</string>
-    <string name="pr_request_applied">अनुरोध #%1$s · %2$s को आवेदन</string>
-    <string name="pr_request_raised">अनुरोध #%1$s · %2$s को उठाया गया</string>
-    <string name="pr_request_by">अनुरोध #%1$s · %2$s</string>
-    <string name="pr_staff_meta">%1$s · कर्मचारी आईडी %2$s</string>
-    <string name="pr_student_meta">%1$s · छात्र आईडी %2$s</string>
+    <string name="pr_applied">आवेदन %1$s</string>
     <string name="pr_status">स्थिति</string>
     <string name="pr_leave_details">अवकाश विवरण</string>
     <string name="pr_from">से</string>
@@ -2031,7 +2027,11 @@
     <string name="pr_step_raised_by_parent">अभिभावक द्वारा उठाया गया</string>
     <string name="pr_step_acknowledgement">स्वीकृति</string>
     <string name="pr_step_action_taken">की गई कार्रवाई</string>
-    <string name="pr_step_waiting">प्रतीक्षा में</string>
+    <string name="pr_step_not_acknowledged">अभी तक स्वीकार नहीं किया गया</string>
+    <string name="pr_step_no_action">अभी तक कोई कार्रवाई नहीं की गई</string>
+    <string name="pr_next_step">अगला चरण</string>
+    <string name="pr_progress_completed">पूर्ण</string>
+    <string name="pr_progress_done">%2$d में से %1$d पूर्ण</string>
     <string name="pr_step_skipped">छोड़ा गया</string>
     <string name="pr_call">%1$s को कॉल करें</string>
     <string name="pr_dialog_approve_title">अवकाश अनुरोध स्वीकृत करें?</string>

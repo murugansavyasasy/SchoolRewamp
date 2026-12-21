@@ -1999,11 +1999,7 @@
     <string name="pr_empty_all_type">ไม่มีคำขอ%1$sใน %2$s</string>
     <string name="pr_view_all_requests">ดูคำขอทั้งหมด</string>
     <string name="pr_go_to">ไปที่ %1$s</string>
-    <string name="pr_request_applied">คำขอ #%1$s · ยื่นเมื่อ %2$s</string>
-    <string name="pr_request_raised">คำขอ #%1$s · แจ้งเมื่อ %2$s</string>
-    <string name="pr_request_by">คำขอ #%1$s · %2$s</string>
-    <string name="pr_staff_meta">%1$s · รหัสบุคลากร %2$s</string>
-    <string name="pr_student_meta">%1$s · รหัสนักเรียน %2$s</string>
+    <string name="pr_applied">ยื่นเมื่อ %1$s</string>
     <string name="pr_status">สถานะ</string>
     <string name="pr_leave_details">รายละเอียดการลา</string>
     <string name="pr_from">จาก</string>
@@ -2023,7 +2019,11 @@
     <string name="pr_step_raised_by_parent">แจ้งโดยผู้ปกครอง</string>
     <string name="pr_step_acknowledgement">การรับทราบ</string>
     <string name="pr_step_action_taken">การดำเนินการ</string>
-    <string name="pr_step_waiting">กำลังรอ</string>
+    <string name="pr_step_not_acknowledged">ยังไม่ได้รับทราบ</string>
+    <string name="pr_step_no_action">ยังไม่มีการดำเนินการ</string>
+    <string name="pr_next_step">ขั้นตอนถัดไป</string>
+    <string name="pr_progress_completed">เสร็จสมบูรณ์</string>
+    <string name="pr_progress_done">เสร็จแล้ว %1$d จาก %2$d</string>
     <string name="pr_step_skipped">ข้ามแล้ว</string>
     <string name="pr_call">โทรหา %1$s</string>
     <string name="pr_dialog_approve_title">อนุมัติคำขอลาหรือไม่</string>

@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
+    <!-- Dot: done = green + check, next step = blue ring + dot, skipped = dashed + dash, to do = dashed -->
     <FrameLayout
         android:id="@+id/lytStepDot"
         android:layout_width="24dp"
@@ -21,6 +22,13 @@
             android:importantForAccessibility="no"
             android:src="@drawable/ic_pr_check"
             app:tint="@color/white" />
+
+        <View
+            android:id="@+id/viewStepInner"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="center"
+            android:visibility="gone" />
     </FrameLayout>
 
     <View
@@ -29,7 +37,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="4dp"
-        android:minHeight="12dp"
+        android:minHeight="14dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@id/lytStepDot"
         app:layout_constraintStart_toStartOf="@id/lytStepDot"
@@ -45,17 +53,40 @@
         app:layout_constraintStart_toEndOf="@id/lytStepDot"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/lblStepTitle"
+        <com.google.android.flexbox.FlexboxLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/inter_medium"
-            android:minHeight="24dp"
-            android:gravity="center_vertical"
-            android:textAlignment="viewStart"
-            android:textColor="@color/pr_text"
-            android:textSize="14.5sp"
-            tools:text="Acknowledged by Sathish" />
+            app:alignItems="center"
+            app:flexWrap="wrap">
+
+            <TextView
+                android:id="@+id/lblStepTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/inter_medium"
+                android:gravity="center_vertical"
+                android:minHeight="24dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/pr_text"
+                android:textSize="14.5sp"
+                tools:text="Acknowledged by Sathish" />
+
+            <TextView
+                android:id="@+id/lblStepNext"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:fontFamily="@font/inter_bold"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:singleLine="true"
+                android:text="@string/pr_next_step"
+                android:textColor="@color/pr_ack_fg"
+                android:textSize="11sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </com.google.android.flexbox.FlexboxLayout>
 
         <TextView
             android:id="@+id/lblStepMeta"
@@ -86,7 +117,7 @@
             tools:text="Concern acknowledged by staff"
             tools:visibility="visible" />
 
-        <!-- Action taken files: same attachment UI as the raise concern list -->
+        <!-- Action taken files: same attachment UI as the raise concern list (unchanged) -->
         <include
             android:id="@+id/lytStepFiles"
             layout="@layout/layout_principal_request_attachments"

@@ -158,9 +158,10 @@ class PrincipalRequestActionTaken : BaseActivity<PrincipalRequestActionTakenBind
 
     private fun bindHeader(item: PrincipalRequestItem) {
         binding.toolbarLayout.lblParentToolBar.setText(R.string.pr_step_action_taken)
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text =
-            getString(R.string.pr_request_by, item.id.orEmpty(), item.requested_by.orEmpty())
+        // Subtitle: who raised the concern (no request id)
+        val by = item.requested_by.orEmpty()
+        binding.toolbarLayout.lblSchoolName.visibility = if (by.isBlank()) View.GONE else View.VISIBLE
+        binding.toolbarLayout.lblSchoolName.text = by
     }
 
     private fun bindSummary(item: PrincipalRequestItem) {

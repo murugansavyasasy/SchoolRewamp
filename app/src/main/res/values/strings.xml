@@ -2024,11 +2024,7 @@
     <string name="pr_empty_all_type">No %1$s requests in %2$s.</string>
     <string name="pr_view_all_requests">View all requests</string>
     <string name="pr_go_to">Go to %1$s</string>
-    <string name="pr_request_applied">Request #%1$s · Applied %2$s</string>
-    <string name="pr_request_raised">Request #%1$s · Raised %2$s</string>
-    <string name="pr_request_by">Request #%1$s · %2$s</string>
-    <string name="pr_staff_meta">%1$s · Staff ID %2$s</string>
-    <string name="pr_student_meta">%1$s · Student ID %2$s</string>
+    <string name="pr_applied">Applied %1$s</string>
     <string name="pr_status">Status</string>
     <string name="pr_leave_details">Leave details</string>
     <string name="pr_from">From</string>
@@ -2048,7 +2044,11 @@
     <string name="pr_step_raised_by_parent">Raised by parent</string>
     <string name="pr_step_acknowledgement">Acknowledgement</string>
     <string name="pr_step_action_taken">Action taken</string>
-    <string name="pr_step_waiting">Waiting</string>
+    <string name="pr_step_not_acknowledged">Not acknowledged yet</string>
+    <string name="pr_step_no_action">No action taken yet</string>
+    <string name="pr_next_step">Next step</string>
+    <string name="pr_progress_completed">Completed</string>
+    <string name="pr_progress_done">%1$d of %2$d done</string>
     <string name="pr_step_skipped">Skipped</string>
     <string name="pr_call">Call %1$s</string>
     <string name="pr_dialog_approve_title">Approve leave request?</string>

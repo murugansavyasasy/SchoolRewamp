@@ -2007,11 +2007,7 @@
     <string name="pr_empty_all_type">%2$s இல் %1$s கோரிக்கைகள் இல்லை.</string>
     <string name="pr_view_all_requests">அனைத்து கோரிக்கைகளையும் காண்க</string>
     <string name="pr_go_to">%1$s க்குச் செல்</string>
-    <string name="pr_request_applied">கோரிக்கை #%1$s · %2$s அன்று விண்ணப்பிக்கப்பட்டது</string>
-    <string name="pr_request_raised">கோரிக்கை #%1$s · %2$s அன்று எழுப்பப்பட்டது</string>
-    <string name="pr_request_by">கோரிக்கை #%1$s · %2$s</string>
-    <string name="pr_staff_meta">%1$s · பணியாளர் ஐடி %2$s</string>
-    <string name="pr_student_meta">%1$s · மாணவர் ஐடி %2$s</string>
+    <string name="pr_applied">விண்ணப்பித்தது %1$s</string>
     <string name="pr_status">நிலை</string>
     <string name="pr_leave_details">விடுப்பு விவரங்கள்</string>
     <string name="pr_from">முதல்</string>
@@ -2031,7 +2027,11 @@
     <string name="pr_step_raised_by_parent">பெற்றோரால் எழுப்பப்பட்டது</string>
     <string name="pr_step_acknowledgement">ஒப்புதல்</string>
     <string name="pr_step_action_taken">எடுக்கப்பட்ட நடவடிக்கை</string>
-    <string name="pr_step_waiting">காத்திருக்கிறது</string>
+    <string name="pr_step_not_acknowledged">இன்னும் ஒப்புக்கொள்ளப்படவில்லை</string>
+    <string name="pr_step_no_action">இன்னும் நடவடிக்கை எடுக்கப்படவில்லை</string>
+    <string name="pr_next_step">அடுத்த படி</string>
+    <string name="pr_progress_completed">முடிந்தது</string>
+    <string name="pr_progress_done">%2$d இல் %1$d முடிந்தது</string>
     <string name="pr_step_skipped">தவிர்க்கப்பட்டது</string>
     <string name="pr_call">%1$s ஐ அழை</string>
     <string name="pr_dialog_approve_title">விடுப்பு கோரிக்கையை அங்கீகரிக்கவா?</string>

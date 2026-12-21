@@ -2039,11 +2039,7 @@
     <string name="pr_empty_all_type">لا توجد طلبات %1$s في %2$s.</string>
     <string name="pr_view_all_requests">عرض كل الطلبات</string>
     <string name="pr_go_to">الانتقال إلى %1$s</string>
-    <string name="pr_request_applied">الطلب #%1$s · قُدّم في %2$s</string>
-    <string name="pr_request_raised">الطلب #%1$s · أُثير في %2$s</string>
-    <string name="pr_request_by">الطلب #%1$s · %2$s</string>
-    <string name="pr_staff_meta">%1$s · رقم الموظف %2$s</string>
-    <string name="pr_student_meta">%1$s · رقم الطالب %2$s</string>
+    <string name="pr_applied">تم التقديم %1$s</string>
     <string name="pr_status">الحالة</string>
     <string name="pr_leave_details">تفاصيل الإجازة</string>
     <string name="pr_from">من</string>
@@ -2063,7 +2059,11 @@
     <string name="pr_step_raised_by_parent">أثاره ولي الأمر</string>
     <string name="pr_step_acknowledgement">الإقرار</string>
     <string name="pr_step_action_taken">الإجراء المتخذ</string>
-    <string name="pr_step_waiting">بانتظار</string>
+    <string name="pr_step_not_acknowledged">لم يتم الإقرار بعد</string>
+    <string name="pr_step_no_action">لم يتم اتخاذ أي إجراء بعد</string>
+    <string name="pr_next_step">الخطوة التالية</string>
+    <string name="pr_progress_completed">مكتمل</string>
+    <string name="pr_progress_done">تم %1$d من %2$d</string>
     <string name="pr_step_skipped">تم التخطي</string>
     <string name="pr_call">اتصال بـ %1$s</string>
     <string name="pr_dialog_approve_title">الموافقة على طلب الإجازة؟</string>

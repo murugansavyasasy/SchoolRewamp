@@ -77,10 +77,12 @@ class PrincipalRequest : BaseActivity<PrincipalRequestBinding>(),
         isStaffDetails = SharedPreference.getStaffDetails(this)
         isAccessToken = isStaffDetails?.access_token
 
-        // Toolbar: title "Requests", school name from the logged-in staff
-        binding.toolbarLayout.lblParentToolBar.text = getString(R.string.pr_requests)
+        // Toolbar (same as StudentReport): title = selected dashboard menu name, subtitle = school name
+        binding.toolbarLayout.lblParentToolBar.visibility = View.VISIBLE
+        binding.toolbarLayout.lblParentToolBar.text =
+            Constant.isSelectedMenuName.ifBlank { getString(R.string.pr_requests) }
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails?.school_name.orEmpty().uppercase()
+        binding.toolbarLayout.lblSchoolName.text = isStaffDetails?.school_name.orEmpty()
         binding.toolbarLayout.viewHeaderOverlapSpace.visibility = View.VISIBLE
         binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
 
