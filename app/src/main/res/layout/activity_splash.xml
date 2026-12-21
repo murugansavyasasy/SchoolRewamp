@@ -173,19 +173,32 @@
         </FrameLayout>
 
         <!-- White-label builds: the school's own logo (the artwork fills ~61% of its square file) -->
+        <!-- Scales with the screen width (max 360 dp) so the tagline and bottom text still fit on small phones -->
         <ImageView
             android:id="@+id/imgLogo"
-            android:layout_width="@dimen/three_sixty"
-            android:layout_height="@dimen/three_sixty"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             android:alpha="0"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
             android:src="@drawable/school_splash_logo"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/guideLogoCentre"
+            app:layout_constraintDimensionRatio="H,1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/guideLogoCentre" />
+            app:layout_constraintTop_toTopOf="@id/guideLogoCentre"
+            app:layout_constraintWidth_max="@dimen/three_sixty"
+            app:layout_constraintWidth_percent="0.8" />
+
+        <!-- The tagline goes under whichever logo is shown (wordmark or the school's logo) -->
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrierLogoBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierAllowsGoneWidgets="false"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="frmWordmark,imgLogo" />
 
         <TextView
             android:id="@+id/txtConnecting"
@@ -205,7 +218,7 @@
             android:textSize="@dimen/sixteen_sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/frmWordmark" />
+            app:layout_constraintTop_toBottomOf="@id/barrierLogoBottom" />
 
         <LinearLayout
             android:id="@+id/llBottomText"

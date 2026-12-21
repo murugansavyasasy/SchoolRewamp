@@ -418,6 +418,9 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
             binding.frmWordmark.visibility = View.GONE
             binding.imgLogo.visibility = View.VISIBLE
             binding.txtConnecting.text = getString(R.string.welcome_splash_message)
+            // Every white-label flavor leaves "Empowering 3000+ Schools" empty; the translated School Chimes
+            // line from values-ar/hi/ta/th must not appear for them in those languages
+            binding.llBottomText.visibility = View.GONE
         }
         animators += scaleTrack(logo, k(0f, 1.5f), k(0.42f, 1.5f), k(0.6f, 1f, settle), k(1f, 1f))
         animators += track(logo, "alpha", k(0f, 0f), k(0.05f, 0f), k(0.14f, 1f, easeOut), k(1f, 1f))
@@ -1131,7 +1134,8 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
     }
     private fun isInterNetChecking() {
         lifecycleScope.launch {
-            delay(2500)
+            // Design hand-off: the splash timeline is 2.8 s (startVideoStyleAnimation), so move on after it ends
+            delay(2800)
             if (Constant.isInternetAvailable(this@Splash)) {
 
                 val countryId = SharedPreference.getCountryId(this@Splash)

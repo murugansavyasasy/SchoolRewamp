@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">School Chimes-Beta</string>
     <string name="isPasswordMisMatching">கடவுச்சொல் பொருந்தவில்லை</string>
     <string name="EnterTheNewPassword">புதிய கடவுச்சொல்லை உள்ளிடவும்</string>
     <string name="EnterTheConformPassword">உறுதிசெய்யப்பட்ட கடவுச்சொல்லை உள்ளிடவும்</string>
@@ -28,7 +27,7 @@
     <string name="lblAboutstudent">மாணவர் குறித்த தகவல்</string>
     <string name="lblFamilyDetails">குடும்ப விவரங்கள்</string>
     <string name="lblChoosecountry">நாட்டைத் தேர்வு செய்யவும்</string>
-    <string name="lblIagreetotheTermsandConditions">நிபந்தனைகள் மற்றும் விதிமுறைகளுக்கு நான் உடன்படுகிறேன்</string>
+    <string name="lblIagreetotheTermsandConditions"><u>நிபந்தனைகள் மற்றும் விதிமுறைகளுக்கு</u> நான் உடன்படுகிறேன்</string>
     <string name="lblCreateNewPassword">புதிய கடவுச்சொல்லை உருவாக்கவும்</string>
     <string name="lblPrevious">முந்திய</string>
     <string name="lblMobileNumber">மொபைல் எண்</string>
@@ -1981,4 +1980,11 @@
     <string name="sc_whats_new">புதியவை</string>
     <string name="sc_menu">மெனு</string>
     <string name="sc_tour_step">%2$d இல் %1$d</string>
+    <string name="sc_msg_from_time_min_gap">தொடக்க நேரம் இப்போதிலிருந்து குறைந்தது 10 நிமிடங்கள் கழித்து இருக்க வேண்டும்</string>
+    <string name="sc_msg_end_time_min_gap">முடிவு நேரம் தொடக்க நேரத்திலிருந்து குறைந்தது 40 நிமிடங்கள் கழித்து இருக்க வேண்டும்</string>
+    <string name="sc_no_menu_found">மெனு எதுவும் கிடைக்கவில்லை...</string>
+    <string name="sc_hint_enter_password">உங்கள் கடவுச்சொல்லை உள்ளிடவும்</string>
+    <string name="sc_hint_new_password">புதிய கடவுச்சொல்லை உள்ளிடவும்</string>
+    <string name="sc_hint_new_password_again">புதிய கடவுச்சொல்லை மீண்டும் உள்ளிடவும்</string>
+    <string name="sc_tap_number_to_call">அழைக்க ஒரு எண்ணைத் தட்டவும்.</string>
 </resources>

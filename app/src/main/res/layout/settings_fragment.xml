@@ -2,8 +2,8 @@
 <!-- Settings tab (Dashboard/Fragments/SettingsFragment.kt), redesign: white page with the "Settings" title,
      then every row in its section and order: Account & security (change password, fingerprint switch),
      Preferences (notifications, language), Support (FAQ and Contact us as tiles, then terms, privacy,
-     about / how-to (hidden, as before), what's new) and Feedback (rate us, report a bug, log out), and the
-     app version. Each row keeps its id and LinearLayout type; switchFingerprint stays a Switch. -->
+     about / how-to (hidden, as before)), the "Exciting Features" tile, and a profile card under the title.
+     Feedback (rate us, report a bug, log out) and the app version are hidden (not in the design, D5). Each row keeps its id and LinearLayout type; switchFingerprint stays a Switch. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:paddingStart="@dimen/sc_tablet_inset"
@@ -46,12 +46,100 @@
             android:textSize="@dimen/twenty_six_sp" />
     </RelativeLayout>
 
+    <!-- Design: profile card (name, role chip, school) from the logged-in session; opens the Profile tab -->
+    <LinearLayout
+        android:id="@+id/lnrProfileCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_profile_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/twele"
+        android:paddingBottom="@dimen/fourteen">
+
+        <FrameLayout
+            android:layout_width="@dimen/fifty_four"
+            android:layout_height="@dimen/sixty_four"
+            android:background="@drawable/sc_profile_avatar_box"
+            android:clipToOutline="true"
+            android:importantForAccessibility="no">
+
+            <ImageView
+                android:layout_width="@dimen/fourty_four"
+                android:layout_height="@dimen/fifty_two"
+                android:layout_gravity="bottom|center_horizontal"
+                android:src="@drawable/ic_sc_art_silhouette" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_marginEnd="@dimen/eight"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblProfileName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/twenty_four_sp"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/eighteen_sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/five"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/lblProfileRole"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/twenty_two"
+                    android:layout_marginEnd="@dimen/eight"
+                    android:background="@drawable/sc_settings_role_chip"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="@dimen/eight"
+                    android:paddingEnd="@dimen/eight"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/twele_sp" />
+
+                <TextView
+                    android:id="@+id/lblProfileSchool"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:letterSpacing="0.016"
+                    android:maxLines="1"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/twele_point_five_sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            app:tint="@color/sc_primary_strong" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/lblGeneral"
         style="@style/SC.Text.Title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/zero"
+        android:layout_marginTop="@dimen/twenty_four"
         android:layout_marginBottom="@dimen/twele"
         android:accessibilityHeading="true"
         android:text="@string/account_securityl" />
@@ -534,7 +622,8 @@
             android:layout_height="@dimen/one"
             android:layout_marginStart="@dimen/sixty_eight"
             android:layout_marginEnd="@dimen/fourteen"
-            android:background="@color/color_e9eff7" />
+            android:background="@color/color_e9eff7"
+            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/lnrAboutTheApp"
@@ -642,49 +731,55 @@
             android:background="@color/color_e9eff7"
             android:visibility="gone" />
 
-        <LinearLayout
-            android:id="@+id/lnrwhatsnew"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/sixty_two"
-            android:background="@drawable/sc_row_press"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="@dimen/fourteen"
-            android:paddingEnd="@dimen/twele">
+    </LinearLayout>
 
-            <FrameLayout
-                android:layout_width="@dimen/fourty"
-                android:layout_height="@dimen/fourty"
-                android:background="@drawable/sc_dash_icon_soft">
+    <!-- Design: "Exciting Features" (What's new) as a warm tile under the group, 76dp, r20 -->
+    <LinearLayout
+        android:id="@+id/lnrwhatsnew"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twele"
+        android:background="@drawable/sc_features_tile"
+        android:clipToOutline="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/seventy_six"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingEnd="@dimen/twele">
 
-                <ImageView
-                    android:layout_width="@dimen/twenty_four"
-                    android:layout_height="@dimen/twenty_four"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_sc_sparkle_duo" />
-            </FrameLayout>
-
-            <TextView
-                style="@style/SC.Text.Medium"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/fourteen"
-                android:layout_marginEnd="@dimen/eight"
-                android:layout_weight="1"
-                android:lineHeight="@dimen/twenty_two_sp"
-                android:text="@string/what_s_new"
-                android:textColor="@color/sc_ink"
-                android:textSize="@dimen/sixteen_sp" />
+        <FrameLayout
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:background="@drawable/sc_features_icon_box">
 
             <ImageView
-                android:layout_width="@dimen/sixteen"
-                android:layout_height="@dimen/sixteen"
+                android:layout_width="@dimen/twenty_six"
+                android:layout_height="@dimen/twenty_six"
+                android:layout_gravity="center"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_sc_caret_right_bold"
-                app:tint="@color/sc_primary_strong" />
-        </LinearLayout>
+                android:src="@drawable/ic_sc_sparkle_amber" />
+        </FrameLayout>
 
+        <TextView
+            style="@style/SC.Text.Semibold"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_marginEnd="@dimen/eight"
+            android:layout_weight="1"
+            android:lineHeight="@dimen/twenty_two_sp"
+            android:text="@string/what_s_new"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/sixteen_sp" />
+
+        <ImageView
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            app:tint="@color/sc_primary_strong" />
     </LinearLayout>
 
     </LinearLayout>
@@ -697,9 +792,13 @@
         android:layout_marginTop="@dimen/twenty_four"
         android:layout_marginBottom="@dimen/twele"
         android:accessibilityHeading="true"
-        android:text="@string/Feedback_2" />
+        android:text="@string/Feedback_2"
+        android:visibility="gone" />
 
+    <!-- Not in the design (D5): Rate us / Report a bug are not listed, Log out is in the side menu -->
     <LinearLayout
+        android:id="@+id/lnrFeedbackGroup"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/sc_group_card"
@@ -870,7 +969,8 @@
         android:layout_marginTop="@dimen/sixteen"
         android:gravity="center"
         android:text="@string/app_version_8_1"
-        android:textAlignment="center" />
+        android:textAlignment="center"
+        android:visibility="gone" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

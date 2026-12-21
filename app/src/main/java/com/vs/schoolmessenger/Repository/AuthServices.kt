@@ -74,6 +74,9 @@ class AuthServices {
                             val status = response.body()!!.status
                             isCountryList.postValue(response.body())
                         }
+                    } else {
+                        // Let the screen stop its loader and show an error instead of waiting forever
+                        isCountryList.postValue(null)
                     }
                 }
 

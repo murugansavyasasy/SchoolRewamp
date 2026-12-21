@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.widget.TooltipCompat
@@ -37,9 +38,20 @@ open class DashboardMenuAdapter(
         data class Tile(val menu: MenuDetail, val index: Int, val outlined: Boolean, val span: Int) : Row()
         data class Strip(val menu: MenuDetail, val index: Int) : Row()
         data class Attendance(val banner: Pair<MenuDetail, Int>?, val row: Pair<MenuDetail, Int>?) : Row()
+        object Ads : Row()
     }
 
+    // Design: the ad banner sits under Communication. The fragment hands over its own ad view (lytAds);
+    // this adapter only places it, AdSlider still fills / shows / hides it from the ads API.
+    private var adsView: View? = null
+
     private var rows: List<Row> = buildRows()
+
+    fun showAdsAfterCommunication(view: View) {
+        adsView = view
+        rows = buildRows()
+        notifyDataSetChanged()
+    }
 
     fun updateList(newList: List<MenuDetail>) {
         itemList = newList
@@ -63,6 +75,7 @@ open class DashboardMenuAdapter(
             commTiles.forEach { result += Row.Tile(it.first, it.second, outlined = true, span = 5) }
             commStrip.forEach { result += Row.Strip(it.first, it.second) }
         }
+        if (adsView != null) result += Row.Ads
         if (isSchool) {
             val banner = pick(listOf(Constant.M_ATTENDANCE_MARKING)).firstOrNull()
             val row = pick(listOf(Constant.M_ABSENTEES_REPORT)).firstOrNull()
@@ -126,6 +139,7 @@ open class DashboardMenuAdapter(
             is Row.Tile -> if (row.outlined) TYPE_TILE_OUTLINE else TYPE_TILE_SOFT
             is Row.Strip -> TYPE_STRIP
             is Row.Attendance -> TYPE_ATTENDANCE
+            Row.Ads -> TYPE_ADS
         }
     }
 
@@ -139,6 +153,11 @@ open class DashboardMenuAdapter(
             TYPE_TILE_OUTLINE -> MenuHolder(inflater.inflate(R.layout.item_dash_tile_outline, parent, false))
             TYPE_TILE_SOFT -> MenuHolder(inflater.inflate(R.layout.item_dash_tile_soft, parent, false))
             TYPE_STRIP -> MenuHolder(inflater.inflate(R.layout.item_dash_strip, parent, false))
+            TYPE_ADS -> AdsHolder(FrameLayout(parent.context).apply {
+                layoutParams = RecyclerView.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            })
             else -> AttendanceHolder(inflater.inflate(R.layout.item_dash_attendance, parent, false))
         }
     }
@@ -153,6 +172,7 @@ open class DashboardMenuAdapter(
             is Row.Tile -> (holder as MenuHolder).bind(row.menu, row.index)
             is Row.Strip -> (holder as MenuHolder).bind(row.menu, row.index)
             is Row.Attendance -> (holder as AttendanceHolder).bind(row)
+            Row.Ads -> (holder as AdsHolder).bind(adsView)
         }
     }
 
@@ -160,14 +180,16 @@ open class DashboardMenuAdapter(
         itemCountList?.any { it.id == menu.id && it.unread_count > 0 } == true
 
     // Same as the old grid tile tap: remember the menu, open it (via the fragment), and on the school
-    // side keep the unread count of the menu's position for the opened screen
+    // side keep the menu's unread count for the opened screen (matched by menu id, like hasUnread;
+    // the position no longer lines up with the count list once the menus are grouped or searched)
+    @Suppress("UNUSED_PARAMETER")
     private fun openMenu(menu: MenuDetail, index: Int) {
         Constant.selectedFiles.clear()
         Constant.isSelectedMenuName = menu.name
         Constant.SELECTED_MENU_ID = menu.id
         listener.onClick(menu)
         if (isSchool) {
-            Constant.isSchoolMenuCount = itemCountList?.getOrNull(index)?.unread_count ?: 0
+            Constant.isSchoolMenuCount = itemCountList?.firstOrNull { it.id == menu.id }?.unread_count ?: 0
         }
     }
 
@@ -181,6 +203,15 @@ open class DashboardMenuAdapter(
     }
 
     private class ShimmerHolder(view: View) : RecyclerView.ViewHolder(view)
+
+    private class AdsHolder(private val box: FrameLayout) : RecyclerView.ViewHolder(box) {
+        fun bind(adsView: View?) {
+            if (adsView == null || adsView.parent === box) return
+            (adsView.parent as? ViewGroup)?.removeView(adsView)
+            box.removeAllViews()
+            box.addView(adsView)
+        }
+    }
 
     private inner class MenuHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val tile: View = view.findViewById(R.id.lnrTile)
@@ -239,6 +270,7 @@ open class DashboardMenuAdapter(
         private const val TYPE_TILE_SOFT = 3
         private const val TYPE_STRIP = 4
         private const val TYPE_ATTENDANCE = 5
+        private const val TYPE_ADS = 6
 
         // Section membership by menu id, in the design's order
         private val SCHOOL_COMMUNICATION = listOf(

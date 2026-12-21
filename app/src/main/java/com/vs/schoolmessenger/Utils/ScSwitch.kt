@@ -8,6 +8,8 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.Switch
 import androidx.core.content.ContextCompat
 import com.vs.schoolmessenger.R
 
@@ -78,11 +80,22 @@ class ScSwitch @JvmOverloads constructor(
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (!isEnabled) return false
-        if (event.action == MotionEvent.ACTION_UP) {
-            animateTo(!checked)
-            performClick()
-        }
+        if (event.action == MotionEvent.ACTION_UP) performClick()
         return true
+    }
+
+    // The toggle lives here (not only in onTouchEvent) so TalkBack, keyboard and switch access can use it too;
+    // the click listener still runs after the new state is set, as before
+    override fun performClick(): Boolean {
+        animateTo(!checked)
+        return super.performClick()
+    }
+
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(info)
+        info.className = Switch::class.java.name
+        info.isCheckable = true
+        info.isChecked = checked
     }
 
     fun setChecked(value: Boolean) {

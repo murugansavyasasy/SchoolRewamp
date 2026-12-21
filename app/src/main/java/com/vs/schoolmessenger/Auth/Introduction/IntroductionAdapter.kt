@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.Auth.Introduction
 
-import android.widget.HorizontalScrollView
 import android.widget.FrameLayout
 import android.content.Context
 import android.graphics.drawable.Drawable
@@ -32,7 +31,7 @@ class OnboardingAdapter(
         val desc: TextView = itemView.findViewById(R.id.txtDesc)
         val stage: FrameLayout = itemView.findViewById(R.id.frmStage)
         val art: FrameLayout = itemView.findViewById(R.id.frmArt)
-        val chips: HorizontalScrollView = itemView.findViewById(R.id.frmChips)
+        val chips: FrameLayout = itemView.findViewById(R.id.frmChips)
     }
 
     companion object {
@@ -89,7 +88,8 @@ class OnboardingAdapter(
 
         // Load image from URL using Glide
         Glide.with(context)
-            .load(item.file_path.get(0).url)
+            // The API may send a page with no file (Gson leaves the list null/empty): the placeholder shows instead
+            .load(item.file_path?.firstOrNull()?.url)
             .thumbnail(0.1f)
             .diskCacheStrategy(DiskCacheStrategy.ALL)
             .override(600, 600)

@@ -221,6 +221,7 @@
     <dimen name="nineteen_sp">19sp</dimen>
     <dimen name="twenty_one_sp">21sp</dimen>
     <dimen name="twenty_six_sp">26sp</dimen>
+    <dimen name="twenty_seven_sp">27sp</dimen>
     <dimen name="twenty_eight_sp">28sp</dimen>
     <dimen name="thirty_two_sp">32sp</dimen>
     <dimen name="thirty_four_sp">34sp</dimen>
@@ -248,4 +249,6 @@
     <dimen name="two_ten">210dp</dimen>
     <dimen name="minus_twenty_two">-22dp</dimen>
     <dimen name="sixteen_point_five_sp">16.5sp</dimen>
+    <!-- Settings "Exciting Features" tile glow offset -->
+    <dimen name="minus_twenty_six">-26dp</dimen>
 </resources>

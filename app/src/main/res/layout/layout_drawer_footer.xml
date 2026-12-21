@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawer foot (design): Switch login and Log out pinned to the bottom of the drawer under a hairline.
+     Added inside the NavigationView of school_dashboard / child_dashboard; DrawerFooter.kt runs the
+     existing menu actions (role_click / log_out) from these rows. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lnrDrawerFooter"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:layout_marginStart="@dimen/twele"
+    android:layout_marginEnd="@dimen/twele"
+    android:layout_marginBottom="@dimen/twenty"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:layout_marginBottom="@dimen/ten"
+        android:background="@color/sc_ob_divider" />
+
+    <LinearLayout
+        android:id="@+id/lnrDrawerSwitch"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sixty"
+        android:layout_marginTop="@dimen/zero"
+        android:background="@drawable/sc_row_press"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/eleven"
+        android:paddingEnd="@dimen/fourteen">
+
+        <ImageView
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_drawer_ic_switch" />
+
+        <TextView
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_weight="1"
+            android:text="@string/switch_login"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/SC.TextAppearance.DrawerItem"
+            android:textColor="@color/sc_ink" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrDrawerLogout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sixty"
+        android:layout_marginTop="@dimen/four"
+        android:background="@drawable/sc_row_press"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/eleven"
+        android:paddingEnd="@dimen/fourteen">
+
+        <ImageView
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_drawer_ic_logout" />
+
+        <TextView
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_weight="1"
+            android:text="@string/logout"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/SC.TextAppearance.DrawerItem"
+            android:textColor="@color/sc_danger"
+            android:fontFamily="@font/anek_latin_bold" />
+    </LinearLayout>
+</LinearLayout>

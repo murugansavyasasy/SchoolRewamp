@@ -23,42 +23,38 @@
             android:paddingEnd="@dimen/sc_page_gutter"
             android:paddingBottom="@dimen/sixteen">
 
-            <FrameLayout
+            <!-- Design (Settings-Features): "PRODUCT UPDATE" pill, then the shelf illustration (358 x 242) -->
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/thirty"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/ten"
+                android:background="@drawable/sc_badge_amber"
+                android:drawablePadding="@dimen/six"
+                android:elevation="@dimen/two"
+                android:gravity="center"
+                android:letterSpacing="0.05"
+                android:paddingStart="@dimen/nine"
+                android:paddingEnd="@dimen/twele"
+                android:text="@string/product_update"
+                android:textColor="@color/sc_emergency_icon"
+                android:textSize="@dimen/twele_sp"
+                app:drawableStartCompat="@drawable/ic_sc_sparkle_amber_small" />
+
+            <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/minus_sixteen"
-                android:layout_marginEnd="@dimen/minus_sixteen">
-
-                <include
-                    android:id="@+id/layoutSpotArt"
-                    layout="@layout/layout_sc_spot_art"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/two_hundred"
-                    android:layout_marginTop="@dimen/twenty_four" />
-
-                <TextView
-                    style="@style/SC.Text.Bold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/thirty"
-                    android:layout_gravity="top|center_horizontal"
-                    android:layout_marginTop="@dimen/six"
-                    android:background="@drawable/sc_badge_amber"
-                    android:drawablePadding="@dimen/six"
-                    android:elevation="@dimen/eight"
-                    android:gravity="center"
-                    android:letterSpacing="0.05"
-                    android:paddingStart="@dimen/nine"
-                    android:paddingEnd="@dimen/twele"
-                    android:text="@string/product_update"
-                    android:textColor="@color/sc_emergency_icon"
-                    android:textSize="@dimen/twele_sp"
-                    app:drawableStartCompat="@drawable/ic_sc_sparkle_amber_small" />
-            </FrameLayout>
+                android:layout_marginTop="@dimen/fourteen"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/sc_features_shelf" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
+                android:layout_marginTop="@dimen/eighteen"
                 android:background="@drawable/sc_list_card"
                 android:orientation="vertical"
                 android:paddingStart="@dimen/eighteen"
@@ -75,11 +71,10 @@
                     <ImageView
                         android:layout_width="@dimen/fifty_two"
                         android:layout_height="@dimen/fifty_two"
-                        android:background="@drawable/sc_art_well"
-                        android:backgroundTint="@color/sc_whats_new_bg"
+                        android:background="@drawable/sc_features_icon_box_52"
                         android:importantForAccessibility="no"
                         android:padding="@dimen/eleven"
-                        android:src="@drawable/ic_sc_package_amber" />
+                        android:src="@drawable/ic_sc_package_duo_amber" />
 
                     <TextView
                         android:id="@+id/menu_name"
@@ -89,6 +84,7 @@
                         android:layout_marginStart="@dimen/fourteen"
                         android:layout_weight="1"
                         android:ellipsize="end"
+                        android:lineHeight="@dimen/twenty_seven_sp"
                         android:maxLines="2"
                         android:text=""
                         android:textSize="@dimen/twenty_one_sp" />
@@ -100,7 +96,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/fourteen"
-                    android:lineSpacingExtra="@dimen/eight"
+                    android:lineHeight="@dimen/twenty_five_sp"
                     android:text=""
                     android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/sixteen_sp" />

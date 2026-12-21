@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Guided tour tooltip (Dashboard/School/DashboardTour): "N of M" with a progress bar, the module's name
      and description, then Skip ..... Back  Next / Done. The caret is moved under / over the target in code. -->
+<!-- left|top on purpose (not start): DashboardTour places the card and caret with screen x/y translations,
+     so their origin must be the physical left edge in RTL (Arabic) too -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/three_hundred_ten"
     android:layout_height="wrap_content"
-    android:clipChildren="false">
+    android:layout_gravity="left|top"
+    android:clipChildren="false"
+    tools:ignore="RtlHardcoded">
 
     <View
         android:id="@+id/viewTourCaret"
         android:layout_width="@dimen/sixteen"
         android:layout_height="@dimen/sixteen"
+        android:layout_gravity="left|top"
         android:background="@drawable/sc_tour_caret"
         android:rotation="45" />
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Call us bottom sheet (OTP.isShowContactNumber, BottomSheetDialog): handle, title and the two support
-     numbers from the API (txtNumberOne / txtNumberTwo, tap opens the dialer). imgOne / imgTwo stay in the
+     numbers from the API (txtNumberOne / txtNumberTwo; tapping the row opens the dialer). imgOne / imgTwo stay in the
      layout for the code but the phone badge is drawn on each row. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -27,12 +27,26 @@
         android:text="@string/contact_us"
         android:textSize="@dimen/twenty_two_sp" />
 
+    <TextView
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:text="@string/sc_tap_number_to_call"
+        android:textAlignment="viewStart"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fifteen_sp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/eighteen"
+        android:background="@drawable/sc_call_row"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:minHeight="@dimen/sixty_four"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/ten"
+        android:paddingEnd="@dimen/sixteen">
 
         <ImageView
             android:id="@+id/imgOne"
@@ -45,27 +59,40 @@
         <TextView
             android:id="@+id/txtNumberOne"
             style="@style/SC.Text.Bold"
-            android:layout_width="match_parent"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:background="@drawable/sc_call_row"
+            android:layout_weight="1"
             android:drawablePadding="@dimen/fourteen"
             android:fontFeatureSettings="tnum"
             android:gravity="center_vertical"
             android:letterSpacing="0.02"
-            android:minHeight="@dimen/sixty_four"
-            android:paddingStart="@dimen/ten"
-            android:paddingEnd="@dimen/sixteen"
             android:text=""
+            android:textAlignment="viewStart"
             android:textSize="@dimen/nineteen_sp"
             app:drawableStartCompat="@drawable/sc_call_icon" />
+
+        <!-- Design: brand "Call" label at the end of the row (the whole row dials) -->
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:importantForAccessibility="no"
+            android:text="@string/call"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fifteen_sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/ten"
+        android:background="@drawable/sc_call_row"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:minHeight="@dimen/sixty_four"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/ten"
+        android:paddingEnd="@dimen/sixteen">
 
         <ImageView
             android:id="@+id/imgTwo"
@@ -78,19 +105,35 @@
         <TextView
             android:id="@+id/txtNumberTwo"
             style="@style/SC.Text.Bold"
-            android:layout_width="match_parent"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:background="@drawable/sc_call_row"
+            android:layout_weight="1"
             android:drawablePadding="@dimen/fourteen"
             android:fontFeatureSettings="tnum"
             android:gravity="center_vertical"
             android:letterSpacing="0.02"
-            android:minHeight="@dimen/sixty_four"
-            android:paddingStart="@dimen/ten"
-            android:paddingEnd="@dimen/sixteen"
             android:text=""
+            android:textAlignment="viewStart"
             android:textSize="@dimen/nineteen_sp"
             app:drawableStartCompat="@drawable/sc_call_icon" />
+
+        <!-- Design: brand "Call" label at the end of the row (the whole row dials) -->
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:importantForAccessibility="no"
+            android:text="@string/call"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fifteen_sp" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnCallCancel"
+        style="@style/SC.Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/sixteen"
+        android:text="@string/cancel" />
 
 </LinearLayout>

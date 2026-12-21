@@ -63,14 +63,12 @@
             android:maxLines="3"
             android:text="" />
 
-        <!-- Chips scroll sideways if a translation makes the row wider than the screen -->
-        <HorizontalScrollView
+        <!-- Chips wrap onto more lines when a translation is too wide (design: wrap, gap 8) -->
+        <FrameLayout
             android:id="@+id/frmChips"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/fourteen"
-            android:overScrollMode="never"
-            android:scrollbars="none" />
+            android:layout_marginTop="@dimen/fourteen" />
     </LinearLayout>
 
     <TextView

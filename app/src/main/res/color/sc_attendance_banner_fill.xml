@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attendance card banner: PrimaryColor at 0.13 alpha, so the art follows each flavor's colour (default build: #E5EFFE as before) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.13" android:color="@color/PrimaryColor" />
+</selector>

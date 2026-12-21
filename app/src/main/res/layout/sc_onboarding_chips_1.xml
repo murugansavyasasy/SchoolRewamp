@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Onboarding page 1: feature chip row under the title (h30, radius 15, bg #F2F6FC, 13/18 semibold, gap 8). -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+<!-- Wraps onto a second line when a translation is too wide for one row (gap 8 both ways) -->
+<com.google.android.flexbox.FlexboxLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal">
+    app:alignItems="center"
+    app:dividerDrawable="@drawable/sc_gap_8"
+    app:flexWrap="wrap"
+    app:showDivider="middle">
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -41,7 +46,6 @@
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="@dimen/thirty"
-        android:layout_marginStart="@dimen/six"
         android:background="@drawable/sc_ob_r15"
         android:backgroundTint="@color/sc_ob_chip_bg"
         android:gravity="center_vertical"
@@ -75,7 +79,6 @@
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="@dimen/thirty"
-        android:layout_marginStart="@dimen/six"
         android:background="@drawable/sc_ob_r15"
         android:backgroundTint="@color/sc_ob_chip_bg"
         android:gravity="center_vertical"
@@ -105,4 +108,4 @@
             android:text="@string/sc_ob_admin_messages"
             android:textSize="@dimen/thirteen_sp" />
     </LinearLayout>
-</LinearLayout>
+</com.google.android.flexbox.FlexboxLayout>

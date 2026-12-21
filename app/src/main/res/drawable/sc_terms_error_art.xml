@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Terms page not loaded (design Settings-TermsError, 264 x 206): a torn page and a broken link. The brand logo on the page is sc_terms_error_logo, shown for the SchoolChimes build only -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="264dp"
+    android:height="206dp"
+    android:viewportWidth="264"
+    android:viewportHeight="206">
+    <group android:translateX="12" android:translateY="22">
+        <group android:rotation="6" android:pivotX="132" android:pivotY="140">
+            <group>
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:strokeColor="#D9E3F1"
+                    android:strokeWidth="1.2"
+                    android:strokeLineJoin="round"
+                    android:pathData="M34 109 L48 112 L62 107 L76 116 L90 108 L104 113 L118 105 L132 117 L146 111 L160 106 L174 116 L188 107 L202 114 L216 105 L230 112 V158 Q230 172 216 172 H48 Q34 172 34 158 Z" />
+                <path
+                    android:fillColor="#E8EEF7"
+                    android:pathData="M59,124h144a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-144a3,3 0 0 1 -3,-3v-0a3,3 0 0 1 3,-3z" />
+                <path
+                    android:fillColor="#E8EEF7"
+                    android:pathData="M59,136h120a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-120a3,3 0 0 1 -3,-3v-0a3,3 0 0 1 3,-3z" />
+                <path
+                    android:fillColor="#E8EEF7"
+                    android:pathData="M59,148h134a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-134a3,3 0 0 1 -3,-3v-0a3,3 0 0 1 3,-3z" />
+            </group>
+        </group>
+    </group>
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#D3DDEC"
+        android:strokeWidth="1"
+        android:strokeLineJoin="round"
+        android:pathData="M146 113.5 L151.5 112.8 L152.6 117 L147.4 118.2 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#D3DDEC"
+        android:strokeWidth="1"
+        android:strokeLineJoin="round"
+        android:pathData="M110 118.6 L114.2 116.4 L116.4 120.2 L111.6 122.2 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#D3DDEC"
+        android:strokeWidth="1"
+        android:strokeLineJoin="round"
+        android:pathData="M182 121.4 L186.6 120.6 L186.2 124.8 L182.6 125.2 Z" />
+    <group android:rotation="-2.5" android:pivotX="132" android:pivotY="60">
+        <group>
+            <path
+                android:fillColor="#FFFFFF"
+                android:strokeColor="#D9E3F1"
+                android:strokeWidth="1.2"
+                android:strokeLineJoin="round"
+                android:pathData="M34 24 Q34 10 48 10 H216 Q230 10 230 24 V104 L230 104 L216 97 L202 106 L188 99 L174 108 L160 98 L146 103 L132 109 L118 97 L104 105 L90 100 L76 108 L62 99 L48 104 L34 101 Z" />
+            <path
+                android:fillColor="#D5E1F4"
+                android:pathData="M78,64h108a4,4 0 0 1 4,4v0a4,4 0 0 1 -4,4h-108a4,4 0 0 1 -4,-4v-0a4,4 0 0 1 4,-4z" />
+            <path
+                android:fillColor="#E8EEF7"
+                android:pathData="M59,79h146a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-146a3,3 0 0 1 -3,-3v-0a3,3 0 0 1 3,-3z" />
+            <path
+                android:fillColor="#E8EEF7"
+                android:pathData="M59,89h114a3,3 0 0 1 3,3v0a3,3 0 0 1 -3,3h-114a3,3 0 0 1 -3,-3v-0a3,3 0 0 1 3,-3z" />
+        </group>
+    </group>
+    <group android:translateX="214" android:translateY="103">
+        <group android:rotation="-18">
+            <group>
+                <group android:scaleX="0.117188" android:scaleY="0.117188">
+                    <path
+                        android:fillColor="#F9D3CF"
+                        android:pathData="M204.28,108.28l-96,96a40,40,0,0,1-56.56-56.56l96-96a40,40,0,0,1,56.56,56.56Z" />
+                    <path
+                        android:fillColor="#C8372D"
+                        android:pathData="M198.63,57.37a32,32,0,0,0-45.19-.06L141.79,69.52a8,8,0,0,1-11.58-11l11.72-12.29a1.59,1.59,0,0,1,.13-.13,48,48,0,0,1,67.88,67.88,1.59,1.59,0,0,1-.13.13l-12.29,11.72a8,8,0,0,1-11-11.58l12.21-11.65A32,32,0,0,0,198.63,57.37ZM114.21,186.48l-11.65,12.21a32,32,0,0,1-45.25-45.25l12.21-11.65a8,8,0,0,0-11-11.58L46.19,141.93a1.59,1.59,0,0,0-.13.13,48,48,0,0,0,67.88,67.88,1.59,1.59,0,0,0,.13-.13l11.72-12.29a8,8,0,1,0-11.58-11ZM216,152H192a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16ZM40,104H64a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Zm120,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V192A8,8,0,0,0,160,184ZM96,72a8,8,0,0,0,8-8V40a8,8,0,0,0-16,0V64A8,8,0,0,0,96,72Z" />
+                </group>
+            </group>
+        </group>
+    </group>
+</vector>

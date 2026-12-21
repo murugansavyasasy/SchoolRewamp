@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Exciting Features" icon box: 44dp, r14, warm fill -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fourteen" />
+    <solid android:color="@color/sc_whats_new_bg" />
+</shape>

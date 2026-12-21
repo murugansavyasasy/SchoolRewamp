@@ -140,7 +140,7 @@
                                             android:id="@+id/imgProfile"
                                             android:layout_width="match_parent"
                                             android:layout_height="match_parent"
-                                            android:background="@color/sc_primary_soft"
+                                            android:background="@drawable/sc_primary_soft_fill"
                                             android:contentDescription="@string/lblProfile"
                                             android:scaleType="centerCrop"
                                             android:src="@drawable/default_profile"

@@ -129,8 +129,9 @@
                 android:textSize="@dimen/thirteen_sp" />
         </RelativeLayout>
 
-        <!-- Search | What's new -->
+        <!-- Search | What's new (hidden while the search field is open: one search field at a time) -->
         <LinearLayout
+            android:id="@+id/lnrSearchBar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/fourty_eight"
             android:layout_marginStart="@dimen/sixteen"
@@ -231,6 +232,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginStart="@dimen/ten"
+                android:layout_toStartOf="@+id/imgSearchClose"
                 android:layout_toEndOf="@id/imgSearch1"
                 android:background="@null"
                 android:hint="@string/search_dot"
@@ -239,6 +241,19 @@
                 android:maxLines="1"
                 android:textColor="@color/sc_ink"
                 android:textSize="@dimen/fifteen_sp" />
+
+            <!-- Closes the search field and brings back Search | What's new -->
+            <ImageView
+                android:id="@+id/imgSearchClose"
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/Close"
+                android:padding="@dimen/ten"
+                android:src="@drawable/ic_sc_x_bold"
+                app:tint="@color/sc_ink_secondary" />
         </RelativeLayout>
     </LinearLayout>
 
@@ -256,36 +271,54 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Ad banner (AdSlider): 5:2 images, Ad label, dots -->
+            <!-- Ad banner (AdSlider): 5:2 images, Ad label, dots. Moved under Communication by the menu adapter -->
             <LinearLayout
                 android:id="@+id/lytAds"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/twele"
+                android:layout_marginTop="@dimen/twenty_four"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <FrameLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
+                    <!-- Design: the ad card is 5:2 at any width. The card sits 10dp inside each side of the
+                         pager (item_ad_banner), so this box (same inset) sets the height for the pager. -->
+                    <Space
+                        android:id="@+id/spaceAdRatio"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/zero"
+                        android:layout_marginStart="@dimen/ten"
+                        android:layout_marginEnd="@dimen/ten"
+                        app:layout_constraintDimensionRatio="5:2"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
                     <androidx.viewpager2.widget.ViewPager2
                         android:id="@+id/adViewPager"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/one_fourty_three" />
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/zero"
+                        app:layout_constraintBottom_toBottomOf="@id/spaceAdRatio"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/spaceAdRatio" />
 
                     <ImageView
                         android:id="@+id/imgCloseAd"
                         android:layout_width="@dimen/twenty_six"
                         android:layout_height="@dimen/twenty_six"
-                        android:layout_gravity="top|end"
                         android:layout_marginTop="@dimen/eight"
                         android:layout_marginEnd="@dimen/twenty_four"
                         android:background="@drawable/bg_ad_close"
                         android:contentDescription="@string/Close"
                         android:padding="@dimen/six"
-                        android:src="@drawable/ic_ad_close" />
-                </FrameLayout>
+                        android:src="@drawable/ic_ad_close"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <LinearLayout
                     android:id="@+id/adDotsIndicator"
@@ -361,7 +394,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/eight"
-                    android:text="No menu found..."
+                    android:text="@string/sc_no_menu_found"
                     android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/fifteen_sp" />
             </LinearLayout>

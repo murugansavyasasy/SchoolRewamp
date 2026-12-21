@@ -55,7 +55,13 @@ class PassWord : BaseActivity<PassWordNewBinding>(), View.OnClickListener {
                 .placeholder(R.drawable.school_sample).error(R.drawable.school_sample)
                 .into(binding.imgPillFlag)
             binding.lnrMobilePill.visibility = View.VISIBLE
-            binding.lnrMobilePill.setOnClickListener { onBackPressed() }
+            // "Change": back to the mobile number screen (Back alone would land on OTP when that came first)
+            binding.lnrMobilePill.setOnClickListener {
+                val intent = Intent(this, MobileNumber::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                startActivity(intent)
+                finish()
+            }
         }
         appViewModel = ViewModelProvider(this)[App::class.java].apply { init() }
 

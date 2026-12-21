@@ -18,7 +18,7 @@
                 android:type="radial">
                 <item android:color="@color/color_00ffffff" android:offset="0" />
                 <item android:color="@color/color_00ffffff" android:offset="0.3" />
-                <item android:color="@color/splash_start" android:offset="1" />
+                <item android:color="@color/white" android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>

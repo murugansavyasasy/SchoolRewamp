@@ -131,8 +131,9 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
     }
     private val selectedDates = ArrayList<String>()
     private var recordingTime = 0
-    private lateinit var recordingHandler: Handler
-    private lateinit var recordingRunnable: Runnable
+    // Initialised up front: onDestroy / clear can run before setupViews() (e.g. permissions not yet granted)
+    private var recordingHandler: Handler = Handler(Looper.getMainLooper())
+    private var recordingRunnable: Runnable = Runnable { }
     var isMultipleSchool = false
     private var appViewModel: App? = null
     private var isAccessToken: String? = null
@@ -150,7 +151,6 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         applyScLightHeader(binding.statusBarBackground)
 
         Constant.isCommunicationType = 1
-        Constant.isVoiceType == 1
 
 
         // Set up listeners for UI elements
@@ -198,6 +198,8 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         if (!checkAndRequestPermissions(this)) {
             return
         }
+        // Full setup runs once: BaseActivity.onCreate calls this, so onResume must not run it again
+        isInitialized = true
         mediaRecorder = MediaRecorder()
 
         isFileExtensionFromContentUri = FileExtensionFromContentUri()
@@ -295,8 +297,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 }
             }
         }
-        val isCurrentTime = Constant.getCurrentTime()
-        binding.lblTime.text = isCurrentTime
+        // lblTime: "Recorded hh:mm" is set when a recording stops (design); empty for other clips
 
         Constant.setupEditTextWithScroll(
             this, binding.scrollRoot, binding.edtContentTextMessage
@@ -372,14 +373,6 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         val timePicker = TimePickerDialog(
             context, { _, selectedHour, selectedMinute ->
 
-                // Restore original locale after selection
-                Locale.setDefault(originalLocale)
-                context.resources.updateConfiguration(
-                    Configuration(context.resources.configuration).apply {
-                        setLocale(originalLocale)
-                    },
-                    context.resources.displayMetrics
-                )
 
                 isTimeSelected = true
 
@@ -406,7 +399,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                         if (selectedCal.before(minAllowedCal)) {
                             Toast.makeText(
                                 this,
-                                "From time must be at least 10 minutes from now",
+                                getString(R.string.sc_msg_from_time_min_gap),
                                 Toast.LENGTH_LONG
                             ).show()
                             return@TimePickerDialog
@@ -447,7 +440,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                         if (selectedCal.before(minToCal)) {
                             Toast.makeText(
                                 this,
-                                "End time must be at least 40 minutes after start time",
+                                getString(R.string.sc_msg_end_time_min_gap),
                                 Toast.LENGTH_LONG
                             ).show()
                             return@TimePickerDialog
@@ -470,13 +463,6 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 fromHour24 != null && fromMinute != null
             ) {
 
-                Locale.setDefault(originalLocale)
-                context.resources.updateConfiguration(
-                    Configuration(context.resources.configuration).apply {
-                        setLocale(originalLocale)
-                    },
-                    context.resources.displayMetrics
-                )
 
                 val cal = Calendar.getInstance().apply {
                     set(Calendar.HOUR_OF_DAY, fromHour24!!)
@@ -490,6 +476,17 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 binding.lblEndTime.text =
                     formatTime12h(toHour24!!, toMinute!!)
             }
+        }
+
+        // Restore the user's locale however the picker closes (OK, cancel, back or outside tap)
+        timePicker.setOnDismissListener {
+            Locale.setDefault(originalLocale)
+            context.resources.updateConfiguration(
+                Configuration(context.resources.configuration).apply {
+                    setLocale(originalLocale)
+                },
+                context.resources.displayMetrics
+            )
         }
 
         timePicker.show()
@@ -662,6 +659,9 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     mediaPlayer.release()
                     val formattedDuration = formatDuration(durationInMs)
                     binding.lblEndDuration.text = "/ $formattedDuration"
+                    // Design: the recorded clip shows when it was recorded (device time at stop)
+                    binding.lblTime.text = getString(R.string.sc_msg_recorded_at, Constant.getCurrentTime())
+                    binding.lblTime.visibility = View.VISIBLE
                     binding.rlaSeekBarAndTitle.visibility = View.VISIBLE
                     binding.rlaTitle.visibility = View.VISIBLE
                 } else {
@@ -1154,7 +1154,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                             if (pickedCal.before(now)) {
                                 Toast.makeText(
                                     this,
-                                    "You cannot select today's date with past time.",
+                                    getString(R.string.you_cannot_select_a_past_time_for_today),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             } else {
@@ -1803,45 +1803,35 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
             binding.rlaScheduleCallPickDate.visibility = View.GONE
             binding.gridViewScheduleCall.visibility = View.GONE
         }
-        val voiceUrlOrPath = data.url
-        val mediaPlayer = MediaPlayer()
-        try {
-            mediaPlayer.setDataSource(voiceUrlOrPath)
-            mediaPlayer.prepare()
-            val durationInMillis = mediaPlayer.duration
-            if (Constant.isCommunicationType != 2) {
-                if (binding.SwitchEmergencyVoice.isChecked()) {
-                    if (durationInMillis > 30000) {
-                        mediaPlayer.release()
-                        showDurationLimitDialog(getString(R.string.Audio_least_30_seconds))
-                        return
-                    } else {
-                        setHistoryData(data)
-                    }
-                } else {
-                    if (durationInMillis > 180000) {
-                        mediaPlayer.release()
-                        showDurationLimitDialog(getString(R.string.Audio_below_3_minutes))
-                        return
-                    } else {
-                        setHistoryData(data)
-                    }
-                }
-            } else {
-                if (durationInMillis > 180000) {
-                    mediaPlayer.release()
-                    showDurationLimitDialog(getString(R.string.Audio_below_3_minutes))
-                    return
-                } else {
-                    setHistoryData(data)
-                }
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
+        // Clip length from the history API (`duration`, seconds). Only when it is missing is the file measured,
+        // as before (that download blocks the screen, so it is the fallback, not the normal path).
+        val durationInMillis = if (data.duration > 0) data.duration * 1000 else measureDurationMillis(data.url)
+        if (durationInMillis == null) {
             showDurationLimitDialog(getString(R.string.failed_to_load_audio_duration))
             return
+        }
+        // Same limits as before: 30 s for an emergency voice message, otherwise 3 minutes
+        val isEmergency = Constant.isCommunicationType != 2 && binding.SwitchEmergencyVoice.isChecked()
+        when {
+            isEmergency && durationInMillis > 30000 ->
+                showDurationLimitDialog(getString(R.string.Audio_least_30_seconds))
+            durationInMillis > 180000 ->
+                showDurationLimitDialog(getString(R.string.Audio_below_3_minutes))
+            else -> setHistoryData(data)
+        }
+    }
+
+    private fun measureDurationMillis(url: String): Int? {
+        val player = MediaPlayer()
+        return try {
+            player.setDataSource(url)
+            player.prepare()
+            player.duration
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
         } finally {
-            mediaPlayer.release()
+            player.release()
         }
     }
 
@@ -1919,6 +1909,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
             FileItem(path = data.url, type = FileType.AUDIO)
         )
 
+        binding.lblTime.visibility = View.GONE // a history clip has no recording time here
         binding.rlaSeekBarAndTitle.visibility = View.VISIBLE
         binding.edtTitle.setText("")
         binding.rlaTitle.visibility = View.VISIBLE
@@ -1999,7 +1990,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
             if (!isAllowedAudio(uri)) {
                 Toast.makeText(
                     this,
-                    "Only WAV, M4A or MP3 audio files are allowed",
+                    getString(R.string.only_wav_m4a_mp3_allowed),
                     Toast.LENGTH_SHORT
                 ).show()
                 return
@@ -2071,6 +2062,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 )
 
                 // 🖥 UI updates
+                binding.lblTime.visibility = View.GONE // a picked file has no recording time
                 binding.rlaSeekBarAndTitle.visibility = View.VISIBLE
                 binding.edtTitle.setText("")
                 binding.rlaTitle.visibility = View.VISIBLE
@@ -2351,7 +2343,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     }
                     if (pickedToday.before(now)) {
                         Toast.makeText(
-                            this, "You cannot select today's date with past time.", Toast.LENGTH_SHORT
+                            this, getString(R.string.you_cannot_select_a_past_time_for_today), Toast.LENGTH_SHORT
                         ).show()
                         return
                     }

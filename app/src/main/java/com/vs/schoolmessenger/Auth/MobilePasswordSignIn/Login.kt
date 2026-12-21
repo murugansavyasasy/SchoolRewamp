@@ -1,6 +1,7 @@
 package com.vs.schoolmessenger.Auth.MobilePasswordSignIn
 
 import androidx.core.view.WindowCompat
+import com.vs.schoolmessenger.Utils.showWholeLogoForWhiteLabel
 import android.content.Intent
 import android.graphics.Paint
 import android.text.InputFilter
@@ -15,6 +16,7 @@ import com.vs.schoolmessenger.Auth.OTP.OTP
 import com.vs.schoolmessenger.Dashboard.Combination.PrioritySelection
 import com.vs.schoolmessenger.Dashboard.School.SchoolDashboard
 import com.vs.schoolmessenger.R
+import androidx.core.widget.doAfterTextChanged
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Repository.Auth
@@ -40,6 +42,7 @@ class Login : BaseActivity<LoginNewBinding>(), View.OnClickListener,
 
     override fun setupViews() {
         super.setupViews()
+        binding.imgBrandLogo.showWholeLogoForWhiteLabel()
         binding.imgHide.setOnClickListener(this)
         binding.btnLoginContinue.setOnClickListener(this)
         binding.lblForgetPassword.setOnClickListener(this)
@@ -79,6 +82,14 @@ class Login : BaseActivity<LoginNewBinding>(), View.OnClickListener,
         binding.txtMobileNumber.filters =
             arrayOf(InputFilter.LengthFilter(Constant.country_details!!.mobile_number_length))
 
+        // Design: digit helper + live counter under the mobile field; the length comes from the selected
+        // country (country API mobile_number_length), same as MobileNumber
+        val numberLength = Constant.country_details!!.mobile_number_length
+        binding.lblMobileHelper.text = getString(R.string.sc_mobile_digits, numberLength)
+        binding.lblMobileCounter.text = "0/$numberLength"
+        binding.txtMobileNumber.doAfterTextChanged {
+            binding.lblMobileCounter.text = "${it?.length ?: 0}/$numberLength"
+        }
 
         binding.txtPassword.setOnFocusChangeListener { _, hasFocus ->
             binding.rytPassword.isSelected = hasFocus

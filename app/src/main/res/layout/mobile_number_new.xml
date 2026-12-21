@@ -112,6 +112,7 @@
                 <!-- Logo: the square logo file shows only its wordmark band (centerCrop); the artwork
                      starts ~44dp into the box, hence the negative start margin -->
                 <ImageView
+                    android:id="@+id/imgBrandLogo"
                     android:layout_width="@dimen/two_twenty_nine"
                     android:layout_height="@dimen/fifty"
                     android:layout_marginStart="@dimen/minus_twenty"

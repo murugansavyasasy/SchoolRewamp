@@ -134,7 +134,7 @@
                         android:layout_height="wrap_content"
                         android:lineHeight="@dimen/sixteen_sp"
                         android:maxLines="1"
-                        android:text="@string/sc_art_school_chimes"
+                        android:text="@string/app_name"
                         android:textColor="@color/sc_ink_secondary"
                         android:textSize="@dimen/twele_point_five_sp" />
                 </LinearLayout>
@@ -165,10 +165,12 @@
                 android:orientation="horizontal"
                 android:paddingHorizontal="@dimen/ten">
 
+                <!-- Selected country's flag (countries API), loaded in MobileNumber -->
                 <ImageView
+                    android:id="@+id/imgArtFlag"
                     android:layout_width="@dimen/eighteen"
                     android:layout_height="@dimen/eighteen"
-                    android:src="@drawable/sc_art_flag_in" />
+                    android:importantForAccessibility="no" />
 
                 <View
                     android:layout_width="@dimen/one"

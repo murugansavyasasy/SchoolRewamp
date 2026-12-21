@@ -143,6 +143,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         }
         binding.imgNotification.setOnClickListener(this)
         binding.imgSearch.setOnClickListener(this)
+        binding.imgSearchClose.setOnClickListener(this)
         childDetails = SharedPreference.getChildDetails(requireActivity())
         userDetails = SharedPreference.getUserDetails(requireActivity())
         mobile_number = SharedPreference.getMobileNumber(requireActivity()).toString()
@@ -197,8 +198,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         binding.lottieWhatsNew.visibility =
             if (isNewFeatureAvailable()) View.VISIBLE else View.GONE
         binding.lottieWhatsNew.setOnClickListener { onNewFeatureClicked() }
-        // Redesign: the What's New pill shows with the sparkle and opens the same screen
-        binding.lnrWhatsNew.visibility = binding.lottieWhatsNew.visibility
+        // Design: the What's New pill is always shown and opens the same screen; only the sparkle marks "new"
         binding.lnrWhatsNew.setOnClickListener { onNewFeatureClicked() }
         // dimBackground: grey out the rest of the screen so the focus is on the button + bubble
         whatsNewShowcase = WhatsNewShowcase(
@@ -285,6 +285,9 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                     isLoadData()
                     setupRecyclerView()
                     startTourIfNeeded()
+                } else {
+                    // Count API said no: no tour this time, so the coach mark is not held back by it
+                    showWhatsNewShowcaseIfNeeded()
 
                 }
             }
@@ -293,6 +296,9 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         adSlider = AdSlider(
             binding.lytAds, binding.adViewPager, binding.adDotsIndicator, binding.imgCloseAd
         )
+        // Design: the banner sits under Communication, inside the menu list. Take it out of the page here;
+        // the menu adapter places it once the dashboard data arrives (isLoadData).
+        (binding.lytAds.parent as? ViewGroup)?.removeView(binding.lytAds)
 
         appViewModel!!.isGetAds?.observe(viewLifecycleOwner) { response ->
             // status false / failure -> slider hidden (handled inside AdSlider.bind)
@@ -648,6 +654,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         binding.gridRecyclerView.layoutManager =
             DashboardMenuAdapter.gridLayoutManager(safeActivity, isMenuAdapter!!)
         binding.gridRecyclerView.adapter = isMenuAdapter
+        isMenuAdapter!!.showAdsAfterCommunication(binding.lytAds)
     }
 
     private fun isDashBoardData() {
@@ -689,15 +696,18 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 startActivity(intent)
             }
 
+            // Design: one search field. Search swaps the Search | What's new row for the field; X swaps back.
             R.id.imgSearch -> {
-                if (binding.rytsearch.isVisible) {
-                    hideKeyboard(binding.edtSearch)
-                    binding.rytsearch.visibility = View.GONE
-                    binding.edtSearch.text.clear()
-                } else {
-                    binding.rytsearch.visibility = View.VISIBLE
-                    binding.edtSearch.requestFocus()
-                }
+                binding.lnrSearchBar.visibility = View.GONE
+                binding.rytsearch.visibility = View.VISIBLE
+                binding.edtSearch.requestFocus()
+            }
+
+            R.id.imgSearchClose -> {
+                hideKeyboard(binding.edtSearch)
+                binding.edtSearch.text.clear()
+                binding.rytsearch.visibility = View.GONE
+                binding.lnrSearchBar.visibility = View.VISIBLE
             }
         }
     }
@@ -719,7 +729,8 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         super.onResume()
         Log.d("Loading", "Dashboard Data is Loading")
         isDashBoardData()
-        adSlider?.start()
+        // Design (dashboard): "nothing moves on its own" -> the dashboard ad banner is swipe-only,
+        // so its auto-advance timer is not started here. AdSlider itself (shared) is unchanged.
     }
 
     override fun onPause() {
@@ -729,6 +740,10 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         // left without closing it -> shown again when this screen comes back
         stopWatchingPopups()
         whatsNewShowcase?.remove()
+        // The home reloads its menus in onResume (targets are replaced): close the tour, start it again then
+        dashboardTour?.dismiss()
+        dashboardTour = null
+        isTourStarted = false
     }
 
     // Redesign guided tour: shown once per side (school / parent) after the menus load; skipping,
@@ -747,7 +762,11 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
             val safeActivity = activity ?: return@post
             if (isTourStarted || !isResumed || view == null) return@post
             val steps = (isMenuAdapter as? DashboardMenuAdapter)?.tourSteps(binding.gridRecyclerView).orEmpty()
-            if (steps.isEmpty()) return@post
+            // No tour possible (no menus): the What's new coach mark must not keep waiting for it
+            if (steps.isEmpty()) {
+                showWhatsNewShowcaseIfNeeded()
+                return@post
+            }
             isTourStarted = true
             dashboardTour = DashboardTour(safeActivity, binding.scrollHome, steps) {
                 SharedPreference.setTourShown(safeActivity, SharedPreference.KEY_PARENT_DASHBOARD_TOUR)
@@ -784,7 +803,6 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         val safeActivity = activity ?: return
         SharedPreference.setSavedParentFeatureVersion(safeActivity, Constant.currentParentVersion)
         binding.lottieWhatsNew.visibility = View.GONE
-        binding.lnrWhatsNew.visibility = View.GONE
         openWhatsNew()
     }
 

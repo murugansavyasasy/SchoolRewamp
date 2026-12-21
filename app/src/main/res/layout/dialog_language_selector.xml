@@ -2,8 +2,14 @@
 <!-- Select language (SettingsFragment), redesign: bottom sheet with option cards (glyph tile, names, radio
      dot) and Confirm, enabled only for a different language. Ids and view types are unchanged; the chosen
      row is activated in code. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Scrolls when large fonts or a short screen make the sheet taller than the screen -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+<LinearLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/sc_sheet_top"
@@ -23,7 +29,7 @@
         android:id="@+id/lblSelectLanguage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/ten">
+        android:layout_marginTop="@dimen/eight">
 
         <ImageView
             android:id="@+id/imgClose"
@@ -52,6 +58,7 @@
         android:id="@+id/rlaLanguageSelect"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/minus_two"
         android:orientation="vertical">
 
         <RelativeLayout
@@ -428,3 +435,4 @@
         android:textColor="@color/sc_btn_primary_text"
         android:textSize="@dimen/eighteen_sp" />
 </LinearLayout>
+</androidx.core.widget.NestedScrollView>

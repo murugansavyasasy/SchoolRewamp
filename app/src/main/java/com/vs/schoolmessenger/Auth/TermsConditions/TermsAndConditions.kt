@@ -2,6 +2,7 @@ package com.vs.schoolmessenger.Auth.TermsConditions
 
 import android.webkit.WebViewClient
 
+import android.webkit.URLUtil
 import android.webkit.WebView
 
 import android.webkit.WebResourceRequest
@@ -9,8 +10,12 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceError
 
 import android.graphics.Bitmap
-
-import com.vs.schoolmessenger.Utils.SpotArt
+import android.graphics.Typeface
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
+import androidx.core.content.ContextCompat
 
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 
@@ -37,10 +42,8 @@ class TermsAndConditions : BaseActivity<TermsAndConditionsBinding>(), View.OnCli
             statusBarBgView = binding.statusBarBackground
         )
         applyScLightHeader(binding.statusBarBackground)
-        SpotArt.bind(
-            binding.layoutWebErrorArt.root, R.drawable.ic_sc_clipboard_text_duo, R.color.sc_primary_soft,
-            R.drawable.ic_sc_link_break_red
-        )
+        // The page art carries the SchoolChimes logo; a white-label build shows the page without it
+        binding.imgWebErrorLogo.visibility = if (BuildConfig.BASE_APP) View.VISIBLE else View.GONE
         // Enable JavaScript
         val screen_name = intent.getStringExtra("screen_name") ?: ""
         binding.imgBack.setOnClickListener(this)
@@ -89,6 +92,14 @@ class TermsAndConditions : BaseActivity<TermsAndConditionsBinding>(), View.OnCli
             else -> ""
         }
         Log.d("URL",URL)
+        // The link comes from the global-variables API; when none is sent, show the error view, not a blank page
+        if (!URLUtil.isNetworkUrl(URL)) {
+            binding.progressWeb.visibility = View.INVISIBLE
+            binding.lblWebErrorBody.text = getString(R.string.something_went_wrong_please_try_again_later)
+            binding.btnWebRetry.visibility = View.GONE // nothing to reload
+            binding.scrollWebError.visibility = View.VISIBLE
+            return
+        }
         Constant.loadWebView(
             this,
             binding.webView,
@@ -119,7 +130,19 @@ class TermsAndConditions : BaseActivity<TermsAndConditionsBinding>(), View.OnCli
             super.onReceivedError(view, request, error)
             if (!request.isForMainFrame) return
             failed = true
-            binding.lblWebErrorBody.text = getString(R.string.sc_web_error_body, request.url?.toString() ?: url)
+            // design: the failed URL (from the WebView request) in bold ink inside the message
+            val link = request.url?.toString() ?: url
+            val body = getString(R.string.sc_web_error_body, link)
+            binding.lblWebErrorBody.text = SpannableString(body).apply {
+                val start = body.indexOf(link)
+                if (link.isNotEmpty() && start >= 0) {
+                    setSpan(StyleSpan(Typeface.BOLD), start, start + link.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    setSpan(
+                        ForegroundColorSpan(ContextCompat.getColor(this@TermsAndConditions, R.color.sc_ink)),
+                        start, start + link.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                }
+            }
         }
 
         override fun onPageFinished(view: WebView, pageUrl: String) {

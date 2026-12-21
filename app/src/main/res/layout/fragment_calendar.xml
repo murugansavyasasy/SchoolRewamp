@@ -229,30 +229,25 @@
             android:paddingBottom="@dimen/twenty_four"
             android:visibility="gone">
 
-            <FrameLayout
-                android:layout_width="@dimen/fifty_six"
-                android:layout_height="@dimen/fifty_six"
-                android:background="@drawable/sc_dash_soft_square">
-
-                <ImageView
-                    android:layout_width="@dimen/thirty"
-                    android:layout_height="@dimen/thirty"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_sc_calendar_star_duo" />
-            </FrameLayout>
+            <!-- Design (Principal-Holidays): school bus on the month's timeline; month set in code -->
+            <com.vs.schoolmessenger.Parent.EventsHolidays.HolidayTimelineView
+                android:id="@+id/holidayTimeline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/errorMsg"
                 style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/fourteen"
+                android:layout_marginTop="@dimen/ten"
+                android:accessibilityLiveRegion="polite"
                 android:gravity="center"
-                android:lineHeight="@dimen/twenty_two_sp"
+                android:lineHeight="@dimen/twenty_four_sp"
                 android:text=""
                 android:textAlignment="center"
-                android:textSize="@dimen/seventeen_sp" />
+                android:textSize="@dimen/eighteen_sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

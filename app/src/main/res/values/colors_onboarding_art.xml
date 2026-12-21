@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Onboarding illustrations (sc_onboarding_art_*, sc_onboarding_chips_*): accent colours used only there. -->
 <resources>
-    <color name="sc_ob_tint">#EEF4FE</color>
-    <color name="sc_ob_light_blue">#AFD0FF</color>
     <color name="sc_ob_player_bg">#F5F8FD</color>
     <color name="sc_ob_divider">#EDF2F9</color>
     <color name="sc_ob_chip_bg">#F2F6FC</color>

@@ -1,5 +1,6 @@
 package com.vs.schoolmessenger.Repository
 
+import com.vs.schoolmessenger.BuildConfig
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -65,8 +66,11 @@ class RestClient {
         }
 
         private fun createHttpClient() {
+            // Full request/response logs only in debug builds; release logs nothing. The access token
+            // (sent in Authorization) is never written to logcat.
             val interceptor = HttpLoggingInterceptor().apply {
-                level = HttpLoggingInterceptor.Level.BODY
+                level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
+                redactHeader(APIKeyNames.Authorization)
             }
 
             okHttpClient = OkHttpClient.Builder()

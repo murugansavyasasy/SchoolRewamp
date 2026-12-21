@@ -67,6 +67,13 @@ class DashboardTour(
         goTo(0)
     }
 
+    /** Leaving the screen mid-tour: close without marking it seen, so it starts again after the home reloads. */
+    fun dismiss() {
+        if (!isShowing) return
+        spotAnimator?.cancel()
+        content.removeView(overlay)
+    }
+
     /** Skip / Done / Back: closes the tour and reports it as seen. */
     fun end() {
         if (!isShowing) return

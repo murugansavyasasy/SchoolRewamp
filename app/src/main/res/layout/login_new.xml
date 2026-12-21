@@ -42,6 +42,7 @@
 
             <!-- Logo: wordmark band of the square logo file (see mobile_number_new) -->
             <ImageView
+                android:id="@+id/imgBrandLogo"
                 android:layout_width="@dimen/two_twenty_nine"
                 android:layout_height="@dimen/fifty"
                 android:layout_marginStart="@dimen/minus_twenty"
@@ -122,6 +123,30 @@
                     android:textColor="@color/sc_ink" />
             </RelativeLayout>
 
+            <!-- "10-digit mobile number" ........ 0/10 (set in code from the country, same as MobileNumber) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/twenty_four"
+                android:layout_marginTop="@dimen/six"
+                android:layout_marginEnd="@dimen/twenty_four"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/lblMobileHelper"
+                    style="@style/SC.Text.Caption"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/lblMobileCounter"
+                    style="@style/SC.Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/lblPassword"
                 style="@style/SC.Text.Label"
@@ -149,7 +174,7 @@
                     android:layout_height="match_parent"
                     android:layout_toStartOf="@id/imgHide"
                     android:background="@null"
-                    android:hint="@string/star"
+                    android:hint="@string/sc_hint_enter_password"
                     android:importantForAutofill="no"
                     android:inputType="textPassword|textCapSentences"
                     android:maxLines="1"

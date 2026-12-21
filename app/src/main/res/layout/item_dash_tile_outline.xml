@@ -10,7 +10,8 @@
     <LinearLayout
         android:id="@+id/lnrTile"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/ninety_six"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/ninety_six"
         android:background="@drawable/sc_dash_tile_outline"
         android:gravity="center_horizontal"
         android:orientation="vertical"

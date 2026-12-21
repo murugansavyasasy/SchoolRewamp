@@ -3,7 +3,7 @@
     <string name="app_name">School Chimes</string>
     <string name="isPasswordMisMatching">Password Mismatch</string>
     <string name="EnterTheNewPassword">Enter New Password</string>
-    <string name="EnterTheConformPassword">Confirm New Password</string>
+    <string name="EnterTheConformPassword">Confirm new password</string>
     <string name="EnterTheMobileNumber">Enter the 10 digit mobile number</string>
     <string name="EnterThePassWord">Enter Password</string>
     <string name="EnterTheOtp">Enter OTP</string>
@@ -31,7 +31,7 @@
     <string name="lblIagreetotheTermsandConditions">I agree to the <u>Terms and Conditions</u></string>
     <string name="lblCreateNewPassword">Create New Password</string>
     <string name="lblPrevious">Previous</string>
-    <string name="lblMobileNumber">Mobile Number</string>
+    <string name="lblMobileNumber">Mobile number</string>
     <string name="lblPassword">Password</string>
     <string name="lblForgotPassword">Forgot Password ?</string>
     <string name="lblDidntreceive"> Didn\’t receive the verification code?</string>
@@ -162,7 +162,7 @@
     <string name="your_password_has_been_securely_stored_and_encrypted_for_protection_for_security_reasons_it_cannot_be_displayed_in_plain_text">Your password has been securely stored and encrypted for protection. For security reasons, it cannot be displayed in plain text.</string>
     <string name="_00_00">00:00</string>
     <string name="if_you_don_t_recive_the_otp_please_contact_any_of_the_below_number">If you don’t receive the OTP, please contact any of the numbers below.</string>
-    <string name="contact_us">Call Us?</string>
+    <string name="contact_us">Call us</string>
     <string name="_00000_00000">00000-00000</string>
     <string name="welcome_back">Welcome back!</string>
     <string name="star">**********</string>
@@ -393,7 +393,7 @@
     <string name="how_to_use">How to use</string>
     <string name="terms_amp_conditions"><![CDATA[Terms & Conditions]]></string>
     <string name="request_for_certificate">Request Certificate</string>
-    <string name="select_country">Select Country</string>
+    <string name="select_country">Select country</string>
     <string name="active">Active</string>
     <string name="expired">Expired</string>
     <string name="redeemed">Redeemed</string>
@@ -671,7 +671,7 @@
     <string name="open_above_slots">Open Above Slots</string>
     <string name="book_ptm_slots">Book PTM Slots</string>
     <string name="notice_active_period">Notice Active Period</string>
-    <string name="top_countries">Top Countries</string>
+    <string name="top_countries">Top countries</string>
     <string name="select_the_country_where_your_educational_institution_is_located">Please select the country in which your Educational Institution is located.</string>
     <string name="welcome_to_school_chimes">Welcome to School Chimes!</string>
     <string name="stay_connected_with_your_school_community_your_updates_communication_and_school_life_all_in_one_place">Stay connected with your school community. Get updates, communicate, and experience school life—all in one place.</string>
@@ -724,9 +724,9 @@
     <string name="add_description">Add description</string>
     <string name="description2">description</string>
     <string name="submitted_students">Submitted Students</string>
-    <string name="all_country">All Country</string>
+    <string name="all_country">All countries</string>
     <string name="find_your_country">Find your country</string>
-    <string name="powered_by_savyasasy">Powered By Savyasasy</string>
+    <string name="powered_by_savyasasy">Powered by Savyasasy</string>
     <string name="history"><![CDATA[History >>]]></string>
     <string name="listening">Listening</string>
     <string name="speaking">Speaking</string>
@@ -1998,4 +1998,11 @@
     <string name="sc_whats_new">What\'s new</string>
     <string name="sc_menu">Menu</string>
     <string name="sc_tour_step">%1$d of %2$d</string>
+    <string name="sc_msg_from_time_min_gap">From time must be at least 10 minutes from now</string>
+    <string name="sc_msg_end_time_min_gap">End time must be at least 40 minutes after start time</string>
+    <string name="sc_no_menu_found">No menu found...</string>
+    <string name="sc_hint_enter_password">Enter your password</string>
+    <string name="sc_hint_new_password">Enter a new password</string>
+    <string name="sc_hint_new_password_again">Enter the new password again</string>
+    <string name="sc_tap_number_to_call">Tap a number to call.</string>
 </resources>

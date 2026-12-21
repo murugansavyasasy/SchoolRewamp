@@ -46,13 +46,15 @@
                 android:paddingEnd="@dimen/sc_page_gutter"
                 android:paddingBottom="@dimen/twenty">
 
-                <include
-                    android:id="@+id/layoutSpotArt"
-                    layout="@layout/layout_sc_spot_art"
+                <!-- Design (Settings-ReportBug): app tiles with a bug under a magnifier, 358 x 158 -->
+                <ImageView
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/one_seventy_six"
-                    android:layout_marginStart="@dimen/minus_sixteen"
-                    android:layout_marginEnd="@dimen/minus_sixteen" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fourteen"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/sc_report_bug_lens" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -71,7 +73,10 @@
                             style="@style/SC.Text.Label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/select_module" />
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:textSize="@dimen/thirteen_sp"
+                            android:text="@string/select_module"
+                            android:textColor="@color/sc_ink_secondary" />
 
                         <TextView
                             style="@style/SC.Text.Label"
@@ -79,6 +84,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/three"
                             android:text="@string/mandatory"
+                            android:textSize="@dimen/thirteen_sp"
                             android:textColor="@color/sc_danger" />
                     </LinearLayout>
 
@@ -132,7 +138,10 @@
                             style="@style/SC.Text.Label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/remark" />
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:textSize="@dimen/thirteen_sp"
+                            android:text="@string/remark"
+                            android:textColor="@color/sc_ink_secondary" />
 
                         <TextView
                             style="@style/SC.Text.Label"
@@ -140,6 +149,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/three"
                             android:text="@string/mandatory"
+                            android:textSize="@dimen/thirteen_sp"
                             android:textColor="@color/sc_danger" />
                     </LinearLayout>
 
@@ -161,7 +171,7 @@
                             android:hint="@string/lblEntertheBug"
                             android:importantForAutofill="no"
                             android:inputType="textMultiLine|textCapSentences"
-                            android:lineSpacingExtra="@dimen/six"
+                            android:lineHeight="@dimen/twenty_four_sp"
                             android:paddingStart="@dimen/fourteen"
                             android:paddingTop="@dimen/twele"
                             android:paddingEnd="@dimen/fourteen"
@@ -181,7 +191,10 @@
                             style="@style/SC.Text.Label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/add_attachment" />
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:textSize="@dimen/thirteen_sp"
+                            android:text="@string/add_attachment"
+                            android:textColor="@color/sc_ink_secondary" />
 
                         <TextView
                             style="@style/SC.Text.Medium"
@@ -216,7 +229,7 @@
             android:paddingStart="@dimen/sc_page_gutter"
             android:paddingTop="@dimen/twele"
             android:paddingEnd="@dimen/sc_page_gutter"
-            android:paddingBottom="@dimen/twele">
+            android:paddingBottom="@dimen/twenty_four">
 
             <TextView
                 android:id="@+id/btnReportBug"

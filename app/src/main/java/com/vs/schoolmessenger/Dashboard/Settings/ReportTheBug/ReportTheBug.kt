@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.Dashboard.Settings.ReportTheBug
 
-import com.vs.schoolmessenger.Utils.SpotArt
 
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 
@@ -95,7 +94,6 @@ class ReportTheBug : BaseActivity<ReportBugBinding>(), View.OnClickListener, OnI
             statusBarBgView = binding.statusBarBackground
         )
         applyScLightHeader(binding.statusBarBackground)
-        SpotArt.bind(binding.layoutSpotArt.root, R.drawable.ic_sc_bug_red, R.color.sc_danger_soft, R.drawable.ic_sc_envelope_simple_duo)
 
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.toolbarLayout.lblParentToolBar.text = getString(R.string.lblReportbug)

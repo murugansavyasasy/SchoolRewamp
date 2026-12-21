@@ -143,6 +143,15 @@ class Notification : BaseActivity<NotificationBinding>(), View.OnClickListener,
                         }
                     }
                 }
+                if (notificationIdsToClear(isNotificationItems).isEmpty()) {
+                    // status=true but no notification under any menu: show the empty state, not bare headers
+                    isNotificationItems.clear()
+                    binding.rcyNotification.visibility = View.GONE
+                    binding.btnClearall.visibility = View.GONE
+                    binding.lytList.visibility = View.VISIBLE
+                    binding.txtNoData.text = getString(R.string.no_notification_received)
+                    return@observe
+                }
                 binding.lytList.visibility = View.GONE
                 binding.rcyNotification.visibility = View.VISIBLE
                 binding.btnClearall.visibility = View.VISIBLE
@@ -164,7 +173,13 @@ class Notification : BaseActivity<NotificationBinding>(), View.OnClickListener,
 //                Toast.makeText(this, response.message ?: "Notifications cleared", Toast.LENGTH_SHORT).show()
                 loadNotifications()
             } else {
-//                Toast.makeText(this, response?.message ?: "Failed to clear notifications", Toast.LENGTH_SHORT).show()
+                // Tell the user the clear failed: API message, otherwise the common fallback text
+                Toast.makeText(
+                    this,
+                    response?.message?.takeIf { it.isNotBlank() }
+                        ?: getString(R.string.something_went_wrong_please_try_again_later),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
 
@@ -248,7 +263,7 @@ class Notification : BaseActivity<NotificationBinding>(), View.OnClickListener,
             return
         }
 
-        val ids = isNotificationItems.mapNotNull { it.id?.toString() }.toList()
+        val ids = notificationIdsToClear(isNotificationItems)
 
         if (ids.isEmpty()) {
             Toast.makeText(
@@ -534,3 +549,7 @@ class Notification : BaseActivity<NotificationBinding>(), View.OnClickListener,
 
     }
 }
+
+/** Ids sent to the clear API: real notifications only (menu header rows carry an empty id). */
+internal fun notificationIdsToClear(items: List<NotificationDataClass>): List<String> =
+    items.filter { !it.isHeader }.mapNotNull { it.id }.filter { it.isNotBlank() }

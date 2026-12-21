@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">School Chimes-Beta</string>
     <string name="isPasswordMisMatching">รหัสผ่านไม่ตรงกัน</string>
     <string name="EnterTheNewPassword">กรุณากรอกรหัสผ่านใหม่</string>
     <string name="EnterTheConformPassword">กรุณากรอกรหัสผ่านยืนยัน</string>
@@ -28,7 +27,7 @@
     <string name="lblAboutstudent">เกี่ยวกับนักเรียน</string>
     <string name="lblFamilyDetails">รายละเอียดครอบครัว</string>
     <string name="lblChoosecountry">เลือกประเทศของคุณ</string>
-    <string name="lblIagreetotheTermsandConditions">ฉันยอมรับข้อกำหนดและเงื่อนไข</string>
+    <string name="lblIagreetotheTermsandConditions">ฉันยอมรับ<u>ข้อกำหนดและเงื่อนไข</u></string>
     <string name="lblCreateNewPassword">สร้างรหัสผ่านใหม่</string>
     <string name="lblPrevious">ก่อนหน้า</string>
     <string name="lblMobileNumber">หมายเลขโทรศัพท์มือถือ</string>
@@ -1973,4 +1972,11 @@
     <string name="sc_whats_new">มีอะไรใหม่</string>
     <string name="sc_menu">เมนู</string>
     <string name="sc_tour_step">%1$d จาก %2$d</string>
+    <string name="sc_msg_from_time_min_gap">เวลาเริ่มต้องห่างจากตอนนี้อย่างน้อย 10 นาที</string>
+    <string name="sc_msg_end_time_min_gap">เวลาสิ้นสุดต้องห่างจากเวลาเริ่มอย่างน้อย 40 นาที</string>
+    <string name="sc_no_menu_found">ไม่พบเมนู...</string>
+    <string name="sc_hint_enter_password">ป้อนรหัสผ่านของคุณ</string>
+    <string name="sc_hint_new_password">ป้อนรหัสผ่านใหม่</string>
+    <string name="sc_hint_new_password_again">ป้อนรหัสผ่านใหม่อีกครั้ง</string>
+    <string name="sc_tap_number_to_call">แตะหมายเลขเพื่อโทร</string>
 </resources>

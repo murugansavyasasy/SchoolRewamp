@@ -188,7 +188,7 @@
                         android:layout_height="match_parent"
                         android:layout_toStartOf="@id/imgHide"
                         android:background="@null"
-                        android:hint="@string/star"
+                        android:hint="@string/sc_hint_enter_password"
                         android:importantForAutofill="no"
                         android:inputType="textPassword"
                         android:maxLines="1"

@@ -38,8 +38,9 @@ object SharedPreference {
     private const val KEY_LOGGED_IN = "logged_in"
     private const val KEY_FINGER_PRINT_SKIPPED = "finger_print_skipped"
     private const val KEY_FINGER_PRINT_SETUP_SKIP = "finger_print_setup_skip"
-    const val KEY_SCHOOL_DASHBOARD_TOUR = "school_dashboard_tour"
-    const val KEY_PARENT_DASHBOARD_TOUR = "parent_dashboard_tour"
+    // "_v2": the redesigned tour; users who saw the old tour see this one once too
+    const val KEY_SCHOOL_DASHBOARD_TOUR = "school_dashboard_tour_v2"
+    const val KEY_PARENT_DASHBOARD_TOUR = "parent_dashboard_tour_v2"
     // NEW feature icon: last feature version the user clicked, separate for school and parent
     // (compared with Constant.currentSchoolVersion / Constant.currentParentVersion)
     private const val KEY_SAVED_SCHOOL_FEATURE_VERSION = "saved_school_feature_version"

@@ -202,6 +202,10 @@
             app:itemVerticalPadding="@dimen/ten"
             app:menu="@menu/nav_drawer_menu"
             android:theme="@style/ThemeOverlay.SC.Drawer"
-            app:topInsetScrimEnabled="false" />
+            app:topInsetScrimEnabled="false">
+
+            <!-- Design: Switch login and Log out at the foot of the drawer (DrawerFooter.kt) -->
+            <include layout="@layout/layout_drawer_footer" />
+        </com.google.android.material.navigation.NavigationView>
     </androidx.drawerlayout.widget.DrawerLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

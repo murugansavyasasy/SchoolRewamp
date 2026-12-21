@@ -6,7 +6,7 @@
     android:viewportWidth="84"
     android:viewportHeight="84">
     <path
-        android:fillColor="@color/splash_start"
+        android:fillColor="@color/white"
         android:pathData="M8,42a34,34 0,1 0,68,0a34,34 0,1 0,-68,0Z" />
     <path
         android:pathData="M18,42a24,24 0,1 0,48,0a24,24 0,1 0,-48,0Z"

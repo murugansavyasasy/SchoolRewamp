@@ -76,6 +76,7 @@
 
         <!-- Logo, level with the Log out pill (wordmark band of the square logo file) -->
         <ImageView
+            android:id="@+id/imgBrandLogo"
             android:layout_width="@dimen/one_sixty_four"
             android:layout_height="@dimen/thirty_six"
             android:layout_alignBottom="@id/lytLogout"
@@ -100,13 +101,14 @@
                 android:id="@+id/proceedlabel"
                 style="@style/SC.Text.Caption"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/seventy_four"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/seventy_four"
                 android:background="@drawable/sc_dock"
                 android:elevation="@dimen/six"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/eighteen"
-                android:ellipsize="end"
-                android:maxLines="2"
+                android:paddingTop="@dimen/twele"
+                android:paddingBottom="@dimen/twele"
                 android:paddingEnd="@dimen/one_fifty"
                 android:text="@string/click_proceed_to_continue"
                 android:visibility="gone" />

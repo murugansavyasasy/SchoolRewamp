@@ -3,6 +3,11 @@ package com.vs.schoolmessenger.Auth.Country
 import android.content.Intent
 import android.text.Editable
 import android.text.TextWatcher
+import androidx.core.content.ContextCompat
+import android.text.style.UnderlineSpan
+import android.text.style.ForegroundColorSpan
+import android.text.Spanned
+import android.text.SpannableString
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
@@ -50,6 +55,7 @@ class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickList
         authViewModel = ViewModelProvider(this).get(Auth::class.java)
         authViewModel!!.init()
 
+        colorTermsLink()
         binding.lblTermsConditions.setOnClickListener {
             val intent = Intent(this, TermsAndConditions::class.java)
             intent.putExtra("screen_name", "isTerms")
@@ -64,14 +70,17 @@ class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickList
         isCountry()
 
         authViewModel!!.isCountryList?.observe(this) { response ->
-            if (response != null) {
-                val status = response.status
-                response.message
-                if (status) {
-                    val isCountryList = response.data
-                    loadCountry(isCountryList)
-
-                }
+            Constant.hideLoading(this)
+            if (response != null && response.status) {
+                loadCountry(response.data)
+            } else {
+                // The API's own message when it sends one, otherwise the common fallback text
+                Constant.showErrorAlert(
+                    this,
+                    getString(R.string.Oops),
+                    response?.message?.takeIf { it.isNotBlank() }
+                        ?: getString(R.string.something_went_wrong_please_try_again_later)
+                )
             }
         }
 
@@ -89,12 +98,11 @@ class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickList
     }
 
     private fun loadCountry(countryList: List<Country>) {
-        Constant.hideLoading(this)
         val updatedList = countryList.toMutableList()
         binding.rytSearch.visibility = if (updatedList.isNotEmpty()) View.VISIBLE else View.GONE
 
         if (updatedList.size >= 3) {
-            updatedList.add(3.coerceAtMost(updatedList.size), Country(0, "", 0, 0, "", "", "", ""))
+            updatedList.add(3.coerceAtMost(updatedList.size), CountryListAdapter.ALL_COUNTRIES_HEADER)
         }
 
         mAdapter = CountryListAdapter(this, updatedList, this) { selectedCountry ->
@@ -109,10 +117,26 @@ class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickList
             }
         }
         binding.recycleCountry.adapter = mAdapter
+        if (binding.recycleCountry.itemDecorationCount == 0) {
+            binding.recycleCountry.addItemDecoration(AllCountriesCardDecoration(this) { mAdapter.isCardRow(it) })
+        }
 
         // re-apply restored/typed search text
         val query = binding.txtCountry.text?.toString().orEmpty()
         if (query.isNotEmpty()) mAdapter.filter(query)
+    }
+
+    // Design: "I agree to the" in ink, "Terms and Conditions" (the <u> part of the string) in the strong brand shade
+    private fun colorTermsLink() {
+        val text = binding.lblTermsText.text as? Spanned ?: return
+        val link = text.getSpans(0, text.length, UnderlineSpan::class.java).firstOrNull() ?: return
+        val styled = SpannableString(text)
+        styled.setSpan(
+            ForegroundColorSpan(ContextCompat.getColor(this, R.color.sc_primary_strong)),
+            text.getSpanStart(link), text.getSpanEnd(link), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        binding.lblTermsText.setTextColor(ContextCompat.getColor(this, R.color.sc_ink))
+        binding.lblTermsText.text = styled
     }
 
     private fun isCountry() {

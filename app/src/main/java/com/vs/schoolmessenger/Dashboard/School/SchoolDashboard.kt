@@ -228,6 +228,8 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
             }
         }
 
+        navigationView.useFooterForAccountItems()
+
         binding.navigationView.setNavigationItemSelectedListener { item ->
             // Redesign: the current page is the checked item (soft fill from the NavigationView style)
             if (item.groupId == R.id.grpDrawerMain) navigationView.setCheckedItem(item.itemId)
@@ -405,7 +407,10 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
                     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
                     SharedPreference.putLogout(this, true)
                     SharedPreference.setLoggedIn(this, false)
-                    startActivity(Intent(this, Login::class.java))
+                    // Same as the role screen's logout: clear the stack so Back cannot reopen the dashboard
+                    val intent = Intent(this, Login::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
                 } else {
                     Constant.showErrorAlert(this, getString(R.string.Oops), message)
 

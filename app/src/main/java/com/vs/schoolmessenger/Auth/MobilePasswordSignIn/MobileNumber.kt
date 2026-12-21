@@ -1,10 +1,12 @@
 package com.vs.schoolmessenger.Auth.MobilePasswordSignIn
 
 import com.vs.schoolmessenger.Utils.fitSigninArt
+import com.vs.schoolmessenger.Utils.showWholeLogoForWhiteLabel
 import com.vs.schoolmessenger.Auth.Country.CountryScreen
 import androidx.core.widget.doAfterTextChanged
 import com.bumptech.glide.Glide
 import androidx.core.view.WindowCompat
+import android.widget.ImageView
 import android.content.Intent
 import android.text.InputFilter
 import android.view.View
@@ -30,6 +32,7 @@ class MobileNumber : BaseActivity<MobileNumberNewBinding>(), View.OnClickListene
 
     override fun setupViews() {
         super.setupViews()
+        binding.imgBrandLogo.showWholeLogoForWhiteLabel()
 
         isToolBarPrimaryTheme1(
             mainViewId = R.id.main,
@@ -44,10 +47,13 @@ class MobileNumber : BaseActivity<MobileNumberNewBinding>(), View.OnClickListene
         authViewModel!!.init()
 
 
-        // Redesign: "Log in to stay connected with India" (country name from the countries API)
-        val countryName = Constant.country_details?.name.orEmpty().lowercase()
-            .split(" ").joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
+        // "Log in to stay connected with <country>": the name exactly as the countries API sends it (e.g. "USA")
+        val countryName = Constant.country_details?.name.orEmpty()
         binding.lblLogin.text = getString(R.string.log_in_to_stay_connected_with) + " " + countryName
+        // Illustration flag = the selected country's flag (countries API), not a fixed one
+        binding.root.findViewById<ImageView>(R.id.imgArtFlag)?.let { flag ->
+            Glide.with(this).load(Constant.country_details?.flag_url).into(flag)
+        }
 
 
         binding.btnLoginContinue.setOnClickListener {

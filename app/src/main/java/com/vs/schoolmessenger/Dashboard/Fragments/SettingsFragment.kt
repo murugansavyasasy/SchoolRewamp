@@ -30,6 +30,7 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.CreateResetChangePassword.PasswordGeneration
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.Login
 import com.vs.schoolmessenger.Auth.TermsConditions.TermsAndConditions
+import com.vs.schoolmessenger.Dashboard.School.SchoolDashboard
 import com.vs.schoolmessenger.Dashboard.Settings.ContactUs.ContactUs
 import com.vs.schoolmessenger.Dashboard.Settings.Faq.Faq
 import com.vs.schoolmessenger.Dashboard.Settings.Notification.Notification
@@ -98,6 +99,11 @@ class SettingsFragment : Fragment(), View.OnClickListener {
         binding.lnrAboutTheApp.setOnClickListener(this)
         binding.lnrHowToUseApp.setOnClickListener(this)
         binding.lnrwhatsnew.setOnClickListener(this)
+        showProfileCard()
+        // Design: the profile card opens the Profile tab (same as tapping Profile in the bottom bar)
+        binding.lnrProfileCard.setOnClickListener {
+            requireActivity().findViewById<View>(R.id.nav_profile)?.performClick()
+        }
         val pInfo = requireContext().packageManager
             .getPackageInfo(requireActivity().packageName, 0)
 
@@ -251,6 +257,32 @@ class SettingsFragment : Fragment(), View.OnClickListener {
     }
 
 
+
+    // Profile card: the same session values the home header shows (SharedPreference, saved at login)
+    private fun showProfileCard() {
+        val ctx = requireActivity()
+        if (ctx is SchoolDashboard) {
+            val user = SharedPreference.getUserDetails(ctx)
+            val staff = user?.staff_details?.firstOrNull()
+            binding.lblProfileName.text = staff?.name.orEmpty()
+            binding.lblProfileRole.text = staff?.role.orEmpty()
+            // staff: the selected school; management: their school, not shown with more than one school (as on Home)
+            binding.lblProfileSchool.text = when {
+                user?.staff_role?.equals(Constant.isStaffRole) == true ->
+                    SharedPreference.getStaffDetails(ctx)?.school_name
+                (user?.staff_details?.size ?: 0) > 1 -> null
+                else -> staff?.school_name
+            }.orEmpty()
+        } else {
+            // parent side: the selected child, as on the parent home header (no role chip)
+            val child = SharedPreference.getChildDetails(ctx)
+            binding.lblProfileName.text = child?.name.orEmpty()
+            binding.lblProfileSchool.text = child?.school_name.orEmpty()
+        }
+        binding.lblProfileRole.visibility = if (binding.lblProfileRole.text.isNullOrBlank()) View.GONE else View.VISIBLE
+        binding.lblProfileSchool.visibility = if (binding.lblProfileSchool.text.isNullOrBlank()) View.GONE else View.VISIBLE
+        binding.lnrProfileCard.visibility = if (binding.lblProfileName.text.isNullOrBlank()) View.GONE else View.VISIBLE
+    }
 
     private fun RedirectToWhatsnew() {
         val intent = Intent(requireContext(), WhatsNewActivity::class.java)

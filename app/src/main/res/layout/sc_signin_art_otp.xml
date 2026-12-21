@@ -113,7 +113,7 @@
                     android:layout_height="wrap_content"
                     android:lineHeight="@dimen/twenty_sp"
                     android:maxLines="1"
-                    android:text="@string/sc_art_school_chimes"
+                    android:text="@string/app_name"
                     android:textColor="@color/sc_ink"
                     android:textSize="@dimen/fifteen_sp" />
 

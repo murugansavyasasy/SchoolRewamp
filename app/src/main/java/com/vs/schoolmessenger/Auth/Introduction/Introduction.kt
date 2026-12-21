@@ -1,6 +1,9 @@
 package com.vs.schoolmessenger.Auth.Introduction
 
+import android.animation.ValueAnimator
 import android.content.Intent
+import android.view.animation.PathInterpolator
+import com.vs.schoolmessenger.Utils.showWholeLogoForWhiteLabel
 import android.view.View
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
@@ -30,6 +33,7 @@ class Introduction : BaseActivity<NewFeaturesBinding>(), View.OnClickListener {
 
     override fun setupViews() {
         super.setupViews()
+        binding.imgIntroLogo.showWholeLogoForWhiteLabel()
 
         isToolBarPrimaryIntroduction(
             mainViewId = R.id.main,
@@ -158,14 +162,27 @@ class Introduction : BaseActivity<NewFeaturesBinding>(), View.OnClickListener {
                     else -> R.drawable.sc_chime_next
                 }
             )
-            dot.layoutParams = dot.layoutParams.apply {
-                height = resources.getDimensionPixelSize(if (i == index) R.dimen.twenty else R.dimen.eleven)
+            // Bar height glides like the design: 360ms, cubic-bezier(.2,.8,.2,1)
+            val target = resources.getDimensionPixelSize(if (i == index) R.dimen.twenty else R.dimen.eleven)
+            if (dot.layoutParams.height != target) {
+                ValueAnimator.ofInt(dot.layoutParams.height, target).apply {
+                    duration = 360
+                    interpolator = PathInterpolator(0.2f, 0.8f, 0.2f, 1f)
+                    addUpdateListener { anim ->
+                        dot.layoutParams = dot.layoutParams.apply { height = anim.animatedValue as Int }
+                    }
+                    start()
+                }
             }
         }
         binding.imgPrevPage.visibility = if (index > 0) View.VISIBLE else View.GONE
         // Small dot under the current bar; the logo slides right to make room for the back arrow
-        binding.viewChimeDot.animate().translationX(index * resources.getDimension(R.dimen.thirteen)).setDuration(360).start()
-        binding.imgIntroLogo.animate().translationX(if (index > 0) resources.getDimension(R.dimen.thirty_four) else 0f).setDuration(300).start()
+        // translationX is physical (left/right): in RTL (Arabic) "towards the end" is to the left
+        val towardsEnd = if (binding.root.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1f else 1f
+        binding.viewChimeDot.animate().translationX(towardsEnd * index * resources.getDimension(R.dimen.thirteen))
+            .setDuration(360).setInterpolator(PathInterpolator(0.2f, 0.8f, 0.2f, 1f)).start()
+        binding.imgIntroLogo.animate().translationX(if (index > 0) towardsEnd * resources.getDimension(R.dimen.thirty_four) else 0f)
+            .setDuration(300).setInterpolator(PathInterpolator(0.2f, 0.8f, 0.2f, 1f)).start()
     }
 
     fun RedirectCountryList() {

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">School Chimes-Beta</string>
     <string name="isPasswordMisMatching">पासवर्ड मेल नहीं खा रहा है</string>
     <string name="EnterTheNewPassword">नया पासवर्ड दर्ज करें</string>
     <string name="EnterTheConformPassword">कन्फर्म पासवर्ड दर्ज करें</string>
@@ -28,7 +27,7 @@
     <string name="lblAboutstudent">छात्र के बारे में</string>
     <string name="lblFamilyDetails">परिवार का विवरण</string>
     <string name="lblChoosecountry">अपना देश चुनें</string>
-    <string name="lblIagreetotheTermsandConditions">मैं नियमों और शर्तों से सहमत हूं</string>
+    <string name="lblIagreetotheTermsandConditions">मैं <u>नियमों और शर्तों</u> से सहमत हूं</string>
     <string name="lblCreateNewPassword">नया पासवर्ड बनाएं</string>
     <string name="lblPrevious">पिछला</string>
     <string name="lblMobileNumber">मोबाइल नंबर</string>
@@ -1981,4 +1980,11 @@
     <string name="sc_whats_new">नया क्या है</string>
     <string name="sc_menu">मेनू</string>
     <string name="sc_tour_step">%2$d में से %1$d</string>
+    <string name="sc_msg_from_time_min_gap">शुरू होने का समय अभी से कम से कम 10 मिनट बाद होना चाहिए</string>
+    <string name="sc_msg_end_time_min_gap">समाप्ति का समय शुरू होने के समय से कम से कम 40 मिनट बाद होना चाहिए</string>
+    <string name="sc_no_menu_found">कोई मेनू नहीं मिला...</string>
+    <string name="sc_hint_enter_password">अपना पासवर्ड दर्ज करें</string>
+    <string name="sc_hint_new_password">नया पासवर्ड दर्ज करें</string>
+    <string name="sc_hint_new_password_again">नया पासवर्ड फिर से दर्ज करें</string>
+    <string name="sc_tap_number_to_call">कॉल करने के लिए किसी नंबर पर टैप करें।</string>
 </resources>

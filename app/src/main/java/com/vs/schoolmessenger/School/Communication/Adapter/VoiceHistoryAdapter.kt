@@ -241,7 +241,8 @@ class VoiceHistoryAdapter(
         }
 
         fun pauseOnly() {
-            if (::mediaPlayer.isInitialized && mediaPlayer.isPlaying) {
+            // isPrepared is false once stopPlayback() released the player: never touch a released player
+            if (::mediaPlayer.isInitialized && isPrepared && mediaPlayer.isPlaying) {
                 lastPosition = mediaPlayer.currentPosition
                 mediaPlayer.pause()
                 isPlayingVoice = false

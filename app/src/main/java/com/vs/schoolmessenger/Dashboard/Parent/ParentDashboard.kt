@@ -43,6 +43,7 @@ import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.ParentHomeFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.ParentProfileRewampFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.SettingsFragment
+import com.vs.schoolmessenger.Dashboard.School.useFooterForAccountItems
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
@@ -156,6 +157,8 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
             binding.drawerLayout.closeDrawer(GravityCompat.START)
             Constant.showImagePreview(this,imageUrl)
         }
+
+        navigationView.useFooterForAccountItems()
 
         binding.navigationView.setNavigationItemSelectedListener { item ->
 
@@ -290,7 +293,10 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
                     SharedPreference.putLogout(this, true)
                     SharedPreference.setLoggedIn(this, false)
                     //            SharedPreference.setFingerprintEnabled(requireActivity(), false)
-                    startActivity(Intent(this, Login::class.java))
+                    // Same as the role screen's logout: clear the stack so Back cannot reopen the dashboard
+                    val intent = Intent(this, Login::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
                 } else {
 //                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
                     Constant.showErrorAlert(this, getString(R.string.Oops), message)

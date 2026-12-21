@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Exciting Features" tile: white, 1dp amber edge, r20, warm glow at the top-end corner -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/twenty" />
+            <solid android:color="@color/white" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/one_twenty"
+        android:height="@dimen/one_twenty"
+        android:end="@dimen/minus_twenty_six"
+        android:gravity="top|end"
+        android:top="@dimen/minus_thirty">
+        <shape android:shape="oval">
+            <gradient
+                android:endColor="@android:color/transparent"
+                android:gradientRadius="@dimen/sixty"
+                android:startColor="@color/sc_star_glow"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="@dimen/twenty" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_amber_edge" />
+        </shape>
+    </item>
+</layer-list>

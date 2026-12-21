@@ -525,7 +525,8 @@
                         <LinearLayout
                             android:id="@+id/llEmergencyContainer"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/sixty_two"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/sixty_two"
                             android:layout_marginTop="@dimen/twele"
                             android:background="@drawable/sc_msg_emergency_row"
                             android:gravity="center_vertical"

@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sign-in illustrations (sc_signin_art_*): accent colours used only there. -->
 <resources>
-    <color name="sc_art_card_stroke">#BFD4F7</color>
-    <color name="sc_art_tint">#EEF4FE</color>
-    <color name="sc_art_icon_light">#CFE0FC</color>
     <color name="sc_art_skeleton">#EEF2F7</color>
     <color name="sc_art_skeleton_box">#F1F5FB</color>
     <color name="sc_art_amber">#F5B83D</color>

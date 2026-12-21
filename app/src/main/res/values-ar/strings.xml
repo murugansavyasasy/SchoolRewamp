@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">School Chimes-Beta</string>
     <string name="isPasswordMisMatching">كلمة المرور غير متطابقة</string>
     <string name="EnterTheNewPassword">أدخل كلمة المرور الجديدة</string>
     <string name="EnterTheConformPassword">أدخل تأكيد كلمة المرور</string>
@@ -28,7 +27,7 @@
     <string name="lblAboutstudent">عن الطالب</string>
     <string name="lblFamilyDetails">تفاصيل العائلة</string>
     <string name="lblChoosecountry">اختر دولتك</string>
-    <string name="lblIagreetotheTermsandConditions">أوافق على الشروط والأحكام ></string>
+    <string name="lblIagreetotheTermsandConditions">أوافق على <u>الشروط والأحكام</u></string>
     <string name="lblCreateNewPassword">إنشاء كلمة مرور جديدة</string>
     <string name="lblPrevious">السابق</string>
     <string name="lblMobileNumber">رقم الجوال</string>
@@ -2013,4 +2012,11 @@
     <string name="sc_whats_new">ما الجديد</string>
     <string name="sc_menu">القائمة</string>
     <string name="sc_tour_step">%1$d من %2$d</string>
+    <string name="sc_msg_from_time_min_gap">يجب أن يكون وقت البدء بعد 10 دقائق على الأقل من الآن</string>
+    <string name="sc_msg_end_time_min_gap">يجب أن يكون وقت الانتهاء بعد 40 دقيقة على الأقل من وقت البدء</string>
+    <string name="sc_no_menu_found">لم يتم العثور على أي قائمة...</string>
+    <string name="sc_hint_enter_password">أدخل كلمة المرور</string>
+    <string name="sc_hint_new_password">أدخل كلمة مرور جديدة</string>
+    <string name="sc_hint_new_password_again">أدخل كلمة المرور الجديدة مرة أخرى</string>
+    <string name="sc_tap_number_to_call">اضغط على رقم للاتصال.</string>
 </resources>

@@ -41,7 +41,11 @@ class CountryListAdapter(
 
         init {
             itemView.setOnClickListener {
-                val selectedCountry = filteredList[adapterPosition]
+                val position = adapterPosition
+                if (position == RecyclerView.NO_POSITION) return@setOnClickListener
+                val selectedCountry = filteredList[position]
+                // The "All countries" label is not a country: tapping it selects nothing
+                if (selectedCountry === ALL_COUNTRIES_HEADER) return@setOnClickListener
                 selectedCountryId = selectedCountry.id // Save the selected ID
 
                 notifyDataSetChanged() // Refresh all (or could optimize)
@@ -50,7 +54,7 @@ class CountryListAdapter(
         }
 
         fun bind(pos: Int, country: Country, isSelected: Boolean) {
-            if (pos == 3) {
+            if (country === ALL_COUNTRIES_HEADER) {
                 lblAllCountry.visibility = View.VISIBLE
                 rytCountry.visibility = View.GONE
                 isAllCountryVisible = false
@@ -143,8 +147,15 @@ class CountryListAdapter(
         listener.onEmptyStateChanged(filteredList.isEmpty())
     }
 
+    /** A row of the "All countries" card (not a top-country tile, not the header label). */
+    fun isCardRow(position: Int): Boolean =
+        getItemViewType(position) == VIEW_TYPE_ROW && filteredList.getOrNull(position) !== ALL_COUNTRIES_HEADER
+
     companion object {
         const val VIEW_TYPE_ROW = 0
         const val VIEW_TYPE_TILE = 1
+
+        /** Placeholder row that shows the "All countries" label between the top tiles and the full list. */
+        val ALL_COUNTRIES_HEADER = Country(0, "", 0, 0, "", "", "", "")
     }
 }

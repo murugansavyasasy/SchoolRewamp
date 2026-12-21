@@ -53,6 +53,9 @@ class PasswordGeneration : BaseActivity<PasswordGenerationNewBinding>(), View.On
             binding.lblCreatePassword.text = getString(R.string.lblOldPassword)
             binding.lblPassword.text = getString(R.string.lblNewPassword)
             binding.btnCreate.text = getString(R.string.lblChange)
+            // Change: the first field is the current password, the second the new one
+            binding.txtCreatePassword.hint = getString(R.string.sc_hint_enter_password)
+            binding.txtConfirmPassword.hint = getString(R.string.sc_hint_new_password)
         } else {
             if (Constant.isPasswordCreation!!) {
                 binding.lblHeading.text = getString(R.string.lblCreateNewPassword)

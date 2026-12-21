@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding art tint: PrimaryColor at 0.09 alpha, so the art follows each flavor's colour (default build: #EEF4FE as before) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.09" android:color="@color/PrimaryColor" />
+</selector>

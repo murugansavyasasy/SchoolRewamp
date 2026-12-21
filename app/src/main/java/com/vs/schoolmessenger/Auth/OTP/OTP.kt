@@ -469,23 +469,15 @@ class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
 
     private fun isShowContactNumber() {
 
-        var isFirstNumber = ""
-        var isSecondNumber = ""
-
-        if (Constant.isForgotPassword!!) {
-            val numberList: List<String> =
-                Constant.forgotData!![0].dial_numbers.split(",")
-            isFirstNumber = numberList[0]
-            isSecondNumber = numberList[1]
-
+        // Support numbers come from the backend: forgot-password response or the user validation response
+        val rawNumbers = if (Constant.isForgotPassword == true) {
+            Constant.forgotData?.firstOrNull()?.dial_numbers
         } else {
-            if (Constant.user_data!!.isNotEmpty()) {
-                val numberList: List<String> =
-                    Constant.user_data!![0].dial_numbers.split(",")
-                isFirstNumber = numberList[0]
-                isSecondNumber = numberList[1]
-            }
+            Constant.user_data?.firstOrNull()?.dial_numbers
         }
+        val numbers = splitDialNumbers(rawNumbers)
+        val isFirstNumber = numbers.getOrNull(0).orEmpty()
+        val isSecondNumber = numbers.getOrNull(1).orEmpty()
 
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.bottom_textview_showing, null)
@@ -495,20 +487,31 @@ class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
 
         isNumberOne.text = isFirstNumber
         isNumberTwo.text = isSecondNumber
+        // The API may send one number (or none): hide the rows that have nothing to call
+        (isNumberOne.parent as View).visibility = if (isFirstNumber.isEmpty()) View.GONE else View.VISIBLE
+        (isNumberTwo.parent as View).visibility = if (isSecondNumber.isEmpty()) View.GONE else View.VISIBLE
 
-        // Handle click events on text views
-        isNumberOne.setOnClickListener {
+        // The whole row (number + "Call" label) dials
+        (isNumberOne.parent as View).setOnClickListener {
             Constant.redirectToDialPad(this, isNumberOne.text.toString())
             dialog.dismiss()
         }
 
-        isNumberTwo.setOnClickListener {
+        (isNumberTwo.parent as View).setOnClickListener {
             Constant.redirectToDialPad(this, isNumberTwo.text.toString())
             dialog.dismiss()
         }
 
+        view.findViewById<View>(R.id.btnCallCancel).setOnClickListener { dialog.dismiss() }
+
         dialog.setContentView(view)
         dialog.show()
+    }
+
+    // more_info comes from the API; with nothing to say, the info banner is hidden instead of shown empty
+    private fun showMoreInfo(moreInfo: String?) {
+        binding.lblContactTitle.text = moreInfo
+        binding.lblContactTitle.visibility = if (moreInfo.isNullOrBlank()) View.GONE else View.VISIBLE
     }
 
     fun isOtpTitleLoad() {
@@ -516,7 +519,7 @@ class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
             // Check if forgotData is not null or empty
             if (Constant.forgotData != null && Constant.forgotData!!.isNotEmpty()) {
                 binding.lblEnter.text = Constant.forgotData!![0].forgot_otp_message
-                binding.lblContactTitle.text = Constant.forgotData!![0].more_info
+                showMoreInfo(Constant.forgotData!![0].more_info)
             } else {
                 // Handle the case when forgotData is null or empty
                 Log.e("OTP", "forgotData is null or empty")
@@ -525,7 +528,7 @@ class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
             // Check if user_data is not null or empty
             if (Constant.user_data != null && Constant.user_data!!.isNotEmpty()) {
                 binding.lblEnter.text = Constant.user_data!![0].message
-                binding.lblContactTitle.text = Constant.user_data!![0].more_info
+                showMoreInfo(Constant.user_data!![0].more_info)
             } else {
                 // Handle the case when user_data is null or empty
                 Log.e("OTP", "user_data is null or empty")
@@ -534,3 +537,7 @@ class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
     }
 
 }
+
+/** Splits the backend `dial_numbers` value ("num1,num2") into trimmed, non-empty numbers. */
+internal fun splitDialNumbers(raw: String?): List<String> =
+    raw.orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }

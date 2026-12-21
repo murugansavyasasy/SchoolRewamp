@@ -191,6 +191,8 @@ class CalendarFragment : Fragment() {
                 ContextCompat.getColor(requireContext(), android.R.color.holo_red_dark)
             )
             binding.errorMsg.text = "${getString(R.string.No_holidays_in)} $currentMonthYear"
+            // Empty-state timeline shows the same month the calendar is on
+            binding.holidayTimeline.showMonth(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH))
         }
     }
 

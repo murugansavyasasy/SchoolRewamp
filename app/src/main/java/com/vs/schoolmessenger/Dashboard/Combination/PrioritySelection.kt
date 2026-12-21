@@ -1,6 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Combination
 
 import android.text.style.StyleSpan
+import com.vs.schoolmessenger.Utils.showWholeLogoForWhiteLabel
 
 import android.text.style.RelativeSizeSpan
 
@@ -61,6 +62,7 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
 
     override fun setupViews() {
         super.setupViews()
+        binding.imgBrandLogo.showWholeLogoForWhiteLabel()
         isPrioritySelection(
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
@@ -102,6 +104,7 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
                 binding.lblTeacher.visibility = View.VISIBLE
                 binding.lblParent.visibility = View.GONE
                 binding.lblLoginTeacherOrParent.visibility = View.GONE
+                markTabSelected(binding.lblTeacher) // the only role: shown as the chosen tab
                 isLoadData(true)
             }
 
@@ -109,6 +112,7 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
                 binding.lblTeacher.visibility = View.GONE
                 binding.lblParent.visibility = View.VISIBLE
                 binding.lblLoginTeacherOrParent.visibility = View.GONE
+                markTabSelected(binding.lblParent) // the only role: shown as the chosen tab
                 isLoadData(false)
             }
 
@@ -145,12 +149,9 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
             } else {
                 // Existing behaviour: management roles proceed with the first staff account
                 isSchoolDashBoardData = null
-                val staffDetails = userDetails!!.staff_details.get(0)
+                val staffDetails = userDetails?.staff_details?.firstOrNull()
                 if (staffDetails != null) {
-                    SharedPreference.putStaffDetails(this, staffDetails)
-                    val intent = Intent(this, SchoolDashboard::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
+                    onItemClick(staffDetails)
                 } else {
                     Toast.makeText(
                         this,
@@ -333,21 +334,29 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
 
             }
         }
-        // Redesign: chosen role tab = white segment with brand text; the other tab is plain grey text
-        isClickingId.background = ContextCompat.getDrawable(this, R.drawable.sc_segment_selected)
-        isClickingId.setTextColor(ContextCompat.getColor(this, R.color.sc_primary_strong))
+        markTabSelected(isClickingId)
+    }
+
+    // Redesign: chosen role tab = white segment with brand text; the other tab is plain grey text
+    private fun markTabSelected(tab: TextView) {
+        tab.background = ContextCompat.getDrawable(this, R.drawable.sc_segment_selected)
+        tab.setTextColor(ContextCompat.getColor(this, R.color.sc_primary_strong))
     }
 
     override fun onItemClick(data: ChildDetails) {
         SharedPreference.putChildDetails(this, data)
-        startActivity(Intent(this, ParentDashboard::class.java))
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-
+        openDashboard(ParentDashboard::class.java)
     }
 
     override fun onItemClick(data: StaffDetails) {
         SharedPreference.putStaffDetails(this, data)
-        startActivity(Intent(this, SchoolDashboard::class.java))
+        openDashboard(SchoolDashboard::class.java)
+    }
+
+    // The chosen dashboard becomes the only screen: the old dashboard (role switch) is not left behind it
+    private fun openDashboard(dashboard: Class<*>) {
+        val intent = Intent(this, dashboard)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
     }
 }
