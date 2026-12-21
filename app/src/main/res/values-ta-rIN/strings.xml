@@ -1058,7 +1058,7 @@
     <string name="max_mark">"அதிகபட்ச மதிப்பெண் : "</string>
     <string name="are_you_want_to_save_the_marks">மதிப்பெண்களை சேமிக்க விரும்புகிறீர்களா</string>
     <string name="failed_to_process_marksheet">மார்க்‌ஷீட்டை செயலாக்க முடியவில்லை</string>
-    <string name="max_mark_is">அதிகபட்ச மதிப்பெண் %1$d</string>
+    <string name="max_mark_is">அதிகபட்ச மதிப்பெண் %1$s</string>
     <string name="existing_marks_differ_from_the_newly_uploaded_data">ஏற்கனவே உள்ள மதிப்பெண்கள் புதிதாக பதிவேற்றிய தரவுடன் வேறுபடுகின்றன.</string>
     <string name="are_you_sure_you_want_to_delete_this_assignment">இந்த பணியை நீக்க விரும்புகிறீர்களா?</string>
     <string name="note_the_following_students_are_marked_as_absent_their_parents_will_receive_an_automatic_call_please_double_check_before_confirming_attendance2">📢 குறிப்பு: பின்வரும் மாணவர்கள் अनुपस्थित என குறிக்கப்பட்டுள்ளனர். 📞 அவர்களது பெற்றோருக்கு தானியங்கி அழைப்பு வரும். வருகையை உறுதிப்படுத்தும் முன் சரிபார்க்கவும்</string>

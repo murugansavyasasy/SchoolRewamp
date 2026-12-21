@@ -6,6 +6,6 @@ data class MaxMarkIssue(
     val activityName: String,
     val selected_name: String,
     val enteredMark: String,
-    val maxMark: Int
+    val maxMark: Double
 )
 

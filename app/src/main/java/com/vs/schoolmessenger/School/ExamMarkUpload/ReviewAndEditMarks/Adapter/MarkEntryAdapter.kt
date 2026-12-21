@@ -47,7 +47,7 @@ class MarkEntryAdapter(
         student.activities.forEach { activity ->
             val editText = EditText(holder.itemView.context).apply {
                 setText(activity.mark)
-                inputType = InputType.TYPE_CLASS_NUMBER
+                inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
                 setBackgroundResource(R.drawable.bg_mark_cell)
                 layoutParams = LinearLayout.LayoutParams(
                     dpToPx(80, context),

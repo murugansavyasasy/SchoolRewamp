@@ -48,6 +48,8 @@ import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.Mark
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.MaxMarkIssue
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.StudentMarkApi
 import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.StudentMarkList
+import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.normalizeMarkText
+import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.toMarkText
 import com.vs.schoolmessenger.School.ExamMarkUpload.UploadMarkSheet.Model.ParcelTableData
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.HorizontalScrollSync
@@ -208,7 +210,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
             if (maxIssues.isNotEmpty()) {
 
                 val message = maxIssues.joinToString("\n") {
-                    "• ${it.studentName} → ${it.subjectName} → ${it.activityName} → ${it.selected_name} (${it.enteredMark}/${it.maxMark})"
+                    "• ${it.studentName} → ${it.subjectName} → ${it.activityName} → ${it.selected_name} (${it.enteredMark}/${it.maxMark.toMarkText()})"
                 }
 
                 Constant.errorAlert1(
@@ -354,7 +356,8 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
         fun isValidNumber(value: String?): Boolean {
             if (value.isNullOrBlank()) return false
             if (value.equals("AB", true)) return true
-            return value.toIntOrNull() != null
+            // Allow decimal marks such as 8.5
+            return value.trim().toDoubleOrNull() != null
         }
 
         val updatedSections = apiResponse.data.map { section ->
@@ -371,7 +374,8 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                         val wanted = normalize(key)
                         if (wanted.isEmpty()) continue
                         val hit = row.entries.firstOrNull { normalize(it.key) == wanted }
-                        if (hit != null) return hit.value?.toString()?.trim()
+                        // Extracted numbers may arrive as Double ("8.0") — normalise to "8" / "8.5"
+                        if (hit != null) return hit.value?.toString().normalizeMarkText()
                     }
                     return null
                 }
@@ -380,7 +384,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
 
                     val updatedActivities = subject.activities.map { activity ->
 
-                        val baseMark = activity.mark?.trim().orEmpty()
+                        val baseMark = activity.mark.normalizeMarkText()
                         val extractedValue = extractedFor(activity.selected_name)
 
                         val finalMark = when {
@@ -394,13 +398,14 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
 
                         val updatedRubrics = activity.rubrics?.map { rubric ->
                             val rubricExtracted = extractedFor(rubric.selected_name)
+                            val rubricBase = rubric.mark.normalizeMarkText()
                             val rubricFinal = when {
                                 isSystemMessage(rubricExtracted) -> rubricExtracted!!
-                                isValidNumber(rubric.mark) && isValidNumber(rubricExtracted) ->
-                                    if (rubric.mark != rubricExtracted) rubricExtracted!! else rubric.mark
-                                !isValidNumber(rubric.mark) && isValidNumber(rubricExtracted) -> rubricExtracted!!
-                                isValidNumber(rubric.mark) && !isValidNumber(rubricExtracted) -> rubric.mark
-                                else -> rubric.mark
+                                isValidNumber(rubricBase) && isValidNumber(rubricExtracted) ->
+                                    if (rubricBase != rubricExtracted) rubricExtracted!! else rubricBase
+                                !isValidNumber(rubricBase) && isValidNumber(rubricExtracted) -> rubricExtracted!!
+                                isValidNumber(rubricBase) && !isValidNumber(rubricExtracted) -> rubricBase
+                                else -> rubricBase
                             }
                             rubric.copy(mark = rubricFinal)
                         }
@@ -498,7 +503,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                                 activityId = activity.id,
                                 activityName = activity.name,
                                 selected_name = rubric.selected_name,
-                                maxMark = rubric.max_mark.toIntOrNull() ?: 0,
+                                maxMark = rubric.max_mark?.trim()?.toDoubleOrNull() ?: 0.0,
                                 isRubric = true,
                                 rubricId = rubric.id,
                                 rubricName = rubric.name?.trim(),
@@ -517,7 +522,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                             activityId = activity.id,
                             activityName = activity.name,
                             selected_name = activity.selected_name,
-                            maxMark = activity.max_mark.toIntOrNull() ?: 0,
+                            maxMark = activity.max_mark?.trim()?.toDoubleOrNull() ?: 0.0,
                             isRubric = false
                         )
                     )
@@ -533,7 +538,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                     activityId = cs.id,
                     activityName = cs.name,
                     selected_name = cs.name,
-                    maxMark = 0,
+                    maxMark = 0.0,
                     isCoScholastic = true
                 )
             )
@@ -548,7 +553,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                     activityId = r.reference_type,
                     activityName = label,
                     selected_name = label,
-                    maxMark = 0,
+                    maxMark = 0.0,
                     isRemark = true,
                     remarkType = r.reference_type
                 )
@@ -564,7 +569,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                     activityId = a.reference_type,
                     activityName = label,
                     selected_name = label,
-                    maxMark = 0,
+                    maxMark = 0.0,
                     isAttendance = true,
                     attendanceType = a.reference_type
                 )
@@ -613,8 +618,8 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                             }
 
                             if (index != -1) {
-                                markTexts[index] = rubric.mark ?: ""
-                                marks[index] = rubric.mark?.toDoubleOrNull()
+                                markTexts[index] = rubric.mark.normalizeMarkText()
+                                marks[index] = rubric.mark?.trim()?.toDoubleOrNull()
                                 isEditList[index] = rubric.is_edit
                             }
                         }
@@ -625,8 +630,8 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                                     it.activityId == activity.id
                         }
                         if (index != -1) {
-                            markTexts[index] = activity.mark ?: ""
-                            marks[index] = activity.mark?.toDoubleOrNull()
+                            markTexts[index] = activity.mark.normalizeMarkText()
+                            marks[index] = activity.mark?.trim()?.toDoubleOrNull()
                             isEditList[index] = activity.is_edit
                         }
                     }
@@ -636,7 +641,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
             apiStudent.co_scholastic.orEmpty().forEach { cs ->
                 val index = columns.indexOfFirst { it.isCoScholastic && it.activityId == cs.id }
                 if (index != -1) {
-                    markTexts[index] = cs.mark
+                    markTexts[index] = cs.mark.normalizeMarkText()
                     marks[index] = null
                     isEditList[index] = cs.is_edit
                 }
@@ -646,7 +651,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
             apiStudent.remarks.orEmpty().forEach { r ->
                 val index = columns.indexOfFirst { it.isRemark && it.activityId == r.reference_type }
                 if (index != -1) {
-                    markTexts[index] = r.mark
+                    markTexts[index] = r.mark.normalizeMarkText()
                     marks[index] = null
                     isEditList[index] = r.is_edit
                 }
@@ -655,7 +660,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
             apiStudent.attendance_details.orEmpty().forEach { a ->
                 val index = columns.indexOfFirst { it.isAttendance && it.activityId == a.reference_type }
                 if (index != -1) {
-                    markTexts[index] = a.mark
+                    markTexts[index] = a.mark.normalizeMarkText()
                     marks[index] = null
                     isEditList[index] = a.is_edit
                 }
@@ -677,7 +682,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                                         it.rubricId == rubric.id
                             }
                             if (index != -1) {
-                                mockTexts[index] = rubric.mark ?: ""
+                                mockTexts[index] = rubric.mark.normalizeMarkText()
                             }
                         }
                     } else {
@@ -687,7 +692,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                                     it.activityId == activity.id
                         }
                         if (index != -1) {
-                            mockTexts[index] = activity.mark ?: ""
+                            mockTexts[index] = activity.mark.normalizeMarkText()
                         }
                     }
                 }
@@ -696,21 +701,21 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
             baseStudent?.co_scholastic.orEmpty().forEach { cs ->
                 val index = columns.indexOfFirst { it.isCoScholastic && it.activityId == cs.id }
                 if (index != -1) {
-                    mockTexts[index] = cs.mark
+                    mockTexts[index] = cs.mark.normalizeMarkText()
                 }
             }
 
             baseStudent?.remarks.orEmpty().forEach { r ->
                 val index = columns.indexOfFirst { it.isRemark && it.activityId == r.reference_type }
                 if (index != -1) {
-                    mockTexts[index] = r.mark
+                    mockTexts[index] = r.mark.normalizeMarkText()
                 }
             }
 
             baseStudent?.attendance_details.orEmpty().forEach { a ->
                 val index = columns.indexOfFirst { it.isAttendance && it.activityId == a.reference_type }
                 if (index != -1) {
-                    mockTexts[index] = a.mark
+                    mockTexts[index] = a.mark.normalizeMarkText()
                 }
             }
 
@@ -866,7 +871,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
 
                         rubricLayout.addView(TextView(this).apply {
                             text =
-                                if (col.isRemark || col.isCoScholastic || col.isAttendance) "" else "Max: ${col.maxMark}"
+                                if (col.isRemark || col.isCoScholastic || col.isAttendance) "" else "Max: ${col.maxMark.toMarkText()}"
                             gravity = Gravity.CENTER
                             setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
                             setTextColor(Color.GRAY)
@@ -922,7 +927,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
 
                         layout.addView(TextView(this).apply {
                             text =
-                                if (col.isRemark || col.isCoScholastic || col.isAttendance) "" else "Max: ${col.maxMark}"
+                                if (col.isRemark || col.isCoScholastic || col.isAttendance) "" else "Max: ${col.maxMark.toMarkText()}"
                             gravity = Gravity.CENTER
                             setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
                             setTextColor(Color.GRAY)
@@ -1506,7 +1511,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                 if (column.isRemark || column.isCoScholastic || column.isAttendance) return@forEachIndexed
 
                 val trimmed = rawText.trim()
-                val value = trimmed.toIntOrNull()
+                val value = trimmed.toDoubleOrNull()
 
                 val subject = column.subjectName
                 val selected = column.selected_name ?: column.activityName
@@ -1540,12 +1545,12 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                     return@forEachIndexed
                 }
 
-                if (column.maxMark > 0 && value != null && value > column.maxMark) {
+                if (column.maxMark > 0.0 && value != null && value > column.maxMark) {
                     summary.total++
                     summary.maxMarkCount++
                     summary.details.add(
                         IssueDetail(
-                            subject, selected, "Max mark exceeded (${value}/${column.maxMark})"
+                            subject, selected, "Max mark exceeded (${trimmed}/${column.maxMark.toMarkText()})"
                         )
                     )
                 }
@@ -1632,7 +1637,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                             val rubricObj = JsonObject().apply {
                                 addProperty("id", col.rubricId)
                                 addProperty("mark", rawText)
-                                addProperty("max_mark", col.maxMark.toString())
+                                addProperty("max_mark", col.maxMark.toMarkText())
                             }
                             rubricsArray.add(rubricObj)
                         }
@@ -1659,7 +1664,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                             val activityObj = JsonObject().apply {
                                 addProperty(Constant.id, activityId)
                                 addProperty(Constant.mark, rawText)
-                                addProperty(Constant.max_mark, col.maxMark.toString())
+                                addProperty(Constant.max_mark, col.maxMark.toMarkText())
                                 add("rubrics", JsonArray())
                             }
                             activitiesArray.add(activityObj)
@@ -1791,10 +1796,10 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
         students.forEach { student ->
             student.markTexts.forEachIndexed { index, rawText ->
 
-                val value = rawText.toDoubleOrNull() ?: return@forEachIndexed
+                val value = rawText.trim().toDoubleOrNull() ?: return@forEachIndexed
                 val column = columns.getOrNull(index) ?: return@forEachIndexed
 
-                if (column.isRemark || column.isCoScholastic || column.isAttendance || column.maxMark <= 0) {
+                if (column.isRemark || column.isCoScholastic || column.isAttendance || column.maxMark <= 0.0) {
                     return@forEachIndexed
                 }
 
