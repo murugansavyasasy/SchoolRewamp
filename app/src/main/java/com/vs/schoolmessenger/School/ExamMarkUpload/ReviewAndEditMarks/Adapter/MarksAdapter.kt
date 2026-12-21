@@ -7,6 +7,7 @@ import android.text.InputType
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -419,7 +420,13 @@ class MarksAdapter(
                 setCompoundDrawablesWithIntrinsicBounds(null, null, dropDownArrow, null)
                 compoundDrawablePadding = 6.dp
 
-                setOnClickListener { showDropDown() }
+                setOnClickListener {
+                    // Measure again just before opening, so the width always fits the
+                    // window as it is now (after rotation, split screen or a Display size change).
+                    val shownItems = (0 until adapter.count).mapNotNull { adapter.getItem(it) }
+                    setDropDownWidth(calculateDropdownWidth(context, shownItems, textSizeSp = 14f))
+                    showDropDown()
+                }
 
                 setOnFocusChangeListener { view, hasFocus ->
                     if (!hasFocus) {
@@ -534,7 +541,6 @@ class MarksAdapter(
             showError(et, icon, trimmed)
             return
         }
-
         if (column.maxMark > 0.0 && doubleValue != null && doubleValue > column.maxMark) {
             showError(
                 et,
@@ -712,15 +718,35 @@ class MarksAdapter(
     private fun normalize(value: String?): String =
         value?.lowercase()?.replace("[^a-z0-9]".toRegex(), "") ?: ""
 
+    /**
+     * Width (px) of the remark suggestion dropdown: wide enough for the longest
+     * suggestion and at least 280dp, but never wider than 85% of the current window.
+     *
+     * Safe for every Display size, Font size, screen size, orientation and split screen.
+     * The minimum is capped at the maximum, so coerceIn() can never get an empty range
+     * (that was the crash: 280dp = 1085 px at 620 dpi, but 85% of 1216 px = 1033 px).
+     */
     private fun calculateDropdownWidth(context: Context, suggestions: List<String>, textSizeSp: Float): Int {
+        // Use one source for width and density, so both always describe the same window.
+        val metrics = context.resources.displayMetrics
+
+        // Upper limit: 85% of the current window width.
+        val maxAllowed = (metrics.widthPixels * 0.85f).toInt()
+        if (maxAllowed <= 0) {
+            // Window width not known yet: let the dropdown match the field's width.
+            return ViewGroup.LayoutParams.WRAP_CONTENT
+        }
+
+        // Measure the longest suggestion at the real text size
+        // (applyDimension also follows Android 14+ non-linear font scaling).
         val paint = android.text.TextPaint().apply {
-            textSize = textSizeSp * context.resources.displayMetrics.scaledDensity
+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, textSizeSp, metrics)
         }
         val maxTextWidth = suggestions.maxOfOrNull { paint.measureText(it).toInt() } ?: 0
-        val horizontalPadding = 32.dp
-        val screenWidth = context.resources.displayMetrics.widthPixels
-        val maxAllowed = (screenWidth * 0.85).toInt()
-        val minWidth = 280.dp
+        val horizontalPadding = (32 * metrics.density).toInt()
+
+        // Lower limit: 280dp, but never more than the upper limit.
+        val minWidth = minOf((280 * metrics.density).toInt(), maxAllowed)
 
         return (maxTextWidth + horizontalPadding).coerceIn(minWidth, maxAllowed)
     }
