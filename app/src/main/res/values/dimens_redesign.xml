@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign: extra side inset that keeps content in a comfortable column on tablets (0 on phones) -->
+<resources>
+    <dimen name="sc_tablet_inset">0dp</dimen>
+    <!-- 16dp page gutter plus the tablet inset -->
+    <dimen name="sc_page_gutter">16dp</dimen>
+</resources>

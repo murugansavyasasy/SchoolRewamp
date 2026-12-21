@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign onboarding indicator rail: a thin line along the top the bars hang from -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="@dimen/two_point_five" android:gravity="top|fill_horizontal">
+        <shape>
+            <corners android:radius="@dimen/two" />
+            <solid android:color="@color/sc_primary_stroke" />
+        </shape>
+    </item>
+</layer-list>

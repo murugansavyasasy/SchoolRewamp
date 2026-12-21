@@ -4,7 +4,7 @@
     android:elevation="@dimen/eight"
     app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="@dimen/eight"
-    app:strokeWidth="0dp"
+    app:strokeWidth="@dimen/zero"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
@@ -18,7 +18,7 @@
         <TextView
             android:id="@+id/lblGatepass"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:background="@color/PrimaryColor"
             android:gravity="center"
@@ -33,7 +33,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/consNameDetailsHeader"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/twele"
             android:layout_marginTop="@dimen/ten"
@@ -66,7 +66,7 @@
             <TextView
                 android:id="@+id/lblPersonName"
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/five"
                 android:layout_marginTop="@dimen/ten"
@@ -83,7 +83,7 @@
             <TextView
                 android:id="@+id/lblExitTime"
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/five"
                 android:gravity="end"
@@ -107,7 +107,7 @@
             <TextView
                 android:id="@+id/lblStudentRollNumber"
                 style="@style/CustomTextStylePoppinsRegular"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/five"
                 android:layout_marginEnd="@dimen/five"
@@ -123,7 +123,7 @@
             <TextView
                 android:id="@+id/tvExitTime"
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/five"
                 android:gravity="end"
@@ -143,7 +143,7 @@
 
             android:id="@+id/lblHST"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/fifteen"
             android:gravity="center"
@@ -160,7 +160,7 @@
         <TextView
             android:id="@+id/lblHostel"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:gravity="center"
@@ -175,7 +175,7 @@
         <ImageView
             app:layout_constraintHorizontal_weight="1.5"
             android:id="@+id/imgArrow"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="@dimen/twenty"
             android:src="@drawable/right_arrow_icon_3"
             android:tint="@color/light_gray"
@@ -189,7 +189,7 @@
         <TextView
             android:id="@+id/lblOUT"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/fifteen"
             android:gravity="center"
@@ -205,7 +205,7 @@
         <TextView
             android:id="@+id/lblOutpass_"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:gravity="center"
@@ -229,7 +229,7 @@
 
         <LinearLayout
             android:id="@+id/lnrReasons"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/fifteen"
             android:layout_marginTop="@dimen/ten"
@@ -264,7 +264,7 @@
         <TextView
             android:id="@+id/lblRoomId"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/fifteen"
             android:layout_marginTop="@dimen/ten"
@@ -282,7 +282,7 @@
         <TextView
             android:id="@+id/tvRoomId"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:text="00"
             android:textColor="@color/light_gray"
@@ -297,7 +297,7 @@
         <TextView
             android:id="@+id/lblBlock"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
             android:layout_marginTop="@dimen/ten"
@@ -314,7 +314,7 @@
         <TextView
             android:id="@+id/tvBlockName"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:text="B"
             android:textColor="@color/light_gray"
@@ -338,7 +338,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/consCoupounDesign"
             android:layout_marginTop="@dimen/fifteen"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toTopOf="@+id/lblValidFrom"
             app:layout_constraintEnd_toEndOf="parent"
@@ -349,7 +349,7 @@
                 android:id="@+id/imgStart"
                 android:layout_width="@dimen/thirty"
                 android:layout_height="@dimen/thirty"
-                android:layout_marginStart="-10dp"
+                android:layout_marginStart="@dimen/minus_ten"
                 android:src="@drawable/ic_circle"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -359,7 +359,7 @@
                 android:id="@+id/imgEnd"
                 android:layout_width="@dimen/thirty"
                 android:layout_height="@dimen/thirty"
-                android:layout_marginEnd="-10dp"
+                android:layout_marginEnd="@dimen/minus_ten"
                 android:src="@drawable/ic_circle"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -367,7 +367,7 @@
 
             <TextView
                 android:id="@+id/txtDashLine"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/three"
                 android:ellipsize="none"
@@ -384,7 +384,7 @@
         <TextView
             android:id="@+id/lblValidFrom"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/fifteen"
             android:layout_marginTop="@dimen/fifteen"
@@ -402,7 +402,7 @@
         <TextView
             android:id="@+id/tvValidFrom"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
             android:layout_marginTop="@dimen/ten"
@@ -416,7 +416,7 @@
         <TextView
             android:id="@+id/lblValidTo"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/fifteen"
             android:layout_marginTop="@dimen/ten"
@@ -434,7 +434,7 @@
         <TextView
             android:id="@+id/tvValidTo"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
             android:layout_marginTop="@dimen/ten"
@@ -448,7 +448,7 @@
         <TextView
             android:id="@+id/lblAuthorizedBy"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/fifteen"
             android:layout_marginTop="@dimen/ten"
@@ -466,7 +466,7 @@
         <TextView
             android:id="@+id/tvlblAuthorizedBy"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
             android:layout_marginTop="@dimen/ten"
@@ -480,7 +480,7 @@
         <TextView
             android:id="@+id/lblApproveStatus"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/fifteen"
             android:layout_marginTop="@dimen/twenty"

@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,8 +25,8 @@
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/svContent"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:clipToPadding="false"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -39,10 +39,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="34dp">
+            android:paddingStart="@dimen/sixteen"
+            android:paddingTop="@dimen/sixteen"
+            android:paddingEnd="@dimen/sixteen"
+            android:paddingBottom="@dimen/thirty_four">
 
             <!-- Summary: total issued + "Name × n" chips -->
             <LinearLayout
@@ -51,21 +51,21 @@
                 android:background="@drawable/bg_one_view_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="16dp">
+                android:padding="@dimen/sixteen">
 
                 <ImageView
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
+                    android:layout_width="@dimen/fifty_two"
+                    android:layout_height="@dimen/fifty_two"
                     android:background="@drawable/bg_one_view_icon_tile"
                     android:importantForAccessibility="no"
-                    android:padding="13dp"
+                    android:padding="@dimen/thirteen"
                     android:src="@drawable/ic_one_view_certificate"
                     app:tint="@color/one_view_blue_dark" />
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="@dimen/fourteen"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -82,7 +82,7 @@
                             android:layout_height="wrap_content"
                             android:includeFontPadding="false"
                             android:textColor="@color/one_view_text"
-                            android:textSize="26sp"
+                            android:textSize="@dimen/twenty_six_sp"
                             tools:text="3" />
 
                         <TextView
@@ -90,9 +90,9 @@
                             style="@style/CustomTextStylePoppinsRegular"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="@dimen/eight"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="14sp"
+                            android:textSize="@dimen/fourteen_sp"
                             tools:text="certificates issued" />
                     </LinearLayout>
 
@@ -100,7 +100,7 @@
                         android:id="@+id/flexCertificateTypes"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="@dimen/six"
                         app:flexWrap="wrap" />
                 </LinearLayout>
             </LinearLayout>
@@ -110,7 +110,7 @@
                 android:id="@+id/rcyCertificateYears"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/sixteen"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never"
                 tools:itemCount="2"
@@ -121,11 +121,11 @@
     <!-- Error / no data -->
     <LinearLayout
         android:id="@+id/lytNoData"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp"
+        android:padding="@dimen/twenty_four"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

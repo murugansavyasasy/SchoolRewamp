@@ -25,9 +25,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/coupon_bg_container"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/sixteen"
             android:background="@drawable/subtract1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -35,7 +35,7 @@
 
             <ImageView
                 android:id="@+id/logo"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/hundred"
                 android:layout_marginTop="@dimen/eighty"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -45,7 +45,7 @@
 
             <ImageView
                 android:id="@+id/vector"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/thirty"
                 android:layout_marginStart="@dimen/twenty"
                 android:layout_marginTop="@dimen/sixty"
@@ -56,7 +56,7 @@
                 app:srcCompat="@drawable/vectorimage" />
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/twenty"
                 android:layout_marginTop="@dimen/eighty"
@@ -89,17 +89,17 @@
                     style="@style/CustomTextStylePoppinsMedium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
+                    android:layout_marginStart="@dimen/twenty"
+                    android:layout_marginEnd="@dimen/twenty"
                     android:gravity="center"
                     android:text="Let staff scan QR or use the coupon code to claim the offer"
                     android:textSize="@dimen/fourteen_sp" />
 
                 <ImageView
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
+                    android:layout_width="@dimen/one_twenty"
+                    android:layout_height="@dimen/one_twenty"
                     android:layout_gravity="center"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/sixteen"
                     android:contentDescription="QR Code"
                     android:visibility="gone"
                     tools:visibility="gone" />
@@ -116,7 +116,7 @@
                     <TextView
                         android:id="@+id/couponCode"
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
@@ -140,7 +140,7 @@
 
         <LinearLayout
             android:id="@+id/linearlayout"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
             android:layout_marginTop="@dimen/twenty"
@@ -171,7 +171,7 @@
                 android:weightSum="3">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center_horizontal"
@@ -197,7 +197,7 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center_horizontal"
@@ -223,7 +223,7 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center_horizontal"
@@ -253,7 +253,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/eight"
             android:orientation="vertical"

@@ -1,102 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- School row (SchoolListAdapter), redesign: logo, name, address, and a caret (single school) or a
+     checkbox (multiple schools). Ids and view types are unchanged. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/rect_shadow_white">
+    android:paddingTop="@dimen/five"
+    android:paddingBottom="@dimen/five">
 
     <RelativeLayout
         android:id="@+id/rlaHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/ten"
-        app:layout_constraintTop_toTopOf="parent">
-
+        android:background="@drawable/sc_msg_row"
+        android:minHeight="@dimen/seventy_two"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/fourteen"
+        android:paddingBottom="@dimen/twele">
 
         <CheckBox
             android:id="@+id/chMultipleSchool"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
+            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:visibility="visible">
+            android:button="@drawable/sc_checkbox"
+            android:gravity="center"
+            android:visibility="visible"
+            app:buttonTint="@null" />
 
-        </CheckBox>
-
+        <ImageView
+            android:id="@+id/imgSingleSchoolArrow"
+            android:layout_width="@dimen/sixteen"
+            android:layout_height="@dimen/sixteen"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            android:visibility="gone"
+            app:tint="@color/sc_ink_secondary" />
 
         <RelativeLayout
             android:id="@+id/rytSchoolImage"
-            android:layout_width="@dimen/sixty"
-            android:layout_height="@dimen/sixty"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_toEndOf="@+id/chMultipleSchool"
-            android:background="@drawable/rect_grey">
+            android:background="@drawable/sc_logo_tile">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgSchoolLogo"
                 android:layout_width="@dimen/fourty"
                 android:layout_height="@dimen/fourty"
                 android:layout_centerInParent="true"
-                android:src="@drawable/school_sample" />
-
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/school_sample"
+                app:shapeAppearanceOverlay="@style/SC.Shape.SchoolMini" />
         </RelativeLayout>
 
-
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_toStartOf="@+id/imgSingleSchoolArrow"
-            android:layout_toEndOf="@+id/rytSchoolImage">
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginEnd="@dimen/ten"
+            android:layout_toStartOf="@id/chMultipleSchool"
+            android:layout_toEndOf="@id/rytSchoolImage"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/lblSchoolName"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:text=""
                 android:textAlignment="viewStart"
-                android:fontFamily="@font/poppins_bold"
-                android:text="Savyasasy software solution pvt ltd.," />
+                android:textSize="@dimen/fifteen_sp" />
 
             <TextView
                 android:id="@+id/lblSchoolRegionalName"
-                style="@style/CustomTextStylePoppinsMedium"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSchoolName"
-                android:layout_marginEnd="@dimen/ten"
                 android:text=""
                 android:textAlignment="viewStart"
-                android:visibility="gone">
-
-            </TextView>
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/lblSchoolAddress"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSchoolRegionalName"
-                android:layout_marginTop="@dimen/five"
+                android:layout_marginTop="@dimen/two"
+                android:text=""
                 android:textAlignment="viewStart"
-                android:text="Chennai, Nungambakkam"
-                android:textColor="@color/grey"
+                android:textColor="@color/sc_ink_secondary"
                 android:textSize="@dimen/thirteen_sp" />
-
-
-        </RelativeLayout>
-
-
-        <ImageView
-            android:id="@+id/imgSingleSchoolArrow"
-            android:layout_width="@dimen/twenty"
-            android:layout_height="@dimen/twenty"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:src="@drawable/arrow_right_gray"
-            android:visibility="gone" />
-
-
+        </LinearLayout>
     </RelativeLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

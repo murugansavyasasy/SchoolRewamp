@@ -36,7 +36,7 @@
         </FrameLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/ten"
             android:layout_weight="1"
@@ -82,7 +82,7 @@
             android:background="@drawable/bg_delete_circle"
             android:padding="@dimen/eight"
             android:src="@drawable/delete_icon_2"
-            app:tint="#E14545"
+            app:tint="@color/color_e14545"
             android:contentDescription="@string/delete" />
 
     </LinearLayout>
@@ -100,8 +100,8 @@
         android:paddingBottom="@dimen/six">
 
         <ImageView
-            android:layout_width="15dp"
-            android:layout_height="19dp"
+            android:layout_width="@dimen/fifteen"
+            android:layout_height="@dimen/nineteen"
             android:src="@drawable/ic_graduation_cap"
             app:tint="@color/PrimaryColor" />
 
@@ -206,7 +206,7 @@
         android:layout_width="match_parent"
         android:background="@color/gray4"
         android:layout_marginVertical="@dimen/five"
-        android:layout_height="1dp">
+        android:layout_height="@dimen/one">
 
     </View>
 
@@ -249,7 +249,7 @@
                 android:layout_marginStart="@dimen/six"
                 android:textAllCaps="true"
                 android:text="@string/action_taken"
-                android:textColor="#1E8E5A"
+                android:textColor="@color/color_1e8e5a"
                 android:textSize="@dimen/eleven_sp" />
         </LinearLayout>
 
@@ -303,7 +303,7 @@
         android:layout_width="match_parent"
         android:background="@color/gray4"
         android:layout_marginVertical="@dimen/five"
-        android:layout_height="1dp">
+        android:layout_height="@dimen/one">
 
     </View>
 
@@ -329,7 +329,7 @@
 
         <LinearLayout
             android:id="@+id/lnrAcknowledge"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:background="@drawable/bg_button_blue1"
             android:layout_weight="1"
             android:layout_marginEnd="@dimen/six"
@@ -362,7 +362,7 @@
 
         <LinearLayout
             android:id="@+id/lnrActionTaken"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:background="@drawable/bg_button_green"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/six"

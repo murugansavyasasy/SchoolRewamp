@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawer row icon: 40dp well (sc_drawer_well_red) with a 22dp icon -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="@dimen/fourty" android:height="@dimen/fourty" android:drawable="@drawable/sc_drawer_well_red" />
+    <item android:width="@dimen/twenty_two" android:height="@dimen/twenty_two" android:gravity="center"
+        android:drawable="@drawable/ic_sc_sign_out_red" />
+</layer-list>

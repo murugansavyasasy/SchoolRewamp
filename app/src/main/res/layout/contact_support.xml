@@ -1,178 +1,221 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Contact us, redesign: light header, a phone card with a Call pill, an email card with two rows and the
+     shared illustration. Ids and view types are unchanged. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mild4">
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/PrimaryColor"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <LinearLayout
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
 
-
         <include
             android:id="@+id/toolbarLayout"
-            layout="@layout/school_side_tool_bar" />
-
-        <RelativeLayout
-            android:id="@+id/rytPhone"
+            layout="@layout/school_side_tool_bar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/toolbarLayout"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/twenty_five"
-            android:layout_marginEnd="@dimen/twenty"
-            android:background="@drawable/rect_shadow_white"
-            android:paddingVertical="@dimen/twenty_five">
+            android:layout_height="wrap_content" />
 
-
-            <ImageView
-                android:id="@+id/imgPhoneCall"
-                android:layout_width="@dimen/twenty_two"
-                android:layout_height="@dimen/twenty_two"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/ten"
-                android:src="@drawable/telephoneicon">
-
-            </ImageView>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_toEndOf="@+id/imgPhoneCall"
-                android:gravity="center"
-                android:orientation="vertical">
-
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:text="@string/lblOurCustomerService"
-                    android:textColor="@color/black"
-                    android:textAlignment="viewStart"
-
-                    android:textSize="@dimen/fifteen_sp">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/lblContactNo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:text="+918939894902"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/navi_blue2"
-                    android:textSize="@dimen/fifteen_sp"
-                    android:textStyle="bold">
-
-                </TextView>
-            </LinearLayout>
-        </RelativeLayout>
-
-
-        <RelativeLayout
-            android:id="@+id/rytMail"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/rytPhone"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/ten"
-            android:layout_marginEnd="@dimen/twenty"
-            android:background="@drawable/rect_shadow_white"
-            android:paddingVertical="@dimen/twenty_five">
-
-            <ImageView
-                android:id="@+id/imgMail"
-                android:layout_width="@dimen/twenty_two"
-                android:layout_height="@dimen/twenty_two"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/ten"
-                android:src="@drawable/mailimage">
-
-            </ImageView>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_toEndOf="@+id/imgMail"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:text="@string/lblWriteus"
-                    android:textColor="@color/black"
-                    android:textAlignment="viewStart"
-                    android:textSize="@dimen/fifteen_sp">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/lblContacttMail"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:text="support@savyasasy.com"
-                    android:textColor="@color/navi_blue2"
-                    android:textSize="@dimen/fifteen_sp"
-                    android:textAlignment="viewStart"
-                    android:textStyle="bold">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/lblContacttMail2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:textAlignment="viewStart"
-
-                    android:layout_marginEnd="@dimen/ten"
-                    android:text="schoolchimes@savyasasy.com"
-                    android:textColor="@color/navi_blue2"
-                    android:textSize="@dimen/fifteen_sp"
-                    android:textStyle="bold">
-
-                </TextView>
-
-            </LinearLayout>
-        </RelativeLayout>
-
-        <ImageView
+        <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@+id/rytMail"
-            android:layout_alignParentBottom="true"
-            android:layout_marginBottom="@dimen/minus_twenty"
-            android:alpha="0.6"
-            android:scaleType="centerCrop"
-            android:src="@drawable/contact_us_bg" />
+            android:fillViewport="true">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/eight"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:paddingBottom="@dimen/twenty_four">
 
-    </RelativeLayout>
+                <!-- Phone -->
+                <RelativeLayout
+                    android:id="@+id/rytPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sc_list_card"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingTop="@dimen/sixteen"
+                    android:paddingEnd="@dimen/fourteen"
+                    android:paddingBottom="@dimen/sixteen">
+
+                    <ImageView
+                        android:id="@+id/imgPhoneCall"
+                        android:layout_width="@dimen/fourty_eight"
+                        android:layout_height="@dimen/fourty_eight"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/sc_art_well"
+                        android:backgroundTint="@color/sc_success_soft"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/eleven"
+                        android:src="@drawable/ic_sc_phone_call_green" />
+
+                    <TextView
+                        android:id="@+id/lblCallPill"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fourty_four"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/sc_pill_green"
+                        android:drawablePadding="@dimen/seven"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:paddingStart="@dimen/thirteen"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:text="@string/call"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/fifteen_sp"
+                        app:drawableStartCompat="@drawable/ic_sc_phone_fill"
+                        app:drawableTint="@color/white" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/fourteen"
+                        android:layout_marginEnd="@dimen/ten"
+                        android:layout_toStartOf="@id/lblCallPill"
+                        android:layout_toEndOf="@id/imgPhoneCall"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lblOurCustomerService"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp" />
+
+                        <TextView
+                            android:id="@+id/lblContactNo"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/two"
+                            android:fontFeatureSettings="tnum"
+                            android:maxLines="1"
+                            android:text="+918939894902"
+                            android:textSize="@dimen/nineteen_sp" />
+                    </LinearLayout>
+                </RelativeLayout>
+
+                <!-- Email -->
+                <RelativeLayout
+                    android:id="@+id/rytMail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twele"
+                    android:background="@drawable/sc_list_card"
+                    android:paddingTop="@dimen/sixteen"
+                    android:paddingBottom="@dimen/six">
+
+                    <ImageView
+                        android:id="@+id/imgMail"
+                        android:layout_width="@dimen/fourty_eight"
+                        android:layout_height="@dimen/fourty_eight"
+                        android:layout_marginStart="@dimen/sixteen"
+                        android:background="@drawable/sc_art_well"
+                        android:backgroundTint="@color/sc_primary_soft"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/eleven"
+                        android:src="@drawable/ic_sc_envelope_duo" />
+
+                    <TextView
+                        style="@style/SC.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignTop="@id/imgMail"
+                        android:layout_alignBottom="@id/imgMail"
+                        android:layout_marginStart="@dimen/fourteen"
+                        android:layout_toEndOf="@id/imgMail"
+                        android:gravity="center_vertical"
+                        android:text="@string/lblWriteus"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblContacttMail"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/imgMail"
+                        android:layout_marginTop="@dimen/eight"
+                        android:background="?attr/selectableItemBackground"
+                        android:drawablePadding="@dimen/ten"
+                        android:ellipsize="end"
+                        android:gravity="center_vertical"
+                        android:maxLines="1"
+                        android:minHeight="@dimen/fourty_eight"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:text="support@savyasasy.com"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/sixteen_sp"
+                        app:drawableEndCompat="@drawable/ic_sc_arrow_up_right"
+                        app:drawableTint="@color/sc_primary_strong" />
+
+                    <View
+                        android:id="@+id/viewMailDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/one"
+                        android:layout_below="@id/lblContacttMail"
+                        android:background="@color/sc_divider" />
+
+                    <TextView
+                        android:id="@+id/lblContacttMail2"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/viewMailDivider"
+                        android:background="?attr/selectableItemBackground"
+                        android:drawablePadding="@dimen/ten"
+                        android:ellipsize="end"
+                        android:gravity="center_vertical"
+                        android:maxLines="1"
+                        android:minHeight="@dimen/fourty_eight"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:text="schoolchimes@savyasasy.com"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/sixteen_sp"
+                        app:drawableEndCompat="@drawable/ic_sc_arrow_up_right"
+                        app:drawableTint="@color/sc_primary_strong" />
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/zero"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/layoutSpotArt"
+                    layout="@layout/layout_sc_spot_art"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/two_hundred"
+                    android:layout_marginStart="@dimen/minus_sixteen"
+                    android:layout_marginTop="@dimen/twenty_four"
+                    android:layout_marginEnd="@dimen/minus_sixteen" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

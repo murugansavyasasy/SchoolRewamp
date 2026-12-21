@@ -16,19 +16,19 @@
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/adViewPager"
             android:layout_width="match_parent"
-            android:layout_height="120dp" />
+            android:layout_height="@dimen/one_twenty" />
 
         <!-- X button: hides the ad (AdSlider) -->
         <ImageView
             android:id="@+id/imgCloseAd"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="@dimen/twenty_six"
+            android:layout_height="@dimen/twenty_six"
             android:layout_gravity="top|end"
-            android:layout_marginTop="6dp"
-            android:layout_marginEnd="16dp"
+            android:layout_marginTop="@dimen/six"
+            android:layout_marginEnd="@dimen/sixteen"
             android:background="@drawable/bg_ad_close"
             android:contentDescription="@string/close_ad"
-            android:padding="5dp"
+            android:padding="@dimen/five"
             android:src="@drawable/ic_ad_close" />
     </FrameLayout>
 

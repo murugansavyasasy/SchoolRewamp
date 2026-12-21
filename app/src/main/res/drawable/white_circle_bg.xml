@@ -3,10 +3,10 @@
     android:shape="oval">
     <solid android:color="@color/white" />
     <size
-        android:width="10dp"
-        android:height="10dp" />
-    <corners android:radius="5dp" />
+        android:width="@dimen/ten"
+        android:height="@dimen/ten" />
+    <corners android:radius="@dimen/five" />
     <stroke
-        android:width="2dp"
+        android:width="@dimen/two"
         android:color="@color/gray"></stroke>
 </shape>

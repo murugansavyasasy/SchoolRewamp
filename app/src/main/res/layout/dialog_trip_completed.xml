@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="280dp"
+    android:layout_width="@dimen/two_hundred_eighty"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="24dp"
+    android:padding="@dimen/twenty_four"
     android:background="@drawable/bg_trip_completed_dialog">
 
     <ImageView
-        android:layout_width="76dp"
-        android:layout_height="76dp"
+        android:layout_width="@dimen/seventy_six"
+        android:layout_height="@dimen/seventy_six"
         android:src="@drawable/correct_answer" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="@dimen/twenty"
         android:text="Trip Completed!"
        style="@style/CustomTextStylePoppinsBold"
-        android:textSize="18sp"
+        android:textSize="@dimen/eighteen_sp"
         android:textColor="@android:color/black" />
 
     <TextView
         android:id="@+id/tvDescription"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/sixteen"
         android:gravity="center"
         style="@style/CustomTextStylePoppinsMedium"
         android:text="Successfully completed all stops."
-        android:textColor="#888888"
-        android:textSize="14sp" />
+        android:textColor="@color/light_gray_2"
+        android:textSize="@dimen/fourteen_sp" />
 
     <Button
         android:id="@+id/btnDone"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="24dp"
+        android:layout_height="@dimen/fifty"
+        android:layout_marginTop="@dimen/twenty_four"
         android:text="Done"
         android:textAllCaps="false"
         style="@style/CustomTextStylePoppinsBold"

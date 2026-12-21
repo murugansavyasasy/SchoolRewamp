@@ -1,54 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- FAQ row, redesign: question with a chevron chip; the answer shows while open (row activated in
+     FaqAdapter). Ids and view types are unchanged. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="10dp"
-    android:layout_marginTop="10dp"
-    android:layout_marginEnd="10dp"
-    app:cardCornerRadius="@dimen/five"
-    app:cardElevation="@dimen/eight">
+    android:background="@drawable/sc_faq_row"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/fifteen">
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/question1"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_toStartOf="@+id/arrow_icon_1"
-                android:text="@string/what_is_the_school_admission_process"
-                android:textColor="@color/black"
-                android:textAlignment="viewStart"
-                android:textSize="@dimen/thirteen_sp" />
-
-            <ImageView
-                android:id="@+id/arrow_icon_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:src="@drawable/ic_arrow_down" />
-        </RelativeLayout>
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/sixteen"
+        android:paddingEnd="@dimen/fourteen"
+        android:paddingBottom="@dimen/sixteen">
 
         <TextView
-            android:id="@+id/answer1"
-            style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="match_parent"
+            android:id="@+id/question1"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/eight"
-            android:background="@android:color/transparent"
-            android:hint="@string/the_admission_process_includes_submitting_documents_and_an_entrance_exam"
-            android:textColor="@color/black"
-            android:textAlignment="viewStart"
-            android:textSize="@dimen/thirteen_sp"
-            android:visibility="gone" />
+            android:layout_weight="1"
+            android:lineSpacingExtra="@dimen/four"
+            android:text=""
+            android:textSize="@dimen/sixteen_sp" />
+
+        <ImageView
+            android:id="@+id/arrow_icon_1"
+            android:layout_width="@dimen/twenty_eight"
+            android:layout_height="@dimen/twenty_eight"
+            android:layout_marginStart="@dimen/twele"
+            android:background="@drawable/sc_faq_chevron_bg"
+            android:contentDescription="@string/sc_show_answer"
+            android:duplicateParentState="true"
+            android:padding="@dimen/six"
+            android:src="@drawable/ic_sc_caret_down_bold"
+            app:tint="@color/sc_faq_chevron" />
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/answer1"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/minus_four"
+        android:lineSpacingExtra="@dimen/seven"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/fifty_six"
+        android:paddingBottom="@dimen/eighteen"
+        android:text=""
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fifteen_sp"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/viewFaqDivider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_divider" />
+</LinearLayout>

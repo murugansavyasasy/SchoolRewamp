@@ -5,11 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:padding="@dimen/five"
-    android:background="#EDEDED">
+    android:background="@color/grey_mild_color">
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardPayment"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/five"
         app:cardCornerRadius="@dimen/ten"
@@ -20,13 +20,13 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#FFFFFF">
+            android:background="@color/splash_start">
 
             <View
                 android:id="@+id/topBg"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/eighty"
-                android:background="#E0F0FF"
+                android:background="@color/color_e0f0ff"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
@@ -51,7 +51,7 @@
                 android:layout_marginStart="@dimen/ten"
                 android:layout_marginTop="@dimen/fifteen"
                 android:text="Paid Amount"
-                android:textColor="#0088FF"
+                android:textColor="@color/dark_very_blue_3"
                 android:textSize="@dimen/thirteen_sp"
                 android:textStyle="normal"
                 app:layout_constraintStart_toStartOf="parent"
@@ -61,9 +61,9 @@
                 android:id="@+id/txtAmount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="@dimen/ten"
                 android:text=""
-                android:textColor="#0088FF"
+                android:textColor="@color/dark_very_blue_3"
                 android:textSize="@dimen/fifteen_sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="@id/txtPaidAmountLabel"
@@ -77,7 +77,7 @@
                 android:layout_marginStart="@dimen/twenty"
                 android:layout_marginTop="@dimen/fifteen"
                 android:text="@string/payment_status"
-                android:textColor="#555555"
+                android:textColor="@color/color_555555"
                 android:textSize="@dimen/thirteen_sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
@@ -118,10 +118,10 @@
 
             <View
                 android:id="@+id/divider1"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/one"
                 android:layout_marginTop="@dimen/ten"
-                android:background="#DDDDDD"
+                android:background="@color/stoke_gray"
                 app:layout_constraintTop_toBottomOf="@id/layoutSuccess"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
@@ -208,10 +208,10 @@
 
             <View
                 android:id="@+id/divider2"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/one"
                 android:layout_marginTop="@dimen/ten"
-                android:background="#DDDDDD"
+                android:background="@color/stoke_gray"
                 app:layout_constraintTop_toBottomOf="@id/txtCreatedLabel"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
@@ -222,7 +222,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ten"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="@dimen/ten"
                 android:gravity="center"
                 android:orientation="horizontal"
                 app:layout_constraintBottom_toBottomOf="parent"

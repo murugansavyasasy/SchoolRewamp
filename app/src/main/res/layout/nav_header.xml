@@ -1,49 +1,119 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard drawer header (school and parent), redesign: pale panel with rings, photo tile with the
+     school logo badge, name, and role / school chips. imgProfile, username, lblSchoolName and lblRole keep
+     their view types; imgSchoolBadge is filled by the dashboards. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/PrimaryColor"
-    android:orientation="vertical"
-    android:padding="@dimen/sixteen">
+    android:background="@drawable/sc_drawer_header_bg"
+    android:clipChildren="false">
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/imgProfile"
-        android:layout_width="@dimen/seventy"
-        android:layout_height="@dimen/seventy"
-        android:layout_marginTop="10dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/default_profile"
-        app:shapeAppearanceOverlay="@style/CircleImageShape" />
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/two_fifty_six"
+        android:importantForAccessibility="no"
+        android:scaleType="fitEnd"
+        android:src="@drawable/sc_drawer_rings" />
 
-    <TextView
-        android:id="@+id/username"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text=""
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/twenty_sp" />
+        android:clipChildren="false"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/twenty_four"
+        android:paddingTop="@dimen/twenty_eight"
+        android:paddingEnd="@dimen/twenty_four"
+        android:paddingBottom="@dimen/twenty_four">
 
+        <FrameLayout
+            android:layout_width="@dimen/ninety_four"
+            android:layout_height="@dimen/ninety_four"
+            android:clipChildren="false">
 
-    <TextView
-        android:id="@+id/lblSchoolName"
-        style="@style/CustomTextStylePoppinsMedium"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text=""
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/fifteen_sp" />
+            <FrameLayout
+                android:layout_width="@dimen/eighty_four"
+                android:layout_height="@dimen/eighty_four"
+                android:background="@drawable/sc_drawer_avatar_bg"
+                android:elevation="@dimen/four"
+                android:padding="@dimen/two">
 
-    <TextView
-        android:id="@+id/lblRole"
-        style="@style/CustomTextStylePoppinsMedium"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text=""
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/fifteen_sp" />
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imgProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/lblProfile"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/default_profile"
+                    app:shapeAppearanceOverlay="@style/SC.Shape.DrawerAvatar" />
+            </FrameLayout>
 
-</LinearLayout>
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgSchoolBadge"
+                android:layout_width="@dimen/thirty_four"
+                android:layout_height="@dimen/thirty_four"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/sc_drawer_badge_bg"
+                android:elevation="@dimen/six"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/three"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:shapeAppearanceOverlay="@style/SC.Shape.DrawerBadge" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/username"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:ellipsize="end"
+            android:letterSpacing="-0.012"
+            android:maxLines="1"
+            android:text=""
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/twenty_four_sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ten"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblRole"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/twenty_six"
+                android:layout_marginEnd="@dimen/eight"
+                android:background="@drawable/sc_drawer_chip_role"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingStart="@dimen/ten"
+                android:paddingEnd="@dimen/ten"
+                android:text=""
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                android:id="@+id/lblSchoolName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/twenty_six"
+                android:background="@drawable/sc_drawer_chip_school"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:letterSpacing="0.024"
+                android:maxLines="1"
+                android:paddingStart="@dimen/ten"
+                android:paddingEnd="@dimen/ten"
+                android:text=""
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

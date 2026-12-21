@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.LeaveRequests
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
@@ -110,7 +112,7 @@ class LeaveRequestAdapter(
                 btnStatus.text = context.getString(R.string.rejected)
                 btnStatus.visibility = View.VISIBLE
                 applyTintedBackground(btnStatus, R.drawable.bg_leave_approved, R.color.light_red_1)
-                btnStatus.setTextColor(Color.parseColor("#D32F2F"))
+                btnStatus.setTextColor(AppColors.get(R.color.color_d32f2f))
 
 
             } else if (data.status == Constant.approved) {
@@ -122,7 +124,7 @@ class LeaveRequestAdapter(
                     R.drawable.bg_leave_approved,
                     R.color.light_green_1
                 )
-                btnStatus.setTextColor(Color.parseColor("#2E7D32"))
+                btnStatus.setTextColor(AppColors.get(R.color.dark_green_9))
 
             } else if (data.status == Constant.waiting_for_approval) {
                 btnStatus.visibility = View.GONE

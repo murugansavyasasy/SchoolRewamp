@@ -157,6 +157,15 @@ android {
                 val ID = school["id"].toString()
                 val schoolName = school["name"].toString()
                 val schoolColor = school["color"].toString()
+                // Redesign: darker shade of the school colour for links / pressed buttons (sc_primary_strong)
+                val strongColor = runCatching {
+                    val rgb = schoolColor.removePrefix("#").takeLast(6).toInt(16)
+                    "#%02X%02X%02X".format(
+                        ((rgb shr 16) and 0xFF) * 72 / 100,
+                        ((rgb shr 8) and 0xFF) * 72 / 100,
+                        (rgb and 0xFF) * 72 / 100
+                    )
+                }.getOrDefault(schoolColor).let { if (schoolColor.equals("#4085ef", true)) "#185CC7" else it }
                 val start_color = school["start_color"].toString()
                 val center_color = school["center_color"].toString()
                 val end_color = school["end_color"].toString()
@@ -219,6 +228,7 @@ android {
                 |    <color name="splash_end">$end_color</color>
                 |    <color name="light_sky_blue_color">$light_sky_blue_color</color>
                 |    <color name="dark_blue_color">$dark_blue_color</color>
+                |    <color name="sc_primary_strong">$strongColor</color>
                 |</resources>
                 """.trimMargin()
                 )

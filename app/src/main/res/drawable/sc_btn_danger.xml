@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign destructive button (Log out) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/color_33ffffff">
+    <item>
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/sc_danger" /></shape>
+    </item>
+</ripple>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawer header: pale panel with a 1dp line at the bottom -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/sc_drawer_header_line" /></shape></item>
+    <item android:bottom="@dimen/one"><shape><solid android:color="@color/sc_drawer_header" /></shape></item>
+</layer-list>

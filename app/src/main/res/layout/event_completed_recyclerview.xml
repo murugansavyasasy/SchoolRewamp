@@ -11,7 +11,7 @@
         android:layout_width="@dimen/twenty_five"
         android:layout_height="@dimen/twenty_five"
         android:layout_alignParentEnd="true"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="@dimen/twenty"
         android:layout_marginEnd="@dimen/fifteen"
         android:elevation="@dimen/ten"
         android:src="@drawable/ic_more_vert_custom"

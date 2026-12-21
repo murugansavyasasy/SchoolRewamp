@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logout confirm button: the popup's original red, pill shaped like the other dialog buttons
+     (the press ripple comes from the view's foreground) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/red" />
+    <corners android:radius="@dimen/twenty_six" />
+</shape>

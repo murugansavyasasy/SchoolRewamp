@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Combination
 
+import com.vs.schoolmessenger.Utils.SelectPill
+
 import android.app.Activity
 import android.content.Context
 import android.graphics.drawable.Drawable
@@ -22,10 +24,13 @@ import com.vs.schoolmessenger.databinding.StudentDetailsListItemNewBinding
 
 class StudentDetailAdapter(
     private val itemList: List<ChildDetails>?, private var listener: PriorityClickListener,
-    val context: Context
+    val context: Context,
+    // Redesign: tapping a card selects it; Proceed on Choose your role opens the selected child
+    private val onSelected: (ChildDetails) -> Unit = {}
 ) :
     RecyclerView.Adapter<StudentDetailAdapter.GridViewHolder>() {
-    private val bgMap = HashMap<String, Int>()
+
+    var selectedPosition = RecyclerView.NO_POSITION
 
     class GridViewHolder(val binding: StudentDetailsListItemNewBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -39,36 +44,20 @@ class StudentDetailAdapter(
 
     override fun onBindViewHolder(holder: GridViewHolder, position: Int) {
         val item = itemList!![position]
-        var bgType = bgMap[item.child_id]
-        if (bgType == null) {
-            bgType = bgMap.size % 4
-            bgMap[item.child_id] = bgType
-        }
-
-        when (bgType) {
-            0 -> holder.binding.rlaStudent.setBackgroundResource(
-                R.drawable.bg_gradient_student_one
-            )
-
-            1 -> holder.binding.rlaStudent.setBackgroundResource(
-                R.drawable.bg_gradient_student_two
-            )
-
-            2 -> holder.binding.rlaStudent.setBackgroundResource(
-                R.drawable.bg_gradient_student_three
-            )
-
-            3 -> holder.binding.rlaStudent.setBackgroundResource(
-                R.drawable.bg_gradient_student_four
-            )
-        }
-
-        holder.binding.rlaStudent.setPadding(10, 10, 10, 10)
+        // Redesign: every child card is a white card with a thin border (was a colour per child)
+        holder.binding.rlaStudent.setBackgroundResource(R.drawable.sc_card)
+        val pad = context.resources.getDimensionPixelSize(R.dimen.sixteen)
+        holder.binding.rlaStudent.setPadding(pad, pad, pad, pad)
+        // Redesign: Select / Selected pill; the tapped card is the selected one
+        SelectPill.bind(holder.binding.lblSelectPill, position == selectedPosition)
 
         holder.binding.rlaStudent.setOnClickListener {
             if (!item.is_not_allow) {
-                isParentDashBoardData = null
-                listener.onItemClick(item)
+                val previous = selectedPosition
+                selectedPosition = holder.bindingAdapterPosition
+                if (previous != RecyclerView.NO_POSITION) notifyItemChanged(previous)
+                notifyItemChanged(selectedPosition)
+                onSelected(item)
             } else {
                 Constant.showDataValidationNoDashboardRedirect(
                     "Info",

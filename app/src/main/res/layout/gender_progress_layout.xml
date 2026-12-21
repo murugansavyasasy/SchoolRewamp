@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:background="@color/white"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="@dimen/twele">
 
 
     <LinearLayout
@@ -17,16 +17,16 @@
         android:weightSum="2">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="start|center_vertical"
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:layout_marginEnd="4dp"
+                android:layout_width="@dimen/fourteen"
+                android:layout_height="@dimen/fourteen"
+                android:layout_marginEnd="@dimen/four"
                 android:src="@drawable/teachersvgformat"
                 app:tint="@color/green_56" />
 
@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:text="15 Staff (80.0%)"
                 android:textColor="@color/green_56"
-                android:textSize="12sp" />
+                android:textSize="@dimen/twele_sp" />
         </LinearLayout>
 
 
@@ -46,13 +46,13 @@
     <FrameLayout
         android:id="@+id/frame_layout"
         android:layout_width="match_parent"
-        android:layout_height="11dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="@dimen/eleven"
+        android:layout_marginTop="@dimen/eight"
         android:background="@drawable/bg_progress_pink">
 
         <View
             android:id="@+id/viewBoyProgress"
-            android:layout_width="40dp"
+            android:layout_width="@dimen/fourty"
             android:layout_height="match_parent"
             android:background="@drawable/bg_progress_blue" />
     </FrameLayout>
@@ -61,7 +61,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="@dimen/five"
         android:gravity="end"
         android:orientation="horizontal">
 
@@ -70,14 +70,14 @@
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
+            android:layout_marginEnd="@dimen/four"
             android:text="11 Students (20.0%)"
             android:textColor="@color/PrimaryColor"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
         <ImageView
-            android:layout_width="14dp"
-            android:layout_height="14dp"
+            android:layout_width="@dimen/fourteen"
+            android:layout_height="@dimen/fourteen"
             android:src="@drawable/doubleprofile"
             app:tint="@color/PrimaryColor" />
     </LinearLayout>
@@ -88,9 +88,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="@dimen/six"
         android:text="0 Unspecified"
-        android:textColor="#9E9E9E"
-        android:textSize="11sp"
+        android:textColor="@color/light_gray_6"
+        android:textSize="@dimen/eleven_sp"
         android:visibility="gone" />
 </LinearLayout>

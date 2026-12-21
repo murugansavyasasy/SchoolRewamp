@@ -5,8 +5,8 @@
         </shape>
     </item>
     <item
-        android:width="14dp"
-        android:height="14dp"
+        android:width="@dimen/fourteen"
+        android:height="@dimen/fourteen"
         android:gravity="center"
         android:drawable="@drawable/ic_check_white" />
 </layer-list>

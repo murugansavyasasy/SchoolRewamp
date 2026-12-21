@@ -2,6 +2,6 @@
     android:shape="rectangle">
     <solid android:color="@color/PrimaryColor" /> <!-- Blue -->
     <corners
-        android:bottomLeftRadius="18dp"
-        android:bottomRightRadius="18dp" />
+        android:bottomLeftRadius="@dimen/eighteen"
+        android:bottomRightRadius="@dimen/eighteen" />
 </shape>

@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingBottom="12dp">
+    android:paddingBottom="@dimen/twele">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,12 +15,12 @@
         <TextView
             android:id="@+id/lblTermName"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
             android:layout_weight="1"
             android:textColor="@color/one_view_text"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             tools:text="Term 1" />
 
         <TextView
@@ -29,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_text"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             tools:text="96.88%" />
 
         <TextView
@@ -37,23 +37,23 @@
             style="@style/CustomTextStylePoppinsMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/eight"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="12sp"
+            android:textSize="@dimen/twele_sp"
             tools:text="Absent 3.13%" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="8dp"
-        android:layout_marginTop="6dp"
+        android:layout_height="@dimen/eight"
+        android:layout_marginTop="@dimen/six"
         android:background="@drawable/bg_one_view_bar_track"
         android:orientation="horizontal"
         android:weightSum="100">
 
         <View
             android:id="@+id/viewTermPresentBar"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="match_parent"
             android:layout_weight="0"
             android:background="@drawable/bg_one_view_bar_blue" />

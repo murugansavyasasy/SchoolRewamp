@@ -89,22 +89,34 @@ class CountryListAdapter(
                 })
                 .into(imgCountryLogo)
 
-            // Use selection state to update UI
+            // Use selection state to update UI (redesign: tiles for the top countries, rows for the rest)
+            val isTile = itemViewType == VIEW_TYPE_TILE
             if (isSelected) {
                 lnrRadio.visibility = View.VISIBLE
-                rytCountry.background =
-                    ContextCompat.getDrawable(context, R.drawable.edittext_background_focused)
+                rytCountry.background = ContextCompat.getDrawable(
+                    context,
+                    if (isTile) R.drawable.sc_country_tile_selected else R.drawable.sc_country_row_selected
+                )
             } else {
                 lnrRadio.visibility = View.GONE
-                rytCountry.background =
-                    ContextCompat.getDrawable(context, R.drawable.login_bg_rect_grey)
+                rytCountry.background = ContextCompat.getDrawable(
+                    context,
+                    if (isTile) R.drawable.sc_country_tile else R.drawable.sc_country_row
+                )
             }
         }
     }
 
+    // Redesign: the first three countries ("Top countries") show as tiles, three per row
+    override fun getItemViewType(position: Int): Int =
+        if (position < 3) VIEW_TYPE_TILE else VIEW_TYPE_ROW
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CountryViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.country_list_item, parent, false)
+        val view = LayoutInflater.from(parent.context).inflate(
+            if (viewType == VIEW_TYPE_TILE) R.layout.country_list_tile else R.layout.country_list_item,
+            parent,
+            false
+        )
         return CountryViewHolder(view)
     }
 
@@ -129,5 +141,10 @@ class CountryListAdapter(
 
         notifyDataSetChanged()
         listener.onEmptyStateChanged(filteredList.isEmpty())
+    }
+
+    companion object {
+        const val VIEW_TYPE_ROW = 0
+        const val VIEW_TYPE_TILE = 1
     }
 }

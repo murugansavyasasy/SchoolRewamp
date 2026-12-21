@@ -3,5 +3,5 @@
     <solid
         android:color="@color/red"
         android:shape="rectangle" />
-    <corners android:radius="10dp" />
+    <corners android:radius="@dimen/ten" />
 </shape>

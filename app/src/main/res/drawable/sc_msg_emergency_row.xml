@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Emergency call row: amber while emergency is switched on (activated) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape><corners android:radius="@dimen/eighteen" /><solid android:color="@color/sc_emergency_bg" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_emergency_stroke" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/eighteen" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" /></shape>
+    </item>
+</selector>

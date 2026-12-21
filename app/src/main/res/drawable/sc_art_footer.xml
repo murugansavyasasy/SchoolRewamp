@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustrations: staff card footer: #F7F9FC, 1dp #E3EAF5 top border, bottom corners follow the 20dp card -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:bottomLeftRadius="@dimen/twenty" android:bottomRightRadius="@dimen/twenty"
+                android:topLeftRadius="@dimen/zero" android:topRightRadius="@dimen/zero" />
+            <solid android:color="@color/sc_art_footer_stroke" />
+        </shape>
+    </item>
+    <item android:top="@dimen/one">
+        <shape>
+            <corners android:bottomLeftRadius="@dimen/twenty" android:bottomRightRadius="@dimen/twenty"
+                android:topLeftRadius="@dimen/zero" android:topRightRadius="@dimen/zero" />
+            <solid android:color="@color/sc_art_footer_bg" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft inner box on role cards (school details) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fourteen" />
+    <solid android:color="@color/sc_page_soft" />
+</shape>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drag handle at the top of a bottom sheet -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/communication_card_stroke" />
+    <corners android:radius="@dimen/two" />
+</shape>

@@ -4,8 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
+    android:paddingTop="@dimen/ten"
+    android:paddingBottom="@dimen/ten">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,11 +14,11 @@
 
         <TextView
             android:id="@+id/tvSubjectName"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textColor="@color/exam_text_primary"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold"
             tools:text="Tamil" />
 
@@ -27,7 +27,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/exam_green"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold"
             tools:text="18.2/20 (91%)" />
 
@@ -37,8 +37,8 @@
         android:id="@+id/progressSubject"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="8dp"
-        android:layout_marginTop="6dp"
+        android:layout_height="@dimen/eight"
+        android:layout_marginTop="@dimen/six"
         android:max="100"
         android:progress="0"
         android:progressDrawable="@drawable/progress_subject_bar" />

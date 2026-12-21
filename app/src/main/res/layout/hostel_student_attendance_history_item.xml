@@ -16,8 +16,8 @@
         <TextView
             app:layout_constraintHorizontal_weight="0.15"
             android:id="@+id/lblInitialName"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             android:text="101"
             app:layout_constraintDimensionRatio="1:1"
             android:textColor="@color/white"
@@ -36,7 +36,7 @@
             android:id="@+id/lblFullName"
             android:layout_marginEnd="@dimen/ten"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/ten"
             android:text="Aran"
@@ -51,7 +51,7 @@
         <TextView
             android:id="@+id/lblRoomAndClassDetails"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:textAlignment="viewStart"
             android:layout_height="wrap_content"
             android:text="Room No 101"
@@ -69,7 +69,7 @@
         <TextView
             android:id="@+id/lblPrimarymobile"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:textAlignment="viewStart"
             android:layout_height="wrap_content"
             android:text="0000000000"
@@ -94,7 +94,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/lblFullName"
             app:layout_constraintBottom_toBottomOf="@+id/lblPrimarymobile"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:textAllCaps="true"
             android:gravity="center"
             app:layout_constraintHorizontal_weight="0.4"
@@ -108,7 +108,7 @@
     <View
         android:background="@color/light_gray_10"
         android:layout_width="match_parent"
-        android:layout_height="1dp">
+        android:layout_height="@dimen/one">
 
     </View>
 

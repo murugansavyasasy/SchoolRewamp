@@ -3,20 +3,20 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="12dp"
-    android:paddingVertical="8dp">
+    android:paddingHorizontal="@dimen/twele"
+    android:paddingVertical="@dimen/eight">
 
     <!-- Circle or rounded icon background with text inside -->
     <TextView
         android:id="@+id/txtInsideIcon"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_marginEnd="8dp"
+        android:layout_width="@dimen/thirty_two"
+        android:layout_height="@dimen/thirty_two"
+        android:layout_marginEnd="@dimen/eight"
         android:background="@drawable/report_present_icon"
         android:gravity="center"
         android:text="P"
         android:textColor="@android:color/white"
-        android:textSize="13sp"
+        android:textSize="@dimen/thirteen_sp"
         android:textStyle="bold" />
 
     <TextView
@@ -25,5 +25,5 @@
         android:layout_height="wrap_content"
         android:text="Present"
         android:textColor="@color/black"
-        android:textSize="14sp" />
+        android:textSize="@dimen/fourteen_sp" />
 </LinearLayout>

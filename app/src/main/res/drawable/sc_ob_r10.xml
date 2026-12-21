@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding illustration: 10dp rounded fill (white; colour via android:backgroundTint) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/ten" />
+    <solid android:color="@color/white" />
+</shape>

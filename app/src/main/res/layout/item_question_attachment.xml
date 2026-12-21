@@ -16,8 +16,8 @@
 
     <ImageView
         android:id="@+id/imgRemove"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="@dimen/twenty_two"
+        android:layout_height="@dimen/twenty_two"
         android:layout_gravity="top|end"
         android:background="@drawable/white_circle_bg"
         android:src="@drawable/del_icon" />

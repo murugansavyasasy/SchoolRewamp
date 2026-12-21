@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.Hostel.Adapter.OutpassRequest
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 
 import android.content.Context
 import android.graphics.Color
@@ -92,14 +94,14 @@ class StatusWiseOutpassRequest(
             when(data.status){
 
                 Constant.rejected_ ->{
-                    lblStatus.setTextColor(Color.parseColor("#D32F2F"))
+                    lblStatus.setTextColor(AppColors.get(R.color.color_d32f2f))
                     imgStatus.setImageResource(R.drawable.red_close_icon_)
                     lblStatus.text = "${context.getString(R.string.rejected)} (${data.attd_details.size})"
                 }
 
                 Constant.approved, Constant.approval ->{
                     lblStatus.text = "${context.getString(R.string.approved)} (${data.attd_details.size})"
-                    lblStatus.setTextColor(Color.parseColor("#2E7D32"))
+                    lblStatus.setTextColor(AppColors.get(R.color.dark_green_9))
                     imgStatus.setImageResource(R.drawable.tick_icon_5)
                     imgStatus.setColorFilter(
                         ContextCompat.getColor(itemView.context, R.color.green),

@@ -7,10 +7,10 @@
 
     <!-- Square size -->
     <size
-        android:width="60dp"
-        android:height="60dp" />
+        android:width="@dimen/sixty"
+        android:height="@dimen/sixty" />
 
     <!-- No corner radius for square -->
     <!-- You can also remove this line entirely -->
-    <corners android:radius="0dp" />
+    <corners android:radius="@dimen/zero" />
 </shape>

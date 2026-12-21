@@ -48,7 +48,7 @@
                 <TextView
                     android:id="@+id/lblDateImage"
                     style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_marginStart="@dimen/ten"
@@ -172,7 +172,7 @@
             </ProgressBar>
 
             <View
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/zero"
                 android:layout_weight="1" />
 
@@ -207,9 +207,9 @@
             android:id="@+id/viewline"
             android:layout_width="match_parent"
             android:layout_height="@dimen/one"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="@dimen/ten"
             android:layout_marginTop="@dimen/ten"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="@dimen/ten"
             android:layout_marginBottom="@dimen/ten"
             android:background="@color/grey" />
 
@@ -230,7 +230,7 @@
                 android:layout_weight="1"
                 android:text="99:99 AM"
                 android:textColor="@color/grey"
-                android:textSize="12sp" />
+                android:textSize="@dimen/twele_sp" />
 
             <View
                 android:layout_width="@dimen/zero"
@@ -246,7 +246,7 @@
                 android:gravity="center_vertical"
                 android:text="@string/reminder"
                 android:textColor="@color/grey"
-                android:textSize="12sp"
+                android:textSize="@dimen/twele_sp"
                 android:textStyle="normal"
                 android:visibility="gone" />
 

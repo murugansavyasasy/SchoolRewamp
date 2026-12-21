@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign secondary (outline) button -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/fourteen" />
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_field_stroke" />
+        </shape>
+    </item>
+</ripple>

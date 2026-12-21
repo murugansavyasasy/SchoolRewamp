@@ -88,7 +88,7 @@
         android:weightSum="4.5">
 
         <androidx.cardview.widget.CardView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/eight"
             android:layout_weight="1"
@@ -124,7 +124,7 @@
 
         <!-- Present Card -->
         <androidx.cardview.widget.CardView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/eight"
             android:layout_weight="1"

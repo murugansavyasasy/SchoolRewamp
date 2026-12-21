@@ -1,7 +1,7 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="48dp"
+    android:layout_height="@dimen/fourty_eight"
     android:gravity="center_vertical"
-    android:padding="12dp"
+    android:padding="@dimen/twele"
     android:textColor="@color/black"
-    android:textSize="14sp" />
+    android:textSize="@dimen/fourteen_sp" />

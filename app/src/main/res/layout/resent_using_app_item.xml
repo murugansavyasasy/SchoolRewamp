@@ -1,49 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- "Frequently used" card on the home tab (AutoScrollAdapterWithDots), redesign: outlined card with the
+     menu's duotone icon in a soft box and its name; red dot when it has unread items -->
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="@dimen/two_hundred_thirty"
-    android:layout_height="@dimen/ninety"
-    android:layout_margin="@dimen/eight"
-    app:cardCornerRadius="@dimen/six">
+    android:layout_width="@dimen/two_hundred"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/six"
+    android:layout_marginTop="@dimen/eight"
+    android:layout_marginEnd="@dimen/six"
+    android:layout_marginBottom="@dimen/eight"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/sc_tile_stroke"
+    app:cardCornerRadius="@dimen/sixteen"
+    app:cardElevation="@dimen/zero"
+    app:contentPadding="@dimen/one">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/white"
-        android:padding="@dimen/five">
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_card_inner_15"
+        android:minHeight="@dimen/sixty_six"
+        android:paddingStart="@dimen/twele"
+        android:paddingTop="@dimen/ten"
+        android:paddingEnd="@dimen/ten"
+        android:paddingBottom="@dimen/ten">
 
-        <ImageView
-            android:id="@+id/itemImage"
-            android:layout_width="@dimen/fifty"
-            android:layout_height="@dimen/fifty"
+        <FrameLayout
+            android:id="@+id/frmItemImage"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/fifteen"
-            android:background="@android:color/transparent" />
+            android:background="@drawable/sc_dash_icon_soft">
+
+            <ImageView
+                android:id="@+id/itemImage"
+                android:layout_width="@dimen/twenty_six"
+                android:layout_height="@dimen/twenty_six"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/itemText"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/twenty"
-            android:layout_toEndOf="@+id/itemImage"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:text="Sample Text"
-            android:textColor="@color/dark_blue_color"
-            android:textSize="@dimen/twele_sp" />
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginEnd="@dimen/six"
+            android:layout_toStartOf="@id/imgReadCountMenu"
+            android:layout_toEndOf="@id/frmItemImage"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:text=""
+            android:textSize="@dimen/fourteen_sp" />
 
         <ImageView
             android:id="@+id/imgReadCountMenu"
             android:layout_width="@dimen/ten"
             android:layout_height="@dimen/ten"
             android:layout_alignParentEnd="true"
-            android:src="@drawable/bg_red_circle">
-
-        </ImageView>
-
+            android:importantForAccessibility="no"
+            android:src="@drawable/bg_red_circle"
+            android:visibility="gone" />
     </RelativeLayout>
-
 </androidx.cardview.widget.CardView>

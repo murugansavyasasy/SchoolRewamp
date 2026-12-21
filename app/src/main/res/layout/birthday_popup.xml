@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#80000000">
+    android:background="@color/light_gray_8">
 
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/lottieBirthday"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -19,12 +19,12 @@
         app:lottie_rawRes="@raw/graduationparty" />
 
     <androidx.cardview.widget.CardView
-        android:layout_width="280dp"
+        android:layout_width="@dimen/two_hundred_eighty"
         android:layout_height="wrap_content"
-        android:layout_margin="32dp"
+        android:layout_margin="@dimen/thirty_two"
         app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="8dp"
+        app:cardCornerRadius="@dimen/sixteen"
+        app:cardElevation="@dimen/eight"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -37,26 +37,26 @@
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="150dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/one_fifty"
+                android:layout_height="@dimen/fourty"
                 android:contentDescription="Flag Banner"
                 android:src="@drawable/ic_flag"
                 android:visibility="visible" />
 
             <ImageView
-                android:layout_width="13dp"
-                android:layout_height="13dp"
+                android:layout_width="@dimen/thirteen"
+                android:layout_height="@dimen/thirteen"
                 android:layout_gravity="start"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="8dp"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_marginEnd="@dimen/eight"
                 android:contentDescription="Left Star"
                 android:src="@drawable/snowstartsvg" />
 
             <ImageView
-                android:layout_width="10dp"
-                android:layout_height="10dp"
+                android:layout_width="@dimen/ten"
+                android:layout_height="@dimen/ten"
                 android:layout_gravity="end"
-                android:layout_marginEnd="20dp"
+                android:layout_marginEnd="@dimen/twenty"
                 android:contentDescription="Left Star"
                 android:src="@drawable/ic_star" />
 
@@ -64,7 +64,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:layout_marginEnd="50dp"
+                android:layout_marginEnd="@dimen/fifty"
                 android:contentDescription="Left Star"
                 android:src="@drawable/snowstartsvg" />
 
@@ -72,7 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="@dimen/eight"
                 android:contentDescription="Left Star"
                 android:src="@drawable/ic_star" />
 
@@ -86,20 +86,20 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginEnd="@dimen/eight"
                     android:contentDescription="Left Star"
                     android:src="@drawable/snowstartsvg" />
 
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginEnd="@dimen/eight"
                     android:contentDescription="Left Star"
                     android:src="@drawable/ic_star" />
 
                 <FrameLayout
-                    android:layout_width="100dp"
-                    android:layout_height="100dp"
+                    android:layout_width="@dimen/hundred"
+                    android:layout_height="@dimen/hundred"
                     android:background="@drawable/circle_bg_light_blue">
 
                     <ImageView
@@ -107,7 +107,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:contentDescription="Profile"
-                        android:padding="5dp"
+                        android:padding="@dimen/five"
                         android:scaleType="centerCrop"
                         android:src="@drawable/default_profile" />
                 </FrameLayout>
@@ -116,8 +116,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginTop="0dp"
+                    android:layout_marginStart="@dimen/twenty"
+                    android:layout_marginTop="@dimen/zero"
                     android:contentDescription="Right Star"
                     android:src="@drawable/circlesvgformat" />
             </LinearLayout>
@@ -126,8 +126,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="8dp"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_marginEnd="@dimen/eight"
                 android:contentDescription="Left Star"
                 android:src="@drawable/ic_star" />
 
@@ -135,7 +135,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="@dimen/eight"
                 android:contentDescription="Left Star"
                 android:src="@drawable/snowstartsvg" />
 
@@ -143,8 +143,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                android:layout_marginStart="70dp"
-                android:layout_marginTop="4dp"
+                android:layout_marginStart="@dimen/seventy"
+                android:layout_marginTop="@dimen/four"
                 android:contentDescription="Bottom Star"
                 android:src="@drawable/ic_star" />
 
@@ -153,8 +153,8 @@
                 android:layout_height="wrap_content"
 
                 android:layout_gravity="end"
-                android:layout_marginStart="40dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="@dimen/fourty"
+                android:layout_marginEnd="@dimen/twenty"
                 android:contentDescription="Bottom Star"
                 android:src="@drawable/ic_star" />
 
@@ -164,29 +164,29 @@
                 android:gravity="center"
                 android:text="@string/happy_birthday"
                 android:textColor="@color/PrimaryColor"
-                android:textSize="20sp" />
+                android:textSize="@dimen/twenty_sp" />
 
             <TextView
                 android:id="@+id/txtName"
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="center"
                 android:text=""
                 android:textColor="@color/black"
-                android:textSize="16sp" />
+                android:textSize="@dimen/sixteen_sp" />
 
             <TextView
                 style="@style/CustomTextStylePoppinsMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:layout_marginTop="4dp"
+                android:layout_marginHorizontal="@dimen/twele"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="center"
                 android:text="@string/may_your_day_be_filled_with_joy_and_your_year_ahead_with_new_learning_wonderful_experiences_and_many_achievements_have_a_wonderful_birthday"
                 android:textColor="@color/clr_grey_dark"
-                android:textSize="15sp" />
+                android:textSize="@dimen/fifteen_sp" />
 
 
             <TextView
@@ -195,24 +195,24 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:layout_marginTop="5dp"
+                android:layout_marginHorizontal="@dimen/twele"
+                android:layout_marginTop="@dimen/five"
                 android:gravity="center"
                 android:text=""
                 android:textColor="@color/clr_grey_dark"
-                android:textSize="17sp" />
+                android:textSize="@dimen/seventeen_sp" />
 
             <TextView
                 android:id="@+id/txtDate"
                 style="@style/CustomTextStylePoppinsMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginTop="@dimen/eight"
+                android:layout_marginBottom="@dimen/twele"
                 android:gravity="center"
                 android:text="13, Oct 2025"
                 android:textColor="@color/clr_grey_dark"
-                android:textSize="14sp" />
+                android:textSize="@dimen/fourteen_sp" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

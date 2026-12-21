@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recording panel waveform bars (decor); tinted with @color/sc_msg_wave -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="85dp"
+    android:height="28dp"
+    android:viewportWidth="85"
+    android:viewportHeight="28">
+    <path android:fillColor="@color/white" android:pathData="M2,11.5 h0 a2,2 0 0 1 2,2 v1 a2,2 0 0 1 -4,0 v-1 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M11,9.5 h0 a2,2 0 0 1 2,2 v5 a2,2 0 0 1 -4,0 v-5 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M20,6.5 h0 a2,2 0 0 1 2,2 v11 a2,2 0 0 1 -4,0 v-11 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M29,8.5 h0 a2,2 0 0 1 2,2 v7 a2,2 0 0 1 -4,0 v-7 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M38,4.0 h0 a2,2 0 0 1 2,2 v16 a2,2 0 0 1 -4,0 v-16 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M47,7.5 h0 a2,2 0 0 1 2,2 v9 a2,2 0 0 1 -4,0 v-9 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M56,2.0 h0 a2,2 0 0 1 2,2 v20 a2,2 0 0 1 -4,0 v-20 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M65,6.0 h0 a2,2 0 0 1 2,2 v12 a2,2 0 0 1 -4,0 v-12 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M74,0.0 h0 a2,2 0 0 1 2,2 v24 a2,2 0 0 1 -4,0 v-24 a2,2 0 0 1 2,-2 z" />
+    <path android:fillColor="@color/white" android:pathData="M83,5.0 h0 a2,2 0 0 1 2,2 v14 a2,2 0 0 1 -4,0 v-14 a2,2 0 0 1 2,-2 z" />
+</vector>

@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Fragments.Profile
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -120,6 +122,7 @@ class ParentProfileRewampFragment : Fragment(), View.OnClickListener, DocumentCl
 
         binding = ProfileFragmentBinding.inflate(layoutInflater)
         isChildDetails = SharedPreference.getChildDetails(requireContext())
+        bindProfileCard()
         isAccessToken = isChildDetails?.access_token
 
         appViewModel = ViewModelProvider(this)[App::class.java]
@@ -1156,7 +1159,7 @@ class ParentProfileRewampFragment : Fragment(), View.OnClickListener, DocumentCl
         val rootView = activity.findViewById<ViewGroup>(android.R.id.content)
 
         val dimView = View(activity).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
@@ -1216,5 +1219,20 @@ class ParentProfileRewampFragment : Fragment(), View.OnClickListener, DocumentCl
         requireActivity().runOnUiThread {
             Log.e("VimeoUploadError", errorMessage ?: "Unknown error")
         }
+    }
+
+    // Redesign: the card at the top shows the child's name, class chip and school (saved login details)
+    private fun bindProfileCard() {
+        val child = isChildDetails
+        binding.lblProfileName.text = child?.name.orEmpty()
+        val className = listOfNotNull(child?.standard_name, child?.section_name)
+            .filter { it.isNotBlank() }.joinToString(" - ")
+        binding.lblProfileRole.text = className
+        binding.lblProfileRole.visibility = if (className.isBlank()) View.GONE else View.VISIBLE
+        val schoolName = child?.school_name.orEmpty()
+        binding.lblProfileSchool.text = schoolName
+        binding.lnrProfileSchool.visibility = if (schoolName.isBlank()) View.GONE else View.VISIBLE
+        Glide.with(this).load(child?.school_logo_url).placeholder(R.drawable.school_sample)
+            .error(R.drawable.school_sample).into(binding.imgProfileSchool)
     }
 }

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SchoolChimes redesign (Phase 1: auth + dashboard) colour tokens.
+     The brand blue itself is @color/PrimaryColor (re-skinned per white-label flavor); light brand tints
+     are alpha variants of it in res/color/sc_primary_*.xml so they follow the flavor too.
+     sc_primary_strong (links, pressed buttons, selected chips) is overridden per flavor in
+     src/<flavor>/res/values/colors.xml by the generateFlavorResources task. -->
+<resources>
+    <color name="sc_primary_strong">#185CC7</color>
+
+    <!-- Neutrals -->
+    <color name="sc_ink">#091C3E</color>
+    <color name="sc_ink_secondary">#4E5B72</color>
+    <color name="sc_ink_disabled">#8C99AE</color>
+    <color name="sc_page">#FFFFFF</color>
+    <color name="sc_page_soft">#F5F8FD</color>
+    <color name="sc_field">#F5F7FA</color>
+    <color name="sc_field_stroke">#E1E7EF</color>
+    <color name="sc_card_stroke">#E1E8F2</color>
+    <color name="sc_tile_stroke">#DDE6F3</color>
+    <color name="sc_divider">#EDF1F6</color>
+    <color name="sc_handle">#D5DCE6</color>
+    <color name="sc_disabled_bg">#E6EDF7</color>
+    <color name="sc_search_field">#EFF4FB</color>
+    <color name="sc_nav_hairline">#E6ECF4</color>
+    <color name="sc_scrim">#80091C3E</color>
+    <color name="sc_pressed_overlay">#12091C3E</color>
+
+    <!-- Status -->
+    <color name="sc_success">#12805C</color>
+    <color name="sc_success_soft">#E3F4EC</color>
+    <color name="sc_danger">#C8372D</color>
+    <color name="sc_danger_soft">#FBEAE8</color>
+
+    <!-- Accents (What's new, illustrations) -->
+    <color name="sc_whats_new_bg">#FFF4D6</color>
+    <color name="sc_whats_new_icon_bg">#F5BC48</color>
+    <color name="sc_whats_new_icon">#0B2E6B</color>
+    <color name="sc_yellow">#FFC83D</color>
+
+    <!-- Messages (compose / audience / review) -->
+    <color name="sc_ink_muted">#6B778C</color>
+    <color name="sc_msg_panel_stroke">#E6EDF8</color>
+    <color name="sc_msg_pass_stroke">#DCE6F5</color>
+    <color name="sc_msg_button_stroke">#CBD6E6</color>
+    <color name="sc_switch_off_track">#E3E8F0</color>
+    <color name="sc_emergency_bg">#FFF7EA</color>
+    <color name="sc_emergency_stroke">#F1D7A8</color>
+    <color name="sc_emergency_well">#FFE8C2</color>
+    <color name="sc_emergency_icon">#A85A00</color>
+    <color name="sc_success_stroke">#BFE6D3</color>
+    <color name="sc_drawer_header">#F5F8FD</color>
+    <color name="sc_drawer_header_line">#E6EDF7</color>
+    <color name="sc_drawer_divider">#EDF2F9</color>
+    <!-- Settings pages -->
+    <color name="sc_amber_light">#FFE2A6</color>
+    <color name="sc_amber_mid">#FFD36B</color>
+    <color name="sc_amber_dark">#C98A00</color>
+    <color name="sc_row_open">#F7FAFF</color>
+    <color name="sc_chip_neutral">#F3F6FB</color>
+    <color name="sc_dash_stroke">#AFC5E8</color>
+    <color name="sc_danger_light">#F9D3CF</color>
+    <color name="sc_star_empty">#DCE3EE</color>
+    <color name="sc_radio_ring">#B4C1D3</color>
+    <color name="sc_star_glow">#33FFC83D</color>
+    <color name="sc_amber_edge">#F3DDA6</color>
+    <color name="sc_timeline">#DCE5F2</color>
+    <color name="sc_timeline_card">#F5F8FE</color>
+    <color name="sc_timeline_card_stroke">#E3ECFA</color>
+</resources>

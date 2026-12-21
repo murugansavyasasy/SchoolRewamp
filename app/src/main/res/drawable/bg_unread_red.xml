@@ -2,9 +2,9 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="@color/clr_red" />
     <stroke
-        android:width="0dip"
+        android:width="@dimen/zero"
         android:color="@color/clr_red" />
-    <corners android:radius="5dp">
+    <corners android:radius="@dimen/five">
 
     </corners>
 </shape>

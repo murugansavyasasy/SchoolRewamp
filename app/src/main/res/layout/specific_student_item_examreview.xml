@@ -8,7 +8,7 @@
     app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="@dimen/sixteen"
     app:cardElevation="@dimen/two"
-    app:strokeWidth="0dp"
+    app:strokeWidth="@dimen/zero"
     app:strokeColor="@color/PrimaryColor">
 
     <RelativeLayout

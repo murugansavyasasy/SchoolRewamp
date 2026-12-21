@@ -4,31 +4,31 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@drawable/bg_table_row"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="12dp"
-    android:layout_marginStart="16dp"
-    android:layout_marginEnd="16dp"
+    android:paddingStart="@dimen/twele"
+    android:paddingEnd="@dimen/twele"
+    android:paddingTop="@dimen/twele"
+    android:paddingBottom="@dimen/twele"
+    android:layout_marginStart="@dimen/sixteen"
+    android:layout_marginEnd="@dimen/sixteen"
     android:gravity="center_vertical">
 
     <CheckBox
         android:id="@+id/checkboxSubject"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="@dimen/twenty_four"
+        android:layout_height="@dimen/twenty_four"
         android:button="@null"
         android:background="@drawable/selector_checkbox_subject" />
 
     <FrameLayout
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_marginStart="10dp"
+        android:layout_width="@dimen/thirty_two"
+        android:layout_height="@dimen/thirty_two"
+        android:layout_marginStart="@dimen/ten"
         android:background="@drawable/bg_book_icon">
 
         <ImageView
             android:id="@+id/ivBookIcon"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="@dimen/eighteen"
+            android:layout_height="@dimen/eighteen"
             android:layout_gravity="center"
             android:src="@drawable/book__2_"
             android:tint="@color/PrimaryColor"/>
@@ -37,13 +37,13 @@
     <TextView
         android:id="@+id/tvSubjectName"
         style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:textAlignment="viewStart"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="@dimen/ten"
         android:textColor="@color/black"
-        android:textSize="14sp" />
+        android:textSize="@dimen/fourteen_sp" />
 
     <TextView
         android:id="@+id/tvSelectedBadge"
@@ -51,10 +51,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/rect_light_purple_rounded"
-        android:paddingHorizontal="10dp"
-        android:paddingVertical="4dp"
+        android:paddingHorizontal="@dimen/ten"
+        android:paddingVertical="@dimen/four"
         android:text="Selected"
         android:textColor="@color/PrimaryColor"
-        android:textSize="12sp"
+        android:textSize="@dimen/twele_sp"
         android:visibility="gone" />
 </LinearLayout>

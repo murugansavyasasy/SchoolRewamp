@@ -7,8 +7,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -116,7 +116,7 @@
                     android:layout_below="@id/upcomingevent_headerview"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="20dp"
+                    android:padding="@dimen/twenty"
                     android:visibility="gone">
 
                     <ImageView

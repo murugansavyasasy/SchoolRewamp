@@ -7,8 +7,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -54,7 +54,7 @@
                 <LinearLayout
                     android:id="@+id/linear_layoutcontainer"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
+                    android:layout_height="@dimen/zero"
                     android:layout_marginStart="@dimen/ten"
                     android:layout_marginTop="@dimen/twele"
                     android:layout_marginEnd="@dimen/ten"
@@ -93,7 +93,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/rect_gray_radius"
                             android:gravity="center"
-                            android:padding="5dp"
+                            android:padding="@dimen/five"
                             android:text="Total absent - 10"
                             android:textColor="@color/black"
                             android:textSize="@dimen/fifteen_sp" />
@@ -109,9 +109,9 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_vertical"
                         android:layout_marginStart="@dimen/eight"
-                        android:layout_marginTop="5dp"
+                        android:layout_marginTop="@dimen/five"
                         android:gravity="center"
-                        android:padding="5dp"
+                        android:padding="@dimen/five"
                         android:text="Absentees by standard"
                         android:textColor="@color/black"
                         android:textSize="@dimen/fifteen_sp"
@@ -136,7 +136,7 @@
                         android:layout_marginStart="@dimen/eight"
                         android:text="Class : II . Section A"
                         android:textColor="@color/black"
-                        android:textSize="16sp" />
+                        android:textSize="@dimen/sixteen_sp" />
 
 
                     <TextView
@@ -191,7 +191,7 @@
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/absentStudentsRecyclerView"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
+                        android:layout_height="@dimen/zero"
                         android:layout_marginTop="@dimen/eight"
                         android:layout_weight="1"
                         android:nestedScrollingEnabled="true"

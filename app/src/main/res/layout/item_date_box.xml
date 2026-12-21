@@ -1,16 +1,25 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/linaer_layout"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Day cell of the holiday calendar (CustomDateAdapter): linaer_layout gets the today / holiday disc
+     in code; dateBox shows the day number -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:layout_height="@dimen/fourty_four">
 
-    <TextView
-        android:id="@+id/dateBox"
-        android:layout_width="45dp"
-        android:layout_height="45dp"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="@dimen/twele_sp" />
+    <LinearLayout
+        android:id="@+id/linaer_layout"
+        android:layout_width="@dimen/thirty_eight"
+        android:layout_height="@dimen/thirty_eight"
+        android:layout_gravity="center"
+        android:gravity="center">
 
-
-</LinearLayout>
+        <TextView
+            android:id="@+id/dateBox"
+            style="@style/SC.Text.Medium"
+            android:layout_width="@dimen/thirty_eight"
+            android:layout_height="@dimen/thirty_eight"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textSize="@dimen/fifteen_sp" />
+    </LinearLayout>
+</FrameLayout>

@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -93,7 +93,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -212,7 +212,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/rytSendingType"
                 android:layout_marginStart="@dimen/two"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/eight"
                 android:layout_toEndOf="@id/lblTitle"
                 android:text="@string/mandatory"
                 android:textColor="@color/red" />
@@ -386,7 +386,7 @@
 
                 <RelativeLayout
                     android:id="@+id/rlaStartDate"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="0.65">
 
@@ -436,7 +436,7 @@
                 </RelativeLayout>
 
                 <RelativeLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="match_parent"
                     android:layout_weight="0.35"
                     android:gravity="center|end"

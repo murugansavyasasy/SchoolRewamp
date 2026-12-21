@@ -1,151 +1,169 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- School card on Choose your role (StaffDetailAdapter), redesign: logo tile, staff name and role,
+     then a soft box with the school name, regional name, city and full address. rlaStaffDetails gets the
+     white card background and padding in code; selectionarrow shows when tapping the card opens the
+     school. Ids and view types are unchanged. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/six"
+    android:paddingBottom="@dimen/six">
 
     <RelativeLayout
         android:id="@+id/rlaStaffDetails"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/fifteen"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/fifteen"
-        android:layout_marginBottom="@dimen/ten"
-        android:background="@drawable/bg_blue_gradient"
-        android:padding="@dimen/twenty">
+        android:background="@drawable/sc_card"
+        android:foreground="?attr/selectableItemBackground"
+        android:padding="@dimen/sixteen">
 
+        <!-- Logo tile -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardImage"
-            android:layout_width="@dimen/fifty"
-            android:layout_height="@dimen/fifty"
-            android:layout_centerVertical="true"
-            android:layout_gravity="center"
-            app:cardCornerRadius="@dimen/ten"
-            app:cardElevation="@dimen/five">
+            android:layout_width="@dimen/fifty_two"
+            android:layout_height="@dimen/fifty_two"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="@dimen/sixteen"
+            app:cardElevation="@dimen/zero">
 
-            <ImageView
-                android:id="@+id/imgSchool"
-                android:layout_width="@dimen/fifty"
-                android:layout_height="@dimen/fifty"
-                android:layout_centerVertical="true"
-                android:layout_gravity="center"
-                android:padding="@dimen/two"
-                android:scaleType="fitCenter"
-                android:src="@drawable/splash_icon1" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/sc_logo_tile">
 
+                <ImageView
+                    android:id="@+id/imgSchool"
+                    android:layout_width="@dimen/fourty"
+                    android:layout_height="@dimen/fourty"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/school_sample" />
+            </FrameLayout>
         </androidx.cardview.widget.CardView>
 
+        <ImageView
+            android:id="@+id/selectionarrow"
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/fourteen"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            android:visibility="gone"
+            app:tint="@color/sc_primary_strong" />
 
-        <RelativeLayout
+        <!-- Select / Selected pill (SelectPill.bind in StaffDetailAdapter) -->
+        <TextView
+            android:id="@+id/lblSelectPill"
+            style="@style/SC.Pill.Select"
+            android:layout_width="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/eight"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/lblStaffName"
+            style="@style/SC.Text.Title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_toEndOf="@+id/cardImage">
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginTop="@dimen/four"
+            android:layout_marginEnd="@dimen/eight"
+            android:layout_toStartOf="@id/lblSelectPill"
+            android:layout_toEndOf="@id/cardImage"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="" />
+
+        <RelativeLayout
+            android:id="@+id/relative_layout2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/lblStaffName"
+            android:layout_alignStart="@id/lblStaffName"
+            android:layout_marginTop="@dimen/three">
 
             <TextView
-                android:id="@+id/lblStaffName"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
+                android:id="@+id/lblRole"
+                style="@style/SC.Text"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/six"
+                android:gravity="center_vertical"
                 android:text=""
-                android:textAlignment="viewStart"
-                android:visibility="visible" />
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                app:drawableStartCompat="@drawable/ic_sc_id_badge_small"
+                app:drawableTint="@color/sc_ink_secondary" />
+        </RelativeLayout>
+
+        <!-- School details -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/cardImage"
+            android:layout_marginTop="@dimen/fourteen"
+            android:background="@drawable/sc_info_box"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingTop="@dimen/twele"
+            android:paddingEnd="@dimen/fourteen"
+            android:paddingBottom="@dimen/twele">
 
             <TextView
                 android:id="@+id/lblSchoolName"
-                style="@style/CustomTextStylePoppinsMedium"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lblStaffName"
-                android:layout_marginTop="@dimen/three"
+                android:letterSpacing="0.012"
+                android:lineHeight="@dimen/twenty_sp"
                 android:text=""
-                android:textAlignment="viewStart"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp" />
+                android:textSize="@dimen/fifteen_sp" />
 
             <TextView
                 android:id="@+id/lblSchoolRegionalName"
-                style="@style/CustomTextStylePoppinsMedium"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSchoolName"
-                android:layout_marginEnd="@dimen/ten"
+                android:layout_marginTop="@dimen/two"
+                android:lineHeight="@dimen/twenty_sp"
                 android:text=""
-                android:textAlignment="viewStart"
-                android:textSize="@dimen/thirteen_sp"
-                android:visibility="gone">
-
-            </TextView>
-
-
-            <RelativeLayout
-                android:id="@+id/relative_layout2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSchoolRegionalName"
-                android:layout_marginTop="@dimen/three">
-
-                <TextView
-                    android:id="@+id/lblRole"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAlignment="viewStart"
-                    android:text="" />
-
-                <ImageView
-                    android:id="@+id/selectionarrow"
-                    android:layout_width="@dimen/twenty"
-                    android:layout_height="@dimen/twenty"
-                    android:layout_alignParentEnd="true"
-                    android:src="@drawable/ic_square_back_icon"
-                    android:visibility="visible" />
-
-            </RelativeLayout>
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/lblCity"
-                style="@style/CustomTextStylePoppinsMedium"
+                style="@style/SC.Text.Medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/relative_layout2"
-                android:layout_marginTop="@dimen/three"
+                android:layout_marginTop="@dimen/six"
                 android:text=""
-                android:textAlignment="viewStart"
-                android:visibility="visible" />
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/lblSchoolAddress"
-                style="@style/CustomTextStylePoppinsMedium"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lblCity"
-                android:layout_marginTop="@dimen/three"
+                android:layout_marginTop="@dimen/six"
+                android:drawablePadding="@dimen/six"
+                android:lineHeight="@dimen/eighteen_sp"
                 android:text=""
-                android:textAlignment="viewStart"
-                android:textColor="@color/light_gray"
+                android:textColor="@color/sc_ink_secondary"
                 android:textSize="@dimen/thirteen_sp"
-                android:visibility="visible" />
-
-
-        </RelativeLayout>
-
-
+                app:drawableStartCompat="@drawable/ic_sc_map_pin_small"
+                app:drawableTint="@color/sc_ink_secondary" />
+        </LinearLayout>
     </RelativeLayout>
 
     <CheckBox
         android:id="@+id/terms_checkbox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_centerVertical="true"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/five"
-        android:padding="@dimen/five"
-        android:textColor="@color/black"
-        android:textSize="@dimen/thirteen_sp"
         android:visibility="gone" />
-
 </RelativeLayout>

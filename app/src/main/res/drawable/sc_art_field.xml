@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustrations: masked input field, #F5F7FA, 9dp radius, 1dp #E1E7EF stroke -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/nine" />
+    <solid android:color="@color/sc_field" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_field_stroke" />
+</shape>

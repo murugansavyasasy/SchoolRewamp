@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.QuizExam
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Intent
 import android.graphics.Color
 import android.os.Handler
@@ -234,7 +236,7 @@ class Quiz : BaseActivity<QuizBinding>(), View.OnClickListener {
             viewHolder?.itemView?.let { itemView ->
                 val originalBackground = itemView.background
 
-                itemView.setBackgroundColor(Color.parseColor("#FFE082"))
+                itemView.setBackgroundColor(AppColors.get(R.color.color_ffe082))
 
                 Handler(Looper.getMainLooper()).postDelayed({
                     itemView.background = originalBackground

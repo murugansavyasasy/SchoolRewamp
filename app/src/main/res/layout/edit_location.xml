@@ -37,7 +37,7 @@
 
     <EditText
         android:id="@+id/edtLocationName"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/twenty"
         android:hint="@string/edit_location_enter_location_name"

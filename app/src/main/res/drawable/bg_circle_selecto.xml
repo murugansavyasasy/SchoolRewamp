@@ -1,6 +1,6 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <solid android:color="#3F51B5" />
+    <solid android:color="@color/color_3f51b5" />
 </shape>
 
     <!--<selector xmlns:android="http://schemas.android.com/apk/res/android">-->

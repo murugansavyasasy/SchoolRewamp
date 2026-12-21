@@ -4,13 +4,13 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:background="@color/gray"
-    android:paddingVertical="8dp">
+    android:paddingVertical="@dimen/eight">
 
     <!-- Fixed Column Header -->
     <LinearLayout
-        android:layout_width="150dp"
+        android:layout_width="@dimen/one_fifty"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
+        android:layout_marginStart="@dimen/five"
         android:gravity="center_vertical"
         android:orientation="vertical">
 
@@ -20,31 +20,31 @@
             android:layout_height="wrap_content"
             android:text="Student Name &amp; Gender"
             android:textColor="@color/black"
-            android:textSize="13sp" />
+            android:textSize="@dimen/thirteen_sp" />
 
         <TextView
             style="@style/CustomTextStylePoppinsMedium1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:text="Roll No"
             android:textColor="@color/black"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
         <TextView
             style="@style/CustomTextStylePoppinsMedium1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:text="Admission No"
             android:textColor="@color/black"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
     </LinearLayout>
 
     <!-- Vertical divider after fixed column -->
     <View
-        android:layout_width="1dp"
+        android:layout_width="@dimen/one"
         android:layout_height="match_parent"
         android:background="@color/gray" />
 

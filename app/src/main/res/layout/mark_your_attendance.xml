@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -109,7 +109,7 @@
             android:layout_below="@+id/lnrParent"
             android:layout_marginStart="@dimen/ten"
             android:visibility="gone"
-            android:layout_marginTop="10dp"/>
+            android:layout_marginTop="@dimen/ten"/>
 
         <RelativeLayout
             android:id="@+id/rytStaffSelection"
@@ -333,7 +333,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_below="@+id/imgNotInDistance"
-                            android:padding="20dp"
+                            android:padding="@dimen/twenty"
                             android:text="@string/outside_of_the_location"
                             android:textAlignment="center"
                             android:textColor="@color/white"

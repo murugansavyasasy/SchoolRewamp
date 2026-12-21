@@ -1,5 +1,8 @@
 package com.vs.schoolmessenger.Auth.MobilePasswordSignIn
 
+import com.vs.schoolmessenger.Utils.fitSigninArt
+import com.bumptech.glide.Glide
+import androidx.core.view.WindowCompat
 import android.content.Intent
 import android.graphics.Paint
 import android.text.InputType
@@ -43,6 +46,17 @@ class PassWord : BaseActivity<PassWordNewBinding>(), View.OnClickListener {
 
         binding.lblForgetPassword.paintFlags =
             binding.lblForgetPassword.paintFlags or Paint.UNDERLINE_TEXT_FLAG
+        // Redesign: white header (dark status-bar icons) and the number being signed in, tap = change it
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+        binding.frmSigninArt.fitSigninArt()
+        if (!Constant.isMobileNumber.isNullOrEmpty()) {
+            binding.lblMobilePill.text = Constant.isMobileNumber
+            Glide.with(this).load(Constant.country_details?.flag_url)
+                .placeholder(R.drawable.school_sample).error(R.drawable.school_sample)
+                .into(binding.imgPillFlag)
+            binding.lnrMobilePill.visibility = View.VISIBLE
+            binding.lnrMobilePill.setOnClickListener { onBackPressed() }
+        }
         appViewModel = ViewModelProvider(this)[App::class.java].apply { init() }
 
         authViewModel = ViewModelProvider(this).get(Auth::class.java)

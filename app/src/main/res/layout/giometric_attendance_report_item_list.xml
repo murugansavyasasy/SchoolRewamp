@@ -107,7 +107,7 @@
 
                     <View
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="1dp"
+                        android:layout_width="@dimen/one"
                         android:layout_height="match_parent"
                         android:layout_marginHorizontal="@dimen/five"
                         android:background="@color/red" />
@@ -145,7 +145,7 @@
 
                     <View
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="1dp"
+                        android:layout_width="@dimen/one"
                         android:layout_height="match_parent"
                         android:layout_marginHorizontal="@dimen/five"
                         android:background="@color/green" />
@@ -168,7 +168,7 @@
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="0.5dp"
+            android:layout_height="@dimen/point_five"
             android:layout_marginHorizontal="@dimen/fifteen"
             android:background="@color/grey" />
 
@@ -217,7 +217,7 @@
 
                 <TextView
                     style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="63dp"
+                    android:layout_width="@dimen/sixty_three"
                     android:layout_height="wrap_content"
                     android:text="@string/check_out"
                     android:textColor="@color/mild_grey_dark"

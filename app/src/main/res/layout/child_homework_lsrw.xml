@@ -164,7 +164,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/rcSeekBarAndTitle"
                     android:layout_marginStart="@dimen/five"
-                    android:layout_marginTop="0dp"
+                    android:layout_marginTop="@dimen/zero"
                     android:layout_marginEnd="@dimen/five"
                     android:layout_marginBottom="@dimen/ten" />
 
@@ -196,8 +196,8 @@
                         android:textSize="@dimen/twele_sp" />
 
                     <View
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/zero"
                         android:layout_weight="1" />
 
                     <TextView

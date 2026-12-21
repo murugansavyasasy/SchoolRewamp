@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustrations: white fade over the dot grid, imitating the CSS mask
+     radial-gradient(ellipse 60% 55% at 50% 45%, #000 30%, transparent 100%).
+     Viewport 55x60 is stretched non-uniformly to the view, so the circle r=33 becomes an
+     ellipse with rx = 60% of width and ry = 55% of height. Transparent to 30%, white at 100%. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="55dp"
+    android:height="60dp"
+    android:viewportWidth="55"
+    android:viewportHeight="60">
+    <path android:pathData="M0,0h55v60h-55z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="27.5"
+                android:centerY="27"
+                android:gradientRadius="33"
+                android:type="radial">
+                <item android:color="@color/color_00ffffff" android:offset="0" />
+                <item android:color="@color/color_00ffffff" android:offset="0.3" />
+                <item android:color="@color/splash_start" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

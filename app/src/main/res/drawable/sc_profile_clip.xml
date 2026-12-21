@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profile ID card clip: pale pill with a white slot -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><corners android:radius="@dimen/nine" /><solid android:color="@color/color_e7eef8" />
+        <stroke android:width="@dimen/one_point_five" android:color="@color/color_c9d8ef" /></shape></item>
+    <item android:width="@dimen/twenty_two" android:height="@dimen/five" android:gravity="center">
+        <shape><corners android:radius="@dimen/three" /><solid android:color="@color/white" /></shape></item>
+</layer-list>

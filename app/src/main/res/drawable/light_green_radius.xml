@@ -4,8 +4,8 @@
     <solid android:color="@color/light_green4" />
 
     <size
-        android:width="40dp"
-        android:height="10dp" />
+        android:width="@dimen/fourty"
+        android:height="@dimen/ten" />
 
-    <corners android:radius="10dp" />
+    <corners android:radius="@dimen/ten" />
 </shape>

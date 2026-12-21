@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Rate us category chip, redesign: reusable toggle chip (SC.Chip.Toggle). Id and view type unchanged. -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/txtCategory"
+    style="@style/SC.Chip.Toggle"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_margin="6dp"
-    android:background="@drawable/bg_category_chip"
-    android:gravity="center"
-    android:paddingStart="14dp"
-    android:paddingTop="8dp"
-    android:paddingEnd="14dp"
-    android:paddingBottom="8dp"
-    android:text=""
-    android:textColor="@color/black"
-    android:textSize="14sp" />
+    android:layout_marginEnd="@dimen/eight"
+    android:layout_marginBottom="@dimen/eight"
+    android:text="" />

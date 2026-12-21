@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard soft icon square (Academics / More) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"><shape><corners android:radius="@dimen/seventeen" /><solid android:color="@color/sc_primary_soft_pressed" /></shape></item>
+    <item><shape><corners android:radius="@dimen/seventeen" /><solid android:color="@color/sc_primary_soft" /></shape></item>
+</selector>

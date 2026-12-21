@@ -6,5 +6,5 @@
         android:startColor="@color/PrimaryColor" />
 
     <!-- Add this block for rounded corners -->
-    <corners android:radius="8dp" />
+    <corners android:radius="@dimen/eight" />
 </shape>

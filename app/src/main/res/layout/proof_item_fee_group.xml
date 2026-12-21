@@ -7,10 +7,10 @@
   >
 
 <LinearLayout
-    android:paddingStart="24dp"
-    android:paddingTop="14dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="6dp"
+    android:paddingStart="@dimen/twenty_four"
+    android:paddingTop="@dimen/fourteen"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/six"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
@@ -23,23 +23,23 @@
         <TextView
             android:textAlignment="viewStart"
             android:id="@+id/group_label"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:gravity="start"
             android:layout_height="wrap_content"
             android:layout_weight="0.65"
             android:textColor="@color/black"
-            android:textSize="15sp"
+            android:textSize="@dimen/fifteen_sp"
             android:textStyle="bold"
             tools:text="Arrear fees" />
 
         <TextView
             android:id="@+id/group_amount"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textColor="@color/black"
             android:textAlignment="viewEnd"
             android:gravity="end"
-            android:textSize="15sp"
+            android:textSize="@dimen/fifteen_sp"
             android:layout_weight="0.35"
             android:textStyle="bold"
             tools:text="₹2,000.00" />
@@ -52,12 +52,12 @@
         android:id="@+id/breakdown_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="@dimen/six"
         android:orientation="horizontal"
         android:weightSum="3">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -69,20 +69,20 @@
                 android:textAllCaps="true"
                 android:textAlignment="viewStart"
                 android:textColor="@color/light_gray_44"
-                android:textSize="10sp" />
+                android:textSize="@dimen/ten_sp" />
 
             <TextView
                 android:id="@+id/fee_amount_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
-                android:textSize="13sp"
+                android:textSize="@dimen/thirteen_sp"
                 android:textAlignment="viewStart"
                 tools:text="₹2,000.00" />
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -94,20 +94,20 @@
                 android:textAllCaps="true"
                 android:textAlignment="viewStart"
                 android:textColor="@color/light_gray_44"
-                android:textSize="10sp" />
+                android:textSize="@dimen/ten_sp" />
 
             <TextView
                 android:id="@+id/discount_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
-                android:textSize="13sp"
+                android:textSize="@dimen/thirteen_sp"
                 android:textAlignment="viewStart"
                 tools:text="₹0.00" />
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -119,14 +119,14 @@
                 android:textAllCaps="true"
                 android:textAlignment="viewStart"
                 android:textColor="@color/light_gray_44"
-                android:textSize="10sp" />
+                android:textSize="@dimen/ten_sp" />
 
             <TextView
                 android:id="@+id/paid_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
-                android:textSize="13sp"
+                android:textSize="@dimen/thirteen_sp"
                 android:textAlignment="viewStart"
                 tools:text="₹0.00" />
         </LinearLayout>
@@ -140,6 +140,6 @@
         android:layout_marginTop="@dimen/five"
         android:visibility="gone"
         android:background="@color/light_gray_44"
-        android:layout_height="0.3dp">
+        android:layout_height="@dimen/zero_point_three">
     </View>
 </LinearLayout>

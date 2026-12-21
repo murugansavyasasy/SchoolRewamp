@@ -1,84 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Student row (SpecificStudentAdapter), redesign: initial avatar (colour set in code), name, admission
+     number and a checkbox. Ids and view types are unchanged. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardBackgroundColor="@android:color/white">
+    android:paddingTop="@dimen/four"
+    android:paddingBottom="@dimen/four">
 
     <LinearLayout
         android:id="@+id/lytName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/sc_msg_row"
         android:gravity="center_vertical"
+        android:minHeight="@dimen/sixty_four"
         android:orientation="horizontal"
-        android:padding="@dimen/ten">
+        android:paddingStart="@dimen/fourteen"
+        android:paddingTop="@dimen/ten"
+        android:paddingEnd="@dimen/ten"
+        android:paddingBottom="@dimen/ten">
 
-        <!-- Circular Initial Avatar -->
         <RelativeLayout
             android:id="@+id/fytFirstLetter"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
-            android:layout_marginEnd="@dimen/ten"
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
             android:gravity="center">
 
             <TextView
                 android:id="@+id/lblFirstLetter"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="S" />
+                android:text=""
+                android:textSize="@dimen/sixteen_sp" />
         </RelativeLayout>
 
-        <!-- Name and Details Section -->
         <LinearLayout
             android:id="@+id/lnrDetails"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/lblName"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="sathish             " />
+                android:text=""
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/sixteen_sp" />
 
             <TextView
                 android:id="@+id/lblRegNo"
-                style="@style/CustomTextStylePoppinsMedium"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Ajith"
-                android:textColor="@color/light_gray" />
-
+                android:text=""
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
         </LinearLayout>
-
-        <!-- Down Arrow Animation -->
-        <ImageView
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/fourty"
-            android:layout_marginEnd="@dimen/thirty"
-            android:padding="@dimen/five"
-            android:src="@drawable/ic_down_round"
-            android:visibility="gone" />
 
         <CheckBox
             android:id="@+id/cbSelect"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:button="@drawable/sc_checkbox"
+            android:gravity="center"
+            app:buttonTint="@null" />
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/point_five"
-        android:layout_below="@+id/lytName"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/five"
-        android:layout_marginEnd="@dimen/ten"
-        android:background="@color/grey_mild">
-
-    </View>
-</RelativeLayout>
+</FrameLayout>

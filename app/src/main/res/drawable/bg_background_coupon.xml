@@ -3,18 +3,18 @@
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/light_yellow_color" />
-            <corners android:radius="20dp" />
+            <corners android:radius="@dimen/twenty" />
         </shape>
     </item>
 
     <item
-        android:bottom="2dp"
-        android:left="0dp"
-        android:right="2dp"
-        android:top="0dp">
+        android:bottom="@dimen/two"
+        android:left="@dimen/zero"
+        android:right="@dimen/two"
+        android:top="@dimen/zero">
         <shape android:shape="rectangle">
             <solid android:color="@color/light_yellow_color" />
-            <corners android:radius="20dp" />
+            <corners android:radius="@dimen/twenty" />
         </shape>
     </item>
 

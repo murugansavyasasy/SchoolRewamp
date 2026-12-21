@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign text field: soft grey with 1dp stroke; focused (also when a child has focus, via
+     addStatesFromChildren) = white with a 1.5dp brand stroke -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="@dimen/fourteen" />
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/PrimaryColor" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="@dimen/fourteen" />
+            <solid android:color="@color/sc_field" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_field_stroke" />
+        </shape>
+    </item>
+</selector>

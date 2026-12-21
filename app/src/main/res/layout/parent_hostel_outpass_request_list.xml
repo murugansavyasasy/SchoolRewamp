@@ -7,8 +7,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,7 +24,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -39,7 +39,7 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/rytSearch"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/thirty_five"
                 android:background="@drawable/rect_grey"
                 android:visibility="gone"
@@ -61,8 +61,8 @@
 
                 <EditText
                     android:id="@+id/txtSearch"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="@dimen/zero"
                     android:layout_toEndOf="@id/imgSearch"
                     android:background="@android:color/transparent"
                     android:hint="@string/lblSearch"
@@ -81,7 +81,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcHostelOutpassRequest"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ten"
                 android:nestedScrollingEnabled="false"
@@ -108,7 +108,7 @@
             <TextView
                 android:id="@+id/lblErrorMessage"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/twenty"
                 android:gravity="center"

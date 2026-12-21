@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sticky footer: white with a 1dp line on top -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/sc_tile_stroke" /></shape></item>
+    <item android:top="@dimen/one"><shape><solid android:color="@color/white" /></shape></item>
+</layer-list>

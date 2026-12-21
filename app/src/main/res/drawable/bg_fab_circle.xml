@@ -7,7 +7,7 @@
 
     <!-- Optional: gives it a subtle border. Remove the <stroke> block if you don't want it. -->
     <stroke
-        android:width="0dp"
+        android:width="@dimen/zero"
         android:color="@android:color/transparent" />
 
 </shape>

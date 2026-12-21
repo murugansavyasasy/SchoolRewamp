@@ -7,9 +7,9 @@
 
     <!-- border -->
     <stroke
-        android:width="2dp"
+        android:width="@dimen/two"
         android:color="@color/PrimaryColor" />
 
     <!-- rounded corners -->
-    <corners android:radius="10dp" />
+    <corners android:radius="@dimen/ten" />
 </shape>

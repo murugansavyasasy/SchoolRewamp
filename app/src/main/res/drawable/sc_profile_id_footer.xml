@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><corners android:bottomLeftRadius="@dimen/twenty" android:bottomRightRadius="@dimen/twenty" /><solid android:color="@color/sc_art_footer_stroke" /></shape></item>
+    <item android:top="@dimen/one"><shape><corners android:bottomLeftRadius="@dimen/twenty" android:bottomRightRadius="@dimen/twenty" /><solid android:color="@color/exam_stat_card_bg" /></shape></item>
+</layer-list>

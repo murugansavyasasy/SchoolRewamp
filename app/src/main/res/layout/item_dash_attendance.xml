@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard attendance card: banner (attendance marking: name, description, Mark now, illustration)
+     with the absenteeism report row under it; either part hides when the school has no such menu -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/five"
+    android:paddingEnd="@dimen/five">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/sc_tile_stroke"
+        app:cardCornerRadius="@dimen/twenty"
+        app:cardElevation="@dimen/zero"
+        app:contentPadding="@dimen/one">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="@dimen/nineteen"
+            app:cardElevation="@dimen/zero">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Banner -->
+                <RelativeLayout
+                    android:id="@+id/rlaBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sc_dash_attendance_banner"
+                    android:minHeight="@dimen/one_seventy_two"
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingTop="@dimen/sixteen"
+                    android:paddingEnd="@dimen/sixteen"
+                    android:paddingBottom="@dimen/sixteen">
+
+                    <ImageView
+                        android:layout_width="@dimen/one_twenty"
+                        android:layout_height="@dimen/hundred_fourteen"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="@dimen/minus_ten"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/sc_attendance_art" />
+
+                    <LinearLayout
+                        android:layout_width="@dimen/one_ninety_six"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/lblBannerTitle"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/twenty_three_sp"
+                            android:textSize="@dimen/eighteen_sp" />
+
+                        <TextView
+                            android:id="@+id/lblBannerDescription"
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/four"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/fourteen_sp" />
+
+                        <TextView
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/thirty_six"
+                            android:layout_marginTop="@dimen/twele"
+                            android:background="@drawable/sc_dash_cta"
+                            android:duplicateParentState="true"
+                            android:gravity="center"
+                            android:paddingStart="@dimen/sixteen"
+                            android:paddingEnd="@dimen/sixteen"
+                            android:text="@string/sc_mark_now"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/fourteen_sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/imgBannerReadCount"
+                        android:layout_width="@dimen/ten"
+                        android:layout_height="@dimen/ten"
+                        android:layout_alignParentEnd="true"
+                        android:background="@drawable/bg_red_circle"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <!-- Absenteeism report row -->
+                <LinearLayout
+                    android:id="@+id/lnrRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sc_dash_row_press"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/sixty_eight"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/fourteen"
+                    android:paddingTop="@dimen/ten"
+                    android:paddingEnd="@dimen/twele"
+                    android:paddingBottom="@dimen/ten">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/fourty"
+                        android:layout_height="@dimen/fourty"
+                        android:background="@drawable/sc_dash_icon_soft">
+
+                        <ImageView
+                            android:id="@+id/imgRowIcon"
+                            android:layout_width="@dimen/twenty_four"
+                            android:layout_height="@dimen/twenty_four"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/twele"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/lblRowTitle"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:textSize="@dimen/fifteen_sp" />
+
+                        <TextView
+                            android:id="@+id/lblRowDescription"
+                            style="@style/SC.Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/imgRowReadCount"
+                        android:layout_width="@dimen/ten"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginStart="@dimen/eight"
+                        android:background="@drawable/bg_red_circle"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
+                        android:layout_marginStart="@dimen/twele"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_caret_right_bold"
+                        app:tint="@color/sc_primary_strong" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </androidx.cardview.widget.CardView>
+</FrameLayout>

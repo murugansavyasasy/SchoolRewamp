@@ -8,7 +8,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/consMenuHeaderDetails"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_top_curve"
         android:paddingVertical="@dimen/twenty"
@@ -40,7 +40,7 @@
         <TextView
             android:id="@+id/lblFeeManagement"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
             android:layout_marginEnd="@dimen/five"
@@ -74,7 +74,7 @@
         <TextView
             android:id="@+id/lblFeeTracking"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:text="@string/hostel_fee_tracking"
@@ -90,8 +90,8 @@
 
     <androidx.core.widget.NestedScrollView
         android:id="@id/nestedScroll"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -105,7 +105,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/consPending"
                 android:layout_marginTop="@dimen/ten"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/five"
                 android:background="@drawable/bg_rect_priamry_colur_radius"
@@ -120,7 +120,7 @@
 
                 <TextView
                     android:id="@+id/imgPending"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/clock_icon_2"
                     android:drawablePadding="@dimen/five"
@@ -135,7 +135,7 @@
                 <TextView
                     android:id="@+id/lblPendingAmount"
                     style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
                     android:text="400000"
@@ -149,7 +149,7 @@
                 <TextView
                     android:id="@+id/lblPendingStudents"
                     style="@style/CustomTextStylePoppinsRegular"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
                     android:text="3 studnets"
@@ -165,7 +165,7 @@
                 android:id="@+id/consCompleted"
                 android:layout_marginTop="@dimen/ten"
                 android:layout_marginEnd="@dimen/ten"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/five"
                 android:background="@drawable/bg_rect_priamry_colur_radius"
@@ -179,7 +179,7 @@
 
                 <TextView
                     android:id="@+id/imgCompleted"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/tick_circle_icon"
                     android:drawablePadding="@dimen/five"
@@ -206,7 +206,7 @@
                 <TextView
                     android:id="@+id/lblCompletedStudent"
                     style="@style/CustomTextStylePoppinsRegular"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
                     android:text="4 student"
@@ -232,7 +232,7 @@
             <TextView
                 android:background="@color/white"
                 android:id="@+id/lblPendingTab"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ten"
                 android:gravity="center"
@@ -248,7 +248,7 @@
             <TextView
                 android:background="@color/white"
                 android:id="@+id/lblCompletedTab"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ten"
                 android:gravity="center"
@@ -272,7 +272,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcFeePayment"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/fifteen"
                 android:layout_marginTop="@dimen/ten"
@@ -300,7 +300,7 @@
             <TextView
                 android:id="@+id/lblErrorMessage"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/twenty"
                 android:gravity="center"

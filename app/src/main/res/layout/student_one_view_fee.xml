@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,8 +25,8 @@
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/svContent"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:clipToPadding="false"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -39,44 +39,44 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="16dp"
-            android:paddingBottom="34dp">
+            android:paddingTop="@dimen/sixteen"
+            android:paddingBottom="@dimen/thirty_four">
 
             <!-- Segmented toggle: Fee details | Payments -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/sixteen"
                 android:background="@drawable/bg_one_view_segment"
                 android:orientation="horizontal"
-                android:padding="4dp">
+                android:padding="@dimen/four">
 
                 <TextView
                     android:id="@+id/tabFeeDetails"
                     style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_marginEnd="2dp"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="@dimen/fourty_four"
+                    android:layout_marginEnd="@dimen/two"
                     android:layout_weight="1"
                     android:background="@drawable/bg_one_view_segment_selected"
-                    android:elevation="1dp"
+                    android:elevation="@dimen/one"
                     android:gravity="center"
                     android:text="@string/one_view_fee_tab_details"
                     android:textColor="@color/one_view_text"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
 
                 <TextView
                     android:id="@+id/tabPayments"
                     style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="2dp"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="@dimen/fourty_four"
+                    android:layout_marginStart="@dimen/two"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/one_view_fee_tab_payments"
                     android:textColor="@color/one_view_text_secondary"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
             </LinearLayout>
 
             <!-- ======================= FEE DETAILS (design: summary B timeline) ======================= -->
@@ -92,12 +92,12 @@
                     android:id="@+id/cardFeeTotals"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:background="@drawable/bg_one_view_card"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/twenty">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -105,7 +105,7 @@
                         android:orientation="horizontal">
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical">
@@ -118,20 +118,20 @@
                                 android:text="@string/one_view_fee_total"
                                 android:textAllCaps="true"
                                 android:textColor="@color/one_view_text_muted"
-                                android:textSize="11sp" />
+                                android:textSize="@dimen/eleven_sp" />
 
                             <TextView
                                 android:id="@+id/lblFeeTotal"
                                 style="@style/CustomTextStylePoppinsBold"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="6dp"
+                                android:layout_marginTop="@dimen/six"
                                 android:maxLines="1"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/one_view_text"
-                                android:textSize="30sp"
-                                app:autoSizeMaxTextSize="30sp"
-                                app:autoSizeMinTextSize="18sp"
+                                android:textSize="@dimen/thirty_sp"
+                                app:autoSizeMaxTextSize="@dimen/thirty_sp"
+                                app:autoSizeMinTextSize="@dimen/eighteen_sp"
                                 app:autoSizeTextType="uniform"
                                 tools:text="₹42,000.00" />
 
@@ -140,11 +140,11 @@
                                 style="@style/CustomTextStylePoppinsBold"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="6dp"
-                                android:drawablePadding="6dp"
+                                android:layout_marginTop="@dimen/six"
+                                android:drawablePadding="@dimen/six"
                                 android:gravity="center_vertical"
                                 android:textColor="@color/one_view_pending_text"
-                                android:textSize="13sp"
+                                android:textSize="@dimen/thirteen_sp"
                                 android:visibility="gone"
                                 app:drawableStartCompat="@drawable/ic_one_view_clock"
                                 app:drawableTint="@color/one_view_pending_text"
@@ -156,12 +156,12 @@
                                 style="@style/CustomTextStylePoppinsBold"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="6dp"
-                                android:drawablePadding="6dp"
+                                android:layout_marginTop="@dimen/six"
+                                android:drawablePadding="@dimen/six"
                                 android:gravity="center_vertical"
                                 android:text="@string/one_view_fee_fully_paid"
                                 android:textColor="@color/one_view_approved_text"
-                                android:textSize="13sp"
+                                android:textSize="@dimen/thirteen_sp"
                                 android:visibility="gone"
                                 app:drawableStartCompat="@drawable/ic_one_view_check_small"
                                 app:drawableTint="@color/one_view_approved_text" />
@@ -172,15 +172,15 @@
                             style="@style/CustomTextStylePoppinsBold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginStart="@dimen/twele"
+                            android:layout_marginTop="@dimen/two"
                             android:background="@drawable/bg_one_view_grade_pill"
-                            android:paddingStart="10dp"
-                            android:paddingTop="5dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="5dp"
+                            android:paddingStart="@dimen/ten"
+                            android:paddingTop="@dimen/five"
+                            android:paddingEnd="@dimen/ten"
+                            android:paddingBottom="@dimen/five"
                             android:textColor="@color/one_view_blue_dark"
-                            android:textSize="13sp"
+                            android:textSize="@dimen/thirteen_sp"
                             tools:text="71.43% paid" />
                     </LinearLayout>
 
@@ -189,7 +189,7 @@
                         android:id="@+id/lytCollected"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
+                        android:layout_marginTop="@dimen/eighteen"
                         android:orientation="vertical">
 
                         <TextView
@@ -199,13 +199,13 @@
                             android:text="@string/one_view_fee_collected"
                             android:textAlignment="viewStart"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="12sp" />
+                            android:textSize="@dimen/twele_sp" />
 
                         <com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Chart.OneViewCollectedChartView
                             android:id="@+id/chartCollected"
                             android:layout_width="match_parent"
-                            android:layout_height="166dp"
-                            android:layout_marginTop="8dp"
+                            android:layout_height="@dimen/one_sixty_six"
+                            android:layout_marginTop="@dimen/eight"
                             android:layoutDirection="ltr" />
 
                         <TextView
@@ -213,10 +213,10 @@
                             style="@style/CustomTextStylePoppinsRegular"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="@dimen/eight"
                             android:textAlignment="viewStart"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="12sp"
+                            android:textSize="@dimen/twele_sp"
                             tools:text="4 payments · latest ₹6,000 on 15 Oct 2026" />
                     </LinearLayout>
 
@@ -224,32 +224,32 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
+                        android:layout_marginTop="@dimen/eighteen"
                         android:baselineAligned="false"
                         android:orientation="horizontal">
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:background="@drawable/bg_one_view_stat_tile"
                             android:gravity="center_vertical"
-                            android:minHeight="60dp"
+                            android:minHeight="@dimen/sixty"
                             android:orientation="vertical"
-                            android:paddingStart="12dp"
-                            android:paddingTop="10dp"
-                            android:paddingEnd="12dp"
-                            android:paddingBottom="10dp">
+                            android:paddingStart="@dimen/twele"
+                            android:paddingTop="@dimen/ten"
+                            android:paddingEnd="@dimen/twele"
+                            android:paddingBottom="@dimen/ten">
 
                             <TextView
                                 style="@style/CustomTextStylePoppinsMedium"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawablePadding="6dp"
+                                android:drawablePadding="@dimen/six"
                                 android:gravity="center_vertical"
                                 android:text="@string/one_view_paid"
                                 android:textColor="@color/one_view_text_secondary"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/twele_sp"
                                 app:drawableStartCompat="@drawable/bg_one_view_dot_blue" />
 
                             <TextView
@@ -257,40 +257,40 @@
                                 style="@style/CustomTextStylePoppinsBold"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/four"
                                 android:maxLines="1"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/one_view_text"
-                                android:textSize="14sp"
-                                app:autoSizeMaxTextSize="14sp"
-                                app:autoSizeMinTextSize="9sp"
+                                android:textSize="@dimen/fourteen_sp"
+                                app:autoSizeMaxTextSize="@dimen/fourteen_sp"
+                                app:autoSizeMinTextSize="@dimen/nine_sp"
                                 app:autoSizeTextType="uniform"
                                 tools:text="₹30,000.00" />
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="@dimen/eight"
                             android:layout_weight="1"
                             android:background="@drawable/bg_one_view_stat_tile"
                             android:gravity="center_vertical"
-                            android:minHeight="60dp"
+                            android:minHeight="@dimen/sixty"
                             android:orientation="vertical"
-                            android:paddingStart="12dp"
-                            android:paddingTop="10dp"
-                            android:paddingEnd="12dp"
-                            android:paddingBottom="10dp">
+                            android:paddingStart="@dimen/twele"
+                            android:paddingTop="@dimen/ten"
+                            android:paddingEnd="@dimen/twele"
+                            android:paddingBottom="@dimen/ten">
 
                             <TextView
                                 style="@style/CustomTextStylePoppinsMedium"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawablePadding="6dp"
+                                android:drawablePadding="@dimen/six"
                                 android:gravity="center_vertical"
                                 android:text="@string/one_view_pending"
                                 android:textColor="@color/one_view_text_secondary"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/twele_sp"
                                 app:drawableStartCompat="@drawable/bg_one_view_dot_orange" />
 
                             <TextView
@@ -298,40 +298,40 @@
                                 style="@style/CustomTextStylePoppinsBold"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/four"
                                 android:maxLines="1"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/one_view_text"
-                                android:textSize="14sp"
-                                app:autoSizeMaxTextSize="14sp"
-                                app:autoSizeMinTextSize="9sp"
+                                android:textSize="@dimen/fourteen_sp"
+                                app:autoSizeMaxTextSize="@dimen/fourteen_sp"
+                                app:autoSizeMinTextSize="@dimen/nine_sp"
                                 app:autoSizeTextType="uniform"
                                 tools:text="₹10,500.00" />
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="@dimen/eight"
                             android:layout_weight="1"
                             android:background="@drawable/bg_one_view_stat_tile"
                             android:gravity="center_vertical"
-                            android:minHeight="60dp"
+                            android:minHeight="@dimen/sixty"
                             android:orientation="vertical"
-                            android:paddingStart="12dp"
-                            android:paddingTop="10dp"
-                            android:paddingEnd="12dp"
-                            android:paddingBottom="10dp">
+                            android:paddingStart="@dimen/twele"
+                            android:paddingTop="@dimen/ten"
+                            android:paddingEnd="@dimen/twele"
+                            android:paddingBottom="@dimen/ten">
 
                             <TextView
                                 style="@style/CustomTextStylePoppinsMedium"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:drawablePadding="6dp"
+                                android:drawablePadding="@dimen/six"
                                 android:gravity="center_vertical"
                                 android:text="@string/one_view_discount"
                                 android:textColor="@color/one_view_text_secondary"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/twele_sp"
                                 app:drawableStartCompat="@drawable/bg_one_view_dot_green" />
 
                             <TextView
@@ -339,13 +339,13 @@
                                 style="@style/CustomTextStylePoppinsBold"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/four"
                                 android:maxLines="1"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/one_view_text"
-                                android:textSize="14sp"
-                                app:autoSizeMaxTextSize="14sp"
-                                app:autoSizeMinTextSize="9sp"
+                                android:textSize="@dimen/fourteen_sp"
+                                app:autoSizeMaxTextSize="@dimen/fourteen_sp"
+                                app:autoSizeMinTextSize="@dimen/nine_sp"
                                 app:autoSizeTextType="uniform"
                                 tools:text="₹1,500.00" />
                         </LinearLayout>
@@ -357,23 +357,23 @@
                     android:id="@+id/lytBreakdownHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="24dp"
-                    android:layout_marginEnd="16dp"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/twenty_four"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:layout_marginBottom="@dimen/twele"
                     android:baselineAligned="true"
                     android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/lblBreakdownHeader"
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/one_view_fee_breakdown"
                         android:textAlignment="viewStart"
                         android:textColor="@color/one_view_text"
-                        android:textSize="18sp" />
+                        android:textSize="@dimen/eighteen_sp" />
 
                     <TextView
                         android:id="@+id/lblFeePosition"
@@ -381,7 +381,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/one_view_text_muted"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/thirteen_sp"
                         tools:text="1 of 3" />
                 </LinearLayout>
 
@@ -391,8 +391,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:clipToPadding="false"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp">
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingEnd="@dimen/sixteen">
 
                     <LinearLayout
                         android:id="@+id/lytFeeCards"
@@ -405,8 +405,8 @@
                 <LinearLayout
                     android:id="@+id/lytFeeDots"
                     android:layout_width="match_parent"
-                    android:layout_height="6dp"
-                    android:layout_marginTop="12dp"
+                    android:layout_height="@dimen/six"
+                    android:layout_marginTop="@dimen/twele"
                     android:gravity="center"
                     android:orientation="horizontal"
                     android:visibility="gone" />
@@ -417,25 +417,25 @@
                     layout="@layout/layout_one_view_empty_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:visibility="gone" />
 
                 <!-- Discounts (old design): "DISCOUNTS" label + "2 · ₹1,500.00" -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginEnd="16dp"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/twenty"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:layout_marginBottom="@dimen/ten"
                     android:baselineAligned="true"
                     android:orientation="horizontal">
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:letterSpacing="0.08"
@@ -443,7 +443,7 @@
                         android:textAlignment="viewStart"
                         android:textAllCaps="true"
                         android:textColor="@color/one_view_text_muted"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <TextView
                         android:id="@+id/lblDiscountCount"
@@ -451,7 +451,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/one_view_text_muted"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/thirteen_sp"
                         tools:text="2" />
                 </LinearLayout>
 
@@ -459,14 +459,14 @@
                     android:id="@+id/lytDiscountsCard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:background="@drawable/bg_one_view_card"
                     android:orientation="vertical"
-                    android:paddingStart="16dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="4dp">
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingTop="@dimen/four"
+                    android:paddingEnd="@dimen/sixteen"
+                    android:paddingBottom="@dimen/four">
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rcyDiscounts"
@@ -484,8 +484,8 @@
                     layout="@layout/layout_one_view_empty_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -502,22 +502,22 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:background="@drawable/bg_one_view_stat_card"
                         android:orientation="vertical"
-                        android:paddingStart="16dp"
-                        android:paddingTop="14dp"
-                        android:paddingEnd="16dp"
-                        android:paddingBottom="14dp">
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingTop="@dimen/fourteen"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:paddingBottom="@dimen/fourteen">
 
                         <TextView
                             style="@style/CustomTextStylePoppinsRegular"
@@ -525,31 +525,31 @@
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_fee_receipts"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblReceiptCount"
                             style="@style/CustomTextStylePoppinsBold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/four"
                             android:textColor="@color/one_view_text"
-                            android:textSize="22sp"
+                            android:textSize="@dimen/twenty_two_sp"
                             tools:text="3" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:id="@+id/cardReceived"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="match_parent"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="@dimen/twele"
                         android:layout_weight="1"
                         android:background="@drawable/bg_one_view_stat_card"
                         android:orientation="vertical"
-                        android:paddingStart="16dp"
-                        android:paddingTop="14dp"
-                        android:paddingEnd="16dp"
-                        android:paddingBottom="14dp"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingTop="@dimen/fourteen"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:paddingBottom="@dimen/fourteen"
                         android:visibility="gone"
                         tools:visibility="visible">
 
@@ -559,18 +559,18 @@
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_fee_received"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="13sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblReceivedAmount"
                             style="@style/CustomTextStylePoppinsBold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/four"
                             android:ellipsize="end"
                             android:maxLines="1"
                             android:textColor="@color/one_view_text"
-                            android:textSize="22sp"
+                            android:textSize="@dimen/twenty_two_sp"
                             tools:text="₹7,500.00" />
                     </LinearLayout>
                 </LinearLayout>
@@ -579,11 +579,11 @@
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/sixteen"
                     android:clipToPadding="false"
                     android:overScrollMode="never"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingEnd="@dimen/sixteen"
                     android:scrollbars="none">
 
                     <LinearLayout
@@ -595,56 +595,56 @@
                             android:id="@+id/chipCategoryAll"
                             style="@style/CustomTextStylePoppinsBold"
                             android:layout_width="wrap_content"
-                            android:layout_height="44dp"
-                            android:layout_marginEnd="8dp"
+                            android:layout_height="@dimen/fourty_four"
+                            android:layout_marginEnd="@dimen/eight"
                             android:background="@drawable/bg_one_view_term_chip_selected"
                             android:gravity="center"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp"
+                            android:paddingStart="@dimen/sixteen"
+                            android:paddingEnd="@dimen/sixteen"
                             android:text="@string/one_view_wb_all"
                             android:textColor="@color/white"
-                            android:textSize="14sp" />
+                            android:textSize="@dimen/fourteen_sp" />
 
                         <TextView
                             android:id="@+id/chipCategorySchool"
                             style="@style/CustomTextStylePoppinsBold"
                             android:layout_width="wrap_content"
-                            android:layout_height="44dp"
-                            android:layout_marginEnd="8dp"
+                            android:layout_height="@dimen/fourty_four"
+                            android:layout_marginEnd="@dimen/eight"
                             android:background="@drawable/bg_one_view_term_chip"
                             android:gravity="center"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp"
+                            android:paddingStart="@dimen/sixteen"
+                            android:paddingEnd="@dimen/sixteen"
                             android:text="@string/one_view_fee_school"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="14sp" />
+                            android:textSize="@dimen/fourteen_sp" />
 
                         <TextView
                             android:id="@+id/chipCategoryTransport"
                             style="@style/CustomTextStylePoppinsBold"
                             android:layout_width="wrap_content"
-                            android:layout_height="44dp"
-                            android:layout_marginEnd="8dp"
+                            android:layout_height="@dimen/fourty_four"
+                            android:layout_marginEnd="@dimen/eight"
                             android:background="@drawable/bg_one_view_term_chip"
                             android:gravity="center"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp"
+                            android:paddingStart="@dimen/sixteen"
+                            android:paddingEnd="@dimen/sixteen"
                             android:text="@string/one_view_transport"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="14sp" />
+                            android:textSize="@dimen/fourteen_sp" />
 
                         <TextView
                             android:id="@+id/chipCategoryHostel"
                             style="@style/CustomTextStylePoppinsBold"
                             android:layout_width="wrap_content"
-                            android:layout_height="44dp"
+                            android:layout_height="@dimen/fourty_four"
                             android:background="@drawable/bg_one_view_term_chip"
                             android:gravity="center"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp"
+                            android:paddingStart="@dimen/sixteen"
+                            android:paddingEnd="@dimen/sixteen"
                             android:text="@string/one_view_hostel"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="14sp" />
+                            android:textSize="@dimen/fourteen_sp" />
                     </LinearLayout>
                 </HorizontalScrollView>
 
@@ -653,15 +653,15 @@
                     android:id="@+id/lytReceiptsCard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:background="@drawable/bg_one_view_card"
                     android:orientation="vertical"
-                    android:paddingStart="16dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="8dp"
-                    android:paddingBottom="4dp">
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingTop="@dimen/four"
+                    android:paddingEnd="@dimen/eight"
+                    android:paddingBottom="@dimen/four">
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rcyReceipts"
@@ -679,25 +679,25 @@
                     layout="@layout/layout_one_view_empty_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:visibility="gone" />
 
                 <!-- Online payments -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginEnd="16dp"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/twenty"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:layout_marginBottom="@dimen/ten"
                     android:baselineAligned="true"
                     android:orientation="horizontal">
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:textAlignment="viewStart"
                         android:layout_weight="1"
@@ -705,7 +705,7 @@
                         android:text="@string/one_view_fee_online_payments"
                         android:textAllCaps="true"
                         android:textColor="@color/one_view_text_muted"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <TextView
                         android:id="@+id/lblOnlineCount"
@@ -713,7 +713,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/one_view_text_muted"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/thirteen_sp"
                         tools:text="1 payment" />
                 </LinearLayout>
 
@@ -721,8 +721,8 @@
                     android:id="@+id/rcyOnlinePayments"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:nestedScrollingEnabled="false"
                     android:overScrollMode="never"
                     tools:itemCount="1"
@@ -734,8 +734,8 @@
                     layout="@layout/layout_one_view_empty_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
                     android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
@@ -744,11 +744,11 @@
     <!-- Error / no data -->
     <LinearLayout
         android:id="@+id/lytNoData"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp"
+        android:padding="@dimen/twenty_four"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

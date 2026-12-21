@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding page 3 illustration (Onboarding.dc.html stage 2), 390x540 artboard, decorative.
+     Elements are placed absolutely (top|start + margins = CSS left/top) and rotated about their centre. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/three_ninety"
+    android:layout_height="@dimen/five_fourty"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:importantForAccessibility="noHideDescendants">
+
+    <!-- Mini calendar card: x206 y98 w160, rotate 5deg, padding 12 -->
+    <LinearLayout
+        android:layout_width="@dimen/one_sixty"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="@dimen/two_hundred_six"
+        android:layout_marginTop="@dimen/ninety_eight"
+        android:background="@drawable/sc_ob_card"
+        android:elevation="@dimen/six"
+        android:orientation="vertical"
+        android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+        android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+        android:padding="@dimen/twele"
+        android:rotation="5"
+        tools:targetApi="p">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:maxLines="1"
+                android:text="@string/sc_ob_sample_month"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:src="@drawable/ic_sc_ob_calendar"
+                app:tint="@color/sc_primary_strong" />
+        </LinearLayout>
+
+        <!-- 7-column grid, gap 3, margin-top 8; cells h22 radius 11, 11sp -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/eight"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_13"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_14"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:background="@drawable/sc_ob_r11"
+                android:backgroundTint="@color/PrimaryColor"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_15"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_16"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_17"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_18"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_19"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/three"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_20"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_21"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_22"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_23"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_24"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_25"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/three"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:text="@string/sc_ob_day_26"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eleven_sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Lesson plans card: x24 y206 w304, rotate -2deg, padding 14/16 (content width 272) -->
+    <LinearLayout
+        android:layout_width="@dimen/three_hundred_four"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="@dimen/twenty_four"
+        android:layout_marginTop="@dimen/two_hundred_six"
+        android:background="@drawable/sc_ob_card"
+        android:elevation="@dimen/six"
+        android:orientation="vertical"
+        android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+        android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+        android:paddingHorizontal="@dimen/sixteen"
+        android:paddingVertical="@dimen/fourteen"
+        android:rotation="-2"
+        tools:targetApi="p">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:background="@drawable/sc_ob_r12"
+                android:backgroundTint="@color/sc_ob_tint">
+
+                <ImageView
+                    android:layout_width="@dimen/twenty_four"
+                    android:layout_height="@dimen/twenty_four"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sc_ob_chalkboard_teacher_duo" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/twele"
+                android:lineHeight="@dimen/twenty_two_sp"
+                android:text="@string/sc_ob_lesson_plans"
+                android:textSize="@dimen/sixteen_sp" />
+        </LinearLayout>
+
+        <!-- Segmented control: margin-top 12, padding 3, radius 12, bg #EEF3FA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/twele"
+            android:background="@drawable/sc_ob_r12"
+            android:backgroundTint="@color/sc_ob_segment_track"
+            android:orientation="horizontal"
+            android:padding="@dimen/three">
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/thirty"
+                android:layout_weight="1"
+                android:background="@drawable/sc_ob_r9"
+                android:elevation="@dimen/one"
+                android:gravity="center"
+                android:maxLines="1"
+                android:outlineAmbientShadowColor="@color/sc_ob_segment_shadow"
+                android:outlineSpotShadowColor="@color/sc_ob_segment_shadow"
+                android:text="@string/sc_ob_all_classes"
+                android:textAlignment="center"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/thirteen_sp"
+                tools:targetApi="p" />
+
+            <TextView
+                style="@style/SC.Text.Medium"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/thirty"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/sc_ob_my_classes"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
+        </LinearLayout>
+
+        <!-- Timetable: 5 columns (49.6dp), gap 6, margin-top 14; blocks h22 radius 7 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fourteen"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:lineHeight="@dimen/fourteen_sp"
+                android:maxLines="1"
+                android:text="@string/sc_ob_mon"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/six"
+                android:gravity="center_horizontal"
+                android:lineHeight="@dimen/fourteen_sp"
+                android:maxLines="1"
+                android:text="@string/sc_ob_tue"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/six"
+                android:gravity="center_horizontal"
+                android:lineHeight="@dimen/fourteen_sp"
+                android:maxLines="1"
+                android:text="@string/sc_ob_wed"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/six"
+                android:gravity="center_horizontal"
+                android:lineHeight="@dimen/fourteen_sp"
+                android:maxLines="1"
+                android:text="@string/sc_ob_thu"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/eleven_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/six"
+                android:gravity="center_horizontal"
+                android:lineHeight="@dimen/fourteen_sp"
+                android:maxLines="1"
+                android:text="@string/sc_ob_fri"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/eleven_sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/six"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="@dimen/hundred_five_point_two"
+                android:layout_height="@dimen/twenty_two"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/PrimaryColor" />
+            <View
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_ob_light_blue" />
+            <View
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_ob_tint" />
+            <View
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_yellow" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/six"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="@dimen/twenty_two"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_ob_light_blue" />
+            <View
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_ob_tint" />
+            <View
+                android:layout_width="@dimen/hundred_five_point_two"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_primary_strong" />
+            <View
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_ob_light_blue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/six"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="@dimen/fourty_nine_point_six"
+                android:layout_height="@dimen/twenty_two"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_ob_tint" />
+            <View
+                android:layout_width="@dimen/hundred_five_point_two"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/sc_yellow" />
+            <View
+                android:layout_width="@dimen/hundred_five_point_two"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_marginStart="@dimen/six"
+                android:background="@drawable/sc_ob_r7"
+                android:backgroundTint="@color/PrimaryColor" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

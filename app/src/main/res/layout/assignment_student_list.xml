@@ -63,7 +63,7 @@
         <TextView
             android:id="@+id/lblStudentName"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
@@ -85,7 +85,7 @@
        <TextView
             android:id="@+id/sectionlabel"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:text=""
             android:visibility="gone"

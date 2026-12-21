@@ -6,15 +6,15 @@
 
     <TextView
         android:id="@+id/header"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.Title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingTop="@dimen/sixteen"
+        android:paddingBottom="@dimen/eight"
         android:text="General"
         android:textAlignment="viewStart"
-        android:textColor="@color/PrimaryColor"
-        android:textSize="16sp" />
+        android:textColor="@color/sc_ink"
+        android:textSize="@dimen/seventeen_sp" />
 </RelativeLayout>

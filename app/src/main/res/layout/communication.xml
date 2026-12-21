@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,7 +25,7 @@
     <RelativeLayout
         android:id="@+id/relative_layout2"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -125,7 +125,7 @@
             <TextView
                 android:id="@+id/lblHeaderTitle"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text=""
@@ -212,7 +212,7 @@
                 <!-- FROM DATE -->
                 <LinearLayout
                     android:id="@+id/lnrFromDate"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical">
@@ -222,7 +222,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/five"
                         android:text="@string/FromDate"
-                        android:textColor="#666666"
+                        android:textColor="@color/light_gray_5"
                         android:textSize="@dimen/ten"
                         android:visibility="gone" />
 
@@ -236,12 +236,12 @@
 
                         <TextView
                             android:id="@+id/txtFromDate"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
                             android:text="@string/FromDate"
-                            android:textColor="#000000"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/thirteen_sp" />
 
                         <ImageView
@@ -262,7 +262,7 @@
                 <!-- TO DATE -->
                 <LinearLayout
                     android:id="@+id/lnrToDate"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical">
@@ -272,7 +272,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/five"
                         android:text="@string/ToDate"
-                        android:textColor="#666666"
+                        android:textColor="@color/light_gray_5"
                         android:textSize="@dimen/ten"
                         android:visibility="gone" />
 
@@ -286,12 +286,12 @@
 
                         <TextView
                             android:id="@+id/txtToDate"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
                             android:text="@string/ToDate"
-                            android:textColor="#000000"
+                            android:textColor="@color/text_primary"
                             android:textSize="@dimen/thirteen_sp" />
 
                         <ImageView
@@ -318,46 +318,46 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_marginTop="@dimen/eight"
+                android:layout_marginEnd="@dimen/sixteen"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/RdbAll"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="@dimen/twele"
                     android:checked="true"
-                    android:drawablePadding="4dp"
+                    android:drawablePadding="@dimen/four"
                     android:gravity="center_vertical"
-                    android:paddingStart="0dp"
-                    android:paddingEnd="0dp"
+                    android:paddingStart="@dimen/zero"
+                    android:paddingEnd="@dimen/zero"
                     android:text="All"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
 
                 <RadioButton
                     android:id="@+id/RdbVoice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
-                    android:drawablePadding="4dp"
+                    android:layout_marginEnd="@dimen/twele"
+                    android:drawablePadding="@dimen/four"
                     android:gravity="center_vertical"
-                    android:paddingStart="0dp"
-                    android:paddingEnd="0dp"
+                    android:paddingStart="@dimen/zero"
+                    android:paddingEnd="@dimen/zero"
                     android:text="Voice"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
 
                 <RadioButton
                     android:id="@+id/RdbText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:drawablePadding="4dp"
+                    android:drawablePadding="@dimen/four"
                     android:gravity="center_vertical"
-                    android:paddingStart="0dp"
-                    android:paddingEnd="0dp"
+                    android:paddingStart="@dimen/zero"
+                    android:paddingEnd="@dimen/zero"
                     android:text="Text"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
 
             </RadioGroup>
 

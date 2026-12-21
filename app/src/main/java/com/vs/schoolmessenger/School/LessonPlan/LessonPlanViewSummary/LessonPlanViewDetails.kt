@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.LessonPlan.LessonPlanViewSummary
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
@@ -409,7 +411,7 @@ class LessonPlanViewDetails : BaseActivity<LessonplanViewDetailsBinding>(), View
         val btnCancel = view.findViewById<TextView>(R.id.btnCancel)
 
         val dimView = View(this).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
@@ -472,7 +474,7 @@ class LessonPlanViewDetails : BaseActivity<LessonplanViewDetailsBinding>(), View
         val rootView = activity.findViewById<ViewGroup>(android.R.id.content)
 
         val dimView = View(activity).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )

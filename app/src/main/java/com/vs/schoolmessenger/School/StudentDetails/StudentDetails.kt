@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.StudentDetails
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.graphics.Color
 import android.text.Spannable
 import android.text.SpannableString
@@ -85,7 +87,7 @@ class StudentDetails  : BaseActivity<StudentDetailsBinding>(), View.OnClickListe
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
             )
             spannable.setSpan(
-                ForegroundColorSpan(Color.parseColor("#03A9F4")),
+                ForegroundColorSpan(AppColors.get(R.color.color_03a9f4)),
                 blackText.length,
                 fullText.length,
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE

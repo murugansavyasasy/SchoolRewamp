@@ -73,7 +73,7 @@
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="0.5dp"
+            android:layout_height="@dimen/point_five"
             android:layout_marginTop="@dimen/ten"
             android:background="@color/gray4" />
 
@@ -116,7 +116,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
                         android:text="@string/institution"
@@ -126,7 +126,7 @@
                     <TextView
                         android:id="@+id/lblSchoolName"
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="end"
@@ -140,7 +140,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="0.5dp"
+                android:layout_height="@dimen/point_five"
                 android:background="@color/gray4" />
 
             <RelativeLayout
@@ -173,7 +173,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
                         android:text="@string/staff_name"
@@ -183,7 +183,7 @@
                     <TextView
                         android:id="@+id/lblStaffName"
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="end"
@@ -197,7 +197,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="0.5dp"
+                android:layout_height="@dimen/point_five"
                 android:background="@color/gray4" />
 
             <RelativeLayout
@@ -229,7 +229,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="2"
                         android:text="@string/designation"
@@ -239,7 +239,7 @@
                     <TextView
                         android:id="@+id/lblDesignation"
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="3"
                         android:gravity="end"
@@ -253,7 +253,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="0.5dp"
+                android:layout_height="@dimen/point_five"
                 android:background="@color/gray4" />
 
             <RelativeLayout

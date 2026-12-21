@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.DailyCollection.FeeDiscount.adapter
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
@@ -51,10 +53,10 @@ class FeeDiscountCategoryAdapter(
         b.tvTag.visibility = if (typeName.isBlank()) View.GONE else View.VISIBLE
         if (isSubsidy) {
             b.tvTag.setTextColor(ctx.getColor(R.color.fee_blue))
-            b.tvTag.setBackgroundColor(Color.parseColor("#E3EDFF"))
+            b.tvTag.setBackgroundColor(AppColors.get(R.color.color_e3edff))
         } else {
             b.tvTag.setTextColor(ctx.getColor(R.color.fee_orange))
-            b.tvTag.setBackgroundColor(Color.parseColor("#FFF0DA"))
+            b.tvTag.setBackgroundColor(AppColors.get(R.color.color_fff0da))
         }
 
         b.tvCategoryName.text = item.category ?: ""

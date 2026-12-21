@@ -10,17 +10,17 @@
     android:background="@drawable/bg_one_view_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="20dp">
+    android:padding="@dimen/twenty">
 
     <FrameLayout
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        android:layout_width="@dimen/fifty_two"
+        android:layout_height="@dimen/fifty_two"
         android:background="@drawable/bg_one_view_empty_icon">
 
         <ImageView
             android:id="@+id/imgEmptyIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_one_view_inbox"
@@ -28,9 +28,9 @@
     </FrameLayout>
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="@dimen/sixteen"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -40,7 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_text"
-            android:textSize="16sp"
+            android:textSize="@dimen/sixteen_sp"
             tools:text="Attendance" />
 
         <TextView
@@ -48,9 +48,9 @@
             style="@style/CustomTextStylePoppinsRegular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             tools:text="No attendance marked yet." />
     </LinearLayout>
 </LinearLayout>

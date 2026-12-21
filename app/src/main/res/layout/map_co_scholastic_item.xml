@@ -65,7 +65,7 @@
                     android:text="Notebook (Max: 100.00 marks)"
                     android:textAlignment="viewStart"
                     android:textColor="@color/black"
-                    android:textSize="17sp" />
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <ImageView
                     android:id="@+id/lblClear"

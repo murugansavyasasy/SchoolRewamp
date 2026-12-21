@@ -4,9 +4,9 @@
     <solid android:color="@color/PrimaryColor" />
 
     <corners
-        android:bottomLeftRadius="15dp"
-        android:bottomRightRadius="0dp"
-        android:topLeftRadius="0dp"
-        android:topRightRadius="5dp" />
+        android:bottomLeftRadius="@dimen/fifteen"
+        android:bottomRightRadius="@dimen/zero"
+        android:topLeftRadius="@dimen/zero"
+        android:topRightRadius="@dimen/five" />
 
 </shape>

@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.FeeDetails
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
@@ -988,9 +990,7 @@ class FeeDetails :
 
                 binding.btnPayment
                     .setTextColor(
-                        Color.parseColor(
-                            "#0D47A1"
-                        )
+                        AppColors.get(R.color.notification_title)
                     )
 
                 binding.btnReceipt
@@ -1077,9 +1077,7 @@ class FeeDetails :
 
                 binding.btnReceipt
                     .setTextColor(
-                        Color.parseColor(
-                            "#0D47A1"
-                        )
+                        AppColors.get(R.color.notification_title)
                     )
 
                 binding.btnAllTrance
@@ -1163,9 +1161,7 @@ class FeeDetails :
 
                 binding.btnAllTrance
                     .setTextColor(
-                        Color.parseColor(
-                            "#0D47A1"
-                        )
+                        AppColors.get(R.color.notification_title)
                     )
 
                 Constant.showLoading(
@@ -1214,9 +1210,7 @@ class FeeDetails :
 
                 binding.btnPayment
                     .setTextColor(
-                        Color.parseColor(
-                            "#0D47A1"
-                        )
+                        AppColors.get(R.color.notification_title)
                     )
 
                 binding.btnReceipt

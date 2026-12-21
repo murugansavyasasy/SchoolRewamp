@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.CommonScreens.SpecificStudent
 
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Bitmap
@@ -78,7 +80,9 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
         isToolBarPrimarySchool(
             mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
         binding.toolbarLayout.cbSelect.buttonTintList = null
+        binding.toolbarLayout.cbSelect.setButtonDrawable(R.drawable.sc_checkbox)
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.rytSend.setOnClickListener(this)
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustrations (sc_signin_art_*): accent colours used only there. -->
+<resources>
+    <color name="sc_art_card_stroke">#BFD4F7</color>
+    <color name="sc_art_tint">#EEF4FE</color>
+    <color name="sc_art_icon_light">#CFE0FC</color>
+    <color name="sc_art_skeleton">#EEF2F7</color>
+    <color name="sc_art_skeleton_box">#F1F5FB</color>
+    <color name="sc_art_amber">#F5B83D</color>
+    <color name="sc_art_divider">#D5DDE8</color>
+    <color name="sc_art_silhouette">#B9CAE7</color>
+    <color name="sc_art_footer_bg">#F7F9FC</color>
+    <color name="sc_art_footer_stroke">#E3EAF5</color>
+    <color name="sc_art_flag_saffron">#FF9933</color>
+    <color name="sc_art_flag_green">#138808</color>
+    <!-- Shadow tints (API 28+): front card / badges rgba(24,60,120), back card rgba(9,28,62) -->
+    <color name="sc_art_shadow">#183C78</color>
+    <color name="sc_art_shadow_back">#091C3E</color>
+</resources>

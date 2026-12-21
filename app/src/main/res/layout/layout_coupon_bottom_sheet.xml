@@ -17,14 +17,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="100dp">
+            android:paddingBottom="@dimen/hundred">
 
             <ImageView
                 android:id="@+id/dotindicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="@dimen/ten"
                 android:src="@drawable/dotindicator" />
 
             <LinearLayout
@@ -43,7 +43,7 @@
                     style="@style/CustomTextStylePoppinsMedium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/ten"
                     android:text="Saloon &amp; Spa"
                     android:textSize="@dimen/fourteen_sp"
                     android:textStyle="normal" />
@@ -72,7 +72,7 @@
                             style="@style/CustomTextStylePoppinsMedium"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
+                            android:layout_marginStart="@dimen/five"
                             android:text="Rs.300 Off"
                             android:textColor="@color/black"
                             android:textSize="@dimen/seventeen_sp"
@@ -134,7 +134,7 @@
                     <TextView
                         android:id="@+id/remember"
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/ten"
                         android:layout_weight="1"
@@ -191,7 +191,7 @@
                     <TextView
                         android:id="@+id/remember1"
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/ten"
                         android:layout_weight="1"

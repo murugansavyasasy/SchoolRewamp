@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -41,7 +41,7 @@
             <TextView
                 android:id="@+id/lblHeaderTitle"
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text=""
@@ -157,7 +157,7 @@
                         android:layout_height="match_parent"
                         android:paddingStart="@dimen/ten"
                         android:paddingEnd="@dimen/ten"
-                        android:padding="8dp"
+                        android:padding="@dimen/eight"
                         android:spinnerMode="dropdown" />
         </androidx.cardview.widget.CardView>
 
@@ -241,7 +241,7 @@
                 <EditText
                     android:id="@+id/edtDescription"
                     android:layout_width="match_parent"
-                    android:layout_height="120dp"
+                    android:layout_height="@dimen/one_twenty"
                     android:textAlignment="viewStart"
                     android:layout_marginTop="@dimen/five"
                     android:background="@drawable/field_background"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft grey (athens_gray) box with 12dp corners, used for the voice player in msg_from_staff_preview. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="@color/athens_gray" />
+    <corners android:radius="@dimen/twele" />
+
+</shape>

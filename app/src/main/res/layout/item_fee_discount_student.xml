@@ -8,19 +8,19 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="24dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="12dp">
+        android:paddingStart="@dimen/twenty_four"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/twele">
 
         <TextView
             android:id="@+id/tvStudentName"
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="@dimen/eight"
             android:textColor="@color/black"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             app:layout_constrainedWidth="true"
             app:layout_constraintEnd_toStartOf="@id/tvAmount"
             app:layout_constraintHorizontal_bias="0"
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_bold"
             android:textColor="@color/fee_orange"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             app:layout_constraintBottom_toBottomOf="@id/tvStudentName"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvStudentName" />
@@ -43,7 +43,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/fee_text_grey"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvStudentName" />
 
@@ -51,9 +51,9 @@
             android:id="@+id/tvFeeName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:textColor="@color/black"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvAdmClass" />
 
@@ -61,9 +61,9 @@
             android:id="@+id/tvGivenDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:textColor="@color/fee_text_grey"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvFeeName" />
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -71,7 +71,7 @@
     <View
         android:id="@+id/viewDivider"
         android:layout_width="match_parent"
-        android:layout_height="0.5dp"
-        android:layout_marginHorizontal="16dp"
-        android:background="#dcdfe4" />
+        android:layout_height="@dimen/point_five"
+        android:layout_marginHorizontal="@dimen/sixteen"
+        android:background="@color/color_dcdfe4" />
 </LinearLayout>

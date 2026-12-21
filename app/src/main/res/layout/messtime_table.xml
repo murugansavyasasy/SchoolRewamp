@@ -10,7 +10,7 @@
         android:background="@drawable/bg_top_curve"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:paddingVertical="@dimen/twenty"
         android:layout_height="wrap_content">
 
@@ -35,7 +35,7 @@
 
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_marginEnd="@dimen/five"
             app:layout_constraintEnd_toStartOf="@+id/imgClose"
             android:id="@+id/lblMessTimeTable"
@@ -69,7 +69,7 @@
         </ImageView>
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             app:layout_constraintTop_toBottomOf="@+id/lblMessTimeTable"
             android:id="@+id/lblWeeklyMessSchedule"
             app:layout_constraintStart_toStartOf="@+id/lblMessTimeTable"
@@ -85,7 +85,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -100,15 +100,15 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 app:layout_constraintBottom_toBottomOf="@+id/rcMessTimingDetails"
                 android:background="@drawable/rect_radius_light_blue"
-                android:layout_height="0dp">
+                android:layout_height="@dimen/zero">
 
             </View>
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 app:layout_constraintTop_toTopOf="@+id/viewMealTiming"
                 android:id="@+id/lblMealTiming"
                 android:layout_marginHorizontal="@dimen/fifteen"
@@ -126,7 +126,7 @@
             </TextView>
 
             <androidx.recyclerview.widget.RecyclerView
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:paddingBottom="@dimen/fifteen"
                 android:layout_marginTop="@dimen/five"
                 android:layout_marginHorizontal="@dimen/fifteen"
@@ -144,7 +144,7 @@
 
 
             <androidx.recyclerview.widget.RecyclerView
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_marginHorizontal="@dimen/fifteen"
                 android:id="@+id/rcMessDayWiseMenu"
                 android:layout_marginTop="@dimen/ten"
@@ -170,7 +170,7 @@
             </ImageView>
             <TextView
                 android:visibility="gone"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:id="@+id/lblErrorMessage"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

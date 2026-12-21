@@ -8,7 +8,7 @@
     <!-- TYPE CUSTOM SPINNER -->
     <!-- TYPE CUSTOM SPINNER -->
     <RelativeLayout
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:background="@drawable/rect_shadow_white">
@@ -20,12 +20,12 @@
             android:layout_toStartOf="@id/imgTypeArrow"
             android:background="@null"
             android:drawSelectorOnTop="true"
-            android:paddingVertical="6dp" />
+            android:paddingVertical="@dimen/six" />
 
         <ImageView
             android:id="@+id/imgTypeArrow"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:src="@drawable/ic_drop_down"
@@ -34,14 +34,14 @@
 
     <!-- SPACE -->
     <View
-        android:layout_width="8dp"
-        android:layout_height="1dp" />
+        android:layout_width="@dimen/eight"
+        android:layout_height="@dimen/one" />
 
     <!-- VALUE CUSTOM SPINNER -->
     <!-- VALUE CUSTOM SPINNER -->
     <RelativeLayout
         android:id="@+id/lytValueSpinner"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:background="@drawable/rect_shadow_white">
@@ -53,12 +53,12 @@
             android:layout_toStartOf="@id/imgValueArrow"
             android:background="@null"
             android:drawSelectorOnTop="true"
-            android:paddingVertical="6dp" />
+            android:paddingVertical="@dimen/six" />
 
         <ImageView
             android:id="@+id/imgValueArrow"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:src="@drawable/ic_drop_down"
@@ -68,8 +68,8 @@
     <!-- PLUS ICON -->
     <ImageView
         android:id="@+id/imgAddFilter"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="@dimen/thirty_six"
+        android:layout_height="@dimen/thirty_six"
         android:layout_marginEnd="@dimen/ten"
         android:src="@drawable/ic_plus_blue" />
 

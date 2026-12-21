@@ -4,14 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardBackgroundColor="@color/exam_card_white"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="0dp">
+    app:cardCornerRadius="@dimen/fourteen"
+    app:cardElevation="@dimen/zero">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="@dimen/fourteen">
 
         <TextView
             android:id="@+id/tvStatLabel"
@@ -22,27 +22,27 @@
             android:text=""
             android:textAllCaps="true"
             android:textColor="@color/exam_text_secondary"
-            android:textSize="11sp" />
+            android:textSize="@dimen/eleven_sp" />
 
         <TextView
             android:id="@+id/tvStatValue"
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/four"
             android:text=""
             android:textColor="@color/exam_text_primary"
-            android:textSize="20sp" />
+            android:textSize="@dimen/twenty_sp" />
 
         <TextView
             android:id="@+id/tvStatSubtitle"
             style="@style/CustomTextStylePoppinsRegular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:text=""
             android:textColor="@color/exam_text_secondary"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
     </LinearLayout>
 

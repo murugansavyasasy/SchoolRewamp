@@ -27,12 +27,12 @@
 
             <ImageView
                 android:id="@+id/imgCloseFilter"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
+                android:layout_width="@dimen/thirty"
+                android:layout_height="@dimen/thirty"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:contentDescription="Close"
-                android:padding="4dp"
+                android:padding="@dimen/four"
                 android:src="@android:drawable/ic_menu_close_clear_cancel"
                 android:tint="@color/red"/>
 
@@ -50,7 +50,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/twele"
             android:orientation="horizontal">
 
             <Button
@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/twele"
                 android:text="@string/apply" />
 
         </LinearLayout>

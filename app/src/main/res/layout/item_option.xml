@@ -20,13 +20,13 @@
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardRight"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/twele"
         android:background="@drawable/bg_option_normal"
         android:minHeight="@dimen/sixty"
         app:cardCornerRadius="@dimen/ten"
-        app:cardElevation="3dp"
+        app:cardElevation="@dimen/three"
         app:cardUseCompatPadding="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/tvOptionBullet"
@@ -42,7 +42,7 @@
             <TextView
                 android:id="@+id/tvOptionText"
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/eight"
                 android:layout_marginEnd="@dimen/ten"

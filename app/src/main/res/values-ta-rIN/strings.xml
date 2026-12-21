@@ -1963,4 +1963,22 @@
     <string name="whats_new_showcase_message">சமீபத்திய அம்சங்களையும் மேம்பாடுகளையும் கண்டறியுங்கள்.</string>
     <string name="explore_now">இப்போது பாருங்கள்</string>
     <string name="whats_new_button">புதியவை என்ன</string>
+    <!-- Redesign: sign-in progress label -->
+    <string name="sc_step_1_of_3">3 இல் 1</string>
+    <string name="sc_step_2_of_3">3 இல் 2</string>
+    <string name="sc_step_3_of_3">3 இல் 3</string>
+    <string name="sc_splash_tagline">கல்வி சமூகங்களை இணைக்கிறது</string>
+    <string name="sc_mobile_digits">%1$d இலக்க மொபைல் எண்</string>
+    <string name="sc_change">மாற்று</string>
+    <!-- Redesign dashboard -->
+    <string name="sc_section_communication">தொடர்பு</string>
+    <string name="sc_section_attendance">வருகை</string>
+    <string name="sc_section_academics">கல்வி</string>
+    <string name="sc_section_more">மேலும்</string>
+    <string name="sc_mark_now">இப்போது பதிவு செய்</string>
+    <string name="sc_frequently_used">அடிக்கடி பயன்படுத்தியவை</string>
+    <string name="sc_search">தேடு</string>
+    <string name="sc_whats_new">புதியவை</string>
+    <string name="sc_menu">மெனு</string>
+    <string name="sc_tour_step">%2$d இல் %1$d</string>
 </resources>

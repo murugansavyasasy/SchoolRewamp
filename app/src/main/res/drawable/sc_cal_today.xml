@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Holiday calendar: today = yellow disc with a soft halo -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="@color/color_47ffc83d" /></shape></item>
+    <item android:bottom="@dimen/three" android:left="@dimen/three" android:right="@dimen/three" android:top="@dimen/three">
+        <shape android:shape="oval"><solid android:color="@color/sc_yellow" /></shape>
+    </item>
+</layer-list>

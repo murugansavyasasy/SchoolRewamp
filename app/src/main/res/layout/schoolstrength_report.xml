@@ -3,10 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
+    android:layout_margin="@dimen/eight"
     android:background="@drawable/bg_card_white"
-    android:elevation="4dp"
-    android:padding="12dp">
+    android:elevation="@dimen/four"
+    android:padding="@dimen/twele">
 
 
     <LinearLayout
@@ -24,12 +24,12 @@
             <TextView
                 android:id="@+id/header1"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Standard  I"
                 android:textColor="@color/black"
-                android:textSize="16sp" />
+                android:textSize="@dimen/sixteen_sp" />
 
             <TextView
                 android:id="@+id/btnViewDetails"
@@ -39,11 +39,11 @@
                 android:layout_gravity="end"
                 android:background="@drawable/bg_green_button"
                 android:gravity="center"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="6dp"
+                android:paddingHorizontal="@dimen/twele"
+                android:paddingVertical="@dimen/six"
                 android:text="@string/view_details"
                 android:textColor="@color/white"
-                android:textSize="14sp" />
+                android:textSize="@dimen/fourteen_sp" />
         </LinearLayout>
 
         <!-- Total Students -->
@@ -52,10 +52,10 @@
             style="@style/CustomTextStylePoppinsMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/six"
             android:text="Total Students: 7"
             android:textColor="@color/black"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
 
         <LinearLayout
@@ -69,7 +69,7 @@
                 android:id="@+id/boyslabel1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="end"
                 android:src="@drawable/schoolstrengthmale"
                 app:tint="@color/PrimaryColor" />
@@ -78,7 +78,7 @@
                 android:id="@+id/boyslabel2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="end"
                 android:src="@drawable/schoolstrengthmale"
                 app:tint="@color/PrimaryColor" />
@@ -87,7 +87,7 @@
                 android:id="@+id/girlslabel1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="end"
                 android:src="@drawable/schoolstrengthfemale"
                 app:tint="@color/pinkcolorcustom" />
@@ -96,7 +96,7 @@
                 android:id="@+id/girlslabel2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="end"
                 android:src="@drawable/schoolstrengthfemale"
                 app:tint="@color/pinkcolorcustom" />
@@ -105,7 +105,7 @@
                 android:id="@+id/unknownimage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="end"
                 android:src="@drawable/unknownimagesvg" />
 
@@ -113,7 +113,7 @@
                 android:id="@+id/unknownimage1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="end"
                 android:src="@drawable/unknownimagesvg" />
 
@@ -123,39 +123,39 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="6dp"
-            android:layout_marginTop="6dp"
-            android:layout_marginEnd="10dp"
+            android:layout_height="@dimen/six"
+            android:layout_marginTop="@dimen/six"
+            android:layout_marginEnd="@dimen/ten"
             android:background="@color/pink_color"
             android:orientation="horizontal">
 
             <View
                 android:id="@+id/viewBoys"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="match_parent"
                 android:layout_weight="6"
                 android:background="@color/PrimaryColor" />
 
             <View
                 android:id="@+id/viewGirls"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@color/pink" />
 
             <View
                 android:id="@+id/viewUnspecified"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:background="#9E9E9E" />
+                android:background="@color/light_gray_6" />
         </LinearLayout>
 
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/six"
             android:orientation="horizontal"
             android:weightSum="3">
 
@@ -168,7 +168,7 @@
 
                 android:text="Boys : 6"
                 android:textColor="@color/PrimaryColor"
-                android:textSize="12sp" />
+                android:textSize="@dimen/twele_sp" />
 
             <TextView
                 android:id="@+id/girlslabel"
@@ -179,7 +179,7 @@
                 android:gravity="center"
                 android:text="Girls : 1"
                 android:textColor="@color/pink"
-                android:textSize="12sp" />
+                android:textSize="@dimen/twele_sp" />
 
             <TextView
                 android:id="@+id/unspecified_count"
@@ -189,8 +189,8 @@
                 android:layout_weight="1"
                 android:gravity="end"
                 android:text="Not specified : 1"
-                android:textColor="#9E9E9E"
-                android:textSize="12sp" />
+                android:textColor="@color/light_gray_6"
+                android:textSize="@dimen/twele_sp" />
         </LinearLayout>
 
     </LinearLayout>
@@ -201,7 +201,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/linear_layout2"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="@dimen/twenty"
         android:layout_marginBottom="@dimen/ten"
         android:visibility="gone"></androidx.recyclerview.widget.RecyclerView>
 

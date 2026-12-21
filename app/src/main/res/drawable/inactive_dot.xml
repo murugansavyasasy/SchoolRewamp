@@ -1,7 +1,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#CCCCCC" /> <!-- Inactive dot color -->
-    <corners android:radius="5dp" />
+    <solid android:color="@color/mild_grey1" /> <!-- Inactive dot color -->
+    <corners android:radius="@dimen/five" />
     <size
-        android:width="10dp"
-        android:height="10dp" />
+        android:width="@dimen/ten"
+        android:height="@dimen/ten" />
 </shape>

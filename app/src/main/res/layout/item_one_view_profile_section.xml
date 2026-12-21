@@ -3,22 +3,22 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp"
+    android:layout_marginBottom="@dimen/sixteen"
     android:background="@drawable/bg_one_view_card"
     android:orientation="vertical"
-    android:paddingStart="16dp"
-    android:paddingTop="14dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="6dp">
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/fourteen"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/six">
 
     <TextView
         android:id="@+id/lblSectionTitle"
         style="@style/CustomTextStylePoppinsBold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="@dimen/eight"
         android:textColor="@color/one_view_text"
-        android:textSize="15sp"
+        android:textSize="@dimen/fifteen_sp"
         tools:text="Basic details" />
 
     <!-- Field rows (item_one_view_profile_field) are added here by the adapter -->

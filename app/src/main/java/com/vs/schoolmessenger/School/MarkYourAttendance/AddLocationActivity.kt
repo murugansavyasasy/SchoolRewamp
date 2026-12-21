@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.MarkYourAttendance
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.Manifest
 import android.app.AlertDialog
 import android.app.Dialog
@@ -352,7 +354,7 @@ class AddLocationActivity : BaseActivity<AddLocationActivityBinding>(), View.OnC
         edtDistance.setText(data.distance)
 
         val dimView = View(this).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
@@ -439,7 +441,7 @@ class AddLocationActivity : BaseActivity<AddLocationActivityBinding>(), View.OnC
         }
 
         val dimView = View(this).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )

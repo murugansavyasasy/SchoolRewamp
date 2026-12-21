@@ -125,7 +125,7 @@
                     android:layout_height="wrap_content"
                     android:background="@android:color/transparent"
                     android:entries="@array/months"
-                    android:padding="4dp"
+                    android:padding="@dimen/four"
                     android:popupBackground="@android:color/white"
                     android:spinnerMode="dropdown" />
 
@@ -133,7 +133,7 @@
                     android:layout_width="@dimen/twenty"
                     android:layout_height="@dimen/twenty"
                     android:layout_gravity="center"
-                    android:layout_marginEnd="10dp"
+                    android:layout_marginEnd="@dimen/ten"
                     android:src="@drawable/arrow_down_whitesvg" />
             </LinearLayout>
 
@@ -229,7 +229,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:layout_marginEnd="40dp"
+                android:layout_marginEnd="@dimen/fourty"
                 android:layout_toStartOf="@id/imgSearchToolBar"
                 android:padding="@dimen/five"
                 android:src="@drawable/blockcustomisedsvg"

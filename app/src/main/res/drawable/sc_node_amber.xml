@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Timeline node: 36dp circle with a 4dp white ring -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="@color/white" /></shape></item>
+    <item android:left="@dimen/four" android:top="@dimen/four" android:right="@dimen/four" android:bottom="@dimen/four">
+        <shape android:shape="oval"><solid android:color="@color/sc_whats_new_bg" /></shape></item>
+</layer-list>

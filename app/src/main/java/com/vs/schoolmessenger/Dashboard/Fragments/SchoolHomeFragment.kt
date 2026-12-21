@@ -1,5 +1,9 @@
 package com.vs.schoolmessenger.Dashboard.Fragments
 
+import com.vs.schoolmessenger.Utils.AppColors
+
+import com.vs.schoolmessenger.Dashboard.School.DashboardTour
+import com.vs.schoolmessenger.Dashboard.School.DashboardMenuAdapter
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
@@ -33,7 +37,6 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.airbnb.lottie.LottieAnimationView
@@ -229,6 +232,9 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         binding.lottieWhatsNew.visibility =
             if (isNewFeatureAvailable()) View.VISIBLE else View.GONE
         binding.lottieWhatsNew.setOnClickListener { onNewFeatureClicked() }
+        // Redesign: the What's New pill shows with the sparkle and opens the same screen
+        binding.lnrWhatsNew.visibility = binding.lottieWhatsNew.visibility
+        binding.lnrWhatsNew.setOnClickListener { onNewFeatureClicked() }
         // dimBackground: grey out the rest of the screen so the focus is on the button + bubble
         whatsNewShowcase = WhatsNewShowcase(
             requireActivity(), binding.lottieWhatsNew, dimBackground = true
@@ -306,7 +312,8 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 val safeActivity = activity ?: return@observe
                 Constant.hideLoadingEnable(safeActivity)
                 // screen is touchable again -> the showcase can be closed by a tap
-                showWhatsNewShowcaseIfNeeded()
+                // (it waits while the guided tour is still to be shown)
+                if (!isTourPending()) showWhatsNewShowcaseIfNeeded()
                 val status = response.status
                 response.message
                 if (status) {
@@ -316,6 +323,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                     // isGetAds()
                     isLoadData()
                     setupRecyclerView()
+                    startTourIfNeeded()
                 }
             }
         }
@@ -341,7 +349,11 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         val callback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                // Back first closes the What's New showcase
+                // Back first closes the guided tour (counts as seen), then the What's New showcase
+                if (dashboardTour?.isShowing == true) {
+                    dashboardTour?.end()
+                    return
+                }
                 if (whatsNewShowcase?.isShowing == true) {
                     whatsNewShowcase?.dismiss()
                     return
@@ -424,7 +436,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         val rootView = requireActivity().findViewById<ViewGroup>(android.R.id.content)
         val dimView = View(requireActivity()).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -549,7 +561,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         val rootView = requireActivity().findViewById<ViewGroup>(android.R.id.content)
 
         val dimView = View(activity).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
@@ -650,6 +662,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         if (!FrequentSchoollyUsedMenuItems.isNullOrEmpty()) {
             binding.autoScrollRecyclerView.visibility = View.VISIBLE
+            binding.lblFrequentlyUsed.visibility = View.VISIBLE
 
             layoutManager =
                 LinearLayoutManager(safeActivity, LinearLayoutManager.HORIZONTAL, false)
@@ -671,6 +684,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         } else {
             binding.autoScrollRecyclerView.visibility = View.GONE
+            binding.lblFrequentlyUsed.visibility = View.GONE
         }
     }
 
@@ -685,8 +699,9 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
             Constant.isShimmerViewDisable
         )
 
-        val gridLayoutManager = GridLayoutManager(safeActivity, 2)
-        binding.gridRecyclerView.layoutManager = gridLayoutManager
+        // Redesign: sectioned menu (Communication / Attendance / Academics / More)
+        binding.gridRecyclerView.layoutManager =
+            DashboardMenuAdapter.gridLayoutManager(safeActivity, isMenuAdapter!!)
         binding.gridRecyclerView.adapter = isMenuAdapter
     }
 
@@ -730,9 +745,8 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
     private fun isDashBoardData() {
         isMenuAdapter =
             SchoolMenuAdapter(requireActivity(), this, null, null, Constant.isShimmerViewShow)
-        val gridLayoutManager = GridLayoutManager(requireContext(), 2)
-
-        binding.gridRecyclerView.layoutManager = gridLayoutManager
+        binding.gridRecyclerView.layoutManager =
+            DashboardMenuAdapter.gridLayoutManager(requireContext(), isMenuAdapter!!)
         binding.gridRecyclerView.adapter = isMenuAdapter
         val language_Code=SharedPreference.getLanguage(requireActivity())?:"en"
 
@@ -766,6 +780,33 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         whatsNewShowcase?.remove()
     }
 
+    // Redesign guided tour: shown once per side (school / parent) after the menus load; skipping,
+    // finishing or backing out marks it as seen for good (SharedPreference.KEY_SCHOOL_DASHBOARD_TOUR)
+    private var dashboardTour: DashboardTour? = null
+    private var isTourStarted = false
+
+    private fun isTourPending(): Boolean {
+        val safeActivity = activity ?: return false
+        return !SharedPreference.isTourShown(safeActivity, SharedPreference.KEY_SCHOOL_DASHBOARD_TOUR)
+    }
+
+    private fun startTourIfNeeded() {
+        if (isTourStarted || !isTourPending()) return
+        binding.gridRecyclerView.post {
+            val safeActivity = activity ?: return@post
+            if (isTourStarted || !isResumed || view == null) return@post
+            val steps = (isMenuAdapter as? DashboardMenuAdapter)?.tourSteps(binding.gridRecyclerView).orEmpty()
+            if (steps.isEmpty()) return@post
+            isTourStarted = true
+            dashboardTour = DashboardTour(safeActivity, binding.scrollHome, steps) {
+                SharedPreference.setTourShown(safeActivity, SharedPreference.KEY_SCHOOL_DASHBOARD_TOUR)
+                dashboardTour = null
+                binding.scrollHome.scrollTo(0, 0)
+                showWhatsNewShowcaseIfNeeded()
+            }.also { it.show() }
+        }
+    }
+
     override fun onDestroyView() {
         adSlider?.stop()
         adSlider = null
@@ -790,6 +831,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         val safeActivity = activity ?: return
         SharedPreference.setSavedSchoolFeatureVersion(safeActivity, Constant.currentSchoolVersion)
         binding.lottieWhatsNew.visibility = View.GONE
+        binding.lnrWhatsNew.visibility = View.GONE
         openWhatsNew()
     }
 
@@ -861,7 +903,8 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
             .findFragmentByTag(Constant.parent_dashboard_tour) as? DialogFragment
         if (tour?.dialog?.isShowing == true) return true
 
-        return content.findViewWithTag<View>(Constant.LOADER_TAG) != null ||   // loader
+        return content.findViewWithTag<View>(DashboardTour.TAG) != null ||      // guided tour
+                content.findViewWithTag<View>(Constant.LOADER_TAG) != null ||   // loader
                 content.findViewById<View>(R.id.festivalRoot) != null ||       // festival_popup.xml
                 content.findViewById<View>(R.id.lottieBirthday) != null ||     // birthday_popup.xml
                 content.findViewById<View>(R.id.lblSave) != null               // save_contact_popup.xml

@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.LessonPlan.LessonPlanEdit
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.app.DatePickerDialog
 import android.content.Context
 import android.graphics.Color
@@ -196,8 +198,8 @@ class LessonPlanEditAdapter(
                 }
             }
 
-            val grayColor = Color.parseColor("#616159")
-            val black = Color.parseColor("#FF000000")
+            val grayColor = AppColors.get(R.color.light_gray)
+            val black = AppColors.get(R.color.text_primary)
 
             if (data.is_disable == true) {
                 when (data.field_type) {

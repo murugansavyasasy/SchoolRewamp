@@ -2,6 +2,6 @@
 
     <item
         android:drawable="@drawable/blue_down_arrow_"
-        android:end="8dp"
+        android:end="@dimen/eight"
         android:gravity="end|center_vertical" />
 </layer-list>

@@ -7,14 +7,14 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/one"
         android:background="@color/one_view_divider" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:minHeight="52dp"
+        android:minHeight="@dimen/fifty_two"
         android:orientation="vertical">
 
         <TextView
@@ -23,16 +23,16 @@
             android:layout_height="wrap_content"
             android:text="@string/one_view_sibling_in_school"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
         <TextView
             android:id="@+id/lblSiblingDetails"
             style="@style/CustomTextStylePoppinsMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:textColor="@color/one_view_text"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             tools:text="Divya Kumar · Grade 4 – B" />
     </LinearLayout>
 </LinearLayout>

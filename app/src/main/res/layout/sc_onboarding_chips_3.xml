@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding page 3: feature chip row under the title (h30, radius 15, bg #F2F6FC, 13/18 semibold, gap 8). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/thirty"
+        android:background="@drawable/sc_ob_r15"
+        android:backgroundTint="@color/sc_ob_chip_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/six"
+        android:paddingEnd="@dimen/twele">
+
+        <FrameLayout
+            android:layout_width="@dimen/twenty_two"
+            android:layout_height="@dimen/twenty_two"
+            android:background="@drawable/sc_ob_oval">
+
+            <ImageView
+                android:layout_width="@dimen/fifteen"
+                android:layout_height="@dimen/fifteen"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sc_ob_chalkboard_teacher_duo" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/six"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:maxLines="1"
+            android:text="@string/sc_ob_lesson_plans"
+            android:textSize="@dimen/thirteen_sp" />
+    </LinearLayout>
+</LinearLayout>

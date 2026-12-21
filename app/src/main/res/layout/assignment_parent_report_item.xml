@@ -217,7 +217,7 @@
                 android:maxLines="1"
                 android:text="TAMIL"
                 android:textColor="@color/dark_blue_1"
-                android:textSize="12sp"></TextView>
+                android:textSize="@dimen/twele_sp"></TextView>
         </LinearLayout>
 
 
@@ -243,12 +243,12 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:layout_marginStart="5dp"
+                android:layout_marginStart="@dimen/five"
                 android:gravity="center"
                 android:maxLines="1"
                 android:text="Deadline 24 Aug 2025"
                 android:textColor="@color/jaffa"
-                android:textSize="12sp" />
+                android:textSize="@dimen/twele_sp" />
 
         </LinearLayout>
 
@@ -366,7 +366,7 @@
             android:paddingVertical="@dimen/five"
             android:text="@string/my_submissions"
             android:textColor="@color/white"
-            android:textSize="13sp"></TextView>
+            android:textSize="@dimen/thirteen_sp"></TextView>
 
 
         <TextView
@@ -375,7 +375,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="@dimen/ten"
             android:background="@drawable/bg_green_radoius_10dp"
             android:backgroundTint="@color/dark_green_9"
             android:paddingHorizontal="@dimen/fifteen"

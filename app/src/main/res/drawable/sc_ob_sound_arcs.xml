@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding page 1: two sound arcs beside the bell -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+    <path
+        android:pathData="M75.8,36.4 A38,38 0 0 1 94.1,58.3"
+        android:strokeColor="@color/color_e5a100"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M83.0,26.7 A50,50 0 0 1 105.0,52.9"
+        android:strokeColor="@color/color_e5a100"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.45" />
+</vector>

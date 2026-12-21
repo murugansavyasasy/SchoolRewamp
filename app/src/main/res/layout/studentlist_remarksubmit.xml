@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,7 +24,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:layout_above="@id/ratingSection"
         android:layout_below="@id/toolbarLayout"
         android:fillViewport="true"
@@ -55,20 +55,20 @@
                 android:id="@+id/description_cardview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
+                android:layout_margin="@dimen/sixteen"
                 app:cardBackgroundColor="@android:color/white"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp">
+                app:cardCornerRadius="@dimen/sixteen"
+                app:cardElevation="@dimen/four">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="@dimen/sixteen">
 
                     <!-- LEFT CONTENT -->
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_vertical"
                         android:layout_weight="1"
@@ -80,18 +80,18 @@
                             android:orientation="horizontal">
 
                             <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
+                                android:layout_width="@dimen/twenty_eight"
+                                android:layout_height="@dimen/twenty_eight"
                                 android:src="@drawable/ic_check_circle_green" />
 
                             <TextView
                                 style="@style/CustomTextStylePoppinsBold"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
+                                android:layout_marginStart="@dimen/eight"
                                 android:text="Completed !"
                                 android:textColor="@android:color/black"
-                                android:textSize="18sp" />
+                                android:textSize="@dimen/eighteen_sp" />
                         </LinearLayout>
                         <!-- Description -->
                         <TextView
@@ -99,23 +99,23 @@
                             style="@style/CustomTextStylePoppinsMedium"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="@dimen/eight"
                             android:ellipsize="end"
                             android:maxLines="4"
                             android:autoLink="web"
                             android:textAlignment="viewStart"
                             android:linksClickable="true"
                             android:text=""
-                            android:textColor="#666666"
-                            android:textSize="14sp" />
+                            android:textColor="@color/light_gray_5"
+                            android:textSize="@dimen/fourteen_sp" />
                     </LinearLayout>
 
                     <!-- RIGHT PROGRESS -->
                     <FrameLayout
                         android:id="@+id/piechart_framelayout"
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
-                        android:layout_marginStart="12dp">
+                        android:layout_width="@dimen/eighty"
+                        android:layout_height="@dimen/eighty"
+                        android:layout_marginStart="@dimen/twele">
 
                         <!-- Pie Chart -->
                         <ImageView
@@ -133,7 +133,7 @@
                             android:layout_gravity="center"
                             android:text=""
                             android:textColor="@android:color/black"
-                            android:textSize="16sp" />
+                            android:textSize="@dimen/sixteen_sp" />
 
                     </FrameLayout>
 
@@ -228,7 +228,7 @@
 
             <SeekBar
                 android:id="@+id/seekBar"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:max="100"

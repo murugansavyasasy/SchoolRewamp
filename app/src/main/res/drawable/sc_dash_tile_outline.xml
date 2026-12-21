@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard outlined tile / strip: white, 1dp #DDE6F3, 16dp corners -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_primary_soft">
+    <item><shape><corners android:radius="@dimen/sixteen" /><solid android:color="@color/white" />
+        <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" /></shape></item>
+</ripple>

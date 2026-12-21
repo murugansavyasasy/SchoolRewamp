@@ -99,6 +99,17 @@ class Introduction : BaseActivity<NewFeaturesBinding>(), View.OnClickListener {
             RedirectCountryList()
         }
 
+        // Redesign: back arrow on pages 2+ goes one page back
+        binding.imgPrevPage.setOnClickListener {
+            if (currentIndex > 0) {
+                val prevIndex = currentIndex - 1
+                binding.recyclerOnboarding.smoothScrollToPosition(prevIndex)
+                updateButtonText(prevIndex)
+                updateDots(prevIndex)
+                currentIndex = prevIndex
+            }
+        }
+
         binding.rytNext.setOnClickListener {
             if (currentIndex == adapter.itemCount - 1) {
                 // Last page → Go to next screen
@@ -122,15 +133,16 @@ class Introduction : BaseActivity<NewFeaturesBinding>(), View.OnClickListener {
         binding.btnSkip.visibility = if (isLastPage) View.GONE else View.VISIBLE
 
     }
+    // Redesign page indicator: bars hanging from a rail; the current page's bar is long and brand-coloured,
+    // pages already seen are pale brand, pages ahead are grey
     private fun setupDots(count: Int) {
         layoutDots.removeAllViews()
-        val size = 25
         for (i in 0 until count) {
             val dot = View(this)
-            val params = LinearLayout.LayoutParams(size, size)
-            params.marginEnd = 12
+            val params = LinearLayout.LayoutParams((resources.getDimension(R.dimen.six)).toInt(), (resources.getDimension(R.dimen.eleven)).toInt())
+            if (i < count - 1) params.marginEnd = (resources.getDimension(R.dimen.seven)).toInt()
             dot.layoutParams = params
-            dot.background = ContextCompat.getDrawable(this, R.drawable.dot_inactive)
+            dot.background = ContextCompat.getDrawable(this, R.drawable.sc_chime_next)
             layoutDots.addView(dot)
         }
     }
@@ -140,9 +152,20 @@ class Introduction : BaseActivity<NewFeaturesBinding>(), View.OnClickListener {
             val dot = layoutDots.getChildAt(i)
             dot.background = ContextCompat.getDrawable(
                 this,
-                if (i == index) R.drawable.dot_active else R.drawable.dot_inactive
+                when {
+                    i == index -> R.drawable.sc_chime_active
+                    i < index -> R.drawable.sc_chime_seen
+                    else -> R.drawable.sc_chime_next
+                }
             )
+            dot.layoutParams = dot.layoutParams.apply {
+                height = resources.getDimensionPixelSize(if (i == index) R.dimen.twenty else R.dimen.eleven)
+            }
         }
+        binding.imgPrevPage.visibility = if (index > 0) View.VISIBLE else View.GONE
+        // Small dot under the current bar; the logo slides right to make room for the back arrow
+        binding.viewChimeDot.animate().translationX(index * resources.getDimension(R.dimen.thirteen)).setDuration(360).start()
+        binding.imgIntroLogo.animate().translationX(if (index > 0) resources.getDimension(R.dimen.thirty_four) else 0f).setDuration(300).start()
     }
 
     fun RedirectCountryList() {

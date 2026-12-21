@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.PTM.Adapter
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
@@ -136,9 +138,9 @@ class MeetingHistoryAdapter(
                 cornerRadius = 16f
                 setColor(
                     if (meeting.status.equals("Completed", true)) {
-                        Color.parseColor("#5cc885")
+                        AppColors.get(R.color.color_5cc885)
                     } else {
-                        Color.parseColor("#4085ef")
+                        AppColors.get(R.color.PrimaryColor)
                     }
                 )
             }
@@ -250,7 +252,7 @@ class MeetingHistoryAdapter(
                     shape = GradientDrawable.RECTANGLE
                     cornerRadius = 16f
                     setColor(
-                        Color.parseColor("#ff1a1a")
+                        AppColors.get(R.color.color_ff1a1a)
                     )
                 }
 

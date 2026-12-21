@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -34,17 +34,17 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/black"
-            android:layout_marginTop="10dp"
-            android:layout_marginStart="10dp"
+            android:layout_marginTop="@dimen/ten"
+            android:layout_marginStart="@dimen/ten"
             android:layout_below="@+id/toolbarLayout"
-            android:textSize="14sp" />
+            android:textSize="@dimen/fourteen_sp" />
 
         <RelativeLayout
             android:id="@+id/rytAttachmentReport"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/exam_header"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="@dimen/five"
             android:visibility="visible">
 
             <androidx.recyclerview.widget.RecyclerView
@@ -68,10 +68,10 @@
             android:background="@color/white"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingTop="10dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="14dp">
+            android:paddingStart="@dimen/sixteen"
+            android:paddingTop="@dimen/ten"
+            android:paddingEnd="@dimen/sixteen"
+            android:paddingBottom="@dimen/fourteen">
 
             <TextView
                 style="@style/CustomTextStylePoppinsBold"

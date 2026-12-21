@@ -1,5 +1,19 @@
 package com.vs.schoolmessenger.Auth.TermsConditions
 
+import android.webkit.WebViewClient
+
+import android.webkit.WebView
+
+import android.webkit.WebResourceRequest
+
+import android.webkit.WebResourceError
+
+import android.graphics.Bitmap
+
+import com.vs.schoolmessenger.Utils.SpotArt
+
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.net.Uri
 import android.util.Log
 import android.view.View
@@ -21,6 +35,11 @@ class TermsAndConditions : BaseActivity<TermsAndConditionsBinding>(), View.OnCli
         isToolBarPrimarySchool(
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
+        )
+        applyScLightHeader(binding.statusBarBackground)
+        SpotArt.bind(
+            binding.layoutWebErrorArt.root, R.drawable.ic_sc_clipboard_text_duo, R.color.sc_primary_soft,
+            R.drawable.ic_sc_link_break_red
         )
         // Enable JavaScript
         val screen_name = intent.getStringExtra("screen_name") ?: ""
@@ -75,7 +94,41 @@ class TermsAndConditions : BaseActivity<TermsAndConditionsBinding>(), View.OnCli
             binding.webView,
             URL
         )
+        // Redesign: the page's own loading bar / shimmer and a "Webpage not available" view replace the
+        // global loader that loadWebView shows
+        binding.webView.webViewClient = pageStateClient(URL)
+        binding.btnWebRetry.setOnClickListener {
+            binding.scrollWebError.visibility = View.GONE
+            binding.webView.reload()
+        }
 
+    }
+
+    private fun pageStateClient(url: String) = object : WebViewClient() {
+        private var failed = false
+
+        override fun onPageStarted(view: WebView, pageUrl: String, favicon: Bitmap?) {
+            super.onPageStarted(view, pageUrl, favicon)
+            failed = false
+            binding.progressWeb.visibility = View.VISIBLE
+            binding.shimmerWeb.visibility = View.VISIBLE
+            binding.shimmerWeb.startShimmer()
+        }
+
+        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+            super.onReceivedError(view, request, error)
+            if (!request.isForMainFrame) return
+            failed = true
+            binding.lblWebErrorBody.text = getString(R.string.sc_web_error_body, request.url?.toString() ?: url)
+        }
+
+        override fun onPageFinished(view: WebView, pageUrl: String) {
+            super.onPageFinished(view, pageUrl)
+            binding.progressWeb.visibility = View.INVISIBLE
+            binding.shimmerWeb.stopShimmer()
+            binding.shimmerWeb.visibility = View.GONE
+            binding.scrollWebError.visibility = if (failed) View.VISIBLE else View.GONE
+        }
     }
 
     override fun onClick(v: View?) {

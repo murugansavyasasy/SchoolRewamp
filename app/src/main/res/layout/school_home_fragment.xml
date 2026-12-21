@@ -1,289 +1,386 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Home tab of the dashboard, SchoolHomeFragment (staff / principal). Redesign: a pinned white header (menu, school logo,
+     name with the role chip, school name, bell; then Search and the What's New pill),
+     then a scrolling page with the ad banner, the menu in sections (SchoolMenuAdapter -> DashboardMenuAdapter),
+     the "Frequently used" row and the empty state. The search field (rytsearch) still expands under the
+     header when Search is tapped. Ids and view types used by the code are unchanged; lnrWhatsNew follows
+     lottieWhatsNew's visibility (set in code). -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
+    android:paddingStart="@dimen/sc_tablet_inset"
+    android:paddingEnd="@dimen/sc_tablet_inset"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bpWhite">
+    android:background="@color/white">
 
-
-    <RelativeLayout
-        android:id="@+id/headerLayout"
+    <!-- Pinned header -->
+    <LinearLayout
+        android:id="@+id/lnrHeaderBlock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/PrimaryColor">
-
-        <ImageView
-            android:id="@+id/imgBurgerMenu"
-            android:layout_width="@dimen/thirty_five"
-            android:layout_height="@dimen/thirty_five"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/twenty_five"
-            android:src="@drawable/burger_menu"></ImageView>
-
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/eight">
 
         <RelativeLayout
-            android:id="@+id/rytDetails"
+            android:id="@+id/headerLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/twenty"
-            android:layout_marginEnd="@dimen/ten"
-            android:layout_toStartOf="@+id/lnrNotifi"
-            android:layout_toEndOf="@+id/imgBurgerMenu">
-
-            <TextView
-                android:id="@+id/username"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:textAlignment="viewStart"
-                android:text="Madhuri Sharma  "
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/eighteen_sp" />
-
-        </RelativeLayout>
-
-        <LinearLayout
-            android:id="@+id/lnrSchoolnames"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_toEndOf="@+id/imgBurgerMenu"
-            android:layout_below="@+id/rytDetails"
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/lblSchoolName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/username"
-                android:layout_marginTop="@dimen/twenty"
-                android:ellipsize="end"
-                android:text=""
-                android:textAlignment="viewStart"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/fifteen_sp" />
-
-            <TextView
-                android:id="@+id/lblRole"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSchoolName"
-                android:layout_marginTop="@dimen/five"
-                android:text="Staff"
-                android:textAlignment="viewStart"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/fifteen_sp" />
-
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:id="@+id/lnrNotifi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:orientation="horizontal">
-
-            <!-- What's New: animated sparkle (raw/whats_new_sparkle.json), opens WhatsNewActivity.
-                 52dp with 6dp top margin keeps it centred with the 25dp bell (20dp top margin). -->
-            <com.airbnb.lottie.LottieAnimationView
-                android:id="@+id/lottieWhatsNew"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginEnd="@dimen/eight"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/whats_new_button"
-                app:lottie_autoPlay="true"
-                app:lottie_loop="true"
-                app:lottie_rawRes="@raw/whats_new_sparkle" />
+            android:minHeight="@dimen/fifty_six"
+            android:paddingTop="@dimen/four"
+            android:paddingEnd="@dimen/four">
 
             <ImageView
-                android:id="@+id/imgNotification"
-                android:layout_width="@dimen/twenty_five"
-                android:layout_height="@dimen/twenty_five"
-                android:layout_marginTop="@dimen/twenty"
-                android:layout_marginEnd="@dimen/fifteen"
-                android:scaleType="centerCrop"
-                android:src="@drawable/notification_icon" />
-
-            <ImageView
-                android:id="@+id/imgSearch"
-                android:layout_width="@dimen/twenty_eight"
-                android:layout_height="@dimen/twenty_eight"
-                android:layout_marginTop="@dimen/twenty"
-                android:layout_marginEnd="@dimen/fifteen"
-                android:scaleType="centerCrop"
-                android:src="@drawable/search_icon_white">
-
-            </ImageView>
+                android:id="@+id/imgBurgerMenu"
+                android:layout_width="@dimen/fourty_eight"
+                android:layout_height="@dimen/fourty_eight"
+                android:layout_marginStart="@dimen/four"
+                android:background="@drawable/sc_back_btn"
+                android:contentDescription="@string/sc_menu"
+                android:padding="@dimen/twele"
+                android:src="@drawable/ic_sc_list" />
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/profileImage"
-                android:layout_width="@dimen/sixty"
-                android:layout_height="@dimen/sixty"
-                android:layout_marginTop="@dimen/five"
-                android:layout_marginEnd="@dimen/sixteen"
-                android:layout_marginBottom="@dimen/ten"
-                android:background="@drawable/bg_profile"
-                android:padding="@dimen/two"
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:layout_marginStart="@dimen/four"
+                android:layout_marginTop="@dimen/four"
+                android:layout_toEndOf="@id/imgBurgerMenu"
+                android:background="@drawable/sc_logo_ring"
+                android:contentDescription="@string/app_name"
+                android:padding="@dimen/three"
                 android:scaleType="fitCenter"
                 android:src="@drawable/school_sample"
-                app:shapeAppearanceOverlay="@style/CircleImage" />
+                app:shapeAppearanceOverlay="@style/SC.Shape.Logo" />
 
+            <LinearLayout
+                android:id="@+id/lnrNotifi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:orientation="horizontal">
 
+                <ImageView
+                    android:id="@+id/imgNotification"
+                    android:layout_width="@dimen/fourty_eight"
+                    android:layout_height="@dimen/fourty_eight"
+                    android:background="@drawable/sc_back_btn"
+                    android:contentDescription="@string/lblNotifications"
+                    android:padding="@dimen/twele"
+                    android:src="@drawable/ic_sc_bell" />
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/rytDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/three"
+                android:layout_toStartOf="@id/lnrNotifi"
+                android:layout_toEndOf="@id/profileImage"
+                android:paddingStart="@dimen/ten">
+
+                <!-- Name, then the role chip right after it (the name ellipsizes first) -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/username"
+                        style="@style/SC.Text.Title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/lblRole"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/lblRole"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/twenty"
+                        android:layout_marginStart="@dimen/eight"
+                        android:background="@drawable/sc_role_chip"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingStart="@dimen/seven"
+                        android:paddingEnd="@dimen/seven"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/twele_sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/username"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/lnrSchoolnames"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/rytDetails"
+                android:layout_marginTop="@dimen/two"
+                android:layout_toStartOf="@id/lnrNotifi"
+                android:layout_toEndOf="@id/profileImage"
+                android:paddingStart="@dimen/ten">
+
+                <TextView
+                    android:id="@+id/lblSchoolName"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:letterSpacing="0.015"
+                    android:maxLines="1"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Search | What's new -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fourty_eight"
+            android:layout_marginStart="@dimen/sixteen"
+            android:layout_marginTop="@dimen/eight"
+            android:layout_marginEnd="@dimen/sixteen"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="@dimen/zero"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/sc_search_pill">
+
+                <TextView
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:drawablePadding="@dimen/ten"
+                    android:gravity="center_vertical"
+                    android:importantForAccessibility="no"
+                    android:paddingStart="@dimen/fourteen"
+                    android:paddingEnd="@dimen/fourteen"
+                    android:text="@string/sc_search"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fifteen_sp"
+                    app:drawableStartCompat="@drawable/ic_sc_search"
+                    app:drawableTint="@color/sc_ink_secondary" />
+
+                <!-- Tap target that opens / closes the search field (code toggles rytsearch) -->
+                <ImageView
+                    android:id="@+id/imgSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/sc_whats_new_pill_press"
+                    android:contentDescription="@string/sc_search" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/lnrWhatsNew"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/eight"
+                android:background="@drawable/sc_whats_new_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/six"
+                android:paddingEnd="@dimen/fourteen">
+
+                <!-- Sparkle animation; the What's New coach mark points at this view -->
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/lottieWhatsNew"
+                    android:layout_width="@dimen/thirty_six"
+                    android:layout_height="@dimen/thirty_six"
+                    android:background="@drawable/sc_whats_new_circle"
+                    android:contentDescription="@string/whats_new_button"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/whats_new_sparkle" />
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/six"
+                    android:duplicateParentState="true"
+                    android:text="@string/sc_whats_new"
+                    android:textSize="@dimen/fourteen_sp" />
+            </LinearLayout>
         </LinearLayout>
 
-
-        <com.vs.schoolmessenger.Utils.DashBoardWaveDesign
+        <!-- Search field (shown when Search is tapped) -->
+        <RelativeLayout
+            android:id="@+id/rytsearch"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/sixty"
-            android:layout_below="@+id/lnrSchoolnames" />
-    </RelativeLayout>
+            android:layout_height="@dimen/fourty_eight"
+            android:layout_marginStart="@dimen/sixteen"
+            android:layout_marginTop="@dimen/eight"
+            android:layout_marginEnd="@dimen/sixteen"
+            android:addStatesFromChildren="true"
+            android:background="@drawable/sc_field_bg"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingEnd="@dimen/fourteen"
+            android:visibility="gone">
 
-    <!-- Banner ads: rounded, swipeable, auto scroll every 5s (AdSlider) -->
-    <LinearLayout
-        android:id="@+id/lytAds"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/headerLayout"
-        android:layout_marginTop="@dimen/ten"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <androidx.viewpager2.widget.ViewPager2
-                android:id="@+id/adViewPager"
-                android:layout_width="match_parent"
-                android:layout_height="120dp" />
-
-            <!-- X button: hides the ad (AdSlider) -->
             <ImageView
-                android:id="@+id/imgCloseAd"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_gravity="top|end"
-                android:layout_marginTop="6dp"
-                android:layout_marginEnd="16dp"
-                android:background="@drawable/bg_ad_close"
-                android:contentDescription="@string/close_ad"
-                android:padding="5dp"
-                android:src="@drawable/ic_ad_close" />
-        </FrameLayout>
+                android:id="@+id/imgSearch1"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
+                android:layout_centerVertical="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_search"
+                app:tint="@color/sc_ink_secondary" />
+
+            <EditText
+                android:id="@+id/edtSearch"
+                style="@style/SC.Text.Input"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_toEndOf="@id/imgSearch1"
+                android:background="@null"
+                android:hint="@string/search_dot"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/fifteen_sp" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollHome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/lnrHeaderBlock"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="@dimen/twenty_four">
 
         <LinearLayout
-            android:id="@+id/adDotsIndicator"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/five"
-            android:gravity="center"
-            android:orientation="horizontal" />
-    </LinearLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/autoScrollRecyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/hundred"
-        android:layout_below="@id/lytAds"
-        android:layout_marginTop="5dp"
-        android:background="@color/bpWhite"
-        android:orientation="horizontal"
-        tools:listitem="@layout/resent_using_app_item" />
-
-    <LinearLayout
-        android:id="@+id/dotsIndicator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/autoScrollRecyclerView"
-        android:layout_centerHorizontal="true"
-        android:gravity="center"
-        android:orientation="horizontal" />
-
-    <RelativeLayout
-        android:id="@+id/rytsearch"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/thirty_five"
-        android:layout_below="@+id/dotsIndicator"
-        android:layout_marginStart="@dimen/twenty"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/twenty"
-        android:background="@drawable/rect_grey"
-        android:visibility="gone">
-
-        <ImageView
-            android:id="@+id/imgSearch1"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/ten"
-            android:src="@drawable/ic_search_grey" />
-
-        <EditText
-            android:id="@+id/edtSearch"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_toEndOf="@id/imgSearch1"
-            android:background="@android:color/transparent"
-            android:hint="@string/search_dot"
-            android:imeOptions="actionDone"
-            android:maxLines="1"
-            android:textAlignment="viewStart"
-            android:scrollHorizontally="true"
-            android:singleLine="true"
-            android:textColor="@color/black"
-            android:textSize="@dimen/thirteen_sp" />
-    </RelativeLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/gridRecyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/rytsearch"
-        android:layout_marginStart="@dimen/five"
-        android:layout_marginTop="@dimen/five"
-        android:layout_marginEnd="@dimen/five"
-        android:background="@color/bpWhite"
-        android:clipToPadding="false"
-        android:paddingBottom="@dimen/ten"
-        tools:listitem="@layout/dashboard_app_item" />
-
-
-    <LinearLayout
-        android:id="@+id/rytNORecordFound"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/rytsearch"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:src="@drawable/no_menu_found">
-
-        </ImageView>
-
-        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:gravity="center"
-            android:text="No menu found..."
-            android:textColor="@color/black"
-            android:textSize="@dimen/thirteen_sp"
-            android:textStyle="bold">
+            android:orientation="vertical">
 
-        </TextView>
+            <!-- Ad banner (AdSlider): 5:2 images, Ad label, dots -->
+            <LinearLayout
+                android:id="@+id/lytAds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twele"
+                android:orientation="vertical"
+                android:visibility="gone">
 
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
-    </LinearLayout>
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/adViewPager"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/one_fourty_three" />
+
+                    <ImageView
+                        android:id="@+id/imgCloseAd"
+                        android:layout_width="@dimen/twenty_six"
+                        android:layout_height="@dimen/twenty_six"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="@dimen/eight"
+                        android:layout_marginEnd="@dimen/twenty_four"
+                        android:background="@drawable/bg_ad_close"
+                        android:contentDescription="@string/Close"
+                        android:padding="@dimen/six"
+                        android:src="@drawable/ic_ad_close" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/adDotsIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/ten"
+                    android:gravity="center"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+
+            <!-- Menu sections -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/gridRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:paddingStart="@dimen/eleven"
+                android:paddingEnd="@dimen/eleven" />
+
+            <!-- Frequently used -->
+            <TextView
+                style="@style/SC.Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingTop="@dimen/twenty_four"
+                android:paddingEnd="@dimen/sixteen"
+                android:paddingBottom="@dimen/four"
+                android:text="@string/sc_frequently_used"
+                android:id="@+id/lblFrequentlyUsed" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/autoScrollRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:orientation="horizontal"
+                android:overScrollMode="never"
+                android:paddingStart="@dimen/ten"
+                android:paddingEnd="@dimen/ten"
+                tools:listitem="@layout/resent_using_app_item" />
+
+            <LinearLayout
+                android:id="@+id/dotsIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone" />
+
+            <!-- Empty state (dashboard API failed or nothing matches the search) -->
+            <LinearLayout
+                android:id="@+id/rytNORecordFound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/fourty_eight"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/one_sixty"
+                    android:layout_height="@dimen/one_sixty"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/no_menu_found" />
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eight"
+                    android:text="No menu found..."
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fifteen_sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </RelativeLayout>
-

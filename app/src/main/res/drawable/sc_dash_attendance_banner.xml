@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attendance banner (top of the attendance card); corners follow the card -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_primary_soft_pressed">
+    <item><shape><solid android:color="@color/color_e5effe" /></shape></item>
+</ripple>

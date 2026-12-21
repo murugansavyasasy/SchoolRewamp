@@ -84,23 +84,24 @@ class CustomDateAdapter(
                         dateItem.year == todayYear
 
             if (dateItem.isHoliday) {
-//                dateBox.background = ContextCompat.getDrawable(context, R.drawable.ic_holiday_dot)
+//                dateBox.background = ContextCompat.getDrawable(context, R.drawable.sc_cal_holiday)
                 linaer_layout.background =
-                    ContextCompat.getDrawable(context, R.drawable.ic_holiday_dot)
+                    ContextCompat.getDrawable(context, R.drawable.sc_cal_holiday)
                 dateBox.setTextColor(ContextCompat.getColor(context, R.color.white))
             } else if (isToday) {
 //                dateBox.background = ContextCompat.getDrawable(context, R.drawable.ic_today_dot)
+                // Redesign: today = yellow disc with dark text
                 linaer_layout.background =
-                    ContextCompat.getDrawable(context, R.drawable.ic_today_dot)
-                dateBox.setTextColor(ContextCompat.getColor(context, R.color.white))
+                    ContextCompat.getDrawable(context, R.drawable.sc_cal_today)
+                dateBox.setTextColor(ContextCompat.getColor(context, R.color.sc_ink))
             } else {
                 dateBox.background = null
                 dateBox.setTextColor(
                     ContextCompat.getColor(
                         context,
-                        if (dateItem.isSunday) R.color.red
-                        else if (dateItem.isSelectable) R.color.colorPrimary
-                        else R.color.grey
+                        if (dateItem.isSunday) R.color.sc_danger
+                        else if (dateItem.isSelectable) R.color.sc_ink
+                        else R.color.sc_ink_disabled
                     )
                 )
             }

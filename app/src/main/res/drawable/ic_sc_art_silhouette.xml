@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in staff card photo placeholder (64x76): head circle (32,31 r12.5) + shoulders. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="52dp"
+    android:viewportWidth="64"
+    android:viewportHeight="76">
+    <path
+        android:fillColor="@color/sc_art_silhouette"
+        android:pathData="M19.5,31a12.5,12.5 0,1 0,25 0a12.5,12.5 0,1 0,-25 0Z" />
+    <path
+        android:fillColor="@color/sc_art_silhouette"
+        android:pathData="M9 76 C9 58.5 19.5 50 32 50 C44.5 50 55 58.5 55 76 Z" />
+</vector>

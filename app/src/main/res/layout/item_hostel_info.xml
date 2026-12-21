@@ -13,7 +13,7 @@
         app:layout_constraintHorizontal_weight="0.7"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_marginHorizontal="@dimen/five"
         app:layout_constraintEnd_toStartOf="@+id/lblValue"
         app:layout_constraintBottom_toBottomOf="@+id/br"
@@ -32,7 +32,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/lblKey"
         app:layout_constraintBottom_toTopOf="@+id/br"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:textAlignment="viewStart"
         android:id="@+id/lblValue"
         android:textColor="@color/black"
@@ -55,8 +55,8 @@
         app:layout_constraintTop_toBottomOf="@+id/br"
         android:id="@+id/view"
         android:layout_marginHorizontal="@dimen/five"
-        android:layout_width="0dp"
-        android:layout_height="1dp">
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one">
 
     </View>
 

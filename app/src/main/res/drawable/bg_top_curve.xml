@@ -2,8 +2,8 @@
     <solid android:color="@color/PrimaryColor"/>
 
     <corners
-        android:topLeftRadius="30dp"
-        android:topRightRadius="30dp"
-        android:bottomLeftRadius="0dp"
-        android:bottomRightRadius="0dp"/>
+        android:topLeftRadius="@dimen/thirty"
+        android:topRightRadius="@dimen/thirty"
+        android:bottomLeftRadius="@dimen/zero"
+        android:bottomRightRadius="@dimen/zero"/>
 </shape>

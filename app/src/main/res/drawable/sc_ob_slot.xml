@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding page 5 time slot: 10dp radius, 1dp #E1E8F2 stroke -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/ten" />
+    <solid android:color="@color/white" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_card_stroke" />
+</shape>

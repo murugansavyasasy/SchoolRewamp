@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Auth.CreateResetChangePassword
 
+import com.vs.schoolmessenger.Utils.fitSigninArt
+import androidx.core.view.WindowCompat
 import android.content.Intent
 import android.text.InputType
 import android.view.View
@@ -35,6 +37,9 @@ class PasswordGeneration : BaseActivity<PasswordGenerationNewBinding>(), View.On
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        // Redesign: white header, so dark status-bar icons
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+        binding.frmSigninArt.fitSigninArt()
         binding.imgHide.setOnClickListener(this)
         binding.imgHide1.setOnClickListener(this)
         binding.btnCreate.setOnClickListener(this)

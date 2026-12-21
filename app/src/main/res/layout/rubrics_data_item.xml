@@ -27,7 +27,7 @@
         <TextView
             android:id="@+id/lblSplitmarkoutof100"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="0.2"
             android:gravity="end"
@@ -41,7 +41,7 @@
         android:layout_marginTop="@dimen/five"
         android:layout_width="match_parent"
         android:background="@color/gray5"
-        android:layout_height="1dp">
+        android:layout_height="@dimen/one">
 
     </View>
 

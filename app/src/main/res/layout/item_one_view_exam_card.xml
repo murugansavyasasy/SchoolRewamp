@@ -6,11 +6,11 @@
     android:id="@+id/lytExamCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp"
+    android:layout_marginBottom="@dimen/sixteen"
     android:background="@drawable/bg_one_view_card"
     android:foreground="?attr/selectableItemBackground"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/sixteen">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,7 +18,7 @@
         android:orientation="horizontal">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -29,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/one_view_text"
-                android:textSize="16sp"
+                android:textSize="@dimen/sixteen_sp"
                 tools:text="PA-2" />
 
             <TextView
@@ -37,9 +37,9 @@
                 style="@style/CustomTextStylePoppinsRegular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="13sp"
+                android:textSize="@dimen/thirteen_sp"
                 tools:text="Term 1" />
         </LinearLayout>
 
@@ -48,17 +48,17 @@
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/twele"
             android:textColor="@color/one_view_text"
-            android:textSize="22sp"
+            android:textSize="@dimen/twenty_two_sp"
             tools:text="98%" />
 
         <ImageView
             android:id="@+id/imgCardChevron"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="@dimen/eighteen"
+            android:layout_height="@dimen/eighteen"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="@dimen/four"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_one_view_chevron_right"
             app:tint="@color/one_view_text_muted" />
@@ -67,7 +67,7 @@
     <com.google.android.flexbox.FlexboxLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/ten"
         app:alignItems="center"
         app:flexWrap="wrap">
 
@@ -76,15 +76,15 @@
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:layout_marginBottom="4dp"
+            android:layout_marginEnd="@dimen/six"
+            android:layout_marginBottom="@dimen/four"
             android:background="@drawable/bg_one_view_grade_pill"
-            android:paddingStart="10dp"
-            android:paddingTop="3dp"
-            android:paddingEnd="10dp"
-            android:paddingBottom="3dp"
+            android:paddingStart="@dimen/ten"
+            android:paddingTop="@dimen/three"
+            android:paddingEnd="@dimen/ten"
+            android:paddingBottom="@dimen/three"
             android:textColor="@color/one_view_blue_dark"
-            android:textSize="12sp"
+            android:textSize="@dimen/twele_sp"
             tools:text="A+" />
 
         <TextView
@@ -92,15 +92,15 @@
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:layout_marginBottom="4dp"
+            android:layout_marginEnd="@dimen/six"
+            android:layout_marginBottom="@dimen/four"
             android:background="@drawable/bg_one_view_month_chip"
-            android:paddingStart="10dp"
-            android:paddingTop="3dp"
-            android:paddingEnd="10dp"
-            android:paddingBottom="3dp"
+            android:paddingStart="@dimen/ten"
+            android:paddingTop="@dimen/three"
+            android:paddingEnd="@dimen/ten"
+            android:paddingBottom="@dimen/three"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="12sp"
+            android:textSize="@dimen/twele_sp"
             tools:text="Rank 1 of 43" />
 
         <include
@@ -108,7 +108,7 @@
             layout="@layout/view_one_view_result_pill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="4dp" />
+            android:layout_marginBottom="@dimen/four" />
     </com.google.android.flexbox.FlexboxLayout>
 
     <TextView
@@ -116,8 +116,8 @@
         style="@style/CustomTextStylePoppinsRegular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="@dimen/six"
         android:textColor="@color/one_view_text_secondary"
-        android:textSize="13sp"
+        android:textSize="@dimen/thirteen_sp"
         tools:text="147 / 150 marks · Class avg 75.9% · Highest 98%" />
 </LinearLayout>

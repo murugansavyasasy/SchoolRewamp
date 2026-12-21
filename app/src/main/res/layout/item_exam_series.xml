@@ -8,7 +8,7 @@
     app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="@dimen/sixteen"
     app:cardElevation="@dimen/two"
-    app:strokeWidth="0dp"
+    app:strokeWidth="@dimen/zero"
     app:strokeColor="@color/PrimaryColor">
 
     <RelativeLayout
@@ -18,8 +18,8 @@
 
         <CheckBox
             android:id="@+id/cbExam"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
             android:layout_centerVertical="true"
             android:button="@drawable/checked_box1"
             android:background="@null"

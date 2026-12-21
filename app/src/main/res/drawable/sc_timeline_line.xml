@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification thread: 2dp vertical line through the row, under the nodes -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="@dimen/twenty_three" android:width="@dimen/two" android:gravity="start|fill_vertical">
+        <shape><solid android:color="@color/sc_timeline" /></shape>
+    </item>
+</layer-list>

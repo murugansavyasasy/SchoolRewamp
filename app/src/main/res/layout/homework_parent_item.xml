@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/redDot"
             android:layout_alignParentEnd="true"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/ten"
             android:layout_marginEnd="@dimen/ten">
 
             <ImageView
@@ -125,7 +125,7 @@
         app:layout_constraintTop_toBottomOf="@id/rytHeader" />
 
     <ImageView
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="@dimen/one_fifty"
         android:layout_marginTop="@dimen/ten"
         android:layout_marginBottom="@dimen/ten"

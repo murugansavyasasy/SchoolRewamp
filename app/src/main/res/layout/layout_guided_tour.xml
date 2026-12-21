@@ -5,17 +5,17 @@
 
     <LinearLayout
         android:id="@+id/card"
-        android:layout_width="300dp"
+        android:layout_width="@dimen/three_hundred"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:background="@drawable/white_bg_card"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="@dimen/twenty">
 
         <ImageView
             android:id="@+id/imgIcon"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
             android:layout_gravity="center" />
 
         <TextView
@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:textSize="18sp"
+            android:textSize="@dimen/eighteen_sp"
             android:textStyle="bold" />
 
         <TextView
@@ -38,7 +38,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:layout_marginBottom="120dp"
+        android:layout_marginBottom="@dimen/one_twenty"
         android:gravity="center"
         android:textColor="@android:color/white" />
 
@@ -47,7 +47,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="@dimen/fourty"
         android:text="Next" />
 
     <TextView
@@ -55,7 +55,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="40dp"
+        android:layout_margin="@dimen/fourty"
         android:text="Skip"
-        android:textColor="#AAAAAA" />
+        android:textColor="@color/color_aaaaaa" />
 </FrameLayout>

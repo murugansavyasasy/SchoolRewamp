@@ -12,18 +12,18 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingVertical="12dp"
-        android:paddingHorizontal="4dp">
+        android:paddingVertical="@dimen/twele"
+        android:paddingHorizontal="@dimen/four">
 
         <View
-            android:layout_width="8dp"
-            android:layout_height="8dp"
+            android:layout_width="@dimen/eight"
+            android:layout_height="@dimen/eight"
             android:background="@drawable/bg_circle_primary"
-            android:layout_marginEnd="12dp" />
+            android:layout_marginEnd="@dimen/twele" />
 
         <!-- Subject Name and Activity Count together at start -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="horizontal"
@@ -34,7 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textColor="#1A1A2E"
+                android:textColor="@color/color_1a1a2e"
                 android:textSize="@dimen/thirteen_sp"
                 android:textStyle="bold" />
 
@@ -42,19 +42,19 @@
                 android:id="@+id/tvActivityCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/eight"
                 android:text=""
-                android:textColor="#888888"
+                android:textColor="@color/light_gray_2"
                 android:textSize="@dimen/ten" />
         </LinearLayout>
 
         <ImageView
             android:id="@+id/ivSubjectExpand"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
             android:layout_marginEnd="@dimen/fifteen"
             android:src="@drawable/ic_chevron_down_small"
-            app:tint="#888888" />
+            app:tint="@color/light_gray_2" />
     </LinearLayout>
 
     <LinearLayout

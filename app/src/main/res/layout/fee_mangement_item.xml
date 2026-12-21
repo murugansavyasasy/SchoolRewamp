@@ -18,7 +18,7 @@
         <TextView
             android:id="@+id/lblFullName"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/ten"
             android:text="Aran"
@@ -63,7 +63,7 @@
 
         <androidx.constraintlayout.helper.widget.Flow
             android:id="@+id/flowEntireDetails"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             app:constraint_referenced_ids="lblRoomNo,lblDot,lblYear"
@@ -83,7 +83,7 @@
         <TextView
 
             android:id="@+id/lblTotalAmount"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:gravity="center"
             app:layout_constraintBottom_toTopOf="@+id/lblStatus"
@@ -97,7 +97,7 @@
         <TextView
 
             android:id="@+id/lblStatus"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text=""
@@ -126,7 +126,7 @@
         <TextView
             android:id="@+id/lblDue"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_marginStart="@dimen/ten"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
@@ -144,7 +144,7 @@
         <TextView
             android:id="@+id/lblDueDateOn"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:text=""
@@ -160,7 +160,7 @@
         <TextView
             android:id="@+id/lblOverDue"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:paddingHorizontal="@dimen/eight"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"

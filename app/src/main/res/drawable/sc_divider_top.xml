@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign: white panel with a 1dp hairline on top (pinned bottom panels) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/sc_divider" /></shape></item>
+    <item android:top="@dimen/one"><shape><solid android:color="@color/white" /></shape></item>
+</layer-list>

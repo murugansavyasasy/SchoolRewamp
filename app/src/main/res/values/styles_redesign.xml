@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SchoolChimes redesign (Phase 1) text and component styles. Font: Anek Latin (OFL, bundled);
+     scripts it does not cover (Tamil, Hindi, Arabic, Thai) fall back to the system font. -->
+<resources>
+
+    <!-- Weight helpers (size/colour set on the view) -->
+    <style name="SC.Text.Medium">
+        <item name="android:fontFamily">@font/anek_latin_medium</item>
+        <item name="fontFamily">@font/anek_latin_medium</item>
+    </style>
+
+    <style name="SC.Text.Semibold">
+        <item name="android:fontFamily">@font/anek_latin_semibold</item>
+        <item name="fontFamily">@font/anek_latin_semibold</item>
+    </style>
+
+    <style name="SC.Text.Bold">
+        <item name="android:fontFamily">@font/anek_latin_bold</item>
+        <item name="fontFamily">@font/anek_latin_bold</item>
+    </style>
+
+    <!-- Text -->
+    <style name="SC.Text" parent="">
+        <item name="android:fontFamily">@font/anek_latin_regular</item>
+        <item name="fontFamily">@font/anek_latin_regular</item>
+        <item name="android:textColor">@color/sc_ink</item>
+        <item name="android:textSize">@dimen/sixteen_sp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="SC.Text.Display">
+        <item name="android:fontFamily">@font/anek_latin_bold</item>
+        <item name="fontFamily">@font/anek_latin_bold</item>
+        <item name="android:textSize">@dimen/thirty_sp</item>
+        <item name="android:lineHeight">@dimen/thirty_six_sp</item>
+        <item name="android:letterSpacing">-0.016</item>
+    </style>
+
+    <style name="SC.Text.H1">
+        <item name="android:fontFamily">@font/anek_latin_bold</item>
+        <item name="fontFamily">@font/anek_latin_bold</item>
+        <item name="android:textSize">@dimen/twenty_eight_sp</item>
+        <item name="android:lineHeight">@dimen/thirty_four_sp</item>
+        <item name="android:letterSpacing">-0.014</item>
+    </style>
+
+    <style name="SC.Text.SheetTitle">
+        <item name="android:fontFamily">@font/anek_latin_bold</item>
+        <item name="fontFamily">@font/anek_latin_bold</item>
+        <item name="android:textSize">@dimen/twenty_sp</item>
+        <item name="android:lineHeight">@dimen/twenty_six_sp</item>
+    </style>
+
+    <style name="SC.Text.Title">
+        <item name="android:fontFamily">@font/anek_latin_bold</item>
+        <item name="fontFamily">@font/anek_latin_bold</item>
+        <item name="android:textSize">@dimen/seventeen_sp</item>
+        <item name="android:lineHeight">@dimen/twenty_two_sp</item>
+    </style>
+
+    <style name="SC.Text.Body">
+        <item name="android:textSize">@dimen/sixteen_sp</item>
+        <item name="android:lineHeight">@dimen/twenty_four_sp</item>
+        <item name="android:textColor">@color/sc_ink_secondary</item>
+    </style>
+
+    <style name="SC.Text.BodySmall">
+        <item name="android:textSize">@dimen/fifteen_sp</item>
+        <item name="android:lineHeight">@dimen/twenty_two_sp</item>
+        <item name="android:textColor">@color/sc_ink_secondary</item>
+    </style>
+
+    <style name="SC.Text.Label">
+        <item name="android:fontFamily">@font/anek_latin_semibold</item>
+        <item name="fontFamily">@font/anek_latin_semibold</item>
+        <item name="android:textSize">@dimen/fourteen_sp</item>
+        <item name="android:lineHeight">@dimen/twenty_sp</item>
+    </style>
+
+    <style name="SC.Text.Link">
+        <item name="android:fontFamily">@font/anek_latin_semibold</item>
+        <item name="fontFamily">@font/anek_latin_semibold</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
+        <item name="android:lineHeight">@dimen/twenty_two_sp</item>
+        <item name="android:textColor">@color/sc_primary_strong</item>
+    </style>
+
+    <style name="SC.Text.Caption">
+        <item name="android:textSize">@dimen/thirteen_sp</item>
+        <item name="android:lineHeight">@dimen/eighteen_sp</item>
+        <item name="android:textColor">@color/sc_ink_secondary</item>
+    </style>
+
+    <style name="SC.Text.Input">
+        <item name="android:fontFamily">@font/anek_latin_medium</item>
+        <item name="fontFamily">@font/anek_latin_medium</item>
+        <item name="android:textSize">@dimen/seventeen_sp</item>
+        <item name="android:textColorHint">@color/sc_ink_secondary</item>
+    </style>
+
+    <!-- Buttons (TextView-based so existing view types stay) -->
+    <style name="SC.Button" parent="">
+        <item name="android:layout_height">@dimen/fifty_six</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/anek_latin_bold</item>
+        <item name="fontFamily">@font/anek_latin_bold</item>
+        <item name="android:textSize">@dimen/nineteen_sp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:background">@drawable/sc_btn_primary</item>
+        <item name="android:paddingStart">@dimen/twenty</item>
+        <item name="android:paddingEnd">@dimen/twenty</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="SC.Button.Outline">
+        <item name="android:textColor">@color/sc_ink</item>
+        <item name="android:fontFamily">@font/anek_latin_semibold</item>
+        <item name="fontFamily">@font/anek_latin_semibold</item>
+        <item name="android:textSize">@dimen/seventeen_sp</item>
+        <item name="android:background">@drawable/sc_btn_outline</item>
+    </style>
+
+    <style name="SC.Button.Danger">
+        <item name="android:background">@drawable/sc_btn_danger</item>
+    </style>
+
+    <!-- School logo in the dashboard header: 12dp corners -->
+    <style name="SC.Shape.Logo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/twele</item>
+    </style>
+
+    <style name="SC.Shape.Photo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/sixteen</item>
+    </style>
+
+    <style name="SC.Shape.SchoolMini" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/nine</item>
+    </style>
+
+    <!-- Drawer -->
+    <style name="SC.Shape.DrawerAvatar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/twenty_six</item>
+    </style>
+    <style name="SC.Shape.DrawerBadge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/nine</item>
+    </style>
+    <style name="SC.Shape.DrawerItem" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/eighteen</item>
+    </style>
+    <style name="SC.TextAppearance.DrawerItem" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:fontFamily">@font/anek_latin_semibold</item>
+        <item name="fontFamily">@font/anek_latin_semibold</item>
+        <item name="android:textSize">@dimen/seventeen_sp</item>
+    </style>
+    <style name="ThemeOverlay.SC.Drawer" parent="">
+        <item name="colorOutlineVariant">@color/sc_drawer_divider</item>
+        <item name="android:listDivider">@color/sc_drawer_divider</item>
+    </style>
+    <!-- Reusable Select / Selected pill: set its state with SelectPill.bind(view, selected) -->
+    <style name="SC.Pill.Select" parent="SC.Text.Semibold">
+        <item name="android:layout_height">@dimen/thirty_six</item>
+        <item name="android:background">@drawable/sc_pill_select_bg</item>
+        <item name="android:drawablePadding">@dimen/six</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">@dimen/fourteen</item>
+        <item name="android:paddingEnd">@dimen/fourteen</item>
+        <item name="android:textColor">@color/sc_pill_select_text</item>
+        <item name="android:textSize">@dimen/fourteen_sp</item>
+        <item name="android:text">@string/sc_select</item>
+    </style>
+    <!-- Reusable toggle chip (multi-select); add the tick with ChipToggle.bind -->
+    <style name="SC.Chip.Toggle" parent="SC.Text.Semibold">
+        <item name="android:layout_height">@dimen/fourty_two</item>
+        <item name="android:background">@drawable/sc_chip_toggle</item>
+        <item name="android:drawablePadding">@dimen/six</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">@dimen/fourteen</item>
+        <item name="android:paddingEnd">@dimen/fourteen</item>
+        <item name="android:textColor">@color/sc_chip_toggle_text</item>
+        <item name="android:textSize">@dimen/fourteen_point_five_sp</item>
+    </style>
+    <!-- Rating star (52dp target, 40dp star); its tint is set by RatingStars -->
+    <style name="SC.RatingStar" parent="">
+        <item name="android:layout_width">@dimen/fifty_two</item>
+        <item name="android:layout_height">@dimen/fifty_two</item>
+        <item name="android:padding">@dimen/six</item>
+        <item name="android:layout_marginStart">@dimen/two</item>
+        <item name="android:layout_marginEnd">@dimen/two</item>
+        <item name="android:background">@drawable/sc_msg_round_ghost</item>
+        <item name="android:src">@drawable/ic_sc_star_fill</item>
+        <item name="tint">@color/sc_star_empty</item>
+    </style>
+</resources>

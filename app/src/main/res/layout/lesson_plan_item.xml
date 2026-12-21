@@ -120,7 +120,7 @@
                 android:layout_height="@dimen/twenty"
                 android:layout_below="@+id/edit_icon"
                 android:layout_alignParentEnd="true"
-                android:layout_marginTop="5dp"></ImageView>
+                android:layout_marginTop="@dimen/five"></ImageView>
         </RelativeLayout>
 
         <View
@@ -212,7 +212,7 @@
                         style="@style/CustomTextStylePoppinsMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="@dimen/eight"
                         android:text="@string/delete"
                         android:textColor="@color/black" />
 

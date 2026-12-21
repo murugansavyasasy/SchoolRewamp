@@ -13,7 +13,7 @@
         android:layout_marginHorizontal="@dimen/sixteen"
         android:layout_marginEnd="@dimen/ten"
         android:paddingVertical="@dimen/ten"
-        android:paddingStart="12dp">
+        android:paddingStart="@dimen/twele">
 
         <ImageView
             android:id="@+id/imgCheck"
@@ -54,7 +54,7 @@
                     android:layout_height="wrap_content"
                     android:text="notebook (Max: 100.00 marks)"
                     android:textColor="@color/black"
-                    android:textSize="17sp"
+                    android:textSize="@dimen/seventeen_sp"
                     android:clickable="true"
                     android:focusable="true" />
 

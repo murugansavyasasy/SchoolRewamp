@@ -14,7 +14,7 @@
         android:layout_alignParentStart="true"
         android:layout_marginEnd="@dimen/ten"
         android:background="@drawable/circle_answer_background"
-        android:minWidth="180dp"
+        android:minWidth="@dimen/one_eighty"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/ten"
         android:paddingVertical="@dimen/five">
@@ -28,14 +28,14 @@
             <TextView
                 android:id="@+id/aboveText"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/five"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Swathi "
                 android:textColor="@color/black"
-                android:textSize="13sp"
+                android:textSize="@dimen/thirteen_sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/more_options"
                 app:layout_constraintStart_toStartOf="parent"
@@ -57,12 +57,12 @@
             style="@style/CustomTextStylePoppinsMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="@dimen/five"
             android:layout_marginEnd="@dimen/five"
-            android:maxWidth="250dp"
+            android:maxWidth="@dimen/two_hundred_fifty"
             android:text="Hi Mam . This is Ramys . Nice to meet you"
             android:textColor="@color/black"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
         <!-- Time -->
         <TextView
@@ -71,10 +71,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="@dimen/five"
             android:text="10 days ago"
             android:textColor="@color/black"
-            android:textSize="10sp" />
+            android:textSize="@dimen/ten_sp" />
 
     </LinearLayout>
 
@@ -90,7 +90,7 @@
         android:padding="@dimen/five"
         android:text="Private Reply"
         android:textColor="@color/black"
-        android:textSize="11sp" />
+        android:textSize="@dimen/eleven_sp" />
 
 
     <LinearLayout
@@ -112,7 +112,7 @@
             android:layout_height="wrap_content"
             android:text="I'm doing well"
             android:textColor="@color/black"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
 
         <!-- Time -->
@@ -122,10 +122,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="@dimen/five"
             android:text="10 days ago"
             android:textColor="@color/black"
-            android:textSize="10sp" />
+            android:textSize="@dimen/ten_sp" />
 
 
     </LinearLayout>

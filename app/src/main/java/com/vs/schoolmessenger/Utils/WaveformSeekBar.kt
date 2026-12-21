@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Utils
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -34,7 +36,7 @@ class WaveformSeekBar @JvmOverloads constructor(
 
 
     private val unPlayedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#D6D6D6")
+        color = AppColors.get(R.color.color_d6d6d6)
         strokeCap = Paint.Cap.ROUND
         strokeWidth = 6f
     }

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:insetLeft="6dp"
-    android:insetTop="6dp"
-    android:insetRight="6dp"
-    android:insetBottom="6dp">
+    android:insetLeft="@dimen/six"
+    android:insetTop="@dimen/six"
+    android:insetRight="@dimen/six"
+    android:insetBottom="@dimen/six">
 
     <shape android:shape="oval">
         <stroke
-            android:width="0.5dp"
-            android:color="#BDBDBD" />
+            android:width="@dimen/point_five"
+            android:color="@color/color_bdbdbd" />
         <solid android:color="@android:color/transparent" />
     </shape>
 

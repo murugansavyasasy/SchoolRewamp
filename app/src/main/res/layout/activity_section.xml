@@ -6,7 +6,7 @@
     android:background="@color/colorPrimaryRadiant">
     <LinearLayout
         android:id="@+id/lytHeader"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:background="@color/PrimaryColor"
         android:orientation="vertical"
@@ -17,7 +17,7 @@
         <View
             android:id="@+id/statusBarBackground"
             android:layout_width="match_parent"
-            android:layout_height="0dp" />
+            android:layout_height="@dimen/zero" />
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/fifty"
@@ -68,7 +68,7 @@
 
             <TextView
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="@dimen/ten"
@@ -105,8 +105,8 @@
             android:id="@+id/linear_viewmarkanalysis"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
+            android:layout_marginTop="@dimen/ten"
+            android:layout_marginBottom="@dimen/ten"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:paddingTop="@dimen/eight">
@@ -114,7 +114,7 @@
             <TextView
                 android:id="@+id/viewmarkanalysis"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="@dimen/eight"
@@ -143,21 +143,21 @@
     </LinearLayout>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/lytContent"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@drawable/rect_white_top_rounded"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
-        android:layout_marginTop="-20dp"
+        android:layout_marginStart="@dimen/twenty"
+        android:layout_marginEnd="@dimen/twenty"
+        android:layout_marginBottom="@dimen/twenty"
+        android:layout_marginTop="@dimen/minus_twenty"
         app:layout_constraintTop_toBottomOf="@id/lytHeader">
         <include
             android:id="@+id/stepIndicator"
             layout="@layout/layout_step_indicator"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/sixteen"
             app:layout_constraintEnd_toEndOf="parent"
@@ -165,8 +165,8 @@
             app:layout_constraintTop_toTopOf="parent" />
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rcSectionList"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             android:layout_marginTop="@dimen/eight"
             android:nestedScrollingEnabled="true"
             app:layout_constraintBottom_toTopOf="@+id/lblSelectionCount"
@@ -176,7 +176,7 @@
         <TextView
             android:id="@+id/lblSelectionCount"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/sixteen"
             android:layout_marginBottom="@dimen/eight"
@@ -192,7 +192,7 @@
             app:layout_constraintStart_toStartOf="parent" />
         <LinearLayout
             android:id="@+id/lytButtons"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/sixteen"
             android:layout_marginBottom="@dimen/twenty"
@@ -204,7 +204,7 @@
             <TextView
                 android:id="@+id/btnBack"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/fourty"
                 android:layout_marginEnd="@dimen/eight"
                 android:layout_weight="0.35"
@@ -217,7 +217,7 @@
             <TextView
                 android:id="@+id/btnContinue"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/fourty"
                 android:layout_weight="0.65"
                 android:background="@drawable/rect_primary_rounded"

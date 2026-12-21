@@ -1,5 +1,9 @@
 package com.vs.schoolmessenger.CommonScreens.SchoolList
 
+import com.vs.schoolmessenger.Utils.MessagesSteps
+
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Bitmap
@@ -128,6 +132,14 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         isToolBarPrimarySchool(
             mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
+        binding.lblSelectReceipients.isSelected = true
+        if (Constant.SELECTED_MENU_ID == Constant.M_COMMUNICATION) {
+            // Redesign, Messages only: step 2 of 3 and the message being sent
+            MessagesSteps.show(binding.layoutSteps, 2)
+            binding.layoutSteps.root.visibility = View.VISIBLE
+            MessagesSteps.bindPassCard(this, binding.layoutPassCard)
+        }
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.lblSendToMultipleSchool.setOnClickListener(this)
         binding.lblSelectReceipients.setOnClickListener(this)
@@ -366,15 +378,9 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         lblSelectedTab: TextView
     ) {
         isLoadData()
-        binding.lblSendToMultipleSchool.background = null
-        binding.lblSelectReceipients.background = null
-
-        lblSelectedTab.background = ContextCompat.getDrawable(this, R.drawable.white_radious)
-        lblSelectedTab.setTextColor(
-            ContextCompat.getColor(
-                application, R.color.black
-            )
-        )
+        // Redesign: segments are drawn from their selected state
+        binding.lblSendToMultipleSchool.isSelected = lblSelectedTab == binding.lblSendToMultipleSchool
+        binding.lblSelectReceipients.isSelected = lblSelectedTab == binding.lblSelectReceipients
     }
 
     private fun isGetAcademicYear() {
@@ -964,6 +970,13 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         lblSelectTarget.text = isSelectTarget
         if (isSelectTarget.equals("")) {
             lblSelectTarget.visibility = View.GONE
+        }
+        if (SELECTED_MENU_ID == M_COMMUNICATION) {
+            // Redesign: Messages review ticket (sent to the ticked schools)
+            MessagesSteps.fillReviewTicket(
+                this, dialogView, getString(R.string.send_to_multiple_school),
+                (binding.isSpinner.selectedItem as? AcademicYear)?.year?.let { getString(R.string.sc_msg_year_line, it) }
+            )
         }
         okButton.setOnClickListener {
             alertDialog.dismiss()

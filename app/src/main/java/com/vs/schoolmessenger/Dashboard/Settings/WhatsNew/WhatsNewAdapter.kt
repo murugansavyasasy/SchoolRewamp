@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Settings.WhatsNew
 
+import com.vs.schoolmessenger.Utils.SpotArt
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -71,6 +73,11 @@ class WhatsNewAdapter(
         private val swipeMoreRight = itemView.findViewById<TextView>(R.id.swipemoredata)
 
         fun bind(data: WhatsNewUpdateData, totalCount: Int, position: Int, context: Context) {
+            // Redesign: product-update illustration (package card, rocket badge)
+            SpotArt.bind(
+                itemView.findViewById(R.id.layoutSpotArt), R.drawable.ic_sc_package_amber,
+                R.color.sc_whats_new_bg, R.drawable.ic_sc_rocket_amber
+            )
             titleText.text = data.name
             descText.text = data.description
 

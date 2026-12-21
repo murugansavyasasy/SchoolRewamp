@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign: faint 18dp dot grid (splash / onboarding background) -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/sc_dot_tile"
+    android:tileMode="repeat" />

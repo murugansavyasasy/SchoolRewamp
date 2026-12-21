@@ -3,14 +3,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_height="32dp"
-    android:layout_marginEnd="8dp"
-    android:layout_marginBottom="8dp"
+    android:layout_height="@dimen/thirty_two"
+    android:layout_marginEnd="@dimen/eight"
+    android:layout_marginBottom="@dimen/eight"
     android:background="@drawable/bg_one_view_hidden_chip"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp">
+    android:paddingStart="@dimen/twele"
+    android:paddingEnd="@dimen/twele">
 
     <TextView
         android:id="@+id/lblChipTitle"
@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:maxLines="1"
         android:textColor="@color/one_view_text_secondary"
-        android:textSize="13sp"
+        android:textSize="@dimen/thirteen_sp"
         tools:text="Health" />
 
     <TextView
@@ -27,8 +27,8 @@
         style="@style/CustomTextStylePoppinsMedium"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="6dp"
+        android:layout_marginStart="@dimen/six"
         android:textColor="@color/one_view_text_muted"
-        android:textSize="13sp"
+        android:textSize="@dimen/thirteen_sp"
         tools:text="8" />
 </LinearLayout>

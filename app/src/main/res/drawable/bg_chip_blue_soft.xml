@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft blue info chip (e.g. assigned date, subject) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/color_e3efff" />
+    <corners android:radius="@dimen/fifty" />
+</shape>

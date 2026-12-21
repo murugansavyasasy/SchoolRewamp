@@ -1,5 +1,17 @@
 package com.vs.schoolmessenger.Dashboard.Combination
 
+import android.text.style.StyleSpan
+
+import android.text.style.RelativeSizeSpan
+
+import android.text.style.ForegroundColorSpan
+
+import android.text.Spanned
+
+import android.text.SpannableStringBuilder
+
+import android.graphics.Typeface
+
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.view.Gravity
@@ -41,6 +53,10 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
 
 
     private var userDetails: UserDetails? = null
+
+    // Redesign: the child picked on the Student/Parent tab; Proceed opens it (a selection is required)
+    private var selectedChild: ChildDetails? = null
+    private var isParentTab = false
 
 
     override fun setupViews() {
@@ -102,13 +118,12 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
             }
         }
 
-        if (staffRole == Constant.isStaffRole || staffRole.isEmpty()) {
-            binding.btnGo.visibility = View.GONE
-            binding.proceedlabel.visibility = View.GONE
-        } else {
-            binding.btnGo.visibility = View.VISIBLE
-            binding.proceedlabel.visibility = View.VISIBLE
-        }
+        // Staff tab: Proceed as before (hidden for staff, who open a school by tapping it).
+        // Student/Parent tab: Proceed is always shown and opens the selected child.
+        val showProceed = isParentTab || !(staffRole == Constant.isStaffRole || staffRole.isEmpty())
+        binding.btnGo.visibility = if (showProceed) View.VISIBLE else View.GONE
+        binding.proceedlabel.visibility = if (showProceed) View.VISIBLE else View.GONE
+        renderProceed()
 
         if (isStaff) {
             binding.lblTeacher.text = roleName
@@ -119,20 +134,59 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
         }
 
         binding.btnGo.setOnClickListener {
-            isSchoolDashBoardData = null
-            val staffDetails = userDetails!!.staff_details.get(0)
-            if (staffDetails != null) {
-                SharedPreference.putStaffDetails(this, staffDetails)
-                val intent = Intent(this, SchoolDashboard::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
+            if (isParentTab) {
+                val child = selectedChild
+                if (child == null) {
+                    Toast.makeText(this, getString(R.string.sc_select_account_first), Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                Constant.isParentDashBoardData = null
+                onItemClick(child)
             } else {
-                Toast.makeText(
-                    this,
-                    resources.getString(R.string.Staff_details_available),
-                    Toast.LENGTH_SHORT
-                ).show()
+                // Existing behaviour: management roles proceed with the first staff account
+                isSchoolDashBoardData = null
+                val staffDetails = userDetails!!.staff_details.get(0)
+                if (staffDetails != null) {
+                    SharedPreference.putStaffDetails(this, staffDetails)
+                    val intent = Intent(this, SchoolDashboard::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(
+                        this,
+                        resources.getString(R.string.Staff_details_available),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
+        }
+    }
+
+    /** Student/Parent tab: Proceed is enabled once a child is selected (the staff tab is unchanged). */
+    private fun renderProceed() {
+        val hasSelection = !isParentTab || selectedChild != null
+        binding.btnGo.isEnabled = hasSelection
+        binding.btnGo.alpha = if (hasSelection) 1f else 0.5f
+        val child = selectedChild
+        if (isParentTab && child != null) {
+            // Student/Parent tab: the selected child's name beside Proceed
+            binding.proceedlabel.text = SpannableStringBuilder().apply {
+                append(getString(R.string.sc_selected))
+                setSpan(RelativeSizeSpan(0.9f), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                append("\n")
+                val start = length
+                append(child.name)
+                setSpan(StyleSpan(Typeface.BOLD), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(RelativeSizeSpan(1.2f), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(
+                    ForegroundColorSpan(ContextCompat.getColor(this@PrioritySelection, R.color.sc_ink)),
+                    start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        } else {
+            binding.proceedlabel.setText(
+                if (hasSelection) R.string.click_proceed_to_continue else R.string.sc_select_account_first
+            )
         }
     }
 
@@ -141,6 +195,9 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
     }
 
     private fun isLoadData(isStaff: Boolean) {
+        isParentTab = !isStaff
+        selectedChild = null
+        renderProceed()
         if (isStaff) {
             val staffDetails = userDetails!!.staff_details
             if (!staffDetails.isNullOrEmpty()) {
@@ -164,7 +221,9 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
         } else {
             val childDetails = userDetails!!.child_details
             if (!childDetails.isNullOrEmpty()) {
-                isStudentDetailAdapter = StudentDetailAdapter(childDetails, this, this)
+                isStudentDetailAdapter = StudentDetailAdapter(childDetails, this, this) {
+                    selectedChild = it; renderProceed()
+                }
                 binding.recyclerViews.layoutManager = LinearLayoutManager(this)
                 binding.recyclerViews.adapter = isStudentDetailAdapter
             } else {
@@ -243,9 +302,9 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
                 binding.lblLoginTeacherOrParent.text =
                     resources.getString(R.string.Login_Student_Parent)
                 binding.lblTeacher.background = null
-                binding.lblTeacher.setTextColor(ContextCompat.getColor(this, R.color.dark_blue))
-                binding.btnGo.visibility = View.GONE
-                binding.proceedlabel.visibility = View.GONE
+                binding.lblTeacher.setTextColor(ContextCompat.getColor(this, R.color.sc_ink_secondary))
+                binding.btnGo.visibility = View.VISIBLE
+                binding.proceedlabel.visibility = View.VISIBLE
                 isLoadData(false)
                 Constant.isParentChoose = true
             }
@@ -260,10 +319,7 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
                         getString(R.string.Login_As) + " " + userDetails!!.role_name
                 }
                 binding.lblParent.background = null
-                binding.lblParent.setTextColor(ContextCompat.getColor(this, R.color.dark_blue))
-
-                val showButton = userDetails?.staff_role != Constant.isStaffRole
-                binding.btnGo.visibility = if (showButton) View.VISIBLE else View.GONE
+                binding.lblParent.setTextColor(ContextCompat.getColor(this, R.color.sc_ink_secondary))
 
                 if (userDetails!!.staff_role == Constant.isStaffRole) {
                     binding.btnGo.visibility = View.GONE
@@ -277,8 +333,9 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
 
             }
         }
-        isClickingId.background = ContextCompat.getDrawable(this, R.drawable.bg_blue)
-        isClickingId.setTextColor(ContextCompat.getColor(this, R.color.white))
+        // Redesign: chosen role tab = white segment with brand text; the other tab is plain grey text
+        isClickingId.background = ContextCompat.getDrawable(this, R.drawable.sc_segment_selected)
+        isClickingId.setTextColor(ContextCompat.getColor(this, R.color.sc_primary_strong))
     }
 
     override fun onItemClick(data: ChildDetails) {

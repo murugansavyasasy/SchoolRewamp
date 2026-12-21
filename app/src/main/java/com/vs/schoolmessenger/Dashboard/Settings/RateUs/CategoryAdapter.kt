@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Settings.RateUs
 
+import com.vs.schoolmessenger.Utils.ChipToggle
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -27,7 +29,7 @@ class CategoryAdapter(
         val item = items[position]
 
         holder.txt.text = item.name
-        holder.txt.isSelected = item.selected == true
+        ChipToggle.bind(holder.txt, item.selected == true)
 
         holder.txt.setOnClickListener {
             item.selected = !(item.selected ?: false)

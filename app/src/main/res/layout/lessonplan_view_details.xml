@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -112,7 +112,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginStart="15dp"
+                android:layout_marginStart="@dimen/fifteen"
                 android:layout_marginEnd="@dimen/five"
                 android:paddingStart="@dimen/eighteen_sp"
                 android:paddingEnd="@dimen/eighteen_sp"
@@ -211,8 +211,8 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcyLessonViewPlan"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/sixteen"
         app:layout_constraintBottom_toBottomOf="parent"

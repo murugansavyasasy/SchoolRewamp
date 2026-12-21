@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="14dp"
+    android:layout_marginBottom="@dimen/fourteen"
     android:background="@drawable/lib_bg_card"
     android:orientation="vertical">
 
@@ -14,7 +14,7 @@
         android:background="?attr/selectableItemBackground"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="@dimen/sixteen">
 
         <TextView
             android:id="@+id/tvAvatar"
@@ -22,9 +22,9 @@
             tools:text="AM" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_marginStart="@dimen/fourteen"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -36,33 +36,33 @@
                 android:fontFamily="@font/inter_bold"
                 android:maxLines="1"
                 android:textColor="@color/lib_text"
-                android:textSize="18sp"
+                android:textSize="@dimen/eighteen_sp"
                 tools:text="APSAR M" />
 
             <TextView
                 android:id="@+id/tvMeta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 android:ellipsize="end"
                 android:fontFamily="@font/inter_regular"
                 android:maxLines="1"
                 android:textColor="@color/lib_text_secondary"
-                android:textSize="14sp"
+                android:textSize="@dimen/fourteen_sp"
                 tools:text="SS-348 · PrKG – A6" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvBookCount"
             style="@style/LibPill"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/eight"
             android:backgroundTint="@color/lib_blue_soft"
             android:textColor="@color/lib_blue_text"
             tools:text="1 book" />
 
         <ImageView
             style="@style/LibChevron"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/eight"
             android:contentDescription="@null" />
     </LinearLayout>
 

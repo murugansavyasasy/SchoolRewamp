@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -27,7 +27,7 @@
     <ScrollView
         android:id="@+id/svOverallCreateQE"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -94,7 +94,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_marginEnd="@dimen/ten"
                 android:contentDescription="Filter"
-                android:padding="4dp"
+                android:padding="@dimen/four"
                 android:src="@drawable/filter_icon" />
 
 
@@ -190,7 +190,7 @@
 
                 <EditText
                     android:id="@+id/edtSearch"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/ten"
                     android:background="@android:color/transparent"
@@ -251,7 +251,7 @@
 
                     <LinearLayout
                         android:id="@+id/lnrSaveAllMarks2"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/five"
@@ -273,7 +273,7 @@
 
                     <LinearLayout
                         android:id="@+id/lnrPublish"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/five"
@@ -310,8 +310,8 @@
 
                 <ImageView
                     android:id="@+id/imgEmpty"
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
+                    android:layout_width="@dimen/one_twenty"
+                    android:layout_height="@dimen/one_twenty"
                     android:layout_marginBottom="@dimen/ten"
                     android:contentDescription="No students"
                     android:src="@drawable/no_student_report_message" />

@@ -5,9 +5,9 @@
     <item>
         <shape
             android:shape="ring"
-            android:thickness="10dp"
+            android:thickness="@dimen/ten"
             android:useLevel="false">
-            <solid android:color="#E0E0E0" />
+            <solid android:color="@color/very_dark_gray3" />
         </shape>
     </item>
 
@@ -15,9 +15,9 @@
     <item android:id="@android:id/progress">
         <shape
             android:shape="ring"
-            android:thickness="10dp"
+            android:thickness="@dimen/ten"
             android:useLevel="true">
-            <solid android:color="#FFD633" />
+            <solid android:color="@color/color_ffd633" />
         </shape>
     </item>
 

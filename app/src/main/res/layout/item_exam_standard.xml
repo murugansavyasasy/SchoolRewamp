@@ -13,7 +13,7 @@
         android:layout_height="@dimen/twenty_two"
         android:layout_gravity="top|end"
         android:layout_margin="@dimen/eight"
-        android:padding="4dp"
+        android:padding="@dimen/four"
         android:background="@drawable/bg_check_badge"
         android:src="@drawable/ic_check_mark_primary"
         app:tint="@color/PrimaryColor"

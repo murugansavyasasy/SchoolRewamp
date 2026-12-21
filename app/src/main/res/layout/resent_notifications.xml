@@ -1,154 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Notification on the thread (timeline), redesign: a node on the vertical line (voice = amber mic, text =
+     soft "Aa", today's newest = brand with a highlight card and a Today chip), title, message and time.
+     Ids and view types are unchanged; node, chip and card are set in NotificationAdapter. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fab"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_timeline_line"
+    android:paddingBottom="@dimen/twenty_two">
 
-    <RelativeLayout
+    <!-- Highlight card (today's newest) -->
+    <View
+        android:id="@+id/viewHighlight"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/zero"
+        android:layout_alignTop="@id/linear_layout"
+        android:layout_alignBottom="@id/linear_layout"
+        android:layout_marginStart="@dimen/fourty_four"
+        android:background="@drawable/sc_timeline_card"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/imgNode"
+        android:layout_width="@dimen/fourty_four"
+        android:layout_height="@dimen/fourty_four"
+        android:layout_marginStart="@dimen/two"
+        android:layout_marginTop="@dimen/eight"
+        android:background="@drawable/sc_node_soft"
+        android:elevation="@dimen/two"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/thirteen"
+        android:src="@drawable/ic_sc_text_aa_bold"
+        app:tint="@color/sc_primary_strong" />
+
+    <LinearLayout
+        android:id="@+id/linear_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/five"
-        android:layout_marginEnd="@dimen/five">
+        android:background="?attr/selectableItemBackground"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/twele"
+        android:paddingTop="@dimen/eighteen"
+        android:paddingEnd="@dimen/fourteen"
+        android:paddingBottom="@dimen/fourteen"
+        android:layout_marginStart="@dimen/fourty_four">
 
-        <RelativeLayout
-            android:id="@+id/fab"
+        <TextView
+            android:id="@+id/first_letter"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/linear_layout2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginEnd="@dimen/ten">
+            android:orientation="vertical">
 
             <LinearLayout
-                android:id="@+id/linear_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/first_letter"
-                    android:layout_width="@dimen/twenty_seven"
-                    android:layout_height="@dimen/twenty_seven"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:background="@drawable/notification_contact_bg"
-                    android:gravity="center"
-                    android:text=""
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/sixteen_sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                    android:id="@+id/lblTitle"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:padding="@dimen/ten"
-                    android:paddingBottom="@dimen/twenty">
+                    android:text=""
+                    android:textSize="@dimen/sixteen_point_five_sp" />
 
-                    <TextView
-                        android:textAlignment="viewStart"
-                        android:id="@+id/lblTitle"
-                        style="@style/CustomTextStylePoppinsMedium1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginBottom="@dimen/three"
-                        android:text="Text Message"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/fifteen_sp" />
-
-                    <TextView
-                        android:textAlignment="viewStart"
-                        android:id="@+id/lblContent"
-                        style="@style/CustomTextStylePoppinsRegular"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginTop="@dimen/ten"
-                        android:layout_marginEnd="@dimen/thirty"
-                        android:layout_marginBottom="@dimen/five"
-                        android:text="Probably at least one of the constraints in the following list is one you don't want."
-                        android:textColor="@color/mild_grey6"
-                        android:textSize="@dimen/fifteen_sp" />
-
-
-                    <LinearLayout
-                        android:id="@+id/linear_layout2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:weightSum="2">
-
-
-                        <TextView
-                            android:textAlignment="viewStart"
-                            android:id="@+id/notification_date"
-                            style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/ten"
-                            android:layout_marginEnd="@dimen/ten"
-                            android:layout_weight="1"
-                            android:text="10/09/2025"
-                            android:textColor="@color/grey"
-                            android:textSize="@dimen/thirteen_sp" />
-
-                        <TextView
-                            android:textAlignment="viewEnd"
-                            android:id="@+id/lblSendBy"
-                            style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/ten"
-                            android:layout_marginEnd="@dimen/ten"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="Saranraj"
-                            android:textColor="@color/sky_blue0"
-                            android:textSize="@dimen/thirteen_sp" />
-
-
-                    </LinearLayout>
-
-
-                    <View
-                        android:id="@+id/line"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/one"
-                        android:layout_above="@+id/lblSendBy"
-                        android:layout_marginTop="@dimen/fifteen"
-                        android:background="@color/gray"
-                        android:visibility="visible"></View>
-
-
-                </LinearLayout>
-
+                <TextView
+                    android:id="@+id/lblToday"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/twenty_two"
+                    android:layout_marginStart="@dimen/eight"
+                    android:background="@drawable/sc_chip_today"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/eight"
+                    android:paddingEnd="@dimen/eight"
+                    android:text="@string/sc_today"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/twele_sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <TextView
-                android:id="@+id/lblView"
+                android:id="@+id/lblContent"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:lineSpacingExtra="@dimen/four"
+                android:text=""
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fifteen_sp" />
+
+            <TextView
+                android:id="@+id/notification_date"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eight"
+                android:drawablePadding="@dimen/six"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center_vertical"
+                android:text=""
+                android:textColor="@color/sc_ink_muted"
+                android:textSize="@dimen/thirteen_sp"
+                app:drawableStartCompat="@drawable/ic_sc_clock_small"
+                app:drawableTint="@color/sc_ink_muted" />
+
+            <TextView
+                android:id="@+id/lblSendBy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/linear_layout"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/five"
-                android:text="@string/view_"
-                android:textColor="@color/navi_blue1"
                 android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
 
-        </RelativeLayout>
-
-    </RelativeLayout>
+    <TextView
+        android:id="@+id/lblView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/lblNotification"
-        android:layout_width="@dimen/fifteen"
-        android:layout_height="@dimen/fifteen"
-        android:layout_alignParentEnd="true"
-        android:layout_marginTop="@dimen/five"
-        android:layout_marginEnd="@dimen/twenty_three"
-        android:background="@drawable/circle_dark_blue"
-        android:elevation="@dimen/ten"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:visibility="gone" />
 
+    <!-- Old divider (the thread replaces it) -->
+    <View
+        android:id="@+id/line"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/zero"
+        android:layout_below="@id/linear_layout" />
 </RelativeLayout>
-

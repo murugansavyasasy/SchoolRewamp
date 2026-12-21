@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White pill with a light border, for a white dialog button that has to stand out on a white
+     card (show_error_alert OK) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/white" />
+    <corners android:radius="@dimen/twenty_six" />
+    <stroke android:width="@dimen/one_point_five" android:color="@color/communication_card_stroke" />
+</shape>

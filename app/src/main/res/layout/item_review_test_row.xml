@@ -3,8 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingHorizontal="12dp"
-    android:paddingTop="12dp">
+    android:paddingHorizontal="@dimen/twele"
+    android:paddingTop="@dimen/twele">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,43 +15,43 @@
         <TextView
             android:id="@+id/txtReviewTestNumber"
             style="bold"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
             android:background="@drawable/bg_test_number_badge"
             android:gravity="center"
             android:text="1"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="@dimen/twele_sp" />
 
         <TextView
             android:id="@+id/txtReviewExamName"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/eight"
             android:layout_weight="1"
             android:text=""
             android:textAlignment="viewStart"
-            android:textColor="#1A1A2E"
-            android:textSize="14sp" />
+            android:textColor="@color/color_1a1a2e"
+            android:textSize="@dimen/fourteen_sp" />
 
         <TextView
             android:id="@+id/txtReviewSession"
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
-            android:layout_height="26dp"
-            android:layout_marginEnd="10dp"
+            android:layout_height="@dimen/twenty_six"
+            android:layout_marginEnd="@dimen/ten"
             android:background="@drawable/bg_session_chip"
             android:gravity="center"
-            android:paddingHorizontal="10dp"
+            android:paddingHorizontal="@dimen/ten"
             android:text="@string/fn"
             android:textColor="@color/PrimaryColor"
-            android:textSize="11sp" />
+            android:textSize="@dimen/eleven_sp" />
 
         <ImageView
             android:id="@+id/imgReviewDelete"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="@dimen/eighteen"
+            android:layout_height="@dimen/eighteen"
             android:src="@drawable/delete_bin" />
 
         <TextView
@@ -59,57 +59,57 @@
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="@dimen/four"
             android:text="@string/remove"
-            android:textColor="#FF3B30"
-            android:textSize="12sp" />
+            android:textColor="@color/color_ff3b30"
+            android:textSize="@dimen/twele_sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/ten"
         android:orientation="horizontal">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_review_chip"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="@dimen/eight">
 
             <TextView
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/date"
-                android:textColor="#9E9E9E"
+                android:textColor="@color/light_gray_6"
                 android:textAllCaps="true"
-                android:textSize="10sp" />
+                android:textSize="@dimen/ten_sp" />
 
             <TextView
                 android:id="@+id/txtReviewDate"
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 android:text=""
-                android:textColor="#1A1A2E"
-                android:textSize="12sp" />
+                android:textColor="@color/color_1a1a2e"
+                android:textSize="@dimen/twele_sp" />
         </LinearLayout>
 
         <View
-            android:layout_width="6dp"
-            android:layout_height="0dp" />
+            android:layout_width="@dimen/six"
+            android:layout_height="@dimen/zero" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_review_chip"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="@dimen/eight">
 
             <TextView
                 style="@style/CustomTextStylePoppinsBold"
@@ -117,49 +117,49 @@
                 android:layout_height="wrap_content"
                 android:text="@string/Max"
                 android:textAllCaps="true"
-                android:textColor="#9E9E9E"
-                android:textSize="10sp" />
+                android:textColor="@color/light_gray_6"
+                android:textSize="@dimen/ten_sp" />
 
             <TextView
                 android:id="@+id/txtReviewMax"
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 android:text="100"
-                android:textColor="#1A1A2E"
-                android:textSize="12sp" />
+                android:textColor="@color/color_1a1a2e"
+                android:textSize="@dimen/twele_sp" />
         </LinearLayout>
 
         <View
-            android:layout_width="6dp"
-            android:layout_height="0dp" />
+            android:layout_width="@dimen/six"
+            android:layout_height="@dimen/zero" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_review_chip"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="@dimen/eight">
 
             <TextView
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/min"
-                android:textColor="#9E9E9E"
-                android:textSize="10sp" />
+                android:textColor="@color/light_gray_6"
+                android:textSize="@dimen/ten_sp" />
 
             <TextView
                 android:id="@+id/txtReviewMin"
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 android:text="35"
-                android:textColor="#1A1A2E"
-                android:textSize="12sp" />
+                android:textColor="@color/color_1a1a2e"
+                android:textSize="@dimen/twele_sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -167,11 +167,11 @@
         android:id="@+id/lytSyllabusSection"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/eight"
         android:background="@drawable/bg_review_chip"
         android:orientation="vertical"
-        android:padding="8dp"
-        android:layout_marginBottom="10dp"
+        android:padding="@dimen/eight"
+        android:layout_marginBottom="@dimen/ten"
         android:visibility="gone">
 
         <TextView
@@ -179,24 +179,24 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/syllabus"
-            android:textColor="#9E9E9E"
-            android:textSize="10sp" />
+            android:textColor="@color/light_gray_6"
+            android:textSize="@dimen/ten_sp" />
 
         <TextView
             android:id="@+id/txtReviewSyllabus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:text="—"
-            android:textColor="#1A1A2E"
-            android:textSize="12sp" />
+            android:textColor="@color/color_1a1a2e"
+            android:textSize="@dimen/twele_sp" />
     </LinearLayout>
 
     <View
         android:id="@+id/dividerTestRow"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="12dp"
-        android:background="#F0F0F0" />
+        android:layout_height="@dimen/one"
+        android:layout_marginTop="@dimen/twele"
+        android:background="@color/color_f0f0f0" />
 
 </LinearLayout>

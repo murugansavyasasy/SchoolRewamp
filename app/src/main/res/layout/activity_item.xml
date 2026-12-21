@@ -1,10 +1,10 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="36dp"
-    android:layout_margin="6dp"
+    android:layout_height="@dimen/thirty_six"
+    android:layout_margin="@dimen/six"
     android:background="@drawable/bg_chip"
     android:gravity="center"
-    android:paddingHorizontal="20dp"
+    android:paddingHorizontal="@dimen/twenty"
     android:text="Paper 1"
     android:textColor="@color/black"
-    android:textSize="14sp" />
+    android:textSize="@dimen/fourteen_sp" />

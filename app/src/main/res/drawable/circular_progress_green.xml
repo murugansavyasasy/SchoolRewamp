@@ -3,18 +3,18 @@
     <item>
         <shape android:shape="ring"
             android:innerRadiusRatio="2.8"
-            android:thickness="12dp"
+            android:thickness="@dimen/twele"
             android:useLevel="false">
-            <solid android:color="#FFE0B2" />
+            <solid android:color="@color/color_ffe0b2" />
         </shape>
     </item>
     <item>
         <rotate android:fromDegrees="270" android:toDegrees="270">
             <shape android:shape="ring"
                 android:innerRadiusRatio="2.8"
-                android:thickness="12dp"
+                android:thickness="@dimen/twele"
                 android:useLevel="true">
-                <solid android:color="#FF9800" />
+                <solid android:color="@color/color_ff9800" />
             </shape>
         </rotate>
     </item>

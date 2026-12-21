@@ -1,5 +1,10 @@
 package com.vs.schoolmessenger.CommonScreens.SelectRecipient
 
+import com.vs.schoolmessenger.Utils.MessagesSteps
+
+
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Bitmap
@@ -143,6 +148,8 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         isToolBarPrimarySchool(
             mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
+        setupMessagesChrome()
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
 
@@ -228,8 +235,6 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                     }
                     tapVisibility()
                 } else {
-                    binding.lblSupportMail.paintFlags =
-                        binding.lblSupportMail.paintFlags or Paint.UNDERLINE_TEXT_FLAG
                     binding.rytAcademicYear.visibility = View.VISIBLE
                     binding.tabLayout.visibility = View.GONE
                 }
@@ -942,7 +947,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 selectedIds.clear()
                 binding.btnSpecificStudent.isEnabled = false
                 binding.btnSpecificStudent.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.bg_gray)
+                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.sc_btn_outline_state)
                 binding.chAllSelect.isChecked = false
 
                 when (isSelectedType) {
@@ -1031,7 +1036,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 //                    Every time when we change the Class we need to disable the specfic student
                     binding.btnSpecificStudent.isEnabled = false
                     binding.btnSpecificStudent.background =
-                        ContextCompat.getDrawable(this@RecipientActivity, R.drawable.bg_gray)
+                        ContextCompat.getDrawable(this@RecipientActivity, R.drawable.sc_btn_outline_state)
                     binding.chAllSelect.isChecked = false
                     isLoadData(isSection)
                 }
@@ -1236,19 +1241,28 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     }
 
 
+    /** Redesign, Messages only: step 2 of 3 and the message being sent, with Edit back to the compose step. */
+    private fun setupMessagesChrome() {
+        if (SELECTED_MENU_ID != M_COMMUNICATION) return
+        MessagesSteps.show(binding.layoutSteps, 2)
+        binding.layoutSteps.root.visibility = View.VISIBLE
+        MessagesSteps.bindPassCard(this, binding.layoutPassCard)
+        binding.lblSend.text = getString(R.string.sc_msg_continue)
+    }
+
     private fun changeTapBg(type: Int) {
 
         isClickedTab = type
+        // Redesign: the selected recipient-type tile is drawn from its state (no background swap)
+        binding.tapEntireSchool.isSelected = type == Constant.isSchool
+        binding.tapStandards.isSelected = type == Constant.isStandard
+        binding.tabSectionsStudent.isSelected = type == Constant.isSection
+        binding.tabGroups.isSelected = type == Constant.isGroup
+        binding.tapStaffs.isSelected = type == Constant.isStaff
 
         when (type) {
             Constant.isSchool -> {
                 isSelectedType = 0
-                binding.tapEntireSchool.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.white_radious)
-                binding.tapStandards.background = null
-                binding.tabSectionsStudent.background = null
-                binding.tabGroups.background = null
-                binding.tapStaffs.background = null
                 binding.nomessageEntire.visibility = View.VISIBLE
                 binding.nomessage.visibility = View.GONE
                 binding.txtNoData.visibility = View.GONE
@@ -1272,12 +1286,6 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
             Constant.isStandard -> {
                 isSelectedType = 1
-                binding.tapEntireSchool.background = null
-                binding.tapStandards.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.white_radious)
-                binding.tabSectionsStudent.background = null
-                binding.tabGroups.background = null
-                binding.tapStaffs.background = null
 
                 binding.nomessage.visibility = View.GONE
                 binding.nomessageEntire.visibility = View.GONE
@@ -1304,12 +1312,6 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
             Constant.isSection -> {
                 isSelectedType = 2
-                binding.tapEntireSchool.background = null
-                binding.tapStandards.background = null
-                binding.tabSectionsStudent.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.white_radious)
-                binding.tabGroups.background = null
-                binding.tapStaffs.background = null
 
                 binding.nomessage.visibility = View.GONE
                 binding.nomessageEntire.visibility = View.GONE
@@ -1340,17 +1342,11 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 }
                 binding.btnSpecificStudent.isEnabled = false
                 binding.btnSpecificStudent.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.bg_gray)
+                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.sc_btn_outline_state)
             }
 
             Constant.isGroup -> {
                 isSelectedType = 3
-                binding.tapEntireSchool.background = null
-                binding.tapStandards.background = null
-                binding.tabSectionsStudent.background = null
-                binding.tabGroups.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.white_radious)
-                binding.tapStaffs.background = null
 
                 binding.nomessage.visibility = View.GONE
                 binding.nomessageEntire.visibility = View.GONE
@@ -1378,12 +1374,6 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
             Constant.isStaff -> {
                 isSelectedType = 4
-                binding.tapEntireSchool.background = null
-                binding.tapStandards.background = null
-                binding.tabSectionsStudent.background = null
-                binding.tabGroups.background = null
-                binding.tapStaffs.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.white_radious)
 
                 binding.nomessage.visibility = View.GONE
                 binding.nomessageEntire.visibility = View.GONE
@@ -1817,6 +1807,13 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         alertMessage.text = isMessage
         lblSelectTarget.text = isSelectTarget
         lblSelectTarget.visibility = if (isSelectTarget.isEmpty()) View.GONE else View.VISIBLE
+        if (SELECTED_MENU_ID == M_COMMUNICATION) {
+            // Redesign: Messages review ticket (school and the chosen academic year)
+            MessagesSteps.fillReviewTicket(
+                this, dialogView, isStaffDetails?.school_name.orEmpty(),
+                (binding.isSpinner.selectedItem as? AcademicYear)?.year?.let { getString(R.string.sc_msg_year_line, it) }
+            )
+        }
 
         okButton.setOnClickListener {
             alertDialog.dismiss()
@@ -1950,11 +1947,11 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             if (isSectionSelectedIds.size == 1) {
                 binding.btnSpecificStudent.isEnabled = true
                 binding.btnSpecificStudent.background =
-                    ContextCompat.getDrawable(this, R.drawable.bg_orange)
+                    ContextCompat.getDrawable(this, R.drawable.sc_btn_outline_state)
             } else {
                 binding.btnSpecificStudent.isEnabled = false
                 binding.btnSpecificStudent.background =
-                    ContextCompat.getDrawable(this, R.drawable.bg_gray)
+                    ContextCompat.getDrawable(this, R.drawable.sc_btn_outline_state)
             }
         }
     }
@@ -1979,11 +1976,11 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             if (isSectionSelectedIds.size == 1) {
                 binding.btnSpecificStudent.isEnabled = true
                 binding.btnSpecificStudent.background =
-                    ContextCompat.getDrawable(this, R.drawable.bg_orange)
+                    ContextCompat.getDrawable(this, R.drawable.sc_btn_outline_state)
             } else {
                 binding.btnSpecificStudent.isEnabled = false
                 binding.btnSpecificStudent.background =
-                    ContextCompat.getDrawable(this, R.drawable.bg_gray)
+                    ContextCompat.getDrawable(this, R.drawable.sc_btn_outline_state)
             }
         }
     }

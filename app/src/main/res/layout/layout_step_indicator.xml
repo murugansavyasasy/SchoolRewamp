@@ -3,8 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:paddingHorizontal="12dp"
-    android:paddingVertical="12dp"
+    android:paddingHorizontal="@dimen/twele"
+    android:paddingVertical="@dimen/twele"
     android:gravity="center_vertical">
 
     <LinearLayout
@@ -15,33 +15,33 @@
 
         <TextView
             android:id="@+id/step1"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_step_active"
             android:gravity="center"
             android:text="✓"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/lblStep1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/four"
             android:text="@string/Standard"
             android:textColor="@color/PrimaryColor"
-            android:textSize="10sp"
+            android:textSize="@dimen/ten_sp"
             android:textStyle="bold" />
     </LinearLayout>
 
     <View
         android:id="@+id/line1"
-        android:layout_width="0dp"
-        android:layout_height="1.5dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one_point_five"
         android:layout_weight="1"
         android:layout_marginBottom="@dimen/ten"
-        android:background="#CCCCCC" />
+        android:background="@color/mild_grey1" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -51,32 +51,32 @@
 
         <TextView
             android:id="@+id/step2"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_step_inactive"
             android:gravity="center"
             android:text="2"
-            android:textColor="#AAAAAA"
-            android:textSize="14sp"
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/lblStep2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/four"
             android:text="@string/sections"
-            android:textColor="#AAAAAA"
-            android:textSize="10sp" />
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/ten_sp" />
     </LinearLayout>
 
     <View
         android:id="@+id/line2"
-        android:layout_width="0dp"
-        android:layout_height="1.5dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one_point_five"
         android:layout_weight="1"
         android:layout_marginBottom="@dimen/ten"
-        android:background="#CCCCCC" />
+        android:background="@color/mild_grey1" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -86,32 +86,32 @@
 
         <TextView
             android:id="@+id/step3"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_step_inactive"
             android:gravity="center"
             android:text="3"
-            android:textColor="#AAAAAA"
-            android:textSize="14sp"
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/lblStep3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/four"
             android:text="@string/subjects"
-            android:textColor="#AAAAAA"
-            android:textSize="10sp" />
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/ten_sp" />
     </LinearLayout>
 
     <View
         android:id="@+id/line3"
-        android:layout_width="0dp"
-        android:layout_height="1.5dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one_point_five"
         android:layout_weight="1"
         android:layout_marginBottom="@dimen/ten"
-        android:background="#CCCCCC" />
+        android:background="@color/mild_grey1" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -121,32 +121,32 @@
 
         <TextView
             android:id="@+id/step4"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_step_inactive"
             android:gravity="center"
             android:text="4"
-            android:textColor="#AAAAAA"
-            android:textSize="14sp"
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/lblStep4"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/four"
             android:text="@string/details"
-            android:textColor="#AAAAAA"
-            android:textSize="10sp" />
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/ten_sp" />
     </LinearLayout>
 
     <View
         android:id="@+id/line4"
-        android:layout_width="0dp"
-        android:layout_height="1.5dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one_point_five"
         android:layout_weight="1"
         android:layout_marginBottom="@dimen/ten"
-        android:background="#CCCCCC" />
+        android:background="@color/mild_grey1" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -156,23 +156,23 @@
 
         <TextView
             android:id="@+id/step5"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_step_inactive"
             android:gravity="center"
             android:text="5"
-            android:textColor="#AAAAAA"
-            android:textSize="14sp"
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/lblStep5"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/four"
             android:text="@string/review"
-            android:textColor="#AAAAAA"
-            android:textSize="10sp" />
+            android:textColor="@color/color_aaaaaa"
+            android:textSize="@dimen/ten_sp" />
     </LinearLayout>
 
 </LinearLayout>

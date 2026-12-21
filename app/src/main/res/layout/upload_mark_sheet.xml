@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -27,7 +27,7 @@
     <ScrollView
         android:id="@+id/svOverallCreateQE"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -76,7 +76,7 @@
                 android:layout_marginHorizontal="@dimen/ten"
                 android:layout_marginTop="@dimen/fifteen"
                 app:cardBackgroundColor="@android:color/transparent"
-                app:cardCornerRadius="12dp"
+                app:cardCornerRadius="@dimen/twele"
                 app:cardElevation="@dimen/five">
 
                 <LinearLayout
@@ -141,7 +141,7 @@
                             android:layout_centerVertical="true"
                             android:layout_marginEnd="@dimen/five"
                             android:src="@drawable/right_arrow_ic"
-                            app:tint="#99a1af">
+                            app:tint="@color/color_99a1af">
 
                         </ImageView>
                     </RelativeLayout>
@@ -168,20 +168,20 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/five"
-                            android:layout_marginBottom="24dp"
+                            android:layout_marginBottom="@dimen/twenty_four"
                             android:background="@drawable/bg_orange_border"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="@dimen/sixteen">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:drawableStart="@drawable/alert_icon"
                                 android:drawablePadding="@dimen/five"
-                                android:paddingBottom="10dp"
+                                android:paddingBottom="@dimen/ten"
                                 android:text="@string/ai_will_automatically_detect"
                                 android:textColor="@color/orange"
-                                android:textSize="16sp"
+                                android:textSize="@dimen/sixteen_sp"
 
                                 android:textStyle="bold" />
 
@@ -189,25 +189,25 @@
                                 android:id="@+id/lblIns1"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:paddingBottom="6dp"
+                                android:paddingBottom="@dimen/six"
                                 android:text=""
                                 android:textColor="@color/black"
-                                android:textSize="14sp" />
+                                android:textSize="@dimen/fourteen_sp" />
 
                             <TextView
                                 android:id="@+id/lblIns2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:paddingBottom="6dp"
+                                android:paddingBottom="@dimen/six"
                                 android:textColor="@color/black"
-                                android:textSize="14sp" />
+                                android:textSize="@dimen/fourteen_sp" />
 
                             <TextView
                                 android:id="@+id/lblIns3"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/black"
-                                android:textSize="14sp" />
+                                android:textSize="@dimen/fourteen_sp" />
                         </LinearLayout>
 
 
@@ -215,15 +215,15 @@
                         <LinearLayout
                             android:id="@+id/lnrUploadFile"
                             android:layout_width="match_parent"
-                            android:layout_height="200dp"
+                            android:layout_height="@dimen/two_hundred"
                             android:background="@drawable/bg_dashed_border"
                             android:gravity="center"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="@dimen/sixteen">
 
                             <ImageView
-                                android:layout_width="60dp"
-                                android:layout_height="60dp"
+                                android:layout_width="@dimen/sixty"
+                                android:layout_height="@dimen/sixty"
                                 android:background="@drawable/circle_bg_orange"
                                 android:padding="@dimen/fifteen"
                                 android:src="@drawable/upload_image2" />
@@ -232,19 +232,19 @@
                                 android:id="@+id/lblFileName"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp"
+                                android:layout_marginTop="@dimen/twele"
                                 android:text="@string/click_to_upload_or_drag_and_drop"
                                 android:textAlignment="center"
                                 android:textColor="@color/black"
-                                android:textSize="16sp" />
+                                android:textSize="@dimen/sixteen_sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="6dp"
+                                android:layout_marginTop="@dimen/six"
                                 android:text="@string/png_jpg_pdf_up_to_10mb"
-                                android:textColor="#7A7A7A"
-                                android:textSize="14sp" />
+                                android:textColor="@color/color_7a7a7a"
+                                android:textSize="@dimen/fourteen_sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -284,8 +284,8 @@
                 android:layout_below="@+id/cardUploadImage"
                 android:layout_marginTop="@dimen/ten"
                 android:background="@drawable/card_border"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="5dp"
+                app:cardCornerRadius="@dimen/twele"
+                app:cardElevation="@dimen/five"
                 app:cardUseCompatPadding="true">
 
                 <RelativeLayout
@@ -343,7 +343,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginEnd="@dimen/five"
                         android:src="@drawable/right_arrow_ic"
-                        app:tint="#99a1af">
+                        app:tint="@color/color_99a1af">
 
                     </ImageView>
                 </RelativeLayout>

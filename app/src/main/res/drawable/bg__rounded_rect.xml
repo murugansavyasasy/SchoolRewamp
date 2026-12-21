@@ -5,8 +5,8 @@
     <solid android:color="@color/red" />
 
     <corners
-        android:bottomLeftRadius="15dp"
-        android:bottomRightRadius="0dp"
-        android:topLeftRadius="15dp"
-        android:topRightRadius="0dp" />
+        android:bottomLeftRadius="@dimen/fifteen"
+        android:bottomRightRadius="@dimen/zero"
+        android:topLeftRadius="@dimen/fifteen"
+        android:topRightRadius="@dimen/zero" />
 </shape>

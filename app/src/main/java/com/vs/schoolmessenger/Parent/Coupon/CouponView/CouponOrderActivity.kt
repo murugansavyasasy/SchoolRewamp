@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.Coupon.CouponView
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -240,8 +242,8 @@ class CouponOrderActivity : BaseActivity<BottomSheetOrderBinding>(), View.OnClic
             val colors = intArrayOf(
                 Color.RED, Color.YELLOW, Color.BLUE,
                 Color.GREEN, Color.MAGENTA, Color.CYAN,
-                Color.parseColor("#FFA500"),  // orange
-                Color.parseColor("#FF69B4") // pink
+                AppColors.get(R.color.color_ffa500),  // orange
+                AppColors.get(R.color.color_ff69b4) // pink
             )
             val particleCount = 120
             val screenWidth = container.width

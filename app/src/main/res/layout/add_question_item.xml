@@ -110,7 +110,7 @@
             android:layout_marginTop="@dimen/five"
             android:background="@drawable/rect_gray_radius"
             android:clickable="true"
-            android:drawablePadding="10dp"
+            android:drawablePadding="@dimen/ten"
             android:focusable="true"
             android:textAlignment="viewStart"
             android:hint="@string/enter_question_here"
@@ -173,7 +173,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:background="@drawable/rect_gray_radius"
-            android:drawablePadding="10dp"
+            android:drawablePadding="@dimen/ten"
             android:hint="@string/enter_option_a"
             android:textAlignment="viewStart"
             android:imeOptions="actionNext"
@@ -209,8 +209,8 @@
 
             <ProgressBar
                 android:id="@+id/progressOptionA"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="@dimen/thirty_two"
+                android:layout_height="@dimen/thirty_two"
                 android:layout_gravity="center"
                 android:visibility="gone" />
         </FrameLayout>
@@ -247,7 +247,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:background="@drawable/rect_gray_radius"
-            android:drawablePadding="10dp"
+            android:drawablePadding="@dimen/ten"
             android:hint="@string/enter_option_b"
             android:textAlignment="viewStart"
             android:imeOptions="actionNext"
@@ -283,8 +283,8 @@
 
             <ProgressBar
                 android:id="@+id/progressOptionB"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="@dimen/thirty_two"
+                android:layout_height="@dimen/thirty_two"
                 android:layout_gravity="center"
                 android:visibility="gone" />
         </FrameLayout>
@@ -322,7 +322,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:background="@drawable/rect_gray_radius"
-            android:drawablePadding="10dp"
+            android:drawablePadding="@dimen/ten"
             android:hint="@string/enter_option_c"
             android:textAlignment="viewStart"
             android:imeOptions="actionNext"
@@ -358,8 +358,8 @@
 
             <ProgressBar
                 android:id="@+id/progressOptionC"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="@dimen/thirty_two"
+                android:layout_height="@dimen/thirty_two"
                 android:layout_gravity="center"
                 android:visibility="gone" />
         </FrameLayout>
@@ -397,7 +397,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:background="@drawable/rect_gray_radius"
-            android:drawablePadding="10dp"
+            android:drawablePadding="@dimen/ten"
             android:hint="@string/enter_option_d"
             android:textAlignment="viewStart"
             android:imeOptions="actionNext"
@@ -433,8 +433,8 @@
 
             <ProgressBar
                 android:id="@+id/progressOptionD"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="@dimen/thirty_two"
+                android:layout_height="@dimen/thirty_two"
                 android:layout_gravity="center"
                 android:visibility="gone" />
         </FrameLayout>

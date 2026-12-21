@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Check badge on the selected option tile; nothing when unselected -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:drawable="@drawable/sc_msg_check_badge_on" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

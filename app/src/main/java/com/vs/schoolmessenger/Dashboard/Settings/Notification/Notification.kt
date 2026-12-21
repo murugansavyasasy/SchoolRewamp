@@ -1,5 +1,18 @@
 package com.vs.schoolmessenger.Dashboard.Settings.Notification
 
+import android.view.ViewGroup
+
+import android.view.Gravity
+
+import android.graphics.drawable.ColorDrawable
+
+import android.graphics.Color
+
+import androidx.appcompat.app.AlertDialog
+
+
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.app.PendingIntent
 import android.app.TaskStackBuilder
 import android.content.Intent
@@ -62,6 +75,7 @@ class Notification : BaseActivity<NotificationBinding>(), View.OnClickListener,
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.toolbarLayout.lblParentToolBar.text = getString(R.string.lblNotifications)
@@ -191,8 +205,26 @@ class Notification : BaseActivity<NotificationBinding>(), View.OnClickListener,
             }
 
             R.id.btn_clearall -> {
-                NotificationClear()
+                // Redesign: Clear all asks first (bottom sheet), then clears as before
+                showClearAllSheet { NotificationClear() }
             }
+        }
+    }
+
+    private fun showClearAllSheet(onConfirm: () -> Unit) {
+        val sheet = layoutInflater.inflate(R.layout.sheet_clear_notifications, null)
+        val dialog = AlertDialog.Builder(this).setView(sheet).setCancelable(true).create()
+        sheet.findViewById<View>(R.id.btnClearCancel).setOnClickListener { dialog.dismiss() }
+        sheet.findViewById<View>(R.id.btnClearConfirm).setOnClickListener {
+            dialog.dismiss()
+            onConfirm()
+        }
+        dialog.show()
+        dialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            setGravity(Gravity.BOTTOM)
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            decorView.setPadding(0, 0, 0, 0)
         }
     }
 

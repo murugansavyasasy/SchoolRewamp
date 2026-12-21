@@ -5,10 +5,10 @@
     <solid android:color="@color/PrimaryColor" />
 
     <corners
-        android:bottomLeftRadius="16dp"
-        android:bottomRightRadius="0dp"
-        android:topLeftRadius="0dp"
-        android:topRightRadius="50dp" />
+        android:bottomLeftRadius="@dimen/sixteen"
+        android:bottomRightRadius="@dimen/zero"
+        android:topLeftRadius="@dimen/zero"
+        android:topRightRadius="@dimen/fifty" />
 </shape>
     <!--Note-Important -->
     <!--Try to Read it fully-->

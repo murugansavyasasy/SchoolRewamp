@@ -4,7 +4,7 @@
     <solid android:color="@android:color/white"/>
 
     <corners
-        android:topLeftRadius="24dp"
-        android:topRightRadius="24dp"/>
+        android:topLeftRadius="@dimen/twenty_four"
+        android:topRightRadius="@dimen/twenty_four"/>
 
 </shape>

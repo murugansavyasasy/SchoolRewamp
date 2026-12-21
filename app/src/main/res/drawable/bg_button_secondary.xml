@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secondary (e.g. Cancel) pill button: soft grey, darker when pressed -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/communication_card_stroke" />
+            <corners android:radius="@dimen/twenty_six" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/communication_player_bg" />
+            <corners android:radius="@dimen/twenty_six" />
+        </shape>
+    </item>
+</selector>

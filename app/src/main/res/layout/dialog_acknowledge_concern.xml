@@ -50,7 +50,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/four"
         android:text="Description is required"
-        android:textColor="#E14545"
+        android:textColor="@color/color_e14545"
         android:textSize="@dimen/eleven_sp"
         android:visibility="gone" />
 
@@ -63,7 +63,7 @@
         <TextView
             android:id="@+id/btnCancel"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/six"
             android:layout_weight="1"
@@ -78,7 +78,7 @@
         <TextView
             android:id="@+id/btnSubmit"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/six"
             android:layout_weight="1"

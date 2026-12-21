@@ -50,7 +50,7 @@
                         android:layout_height="@dimen/hundred"
                         android:layout_gravity="center_vertical"
                         android:layout_marginEnd="@dimen/ten"
-                        android:padding="10dp" />
+                        android:padding="@dimen/ten" />
 
                     <ImageView
                         android:id="@+id/imgPunchHistory"

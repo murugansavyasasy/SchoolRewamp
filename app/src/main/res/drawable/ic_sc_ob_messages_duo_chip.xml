@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phosphor envelope + microphone (duotone) with a #FFFFFF knockout circle, onboarding illustration icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <group
+        android:translateX="-14"
+        android:translateY="-18">
+        <path
+            android:fillColor="@color/sc_art_icon_light"
+            android:pathData="M224,56l-96,88L32,56Z" />
+        <path
+            android:fillColor="@color/sc_primary_strong"
+            android:pathData="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" />
+    </group>
+    <path
+        android:fillColor="@color/splash_start"
+        android:pathData="M128,184a66,66 0,1 0,132,0a66,66 0,1 0,-132,0Z" />
+    <group
+        android:scaleX="0.46"
+        android:scaleY="0.46"
+        android:translateX="136"
+        android:translateY="126">
+        <path
+            android:fillColor="@color/sc_art_icon_light"
+            android:pathData="M168,64v64a40,40,0,0,1-40,40h0a40,40,0,0,1-40-40V64a40,40,0,0,1,40-40h0A40,40,0,0,1,168,64Z" />
+        <path
+            android:fillColor="@color/sc_primary_strong"
+            android:pathData="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z" />
+    </group>
+</vector>

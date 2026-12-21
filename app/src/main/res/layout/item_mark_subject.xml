@@ -4,10 +4,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardCornerRadius="12dp"
+    android:layout_marginBottom="@dimen/twele"
+    app:cardCornerRadius="@dimen/twele"
     android:layout_margin="@dimen/five"
-    app:cardElevation="2dp">
+    app:cardElevation="@dimen/two">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,19 +18,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="16dp"
+            android:padding="@dimen/sixteen"
             android:gravity="center_vertical"
            >
 
             <View
-                android:layout_width="10dp"
-                android:layout_height="10dp"
+                android:layout_width="@dimen/ten"
+                android:layout_height="@dimen/ten"
                 android:background="@drawable/bg_circle_primary"
-                android:layout_marginEnd="10dp" />
+                android:layout_marginEnd="@dimen/ten" />
 
             <TextView
                 android:id="@+id/tvSubjectName"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="MATHS"
@@ -40,8 +40,8 @@
                 android:textStyle="bold" />
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
                 android:src="@drawable/ic_trend_up"
                 app:tint="@color/PrimaryColor" />
 
@@ -53,7 +53,7 @@
                 android:textColor="@color/PrimaryColor"
                 android:textSize="@dimen/thirteen_sp"
                 android:textStyle="bold"
-                android:layout_marginStart="4dp" />
+                android:layout_marginStart="@dimen/four" />
         </LinearLayout>
 
         <!-- Table Header -->
@@ -61,31 +61,31 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="12dp"
-            android:background="#F8F8F8">
+            android:padding="@dimen/twele"
+            android:background="@color/light_white">
 
             <TextView
-                android:layout_width="20dp"
+                android:layout_width="@dimen/twenty"
                 android:layout_height="wrap_content"
                 android:text="#"
-                android:textColor="#888888"
-                android:textSize="12sp" />
+                android:textColor="@color/light_gray_2"
+                android:textSize="@dimen/twele_sp" />
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/activity_1"
                 android:textAlignment="viewStart"
-                android:textColor="#888888"
+                android:textColor="@color/light_gray_2"
                 android:textSize="@dimen/thirteen_sp"
-                android:layout_marginStart="8dp" />
+                android:layout_marginStart="@dimen/eight" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marks"
-                android:textColor="#888888"
+                android:textColor="@color/light_gray_2"
                 android:textSize="@dimen/thirteen_sp" />
         </LinearLayout>
 
@@ -101,15 +101,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="16dp"
-            android:background="#F8F8F8">
+            android:padding="@dimen/sixteen"
+            android:background="@color/light_white">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/total_1"
-                android:textColor="#1A1A2E"
+                android:textColor="@color/color_1a1a2e"
                 android:textSize="@dimen/thirteen_sp"
                 android:textStyle="bold" />
 
@@ -118,7 +118,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textColor="#1A1A2E"
+                android:textColor="@color/color_1a1a2e"
                 android:textSize="@dimen/thirteen_sp"
                 android:textStyle="bold" />
         </LinearLayout>

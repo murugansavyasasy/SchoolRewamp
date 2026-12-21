@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Auth.Base
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
@@ -721,7 +723,8 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         binding.root.findViewById<FrameLayout>(frm)
         val isBottomMenu = binding.root.findViewById<LinearLayout>(isBottomMenu)
 
-        isBottomMenu.setBackgroundResource(R.drawable.white_bg_card)
+        // Redesign: white bar with a hairline on top
+        isBottomMenu.setBackgroundResource(R.drawable.sc_divider_top)
 
         if (Constant.isParentChoose) {
             loadFragment(this, ParentHomeFragment())
@@ -826,47 +829,48 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         window.attributes = layoutParams
     }
 
+    // Redesign colours: unselected tabs grey-blue, the selected tab in the strong brand colour
     fun updateNavBar(selectedItemId: Int) {
         // Reset all icons
         findViewById<ImageView>(R.id.icon_home).setColorFilter(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             ), PorterDuff.Mode.SRC_IN
         )
         findViewById<TextView>(R.id.lblHome).setTextColor(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             )
         )
 
         findViewById<ImageView>(R.id.icon_help).setColorFilter(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             ), PorterDuff.Mode.SRC_IN
         )
         findViewById<TextView>(R.id.lblHelp).setTextColor(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             )
         )
         findViewById<ImageView>(R.id.icon_profile).setColorFilter(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             ), PorterDuff.Mode.SRC_IN
         )
         findViewById<TextView>(R.id.lblProfile).setTextColor(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             )
         )
         findViewById<ImageView>(R.id.icon_settings).setColorFilter(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             ), PorterDuff.Mode.SRC_IN
         )
         findViewById<TextView>(R.id.lblSettings).setTextColor(
             ContextCompat.getColor(
-                this, R.color.grey
+                this, R.color.sc_ink_secondary
             )
         )
 
@@ -882,12 +886,12 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
                 zoomOutToZoomIn(binding.root.findViewById(R.id.icon_home))
                 findViewById<ImageView>(R.id.icon_home).setColorFilter(
                     ContextCompat.getColor(
-                        this, R.color.PrimaryColor
+                        this, R.color.sc_primary_strong
                     ), PorterDuff.Mode.SRC_IN
                 )
                 findViewById<TextView>(R.id.lblHome).setTextColor(
                     ContextCompat.getColor(
-                        this, R.color.PrimaryColor
+                        this, R.color.sc_primary_strong
                     )
                 )
 
@@ -896,12 +900,12 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             R.id.icon_help -> {
                 zoomOutToZoomIn(binding.root.findViewById(R.id.icon_help))
                 findViewById<ImageView>(R.id.icon_help).setColorFilter(
-                    ContextCompat.getColor(this, R.color.PrimaryColor), PorterDuff.Mode.SRC_IN
+                    ContextCompat.getColor(this, R.color.sc_primary_strong), PorterDuff.Mode.SRC_IN
                 )
 
                 findViewById<TextView>(R.id.lblHelp).setTextColor(
                     ContextCompat.getColor(
-                        this, R.color.PrimaryColor
+                        this, R.color.sc_primary_strong
                     )
                 )
             }
@@ -909,12 +913,12 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             R.id.icon_profile -> {
                 zoomOutToZoomIn(binding.root.findViewById(R.id.icon_profile))
                 findViewById<ImageView>(R.id.icon_profile).setColorFilter(
-                    ContextCompat.getColor(this, R.color.PrimaryColor), PorterDuff.Mode.SRC_IN
+                    ContextCompat.getColor(this, R.color.sc_primary_strong), PorterDuff.Mode.SRC_IN
                 )
 
                 findViewById<TextView>(R.id.lblProfile).setTextColor(
                     ContextCompat.getColor(
-                        this, R.color.PrimaryColor
+                        this, R.color.sc_primary_strong
                     )
                 )
             }
@@ -922,12 +926,12 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             R.id.icon_settings -> {
                 zoomOutToZoomIn(binding.root.findViewById(R.id.icon_settings))
                 findViewById<ImageView>(R.id.icon_settings).setColorFilter(
-                    ContextCompat.getColor(this, R.color.PrimaryColor), PorterDuff.Mode.SRC_IN
+                    ContextCompat.getColor(this, R.color.sc_primary_strong), PorterDuff.Mode.SRC_IN
                 )
 
                 findViewById<TextView>(R.id.lblSettings).setTextColor(
                     ContextCompat.getColor(
-                        this, R.color.PrimaryColor
+                        this, R.color.sc_primary_strong
                     )
                 )
             }
@@ -1310,7 +1314,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         val rootView = this.findViewById<ViewGroup>(android.R.id.content)
 
         val dimView = View(this).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )

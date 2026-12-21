@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filled text area (description): white with a brand ring while focused -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/two" android:color="@color/PrimaryColor" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/sc_field" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_field_stroke" /></shape>
+    </item>
+</selector>

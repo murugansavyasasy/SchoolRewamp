@@ -1,172 +1,262 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Splash (Auth/Splash/Splash.kt), redesign matching the design's splash: white page, a faint dot grid
+     fading in, two brand rings pulsing from the logo, the SchoolChimes wordmark built from its pieces
+     (the bell swings, the clapper sways, the sound arcs flicker and the letters slide out from behind
+     the bell), the tagline, "Empowering 3000+ Schools" and a small loader. Splash.kt plays the 2.8s
+     timeline. White-label builds show their own logo (imgLogo) instead of the wordmark. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bigCard"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mild4">
+    android:background="@color/white">
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/bigCard"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/rootLayout"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        app:cardElevation="@dimen/eight"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="match_parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/rootLayout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_gradient_blue">
+        <!-- Dot grid, faded out towards the edges (both fade in together) -->
+        <FrameLayout
+            android:id="@+id/frmDotGrid"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
+            android:alpha="0"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/sc_dot_grid" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/sc_splash_fade" />
+        </FrameLayout>
+
+        <!-- Logo centre: 400 / 844 of the screen height, as in the design -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideLogoCentre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.474" />
+
+        <View
+            android:id="@+id/wave1"
+            android:layout_width="@dimen/one_twenty"
+            android:layout_height="@dimen/one_twenty"
+            android:alpha="0"
+            android:background="@drawable/sc_ring"
+            app:layout_constraintBottom_toBottomOf="@id/guideLogoCentre"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/guideLogoCentre" />
+
+        <View
+            android:id="@+id/wave2"
+            android:layout_width="@dimen/one_twenty"
+            android:layout_height="@dimen/one_twenty"
+            android:alpha="0"
+            android:background="@drawable/sc_ring"
+            app:layout_constraintBottom_toBottomOf="@id/guideLogoCentre"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/guideLogoCentre" />
+
+        <!-- SchoolChimes wordmark from its pieces (main app) -->
+        <FrameLayout
+            android:id="@+id/frmWordmark"
+            android:layout_width="@dimen/two_sixty_four"
+            android:layout_height="@dimen/ninety_four"
+            android:alpha="0"
+            android:clipChildren="false"
+            android:contentDescription="@string/app_name"
+            android:layoutDirection="ltr"
+            app:layout_constraintBottom_toBottomOf="@id/guideLogoCentre"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/guideLogoCentre">
+
+                <!-- Letter windows; this parent keeps clipChildren on so each window clips its piece
+                     (with hardware rendering a view clips to its bounds only when its parent clips) -->
+                <FrameLayout
+                    android:layout_width="@dimen/two_sixty_four"
+                    android:layout_height="@dimen/ninety_four">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/hundred_eleven_point_seven_five"
+                        android:layout_height="@dimen/ninety_four"
+                        android:layout_marginStart="@dimen/zero"
+                        android:clipChildren="true">
+
+                        <ImageView
+                            android:id="@+id/imgLogoSch"
+                            android:layout_width="@dimen/two_sixty_four"
+                            android:layout_height="@dimen/ninety_four"
+                            android:layout_marginStart="@dimen/zero"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/sc_logo_sch" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/hundred_six_point_seven_one"
+                        android:layout_height="@dimen/ninety_four"
+                        android:layout_marginStart="@dimen/one_fifty_seven_point_two_nine"
+                        android:clipChildren="true">
+
+                        <ImageView
+                            android:id="@+id/imgLogoOl"
+                            android:layout_width="@dimen/two_sixty_four"
+                            android:layout_height="@dimen/ninety_four"
+                            android:layout_marginStart="@dimen/minus_one_fifty_seven_point_two_nine"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/sc_logo_ol" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/one_twenty_five_point_eight_five"
+                        android:layout_height="@dimen/ninety_four"
+                        android:layout_marginStart="@dimen/zero"
+                        android:clipChildren="true">
+
+                        <ImageView
+                            android:id="@+id/imgLogoCh"
+                            android:layout_width="@dimen/two_sixty_four"
+                            android:layout_height="@dimen/ninety_four"
+                            android:layout_marginStart="@dimen/zero"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/sc_logo_ch" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/one_twenty_point_three_three"
+                        android:layout_height="@dimen/ninety_four"
+                        android:layout_marginStart="@dimen/one_fourty_three_point_six_seven"
+                        android:clipChildren="true">
+
+                        <ImageView
+                            android:id="@+id/imgLogoMes"
+                            android:layout_width="@dimen/two_sixty_four"
+                            android:layout_height="@dimen/ninety_four"
+                            android:layout_marginStart="@dimen/minus_one_fourty_three_point_six_seven"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/sc_logo_mes" />
+                    </FrameLayout>
+
+                </FrameLayout>
+
+                <ImageView
+                    android:id="@+id/imgLogoClapper"
+                    android:layout_width="@dimen/two_sixty_four"
+                    android:layout_height="@dimen/ninety_four"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/sc_logo_clapper" />
+
+                <ImageView
+                    android:id="@+id/imgLogoBell"
+                    android:layout_width="@dimen/two_sixty_four"
+                    android:layout_height="@dimen/ninety_four"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/sc_logo_bell" />
+
+                <ImageView
+                    android:id="@+id/imgLogoArcs"
+                    android:layout_width="@dimen/two_sixty_four"
+                    android:layout_height="@dimen/ninety_four"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/sc_logo_arcs" />
+        </FrameLayout>
+
+        <!-- White-label builds: the school's own logo (the artwork fills ~61% of its square file) -->
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="@dimen/three_sixty"
+            android:layout_height="@dimen/three_sixty"
+            android:alpha="0"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/school_splash_logo"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/guideLogoCentre"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/guideLogoCentre" />
+
+        <TextView
+            android:id="@+id/txtConnecting"
+            style="@style/SC.Text.Medium"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twenty_four"
+            android:layout_marginTop="@dimen/twenty_eight"
+            android:layout_marginEnd="@dimen/twenty_four"
+            android:alpha="0"
+            android:gravity="center"
+            android:letterSpacing="0.0125"
+            android:lineHeight="@dimen/twenty_four_sp"
+            android:text="@string/sc_splash_tagline"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/sixteen_sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/frmWordmark" />
+
+        <LinearLayout
+            android:id="@+id/llBottomText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/eighty_four"
+            android:alpha="0"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
             <TextView
-                android:id="@+id/txtConnecting"
-                style="@style/CustomTextStylePoppinsBold"
+                android:id="@+id/txtEmpowering"
+                style="@style/SC.Text.Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/welcome_splash_message"
-                android:textAlignment="center"
-                android:textSize="@dimen/twenty"
-                app:layout_constraintBottom_toTopOf="@id/imgLogo"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:text="@string/empowering"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fifteen_sp" />
 
-            <FrameLayout
-                android:id="@+id/confettiContainer"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                app:layout_constraintBottom_toTopOf="@id/llBottomText"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtConnecting" />
-
-
-            <View
-                android:id="@+id/wave1"
-                android:layout_width="190dp"
-                android:layout_height="190dp"
-                android:alpha="0"
-                android:background="@drawable/wave_circle"
-                app:layout_constraintBottom_toBottomOf="@id/imgLogo"
-                app:layout_constraintEnd_toEndOf="@id/imgLogo"
-                app:layout_constraintStart_toStartOf="@id/imgLogo"
-                app:layout_constraintTop_toTopOf="@id/imgLogo" />
-
-            <View
-                android:id="@+id/wave2"
-                android:layout_width="180dp"
-                android:layout_height="180dp"
-                android:alpha="0"
-                android:background="@drawable/wave_circle"
-                app:layout_constraintBottom_toBottomOf="@id/imgLogo"
-                app:layout_constraintEnd_toEndOf="@id/imgLogo"
-                app:layout_constraintStart_toStartOf="@id/imgLogo"
-                app:layout_constraintTop_toTopOf="@id/imgLogo" />
-
-            <View
-                android:id="@+id/wave3"
-                android:layout_width="170dp"
-                android:layout_height="170dp"
-                android:alpha="0"
-                android:background="@drawable/wave_circle"
-                app:layout_constraintBottom_toBottomOf="@id/imgLogo"
-                app:layout_constraintEnd_toEndOf="@id/imgLogo"
-                app:layout_constraintStart_toStartOf="@id/imgLogo"
-                app:layout_constraintTop_toTopOf="@id/imgLogo" />
-
-            <ImageView
-                android:id="@+id/imgLogo"
-                android:layout_width="@dimen/two_hundred"
-                android:layout_height="@dimen/two_hundred"
-                android:alpha="0"
-                android:src="@drawable/school_splash_logo"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-
-            <LinearLayout
-                android:id="@+id/llBottomText"
+            <TextView
+                android:id="@+id/txtSchoolCount"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:alpha="0"
-                android:gravity="center"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/imgLogo">
+                android:layout_marginStart="@dimen/four"
+                android:text="@string/_3000_schools"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/fifteen_sp" />
+        </LinearLayout>
 
-                <TextView
-                    android:id="@+id/txtEmpowering"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/empowering"
-                    android:textSize="@dimen/eighteen_sp" />
-
-                <TextView
-                    android:id="@+id/txtSchoolCount"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/_3000_schools"
-                    android:textColor="@color/purple_color_lite_2"
-                    android:textSize="@dimen/eighteen_sp" />
-            </LinearLayout>
+        <!-- Loader: grey track with a brand thumb sliding back and forth -->
+        <FrameLayout
+            android:id="@+id/frmLoader"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/four"
+            android:layout_marginBottom="@dimen/sixty_four"
+            android:alpha="0"
+            android:background="@drawable/sc_loader_track"
+            android:layoutDirection="ltr"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
             <View
-                android:id="@+id/underline"
-                android:layout_width="@dimen/two_hundred_eighty"
-                android:layout_height="@dimen/three"
-                android:layout_marginTop="@dimen/six"
-                android:alpha="0"
-                android:background="@drawable/gradient_purple_blue"
-                app:layout_constraintEnd_toEndOf="@+id/llBottomText"
-                app:layout_constraintStart_toStartOf="@+id/llBottomText"
-                app:layout_constraintTop_toBottomOf="@+id/llBottomText" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/llBottomText">
-
-                <View
-                    android:id="@+id/dot1"
-                    android:layout_width="@dimen/eight"
-                    android:layout_height="@dimen/eight"
-                    android:layout_margin="@dimen/eight"
-                    android:alpha="0"
-                    android:background="@drawable/dot_background" />
-
-                <View
-                    android:id="@+id/dot2"
-                    android:layout_width="@dimen/eight"
-                    android:layout_height="@dimen/eight"
-                    android:layout_margin="@dimen/eight"
-                    android:alpha="0"
-                    android:background="@drawable/dot_background" />
-
-                <View
-                    android:id="@+id/dot3"
-                    android:layout_width="@dimen/eight"
-                    android:layout_height="@dimen/eight"
-                    android:layout_margin="@dimen/eight"
-                    android:alpha="0"
-                    android:background="@drawable/dot_background" />
-
-            </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.cardview.widget.CardView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+                android:id="@+id/viewLoaderThumb"
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/four"
+                android:background="@drawable/sc_loader_thumb" />
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

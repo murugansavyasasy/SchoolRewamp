@@ -9,7 +9,7 @@
 
     <LinearLayout
         android:id="@+id/lytHeader"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:background="@color/PrimaryColor"
         android:orientation="vertical"
@@ -21,7 +21,7 @@
         <View
             android:id="@+id/statusBarBackground"
             android:layout_width="match_parent"
-            android:layout_height="0dp" />
+            android:layout_height="@dimen/zero" />
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -133,13 +133,13 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/lytContent"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@drawable/rect_white_top_rounded"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
-        android:layout_marginTop="-20dp"
+        android:layout_marginStart="@dimen/twenty"
+        android:layout_marginEnd="@dimen/twenty"
+        android:layout_marginBottom="@dimen/twenty"
+        android:layout_marginTop="@dimen/minus_twenty"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -148,7 +148,7 @@
         <include
             android:id="@+id/stepIndicator"
             layout="@layout/layout_step_indicator"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:visibility="gone"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/sixteen"
@@ -157,8 +157,8 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.core.widget.NestedScrollView
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             app:layout_constraintBottom_toTopOf="@id/btnContinue"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -322,7 +322,7 @@
         <TextView
             android:id="@+id/btnContinue"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="@dimen/fourty"
             android:layout_marginStart="@dimen/sixteen"
             android:layout_marginEnd="@dimen/sixteen"
@@ -338,7 +338,7 @@
 
         <LinearLayout
             android:id="@+id/btnAddTestMarks"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="@dimen/fourty"
             android:layout_marginStart="@dimen/sixteen"
             android:layout_marginEnd="@dimen/sixteen"

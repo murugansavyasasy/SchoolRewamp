@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Settings.WhatsNew
 
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -38,6 +40,7 @@ class WhatsNewActivity : BaseActivity<ActivityWhatsNewBinding>(), View.OnClickLi
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         binding.imgBack.setOnClickListener(this)
         isChildDetails = SharedPreference.getChildDetails(this)

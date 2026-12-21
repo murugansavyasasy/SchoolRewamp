@@ -4,8 +4,8 @@
         android:id="@android:id/background"
         android:gravity="center_vertical|fill_horizontal">
         <shape android:shape="rectangle">
-            <corners android:radius="8dp" />
-            <size android:height="40dp" />
+            <corners android:radius="@dimen/eight" />
+            <size android:height="@dimen/fourty" />
             <solid android:color="@color/light_gray" />
         </shape>
     </item>
@@ -14,8 +14,8 @@
         android:gravity="center_vertical|fill_horizontal">
         <scale android:scaleWidth="100%">
             <shape android:shape="rectangle">
-                <corners android:radius="8dp" />
-                <size android:height="40dp" />
+                <corners android:radius="@dimen/eight" />
+                <size android:height="@dimen/fourty" />
                 <solid android:color="@color/primary" />
             </shape>
         </scale>

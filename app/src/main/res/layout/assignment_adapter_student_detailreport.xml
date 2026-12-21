@@ -107,7 +107,7 @@
                         android:background="@drawable/bg_image_background_white_coupon"
                         android:gravity="center"
                         android:text=""
-                        android:textSize="15sp" />
+                        android:textSize="@dimen/fifteen_sp" />
 
                 </RelativeLayout>
 

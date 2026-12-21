@@ -3,13 +3,13 @@
     android:id="@+id/headerrelative_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="10dp"
-    android:layout_marginTop="10dp"
-    android:layout_marginEnd="10dp"
+    android:layout_marginStart="@dimen/ten"
+    android:layout_marginTop="@dimen/ten"
+    android:layout_marginEnd="@dimen/ten"
     android:layout_marginBottom="@dimen/five"
     android:background="@drawable/rect_white"
     android:clipToPadding="false"
-    android:elevation="4dp"
+    android:elevation="@dimen/four"
     android:padding="@dimen/fifteen">
 
     <ImageView
@@ -18,7 +18,7 @@
         android:layout_height="@dimen/thirty"
         android:layout_alignParentEnd="true"
         android:layout_marginStart="@dimen/five"
-        android:layout_marginTop="-10dp"
+        android:layout_marginTop="@dimen/minus_ten"
         android:background="@drawable/new_icon1"
         android:elevation="@dimen/ten"
         android:visibility="gone"></ImageView>
@@ -26,13 +26,13 @@
 
     <ImageView
         android:id="@+id/imgIcon"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="@dimen/fourty"
+        android:layout_height="@dimen/fourty"
         android:layout_alignParentStart="true"
-        android:layout_marginEnd="10dp"
+        android:layout_marginEnd="@dimen/ten"
         android:background="@drawable/bg_icon_round"
         android:contentDescription="@string/app_name"
-        android:padding="5dp"
+        android:padding="@dimen/five"
         android:src="@drawable/headphonesvgformat" />
 
 
@@ -44,7 +44,7 @@
         android:layout_toEndOf="@id/imgIcon"
         android:text="TAMIL"
         android:textColor="@android:color/black"
-        android:textSize="16sp" />
+        android:textSize="@dimen/sixteen_sp" />
 
     <TextView
         android:id="@+id/txtSubtitle"
@@ -55,7 +55,7 @@
         android:layout_toEndOf="@id/imgIcon"
         android:text="Listening"
         android:textColor="@color/purple_700"
-        android:textSize="14sp" />
+        android:textSize="@dimen/fourteen_sp" />
 
     <TextView
         android:id="@+id/txtMainDesc"
@@ -63,12 +63,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/imgIcon"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="25dp"
+        android:layout_marginTop="@dimen/ten"
+        android:layout_marginEnd="@dimen/twenty_five"
         android:textAlignment="viewStart"
         android:text="I’m not sure what to say about the beach for"
         android:textColor="@android:color/black"
-        android:textSize="14sp" />
+        android:textSize="@dimen/fourteen_sp" />
 
     <TextView
         android:id="@+id/txtSubDesc"
@@ -76,8 +76,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/txtMainDesc"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="25dp"
+        android:layout_marginTop="@dimen/four"
+        android:layout_marginEnd="@dimen/twenty_five"
         android:textAlignment="viewStart"
         android:autoLink="web"
         android:linksClickable="true"
@@ -85,7 +85,7 @@
         android:maxLines="3"
         android:text="I’m not going back to the house and the beach for a few hours and then I’m going to bed and then I’ll head back home to get my stuff ready to the beach and then"
         android:textColor="@color/bpTransparent_black"
-        android:textSize="13sp" />
+        android:textSize="@dimen/thirteen_sp" />
 
 
     <LinearLayout
@@ -177,8 +177,8 @@
 
     <ImageView
         android:id="@+id/imgArrow"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="@dimen/twenty"
+        android:layout_height="@dimen/twenty"
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:contentDescription="arrow"
@@ -192,12 +192,12 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/rytList"
         android:layout_alignParentStart="true"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/ten"
         android:drawableStart="@drawable/profile"
-        android:drawablePadding="6dp"
+        android:drawablePadding="@dimen/six"
         android:text="CHANDHRU V"
         android:textColor="@android:color/black"
-        android:textSize="14sp" />
+        android:textSize="@dimen/fourteen_sp" />
 
     <TextView
         style="@style/CustomTextStylePoppinsBold"
@@ -205,11 +205,11 @@
         android:layout_height="wrap_content"
         android:layout_alignBaseline="@id/txtProfile"
         android:layout_alignParentEnd="true"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/ten"
         android:drawableEnd="@drawable/doublearrowsvgformatstyle"
-        android:drawablePadding="4dp"
+        android:drawablePadding="@dimen/four"
         android:text="@string/Start"
         android:textColor="@color/teal_900"
-        android:textSize="14sp" />
+        android:textSize="@dimen/fourteen_sp" />
 
 </RelativeLayout>

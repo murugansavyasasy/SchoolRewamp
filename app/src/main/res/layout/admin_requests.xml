@@ -9,12 +9,12 @@
         android:id="@+id/consHeader"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:background="@drawable/bg_top_curve"
         android:paddingVertical="@dimen/twenty"
         android:layout_height="wrap_content">
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_marginEnd="@dimen/five"
             app:layout_constraintEnd_toStartOf="@+id/imgClose"
             android:id="@+id/lblAdminRequest"
@@ -45,7 +45,7 @@
         </ImageView>
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             app:layout_constraintTop_toBottomOf="@+id/lblAdminRequest"
             android:id="@+id/lblPendingRequest"
             app:layout_constraintStart_toStartOf="parent"
@@ -64,7 +64,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:background="@color/white"
@@ -77,7 +77,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/lblNewRequest"
-                android:minHeight="0dp"
+                android:minHeight="@dimen/zero"
                 android:paddingVertical="@dimen/ten"
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_marginTop="@dimen/five"
@@ -86,7 +86,7 @@
                 app:layout_constrainedWidth="true"
                 android:layout_marginBottom="@dimen/ten"
                 app:layout_constraintStart_toStartOf="parent"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_marginHorizontal="@dimen/fifteen"
                 android:textColor="@color/white"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -94,7 +94,7 @@
                 app:icon="@drawable/ic_plus"
                 app:iconTint="@color/white"
                 app:iconGravity="textStart"
-                app:iconPadding="4dp"
+                app:iconPadding="@dimen/four"
                 app:layout_constraintBottom_toTopOf="@+id/viewSubmitNewRequestBG"
                 app:layout_constraintTop_toTopOf="parent"
                 android:text="@string/new_request"
@@ -108,17 +108,17 @@
                 app:layout_constraintTop_toBottomOf="@+id/lblNewRequest"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:background="@drawable/rect_radius_light_blue"
                 app:layout_constraintBottom_toBottomOf="@id/brSubmitRequestCancel"
-                android:layout_height="0dp">
+                android:layout_height="@dimen/zero">
 
             </View>
 
             <TextView
                 android:layout_marginTop="@dimen/ten"
                 app:layout_constraintTop_toTopOf="@+id/viewSubmitNewRequestBG"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:textSize="@dimen/eighteen_sp"
                 style="@style/CustomTextStylePoppinsBold"
                 android:textColor="@color/very_dark_blue_10"
@@ -133,7 +133,7 @@
             <EditText
                 android:layout_marginTop="@dimen/five"
                 android:id="@+id/lblRoomNo"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:textSize="@dimen/thirteen_sp"
                 android:hint="Room Number(e.g.,101)"
                 android:paddingHorizontal="@dimen/ten"
@@ -152,7 +152,7 @@
                 android:paddingVertical="@dimen/fifteen"
                 android:id="@+id/EdtIssue"
                 android:layout_marginHorizontal="@dimen/fifteen"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_marginBottom="@dimen/ten"
                 android:background="@drawable/rect_white_gray_stoke_radius"
                 app:layout_constraintTop_toBottomOf="@+id/lblRoomNo"
@@ -165,7 +165,7 @@
             <com.google.android.material.button.MaterialButton
                 app:layout_constraintHorizontal_chainStyle="spread"
                 android:id="@+id/lblSubmitRequest"
-                android:minHeight="0dp"
+                android:minHeight="@dimen/zero"
                 android:paddingVertical="@dimen/ten"
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_marginTop="@dimen/ten"
@@ -175,13 +175,13 @@
                 android:layout_marginBottom="@dimen/ten"
                 app:layout_constraintHorizontal_weight="1"
                 app:layout_constraintStart_toStartOf="@+id/viewSubmitNewRequestBG"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_marginHorizontal="@dimen/fifteen"
                 android:textColor="@color/white"
                 android:background="@drawable/primary_rect_radius"
                 app:icon="@drawable/send_icon"
                 app:iconGravity="textStart"
-                app:iconPadding="4dp"
+                app:iconPadding="@dimen/four"
                 app:layout_constraintBottom_toBottomOf="@+id/viewSubmitNewRequestBG"
                 app:layout_constraintEnd_toStartOf="@+id/lblCancel"
                 app:layout_constraintTop_toBottomOf="@+id/EdtIssue"
@@ -203,7 +203,7 @@
                 android:background="@drawable/rect_white_gray_stoke_radius"
                 app:layout_constraintStart_toEndOf="@+id/lblSubmitRequest"
                 app:layout_constraintEnd_toEndOf="@+id/viewSubmitNewRequestBG"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 app:layout_constraintBottom_toBottomOf="@+id/viewSubmitNewRequestBG"
                 app:layout_constraintTop_toBottomOf="@+id/EdtIssue"
                 android:text="@string/cancel"
@@ -229,7 +229,7 @@
             </androidx.constraintlayout.widget.Group>
 
             <androidx.recyclerview.widget.RecyclerView
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 app:layout_constraintTop_toBottomOf="@+id/viewSubmitNewRequestBG"
                 android:layout_marginHorizontal="@dimen/fifteen"
                 android:id="@+id/rcAdminRequest"
@@ -255,7 +255,7 @@
             </ImageView>
             <TextView
                 android:visibility="gone"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:id="@+id/lblErrorMessage"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

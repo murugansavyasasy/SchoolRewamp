@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Auth.OTP
 
+import com.vs.schoolmessenger.Utils.fitSigninArt
+import androidx.core.view.WindowCompat
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -52,6 +54,12 @@ class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+
+        // Redesign: white header, so dark status-bar icons
+
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+
+        binding.frmSigninArt.fitSigninArt()
 
         binding.lblResend.setOnClickListener(this)
         binding.btnNext.setOnClickListener(this)

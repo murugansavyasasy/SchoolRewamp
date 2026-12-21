@@ -43,7 +43,7 @@
             android:layout_toEndOf="@+id/imgRubricCheck"
             android:text="time management (Max: 100.00)"
             android:textColor="@color/black"
-            android:textSize="15sp" />
+            android:textSize="@dimen/fifteen_sp" />
     </RelativeLayout>
 
     <RelativeLayout

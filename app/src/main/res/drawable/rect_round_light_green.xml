@@ -3,35 +3,35 @@
     <!-- Shadow 1 -->
     <item>
         <shape android:shape="oval">
-            <solid android:color="#10CCCCCC" />
+            <solid android:color="@color/color_10cccccc" />
         </shape>
     </item>
 
     <!-- Shadow 2 -->
-    <item android:top="2dp">
+    <item android:top="@dimen/two">
         <shape android:shape="oval">
-            <solid android:color="#20CCCCCC" />
+            <solid android:color="@color/color_20cccccc" />
         </shape>
     </item>
 
     <!-- Shadow 3 -->
-    <item android:top="4dp">
+    <item android:top="@dimen/four">
         <shape android:shape="oval">
-            <solid android:color="#30CCCCCC" />
+            <solid android:color="@color/color_30cccccc" />
         </shape>
     </item>
 
     <!-- Shadow 4 -->
-    <item android:top="6dp">
+    <item android:top="@dimen/six">
         <shape android:shape="oval">
-            <solid android:color="#40CCCCCC" />
+            <solid android:color="@color/color_40cccccc" />
         </shape>
     </item>
 
     <!-- Main circle -->
-    <item android:top="2dp">
+    <item android:top="@dimen/two">
         <shape android:shape="oval">
-            <solid android:color="#A6DADF" />
+            <solid android:color="@color/primary_light" />
         </shape>
     </item>
 

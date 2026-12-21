@@ -54,7 +54,7 @@
                     android:src="@drawable/camerasvgformat"
                     android:background="@drawable/bg_oval_shape"
                     android:padding="@dimen/three"
-                    android:elevation="4dp" />
+                    android:elevation="@dimen/four" />
                 <!--                <com.google.android.material.imageview.ShapeableImageView-->
                 <!--                    android:id="@+id/imgStudent"-->
                 <!--                    android:layout_width="@dimen/seventy"-->
@@ -473,7 +473,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/thirty"
                     android:layout_toEndOf="@+id/lnrEmail"
-                    android:padding="3dp"
+                    android:padding="@dimen/three"
                     android:clickable="true"
                     android:focusable="true"
                     android:background="@drawable/primary_rect_radius"
@@ -485,7 +485,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/five"
                         android:gravity="center"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/twele_sp"
                         android:text="@string/update_student_photo"
                         android:textColor="@color/white">
 
@@ -505,7 +505,7 @@
 
                 <LinearLayout
                     android:id="@+id/lnrStudentFeeDetails"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:paddingVertical="@dimen/five"
                     android:layout_marginHorizontal="@dimen/ten"
@@ -530,7 +530,7 @@
 
                 <LinearLayout
                     android:id="@+id/lnrOneViewReport"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/ten"
                     android:clickable="true"

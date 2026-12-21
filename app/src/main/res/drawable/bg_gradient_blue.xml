@@ -8,5 +8,5 @@
         android:endColor="@color/splash_end"
         android:startColor="@color/splash_start" />
 
-    <corners android:radius="0dp" />
+    <corners android:radius="@dimen/zero" />
 </shape>

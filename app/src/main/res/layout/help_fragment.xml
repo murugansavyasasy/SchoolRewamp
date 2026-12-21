@@ -1,107 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Holidays tab (Dashboard/Fragments/HolidaysFragment.kt), redesign: white page with the "Holidays" title
+     and one outlined card holding the month calendar and its holiday panel (CalendarFragment, loaded into
+     calendarFragmentContainer after the holidays API). Ids and view types are unchanged. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingTop="@dimen/twele"
+    android:paddingEnd="@dimen/sc_page_gutter"
+    android:paddingBottom="@dimen/sixteen">
 
     <RelativeLayout
         android:id="@+id/rytHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/gradient_theme_school"
-        android:paddingVertical="@dimen/twenty">
+        android:paddingBottom="@dimen/sixteen">
 
         <TextView
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/thirty"
+            android:accessibilityHeading="true"
+            android:letterSpacing="-0.012"
+            android:lineHeight="@dimen/thirty_two_sp"
             android:text="@string/HoliDay"
-            android:textColor="@color/white"
-            android:textSize="@dimen/twenty_sp"
-            android:textStyle="bold" />
-
+            android:textSize="@dimen/twenty_six_sp" />
     </RelativeLayout>
 
-    <RelativeLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/rytHeader">
+        android:background="@drawable/sc_dash_attendance_card">
 
         <FrameLayout
             android:id="@+id/calendarFragmentContainer"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_margin="@dimen/fifteen" />
+            android:layout_height="match_parent" />
 
         <LinearLayout
             android:id="@+id/lnrErrorMsg"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@+id/calendarFragmentContainer"
             android:gravity="center"
             android:orientation="vertical"
             android:visibility="gone">
 
             <ImageView
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:src="@drawable/no_holiday_2_message"></ImageView>
+                android:layout_width="@dimen/one_sixty"
+                android:layout_height="@dimen/one_sixty"
+                android:importantForAccessibility="no"
+                android:src="@drawable/no_holiday_2_message" />
 
             <TextView
                 android:id="@+id/errorMsg"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/fifteen"
                 android:gravity="center"
                 android:text=""
-                android:textColor="@color/red"
-                android:textSize="@dimen/fourteen_sp" />
-
+                android:textAlignment="center"
+                android:textSize="@dimen/seventeen_sp" />
         </LinearLayout>
-
-    </RelativeLayout>
-
-
-</RelativeLayout>
-
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-    <!--<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
-    <!--    android:layout_width="match_parent"-->
-    <!--    android:layout_height="match_parent"-->
-    <!--    android:background="@color/white">-->
-
-    <!--    <RelativeLayout-->
-    <!--        android:id="@+id/rytHeader"-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="wrap_content"-->
-    <!--        android:background="@drawable/gradient_theme_school"-->
-    <!--        android:paddingVertical="@dimen/twenty"-->
-    <!--  >-->
-
-    <!--        <TextView-->
-    <!--            android:id="@+id/lblCreateNoticeBoard"-->
-    <!--            android:layout_width="wrap_content"-->
-    <!--            android:layout_height="wrap_content"-->
-    <!--            android:layout_marginStart="@dimen/thirty"-->
-    <!--            android:text="@string/lblHelp"-->
-    <!--            android:textColor="@color/white"-->
-    <!--            android:textSize="@dimen/twenty_sp"-->
-    <!--            android:textStyle="bold" />-->
-
-    <!--    </RelativeLayout>-->
-
-    <!--    <RelativeLayout-->
-    <!--        android:layout_below="@+id/rytHeader"-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="match_parent">-->
-
-    <!--        <WebView-->
-    <!--            android:id="@+id/webView"-->
-    <!--            android:layout_width="match_parent"-->
-    <!--            android:layout_height="match_parent"/>-->
-
-    <!--    </RelativeLayout>-->
-
-
-    <!--</RelativeLayout>-->
+    </FrameLayout>
+</LinearLayout>

@@ -5,12 +5,12 @@
 
     <ImageView
         android:id="@+id/notification_icon"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
+        android:layout_width="@dimen/sixty"
+        android:layout_height="@dimen/sixty"
         android:layout_alignParentEnd="true"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="@dimen/five"
         android:background="@drawable/circle_background_customm"
-        android:padding="2dp"
+        android:padding="@dimen/two"
         android:scaleType="centerCrop"
         android:src="@drawable/school_splash_logo"
         android:visibility="visible" />
@@ -31,7 +31,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/notification_title"
-        android:layout_marginTop="3dp"
+        android:layout_marginTop="@dimen/three"
         android:layout_toStartOf="@id/notification_icon"
         android:ellipsize="end"
         android:maxLines="1"

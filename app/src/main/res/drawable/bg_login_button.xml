@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Login button. The screen disables it for 500ms after a tap, so the disabled state keeps
+     the same colour to avoid a flicker; pressed uses the darker school colour. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/PrimaryColor" />
+            <corners android:radius="@dimen/twenty_six" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/dark_blue_color" />
+            <corners android:radius="@dimen/twenty_six" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/PrimaryColor" />
+            <corners android:radius="@dimen/twenty_six" />
+        </shape>
+    </item>
+</selector>

@@ -98,7 +98,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:src="@drawable/right_arrow"
-                    android:tint="#6B7280"/>
+                    android:tint="@color/communication_text_secondary"/>
 
             </RelativeLayout>
 

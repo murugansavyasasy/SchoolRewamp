@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -190,7 +190,7 @@
 
                     <LinearLayout
                         android:id="@+id/lnrTabMeeting"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
@@ -209,16 +209,16 @@
                         <View
                             android:id="@+id/viewTabMeeting"
                             android:layout_width="match_parent"
-                            android:layout_height="3dp"
+                            android:layout_height="@dimen/three"
                             android:layout_marginHorizontal="@dimen/five"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="@dimen/six"
                             android:background="@color/PrimaryColor"
                             android:visibility="visible" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:id="@+id/lnrTabBookedSlots"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
@@ -237,9 +237,9 @@
                         <View
                             android:id="@+id/viewTabBookedSlots"
                             android:layout_width="match_parent"
-                            android:layout_height="3dp"
+                            android:layout_height="@dimen/three"
                             android:layout_marginHorizontal="@dimen/five"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="@dimen/six"
                             android:background="@color/mild_grey6" />
                     </LinearLayout>
 

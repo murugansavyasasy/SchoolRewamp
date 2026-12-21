@@ -1,5 +1,10 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@android:color/white" />
-    <corners android:topLeftRadius="14dp" android:topRightRadius="14dp"
-        android:bottomLeftRadius="0dp" android:bottomRightRadius="0dp" />
-</shape>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profile section card, first row (set in code by the profile adapters): white with a 1dp #DDE6F3 edge -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape><corners android:topLeftRadius="@dimen/twenty" android:topRightRadius="@dimen/twenty" android:bottomLeftRadius="@dimen/zero" android:bottomRightRadius="@dimen/zero" /><solid android:color="@color/sc_tile_stroke" /></shape>
+    </item>
+    <item android:left="@dimen/one" android:right="@dimen/one" android:top="@dimen/one" android:bottom="@dimen/zero">
+        <shape><corners android:topLeftRadius="@dimen/nineteen" android:topRightRadius="@dimen/nineteen" android:bottomLeftRadius="@dimen/zero" android:bottomRightRadius="@dimen/zero" /><solid android:color="@color/white" /></shape>
+    </item>
+</layer-list>

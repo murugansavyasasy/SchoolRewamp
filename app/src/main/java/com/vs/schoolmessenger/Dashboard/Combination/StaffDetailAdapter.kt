@@ -43,60 +43,14 @@ class StaffDetailAdapter(
     override fun onBindViewHolder(holder: GridViewHolder, position: Int) {
         val item = itemList!![position]
 
-        if (isStaffRole == Constant.isStaffRole) {
-            holder.binding.selectionarrow.visibility = View.VISIBLE
-        } else {
-            holder.binding.selectionarrow.visibility = View.GONE
-        }
-        when (position) {
-
-            0 -> {
-
-                holder.binding.rlaStaffDetails.setBackgroundDrawable(
-                    ContextCompat.getDrawable(
-                        context,
-                        R.drawable.bg_blue_gradient
-                    )
-                )
-
-                holder.binding.rlaStaffDetails.setPadding(50, 50, 50, 50)
-            }
-
-            1 -> {
-
-                holder.binding.rlaStaffDetails.setBackgroundDrawable(
-                    ContextCompat.getDrawable(
-                        context,
-                        R.drawable.bg_purple_gradient
-                    )
-                )
-
-                holder.binding.rlaStaffDetails.setPadding(50, 50, 50, 50)
-            }
-
-            2 -> {
-
-                holder.binding.rlaStaffDetails.setBackgroundDrawable(
-                    ContextCompat.getDrawable(
-                        context,
-                        R.drawable.bg_green_gradient
-                    )
-                )
-
-                holder.binding.rlaStaffDetails.setPadding(50, 50, 50, 50)
-            }
-
-            3 -> {
-
-                holder.binding.rlaStaffDetails.setBackgroundDrawable(
-                    ContextCompat.getDrawable(
-                        context,
-                        R.drawable.bg_orange_gradient
-                    )
-                )
-                holder.binding.rlaStaffDetails.setPadding(50, 50, 50, 50)
-            }
-        }
+        // Staff tab works as before: no Select / Selected pill (staff still open a school by tapping it)
+        holder.binding.selectionarrow.visibility = View.GONE
+        holder.binding.lblSelectPill.visibility = View.GONE
+        // Redesign: every school card is a white card with a thin border (was a colour per position)
+        holder.binding.rlaStaffDetails.background =
+            ContextCompat.getDrawable(context, R.drawable.sc_card)
+        val pad = context.resources.getDimensionPixelSize(R.dimen.sixteen)
+        holder.binding.rlaStaffDetails.setPadding(pad, pad, pad, pad)
 
         holder.binding.lblSchoolName.text = item.school_name
         holder.binding.lblRole.text = item.role

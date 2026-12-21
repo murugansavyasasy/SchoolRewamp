@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Auth.Introduction
 
+import android.widget.HorizontalScrollView
+import android.widget.FrameLayout
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.util.Log
@@ -28,6 +30,23 @@ class OnboardingAdapter(
         val img: ImageView = itemView.findViewById(R.id.imgOnboard)
         val title: TextView = itemView.findViewById(R.id.txtTitle)
         val desc: TextView = itemView.findViewById(R.id.txtDesc)
+        val stage: FrameLayout = itemView.findViewById(R.id.frmStage)
+        val art: FrameLayout = itemView.findViewById(R.id.frmArt)
+        val chips: HorizontalScrollView = itemView.findViewById(R.id.frmChips)
+    }
+
+    companion object {
+        // Redesign illustrations and feature chips for the five onboarding pages, in the order the
+        // features API sends them (communication, homework, lesson plans, assignments, PTM).
+        // A page beyond these shows its API image as before.
+        private val ART_LAYOUTS = intArrayOf(
+            R.layout.sc_onboarding_art_1, R.layout.sc_onboarding_art_2, R.layout.sc_onboarding_art_3,
+            R.layout.sc_onboarding_art_4, R.layout.sc_onboarding_art_5
+        )
+        private val CHIP_LAYOUTS = intArrayOf(
+            R.layout.sc_onboarding_chips_1, R.layout.sc_onboarding_chips_2, R.layout.sc_onboarding_chips_3,
+            R.layout.sc_onboarding_chips_4, R.layout.sc_onboarding_chips_5
+        )
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -40,6 +59,33 @@ class OnboardingAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
+
+        holder.art.removeAllViews()
+        holder.chips.removeAllViews()
+        if (position < ART_LAYOUTS.size) {
+            // Redesign: the page's illustration, scaled down to fit the stage on shorter screens
+            val inflater = LayoutInflater.from(context)
+            inflater.inflate(ART_LAYOUTS[position], holder.art, true)
+            inflater.inflate(CHIP_LAYOUTS[position], holder.chips, true)
+            holder.art.visibility = View.VISIBLE
+            holder.img.visibility = View.GONE
+            holder.stage.post {
+                val artWidth = holder.art.width.toFloat()
+                val artHeight = holder.art.height.toFloat()
+                if (artWidth > 0 && artHeight > 0) {
+                    val scale = minOf(1f, holder.stage.width / artWidth, holder.stage.height / artHeight)
+                    holder.art.pivotX = artWidth / 2f
+                    holder.art.pivotY = artHeight
+                    holder.art.scaleX = scale
+                    holder.art.scaleY = scale
+                }
+            }
+            holder.title.text = item.title
+            holder.desc.text = item.description
+            return
+        }
+        holder.art.visibility = View.GONE
+        holder.img.visibility = View.VISIBLE
 
         // Load image from URL using Glide
         Glide.with(context)

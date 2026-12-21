@@ -16,7 +16,7 @@
 
         <LinearLayout
             android:id="@+id/lnrBusDetails"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:weightSum="1"
@@ -35,7 +35,7 @@
                 android:tint="@color/white" />
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_weight="1"
@@ -62,12 +62,12 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/lblBusNo"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/five"
                 android:clickable="false"
                 android:focusable="false"
-                android:minWidth="0dp"
+                android:minWidth="@dimen/zero"
                 android:padding="@dimen/five"
                 android:text="Sample"
                 android:textColor="@color/PrimaryColor"
@@ -78,7 +78,7 @@
 
         <LinearLayout
             android:id="@+id/lnrCurrentBusStop"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
             android:background="@drawable/rect_bg_light_green_radius"
@@ -99,7 +99,7 @@
                 android:tint="@color/white" />
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/eight"
                 android:layout_weight="0.7"
@@ -142,7 +142,7 @@
             app:layout_constraintTop_toBottomOf="@+id/lnrCurrentBusStop">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/ten"
                 android:layout_weight="0.5"
@@ -172,7 +172,7 @@
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_weight="0.5"
@@ -205,8 +205,8 @@
 
         <View
             android:id="@+id/View1"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/one"
             android:layout_marginTop="@dimen/ten"
             android:background="@color/gray4"
             app:layout_constraintEnd_toEndOf="parent"
@@ -215,7 +215,7 @@
 
         <LinearLayout
             android:id="@+id/lnrBusRoteNumber"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
             android:background="@drawable/rect_bg_light_green_radius"
@@ -247,7 +247,7 @@
 
         <LinearLayout
             android:id="@+id/pickuproutelabel"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:visibility="gone"
             android:layout_marginTop="@dimen/ten"
@@ -261,14 +261,14 @@
             app:layout_constraintTop_toBottomOf="@+id/lnrBusRoteNumber">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
                 android:src="@drawable/carwavesup"
                 android:tint="@color/dark_milk_green" />
 
             <TextView
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_weight="1"
@@ -278,8 +278,8 @@
 
             <ImageView
                 android:id="@+id/imgPickupArrow"
-                android:layout_width="12dp"
-                android:layout_height="12dp"
+                android:layout_width="@dimen/twele"
+                android:layout_height="@dimen/twele"
                 android:src="@drawable/blue_down_arrow_"
                 android:tint="@color/Blue" />
         </LinearLayout>
@@ -287,15 +287,15 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/pickupDaysContainer"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/eight"
             android:visibility="gone"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="@dimen/sixteen"
+            app:cardElevation="@dimen/six"
             app:strokeColor="@color/light_gray"
-            app:strokeWidth="1dp"
+            app:strokeWidth="@dimen/one"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/pickuproutelabel">
@@ -305,13 +305,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="12dp"/>
+                android:padding="@dimen/twele"/>
 
         </com.google.android.material.card.MaterialCardView>
 
         <LinearLayout
             android:id="@+id/dropuproutelabel"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
             android:background="@drawable/rect_bg_light_green_radius"
@@ -325,14 +325,14 @@
             app:layout_constraintTop_toBottomOf="@+id/pickupDaysContainer">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
                 android:src="@drawable/carwavesdown"
                 android:tint="@color/dark_purple_color" />
 
             <TextView
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_weight="1"
@@ -342,23 +342,23 @@
 
             <ImageView
                 android:id="@+id/imgDropArrow"
-                android:layout_width="12dp"
-                android:layout_height="12dp"
+                android:layout_width="@dimen/twele"
+                android:layout_height="@dimen/twele"
                 android:src="@drawable/blue_down_arrow_"
                 android:tint="@color/dark_purple_color" />
         </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/dropDaysContainer"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/eight"
             android:visibility="gone"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="@dimen/sixteen"
+            app:cardElevation="@dimen/six"
             app:strokeColor="@color/light_gray"
-            app:strokeWidth="1dp"
+            app:strokeWidth="@dimen/one"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dropuproutelabel">
@@ -368,13 +368,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="12dp"/>
+                android:padding="@dimen/twele"/>
 
         </com.google.android.material.card.MaterialCardView>
 
         <LinearLayout
             android:id="@+id/lnrTrackLive"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
             android:background="@drawable/rect_bg_light_green_radius"
@@ -400,7 +400,7 @@
 
         <LinearLayout
             android:id="@+id/lnrPickupDropBus"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
             android:orientation="horizontal"
@@ -412,12 +412,12 @@
 
             <TextView
                 android:id="@+id/btnPickupBus"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/fourty"
                 android:background="@drawable/rect_bg_light_green_radius"
                 android:backgroundTint="@color/PrimaryColor"
                 android:layout_weight="1"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="@dimen/eight"
                 android:gravity="center"
                 android:text="Pickup Bus"
                 android:textColor="@color/white"
@@ -425,12 +425,12 @@
 
             <TextView
                 android:id="@+id/btnDropBus"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/fourty"
                 android:layout_weight="1"
                 android:background="@drawable/rect_bg_light_green_radius"
                 android:backgroundTint="@color/PrimaryColor"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/eight"
                 android:text="Drop Bus"
                 android:gravity="center"
                 android:textColor="@color/white"
@@ -442,7 +442,7 @@
 
         <LinearLayout
             android:id="@+id/lnrCustomPickupDropBus"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
             android:orientation="horizontal"
@@ -454,12 +454,12 @@
 
             <TextView
                 android:id="@+id/btnCustomPickupBus"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/fourty"
                 android:background="@drawable/rect_bg_light_green_radius"
                 android:backgroundTint="@color/PrimaryColor"
                 android:layout_weight="1"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="@dimen/eight"
                 android:gravity="center"
                 android:text="Pickup Bus"
                 android:textColor="@color/white"
@@ -467,12 +467,12 @@
 
             <TextView
                 android:id="@+id/btnCustomDropBus"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/fourty"
                 android:layout_weight="1"
                 android:background="@drawable/rect_bg_light_green_radius"
                 android:backgroundTint="@color/PrimaryColor"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/eight"
                 android:text="Drop Bus"
                 android:gravity="center"
                 android:textColor="@color/white"

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "PRODUCT UPDATE" badge: white pill with a warm edge -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fifteen" />
+    <solid android:color="@color/white" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_amber_edge" />
+</shape>

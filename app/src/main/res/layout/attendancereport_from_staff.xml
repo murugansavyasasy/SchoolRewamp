@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -47,7 +47,7 @@
                     <LinearLayout
                         android:layout_weight="0.5"
                         android:id="@+id/linear_layout2"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_marginStart="@dimen/fifteen"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/ten"
@@ -86,8 +86,8 @@
 
                             <ImageView
                                 android:id="@+id/image_view"
-                                android:layout_width="13dp"
-                                android:layout_height="19dp"
+                                android:layout_width="@dimen/thirteen"
+                                android:layout_height="@dimen/nineteen"
                                 android:layout_gravity="center"
                                 android:layout_marginStart="@dimen/three"
                                 android:layout_marginEnd="@dimen/ten"
@@ -102,7 +102,7 @@
                     <LinearLayout
                         android:layout_weight="0.5"
                         android:id="@+id/linear_layout4"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
@@ -161,7 +161,7 @@
                     android:text="@string/select_staff_with_man"
                     android:textStyle="bold"
                     android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="10dp"/>
+                    android:layout_marginTop="@dimen/ten"/>
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -210,12 +210,12 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="@dimen/ten"
                         android:layout_below="@+id/lblOverAll"
-                        android:layout_marginTop="15dp"
+                        android:layout_marginTop="@dimen/fifteen"
                         android:weightSum="3">
 
                         <TextView
                             android:id="@+id/tvPresent"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_marginBottom="@dimen/five"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -227,10 +227,10 @@
 
                         <TextView
                             android:id="@+id/tvAbsent"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="@dimen/eight"
                             android:gravity="center"
                             android:text="0\nAbsent"
                             android:textColor="@color/red"
@@ -240,10 +240,10 @@
 
                         <TextView
                             android:id="@+id/tvNotMarked"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="@dimen/eight"
                             android:layout_marginBottom="@dimen/five"
                             android:gravity="center"
                             android:layout_marginEnd="@dimen/five"
@@ -260,7 +260,7 @@
                     android:id="@+id/recycleAttendanceReportsToday"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"/>
+                    android:layout_marginTop="@dimen/fifteen"/>
 
                 <LinearLayout
                     android:id="@+id/lytNoRecordFound"
@@ -268,19 +268,19 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:layout_marginTop="30dp"
+                    android:layout_marginTop="@dimen/thirty"
                     android:visibility="gone">
 
                     <ImageView
-                        android:layout_width="200dp"
-                        android:layout_height="200dp"
+                        android:layout_width="@dimen/two_hundred"
+                        android:layout_height="@dimen/two_hundred"
                         android:src="@drawable/man_doing_fingerprint_research"/>
 
                     <TextView
                         android:id="@+id/lblNoRecords"
                         android:text="No Records Found"
                         android:textStyle="bold"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/ten"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </LinearLayout>

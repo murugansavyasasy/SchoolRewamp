@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Utils
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -80,7 +82,7 @@ class CustomDatePicker(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             isClickable = true // Intercept clicks
         }
         parentView.addView(dimView)

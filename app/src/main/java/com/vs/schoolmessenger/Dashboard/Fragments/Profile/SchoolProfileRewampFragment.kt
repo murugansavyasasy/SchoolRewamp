@@ -34,6 +34,7 @@ class SchoolProfileRewampFragment : Fragment(), View.OnClickListener, DocumentCl
         binding = ProfileFragmentBinding.inflate(layoutInflater)
         isStaffDetails = SharedPreference.getStaffDetails(requireContext())
         userDetails = SharedPreference.getUserDetails(requireContext())
+        bindProfileCard()
 
         if (userDetails!!.staff_role.equals(Constant.isStaffRole)) {
             isAccessToken = isStaffDetails!!.access_token
@@ -129,5 +130,21 @@ class SchoolProfileRewampFragment : Fragment(), View.OnClickListener, DocumentCl
         position: Int
     ) {
         TODO("Not yet implemented")
+    }
+
+    // Redesign: the card at the top repeats what Home shows (name, role chip, school logo and name),
+    // from the saved login details (no extra API call)
+    private fun bindProfileCard() {
+        val staff = if (userDetails?.staff_role == Constant.isStaffRole) isStaffDetails
+        else userDetails?.staff_details?.firstOrNull()
+        binding.lblProfileName.text = staff?.name.orEmpty()
+        val role = staff?.role.orEmpty()
+        binding.lblProfileRole.text = role
+        binding.lblProfileRole.visibility = if (role.isBlank()) View.GONE else View.VISIBLE
+        val schoolName = staff?.school_name.orEmpty()
+        binding.lblProfileSchool.text = schoolName
+        binding.lnrProfileSchool.visibility = if (schoolName.isBlank()) View.GONE else View.VISIBLE
+        Glide.with(this).load(staff?.school_logo).placeholder(R.drawable.school_sample)
+            .error(R.drawable.school_sample).into(binding.imgProfileSchool)
     }
 }

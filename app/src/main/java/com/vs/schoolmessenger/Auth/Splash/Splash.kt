@@ -1,6 +1,13 @@
 package com.vs.schoolmessenger.Auth.Splash
 
+import android.view.animation.PathInterpolator
+import android.animation.ValueAnimator
+import android.animation.TimeInterpolator
+import android.animation.PropertyValuesHolder
+import android.animation.Keyframe
+import androidx.core.view.WindowCompat
 import android.Manifest
+import android.animation.Animator
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.app.Activity
@@ -11,7 +18,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -23,7 +29,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.view.animation.AccelerateDecelerateInterpolator
-import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
@@ -99,25 +104,12 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
         super.attachBaseContext(context)
     }
 
-    private lateinit var llBottomText: View
-    private lateinit var underline: View
-    private lateinit var txtEmpowering: View
-    private lateinit var txtSchoolCount: View
-    private lateinit var txtConnecting: View
-
     private var isPermissionDialogShown = false
 
     private var isUpdateDialogShown = false
 
-    private val confettiColors = listOf(
-        Color.parseColor("#FF6B9D"), Color.parseColor("#4ECDC4"), Color.parseColor("#FFD93D"),
-        Color.parseColor("#A8E6CF"), Color.parseColor("#B4A7D6"), Color.parseColor("#F7CAC9"),
-        Color.parseColor("#6C5CE7"), Color.parseColor("#74B9FF"), Color.parseColor("#FFA502"),
-        Color.parseColor("#55E6C1"), Color.parseColor("#FDA7DF"), Color.parseColor("#95E1D3"),
-        Color.parseColor("#F38181"), Color.parseColor("#AA96DA"), Color.parseColor("#FCBAD3"),
-        Color.parseColor("#FFB6C1"), Color.parseColor("#87CEEB"), Color.parseColor("#98D8C8"),
-        Color.parseColor("#F7DC6F"), Color.parseColor("#BB8FCE")
-    )
+    // Redesign splash timeline (started in setupViews, cancelled in onDestroy)
+    private var splashAnimators: List<Animator> = emptyList()
 
     private lateinit var appUpdateManager: AppUpdateManager
     private lateinit var notificationPermissionLauncher: ActivityResultLauncher<String>
@@ -160,23 +152,6 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
     override fun setupViews() {
         super.setupViews()
         isToolBarNoticeCallTheme()
-        llBottomText = binding.llBottomText
-        underline = binding.underline
-        txtEmpowering = binding.txtEmpowering
-        txtSchoolCount = binding.txtSchoolCount
-        txtConnecting = binding.txtConnecting
-        txtConnecting.alpha = 0f
-        binding.dot1.alpha = 0f
-        binding.dot2.alpha = 0f
-        binding.dot3.alpha = 0f
-        binding.imgLogo.alpha = 0f
-        binding.imgLogo.scaleX = 1f
-        binding.imgLogo.scaleY = 1f
-        binding.bigCard.scaleX = 0.9f
-        binding.bigCard.scaleY = 0.9f
-        binding.bigCard.alpha = 0f
-        llBottomText.alpha = 0f
-        underline.alpha = 0f
         binding.root.post {
             startVideoStyleAnimation()
         }
@@ -402,233 +377,104 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
         }
     }
 
+    // Redesign splash, same 2.8s timeline as the design: the dot grid fades in, the logo appears large
+    // and settles, two rings pulse out, the bell swings and the clapper sways, the sound arcs flicker,
+    // the letters slide out from behind the bell, then the tagline, footer and loader fade in.
+    // Purely visual: navigation still runs from isInterNetChecking() as before.
     private fun startVideoStyleAnimation() {
-        animateCardEntrance()
-        animateFirstDotWithEmphasis()
-        binding.confettiContainer.post { playBubbleAnimation() }
-    }
+        val total = 2800L
+        val ease = PathInterpolator(0.25f, 0.1f, 0.25f, 1f)
+        val easeOut = PathInterpolator(0f, 0f, 0.58f, 1f)
+        val settle = PathInterpolator(0.7f, 0f, 0.3f, 1f)
+        val glide = PathInterpolator(0.2f, 0.8f, 0.2f, 1f)
 
-    private fun playBubbleAnimation() {
+        // One property over the whole timeline; each frame is (fraction, value, easing into this frame)
+        fun track(view: View, property: String, vararg frames: Triple<Float, Float, TimeInterpolator?>): Animator {
+            val keyframes = frames.map { (f, v, i) ->
+                Keyframe.ofFloat(f, v).apply { if (i != null) interpolator = i }
+            }.toTypedArray()
+            return ObjectAnimator.ofPropertyValuesHolder(
+                view, PropertyValuesHolder.ofKeyframe(property, *keyframes)
+            ).apply { duration = total }
+        }
+        fun k(f: Float, v: Float, i: TimeInterpolator? = ease) = Triple(f, v, i)
+        fun scaleTrack(view: View, vararg frames: Triple<Float, Float, TimeInterpolator?>) =
+            listOf(track(view, "scaleX", *frames), track(view, "scaleY", *frames))
 
-        val container = binding.confettiContainer
+        val animators = mutableListOf<Animator>()
 
-        val centerX = container.width / 2f
-        val centerY = container.height / 2f
+        animators += track(binding.frmDotGrid, "alpha", k(0f, 0f), k(0.35f, 1f), k(1f, 1f))
 
-        val bubbleCount = 12
-        val bubbleDuration = 900L
-        val bubbleDelay = 40L
+        // Rings
+        animators += scaleTrack(binding.wave1, k(0f, 0.5f), k(0.17f, 0.5f), k(0.62f, 2.6f), k(1f, 2.6f))
+        animators += track(binding.wave1, "alpha", k(0f, 0f), k(0.17f, 0f), k(0.21f, 0.9f), k(0.62f, 0f), k(1f, 0f))
+        animators += scaleTrack(binding.wave2, k(0f, 0.5f), k(0.71f, 0.5f), k(1f, 2.2f))
+        animators += track(binding.wave2, "alpha", k(0f, 0f), k(0.71f, 0f), k(0.74f, 0.7f), k(1f, 0f))
 
-        repeat(bubbleCount) { i ->
+        // Logo: appears at 1.5x, holds, then settles to its size
+        val logo: View = if (BuildConfig.BASE_APP) binding.frmWordmark else binding.imgLogo
+        if (!BuildConfig.BASE_APP) {
+            // White-label builds show their own logo and welcome line
+            binding.frmWordmark.visibility = View.GONE
+            binding.imgLogo.visibility = View.VISIBLE
+            binding.txtConnecting.text = getString(R.string.welcome_splash_message)
+        }
+        animators += scaleTrack(logo, k(0f, 1.5f), k(0.42f, 1.5f), k(0.6f, 1f, settle), k(1f, 1f))
+        animators += track(logo, "alpha", k(0f, 0f), k(0.05f, 0f), k(0.14f, 1f, easeOut), k(1f, 1f))
 
-            val isLastBubble = i == bubbleCount - 1
+        if (BuildConfig.BASE_APP) {
+            val w = resources.getDimension(R.dimen.two_sixty_four)
+            val h = resources.getDimension(R.dimen.ninety_four)
+            binding.imgLogoBell.pivotX = w * 0.5108f
+            binding.imgLogoBell.pivotY = h * 0.1028f
+            binding.imgLogoClapper.pivotX = w * 0.5108f
+            binding.imgLogoClapper.pivotY = h * 0.1402f
+            binding.imgLogoArcs.pivotX = w * 0.5367f
+            binding.imgLogoArcs.pivotY = h * 0.1869f
 
-            container.postDelayed({
+            animators += track(
+                binding.imgLogoBell, "rotation",
+                k(0f, 0f), k(0.16f, 0f), k(0.2f, 15f), k(0.245f, -12f), k(0.29f, 8f), k(0.335f, -5f),
+                k(0.375f, 2f), k(0.41f, 0f), k(0.7f, 0f), k(0.735f, 7f), k(0.77f, -5f), k(0.805f, 2.5f),
+                k(0.84f, 0f), k(1f, 0f)
+            )
+            animators += track(
+                binding.imgLogoClapper, "rotation",
+                k(0f, 0f), k(0.18f, 0f), k(0.22f, -9f), k(0.265f, 11f), k(0.31f, -7f), k(0.355f, 4f),
+                k(0.395f, -1.5f), k(0.43f, 0f), k(1f, 0f)
+            )
+            animators += scaleTrack(binding.imgLogoArcs, k(0f, 0.6f), k(0.17f, 0.6f), k(0.2f, 1f), k(1f, 1f))
+            animators += track(
+                binding.imgLogoArcs, "alpha",
+                k(0f, 0f), k(0.17f, 0f), k(0.2f, 1f), k(0.245f, 0.35f), k(0.29f, 1f), k(0.335f, 0.35f),
+                k(0.41f, 1f), k(0.7f, 1f), k(0.735f, 0.4f), k(0.77f, 1f), k(0.805f, 0.5f), k(0.84f, 1f), k(1f, 1f)
+            )
 
-                createBubble(
-                    container,
-                    centerX,
-                    centerY,
-                    bubbleDuration,
-                    isLastBubble
-                )
-
-            }, i * bubbleDelay)
-
+            // Letters slide out from behind the bell (each piece is clipped at its own edge)
+            fun slide(view: View, fromFraction: Float, start: Float, end: Float) =
+                track(view, "translationX", k(0f, w * fromFraction), k(start, w * fromFraction), k(end, 0f, glide), k(1f, 0f))
+            animators += slide(binding.imgLogoSch, 0.42f, 0.518f, 0.68f)
+            animators += slide(binding.imgLogoOl, -0.25f, 0.518f, 0.68f)
+            animators += slide(binding.imgLogoCh, 0.27f, 0.554f, 0.714f)
+            animators += slide(binding.imgLogoMes, -0.46f, 0.554f, 0.714f)
         }
 
-    }
+        // Tagline, footer and loader
+        animators += track(binding.txtConnecting, "alpha", k(0f, 0f), k(0.73f, 0f), k(0.86f, 1f, glide), k(1f, 1f))
+        animators += track(binding.txtConnecting, "translationY", k(0f, resources.getDimension(R.dimen.eight)), k(0.73f, resources.getDimension(R.dimen.eight)), k(0.86f, 0f, glide), k(1f, 0f))
+        animators += track(binding.llBottomText, "alpha", k(0f, 0f), k(0.8f, 0f), k(0.95f, 1f), k(1f, 1f))
+        animators += track(binding.frmLoader, "alpha", k(0f, 0f), k(0.8f, 0f), k(0.95f, 1f), k(1f, 1f))
 
-    private fun createBubble(
-        container: FrameLayout,
-        centerX: Float,
-        centerY: Float,
-        duration: Long,
-        isLastBubble: Boolean
-    ) {
-        val bubble = View(this)
-        val size = (10..15).random()
-        bubble.layoutParams = FrameLayout.LayoutParams(size, size)
-        bubble.background = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(confettiColors.random())
-        }
-        val (startX, startY) = when ((1..4).random()) {
-            1 -> 0f to (0..container.height).random().toFloat()
-            2 -> container.width.toFloat() to (0..container.height).random().toFloat()
-            3 -> (0..container.width).random().toFloat() to 0f
-            else -> (0..container.width).random().toFloat() to container.height.toFloat()
-        }
-        bubble.x = startX
-        bubble.y = startY
-        container.addView(bubble)
-        val clusterSpread = 70
-        val finalX = centerX + (-clusterSpread..clusterSpread).random() - size / 2
-        val finalY = centerY + (-clusterSpread..clusterSpread).random() - size / 2
-        bubble.animate().x(finalX).y(finalY).alpha(0f).setDuration(duration)
-            .setInterpolator(AccelerateDecelerateInterpolator()).withEndAction {
-                container.removeView(bubble)
-                if (isLastBubble) {
-                    startWaveAnimation()
-                    container.visibility = View.GONE
-                    binding.root.post {
-                        startAllSplashAnimations()
-                    }
-
-                }
-            }
-            .start()
-
-    }
-
-    private fun startWaveAnimation() {
-        val waves = listOf(binding.wave1, binding.wave2, binding.wave3)
-        waves.forEachIndexed { index, wave ->
-            wave.scaleX = 0f
-            wave.scaleY = 0f
-            wave.alpha = 0f
-            wave.visibility = View.VISIBLE
-            wave.animate().alpha(0.4f).scaleX(1.7f).scaleY(1.7f).setStartDelay(index * 200L)
-                .setDuration(1000).withEndAction {
-                    wave.animate().alpha(0f).scaleX(2.2f).scaleY(2.2f).setDuration(600).start()
-                }.start()
-        }
-    }
-
-    private fun startAllSplashAnimations() {
-        animateTopText()
-        animateBottomText()
-        animateRemainingDots()
-        animateLogoPulse()
-        binding.imgLogo.visibility = View.VISIBLE
-        binding.imgLogo.alpha = 0f
-        binding.imgLogo.scaleX = 0f
-        binding.imgLogo.scaleY = 0f
-        binding.imgLogo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(500)
-            .setInterpolator(OvershootInterpolator(1.4f)).start()
-    }
-
-    private fun animateTopText() {
-        txtConnecting.translationY = -50f
-        txtConnecting.alpha = 0f
-        val fadeIn = ObjectAnimator.ofFloat(txtConnecting, "alpha", 0f, 1f)
-        val slideDown = ObjectAnimator.ofFloat(txtConnecting, "translationY", -60f, 0f)
-        AnimatorSet().apply {
-            playTogether(fadeIn, slideDown)
-            duration = 1500
+        val loaderThumb = ObjectAnimator.ofFloat(binding.viewLoaderThumb, "translationX", 0f, resources.getDimension(R.dimen.thirty)).apply {
+            duration = 600
+            startDelay = 2600
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
             interpolator = AccelerateDecelerateInterpolator()
-            start()
         }
-    }
 
-    private fun animateBottomText() {
-        llBottomText.translationY = 50f
-        llBottomText.alpha = 0f
-        val fadeIn = ObjectAnimator.ofFloat(llBottomText, "alpha", 0f, 1f)
-        val slideUp = ObjectAnimator.ofFloat(llBottomText, "translationY", 50f, 0f)
-        AnimatorSet().apply {
-            playTogether(fadeIn, slideUp)
-            duration = 1500
-            interpolator = AccelerateDecelerateInterpolator()
-            start()
-        }
-        underline.alpha = 1f
-        underline.scaleX = 0f
-        underline.pivotX = underline.width / 2f
-
-        val expand = ObjectAnimator.ofFloat(underline, "scaleX", 1f)
-        expand.duration = 1500
-        expand.interpolator = AccelerateDecelerateInterpolator()
-        expand.start()
-    }
-
-    private fun animateCardEntrance() {
-        val scaleX = ObjectAnimator.ofFloat(binding.bigCard, "scaleX", 0.9f, 1f)
-        val scaleY = ObjectAnimator.ofFloat(binding.bigCard, "scaleY", 0.9f, 1f)
-        val alpha = ObjectAnimator.ofFloat(binding.bigCard, "alpha", 0f, 1f)
-        AnimatorSet().apply {
-            playTogether(scaleX, scaleY, alpha)
-            duration = 400
-            interpolator = AccelerateDecelerateInterpolator()
-            start()
-        }
-    }
-
-    private fun animateFirstDotWithEmphasis() {
-        binding.root.postDelayed({
-            val alpha = ObjectAnimator.ofFloat(binding.dot1, "alpha", 0f, 1f)
-            val scaleX = ObjectAnimator.ofFloat(binding.dot1, "scaleX", 0f, 2.5f, 1f)
-            val scaleY = ObjectAnimator.ofFloat(binding.dot1, "scaleY", 0f, 2.5f, 1f)
-            val rotation = ObjectAnimator.ofFloat(binding.dot1, "rotation", 0f, 360f)
-
-            AnimatorSet().apply {
-                playTogether(alpha, scaleX, scaleY, rotation)
-                duration = 600
-                interpolator = OvershootInterpolator(1.5f)
-                start()
-            }
-
-            binding.dot1.postDelayed({
-                val scaleX = ObjectAnimator.ofFloat(binding.dot1, "scaleX", 1f, 1.4f)
-                scaleX.repeatCount = ObjectAnimator.INFINITE
-                scaleX.repeatMode = ObjectAnimator.REVERSE
-                val scaleY = ObjectAnimator.ofFloat(binding.dot1, "scaleY", 1f, 1.4f)
-                scaleY.repeatCount = ObjectAnimator.INFINITE
-                scaleY.repeatMode = ObjectAnimator.REVERSE
-                AnimatorSet().apply {
-                    playTogether(scaleX, scaleY)
-                    duration = 300
-                    start()
-                }
-            }, 300)
-        }, 500)
-    }
-
-    private fun animateRemainingDots() {
-        binding.root.postDelayed({
-            val alpha = ObjectAnimator.ofFloat(binding.dot2, "alpha", 0f, 1f)
-            alpha.duration = 300
-            alpha.start()
-            val scaleX = ObjectAnimator.ofFloat(binding.dot2, "scaleX", 1f, 1.4f)
-            scaleX.repeatCount = ObjectAnimator.INFINITE
-            scaleX.repeatMode = ObjectAnimator.REVERSE
-            val scaleY = ObjectAnimator.ofFloat(binding.dot2, "scaleY", 1f, 1.4f)
-            scaleY.repeatCount = ObjectAnimator.INFINITE
-            scaleY.repeatMode = ObjectAnimator.REVERSE
-            AnimatorSet().apply {
-                playTogether(scaleX, scaleY)
-                duration = 300
-                start()
-            }
-        }, 1000)
-
-        binding.root.postDelayed({
-            val alpha = ObjectAnimator.ofFloat(binding.dot3, "alpha", 0f, 1f)
-            alpha.duration = 300
-            alpha.start()
-            val scaleX = ObjectAnimator.ofFloat(binding.dot3, "scaleX", 1f, 1.4f)
-            scaleX.repeatCount = ObjectAnimator.INFINITE
-            scaleX.repeatMode = ObjectAnimator.REVERSE
-            val scaleY = ObjectAnimator.ofFloat(binding.dot3, "scaleY", 1f, 1.4f)
-            scaleY.repeatCount = ObjectAnimator.INFINITE
-            scaleY.repeatMode = ObjectAnimator.REVERSE
-            AnimatorSet().apply {
-                playTogether(scaleX, scaleY)
-                duration = 300
-                start()
-            }
-        }, 1250)
-    }
-
-    private fun animateLogoPulse() {
-        val pulseScaleX = ObjectAnimator.ofFloat(binding.imgLogo, "scaleX", 1f, 1.1f, 1f)
-        val pulseScaleY = ObjectAnimator.ofFloat(binding.imgLogo, "scaleY", 1f, 1.1f, 1f)
-        AnimatorSet().apply {
-            playTogether(pulseScaleX, pulseScaleY)
-            duration = 100
-            interpolator = AccelerateDecelerateInterpolator()
-            start()
-        }
+        splashAnimators = animators + loaderThumb
+        splashAnimators.forEach { it.start() }
     }
 
     override fun isToolBarNoticeCallTheme() {
@@ -636,9 +482,11 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
             val window = this.window
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
             window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            window.statusBarColor = this.resources.getColor(R.color.light_sky_blue_color)
-            window.navigationBarColor = this.resources.getColor(R.color.bpWhite)
-            window.setBackgroundDrawableResource(R.drawable.gradient_theme_parent)
+            // Redesign: white splash with dark status-bar icons
+            window.statusBarColor = this.resources.getColor(R.color.white)
+            window.navigationBarColor = this.resources.getColor(R.color.white)
+            window.setBackgroundDrawableResource(R.color.white)
+            WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
 
         }
     }
@@ -1387,9 +1235,7 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
     override fun onDestroy() {
         super.onDestroy()
 
-        binding.dot1.animate().cancel()
-        binding.dot2.animate().cancel()
-        binding.dot3.animate().cancel()
+        splashAnimators.forEach { it.cancel() }
 
     }
 

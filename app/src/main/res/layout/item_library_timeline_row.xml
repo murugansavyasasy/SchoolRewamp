@@ -7,33 +7,33 @@
     android:orientation="horizontal">
 
     <FrameLayout
-        android:layout_width="14dp"
+        android:layout_width="@dimen/fourteen"
         android:layout_height="match_parent">
 
         <!-- connector to the next step -->
         <View
             android:id="@+id/vLine"
-            android:layout_width="2dp"
+            android:layout_width="@dimen/two"
             android:layout_height="match_parent"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/sixteen"
             android:background="@color/lib_divider" />
 
         <View
             android:id="@+id/vDot"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:layout_marginTop="6dp"
+            android:layout_width="@dimen/fourteen"
+            android:layout_height="@dimen/fourteen"
+            android:layout_marginTop="@dimen/six"
             android:background="@drawable/lib_bg_dot" />
     </FrameLayout>
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="@dimen/sixteen"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:paddingBottom="@dimen/sixteen">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -42,12 +42,12 @@
 
             <TextView
                 android:id="@+id/tvStep"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:fontFamily="@font/inter_bold"
                 android:textColor="@color/lib_text"
-                android:textSize="17sp"
+                android:textSize="@dimen/seventeen_sp"
                 tools:text="Issued" />
 
             <TextView
@@ -56,7 +56,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter_regular"
                 android:textColor="@color/lib_text_secondary"
-                android:textSize="15sp"
+                android:textSize="@dimen/fifteen_sp"
                 tools:text="12 Jul 2025" />
         </LinearLayout>
 
@@ -64,11 +64,11 @@
             android:id="@+id/tvStepNote"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:fontFamily="@font/inter_medium"
             android:gravity="center_vertical"
             android:textColor="@color/lib_overdue_text"
-            android:textSize="14sp"
+            android:textSize="@dimen/fourteen_sp"
             android:visibility="gone"
             tools:text="117 days after the due date"
             tools:visibility="visible" />

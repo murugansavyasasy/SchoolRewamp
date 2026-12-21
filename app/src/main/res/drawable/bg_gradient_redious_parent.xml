@@ -2,7 +2,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <gradient
         android:angle="0"
-        android:endColor="#9AF170"
+        android:endColor="@color/color_9af170"
         android:startColor="@color/dash_board_icon_color" />
-    <corners android:radius="16dp" />
+    <corners android:radius="@dimen/sixteen" />
 </shape>

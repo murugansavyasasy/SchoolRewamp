@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,7 +25,7 @@
 
     <LinearLayout
         android:id="@+id/lytHeaderBlock"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:layout_marginStart="@dimen/five"
@@ -80,7 +80,7 @@
             <TextView
                 android:id="@+id/lblReviewDetail"
                 style="@style/CustomTextStylePoppinsRegular"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="@dimen/ten"
@@ -97,7 +97,7 @@
                 android:layout_height="@dimen/thirty_five"
                 android:layout_marginEnd="@dimen/ten"
                 android:contentDescription="Filter"
-                android:padding="4dp"
+                android:padding="@dimen/four"
                 android:src="@drawable/filter_icon" />
         </LinearLayout>
 
@@ -182,7 +182,7 @@
 
             <EditText
                 android:id="@+id/edtSearch"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/ten"
                 android:background="@android:color/transparent"
@@ -208,8 +208,8 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMarks"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/LnrContainer2"
         app:layout_constraintEnd_toEndOf="parent"
@@ -218,7 +218,7 @@
 
     <LinearLayout
         android:id="@+id/lytEmptyState"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
@@ -230,8 +230,8 @@
 
         <ImageView
             android:id="@+id/imgEmpty"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
+            android:layout_width="@dimen/one_twenty"
+            android:layout_height="@dimen/one_twenty"
             android:layout_marginBottom="@dimen/ten"
             android:contentDescription="No students"
             android:src="@drawable/no_student_report_message" />
@@ -249,7 +249,7 @@
 
     <LinearLayout
         android:id="@+id/LnrContainer2"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/five"
         android:orientation="vertical"

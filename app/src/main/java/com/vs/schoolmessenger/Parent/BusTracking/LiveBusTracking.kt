@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.BusTracking
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.Manifest
 import android.animation.ValueAnimator
 import android.content.Context
@@ -538,7 +540,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                             this@LiveBusTracking,
                             android.R.color.black
                         )
-                        else -> Color.parseColor("#9E9E9E")
+                        else -> AppColors.get(R.color.light_gray_6)
                     }
                 )
                 setTypeface(
@@ -572,8 +574,8 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                         it.topMargin = 0
                     }
                     setBackgroundColor(
-                        if (isReached) Color.parseColor("#4CAF50")
-                        else Color.parseColor("#E0E0E0")
+                        if (isReached) AppColors.get(R.color.green_pass)
+                        else AppColors.get(R.color.very_dark_gray3)
                     )
                 })
             }
@@ -587,7 +589,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         android.graphics.drawable.GradientDrawable().apply {
             shape = android.graphics.drawable.GradientDrawable.RECTANGLE
             cornerRadius = 20f
-            setColor(Color.parseColor("#4CAF50"))
+            setColor(AppColors.get(R.color.green_pass))
         }
 
 
@@ -1117,7 +1119,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         val bubbleBottomMargin = (4 * density)
 
         val textPaint = android.graphics.Paint().apply {
-            color = Color.parseColor("#212121")
+            color = AppColors.get(R.color.notification_body)
             textSize = textSizePx
             isAntiAlias = true
             textAlign = android.graphics.Paint.Align.CENTER
@@ -1138,7 +1140,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         val canvas = android.graphics.Canvas(bitmap)
 
         val shadowPaint = android.graphics.Paint().apply {
-            color = Color.parseColor("#33000000")
+            color = AppColors.get(R.color.color_33000000)
             isAntiAlias = true
         }
         canvas.drawRoundRect(
@@ -1165,7 +1167,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         )
 
         val borderPaint = android.graphics.Paint().apply {
-            color = Color.parseColor("#BDBDBD")
+            color = AppColors.get(R.color.color_bdbdbd)
             style = android.graphics.Paint.Style.STROKE
             strokeWidth = 1.5f * density
             isAntiAlias = true
@@ -1208,13 +1210,13 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         try {
             val options = LocationComponentOptions.builder(this)
                 .accuracyAlpha(0.15f)
-                .accuracyColor(Color.parseColor("#1976D2"))
-                .foregroundTintColor(Color.parseColor("#1976D2"))
+                .accuracyColor(AppColors.get(R.color.notification_accent))
+                .foregroundTintColor(AppColors.get(R.color.notification_accent))
                 .backgroundTintColor(Color.WHITE)
-                .bearingTintColor(Color.parseColor("#1565C0"))
+                .bearingTintColor(AppColors.get(R.color.color_1565c0))
                 .elevation(5f)
                 .pulseEnabled(true)
-                .pulseColor(Color.parseColor("#1976D2"))
+                .pulseColor(AppColors.get(R.color.notification_accent))
                 .build()
 
             val activationOptions = LocationComponentActivationOptions

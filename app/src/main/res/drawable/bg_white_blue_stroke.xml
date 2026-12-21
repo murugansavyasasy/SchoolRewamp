@@ -5,6 +5,6 @@
     <solid android:color="@color/PrimaryColor" />
 
 
-    <corners android:radius="25dp" />
+    <corners android:radius="@dimen/twenty_five" />
 
 </shape>

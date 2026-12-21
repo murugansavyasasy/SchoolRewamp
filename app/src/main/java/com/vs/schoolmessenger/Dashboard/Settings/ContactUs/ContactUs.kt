@@ -1,5 +1,9 @@
 package com.vs.schoolmessenger.Dashboard.Settings.ContactUs
 
+import com.vs.schoolmessenger.Utils.SpotArt
+
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.util.Log
 import android.view.View
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
@@ -19,6 +23,8 @@ class ContactUs : BaseActivity<ContactSupportBinding>(), View.OnClickListener {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
+        SpotArt.bind(binding.layoutSpotArt.root, R.drawable.ic_sc_headphones_duo, R.color.sc_primary_soft, R.drawable.ic_sc_chats_circle_amber)
         Log.d("Contact_us_email", Constant.isGlobalVariableData!!.support_email)
 
         binding.toolbarLayout.imgBack.setOnClickListener(this)
@@ -30,6 +36,10 @@ class ContactUs : BaseActivity<ContactSupportBinding>(), View.OnClickListener {
         val email2 = list.getOrNull(1)
         binding.lblContacttMail.text = email1
         binding.lblContacttMail2.text = email2
+        // Redesign: hide the second mail row (and its divider) when there is no second address
+        val hasSecond = !email2.isNullOrBlank()
+        binding.lblContacttMail2.visibility = if (hasSecond) View.VISIBLE else View.GONE
+        binding.viewMailDivider.visibility = if (hasSecond) View.VISIBLE else View.GONE
 
         binding.rytPhone.setOnClickListener(this)
         binding.lblContacttMail.setOnClickListener(this)

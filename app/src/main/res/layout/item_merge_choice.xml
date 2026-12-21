@@ -3,46 +3,46 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingBottom="14dp">
+    android:paddingBottom="@dimen/fourteen">
 
     <TextView
         android:id="@+id/txtMergeSubjectName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="MATHS"
-        android:textColor="#1A1A2E"
-        android:textSize="14sp"
+        android:textColor="@color/color_1a1a2e"
+        android:textSize="@dimen/fourteen_sp"
         android:textStyle="bold"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginBottom="@dimen/eight" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="46dp"
+        android:layout_height="@dimen/fourty_six"
         android:orientation="horizontal"
         android:background="@drawable/toggle_group_bg">
 
         <Button
             android:id="@+id/btnMergeOption"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="Merge"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             android:background="@color/white"
             android:textColor="@color/PrimaryColor" />
 
         <View
-            android:layout_width="1dp"
+            android:layout_width="@dimen/one"
             android:layout_height="match_parent"
-            android:background="#E0E0E0" />
+            android:background="@color/very_dark_gray3" />
 
         <Button
             android:id="@+id/btnIndividualOption"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="Individual"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             android:background="@color/white"
             android:textColor="@color/PrimaryColor" />
     </LinearLayout>
@@ -51,24 +51,24 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="4dp">
+        android:layout_marginTop="@dimen/four">
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:text="One shared test\nfor all sections"
-            android:textColor="#9E9E9E"
-            android:textSize="11sp" />
+            android:textColor="@color/light_gray_6"
+            android:textSize="@dimen/eleven_sp" />
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:text="Separate test\nper section"
-            android:textColor="#9E9E9E"
-            android:textSize="11sp" />
+            android:textColor="@color/light_gray_6"
+            android:textSize="@dimen/eleven_sp" />
     </LinearLayout>
 </LinearLayout>

@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -329,7 +329,7 @@
                             android:weightSum="1">
 
                             <RelativeLayout
-                                android:layout_width="0dp"
+                                android:layout_width="@dimen/zero"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="0.65">
 
@@ -379,7 +379,7 @@
                             </RelativeLayout>
 
                             <RelativeLayout
-                                android:layout_width="0dp"
+                                android:layout_width="@dimen/zero"
                                 android:layout_height="match_parent"
                                 android:layout_weight="0.35"
                                 android:gravity="center|end">

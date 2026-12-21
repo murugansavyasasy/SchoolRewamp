@@ -2,7 +2,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/lytRemarkDropdown"
     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-    android:layout_width="280dp"
+    android:layout_width="@dimen/two_hundred_eighty"
     android:layout_height="wrap_content"
     android:hint="Remark">
 

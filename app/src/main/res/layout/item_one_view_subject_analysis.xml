@@ -8,7 +8,7 @@
     <View
         android:id="@+id/viewDivider"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/one"
         android:background="@color/one_view_divider"
         android:visibility="gone" />
 
@@ -16,8 +16,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="14dp"
-        android:paddingBottom="14dp">
+        android:paddingTop="@dimen/fourteen"
+        android:paddingBottom="@dimen/fourteen">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -28,12 +28,12 @@
             <TextView
                 android:id="@+id/lblAnalysisSubject"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:textAlignment="viewStart"
                 android:layout_weight="1"
                 android:textColor="@color/one_view_text"
-                android:textSize="14sp"
+                android:textSize="@dimen/fourteen_sp"
                 tools:text="MATHS" />
 
             <include
@@ -41,16 +41,16 @@
                 layout="@layout/item_one_view_trend_pill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp" />
+                android:layout_marginStart="@dimen/eight" />
 
             <TextView
                 android:id="@+id/lblAnalysisAverage"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="60dp"
+                android:layout_width="@dimen/sixty"
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/one_view_text"
-                android:textSize="16sp"
+                android:textSize="@dimen/sixteen_sp"
                 tools:text="96.5%" />
         </LinearLayout>
 
@@ -59,10 +59,10 @@
             style="@style/CustomTextStylePoppinsRegular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/six"
             android:lineSpacingMultiplier="1.15"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:text="Best 100% in PA-2 · Lowest 93% in PA-1" />
 
         <TextView
@@ -70,10 +70,10 @@
             style="@style/CustomTextStylePoppinsRegular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/six"
             android:lineSpacingMultiplier="1.15"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="12sp"
+            android:textSize="@dimen/twele_sp"
             tools:text="Latest A+ (100%) · +24.6 pts vs class" />
     </LinearLayout>
 </LinearLayout>

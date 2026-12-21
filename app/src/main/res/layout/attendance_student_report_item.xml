@@ -12,7 +12,7 @@
 
         <!-- Left Section: Student Details -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="2.3"
             android:orientation="vertical">
@@ -65,7 +65,7 @@
 
             <!-- FN -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
@@ -92,7 +92,7 @@
 
             <!-- AN -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
@@ -123,7 +123,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/one"
         android:layout_marginTop="@dimen/ten"
-        android:background="#DADADA" />
+        android:background="@color/color_dadada" />
 
 </LinearLayout>
 

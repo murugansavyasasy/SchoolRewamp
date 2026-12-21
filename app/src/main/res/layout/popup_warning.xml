@@ -4,22 +4,22 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/rect_bg_stroke_red"
-    android:elevation="8dp"
+    android:elevation="@dimen/eight"
     android:orientation="horizontal"
-    android:padding="10dp">
+    android:padding="@dimen/ten">
 
     <ImageView
         android:id="@+id/imgWarning"
-        android:layout_width="18dp"
-        android:layout_height="18dp"
+        android:layout_width="@dimen/eighteen"
+        android:layout_height="@dimen/eighteen"
         android:src="@drawable/info_circle" />
 
     <TextView
         android:id="@+id/txtWarning"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="@dimen/eight"
         android:text="@string/english_mark_is_mandatory"
         android:textColor="@color/black"
-        android:textSize="13sp" />
+        android:textSize="@dimen/thirteen_sp" />
 </LinearLayout>

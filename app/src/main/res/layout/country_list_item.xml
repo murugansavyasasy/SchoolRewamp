@@ -1,50 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Country row in "All country" (CountryListAdapter, positions 4+); position 3 shows only the
+     lblAllCountry section label. rytCountry's background is swapped in code (selected / not). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/ten">
+    android:orientation="vertical"
+    android:paddingStart="@dimen/four"
+    android:paddingEnd="@dimen/four">
 
     <TextView
         android:id="@+id/lblAllCountry"
-        style="@style/CustomTextStylePoppinsRegular"
-        android:layout_width="wrap_content"
+        style="@style/SC.Text.Label"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/five"
-        android:layout_marginBottom="@dimen/ten"
+        android:layout_marginTop="@dimen/sixteen"
+        android:layout_marginBottom="@dimen/four"
         android:text="@string/all_country"
-        android:textColor="@color/black"
-        android:textSize="@dimen/fifteen_sp"
+        android:textColor="@color/sc_ink_secondary"
         android:visibility="gone" />
 
     <RelativeLayout
         android:id="@+id/rytCountry"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/lblAllCountry"
-        android:background="@drawable/login_bg_rect_grey"
-        android:padding="@dimen/five">
+        android:layout_height="@dimen/fifty_six"
+        android:background="@drawable/sc_country_row"
+        android:paddingStart="@dimen/twele"
+        android:paddingEnd="@dimen/twele">
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/imgCountryLogo"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
+            android:layout_width="@dimen/twenty_eight"
+            android:layout_height="@dimen/twenty_eight"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/ten"
-            android:src="@drawable/albania_flag"
-            android:visibility="visible" />
-
+            android:src="@drawable/school_sample"
+            app:civ_border_color="#14091C3E"
+            app:civ_border_width="@dimen/one" />
 
         <TextView
             android:id="@+id/lblCountryName"
-            style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="wrap_content"
+            style="@style/SC.Text.Medium"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/twenty"
-            android:layout_toEndOf="@+id/imgCountryLogo"
-            android:text="Select Country" />
-
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_marginEnd="@dimen/eight"
+            android:layout_toStartOf="@id/lnrRadio"
+            android:layout_toEndOf="@id/imgCountryLogo"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textSize="@dimen/sixteen_sp" />
 
         <LinearLayout
             android:id="@+id/lnrRadio"
@@ -52,20 +58,15 @@
             android:layout_height="@dimen/twenty"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:layout_marginEnd="@dimen/ten"
-            android:background="@drawable/white_circle_bg"
-            android:orientation="vertical"
+            android:gravity="center"
             android:visibility="gone">
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_margin="@dimen/five"
-                android:background="@drawable/circle_bg_primary" />
-
+            <ImageView
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_check"
+                app:tint="@color/PrimaryColor" />
         </LinearLayout>
-
-
     </RelativeLayout>
-
-</RelativeLayout>
+</LinearLayout>

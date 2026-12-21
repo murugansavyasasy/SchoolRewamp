@@ -1980,4 +1980,22 @@
     <string name="explore_now">Explore Now</string>
     <string name="whats_new_button">What\'s new</string>
     <string name="update_student_photo">Update Student Photo</string>
+    <!-- Redesign: sign-in progress label -->
+    <string name="sc_step_1_of_3">1 of 3</string>
+    <string name="sc_step_2_of_3">2 of 3</string>
+    <string name="sc_step_3_of_3">3 of 3</string>
+    <string name="sc_splash_tagline">Connecting education communities</string>
+    <string name="sc_mobile_digits">%1$d-digit mobile number</string>
+    <string name="sc_change">Change</string>
+    <!-- Redesign dashboard -->
+    <string name="sc_section_communication">Communication</string>
+    <string name="sc_section_attendance">Attendance</string>
+    <string name="sc_section_academics">Academics</string>
+    <string name="sc_section_more">More</string>
+    <string name="sc_mark_now">Mark now</string>
+    <string name="sc_frequently_used">Frequently used</string>
+    <string name="sc_search">Search</string>
+    <string name="sc_whats_new">What\'s new</string>
+    <string name="sc_menu">Menu</string>
+    <string name="sc_tour_step">%1$d of %2$d</string>
 </resources>

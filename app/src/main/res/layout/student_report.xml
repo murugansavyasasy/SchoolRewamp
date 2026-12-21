@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -505,7 +505,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcyStudentReport"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:layout_below="@+id/rlaStandardPicking"
         android:layout_marginStart="@dimen/ten"
         android:layout_marginEnd="@dimen/ten"

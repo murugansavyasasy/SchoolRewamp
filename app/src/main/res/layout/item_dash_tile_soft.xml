@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard soft tile (Academics 5 per row, More 4 per row): soft icon square over the menu name -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/lnrTile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center_horizontal"
+        android:minHeight="@dimen/ninety_six"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/two"
+        android:paddingEnd="@dimen/two"
+        android:paddingBottom="@dimen/eight">
+
+        <FrameLayout
+            android:layout_width="@dimen/fifty_six"
+            android:layout_height="@dimen/fifty_six"
+            android:background="@drawable/sc_dash_soft_square"
+            android:duplicateParentState="true">
+
+            <ImageView
+                android:id="@+id/itemIcon"
+                android:layout_width="@dimen/thirty"
+                android:layout_height="@dimen/thirty"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/itemTitle"
+            style="@style/SC.Text.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/eight"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:lineHeight="@dimen/sixteen_sp"
+            android:maxLines="2"
+            android:textAlignment="center"
+            android:textSize="@dimen/thirteen_sp" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/imgReadCount"
+        android:layout_width="@dimen/ten"
+        android:layout_height="@dimen/ten"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginStart="@dimen/twenty_four"
+        android:background="@drawable/bg_red_circle"
+        android:visibility="gone" />
+</FrameLayout>

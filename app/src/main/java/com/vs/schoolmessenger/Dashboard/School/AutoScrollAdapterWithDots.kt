@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.Dashboard.School
 
-import android.graphics.drawable.GradientDrawable
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -79,63 +78,8 @@ class AutoScrollAdapterWithDots(
                 )
             }
 
-            when (item.id) {
-                Constant.M_COMMUNICATION -> itemImage.setImageResource(R.drawable.communication_icon_dashboard)
-                Constant.M_ASSIGNMENT -> itemImage.setImageResource(R.drawable.assignment_icon_school)
-                Constant.M_HOMEWORK -> itemImage.setImageResource(R.drawable.home_work_icon_school)
-                Constant.M_ATTENDANCE_MARKING -> itemImage.setImageResource(R.drawable.attendance_marking)
-                Constant.M_ATTENDANCE_REPORT -> itemImage.setImageResource(R.drawable.attendance_report_icon)
-                Constant.M_ABSENTEES_REPORT -> itemImage.setImageResource(R.drawable.absentees_report)
-                Constant.M_SCHOOL_STRENGTH -> itemImage.setImageResource(R.drawable.school_strength)
-                Constant.M_NOTICEBOARD -> itemImage.setImageResource(R.drawable.noticeboard_icon)
-                Constant.M_SCHOOL_CLASS_EVENTS -> itemImage.setImageResource(R.drawable.dashboard_events_calendar_icon)
-                Constant.M_SCHEDULE_EXAM_TEST -> itemImage.setImageResource(R.drawable.schedule_exam_icon)
-                Constant.M_MESSAGES_FROM_MANAGEMENT -> itemImage.setImageResource(R.drawable.message_f_management)
-                Constant.M_FINANCE -> itemImage.setImageResource(R.drawable.finance_icon)
-                Constant.M_ATTACHMENTS -> itemImage.setImageResource(R.drawable.attachement_icon)
-                Constant.M_ONLINE_MEETING -> itemImage.setImageResource(R.drawable.online_meeting_icon)
-                Constant.M_DAILY_COLLECTION -> itemImage.setImageResource(R.drawable.collect)
-                Constant.M_STUDENT_REPORT -> itemImage.setImageResource(R.drawable.student_report)
-                Constant.M_LESSON_PLAN -> itemImage.setImageResource(R.drawable.lessonplanimage)
-                Constant.M_FEEDBACK -> itemImage.setImageResource(R.drawable.fee_pending_reports)
-                Constant.M_VERY_IMPORTANT_INFO -> itemImage.setImageResource(R.drawable.very_important_icon)
-                Constant.M_MARK_YOUR_ATTENDANCE -> itemImage.setImageResource(R.drawable.attendanceimage)
-                Constant.M_STAFF_WISE_ATTENDANCE_REPORT -> itemImage.setImageResource(R.drawable.staff_attendance_report)
-                Constant.M_LEAVE_REQUEST -> itemImage.setImageResource(R.drawable.leave_request_icon_school)
-                Constant.M_PTM -> itemImage.setImageResource(R.drawable.ptm_school)
-                Constant.M_FEE_PENDING_REPORT -> itemImage.setImageResource(R.drawable.fee_pending_reports)
-                Constant.M_SCHOOL_NEEDS -> itemImage.setImageResource(R.drawable.school_needs)
-
-                //Parent Side
-                Constant.M_CERTIFICATE_REQUEST -> itemImage.setImageResource(R.drawable.certificate_request)
-                Constant.M_CLASS_TIME_TABLE -> itemImage.setImageResource(R.drawable.timetable_icon)
-                Constant.M_PARENT_CLASS_EVENTS -> itemImage.setImageResource(R.drawable.dashboard_events_calendar_icon)
-                Constant.M_EXAM -> itemImage.setImageResource(R.drawable.schedule_exam_icon)
-                Constant.M_FEE_DETAILS -> itemImage.setImageResource(R.drawable.fee_details)
-                Constant.M_INTERACTION_WITH_STAFF -> itemImage.setImageResource(R.drawable.interact_with_student)
-                Constant.M_INTERACTION_WITH_STUDENT -> itemImage.setImageResource(R.drawable.interaction_with_student_dashboard_icon)
-                Constant.M_LSRW -> itemImage.setImageResource(R.drawable.lsrw_icon)
-                Constant.M_ONLINE_TEXT_BOOK -> itemImage.setImageResource(R.drawable.book)
-                Constant.M_QUIZ_EXAM -> itemImage.setImageResource(R.drawable.quiz_icon)
-                Constant.M_COUPON_PACKET -> itemImage.setImageResource(R.drawable.ic_rewards)
-
-
-
-                Constant.M_STAFF_LEAVE_REQUEST -> itemImage.setImageResource(R.drawable.staff_apply_leave)
-                Constant.M_APPROVE_STAFF_LEAVE_REQUEST -> itemImage.setImageResource(R.drawable.approve_staff_leave)
-                Constant.M_HOSTEL -> itemImage.setImageResource(R.drawable.hotel_attendance)
-            }
-
-            try {
-                val color = ContextCompat.getColor(itemView.context, R.color.light_white_3)
-                val drawable = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
-                    setColor(color)
-                    cornerRadius = 24f
-                }
-                itemImage.background = drawable
-            } catch (_: Exception) {
-            }
+            // Redesign: same duotone icon as the menu sections; the soft icon box is in the layout
+            itemImage.setImageResource(DashboardMenuIcons.iconFor(item.id))
 
             // safe click listener
             itemView.setOnClickListener {

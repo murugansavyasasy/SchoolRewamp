@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bg_dialog_rounded"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="@dimen/twenty">
 
     <TextView
         android:id="@+id/header_label"
@@ -12,10 +12,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:paddingBottom="10dp"
+        android:paddingBottom="@dimen/ten"
         android:text="@string/block_student"
         android:textColor="@color/black"
-        android:textSize="18sp" />
+        android:textSize="@dimen/eighteen_sp" />
 
     <EditText
         android:id="@+id/etReason"
@@ -26,8 +26,8 @@
         android:textAlignment="viewStart"
         android:gravity="start"
         android:hint="@string/enter_reason"
-        android:minHeight="80dp"
-        android:padding="12dp"
+        android:minHeight="@dimen/eighty"
+        android:padding="@dimen/twele"
         android:textColor="@color/black" />
 
     <LinearLayout
@@ -35,14 +35,14 @@
         android:layout_height="wrap_content"
         android:gravity="end"
         android:orientation="horizontal"
-        android:paddingTop="15dp">
+        android:paddingTop="@dimen/fifteen">
 
         <TextView
             android:id="@+id/btnCancel"
             style="@style/CustomTextStylePoppinsMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="10dp"
+            android:padding="@dimen/ten"
             android:text="@string/Cancel"
             android:textColor="@color/black" />
 
@@ -51,8 +51,8 @@
             style="@style/CustomTextStylePoppinsMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:padding="10dp"
+            android:layout_marginStart="@dimen/twenty"
+            android:padding="@dimen/ten"
             android:text="@string/block"
             android:textColor="@color/black"
             android:textStyle="bold" />

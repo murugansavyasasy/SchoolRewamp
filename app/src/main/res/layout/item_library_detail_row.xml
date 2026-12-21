@@ -8,14 +8,14 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/one"
         android:background="@color/lib_divider" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:minHeight="56dp"
+        android:minHeight="@dimen/fifty_six"
         android:orientation="horizontal">
 
         <TextView
@@ -24,19 +24,19 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/inter_regular"
             android:textColor="@color/lib_text_secondary"
-            android:textSize="16sp"
+            android:textSize="@dimen/sixteen_sp"
             tools:text="Book ID" />
 
         <TextView
             android:id="@+id/tvValue"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="@dimen/sixteen"
             android:layout_weight="1"
             android:fontFamily="@font/inter_bold"
             android:gravity="end"
             android:textColor="@color/lib_text"
-            android:textSize="16sp"
+            android:textSize="@dimen/sixteen_sp"
             tools:text="313" />
     </LinearLayout>
 </LinearLayout>

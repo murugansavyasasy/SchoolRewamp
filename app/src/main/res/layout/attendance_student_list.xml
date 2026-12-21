@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:strokeWidth="0dp"
+        app:strokeWidth="@dimen/zero"
         app:cardBackgroundColor="@color/white"
         app:cardCornerRadius="@dimen/eight">
 
@@ -31,7 +31,7 @@
 
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
@@ -69,7 +69,7 @@
                 </LinearLayout>
 
                 <RelativeLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="0.4">
 
@@ -233,7 +233,7 @@
                     android:weightSum="1">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/twenty"
                         android:layout_marginEnd="@dimen/ten"
@@ -266,7 +266,7 @@
                     </LinearLayout>
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/ten"
                         android:layout_marginEnd="@dimen/twenty"

@@ -3,24 +3,24 @@
 
     <!-- Left dark green strip with rounded left corners -->
     <item
-        android:width="6dp"
+        android:width="@dimen/six"
         android:gravity="start">
         <shape android:shape="rectangle">
             <solid android:color="@color/PrimaryColor" />
             <corners
-                android:bottomRightRadius="12dp"
-                android:topRightRadius="12dp"
+                android:bottomRightRadius="@dimen/twele"
+                android:topRightRadius="@dimen/twele"
                 />
         </shape>
     </item>
 
     <!-- Main light green background with rounded corners -->
-    <item android:left="6dp">
+    <item android:left="@dimen/six">
         <shape android:shape="rectangle">
             <solid android:color="@color/PrimaryColor_80" />
             <corners
-                android:topLeftRadius="12dp"
-                android:bottomLeftRadius="12dp"
+                android:topLeftRadius="@dimen/twele"
+                android:bottomLeftRadius="@dimen/twele"
                  />
         </shape>
     </item>

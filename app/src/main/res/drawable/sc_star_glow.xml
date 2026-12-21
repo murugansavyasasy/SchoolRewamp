@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warm glow behind the rating stars -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient android:type="radial" android:gradientRadius="@dimen/one_ten"
+        android:startColor="@color/sc_star_glow" android:endColor="@android:color/transparent" />
+</shape>

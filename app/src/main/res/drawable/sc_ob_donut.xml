@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding page 4: progress donut (ring r24, 100 of 151 arc from 12 o'clock, round cap) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <path
+        android:fillColor="@color/splash_start"
+        android:pathData="M8,42a34,34 0,1 0,68,0a34,34 0,1 0,-68,0Z" />
+    <path
+        android:pathData="M18,42a24,24 0,1 0,48,0a24,24 0,1 0,-48,0Z"
+        android:strokeColor="@color/sc_tile_stroke"
+        android:strokeWidth="8" />
+    <path
+        android:pathData="M42,18A24,24 0,1 1,21.49,54.46"
+        android:strokeColor="@color/PrimaryColor"
+        android:strokeWidth="8"
+        android:strokeLineCap="round" />
+</vector>

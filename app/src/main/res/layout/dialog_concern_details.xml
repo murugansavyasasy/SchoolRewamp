@@ -24,7 +24,7 @@
         <TextView
             android:id="@+id/lblDialogTitle"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/eight"
             android:layout_weight="1"
@@ -45,9 +45,9 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/one"
         android:layout_marginTop="@dimen/fourteen"
-        android:background="#EDEDED" />
+        android:background="@color/grey_mild_color" />
 
     <LinearLayout
         android:id="@+id/lytDetailRows"

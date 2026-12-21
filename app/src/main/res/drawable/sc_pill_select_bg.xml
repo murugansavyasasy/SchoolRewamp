@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable Select / Selected pill (style SC.Pill.Select): brand fill when selected, soft brand otherwise -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape><corners android:radius="@dimen/eighteen" /><solid android:color="@color/sc_primary_strong" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/eighteen" /><solid android:color="@color/sc_primary_soft" /></shape>
+    </item>
+</selector>

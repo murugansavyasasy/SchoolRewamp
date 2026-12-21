@@ -1,265 +1,215 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Choose your role (Dashboard/Combination/PrioritySelection.kt), redesign: logo and a Log out pill
+     (lytLogout gets the status-bar top padding from isPrioritySelection, so the pill sits inside it),
+     title, the role line (lblLoginTeacherOrParent), the Principal / Student-Parent segmented control
+     (lblTeacher / lblParent, styled in code), the school or child cards (recyclerViews) and, for
+     management roles, a dock with "Tap Proceed to continue" (proceedlabel) and Proceed (btnGo).
+     Ids and view types used by the code are unchanged. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
-
+    android:background="@color/sc_page_soft">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/ten"
-        android:background="@color/white"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/sc_page_soft"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <RelativeLayout
         android:id="@+id/toolbarLayout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/white">
+        android:paddingStart="@dimen/sc_tablet_inset"
+        android:paddingEnd="@dimen/sc_tablet_inset"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/sc_page_soft"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-
+        <!-- Log out: the outer view takes the status-bar padding and the tap; the pill is inside -->
         <LinearLayout
             android:id="@+id/lytLogout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:layout_marginTop="@dimen/twenty"
-            android:layout_marginEnd="@dimen/twenty"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="@dimen/thirty_five"
-                android:layout_height="@dimen/thirty_five"
-                android:src="@drawable/logout"></ImageView>
-
-
-            <TextView
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/lblLogout"
-                android:textColor="@color/red"
-                android:textSize="@dimen/fifteen_sp">
-
-            </TextView>
-
-        </LinearLayout>
-
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_above="@+id/btnGo"
-            android:layout_below="@+id/lytLogout">
-
-            <ImageView
-                android:id="@+id/imgTeaching"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/one_eighty"
-                android:src="@drawable/teaching">
-
-            </ImageView>
-
-            <TextView
-                android:id="@+id/lblChooseRole"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/imgTeaching"
-                android:gravity="center"
-                android:text="@string/lblChooseyourrole"
-                android:textSize="@dimen/fifteen_sp">
-
-            </TextView>
-
-
-            <TextView
-                android:id="@+id/lblLoginTeacherOrParent"
-                style="@style/CustomTextStylePoppinsRegular"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblChooseRole"
-                android:layout_marginTop="@dimen/ten"
-                android:gravity="center"
-                android:text="@string/lblLoginteacherparent"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp">
-
-            </TextView>
-
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/sixteen">
 
             <LinearLayout
-                android:id="@+id/lnrParent"
-                android:layout_width="@dimen/three_hundred"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblLoginTeacherOrParent"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/fifteen"
-                android:background="@drawable/bg_light_blue">
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/fourty_four"
+                android:layout_marginTop="@dimen/eight"
+                android:background="@drawable/sc_logout_pill"
+                android:duplicateParentState="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/thirteen"
+                android:paddingEnd="@dimen/sixteen">
+
+                <ImageView
+                    android:layout_width="@dimen/nineteen"
+                    android:layout_height="@dimen/nineteen"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sc_sign_out"
+                    app:tint="@color/sc_danger" />
 
                 <TextView
-                    android:id="@+id/lblTeacher"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_blue"
-                    android:gravity="center"
-                    android:padding="@dimen/ten"
-                    android:textColor="@color/white"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/seven"
+                    android:text="@string/lblLogout"
+                    android:textColor="@color/sc_danger"
                     android:textSize="@dimen/fifteen_sp" />
-
-                <TextView
-                    android:id="@+id/lblParent"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:padding="@dimen/ten"
-                    android:textColor="@color/dark_blue"
-                    android:textSize="@dimen/fifteen_sp" />
-
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Logo, level with the Log out pill (wordmark band of the square logo file) -->
+        <ImageView
+            android:layout_width="@dimen/one_sixty_four"
+            android:layout_height="@dimen/thirty_six"
+            android:layout_alignBottom="@id/lytLogout"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="@dimen/minus_fifteen"
+            android:layout_marginBottom="@dimen/four"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/school_splash_logo" />
+
+        <!-- Proceed dock (management roles); both views are shown / hidden together in code -->
+        <FrameLayout
+            android:id="@+id/frmDock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/twele"
+            android:paddingBottom="@dimen/twele">
 
             <TextView
                 android:id="@+id/proceedlabel"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lnrParent"
-                android:layout_centerInParent="true"
-                android:layout_marginTop="@dimen/ten"
+                style="@style/SC.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/seventy_four"
+                android:background="@drawable/sc_dock"
+                android:elevation="@dimen/six"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/eighteen"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:paddingEnd="@dimen/one_fifty"
                 android:text="@string/click_proceed_to_continue"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp"
                 android:visibility="gone" />
 
+            <TextView
+                android:id="@+id/btnGo"
+                style="@style/SC.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/fifty_two"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="@dimen/eleven"
+                android:elevation="@dimen/seven"
+                android:minWidth="@dimen/one_twenty_eight"
+                android:paddingStart="@dimen/twenty_six"
+                android:paddingEnd="@dimen/twenty_six"
+                android:text="@string/proceed" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/frmDock"
+            android:layout_below="@id/lytLogout"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblChooseRole"
+                style="@style/SC.Text.H1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_marginTop="@dimen/eighteen"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:text="@string/lblChooseyourrole" />
+
+            <TextView
+                android:id="@+id/lblLoginTeacherOrParent"
+                style="@style/SC.Text.BodySmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_marginTop="@dimen/four"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:text="@string/lblLoginteacherparent" />
+
+            <!-- Role tabs: the chosen one gets sc_segment_selected in code -->
+            <LinearLayout
+                android:id="@+id/lnrParent"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fifty_two"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_marginTop="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:background="@drawable/sc_segment_track"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:padding="@dimen/four">
+
+                <TextView
+                    android:id="@+id/lblTeacher"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/sc_segment_selected"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="@dimen/eight"
+                    android:paddingEnd="@dimen/eight"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/fourteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblParent"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/four"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="@dimen/eight"
+                    android:paddingEnd="@dimen/eight"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp" />
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViews"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_below="@+id/proceedlabel"
-                android:layout_marginTop="@dimen/five"
-                android:layout_marginBottom="@dimen/five"
+                android:layout_marginTop="@dimen/eight"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingTop="@dimen/four"
+                android:paddingEnd="@dimen/sixteen"
+                android:paddingBottom="@dimen/sixteen"
                 tools:listitem="@layout/school_details_list_item" />
-
-        </RelativeLayout>
-
-
-        <TextView
-            android:id="@+id/btnGo"
-            style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="@dimen/two_hundred"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_centerInParent="true"
-            android:layout_marginEnd="@dimen/twenty_five"
-            android:layout_marginBottom="@dimen/thirty"
-            android:background="@drawable/bg_blue"
-            android:gravity="center"
-            android:padding="@dimen/ten"
-            android:text="@string/proceed"
-            android:textColor="@color/white"
-            android:textSize="@dimen/fifteen_sp" />
-
-
-        <!-- OLD  -->
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginTop="@dimen/twenty"
-            android:visibility="gone"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <RelativeLayout
-                android:id="@+id/rytHeader"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/lblSelection"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerHorizontal="true"
-                    android:text="@string/lblChooseyourrole"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/twenty_sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/imgLogo"
-                    android:layout_width="@dimen/fifty"
-                    android:layout_height="@dimen/fifty"
-                    android:layout_below="@+id/lblSelection"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="@dimen/fifteen"
-                    android:scaleType="centerCrop"
-                    android:src="@mipmap/school_app_logo" />
-
-
-                <View
-                    android:id="@+id/vw"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/one"
-                    android:layout_below="@+id/imgLogo"
-                    android:layout_marginHorizontal="@dimen/thirty"
-                    android:layout_marginTop="@dimen/fifteen"
-                    android:background="@color/grey" />
-
-
-                <RelativeLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/vw"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="@dimen/twenty">
-
-
-                    <TextView
-                        android:id="@+id/btnLoginAsSchool"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/rect_btn_orange"
-                        android:gravity="center"
-                        android:paddingHorizontal="@dimen/ten"
-                        android:paddingVertical="@dimen/ten"
-                        android:text="@string/lblLoginteacherparent"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_toEndOf="@+id/btnLoginAsSchool"
-                        android:background="@drawable/rect_btn_orange"
-                        android:gravity="center"
-                        android:paddingHorizontal="@dimen/ten"
-                        android:paddingVertical="@dimen/ten"
-                        android:text="@string/login_as_parent"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                </RelativeLayout>
-
-
-            </RelativeLayout>
-
-
-        </RelativeLayout>
-
-
+        </LinearLayout>
     </RelativeLayout>
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,38 +1,48 @@
-<!-- res/layout/item_holiday.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One holiday in the month's list (HolidayAdapter): soft calendar icon, holiday name and date -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/ten"
-    android:background="@drawable/white_bg_radius"
-    android:gravity="center"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/sixty"
     android:orientation="horizontal"
-    android:padding="@dimen/twele">
+    android:paddingStart="@dimen/six"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/six"
+    android:paddingBottom="@dimen/eight">
 
-    <ImageView
-        android:layout_width="@dimen/sixteen"
-        android:layout_height="@dimen/sixteen"
-        android:layout_marginEnd="@dimen/eight"
-        android:src="@drawable/ic_holiday_dot_circle" />
+    <FrameLayout
+        android:layout_width="@dimen/fourty"
+        android:layout_height="@dimen/fourty"
+        android:background="@drawable/sc_dash_icon_soft">
+
+        <ImageView
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_calendar_star_duo" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/twele"
         android:layout_weight="1"
         android:orientation="vertical">
 
         <TextView
-
             android:id="@+id/txtHolidayName"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@android:color/black" />
+            android:lineHeight="@dimen/twenty_sp"
+            android:textSize="@dimen/fifteen_sp" />
 
         <TextView
             android:id="@+id/txtHolidayDate"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/five" />
+            style="@style/SC.Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 </LinearLayout>

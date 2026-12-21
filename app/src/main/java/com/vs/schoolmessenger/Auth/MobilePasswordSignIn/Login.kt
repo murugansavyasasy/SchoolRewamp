@@ -1,5 +1,6 @@
 package com.vs.schoolmessenger.Auth.MobilePasswordSignIn
 
+import androidx.core.view.WindowCompat
 import android.content.Intent
 import android.graphics.Paint
 import android.text.InputFilter
@@ -47,6 +48,8 @@ class Login : BaseActivity<LoginNewBinding>(), View.OnClickListener,
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        // Redesign: white header, so dark status-bar icons
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
 
         val mobile_number = SharedPreference.getMobileNumber(this)
         val password = SharedPreference.getPassWord(this)

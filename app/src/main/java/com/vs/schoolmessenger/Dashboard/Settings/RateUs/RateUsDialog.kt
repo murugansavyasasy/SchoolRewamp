@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Settings.RateUs
 
+import com.vs.schoolmessenger.Utils.RatingStars
+
 import android.app.Activity
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -55,18 +57,17 @@ class RateUsDialog(
     override fun onStart() {
         super.onStart()
         dialog?.window?.apply {
-            setLayout(
-                (resources.displayMetrics.widthPixels * 0.9).toInt(),
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
+            // Redesign: bottom sheet across the full width
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            setGravity(Gravity.CENTER)
+            setGravity(Gravity.BOTTOM)
             attributes = attributes.apply { dimAmount = 0.6f }
         }
     }
 
     override fun onViewCreated(v: View, savedInstanceState: Bundle?) {
         super.onViewCreated(v, savedInstanceState)
+        RatingStars.attach(stars(), binding.ratingBar)
         setupViewModel()
         setupUI()
         observeReviewList()
@@ -115,6 +116,7 @@ class RateUsDialog(
     private fun bindPreviousReview(data: ReviewData) {
         ratingValue = data.rating!!
         binding.ratingBar.rating = ratingValue.toFloat()
+        RatingStars.render(stars(), ratingValue)
         binding.edtSuggestions.setText(data.description)
         loadRemarkForRating(ratingValue)
 
@@ -255,4 +257,8 @@ class RateUsDialog(
         super.onDestroyView()
         _binding = null
     }
+
+    private fun stars() = listOf(
+        binding.imgStar1, binding.imgStar2, binding.imgStar3, binding.imgStar4, binding.imgStar5
+    )
 }

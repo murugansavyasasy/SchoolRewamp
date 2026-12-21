@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status of the settings emergency voice calls need, opened from the Settings tab -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/rect_white_light_radious"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/ten">
+
+    <TextView
+        style="@style/CustomTextStylePoppinsBold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fifteen"
+        android:gravity="center"
+        android:text="@string/emergency_call_settings"
+        android:textSize="@dimen/sixteen_sp" />
+
+    <TextView
+        style="@style/CustomTextStylePoppinsRegular"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fifteen"
+        android:layout_marginTop="@dimen/ten"
+        android:layout_marginEnd="@dimen/fifteen"
+        android:gravity="center"
+        android:text="@string/emergency_call_settings_info"
+        android:textColor="@color/black"
+        android:textSize="@dimen/thirteen_sp" />
+
+    <!-- Rows scroll on small screens; the Close button stays visible -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/zero"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fifteen"
+            android:layout_marginEnd="@dimen/fifteen"
+            android:orientation="vertical">
+
+            <!-- Full screen alerts -->
+            <LinearLayout
+                android:id="@+id/lytFullScreenRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_screen_alerts"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/fourteen_sp" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_screen_alerts_info"
+                        android:textSize="@dimen/twele_sp" />
+
+                    <TextView
+                        android:id="@+id/lblFullScreenStatus"
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
+                        android:text="@string/permission_not_allowed"
+                        android:textColor="@color/red"
+                        android:textSize="@dimen/twele_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnFullScreenSettings"
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:padding="@dimen/ten"
+                    android:text="@string/open_settings"
+                    android:textColor="@color/navi_blue2"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+
+            <!-- Display over other apps -->
+            <LinearLayout
+                android:id="@+id/lytOverlayRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fifteen"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/display_over_other_apps"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/fourteen_sp" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/display_over_other_apps_info"
+                        android:textSize="@dimen/twele_sp" />
+
+                    <TextView
+                        android:id="@+id/lblOverlayStatus"
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
+                        android:text="@string/permission_not_allowed"
+                        android:textColor="@color/red"
+                        android:textSize="@dimen/twele_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnOverlaySettings"
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:padding="@dimen/ten"
+                    android:text="@string/open_settings"
+                    android:textColor="@color/navi_blue2"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+
+            <!-- Battery optimisation -->
+            <LinearLayout
+                android:id="@+id/lytBatteryRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fifteen"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/battery_unrestricted_title"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/fourteen_sp" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/battery_unrestricted_info"
+                        android:textSize="@dimen/twele_sp" />
+
+                    <TextView
+                        android:id="@+id/lblBatteryStatus"
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
+                        android:text="@string/permission_not_allowed"
+                        android:textColor="@color/red"
+                        android:textSize="@dimen/twele_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnBatterySettings"
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:padding="@dimen/ten"
+                    android:text="@string/open_settings"
+                    android:textColor="@color/navi_blue2"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+
+            <!-- Autostart (phone-maker setting, shown only on Xiaomi/Oppo/Vivo/Huawei) -->
+            <LinearLayout
+                android:id="@+id/lytAutostartRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fifteen"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/autostart_title"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/fourteen_sp" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/autostart_info"
+                        android:textSize="@dimen/twele_sp" />
+
+                    <TextView
+                        android:id="@+id/lblAutostartStatus"
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
+                        android:text="@string/permission_not_allowed"
+                        android:textColor="@color/red"
+                        android:textSize="@dimen/twele_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnAutostartSettings"
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:padding="@dimen/ten"
+                    android:text="@string/open_settings"
+                    android:textColor="@color/navi_blue2"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+
+            <!-- Lock screen and pop-ups (phone-maker setting, Xiaomi/Vivo only) -->
+            <LinearLayout
+                android:id="@+id/lytPopupRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fifteen"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lock_screen_popup_title"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/fourteen_sp" />
+
+                    <TextView
+                        style="@style/CustomTextStylePoppinsRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lock_screen_popup_info"
+                        android:textSize="@dimen/twele_sp" />
+
+                    <TextView
+                        android:id="@+id/lblPopupStatus"
+                        style="@style/CustomTextStylePoppinsBold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
+                        android:text="@string/permission_not_allowed"
+                        android:textColor="@color/red"
+                        android:textSize="@dimen/twele_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnPopupSettings"
+                    style="@style/CustomTextStylePoppinsBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:padding="@dimen/ten"
+                    android:text="@string/open_settings"
+                    android:textColor="@color/navi_blue2"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/point_five"
+        android:layout_marginTop="@dimen/twenty"
+        android:background="@color/mild_grey2" />
+
+    <TextView
+        android:id="@+id/btnClose"
+        style="@style/CustomTextStylePoppinsBold"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/fourty_five"
+        android:gravity="center"
+        android:text="@string/Close"
+        android:textColor="@color/navi_blue2" />
+
+</LinearLayout>

@@ -6,10 +6,10 @@
     android:layout_height="wrap_content"
     android:layout_marginVertical="@dimen/five"
     app:cardBackgroundColor="@android:color/white"
-    app:cardCornerRadius="10dp"
-    app:cardElevation="0dp"
-    app:strokeWidth="1dp"
-    app:strokeColor="#e8e8ec">
+    app:cardCornerRadius="@dimen/ten"
+    app:cardElevation="@dimen/zero"
+    app:strokeWidth="@dimen/one"
+    app:strokeColor="@color/color_e8e8ec">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -41,7 +41,7 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:src="@drawable/right_arrow"
-            android:tint="#6B7280"/>
+            android:tint="@color/communication_text_secondary"/>
 
         <LinearLayout
             android:orientation="vertical"
@@ -55,7 +55,7 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
+                android:layout_marginStart="@dimen/eighteen"
                 android:text="Botiba Setup"
                 android:textColor="@android:color/black"
                 android:textSize="@dimen/fourteen_sp"
@@ -67,7 +67,7 @@
                 style="@style/CustomTextStylePoppinsMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
+                android:layout_marginStart="@dimen/eighteen"
                 android:text="Time"
                 android:textColor="@color/PrimaryColor"
                 android:textSize="@dimen/twele_sp"
@@ -79,7 +79,7 @@
                 style="@style/CustomTextStylePoppinsMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
+                android:layout_marginStart="@dimen/eighteen"
                 android:text="Session"
                 android:textColor="@color/PrimaryColor"
                 android:textSize="@dimen/twele_sp"

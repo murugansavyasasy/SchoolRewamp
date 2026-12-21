@@ -1,71 +1,249 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Web page screen (Terms, Privacy, About the app, How to use; also from the country picker), redesign:
+     light header, a thin loading bar, the page inside a rounded frame, a shimmer while loading and a native
+     "Webpage not available" view with Try again. Ids and view types are unchanged; the loading and error
+     states are driven by TermsAndConditions. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/sc_page_soft">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/PrimaryColor"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <RelativeLayout
-        android:id="@+id/rytHeader"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <LinearLayout
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
 
         <RelativeLayout
-            android:id="@+id/toolbarLayout"
+            android:id="@+id/rytHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/PrimaryColor"
-            android:paddingVertical="@dimen/ten">
+            android:background="@color/white">
 
-            <ImageView
-                android:id="@+id/imgBack"
-                android:layout_width="@dimen/thirty_five"
-                android:layout_height="@dimen/thirty_five"
-                android:layout_centerVertical="true"
-                android:layout_marginTop="@dimen/fifteen"
-                android:src="@drawable/arrow_left_white">
+            <RelativeLayout
+                android:id="@+id/toolbarLayout"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fifty_six">
 
-            </ImageView>
+                <ImageView
+                    android:id="@+id/imgBack"
+                    android:layout_width="@dimen/fourty_four"
+                    android:layout_height="@dimen/fourty_four"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/six"
+                    android:background="@drawable/sc_msg_round_ghost"
+                    android:contentDescription="@string/back"
+                    android:padding="@dimen/ten"
+                    android:src="@drawable/ic_sc_caret_left" />
 
-            <TextView
-                android:id="@+id/lblParentToolBar"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/imgBack"
-                android:text=""
-                android:textColor="@color/white"
-                android:textSize="@dimen/fifteen_sp" />
-
+                <TextView
+                    android:id="@+id/lblParentToolBar"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/four"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:layout_toEndOf="@id/imgBack"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textSize="@dimen/nineteen_sp" />
+            </RelativeLayout>
         </RelativeLayout>
 
-
-        <RelativeLayout
+        <ProgressBar
+            android:id="@+id/progressWeb"
+            style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@+id/toolbarLayout">
+            android:layout_height="@dimen/three"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/sc_primary_strong"
+            android:progressBackgroundTint="@color/sc_disabled_bg"
+            android:visibility="invisible" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/zero"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginTop="@dimen/nine"
+            android:layout_marginEnd="@dimen/twele"
+            android:layout_marginBottom="@dimen/sixteen"
+            android:layout_weight="1"
+            android:background="@drawable/sc_web_frame"
+            android:clipToOutline="true"
+            android:elevation="@dimen/one">
 
             <WebView
                 android:id="@+id/webView"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:scrollbars="none" />
 
-        </RelativeLayout>
+            <!-- Loading -->
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmerWeb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                android:visibility="gone">
 
-    </RelativeLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/twenty_two"
+                    android:paddingTop="@dimen/thirty_two"
+                    android:paddingEnd="@dimen/twenty_two">
+
+                    <View
+                        android:layout_width="@dimen/one_fifty"
+                        android:layout_height="@dimen/fifty_four"
+                        android:layout_marginTop="@dimen/zero" android:layout_gravity="center_horizontal"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="@dimen/two_sixty"
+                        android:layout_height="@dimen/sixteen"
+                        android:layout_marginTop="@dimen/twenty_six" android:layout_gravity="center_horizontal"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="@dimen/two_ten"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/fourteen" android:layout_gravity="center_horizontal"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="@dimen/one_seventy"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/eight" android:layout_gravity="center_horizontal"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/one"
+                        android:layout_marginTop="@dimen/twenty_six"
+                        android:layout_marginBottom="@dimen/twenty_six"
+                        android:background="@color/sc_search_field" />
+                    <View
+                        android:layout_width="@dimen/one_twenty"
+                        android:layout_height="@dimen/fourteen"
+                        android:layout_marginTop="@dimen/zero"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/ten"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/ten"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="@dimen/two_ten"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/ten"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="@dimen/one_fourty"
+                        android:layout_height="@dimen/fourteen"
+                        android:layout_marginTop="@dimen/twenty_eight"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/ten"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/ten"
+                        android:background="@drawable/sc_skel_bar" />
+                    <View
+                        android:layout_width="@dimen/one_ninety"
+                        android:layout_height="@dimen/ten"
+                        android:layout_marginTop="@dimen/ten"
+                        android:background="@drawable/sc_skel_bar" />
+                </LinearLayout>
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <!-- Failed to load -->
+            <ScrollView
+                android:id="@+id/scrollWebError"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/twenty_two"
+                    android:paddingTop="@dimen/fourty"
+                    android:paddingEnd="@dimen/twenty_two"
+                    android:paddingBottom="@dimen/twenty_eight">
+
+                    <include
+                        android:id="@+id/layoutWebErrorArt"
+                        layout="@layout/layout_sc_spot_art"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/one_seventy_six" />
+
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/ten"
+                        android:gravity="center"
+                        android:text="@string/sc_web_not_available"
+                        android:textAlignment="center"
+                        android:textSize="@dimen/twenty_one_sp" />
+
+                    <TextView
+                        android:id="@+id/lblWebErrorBody"
+                        style="@style/SC.Text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/eight"
+                        android:gravity="center"
+                        android:lineSpacingExtra="@dimen/five"
+                        android:textAlignment="center"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fourteen_sp" />
+
+                    <TextView
+                        android:id="@+id/btnWebRetry"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fourty_eight"
+                        android:layout_marginTop="@dimen/twenty"
+                        android:background="@drawable/sc_pill_soft"
+                        android:drawablePadding="@dimen/eight"
+                        android:gravity="center"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingEnd="@dimen/twenty"
+                        android:text="@string/sc_try_again"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/fifteen_sp"
+                        app:drawableStartCompat="@drawable/ic_sc_arrow_clockwise_bold"
+                        app:drawableTint="@color/sc_primary_strong" />
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

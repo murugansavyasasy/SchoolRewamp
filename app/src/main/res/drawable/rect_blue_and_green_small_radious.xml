@@ -3,79 +3,79 @@
     <item>
         <shape>
             <padding
-                android:bottom="1dp"
-                android:end="0.5dp"
-                android:start="0.5dp"
-                android:top="0.5dp" />
+                android:bottom="@dimen/one"
+                android:end="@dimen/point_five"
+                android:start="@dimen/point_five"
+                android:top="@dimen/point_five" />
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="1dp"
-                android:end="0dp"
-                android:start="0.5dp"
-                android:top="0.5dp" />
+                android:bottom="@dimen/one"
+                android:end="@dimen/zero"
+                android:start="@dimen/point_five"
+                android:top="@dimen/point_five" />
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="1dp"
-                android:end="1dp"
-                android:start="1dp"
-                android:top="1dp" />
+                android:bottom="@dimen/one"
+                android:end="@dimen/one"
+                android:start="@dimen/one"
+                android:top="@dimen/one" />
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="1dp"
-                android:end="0dp"
-                android:start="0dp"
-                android:top="0dp" />
+                android:bottom="@dimen/one"
+                android:end="@dimen/zero"
+                android:start="@dimen/zero"
+                android:top="@dimen/zero" />
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="1dp"
-                android:end="0dp"
-                android:start="0dp"
-                android:top="0dp" />
+                android:bottom="@dimen/one"
+                android:end="@dimen/zero"
+                android:start="@dimen/zero"
+                android:top="@dimen/zero" />
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="1dp"
-                android:end="0dp"
-                android:start="0dp"
-                android:top="0dp" />
+                android:bottom="@dimen/one"
+                android:end="@dimen/zero"
+                android:start="@dimen/zero"
+                android:top="@dimen/zero" />
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
     <item>
         <shape>
 
             <padding
-                android:bottom="0.5dp"
-                android:end="0.1dp"
-                android:start="0.1dp"
-                android:top="0dp" />
+                android:bottom="@dimen/point_five"
+                android:end="@dimen/point_one"
+                android:start="@dimen/point_one"
+                android:top="@dimen/zero" />
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
 
@@ -83,7 +83,7 @@
     <item>
         <shape>
             <solid android:color="@color/PrimaryColor" />
-            <corners android:radius="5dp" />
+            <corners android:radius="@dimen/five" />
         </shape>
     </item>
 </layer-list>

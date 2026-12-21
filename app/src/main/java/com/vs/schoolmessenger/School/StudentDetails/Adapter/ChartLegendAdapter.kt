@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.StudentDetails.Adapter
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
@@ -13,13 +15,13 @@ class ChartLegendAdapter(
 ) : RecyclerView.Adapter<ChartLegendAdapter.ViewHolder>() {
 
     private val colors = listOf(
-        Color.parseColor("#3F51B5"),
-        Color.parseColor("#E91E63"),
-        Color.parseColor("#4CAF50"),
-        Color.parseColor("#FF9800"),
-        Color.parseColor("#9C27B0"),
-        Color.parseColor("#009688"),
-        Color.parseColor("#F44336")
+        AppColors.get(R.color.color_3f51b5),
+        AppColors.get(R.color.color_e91e63),
+        AppColors.get(R.color.green_pass),
+        AppColors.get(R.color.color_ff9800),
+        AppColors.get(R.color.color_9c27b0),
+        AppColors.get(R.color.color_009688),
+        AppColors.get(R.color.red_fail)
     )
 
     inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recipient type tile (drawableTop of the Select Recipient tabs): brand square when selected -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="@dimen/fifty_four" android:height="@dimen/fifty_four" android:drawable="@drawable/sc_recip_tile_bg" />
+    <item android:width="@dimen/twenty_five" android:height="@dimen/twenty_five" android:gravity="center"
+        android:drawable="@drawable/ic_sc_recip_student" />
+</layer-list>

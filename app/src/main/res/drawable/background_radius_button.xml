@@ -5,5 +5,5 @@
         android:endColor="@color/PrimaryColor"
         android:startColor="@color/PrimaryColor" />
 
-    <corners android:radius="8dp" /> <!-- Adjust as needed -->
+    <corners android:radius="@dimen/eight" /> <!-- Adjust as needed -->
 </shape>

@@ -9,8 +9,8 @@
     <TextView
         app:layout_constraintHorizontal_weight="0.03"
         android:id="@+id/lblColor"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:rotation="45"
         app:layout_constraintDimensionRatio="1:1"
         android:textColor="@color/white"
@@ -29,7 +29,7 @@
         android:id="@+id/lblMenuType"
         android:layout_marginEnd="@dimen/ten"
         style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/ten"
         android:text="Menu"
@@ -44,7 +44,7 @@
     <TextView
         android:id="@+id/lblFoodAvailable"
         style="@style/CustomTextStylePoppinsRegular"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:text="Food"
         android:textColor="@color/light_gray"

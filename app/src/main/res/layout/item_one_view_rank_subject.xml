@@ -6,13 +6,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
-    android:minHeight="36dp"
+    android:minHeight="@dimen/thirty_six"
     android:orientation="horizontal">
 
     <FrameLayout
         android:id="@+id/lytRankCircle"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="@dimen/twenty_four"
+        android:layout_height="@dimen/twenty_four"
         android:background="@drawable/bg_one_view_circle_blue">
 
         <TextView
@@ -22,13 +22,13 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:textColor="@color/one_view_blue_dark"
-            android:textSize="12sp"
+            android:textSize="@dimen/twele_sp"
             tools:text="1" />
 
         <ImageView
             android:id="@+id/imgAttention"
-            android:layout_width="12dp"
-            android:layout_height="12dp"
+            android:layout_width="@dimen/twele"
+            android:layout_height="@dimen/twele"
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_one_view_exclamation"
@@ -39,13 +39,13 @@
     <TextView
         android:id="@+id/lblRankSubject"
         style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:textAlignment="viewStart"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="@dimen/twele"
         android:layout_weight="1"
         android:textColor="@color/one_view_text"
-        android:textSize="14sp"
+        android:textSize="@dimen/fourteen_sp"
         tools:text="TAMIL" />
 
     <TextView
@@ -54,6 +54,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/one_view_text"
-        android:textSize="14sp"
+        android:textSize="@dimen/fourteen_sp"
         tools:text="98.5%" />
 </LinearLayout>

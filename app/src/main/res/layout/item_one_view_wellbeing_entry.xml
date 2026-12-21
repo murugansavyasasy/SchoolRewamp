@@ -10,7 +10,7 @@
     <View
         android:id="@+id/viewDivider"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/one"
         android:background="@color/one_view_divider"
         android:visibility="gone" />
 
@@ -18,24 +18,24 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:minHeight="72dp"
+        android:minHeight="@dimen/seventy_two"
         android:orientation="horizontal">
 
         <!-- Positive: blue circle + medal; negative: orange circle + warning (set in adapter) -->
         <ImageView
             android:id="@+id/imgEntryIcon"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_one_view_circle_blue"
             android:importantForAccessibility="no"
-            android:padding="9dp"
+            android:padding="@dimen/nine"
             android:src="@drawable/ic_one_view_certificate"
             app:tint="@color/one_view_blue_dark" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/twele"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -45,7 +45,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/one_view_text"
-                android:textSize="14sp"
+                android:textSize="@dimen/fourteen_sp"
                 tools:text="Good Behaviour" />
 
             <TextView
@@ -53,9 +53,9 @@
                 style="@style/CustomTextStylePoppinsRegular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="@dimen/three"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="12sp"
+                android:textSize="@dimen/twele_sp"
                 tools:text="Positive Behaviour" />
         </LinearLayout>
 
@@ -64,9 +64,9 @@
             style="@style/CustomTextStylePoppinsRegular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/twele"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:text="20 Oct 2026" />
     </LinearLayout>
 </LinearLayout>

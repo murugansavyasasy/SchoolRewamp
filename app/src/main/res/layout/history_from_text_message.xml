@@ -1,135 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Messages "Select from history" text row (TextHistoryAdapter), redesign. Ids and view types are
+     unchanged; lblContent's line limit and lblSeeMore are still set by the adapter. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/five"
+    android:paddingBottom="@dimen/five">
 
-    <ImageView
-        android:layout_width="@dimen/seventy"
-        android:layout_height="@dimen/seventy"
-        android:layout_alignParentEnd="true"
-        android:layout_marginTop="@dimen/minus_nineteen"
-        android:layout_marginEnd="@dimen/twenty_five"
-        android:elevation="@dimen/ten"
-        android:src="@drawable/new_icon"
-        android:visibility="gone">
-
-    </ImageView>
-
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/five"
-        android:layout_marginEnd="@dimen/ten"
-        android:background="@drawable/rect_shadow_white">
+        android:background="@drawable/sc_msg_row"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/twele"
+        android:paddingBottom="@dimen/fourteen">
 
         <TextView
             android:id="@+id/lblTitle"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Semibold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/ten"
+            android:text=""
             android:textAlignment="viewStart"
-            android:layout_marginTop="@dimen/fifteen"
-            android:layout_marginEnd="@dimen/ten"
-            android:text="Friday Leave"
-            android:textColor="@color/black"
-            android:textSize="@dimen/thirteen_sp"></TextView>
-
+            android:textSize="@dimen/sixteen_sp" />
 
         <TextView
             android:id="@+id/lblContent"
-            style="@style/CustomTextStylePoppinsMedium"
+            style="@style/SC.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/lblTitle"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/five"
-            android:layout_marginEnd="@dimen/ten"
-            android:maxLines="3"
+            android:layout_marginTop="@dimen/two"
+            android:lineSpacingExtra="@dimen/four"
+            android:text=""
             android:textAlignment="viewStart"
-            android:autoLink="web"
-            android:linksClickable="true"
-            android:text="Dear (Recipient's Name), I am writing to request leave from school for (number of days) days, starting from (start date) to (end date). The reason for my leave is (briefly state the reason, e.g., a family function, medical treatment, personal reasons)."
-            android:textColor="@color/black"
-            android:textSize="@dimen/thirteen_sp"></TextView>
+            android:textSize="@dimen/fifteen_sp" />
 
         <TextView
             android:id="@+id/lblSeeMore"
+            style="@style/SC.Text.Semibold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/lblContent"
-            android:layout_marginStart="@dimen/ten"
+            android:layout_marginTop="@dimen/two"
             android:text="@string/see_more"
-            android:textColor="@color/navi_blue2"
-            android:textSize="@dimen/thirteen_sp"
-            android:textStyle="bold"
-            android:visibility="gone">
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fourteen_sp"
+            android:visibility="gone" />
 
-        </TextView>
-
-
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/lblSeeMore"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/five"
-            android:layout_marginBottom="10dp">
+            android:layout_marginTop="@dimen/eight"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/lblDate"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_marginStart="@dimen/five"
                 android:text=""
-                android:textSize="@dimen/thirteen_sp"
-                android:textStyle="bold" />
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
 
             <TextView
                 android:id="@+id/lblTime"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_toEndOf="@+id/lblDate"
+                android:layout_marginStart="@dimen/five"
+                android:layout_weight="1"
                 android:text=""
-                android:textColor="@color/grey"
-                android:textSize="@dimen/twele_sp"></TextView>
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_muted"
+                android:textSize="@dimen/thirteen_sp" />
 
             <RelativeLayout
                 android:id="@+id/rlaSelectText"
-                android:layout_width="@dimen/eighty"
-                android:layout_height="@dimen/thirty_five"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="@dimen/ten"
-                android:background="@drawable/rect_blue_and_green_small_radious">
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/thirty_six"
+                android:background="@drawable/sc_msg_select_pill"
+                android:paddingStart="@dimen/ten"
+                android:paddingEnd="@dimen/twele">
 
-                <LinearLayout
+                <ImageView
+                    android:id="@+id/imgSelectIcon"
+                    android:layout_width="@dimen/sixteen"
+                    android:layout_height="@dimen/sixteen"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sc_paper_plane_tilt"
+                    app:tint="@color/sc_primary_strong" />
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="@dimen/fifteen"
-                        android:layout_height="@dimen/fifteen"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginEnd="@dimen/five"
-                        android:contentDescription="@string/send"
-                        android:src="@drawable/send_icon_white" />
-
-                    <TextView
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/select"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/thirteen_sp" />
-                </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/six"
+                    android:layout_toEndOf="@id/imgSelectIcon"
+                    android:text="@string/select"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/fourteen_sp" />
             </RelativeLayout>
-        </RelativeLayout>
-    </RelativeLayout>
-</RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

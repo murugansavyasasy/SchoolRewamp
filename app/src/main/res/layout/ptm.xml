@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,7 +24,7 @@
 
     <RelativeLayout
         android:id="@+id/cltDateSelection"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:background="@drawable/bottom_right_left_radious"
         android:paddingBottom="@dimen/thirty"
@@ -70,8 +70,8 @@
 
     <RelativeLayout
         android:id="@+id/rytScheduleMeeting"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -183,7 +183,7 @@
     <RelativeLayout
         android:id="@+id/rytYourMeeting"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -231,7 +231,7 @@
             android:layout_below="@+id/rytsearch"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="24dp"
+            android:padding="@dimen/twenty_four"
             android:visibility="gone">
 
             <ImageView
@@ -247,7 +247,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/no_meeting_found"
                 android:textColor="@color/black"
-                android:textSize="16sp"
+                android:textSize="@dimen/sixteen_sp"
                 android:textStyle="bold" />
         </LinearLayout>
 

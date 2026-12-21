@@ -1,7 +1,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
     <size
-        android:width="25dp"
-        android:height="25dp" />
+        android:width="@dimen/twenty_five"
+        android:height="@dimen/twenty_five" />
     <solid android:color="@color/gray4" />
 </shape>

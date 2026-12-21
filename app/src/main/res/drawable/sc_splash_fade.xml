@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign: fades the dot grid out towards the screen edges -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:centerX="0.5"
+        android:centerY="0.47"
+        android:endColor="@color/white"
+        android:gradientRadius="62%p"
+        android:startColor="@color/color_00ffffff"
+        android:type="radial" />
+</shape>

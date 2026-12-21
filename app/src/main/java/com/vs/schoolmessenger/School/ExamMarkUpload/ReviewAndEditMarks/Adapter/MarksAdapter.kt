@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Adapter
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Color
@@ -42,8 +44,8 @@ class MarksAdapter(
     private val SUBJECT_CELL_WIDTH = 200
     private val REMARK_CELL_WIDTH = 340
 
-    private val MALE_COLOR = Color.parseColor("#2196F3")
-    private val FEMALE_COLOR = Color.parseColor("#E91E63")
+    private val MALE_COLOR = AppColors.get(R.color.dark_blue_2)
+    private val FEMALE_COLOR = AppColors.get(R.color.color_e91e63)
 
     private var academicRemarksList: List<String> = initialAcademicRemarks
     private var behaviouralRemarksList: List<String> = initialBehaviouralRemarks

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom sheet surface: white with 26dp top corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:topLeftRadius="@dimen/twenty_six" android:topRightRadius="@dimen/twenty_six" />
+    <solid android:color="@color/white" />
+</shape>

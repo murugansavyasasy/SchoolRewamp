@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -78,7 +78,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
                 android:text="No data available"
-                android:textSize="14sp" />
+                android:textSize="@dimen/fourteen_sp" />
         </LinearLayout>
 
         <ProgressBar
@@ -94,8 +94,8 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_alignParentEnd="true"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
+            android:layout_marginEnd="@dimen/twenty"
+            android:layout_marginBottom="@dimen/ten"
             android:orientation="horizontal"
             android:gravity="center"
             android:paddingVertical="@dimen/five"
@@ -112,7 +112,7 @@
                 android:padding="@dimen/one"
                 android:background="@drawable/bg_fab_circle"
                 android:src="@drawable/classanalysisreviewprofile"
-                android:elevation="6dp"
+                android:elevation="@dimen/six"
                 android:contentDescription="Add" />
 
             <LinearLayout
@@ -127,7 +127,7 @@
                     android:layout_marginHorizontal="@dimen/five"
                     android:text="@string/view"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/thirteen_sp"
                     style="@style/CustomTextStylePoppinsBold" />
 
                 <TextView
@@ -136,7 +136,7 @@
                     android:layout_marginHorizontal="@dimen/five"
                     android:text="Mark Analysis"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/thirteen_sp"
                     style="@style/CustomTextStylePoppinsBold" />
             </LinearLayout>
 

@@ -20,7 +20,7 @@
             android:id="@+id/lblRoomNo"
             android:textAlignment="viewStart"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:text="Room 10012"
             android:textSize="@dimen/sixteen_sp"
@@ -63,7 +63,7 @@
 
         <androidx.constraintlayout.helper.widget.Flow
             android:id="@+id/flowRoomDetails"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/ten"
             android:layout_marginTop="@dimen/ten"
@@ -81,7 +81,7 @@
         <TextView
             android:id="@+id/lblOccupancy"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/ten"
             android:layout_marginEnd="@dimen/five"
@@ -96,7 +96,7 @@
         <TextView
             android:id="@+id/lblOccupancyPercentage"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/five"
             android:gravity="end"
@@ -120,7 +120,7 @@
         <ProgressBar
             android:id="@+id/proRoomAvailProgressBar"
             style="@android:style/Widget.ProgressBar.Horizontal"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="@dimen/five"
             android:layout_marginTop="@dimen/ten"
             android:layout_marginBottom="@dimen/eight"
@@ -135,7 +135,7 @@
         <TextView
             android:id="@+id/lblFirstName"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/eight"
             android:text="• Sathish Kumar"
@@ -150,7 +150,7 @@
         <TextView
             android:id="@+id/lblSecondName"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:visibility="gone"
@@ -165,7 +165,7 @@
         <TextView
             android:id="@+id/lblHostellarRemainingCount"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:text="• +2 more"
@@ -182,7 +182,7 @@
         <TextView
             android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@+id/lblHostellarRemainingCount"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:gravity="center"
             android:layout_marginTop="@dimen/ten"
             android:id="@+id/ErrorMsg"
@@ -200,8 +200,8 @@
 
         <View
             android:id="@+id/vwDivider"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/one"
             android:layout_marginTop="@dimen/ten"
             android:background="@color/light_gray_10"
             app:layout_constraintEnd_toEndOf="parent"
@@ -213,7 +213,7 @@
         <TextView
             android:id="@+id/lblMarkAttendance"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/fifteen"
             android:layout_marginEnd="@dimen/five"

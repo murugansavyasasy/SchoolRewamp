@@ -1,5 +1,8 @@
 package com.vs.schoolmessenger.School.StudentDetails.Charts
 
+import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
@@ -25,14 +28,14 @@ class ScrollableLineChartView @JvmOverloads constructor(
     private val points = mutableListOf<PointF>()
 
     private val linePaint = Paint().apply {
-        color = Color.parseColor("#3F51B5")
+        color = AppColors.get(R.color.color_3f51b5)
         strokeWidth = 6f
         style = Paint.Style.STROKE
         isAntiAlias = true
     }
 
     private val pointPaint = Paint().apply {
-        color = Color.parseColor("#3F51B5")
+        color = AppColors.get(R.color.color_3f51b5)
         style = Paint.Style.FILL
         isAntiAlias = true
     }
@@ -45,7 +48,7 @@ class ScrollableLineChartView @JvmOverloads constructor(
     }
 
     private val gridPaint = Paint().apply {
-        color = Color.parseColor("#E0E0E0")
+        color = AppColors.get(R.color.very_dark_gray3)
         strokeWidth = 3f
         style = Paint.Style.STROKE
         isAntiAlias = true
@@ -186,7 +189,7 @@ class ScrollableLineChartView @JvmOverloads constructor(
                 paddingTop,
                 0f,
                 height.toFloat(),
-                Color.parseColor("#553F51B5"),
+                AppColors.get(R.color.color_553f51b5),
                 Color.TRANSPARENT,
                 Shader.TileMode.CLAMP
             )

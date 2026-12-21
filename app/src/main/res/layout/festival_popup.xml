@@ -7,7 +7,7 @@
     android:id="@+id/festivalRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#80000000"
+    android:background="@color/light_gray_8"
     android:clickable="true"
     android:focusable="true">
 
@@ -16,12 +16,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginHorizontal="24dp"
+        android:layout_marginHorizontal="@dimen/twenty_four"
         android:clickable="true"
         android:focusable="true"
         app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="8dp">
+        app:cardCornerRadius="@dimen/twenty"
+        app:cardElevation="@dimen/eight">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,8 +31,8 @@
             <!-- image area with the close button on top -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:background="#E6EFFD">
+                android:layout_height="@dimen/two_hundred"
+                android:background="@color/lib_blue_soft">
 
                 <!-- default sparkle (no url) -->
                 <ImageView
@@ -54,14 +54,14 @@
 
                 <ImageView
                     android:id="@+id/btnFestivalClose"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
+                    android:layout_width="@dimen/thirty_six"
+                    android:layout_height="@dimen/thirty_six"
                     android:layout_gravity="top|end"
-                    android:layout_margin="10dp"
+                    android:layout_margin="@dimen/ten"
                     android:background="@drawable/bg_festival_close"
                     android:contentDescription="@string/Cancel"
-                    android:elevation="2dp"
-                    android:padding="8dp"
+                    android:elevation="@dimen/two"
+                    android:padding="@dimen/eight"
                     android:src="@drawable/ic_festival_close" />
             </FrameLayout>
 
@@ -70,11 +70,11 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="@dimen/sixteen"
+                android:layout_marginTop="@dimen/sixteen"
                 android:gravity="center"
                 android:textColor="@color/PrimaryColor"
-                android:textSize="18sp" />
+                android:textSize="@dimen/eighteen_sp" />
 
             <!-- "content"; hidden when empty -->
             <TextView
@@ -82,11 +82,11 @@
                 style="@style/CustomTextStylePoppinsRegular"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginHorizontal="@dimen/sixteen"
+                android:layout_marginTop="@dimen/six"
                 android:gravity="center"
                 android:textColor="@color/clr_grey_dark"
-                android:textSize="14sp"
+                android:textSize="@dimen/fourteen_sp"
                 android:visibility="gone" />
 
             <TextView
@@ -94,12 +94,12 @@
                 style="@style/CustomTextStylePoppinsRegular"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="20dp"
+                android:layout_marginHorizontal="@dimen/sixteen"
+                android:layout_marginTop="@dimen/four"
+                android:layout_marginBottom="@dimen/twenty"
                 android:gravity="center"
                 android:textColor="@color/clr_grey_dark"
-                android:textSize="14sp" />
+                android:textSize="@dimen/fourteen_sp" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

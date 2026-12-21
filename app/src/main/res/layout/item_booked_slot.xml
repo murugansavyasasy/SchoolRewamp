@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/ten"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="@dimen/twele"
     app:cardElevation="@dimen/two">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -99,7 +99,7 @@
 
         <TextView
             android:id="@+id/lblTitle"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/sixteen"
             android:layout_marginTop="@dimen/ten"
@@ -115,7 +115,7 @@
 
         <TextView
             android:id="@+id/lblDate2"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/four"
             android:drawableStart="@drawable/calendar_icon_2"
@@ -132,7 +132,7 @@
 
         <TextView
             android:id="@+id/lblTime"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/four"
             android:drawableStart="@drawable/clock_icon_2"
@@ -148,7 +148,7 @@
 
         <TextView
             android:id="@+id/lblDuration"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/four"
             android:text="Duration - 10 Minutes"
@@ -162,7 +162,7 @@
 
         <RelativeLayout
             android:id="@+id/rytMode"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/four"
             app:layout_constraintEnd_toEndOf="@id/lblTitle"
@@ -194,13 +194,13 @@
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardBookedBy"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/sixteen"
             android:layout_marginBottom="@dimen/sixteen"
-            app:cardBackgroundColor="#E8F5E9"
+            app:cardBackgroundColor="@color/light_green_22"
             app:cardCornerRadius="@dimen/eight"
-            app:cardElevation="0dp"
+            app:cardElevation="@dimen/zero"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/lblTitle"
             app:layout_constraintStart_toStartOf="@id/lblTitle"
@@ -227,17 +227,17 @@
                     android:id="@+id/imgProfile"
                     android:layout_width="@dimen/fourty"
                     android:layout_height="@dimen/fourty"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="@dimen/twele"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/lblBookedBy"
                     app:shapeAppearanceOverlay="@style/CircleImageShape" />
 
                 <TextView
                     android:id="@+id/lblName"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:textAlignment="viewStart"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="@dimen/twele"
                     android:text="Nicholas"
                     android:textColor="@color/black"
                     android:textSize="@dimen/fifteen_sp"
@@ -248,7 +248,7 @@
 
                 <TextView
                     android:id="@+id/lblClass"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/two"
                     android:text="II - B1"
@@ -282,7 +282,7 @@
 
                     <TextView
                         android:id="@+id/txtFatherName"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/four"
                         android:text=""
@@ -304,7 +304,7 @@
 
                     <TextView
                         android:id="@+id/txtMotherName"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/four"
                         android:text=""

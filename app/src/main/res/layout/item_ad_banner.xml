@@ -4,9 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginHorizontal="@dimen/ten"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="0dp"
-    app:strokeWidth="0dp">
+    app:cardCornerRadius="@dimen/twele"
+    app:cardElevation="@dimen/zero"
+    app:strokeWidth="@dimen/zero">
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -25,15 +25,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|start"
-            android:layout_margin="6dp"
+            android:layout_margin="@dimen/six"
             android:background="@drawable/bg_ad_badge"
             android:fontFamily="@font/poppins_bold"
             android:includeFontPadding="false"
-            android:paddingHorizontal="6dp"
-            android:paddingVertical="2dp"
+            android:paddingHorizontal="@dimen/six"
+            android:paddingVertical="@dimen/two"
             android:text="@string/ad_badge"
             android:textColor="@android:color/white"
-            android:textSize="10sp" />
+            android:textSize="@dimen/ten_sp" />
     </FrameLayout>
 
 </com.google.android.material.card.MaterialCardView>

@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.res.Resources
@@ -746,7 +748,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
         val rubricRowHeight = dpToPx(48)
         val totalHeaderHeight = subjectRowHeight + activityRowHeight + rubricRowHeight
 
-        val dividerColor = Color.parseColor("#BBBBBB")
+        val dividerColor = AppColors.get(R.color.color_bbbbbb)
 
         val subjectGroups = columns.groupBy { it.subjectId }
 
@@ -955,7 +957,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                 container.addView(View(this).apply {
                     layoutParams =
                         LinearLayout.LayoutParams(px3, LinearLayout.LayoutParams.MATCH_PARENT)
-                    setBackgroundColor(Color.parseColor("#999999"))
+                    setBackgroundColor(AppColors.get(R.color.color_999999))
                 })
                 container.addView(View(this).apply {
                     layoutParams =

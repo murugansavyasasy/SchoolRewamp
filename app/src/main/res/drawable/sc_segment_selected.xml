@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected segment (set in code on the chosen role tab): white with a faint edge -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/thirteen" />
+    <solid android:color="@color/white" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_card_stroke" />
+</shape>

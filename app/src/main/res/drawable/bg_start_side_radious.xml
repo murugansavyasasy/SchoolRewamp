@@ -5,7 +5,7 @@
 
     <corners
         android:bottomLeftRadius="@dimen/fifteen"
-        android:bottomRightRadius="0dp"
+        android:bottomRightRadius="@dimen/zero"
         android:topLeftRadius="@dimen/fifteen"
-        android:topRightRadius="0dp" />
+        android:topRightRadius="@dimen/zero" />
 </shape>

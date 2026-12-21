@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.ExamReview.Activity
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Intent
 import android.view.View
 import android.widget.TextView
@@ -44,36 +46,36 @@ class ExamAnalysisActivity : BaseActivity<ExamAnalysisBinding>(), View.OnClickLi
 
     private val examColorPalette: List<Int> by lazy {
         listOf(
-            android.graphics.Color.rgb(29, 112, 243),   // Blue
-            android.graphics.Color.rgb(247, 158, 27),   // Orange
-            android.graphics.Color.rgb(18, 183, 106),   // Green
-            android.graphics.Color.rgb(240, 68, 56),    // Red
-            android.graphics.Color.rgb(158, 105, 235),  // Purple
-            android.graphics.Color.rgb(0, 188, 212),    // Cyan
-            android.graphics.Color.rgb(233, 30, 99),    // Pink
-            android.graphics.Color.rgb(139, 195, 74),   // Light Green
-            android.graphics.Color.rgb(255, 152, 0),    // Amber
-            android.graphics.Color.rgb(156, 39, 176),   // Deep Purple
-            android.graphics.Color.rgb(3, 169, 244),    // Light Blue
-            android.graphics.Color.rgb(255, 87, 34),    // Deep Orange
-            android.graphics.Color.rgb(76, 175, 80),    // Green
-            android.graphics.Color.rgb(121, 85, 72),    // Brown
-            android.graphics.Color.rgb(96, 125, 139),   // Blue Grey
-            android.graphics.Color.rgb(255, 193, 7),    // Yellow
-            android.graphics.Color.rgb(63, 81, 181),    // Indigo
-            android.graphics.Color.rgb(0, 150, 136),    // Teal
-            android.graphics.Color.rgb(205, 220, 57),   // Lime
-            android.graphics.Color.rgb(255, 111, 97),   // Coral
-            android.graphics.Color.rgb(103, 58, 183),   // Violet
-            android.graphics.Color.rgb(46, 204, 113),   // Emerald
-            android.graphics.Color.rgb(52, 152, 219),   // Sky Blue
-            android.graphics.Color.rgb(230, 126, 34),   // Carrot
-            android.graphics.Color.rgb(231, 76, 60),    // Alizarin
-            android.graphics.Color.rgb(155, 89, 182),   // Amethyst
-            android.graphics.Color.rgb(26, 188, 156),   // Turquoise
-            android.graphics.Color.rgb(241, 196, 15),   // Sunflower
-            android.graphics.Color.rgb(127, 140, 141),  // Grey
-            android.graphics.Color.rgb(44, 62, 80)      // Navy
+            AppColors.get(R.color.color_1d70f3),   // Blue
+            AppColors.get(R.color.color_f79e1b),   // Orange
+            AppColors.get(R.color.fee_green),   // Green
+            AppColors.get(R.color.color_f04438),    // Red
+            AppColors.get(R.color.color_9e69eb),  // Purple
+            AppColors.get(R.color.color_00bcd4),    // Cyan
+            AppColors.get(R.color.color_e91e63),    // Pink
+            AppColors.get(R.color.color_8bc34a),   // Light Green
+            AppColors.get(R.color.color_ff9800),    // Amber
+            AppColors.get(R.color.color_9c27b0),   // Deep Purple
+            AppColors.get(R.color.color_03a9f4),    // Light Blue
+            AppColors.get(R.color.color_ff5722),    // Deep Orange
+            AppColors.get(R.color.green_pass),    // Green
+            AppColors.get(R.color.color_795548),    // Brown
+            AppColors.get(R.color.color_607d8b),   // Blue Grey
+            AppColors.get(R.color.amber_yellow),    // Yellow
+            AppColors.get(R.color.color_3f51b5),    // Indigo
+            AppColors.get(R.color.color_009688),    // Teal
+            AppColors.get(R.color.color_cddc39),   // Lime
+            AppColors.get(R.color.color_ff6f61),   // Coral
+            AppColors.get(R.color.color_673ab7),   // Violet
+            AppColors.get(R.color.color_2ecc71),   // Emerald
+            AppColors.get(R.color.color_3498db),   // Sky Blue
+            AppColors.get(R.color.color_e67e22),   // Carrot
+            AppColors.get(R.color.color_e74c3c),    // Alizarin
+            AppColors.get(R.color.color_9b59b6),   // Amethyst
+            AppColors.get(R.color.color_1abc9c),   // Turquoise
+            AppColors.get(R.color.color_f1c40f),   // Sunflower
+            AppColors.get(R.color.color_7f8c8d),  // Grey
+            AppColors.get(R.color.color_2c3e50)      // Navy
         )
     }
 

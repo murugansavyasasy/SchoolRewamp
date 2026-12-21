@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -26,7 +26,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -48,7 +48,7 @@
                 android:layout_margin="@dimen/sixteen"
                 app:cardCornerRadius="@dimen/ten"
                 app:strokeColor="@color/light_gray_10"
-                app:strokeWidth="0.5dp"
+                app:strokeWidth="@dimen/point_five"
                 app:cardBackgroundColor="@android:color/white"
                 app:cardElevation="@dimen/two">
 
@@ -82,7 +82,7 @@
 
                         <LinearLayout
                             android:layout_weight="1"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:gravity="center"
                             android:orientation="vertical"
                             android:layout_height="wrap_content">
@@ -115,7 +115,7 @@
 
                         <LinearLayout
                             android:layout_weight="1"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:gravity="center"
                             android:orientation="vertical"
                             android:layout_height="wrap_content">
@@ -150,7 +150,7 @@
                         <LinearLayout
                             android:gravity="center"
                             android:layout_weight="1"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:orientation="vertical"
                             android:layout_height="wrap_content">
                             <ImageView
@@ -183,7 +183,7 @@
                         <LinearLayout
                             android:gravity="center"
                             android:layout_weight="1"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:orientation="vertical"
                             android:layout_height="wrap_content">
                             <ImageView
@@ -258,7 +258,7 @@
 
                         <TextView
                             android:id="@+id/btnCancel"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:text="@string/reject"
                             android:gravity="center"
@@ -274,7 +274,7 @@
 
                         <TextView
                             android:id="@+id/btnApprove"
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:text="@string/approve"
                             android:textColor="@color/white"
@@ -302,7 +302,7 @@
                 android:layout_margin="@dimen/sixteen"
                 app:cardCornerRadius="@dimen/ten"
                 app:strokeColor="@color/light_gray_10"
-                app:strokeWidth="0.5dp"
+                app:strokeWidth="@dimen/point_five"
                 app:cardBackgroundColor="@android:color/white"
                 app:cardElevation="@dimen/two">
                 <LinearLayout
@@ -375,7 +375,7 @@
                 android:layout_margin="@dimen/sixteen"
                 app:cardCornerRadius="@dimen/ten"
                 app:strokeColor="@color/light_gray_10"
-                app:strokeWidth="0.5dp"
+                app:strokeWidth="@dimen/point_five"
                 app:cardBackgroundColor="@android:color/white"
                 app:cardElevation="@dimen/two">
                 <LinearLayout

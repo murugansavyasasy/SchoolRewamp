@@ -1,10 +1,12 @@
 package com.vs.schoolmessenger.Auth.MobilePasswordSignIn
 
+import com.vs.schoolmessenger.Utils.fitSigninArt
+import com.vs.schoolmessenger.Auth.Country.CountryScreen
+import androidx.core.widget.doAfterTextChanged
+import com.bumptech.glide.Glide
+import androidx.core.view.WindowCompat
 import android.content.Intent
 import android.text.InputFilter
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.style.AbsoluteSizeSpan
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
@@ -33,33 +35,19 @@ class MobileNumber : BaseActivity<MobileNumberNewBinding>(), View.OnClickListene
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        // Redesign: white header, so dark status-bar icons
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+        binding.frmSigninArt.fitSigninArt()
         binding.rytBack.setOnClickListener(this)
 
         authViewModel = ViewModelProvider(this)[Auth::class.java]
         authViewModel!!.init()
 
 
-        val firstText = getString(R.string.log_in_to_stay_connected_with)
-        val secondText = " - ${Constant.country_details?.name.orEmpty()}"
-
-        val fullText = firstText + secondText
-
-        val spannable = SpannableString(fullText)
-        spannable.setSpan(
-            AbsoluteSizeSpan(18, true),
-            0,
-            firstText.length,
-            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-
-        spannable.setSpan(
-            AbsoluteSizeSpan(18, true),
-            firstText.length,
-            fullText.length,
-            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-
-        binding.lblLogin.text = spannable
+        // Redesign: "Log in to stay connected with India" (country name from the countries API)
+        val countryName = Constant.country_details?.name.orEmpty().lowercase()
+            .split(" ").joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
+        binding.lblLogin.text = getString(R.string.log_in_to_stay_connected_with) + " " + countryName
 
 
         binding.btnLoginContinue.setOnClickListener {
@@ -82,6 +70,21 @@ class MobileNumber : BaseActivity<MobileNumberNewBinding>(), View.OnClickListene
         binding.txtMobileNumber.hint = Constant.country_details!!.mobile_no_hint
         binding.txtMobileNumber.filters =
             arrayOf(InputFilter.LengthFilter(Constant.country_details!!.mobile_number_length))
+
+        // Redesign: country flag in the field (tap = back to Select country) and the digit helper / counter
+        val numberLength = Constant.country_details!!.mobile_number_length
+        Glide.with(this).load(Constant.country_details!!.flag_url)
+            .placeholder(R.drawable.school_sample).error(R.drawable.school_sample)
+            .into(binding.imgCountryFlag)
+        binding.lnrCountryPicker.setOnClickListener {
+            if (isTaskRoot) startActivity(Intent(this, CountryScreen::class.java))
+            finish()
+        }
+        binding.lblMobileHelper.text = getString(R.string.sc_mobile_digits, numberLength)
+        binding.lblMobileCounter.text = "0/$numberLength"
+        binding.txtMobileNumber.doAfterTextChanged {
+            binding.lblMobileCounter.text = "${it?.length ?: 0}/$numberLength"
+        }
 
 
         authViewModel!!.isUserValidation?.observe(this) { response ->

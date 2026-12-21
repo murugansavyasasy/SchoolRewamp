@@ -7,10 +7,10 @@
 
     <!-- Border (stroke) -->
     <stroke
-        android:width="2dp"
-        android:color="#f3f3f3" /> <!-- You can change this to your desired stroke color -->
+        android:width="@dimen/two"
+        android:color="@color/color_f3f3f3" /> <!-- You can change this to your desired stroke color -->
 
     <!-- Corner radius (match your CardView corner radius) -->
-    <corners android:radius="10dp" /> <!-- Or use @dimen/fifteen if defined -->
+    <corners android:radius="@dimen/ten" /> <!-- Or use @dimen/fifteen if defined -->
 
 </shape>

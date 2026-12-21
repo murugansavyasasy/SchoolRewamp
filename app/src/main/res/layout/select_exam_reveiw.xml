@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,7 +24,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:layout_marginStart="@dimen/ten"
         android:layout_marginEnd="@dimen/ten"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -35,7 +35,7 @@
 
     <LinearLayout
         android:id="@+id/lytBreadcrumb"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:gravity="end|center_vertical"
         android:orientation="horizontal"
@@ -76,7 +76,7 @@
 
         <androidx.cardview.widget.CardView
             android:id="@+id/cardStudentSummary"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/twele"
             app:cardBackgroundColor="@color/white"
@@ -189,7 +189,7 @@
 
     <LinearLayout
         android:id="@+id/lytSelectExamsHeader"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/sixteen"
@@ -234,8 +234,8 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rcExamList"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             android:layout_marginHorizontal="@dimen/sixteen"
             android:layout_marginTop="@dimen/eight"
             android:clipToPadding="false"
@@ -247,8 +247,8 @@
 
         <LinearLayout
             android:id="@+id/lytNoExamData"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/sixteen"
@@ -291,7 +291,7 @@
 
     <LinearLayout
         android:id="@+id/lytBottomBar"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/sixteen"
         android:layout_marginBottom="@dimen/twele"
@@ -319,7 +319,7 @@
         <TextView
             android:id="@+id/lblSelectionCount"
             style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"

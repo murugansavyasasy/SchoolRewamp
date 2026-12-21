@@ -6,8 +6,8 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/ten"
     app:cardBackgroundColor="@color/white"
-    android:layout_marginStart="5dp"
-    android:layout_marginEnd="5dp"
+    android:layout_marginStart="@dimen/five"
+    android:layout_marginEnd="@dimen/five"
     app:cardCornerRadius="@dimen/twele"
     app:cardElevation="@dimen/two">
 

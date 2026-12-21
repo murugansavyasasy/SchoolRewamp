@@ -16,8 +16,8 @@
     </style>
 
     <style name="BoxItem">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_width">@dimen/zero</item>
+        <item name="android:layout_height">@dimen/fourty</item>
         <item name="android:gravity">center</item>
         <item name="android:background">@drawable/outline_gray</item>
     </style>
@@ -44,9 +44,9 @@
 
 
     <style name="IndicatorStyle">
-        <item name="ci_width">8dp</item>
-        <item name="ci_height">8dp</item>
-        <item name="ci_margin">6dp</item>
+        <item name="ci_width">@dimen/eight</item>
+        <item name="ci_height">@dimen/eight</item>
+        <item name="ci_margin">@dimen/six</item>
         <item name="ci_drawable">@drawable/indicator_active</item>
         <item name="ci_drawable_unselected">@drawable/indicator_inactive</item>
     </style>
@@ -82,7 +82,7 @@
 
     <style name="CustomTextStylePoppinsRegular" parent="TextAppearance.AppCompat">
         <item name="fontFamily">@font/inter_regular</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">@dimen/twele_sp</item>
         <item name="android:textColor">@color/black</item>
         <item name="android:textStyle">normal</item>
         <item name="android:lineSpacingExtra">@dimen/line_spacing</item>
@@ -92,10 +92,10 @@
 
     <style name="RoundedAllCornersEvenly" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSizeTopLeft">10dp</item>
-        <item name="cornerSizeTopRight">10dp</item>
-        <item name="cornerSizeBottomLeft">10dp</item>
-        <item name="cornerSizeBottomRight">10dp</item>
+        <item name="cornerSizeTopLeft">@dimen/ten</item>
+        <item name="cornerSizeTopRight">@dimen/ten</item>
+        <item name="cornerSizeBottomLeft">@dimen/ten</item>
+        <item name="cornerSizeBottomRight">@dimen/ten</item>
     </style>
 
     <style name="CustomTextStylePoppinsMedium1" parent="TextAppearance.AppCompat">
@@ -121,14 +121,14 @@
 
 
     <style name="RoundedSquare" parent="">
-        <item name="cornerSize">18dp</item>
-        <item name="cardCornerRadius">18dp</item>
+        <item name="cornerSize">@dimen/eighteen</item>
+        <item name="cardCornerRadius">@dimen/eighteen</item>
 
     </style>
 
     <style name="ImageMediumRoundedCorners" parent="ShapeAppearance.MaterialComponents.MediumComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">10dp</item>
+        <item name="cornerSize">@dimen/ten</item>
     </style>
 
 
@@ -138,7 +138,7 @@
     </style>
 
     <style name="CustomTabTextAppearance" parent="TextAppearance.Design.Tab">
-        <item name="android:textSize">10sp</item>
+        <item name="android:textSize">@dimen/ten_sp</item>
         <item name="android:textColor">@color/black</item>
     </style>
 
@@ -169,8 +169,8 @@
     <style name="FieldLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">#9E9E9E</item>
-        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/light_gray_6</item>
+        <item name="android:textSize">@dimen/eleven_sp</item>
         <item name="android:letterSpacing">0.05</item>
     </style>
 
@@ -180,14 +180,14 @@
     -->
     <style name="FieldInput">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">41dp</item>
-        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_height">@dimen/fourty_one</item>
+        <item name="android:layout_marginTop">@dimen/four</item>
         <item name="android:background">@drawable/input_field_bg</item>
-        <item name="android:paddingStart">12dp</item>
-        <item name="android:paddingEnd">12dp</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">#1A1A2E</item>
-        <item name="android:textColorHint">#BDBDBD</item>
+        <item name="android:paddingStart">@dimen/twele</item>
+        <item name="android:paddingEnd">@dimen/twele</item>
+        <item name="android:textSize">@dimen/fourteen_sp</item>
+        <item name="android:textColor">@color/color_1a1a2e</item>
+        <item name="android:textColorHint">@color/color_bdbdbd</item>
     </style>
 
 
@@ -202,12 +202,12 @@
     <style name="LibSectionLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">16dp</item>
-        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:layout_marginStart">@dimen/sixteen</item>
+        <item name="android:layout_marginBottom">@dimen/ten</item>
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textColor">@color/lib_label</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
     </style>
 
     <!-- inline label used inside cards (no outer margins) -->
@@ -217,7 +217,7 @@
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textColor">@color/lib_label</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">@dimen/twele_sp</item>
     </style>
 
     <style name="LibCard">
@@ -227,11 +227,11 @@
     </style>
 
     <style name="LibIconTile">
-        <item name="android:layout_width">48dp</item>
-        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_width">@dimen/fourty_eight</item>
+        <item name="android:layout_height">@dimen/fourty_eight</item>
         <item name="android:background">@drawable/lib_bg_r14_fill</item>
         <item name="android:backgroundTint">@color/lib_blue_soft</item>
-        <item name="android:padding">12dp</item>
+        <item name="android:padding">@dimen/twele</item>
         <item name="tint">@color/lib_blue_text</item>
     </style>
 
@@ -240,11 +240,11 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/lib_bg_pill</item>
         <item name="android:fontFamily">@font/inter_medium</item>
-        <item name="android:paddingStart">10dp</item>
-        <item name="android:paddingEnd">10dp</item>
-        <item name="android:paddingTop">4dp</item>
-        <item name="android:paddingBottom">4dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:paddingStart">@dimen/ten</item>
+        <item name="android:paddingEnd">@dimen/ten</item>
+        <item name="android:paddingTop">@dimen/four</item>
+        <item name="android:paddingBottom">@dimen/four</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
         <item name="android:gravity">center_vertical</item>
     </style>
 
@@ -254,7 +254,7 @@
         <item name="android:background">?attr/selectableItemBackground</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:orientation">horizontal</item>
-        <item name="android:padding">20dp</item>
+        <item name="android:padding">@dimen/twenty</item>
     </style>
 
     <style name="LibRowTitle">
@@ -262,21 +262,21 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:textColor">@color/lib_text</item>
-        <item name="android:textSize">17sp</item>
+        <item name="android:textSize">@dimen/seventeen_sp</item>
     </style>
 
     <style name="LibRowSubtitle">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginTop">@dimen/two</item>
         <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:textColor">@color/lib_text_secondary</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">@dimen/fourteen_sp</item>
     </style>
 
     <style name="LibChevron">
-        <item name="android:layout_width">22dp</item>
-        <item name="android:layout_height">22dp</item>
+        <item name="android:layout_width">@dimen/twenty_two</item>
+        <item name="android:layout_height">@dimen/twenty_two</item>
         <item name="android:src">@drawable/lib_ic_chevron_right</item>
         <item name="tint">@color/lib_text_secondary</item>
     </style>
@@ -286,7 +286,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">monospace</item>
         <item name="android:textColor">@color/lib_text_secondary</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
     </style>
 
     <!-- small grey label + bold value inside the soft info boxes -->
@@ -295,16 +295,16 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:textColor">@color/lib_text_secondary</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
     </style>
 
     <style name="LibBoxValue">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginTop">@dimen/two</item>
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:textColor">@color/lib_text</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
     </style>
 
     <style name="LibSoftBox">
@@ -313,83 +313,83 @@
         <item name="android:background">@drawable/lib_bg_r12</item>
         <item name="android:backgroundTint">@color/lib_soft_box</item>
         <item name="android:orientation">horizontal</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">12dp</item>
-        <item name="android:paddingTop">10dp</item>
-        <item name="android:paddingBottom">10dp</item>
+        <item name="android:paddingStart">@dimen/sixteen</item>
+        <item name="android:paddingEnd">@dimen/twele</item>
+        <item name="android:paddingTop">@dimen/ten</item>
+        <item name="android:paddingBottom">@dimen/ten</item>
     </style>
 
     <style name="LibHeaderTitle">
-        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_width">@dimen/zero</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:layout_marginStart">@dimen/six</item>
         <item name="android:fontFamily">@font/poppins_semi_bold</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:textColor">@android:color/white</item>
-        <item name="android:textSize">24sp</item>
+        <item name="android:textSize">@dimen/twenty_four_sp</item>
     </style>
 
     <style name="LibHeaderBack">
-        <item name="android:layout_width">40dp</item>
-        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_width">@dimen/fourty</item>
+        <item name="android:layout_height">@dimen/fourty</item>
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
-        <item name="android:padding">6dp</item>
+        <item name="android:padding">@dimen/six</item>
         <item name="android:src">@drawable/lib_ic_back</item>
         <item name="tint">@android:color/white</item>
     </style>
 
     <style name="LibSearch">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_height">@dimen/fifty_two</item>
         <item name="android:background">@drawable/lib_bg_r16</item>
         <item name="android:drawableStart">@drawable/lib_ic_search</item>
         <item name="android:drawableTint">@color/lib_text_secondary</item>
-        <item name="android:drawablePadding">12dp</item>
+        <item name="android:drawablePadding">@dimen/twele</item>
         <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:imeOptions">actionSearch</item>
         <item name="android:inputType">text</item>
         <item name="android:maxLines">1</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingStart">@dimen/sixteen</item>
+        <item name="android:paddingEnd">@dimen/sixteen</item>
         <item name="android:textColor">@color/lib_text</item>
         <item name="android:textColorHint">@color/lib_text_secondary</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">@dimen/sixteen_sp</item>
     </style>
 
     <style name="LibEmpty">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">60dp</item>
+        <item name="android:layout_marginTop">@dimen/sixty</item>
         <item name="android:fontFamily">@font/inter_medium</item>
         <item name="android:gravity">center</item>
-        <item name="android:padding">24dp</item>
+        <item name="android:padding">@dimen/twenty_four</item>
         <item name="android:textColor">@color/lib_text_secondary</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
         <item name="android:visibility">gone</item>
     </style>
 
     <!-- avatar circle with initials -->
     <style name="LibAvatar">
-        <item name="android:layout_width">52dp</item>
-        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_width">@dimen/fifty_two</item>
+        <item name="android:layout_height">@dimen/fifty_two</item>
         <item name="android:background">@drawable/lib_bg_avatar</item>
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:gravity">center</item>
         <item name="android:textColor">@android:color/white</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">@dimen/eighteen_sp</item>
     </style>
 
     <!-- small light-blue book tile ("TY") -->
     <style name="LibBookTile">
-        <item name="android:layout_width">42dp</item>
-        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_width">@dimen/fourty_two</item>
+        <item name="android:layout_height">@dimen/fifty_two</item>
         <item name="android:background">@drawable/lib_bg_r6</item>
         <item name="android:backgroundTint">@color/lib_blue_soft</item>
         <item name="android:fontFamily">monospace</item>
         <item name="android:gravity">center</item>
         <item name="android:textColor">@color/lib_blue_text</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -397,19 +397,19 @@
     <style name="LibIssuedCard">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">16dp</item>
-        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:layout_marginStart">@dimen/sixteen</item>
+        <item name="android:layout_marginEnd">@dimen/sixteen</item>
         <item name="android:background">@drawable/lib_bg_card</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:orientation">horizontal</item>
-        <item name="android:padding">20dp</item>
+        <item name="android:padding">@dimen/twenty</item>
     </style>
 
     <style name="LibIssuedIcon" parent="LibIconTile">
-        <item name="android:layout_width">64dp</item>
-        <item name="android:layout_height">64dp</item>
-        <item name="android:padding">18dp</item>
+        <item name="android:layout_width">@dimen/sixty_four</item>
+        <item name="android:layout_height">@dimen/sixty_four</item>
+        <item name="android:padding">@dimen/eighteen</item>
     </style>
 
     <style name="LibIssuedTitle">
@@ -417,52 +417,52 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:textColor">@color/lib_text</item>
-        <item name="android:textSize">22sp</item>
+        <item name="android:textSize">@dimen/twenty_two_sp</item>
     </style>
 
     <!-- transaction history date filter card -->
     <style name="LibDateTypeTab">
-        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_width">@dimen/zero</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/lib_bg_r12</item>
         <item name="android:fontFamily">@font/inter_medium</item>
         <item name="android:gravity">center</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">@dimen/fourteen_sp</item>
     </style>
 
     <style name="LibDatePill">
         <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">40dp</item>
-        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_height">@dimen/fourty</item>
+        <item name="android:layout_marginTop">@dimen/six</item>
         <item name="android:background">@drawable/lib_bg_pill</item>
         <item name="android:backgroundTint">@color/lib_neutral_pill</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
         <item name="android:fontFamily">@font/inter_medium</item>
         <item name="android:gravity">center</item>
         <item name="android:hint">@string/lib_select_date</item>
-        <item name="android:paddingStart">14dp</item>
-        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingStart">@dimen/fourteen</item>
+        <item name="android:paddingEnd">@dimen/fourteen</item>
         <item name="android:textColor">@color/lib_text</item>
         <item name="android:textColorHint">@color/lib_text_secondary</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">@dimen/sixteen_sp</item>
     </style>
 
     <!-- filter sheet -->
     <style name="LibSegmentItem">
-        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_width">@dimen/zero</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/lib_bg_r12</item>
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:gravity">center</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
     </style>
 
     <style name="LibDropdown">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">52dp</item>
-        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:layout_height">@dimen/fifty_two</item>
+        <item name="android:layout_marginTop">@dimen/ten</item>
         <item name="android:background">@drawable/lib_bg_r14_outline</item>
         <item name="android:drawableEnd">@drawable/lib_ic_expand</item>
         <item name="android:drawableTint">@color/lib_text</item>
@@ -470,41 +470,41 @@
         <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:maxLines">1</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingStart">@dimen/sixteen</item>
+        <item name="android:paddingEnd">@dimen/twele</item>
         <item name="android:textColor">@color/lib_text</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
     </style>
 
     <style name="LibDateField">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_width">@dimen/zero</item>
+        <item name="android:layout_height">@dimen/fifty_two</item>
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/lib_bg_r14_outline</item>
         <item name="android:drawableStart">@drawable/lib_ic_calendar</item>
         <item name="android:drawableTint">@color/lib_text_secondary</item>
-        <item name="android:drawablePadding">10dp</item>
+        <item name="android:drawablePadding">@dimen/ten</item>
         <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:maxLines">1</item>
-        <item name="android:paddingStart">14dp</item>
-        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingStart">@dimen/fourteen</item>
+        <item name="android:paddingEnd">@dimen/ten</item>
         <item name="android:textColor">@color/lib_text</item>
         <item name="android:textColorHint">@color/lib_text_secondary</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
     </style>
 
     <!-- dark book cover ("ST") -->
     <style name="LibBookCover">
-        <item name="android:layout_width">64dp</item>
-        <item name="android:layout_height">86dp</item>
+        <item name="android:layout_width">@dimen/sixty_four</item>
+        <item name="android:layout_height">@dimen/eighty_six</item>
         <item name="android:background">@drawable/lib_bg_r10</item>
         <item name="android:backgroundTint">@color/lib_navy</item>
         <item name="android:fontFamily">monospace</item>
         <item name="android:gravity">top|start</item>
-        <item name="android:padding">10dp</item>
+        <item name="android:padding">@dimen/ten</item>
         <item name="android:textColor">@android:color/white</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">@dimen/fourteen_sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 </resources>

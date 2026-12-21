@@ -1,225 +1,274 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Rate us (RateUsDialog, also the Splash rating prompt and the legacy RateUs activity), redesign: bottom
+     sheet with a star band, the rating's question and category chips, a suggestion box and Submit; a thank-you
+     panel after sending. Ids and view types are unchanged. The five stars (imgStar1..5) set ratingBar's rating,
+     which drives the existing logic; ratingBar itself stays hidden. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/transparent">
 
-    <androidx.cardview.widget.CardView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/white"
-        android:elevation="@dimen/eight"
-        app:cardCornerRadius="@dimen/fifteen">
+        android:background="@drawable/sc_sheet_top"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/twenty"
+        android:paddingTop="@dimen/ten"
+        android:paddingEnd="@dimen/twenty"
+        android:paddingBottom="@dimen/twenty_four">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <View
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/four"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/sc_sheet_handle" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/rate_us"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-
-            <androidx.core.widget.NestedScrollView
-                android:id="@+id/rate_us"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fillViewport="true"
-                android:layout_marginBottom="@dimen/fifteen"
-                android:scrollbars="vertical"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toTopOf="@id/btnsubmit"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+                android:orientation="vertical">
 
-                <LinearLayout
+                <ImageView
+                    android:id="@+id/lblClose"
+                    android:layout_width="@dimen/fourty_eight"
+                    android:layout_height="@dimen/fourty_eight"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="@dimen/minus_six"
+                    android:layout_marginEnd="@dimen/minus_twele"
+                    android:background="@drawable/sc_msg_round_ghost"
+                    android:contentDescription="@string/Close"
+                    android:padding="@dimen/fourteen"
+                    android:src="@drawable/ic_sc_x_bold2"
+                    app:tint="@color/sc_ink" />
+
+                <!-- Old feedback art (kept for the binding) -->
+                <ImageView
+                    android:id="@+id/imgFeedBack"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="@dimen/zero"
+                    android:importantForAccessibility="no" />
+
+                <!-- Star band -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/ninety_six"
+                    android:layout_marginStart="@dimen/minus_twenty"
+                    android:layout_marginEnd="@dimen/minus_twenty">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/sc_art_dots" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/sc_art_dots_fade_50" />
+
+                    <View
+                        android:layout_width="@dimen/two_twenty"
+                        android:layout_height="@dimen/seventy"
+                        android:layout_gravity="center"
+                        android:background="@drawable/sc_star_glow" />
+
+                    <LinearLayout
+                        android:id="@+id/lnrStars"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/imgStar1"
+                            style="@style/SC.RatingStar"
+                            android:contentDescription="@string/sc_star_1" />
+
+                        <ImageView
+                            android:id="@+id/imgStar2"
+                            style="@style/SC.RatingStar"
+                            android:contentDescription="@string/sc_star_2" />
+
+                        <ImageView
+                            android:id="@+id/imgStar3"
+                            style="@style/SC.RatingStar"
+                            android:contentDescription="@string/sc_star_3" />
+
+                        <ImageView
+                            android:id="@+id/imgStar4"
+                            style="@style/SC.RatingStar"
+                            android:contentDescription="@string/sc_star_4" />
+
+                        <ImageView
+                            android:id="@+id/imgStar5"
+                            style="@style/SC.RatingStar"
+                            android:contentDescription="@string/sc_star_5" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <RatingBar
+                    android:id="@+id/ratingBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:numStars="5"
+                    android:stepSize="1"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/lblTitle"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ten"
+                    android:gravity="center"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_emergency_icon"
+                    android:textSize="@dimen/fourteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblhytre"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/six"
+                    android:textSize="@dimen/nineteen_sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twele"
+                    android:nestedScrollingEnabled="false"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/lblMayBeLater"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lblMaybelater"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/lnrRatingContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twele"
                     android:orientation="vertical"
-                    android:padding="@dimen/twenty">
-
-                    <ImageView
-                        android:id="@+id/lblClose"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:layout_marginTop="@dimen/fifteen"
-                        android:padding="@dimen/five"
-                        android:src="@drawable/close_red_color1" />
-
-                    <ImageView
-                        android:id="@+id/imgFeedBack"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/hundred"
-                        android:layout_marginTop="@dimen/thirty"
-                        android:src="@drawable/rateusicon" />
-
-                    <RatingBar
-                        android:id="@+id/ratingBar"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:progressTint="@color/light_yellow"
-                        android:stepSize="1" />
+                    android:visibility="gone">
 
                     <TextView
-                        android:id="@+id/lblTitle"
-                        style="@style/CustomTextStylePoppinsBold"
+                        android:id="@+id/lblContent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/eight"
-                        android:textColor="@color/custom_orange_color"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                    <TextView
-                        android:id="@+id/lblhytre"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/ten"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/sixteen_sp" />
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recyclerCategories"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/ten"
-                        android:padding="@dimen/ten"
                         android:visibility="gone" />
 
                     <TextView
-                        android:id="@+id/lblMayBeLater"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Label"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:background="@drawable/bg_outline_orange"
-                        android:gravity="center"
-                        android:visibility="gone"
-                        android:padding="@dimen/eight"
-                        android:text="@string/lblMaybelater"
-                        android:textColor="@color/orange"
-                        android:textSize="@dimen/thirteen_sp" />
+                        android:text="@string/lblAnyothersuggestions" />
 
-                    <LinearLayout
-                        android:id="@+id/lnrRatingContent"
+                    <EditText
+                        android:id="@+id/edtSuggestions"
+                        style="@style/SC.Text.Medium"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <TextView
-                            android:id="@+id/lblContent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/orange" />
-
-                        <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/ten"
-                            android:text="@string/lblAnyothersuggestions"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/fifteen_sp" />
-
-                        <EditText
-                            android:id="@+id/edtSuggestions"
-                            style="@style/CustomTextStylePoppinsRegular"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/one_fifty"
-                            android:layout_marginTop="@dimen/ten"
-                            android:textAlignment="viewStart"
-                            android:background="@drawable/bg_edittext"
-                            android:gravity="top|start"
-                            android:inputType="textMultiLine|textCapSentences"
-                            android:maxLength="300"
-                            android:layout_marginBottom="@dimen/twenty"
-                            android:padding="@dimen/eight"
-                            android:scrollbars="vertical"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/fifteen" />
-                    </LinearLayout>
-
+                        android:layout_height="@dimen/ninety_six"
+                        android:layout_marginTop="@dimen/eight"
+                        android:background="@drawable/sc_msg_textarea"
+                        android:gravity="start|top"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:lineSpacingExtra="@dimen/six"
+                        android:maxLength="300"
+                        android:paddingStart="@dimen/fourteen"
+                        android:paddingTop="@dimen/twele"
+                        android:paddingEnd="@dimen/fourteen"
+                        android:paddingBottom="@dimen/twele"
+                        android:textColorHint="@color/sc_ink_muted"
+                        android:textSize="@dimen/sixteen_sp" />
                 </LinearLayout>
-            </androidx.core.widget.NestedScrollView>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
 
+        <Button
+            android:id="@+id/btnsubmit"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fifty_six"
+            android:layout_marginTop="@dimen/eighteen"
+            android:background="@drawable/sc_msg_cta"
+            android:stateListAnimator="@null"
+            android:text="@string/lblSubmit"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/eighteen_sp"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
 
-            <Button
-                android:id="@+id/btnsubmit"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/fourty_five"
-                android:layout_margin="@dimen/fifteen"
-                android:background="@drawable/rect_btn_orange"
-                android:text="@string/lblSubmit"
-                android:visibility="gone"
-                android:textColor="@color/white"
-                android:textSize="@dimen/thirteen_sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+        <!-- Sent -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/rateus_success"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone">
 
-
-            <androidx.core.widget.NestedScrollView
-                android:id="@+id/rateus_success"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/eight">
 
-                <LinearLayout
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/thumbs_up"
+                    android:layout_width="@dimen/one_fifty"
+                    android:layout_height="@dimen/one_fifty"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/done" />
+
+                <TextView
+                    android:id="@+id/lblThankyou"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
                     android:gravity="center"
-                    android:padding="20dp">
+                    android:text="@string/lblThankYou"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/twenty_four_sp" />
 
-                    <com.airbnb.lottie.LottieAnimationView
-                        android:id="@+id/thumbs_up"
-                        android:layout_width="@dimen/two_hundred"
-                        android:layout_height="@dimen/two_hundred"
-                        app:lottie_autoPlay="true"
-                        app:lottie_loop="true"
-                        app:lottie_rawRes="@raw/done" />
+                <TextView
+                    android:id="@+id/lblSuccessContent"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eight"
+                    android:gravity="center"
+                    android:lineSpacingExtra="@dimen/four"
+                    android:text="@string/thank_you_message"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fifteen_sp" />
 
-                    <TextView
-                        android:id="@+id/lblThankyou"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:text="@string/lblThankYou"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/thirty_sp" />
-
-                    <TextView
-                        android:id="@+id/lblSuccessContent"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/ten"
-                        android:text="@string/thank_you_message"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/fifteen_sp" />
-
-                    <TextView
-                        android:id="@+id/btnBackHome"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/twenty_five"
-                        android:text="@string/Close"
-                        android:textColor="@color/red"
-                        android:textSize="@dimen/fifteen_sp" />
-
-                </LinearLayout>
-
-            </androidx.core.widget.NestedScrollView>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.cardview.widget.CardView>
-
+                <TextView
+                    android:id="@+id/btnBackHome"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fifty_six"
+                    android:layout_marginTop="@dimen/twenty"
+                    android:background="@drawable/sc_msg_cta"
+                    android:gravity="center"
+                    android:text="@string/Close"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/eighteen_sp" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
 </FrameLayout>

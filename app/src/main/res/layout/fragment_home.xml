@@ -130,7 +130,7 @@
                             android:id="@+id/availablecoins"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
+                            android:layout_marginStart="@dimen/five"
                             android:text="Available : "
                             android:textColor="@color/light_gray_6"
                             android:textSize="@dimen/fourteen_sp"

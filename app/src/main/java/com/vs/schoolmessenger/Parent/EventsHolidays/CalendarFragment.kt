@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.EventsHolidays
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -57,32 +59,7 @@ class CalendarFragment : Fragment() {
 
         setupCalendar()
 
-        binding.dateRecyclerView.addItemDecoration(object : RecyclerView.ItemDecoration() {
-            private val dividerPaint = Paint().apply {
-                color = Color.parseColor("#DDDDDD")
-                strokeWidth = 1f
-            }
-
-            override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
-                for (i in 0 until parent.childCount) {
-                    val view = parent.getChildAt(i)
-                    c.drawLine(
-                        view.right.toFloat(),
-                        view.top.toFloat(),
-                        view.right.toFloat(),
-                        view.bottom.toFloat(),
-                        dividerPaint
-                    )
-                    c.drawLine(
-                        view.left.toFloat(),
-                        view.bottom.toFloat(),
-                        view.right.toFloat(),
-                        view.bottom.toFloat(),
-                        dividerPaint
-                    )
-                }
-            }
-        })
+        // Redesign: no grid lines between the days
 
         return binding.root
     }
@@ -310,7 +287,7 @@ class CalendarFragment : Fragment() {
 //
 //        binding.dateRecyclerView.addItemDecoration(object : RecyclerView.ItemDecoration() {
 //            private val dividerPaint = Paint().apply {
-//                color = Color.parseColor("#DDDDDD")
+//                color = AppColors.get(R.color.stoke_gray)
 //                strokeWidth = 1f
 //            }
 //

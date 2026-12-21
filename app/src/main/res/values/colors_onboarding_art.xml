@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding illustrations (sc_onboarding_art_*, sc_onboarding_chips_*): accent colours used only there. -->
+<resources>
+    <color name="sc_ob_tint">#EEF4FE</color>
+    <color name="sc_ob_light_blue">#AFD0FF</color>
+    <color name="sc_ob_player_bg">#F5F8FD</color>
+    <color name="sc_ob_divider">#EDF2F9</color>
+    <color name="sc_ob_chip_bg">#F2F6FC</color>
+    <color name="sc_ob_segment_track">#EEF3FA</color>
+    <color name="sc_ob_grey_chip">#EEF1F5</color>
+    <color name="sc_ob_amber">#A85A00</color>
+    <color name="sc_ob_amber_soft">#FFF1DE</color>
+    <color name="sc_ob_avatar_yellow">#FFF1C9</color>
+    <!-- Card shadow rgba(24,60,120) / bell circle shadow rgba(168,90,0) (API 28+) -->
+    <color name="sc_ob_card_shadow">#183C78</color>
+    <color name="sc_ob_segment_shadow">#1F091C3E</color>
+</resources>

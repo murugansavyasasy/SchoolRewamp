@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 16dp amber sparkle for the PRODUCT UPDATE badge -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="@dimen/sixteen" android:height="@dimen/sixteen" android:drawable="@drawable/ic_sc_sparkle_amber" />
+</layer-list>

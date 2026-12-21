@@ -30,8 +30,8 @@
 
     <View
         android:id="@+id/headerDivider"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one"
         android:layout_marginTop="@dimen/ten"
         android:background="@color/very_dark_gray3"
         app:layout_constraintEnd_toEndOf="parent"
@@ -40,8 +40,8 @@
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nested_scrollview"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:overScrollMode="never"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -59,8 +59,8 @@
 
     <LinearLayout
         android:id="@+id/lytList"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:gravity="center"
         android:orientation="vertical"
         android:visibility="gone"

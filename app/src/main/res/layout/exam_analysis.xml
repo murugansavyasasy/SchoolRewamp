@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,10 +25,10 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:background="@color/exam_screen_bg"
         android:clipToPadding="false"
-        android:paddingBottom="24dp"
+        android:paddingBottom="@dimen/twenty_four"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -46,8 +46,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="@color/exam_card_white"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp">
+                app:cardCornerRadius="@dimen/fourteen"
+                app:cardElevation="@dimen/zero">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -153,23 +153,23 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/twele"
                 android:orientation="horizontal">
 
                 <include
                     android:id="@+id/cardExamsTaken"
                     layout="@layout/item_stat_card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginEnd="@dimen/six"
                     android:layout_weight="1" />
 
                 <include
                     android:id="@+id/cardAverageScore"
                     layout="@layout/item_stat_card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="@dimen/six"
                     android:layout_weight="1" />
 
             </LinearLayout>
@@ -177,23 +177,23 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/twele"
                 android:orientation="horizontal">
 
                 <include
                     android:id="@+id/cardBestExam"
                     layout="@layout/item_stat_card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginEnd="@dimen/six"
                     android:layout_weight="1" />
 
                 <include
                     android:id="@+id/cardLowestExam"
                     layout="@layout/item_stat_card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="@dimen/six"
                     android:layout_weight="1" />
 
             </LinearLayout>
@@ -201,45 +201,45 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="@dimen/fourteen"
                 app:cardBackgroundColor="@color/exam_card_white"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp">
+                app:cardCornerRadius="@dimen/fourteen"
+                app:cardElevation="@dimen/zero">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/sixteen">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Subject-wise Performance Breakdown"
                         android:textColor="@color/exam_text_primary"
-                        android:textSize="15sp"
+                        android:textSize="@dimen/fifteen_sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvBarChartSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="@dimen/two"
                         android:textColor="@color/exam_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/twele_sp"
                         tools:text="(DRT - 1, DRT - 2, DRT - 3, DRT - 4, DRT - 5)" />
 
                     <com.github.mikephil.charting.charts.BarChart
                         android:id="@+id/barChartSubjects"
                         android:layout_width="match_parent"
-                        android:layout_height="260dp"
-                        android:layout_marginTop="10dp" />
+                        android:layout_height="@dimen/two_sixty"
+                        android:layout_marginTop="@dimen/ten" />
 
                     <com.google.android.flexbox.FlexboxLayout
                         android:id="@+id/llLegend"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/ten"
                         app:flexWrap="wrap"
                         app:justifyContent="center"
                         app:alignItems="center" />
@@ -251,39 +251,39 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="@dimen/fourteen"
                 app:cardBackgroundColor="@color/exam_card_white"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp">
+                app:cardCornerRadius="@dimen/fourteen"
+                app:cardElevation="@dimen/zero">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/sixteen">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Total Performance Trend"
                         android:textColor="@color/exam_text_primary"
-                        android:textSize="15sp"
+                        android:textSize="@dimen/fifteen_sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvLineChartSubtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="@dimen/two"
                         android:text="Total marks out of 100"
                         android:textColor="@color/exam_text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/lineChartTrend"
                         android:layout_width="match_parent"
-                        android:layout_height="240dp"
-                        android:layout_marginTop="10dp" />
+                        android:layout_height="@dimen/two_fourty"
+                        android:layout_marginTop="@dimen/ten" />
 
                 </LinearLayout>
 
@@ -292,31 +292,31 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="@dimen/fourteen"
                 app:cardBackgroundColor="@color/exam_card_white"
-                app:cardCornerRadius="14dp"
+                app:cardCornerRadius="@dimen/fourteen"
                 android:visibility="gone"
-                app:cardElevation="0dp">
+                app:cardElevation="@dimen/zero">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/sixteen">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Subject Average Performance"
                         android:textColor="@color/exam_text_primary"
-                        android:textSize="15sp"
+                        android:textSize="@dimen/fifteen_sp"
                         android:textStyle="bold" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvSubjectAverages"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/eight"
                         android:nestedScrollingEnabled="false"
                         tools:itemCount="7"
                         tools:listitem="@layout/item_subject_average" />

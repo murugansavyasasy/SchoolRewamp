@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="@dimen/sixty_four"
     android:orientation="vertical"
-    android:paddingBottom="0dp">
+    android:paddingBottom="@dimen/zero">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -12,15 +12,15 @@
 
         <ImageView
             android:id="@+id/logoCall"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
             android:layout_centerVertical="true"
-            android:padding="2dp"
+            android:padding="@dimen/two"
             android:src="@drawable/school_splash_logo"
             android:visibility="visible" />
 
         <RelativeLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toLeftOf="@+id/rlaButtons"
@@ -36,7 +36,7 @@
                 android:maxLines="1"
                 android:text="School Chimes"
                 android:textColor="@color/PrimaryColor"
-                android:textSize="14sp"
+                android:textSize="@dimen/fourteen_sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -48,31 +48,31 @@
                 android:maxLines="1"
                 android:text="@string/incoming_call"
                 android:textColor="@color/text_primary"
-                android:textSize="11sp"
+                android:textSize="@dimen/eleven_sp"
                 android:textStyle="bold" />
 
         </RelativeLayout>
 
         <RelativeLayout
             android:id="@+id/rlaButtons"
-            android:layout_width="50dp"
+            android:layout_width="@dimen/fifty"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:gravity="center">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginLeft="8dp"
+                android:layout_width="@dimen/twenty_four"
+                android:layout_height="@dimen/twenty_four"
+                android:layout_marginLeft="@dimen/eight"
                 android:layout_toLeftOf="@+id/imgAccept"
                 android:src="@drawable/ic_end_answer"
                 android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/imgAccept"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="@dimen/twenty_four"
+                android:layout_height="@dimen/twenty_four"
                 android:layout_alignParentRight="true"
                 android:src="@drawable/ic_call_answer" />
 

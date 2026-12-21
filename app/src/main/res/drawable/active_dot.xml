@@ -1,7 +1,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="@color/dash_board_icon_color" /> <!-- Active dot color -->
-    <corners android:radius="5dp" />
+    <corners android:radius="@dimen/five" />
     <size
-        android:width="10dp"
-        android:height="10dp" />
+        android:width="@dimen/ten"
+        android:height="@dimen/ten" />
 </shape>

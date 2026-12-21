@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.ClassTest.Review
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
@@ -108,7 +110,7 @@ class ReviewActivity : BaseActivity<ReviewActivityBinding>(), View.OnClickListen
         val rootView = activity.findViewById<ViewGroup>(android.R.id.content)
 
         val dimView = View(activity).apply {
-            setBackgroundColor(Color.parseColor("#80000000"))
+            setBackgroundColor(AppColors.get(R.color.light_gray_8))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )

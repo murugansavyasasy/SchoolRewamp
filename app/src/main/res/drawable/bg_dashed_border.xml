@@ -3,12 +3,12 @@
     android:shape="rectangle">
 
     <stroke
-        android:width="2dp"
-        android:color="#DDDDDD"
-        android:dashWidth="10dp"
-        android:dashGap="6dp" />
+        android:width="@dimen/two"
+        android:color="@color/stoke_gray"
+        android:dashWidth="@dimen/ten"
+        android:dashGap="@dimen/six" />
 
-    <corners android:radius="16dp" />
+    <corners android:radius="@dimen/sixteen" />
     <solid android:color="@android:color/transparent" />
 
 </shape>

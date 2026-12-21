@@ -7,7 +7,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/consReasonAndStatus"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toTopOf="@+id/lblLeaveDurationDays"
         app:layout_constraintEnd_toEndOf="parent"
@@ -17,7 +17,7 @@
         <TextView
             android:id="@+id/lblReason"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:text="Leave Application"
             android:textSize="@dimen/fifteen_sp"
@@ -31,7 +31,7 @@
 
         <TextView
             android:id="@+id/lblStatus"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/five"
             android:gravity="center"
@@ -49,7 +49,7 @@
     <TextView
         android:id="@+id/lblLeaveDurationDays"
         style="@style/CustomTextStylePoppinsMedium"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/five"
         android:text="00 000 0000"
@@ -66,7 +66,7 @@
     <TextView
         android:id="@+id/lblLeaveDurationToDays"
         style="@style/CustomTextStylePoppinsMedium"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/five"
         android:text="00 00 0000"
@@ -82,8 +82,8 @@
 
     <View
         android:id="@+id/view1"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one"
         android:layout_marginHorizontal="@dimen/fifteen"
         android:layout_marginTop="@dimen/ten"
         android:background="@color/light_gray_11"
@@ -96,7 +96,7 @@
     <TextView
         android:id="@+id/lblRequestOn"
         style="@style/CustomTextStylePoppinsMedium"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/ten"
         android:text="Requested :00 Feb 0000"

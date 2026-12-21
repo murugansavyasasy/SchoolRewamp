@@ -6,7 +6,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/consHeader"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_top_curve"
         android:backgroundTint="@color/PrimaryColor"
@@ -34,7 +34,7 @@
         <TextView
             android:id="@+id/lblOutPassRequest"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:textAlignment="viewStart"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
@@ -56,7 +56,7 @@
             android:layout_height="@dimen/thirty"
             android:layout_marginEnd="@dimen/fifteen"
             android:background="@drawable/bg_circle_gray"
-            android:backgroundTint="#4b70dc"
+            android:backgroundTint="@color/color_4b70dc"
             android:padding="@dimen/five"
             android:src="@drawable/close_icon"
             android:tint="@color/white"
@@ -70,7 +70,7 @@
         <TextView
             android:id="@+id/lblPendingRequest"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/ten"
             android:text=""
@@ -88,7 +88,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -101,7 +101,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcOutpassRequest"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/fifteen"
                 android:layout_marginTop="@dimen/ten"
@@ -128,7 +128,7 @@
             <TextView
                 android:id="@+id/lblErrorMessage"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/twenty"
                 android:gravity="center"

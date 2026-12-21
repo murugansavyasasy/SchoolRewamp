@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Segmented control track; the selected tab gets a white pill (white_radious) from code -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/communication_card_stroke" />
+    <corners android:radius="@dimen/twenty_four" />
+</shape>

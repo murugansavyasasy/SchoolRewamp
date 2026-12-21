@@ -2,8 +2,8 @@
     <!-- Background (represents total students) -->
     <item android:id="@android:id/background">
         <shape>
-            <corners android:radius="8dp" />
-            <solid android:color="#B0B0B0" />
+            <corners android:radius="@dimen/eight" />
+            <solid android:color="@color/color_b0b0b0" />
         </shape>
     </item>
 
@@ -11,7 +11,7 @@
     <item android:id="@android:id/progress">
         <clip>
             <shape>
-                <corners android:radius="8dp" />
+                <corners android:radius="@dimen/eight" />
                 <solid android:color="@color/red" />
             </shape>
         </clip>

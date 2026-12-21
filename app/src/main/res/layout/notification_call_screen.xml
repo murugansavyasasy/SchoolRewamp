@@ -152,10 +152,10 @@
                     android:id="@+id/txtDecline"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="@dimen/six"
                     android:text="Decline"
                     android:textColor="@android:color/white"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -180,10 +180,10 @@
                     android:id="@+id/txtAccept"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="@dimen/six"
                     android:text="Accept"
                     android:textColor="@android:color/white"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
             </LinearLayout>
         </RelativeLayout>
 

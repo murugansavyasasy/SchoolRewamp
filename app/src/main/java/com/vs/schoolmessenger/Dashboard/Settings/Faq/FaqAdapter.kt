@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Settings.Faq
 
+import androidx.core.content.res.ResourcesCompat
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
@@ -65,6 +67,13 @@ class FaqAdapter(
             val isExpanded = position == expandedPosition
             answer.visibility = if (isExpanded) View.VISIBLE else View.GONE
             arrow.rotation = if (isExpanded) 180f else 0f
+            // Redesign: open row is tinted (activated), its question bold; no divider under the last row
+            itemView.isActivated = isExpanded
+            question.typeface = ResourcesCompat.getFont(
+                context, if (isExpanded) R.font.anek_latin_bold else R.font.anek_latin_semibold
+            )
+            itemView.findViewById<View>(R.id.viewFaqDivider).visibility =
+                if (position == itemList.size - 1) View.GONE else View.VISIBLE
 
             itemView.setOnClickListener {
                 expandedPosition = if (isExpanded) -1 else position

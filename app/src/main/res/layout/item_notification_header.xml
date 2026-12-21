@@ -1,25 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification group (thread head), redesign: module icon well and name; the thread line starts under the
+     icon. Ids unchanged (imgHeader gets the module's duotone icon in NotificationAdapter). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/mild4"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="@dimen/five">
+    android:orientation="vertical"
+    android:paddingTop="@dimen/fourteen">
 
-    <ImageView
-        android:id="@+id/imgHeader"
-        android:layout_width="@dimen/thirty"
-        android:layout_height="@dimen/thirty" />
-
-    <TextView
-        android:id="@+id/txtHeader"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:text="Homework"
-        android:textSize="@dimen/fifteen_sp" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
+        <ImageView
+            android:id="@+id/imgHeader"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:background="@drawable/sc_art_well"
+            android:backgroundTint="@color/sc_primary_soft"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/eleven" />
+
+        <TextView
+            android:id="@+id/txtHeader"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            android:text=""
+            android:textSize="@dimen/nineteen_sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="@dimen/two"
+        android:layout_height="@dimen/sixteen"
+        android:layout_marginStart="@dimen/twenty_three"
+        android:background="@color/sc_timeline" />
 </LinearLayout>
-
-

@@ -2,10 +2,10 @@
     <solid
         android:color="@color/grey_mild_color"
         android:shape="rectangle" />
-    <corners android:radius="20dp" />
+    <corners android:radius="@dimen/twenty" />
 
     <stroke
-        android:width="0.7dp"
+        android:width="@dimen/zero_point_seven"
         android:color="@color/grey_mild_color" />
 
 </shape>

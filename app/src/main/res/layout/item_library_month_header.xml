@@ -5,13 +5,13 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingTop="20dp"
-    android:paddingBottom="10dp">
+    android:paddingTop="@dimen/twenty"
+    android:paddingBottom="@dimen/ten">
 
     <TextView
         android:id="@+id/tvMonth"
         style="@style/LibCardLabel"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_weight="1"
         tools:text="JUNE 2026" />
 
@@ -21,6 +21,6 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/inter_regular"
         android:textColor="@color/lib_text_secondary"
-        android:textSize="13sp"
+        android:textSize="@dimen/thirteen_sp"
         tools:text="1 transaction" />
 </LinearLayout>

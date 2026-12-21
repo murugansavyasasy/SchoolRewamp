@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding Next / Let's Go: brand colour, 16dp corners, strong shade when pressed -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/color_33ffffff">
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <shape><corners android:radius="@dimen/sixteen" /><solid android:color="@color/sc_primary_strong" /></shape>
+            </item>
+            <item>
+                <shape><corners android:radius="@dimen/sixteen" /><solid android:color="@color/PrimaryColor" /></shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

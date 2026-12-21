@@ -2,5 +2,5 @@
 <!-- Step marker: fee amount -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
     <solid android:color="@color/white" />
-    <stroke android:width="3dp" android:color="@color/one_view_text" />
+    <stroke android:width="@dimen/three" android:color="@color/one_view_text" />
 </shape>

@@ -4,7 +4,7 @@
             android:shape="ring"
             android:thicknessRatio="6"
             android:useLevel="false">
-            <solid android:color="#E0E0E0" />
+            <solid android:color="@color/very_dark_gray3" />
         </shape>
     </item>
     <item android:id="@android:id/progress">

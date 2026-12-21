@@ -2,7 +2,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="2dp">
+    android:padding="@dimen/two">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -48,20 +48,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:horizontalSpacing="0dp"
+        android:horizontalSpacing="@dimen/zero"
         android:numColumns="7"
         android:stretchMode="columnWidth"
-        android:verticalSpacing="0dp" />
+        android:verticalSpacing="@dimen/zero" />
 
 
     <GridView
         android:id="@+id/gridCalendar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:horizontalSpacing="0dp"
+        android:horizontalSpacing="@dimen/zero"
         android:numColumns="7"
         android:stretchMode="columnWidth"
-        android:verticalSpacing="0dp" />
+        android:verticalSpacing="@dimen/zero" />
 
 
     <LinearLayout
@@ -69,7 +69,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/twele"
-        android:layout_marginEnd="8dp"
+        android:layout_marginEnd="@dimen/eight"
         android:gravity="end"
         android:orientation="horizontal">
 
@@ -78,7 +78,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/eight"
-            android:backgroundTint="#4285F4"
+            android:backgroundTint="@color/gnt_blue"
             android:paddingHorizontal="@dimen/twenty"
             android:paddingVertical="@dimen/eight"
             android:text="Cancel"
@@ -88,7 +88,7 @@
             android:id="@+id/btnSaveCalendar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#4285F4"
+            android:backgroundTint="@color/gnt_blue"
             android:paddingHorizontal="@dimen/twenty"
             android:paddingVertical="@dimen/eight"
             android:text="@string/done"

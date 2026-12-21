@@ -3,5 +3,5 @@
     <solid
         android:color="@color/navi_blue1"
         android:shape="rectangle" />
-    <corners android:radius="20dp" />
+    <corners android:radius="@dimen/twenty" />
 </shape>

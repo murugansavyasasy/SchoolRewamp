@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,7 +25,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:background="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -187,7 +187,7 @@
                 android:layout_height="match_parent"
                 android:layout_below="@+id/rytMeetingTitle"
                 android:layout_margin="@dimen/ten"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/eight"
                 android:layout_marginBottom="@dimen/ten"
                 android:background="@drawable/card_outline_border"
                 android:padding="@dimen/ten">
@@ -250,7 +250,7 @@
                     android:layout_marginTop="@dimen/ten"
                     android:layout_marginEnd="@dimen/ten"
                     android:layout_marginBottom="@dimen/ten"
-                    android:padding="5dp" />
+                    android:padding="@dimen/five" />
             </RelativeLayout>
 
             <RelativeLayout
@@ -566,28 +566,28 @@
 
                         <ImageView
                             android:id="@+id/imgCountDown"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="@dimen/twenty"
+                            android:layout_height="@dimen/twenty"
                             android:contentDescription="decrease"
-                            android:padding="4dp"
+                            android:padding="@dimen/four"
                             android:src="@drawable/negative" />
 
                         <TextView
                             android:id="@+id/lblSlotsCount"
                             style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="40dp"
+                            android:layout_width="@dimen/fourty"
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:text="1"
                             android:textColor="@color/black"
-                            android:textSize="16sp" />
+                            android:textSize="@dimen/sixteen_sp" />
 
                         <ImageView
                             android:id="@+id/imgCountUp"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="@dimen/thirty"
+                            android:layout_height="@dimen/thirty"
                             android:contentDescription="increase"
-                            android:padding="4dp"
+                            android:padding="@dimen/four"
                             android:src="@drawable/ic_plus_blue" />
                     </LinearLayout>
 

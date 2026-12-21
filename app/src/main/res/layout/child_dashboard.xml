@@ -8,17 +8,17 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/PrimaryColor"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.drawerlayout.widget.DrawerLayout
         android:id="@+id/drawerLayout"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/mild4"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -32,8 +32,8 @@
 
             <FrameLayout
                 android:id="@+id/fragment_container"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/zero"
                 app:layout_constraintBottom_toTopOf="@id/customBottomNav"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -41,7 +41,7 @@
 
             <View
                 android:id="@+id/divider"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/point_five"
                 android:background="@color/grey"
                 android:visibility="gone"
@@ -51,10 +51,12 @@
 
             <LinearLayout
                 android:id="@+id/customBottomNav"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
-                android:background="@color/light_blue_color"
+                android:background="@drawable/sc_divider_top"
                 android:orientation="horizontal"
+                android:paddingStart="@dimen/eight"
+                android:paddingEnd="@dimen/eight"
                 android:weightSum="4"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -62,118 +64,144 @@
 
                 <LinearLayout
                     android:id="@+id/nav_home"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="@dimen/eight">
+                    android:paddingTop="@dimen/twele"
+                    android:paddingBottom="@dimen/ten">
 
                     <ImageView
                         android:id="@+id/icon_home"
-                        android:layout_width="@dimen/sixty"
-                        android:layout_height="@dimen/thirty"
-                        android:paddingTop="@dimen/three"
-                        android:paddingBottom="@dimen/three"
-                        android:src="@drawable/ic_home" />
+                        android:layout_width="@dimen/twenty_four"
+                        android:layout_height="@dimen/twenty_four"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_house" />
 
                     <TextView
+                        style="@style/SC.Text.Semibold"
                         android:id="@+id/lblHome"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
                         android:text="@string/lblHome"
-                        android:textColor="@color/black"
+                        android:textColor="@color/sc_ink_secondary"
                         android:textSize="@dimen/twele_sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/nav_help"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="@dimen/eight">
+                    android:paddingTop="@dimen/twele"
+                    android:paddingBottom="@dimen/ten">
 
                     <ImageView
                         android:id="@+id/icon_help"
-                        android:layout_width="@dimen/sixty"
-                        android:layout_height="@dimen/thirty"
-                        android:padding="@dimen/seven"
-                        android:paddingTop="@dimen/three"
-                        android:paddingBottom="@dimen/three"
-                        android:src="@drawable/calendar_icon" />
+                        android:layout_width="@dimen/twenty_four"
+                        android:layout_height="@dimen/twenty_four"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_calendar_star" />
 
                     <TextView
+                        style="@style/SC.Text.Semibold"
                         android:id="@+id/lblHelp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
                         android:text="@string/HoliDay"
-                        android:textColor="@color/black"
+                        android:textColor="@color/sc_ink_secondary"
                         android:textSize="@dimen/twele_sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/nav_settings"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="@dimen/eight">
+                    android:paddingTop="@dimen/twele"
+                    android:paddingBottom="@dimen/ten">
 
                     <ImageView
                         android:id="@+id/icon_settings"
-                        android:layout_width="@dimen/sixty"
-                        android:layout_height="@dimen/thirty"
-                        android:paddingTop="@dimen/three"
-                        android:paddingBottom="@dimen/three"
-                        android:src="@drawable/gear" />
+                        android:layout_width="@dimen/twenty_four"
+                        android:layout_height="@dimen/twenty_four"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_gear" />
 
                     <TextView
+                        style="@style/SC.Text.Semibold"
                         android:id="@+id/lblSettings"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
                         android:text="@string/permission_settings"
-                        android:textColor="@color/black"
+                        android:textColor="@color/sc_ink_secondary"
                         android:textSize="@dimen/twele_sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/nav_profile"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="@dimen/eight">
+                    android:paddingTop="@dimen/twele"
+                    android:paddingBottom="@dimen/ten">
 
                     <ImageView
                         android:id="@+id/icon_profile"
-                        android:layout_width="@dimen/sixty"
-                        android:layout_height="@dimen/thirty"
-                        android:paddingTop="@dimen/three"
-                        android:paddingBottom="@dimen/three"
-                        android:src="@drawable/person_circle" />
+                        android:layout_width="@dimen/twenty_four"
+                        android:layout_height="@dimen/twenty_four"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_user_circle" />
 
                     <TextView
+                        style="@style/SC.Text.Semibold"
                         android:id="@+id/lblProfile"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/five"
                         android:text="@string/lblProfile"
-                        android:textColor="@color/black"
+                        android:textColor="@color/sc_ink_secondary"
                         android:textSize="@dimen/twele_sp" />
                 </LinearLayout>
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <!-- Drawer, redesign: rounded right edge, icon-well rows, soft fill on the current page -->
         <com.google.android.material.navigation.NavigationView
             android:id="@+id/navigationView"
-            android:layout_width="wrap_content"
+            android:layout_width="@dimen/three_twenty_six"
             android:layout_height="match_parent"
             android:layout_gravity="start"
-            android:background="@android:color/white"
+            android:background="@color/white"
+            app:dividerInsetEnd="@dimen/twele"
+            app:dividerInsetStart="@dimen/twele"
+            app:drawerLayoutCornerSize="@dimen/twenty_eight"
             app:headerLayout="@layout/nav_header"
-            app:menu="@menu/nav_drawer_menu" />
+            app:itemHorizontalPadding="@dimen/eleven"
+            app:itemIconPadding="@dimen/fourteen"
+            app:itemIconSize="@dimen/fourty"
+            app:itemIconTint="@null"
+            app:itemShapeAppearanceOverlay="@style/SC.Shape.DrawerItem"
+            app:itemShapeFillColor="@color/sc_drawer_item_fill"
+            app:itemShapeInsetBottom="@dimen/two"
+            app:itemShapeInsetEnd="@dimen/twele"
+            app:itemShapeInsetStart="@dimen/twele"
+            app:itemShapeInsetTop="@dimen/two"
+            app:itemTextAppearance="@style/SC.TextAppearance.DrawerItem"
+            app:itemTextColor="@color/sc_drawer_item_text"
+            app:itemVerticalPadding="@dimen/ten"
+            app:menu="@menu/nav_drawer_menu"
+            android:theme="@style/ThemeOverlay.SC.Drawer"
+            app:topInsetScrimEnabled="false" />
     </androidx.drawerlayout.widget.DrawerLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

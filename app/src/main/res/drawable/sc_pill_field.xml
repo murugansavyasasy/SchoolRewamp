@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign pill (number pill, Skip / Log out pills) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/twenty_four" />
+            <solid android:color="@color/sc_field" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_field_stroke" />
+        </shape>
+    </item>
+</ripple>

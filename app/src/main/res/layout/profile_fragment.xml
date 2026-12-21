@@ -1,152 +1,348 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Profile tab (ParentProfileRewampFragment / SchoolProfileRewampFragment), redesign: white page with the
+     "Profile" title, a card with the photo (imgProfile; camera button imgEdit while editing), the name,
+     a role / class chip and the school (filled in code from the saved login details), then the profile
+     fields from the API in grouped cards (recyclerview: profile_rewamp_* / school_profile_rewamp_*).
+     Parent side: "Request for edit" pill (btnEditProfile) and Update profile (btnupdateprofile).
+     Ids and view types used by the code are unchanged; rcyImages is still moved into a field at runtime. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingStart="@dimen/sc_tablet_inset"
+    android:paddingEnd="@dimen/sc_tablet_inset"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F2F3F7"
+    android:background="@color/white"
     android:orientation="vertical">
 
-    <RelativeLayout
-        android:id="@+id/scrollView"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
-        <LinearLayout
+        <RelativeLayout
+            android:id="@+id/scrollView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="70dp"
-                    android:background="@color/PrimaryColor" />
-
-                <FrameLayout
-                    android:layout_width="@dimen/hundred"
-                    android:layout_height="@dimen/hundred"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/one_sixty"
-                    android:translationY="-200dp">
-
-                    <com.google.android.material.imageview.ShapeableImageView
-                        android:id="@+id/imgProfile"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/default_profile"
-                        app:shapeAppearanceOverlay="@style/CircleImageShape" />
-
-                    <!-- Camera icon: only shown while editing -->
-                    <ImageView
-                        android:id="@+id/imgEdit"
-                        android:layout_width="@dimen/twenty_eight"
-                        android:layout_height="@dimen/twenty_eight"
-                        android:layout_gravity="bottom|end"
-                        android:background="@drawable/circle_white_bg"
-                        android:padding="@dimen/four"
-                        android:contentDescription="Change photo"
-                        android:src="@drawable/camerasvgformat"
-                        android:visibility="gone" />
-
-                    <!-- Superseded by btnEditProfile below; kept (hidden) so nothing else that
-                         references this id breaks. -->
-                    <ImageView
-                        android:id="@+id/imgEditFields"
-                        android:layout_width="@dimen/twenty_eight"
-                        android:layout_height="@dimen/twenty_eight"
-                        android:layout_gravity="top|end"
-                        android:background="@drawable/circle_white_bg"
-                        android:padding="@dimen/four"
-                        android:contentDescription="@string/edit_profile"
-                        android:src="@drawable/ic_edit_pencil"
-                        android:visibility="gone" />
-                </FrameLayout>
-
-                <TextView
-                    android:id="@+id/btnEditProfile"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="35dp"
-                    android:layout_marginEnd="@dimen/twenty"
-                    android:background="@drawable/bg_edit_profile_pill"
-                    android:gravity="center"
-                    android:visibility="gone"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="8dp"
-                    android:text="@string/request_for_edit"
-                    android:textColor="@color/PrimaryColor"
-                    android:textSize="13sp" />
-
-            </FrameLayout>
-
+            android:layout_height="wrap_content">
 
             <LinearLayout
-                android:id="@+id/lytNoDataFound"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
                 android:orientation="vertical"
-                android:visibility="gone">
+                android:paddingTop="@dimen/twele"
+                android:paddingBottom="@dimen/twenty_four">
 
-                <ImageView
-                    android:id="@+id/noDataImage"
-                    android:layout_width="@dimen/two_hundred"
-                    android:layout_height="@dimen/two_hundred"
-                    android:layout_marginTop="@dimen/twenty_five"
-                    android:src="@drawable/no_data_found" />
+                <!-- Profile ............. (Request for edit) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:layout_marginBottom="@dimen/sixteen"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/noDataFound"
-                    style="@style/CustomTextStylePoppinsBold"
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:accessibilityHeading="true"
+                        android:letterSpacing="-0.012"
+                        android:lineHeight="@dimen/thirty_two_sp"
+                        android:text="@string/lblProfile"
+                        android:textSize="@dimen/twenty_six_sp" />
+
+                    <TextView
+                        android:id="@+id/btnEditProfile"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fourty"
+                        android:background="@drawable/sc_tour_btn_back"
+                        android:gravity="center"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:text="@string/request_for_edit"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/fourteen_sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Staff / child ID card on a clip, over a dotted field (design v2). The data views keep
+                     their ids: imgProfile / imgEdit, lblProfileName, lblProfileRole and the school strip. -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/two_thirty_two"
+                    android:clipChildren="false"
+                    android:importantForAccessibility="no">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/sc_art_dots" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/sc_art_dots_fade_50" />
+
+                    <FrameLayout
+                        android:layout_width="@dimen/three_ninety"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_horizontal"
+                        android:clipChildren="false">
+
+                        <!-- Card behind (decor) -->
+                        <View
+                            android:layout_width="@dimen/two_thirty_six"
+                            android:layout_height="@dimen/one_fifty_two"
+                            android:layout_gravity="top|start"
+                            android:layout_marginStart="@dimen/eighty_four"
+                            android:layout_marginTop="@dimen/thirty_six"
+                            android:background="@drawable/sc_art_card_back"
+                            android:elevation="@dimen/three"
+                            android:rotation="5" />
+
+                        <!-- ID card -->
+                        <FrameLayout
+                            android:layout_width="@dimen/two_seventy_four"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:layout_marginStart="@dimen/fifty_eight"
+                            android:layout_marginTop="@dimen/fourty_six"
+                            android:clipChildren="false"
+                            android:elevation="@dimen/six"
+                            android:rotation="-3">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/sc_profile_id_card"
+                                android:orientation="vertical"
+                                android:padding="@dimen/one_point_five">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingStart="@dimen/fourteen"
+                                    android:paddingTop="@dimen/eighteen"
+                                    android:paddingEnd="@dimen/fourteen"
+                                    android:paddingBottom="@dimen/twele">
+
+                                    <FrameLayout
+                                        android:layout_width="@dimen/fifty_eight"
+                                        android:layout_height="@dimen/sixty_eight">
+
+                                        <com.google.android.material.imageview.ShapeableImageView
+                                            android:id="@+id/imgProfile"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:background="@color/sc_primary_soft"
+                                            android:contentDescription="@string/lblProfile"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/default_profile"
+                                            app:shapeAppearanceOverlay="@style/SC.Shape.Photo" />
+
+                                        <ImageView
+                                            android:id="@+id/imgEdit"
+                                            android:layout_width="@dimen/twenty_eight"
+                                            android:layout_height="@dimen/twenty_eight"
+                                            android:layout_gravity="bottom|end"
+                                            android:layout_marginEnd="@dimen/minus_six"
+                                            android:layout_marginBottom="@dimen/minus_six"
+                                            android:background="@drawable/circle_white_bg"
+                                            android:contentDescription="Change photo"
+                                            android:elevation="@dimen/two"
+                                            android:padding="@dimen/four"
+                                            android:src="@drawable/camerasvgformat"
+                                            android:visibility="gone" />
+
+                                        <ImageView
+                                            android:id="@+id/imgEditFields"
+                                            android:layout_width="@dimen/zero"
+                                            android:layout_height="@dimen/zero"
+                                            android:visibility="gone" />
+                                    </FrameLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/fourteen"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:id="@+id/lblProfileName"
+                                            style="@style/SC.Text.Bold"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:ellipsize="end"
+                                            android:lineHeight="@dimen/twenty_four_sp"
+                                            android:maxLines="1"
+                                            android:textSize="@dimen/eighteen_sp" />
+
+                                        <TextView
+                                            android:id="@+id/lblProfileRole"
+                                            style="@style/SC.Text.Semibold"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="@dimen/twenty_two"
+                                            android:layout_marginTop="@dimen/six"
+                                            android:background="@drawable/sc_role_chip"
+                                            android:gravity="center"
+                                            android:maxLines="1"
+                                            android:paddingStart="@dimen/eight"
+                                            android:paddingEnd="@dimen/eight"
+                                            android:textColor="@color/sc_primary_strong"
+                                            android:textSize="@dimen/twele_sp"
+                                            android:visibility="gone" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <!-- School -->
+                                <LinearLayout
+                                    android:id="@+id/lnrProfileSchool"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/fourty_four"
+                                    android:background="@drawable/sc_profile_id_footer"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingStart="@dimen/fourteen"
+                                    android:paddingEnd="@dimen/fourteen"
+                                    android:visibility="gone">
+
+                                    <com.google.android.material.imageview.ShapeableImageView
+                                        android:id="@+id/imgProfileSchool"
+                                        android:layout_width="@dimen/twenty_four"
+                                        android:layout_height="@dimen/twenty_four"
+                                        android:background="@drawable/sc_logo_ring"
+                                        android:importantForAccessibility="no"
+                                        android:padding="@dimen/one"
+                                        android:scaleType="fitCenter"
+                                        android:src="@drawable/school_sample"
+                                        app:shapeAppearanceOverlay="@style/SC.Shape.SchoolMini" />
+
+                                    <TextView
+                                        android:id="@+id/lblProfileSchool"
+                                        style="@style/SC.Text.Semibold"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/nine"
+                                        android:layout_weight="1"
+                                        android:ellipsize="end"
+                                        android:letterSpacing="0.0167"
+                                        android:maxLines="1"
+                                        android:textColor="@color/sc_ink_secondary"
+                                        android:textSize="@dimen/twele_sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Clip -->
+                            <View
+                                android:layout_width="@dimen/fourty_four"
+                                android:layout_height="@dimen/eighteen"
+                                android:layout_gravity="top|center_horizontal"
+                                android:layout_marginTop="@dimen/minus_nine"
+                                android:background="@drawable/sc_profile_clip"
+                                android:elevation="@dimen/one" />
+                        </FrameLayout>
+
+                        <!-- Badge and accent dots -->
+                        <FrameLayout
+                            android:layout_width="@dimen/fifty_two"
+                            android:layout_height="@dimen/fifty_two"
+                            android:layout_gravity="top|start"
+                            android:layout_marginStart="@dimen/three_hundred"
+                            android:layout_marginTop="@dimen/ten"
+                            android:background="@drawable/sc_art_badge"
+                            android:elevation="@dimen/six">
+
+                            <ImageView
+                                android:layout_width="@dimen/twenty_six"
+                                android:layout_height="@dimen/twenty_six"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_sc_id_badge_duo" />
+                        </FrameLayout>
+
+                        <View
+                            android:layout_width="@dimen/ten"
+                            android:layout_height="@dimen/ten"
+                            android:layout_gravity="top|start"
+                            android:layout_marginStart="@dimen/fourty"
+                            android:layout_marginTop="@dimen/one_ninety_six"
+                            android:alpha="0.35"
+                            android:background="@drawable/sc_loader_dot" />
+
+                        <View
+                            android:layout_width="@dimen/seven"
+                            android:layout_height="@dimen/seven"
+                            android:layout_gravity="top|start"
+                            android:layout_marginStart="@dimen/three_fourty"
+                            android:layout_marginTop="@dimen/two_hundred_six"
+                            android:background="@drawable/sc_art_oval"
+                            android:backgroundTint="@color/sc_art_amber" />
+                    </FrameLayout>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/lytNoDataFound"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:text="@string/no_data_found"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:layout_gravity="center_horizontal"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/noDataImage"
+                        android:layout_width="@dimen/one_sixty"
+                        android:layout_height="@dimen/one_sixty"
+                        android:layout_marginTop="@dimen/twenty_four"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/no_data_found" />
+
+                    <TextView
+                        android:id="@+id/noDataFound"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/twele"
+                        android:text="@string/no_data_found"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fifteen_sp" />
+                </LinearLayout>
+
+                <!-- Profile fields (sections from the API) -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eight"
+                    android:nestedScrollingEnabled="false"
+                    android:scrollbars="none" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcyImages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:orientation="vertical"
+                    android:visibility="visible" />
             </LinearLayout>
-
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="-110dp"
-                android:scrollbars="none" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rcyImages"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="visible" />
-
-        </LinearLayout>
-
-    </RelativeLayout>
-
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
 
     <TextView
         android:id="@+id/btnupdateprofile"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Button"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/twenty_five"
-        android:layout_marginEnd="@dimen/twenty_five"
-        android:layout_marginBottom="@dimen/twenty"
-        android:background="@drawable/background_radius_button"
-        android:gravity="center"
-        android:padding="@dimen/ten"
+        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginTop="@dimen/eight"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:layout_marginBottom="@dimen/sixteen"
         android:text="@string/UpdateProfile"
-        android:textColor="@color/white"
-        android:textSize="@dimen/fifteen_sp"
         android:visibility="gone" />
 </LinearLayout>

@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -41,7 +41,7 @@
         <TextView
             android:id="@+id/lblHeaderTitle"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/quiz"
@@ -160,7 +160,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcUpcoming"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:layout_below="@+id/rytSearch1"
         android:layout_marginTop="@dimen/fifteen"
         android:visibility="gone"
@@ -173,7 +173,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcCompleted"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:layout_marginTop="@dimen/fifteen"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"

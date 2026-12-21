@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White row / list card, 18dp corners, 1dp line -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item>
+        <shape><corners android:radius="@dimen/eighteen" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" /></shape>
+    </item>
+</ripple>

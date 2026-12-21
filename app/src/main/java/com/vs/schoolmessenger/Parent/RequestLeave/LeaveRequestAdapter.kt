@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.RequestLeave
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -135,7 +137,7 @@ class LeaveRequestAdapter(
                             R.drawable.bg_leave_approved,
                             R.color.light_yellow_1
                         )
-                        setTextColor(Color.parseColor("#996633"))
+                        setTextColor(AppColors.get(R.color.color_996633))
                         options.visibility = View.VISIBLE
                         relbuttons.visibility = View.GONE
                     }
@@ -151,7 +153,7 @@ class LeaveRequestAdapter(
                             R.drawable.bg_leave_approved,
                             R.color.light_green_1
                         )
-                        setTextColor(Color.parseColor("#2E7D32"))
+                        setTextColor(AppColors.get(R.color.dark_green_9))
 
                         options.visibility = View.GONE
                         relbuttons.visibility = View.GONE
@@ -168,7 +170,7 @@ class LeaveRequestAdapter(
                             R.drawable.bg_leave_approved,
                             R.color.light_red_1
                         )
-                        setTextColor(Color.parseColor("#D32F2F"))
+                        setTextColor(AppColors.get(R.color.color_d32f2f))
                         options.visibility = View.GONE
                         relbuttons.visibility = View.GONE
                     }

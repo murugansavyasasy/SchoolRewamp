@@ -21,10 +21,10 @@
 
     <SeekBar
         android:id="@+id/audioSeekBar"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="@dimen/thirty"
         android:layout_centerVertical="true"
-        android:layout_marginStart="0dp"
+        android:layout_marginStart="@dimen/zero"
         android:layout_marginEnd="@dimen/twele"
         android:layout_toStartOf="@id/lblCurrentDuration"
         android:layout_toEndOf="@id/lblTime" />

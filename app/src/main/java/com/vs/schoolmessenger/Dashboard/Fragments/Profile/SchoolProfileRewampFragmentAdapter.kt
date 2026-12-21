@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Fragments.Profile
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.app.DatePickerDialog
 import android.content.Context
 import android.graphics.Color
@@ -40,8 +42,6 @@ class SchoolProfileRewampFragmentAdapter(
     companion object {
         private const val VIEW_TYPE_HEADER = 0
         private const val VIEW_TYPE_FIELD = 1
-
-        private const val HINT_COLOR = "#9E9E9E"
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -221,7 +221,7 @@ class SchoolProfileRewampFragmentAdapter(
                     titlelabel.text = requiredLabel(field)
 
                     titlevalue.hint = field.title
-                    titlevalue.setHintTextColor(Color.parseColor(HINT_COLOR))
+                    titlevalue.setHintTextColor(AppColors.get(R.color.light_gray_6))
                     titlevalue.setTextColor(ContextCompat.getColor(itemView.context, R.color.black))
 
                     if (field.is_editable) {
@@ -325,7 +325,7 @@ class SchoolProfileRewampFragmentAdapter(
                     remarkslabel.text = requiredLabel(field)
 
                     remarksvalue.hint = field.title
-                    remarksvalue.setHintTextColor(Color.parseColor(HINT_COLOR))
+                    remarksvalue.setHintTextColor(AppColors.get(R.color.light_gray_6))
                     remarksvalue.setTextColor(
                         ContextCompat.getColor(itemView.context, R.color.black)
                     )
@@ -347,7 +347,7 @@ class SchoolProfileRewampFragmentAdapter(
 
                     if (field.value.isNullOrBlank()) {
                         datevalue.text = field.title.orEmpty()
-                        datevalue.setTextColor(Color.parseColor(HINT_COLOR))
+                        datevalue.setTextColor(AppColors.get(R.color.light_gray_6))
                     } else {
                         datevalue.text = field.value
                         datevalue.setTextColor(
@@ -434,7 +434,7 @@ class SchoolProfileRewampFragmentAdapter(
 
                     dropdownvalue.setAdapter(adapterDropdown)
                     dropdownvalue.hint = field.title
-                    dropdownvalue.setHintTextColor(Color.parseColor(HINT_COLOR))
+                    dropdownvalue.setHintTextColor(AppColors.get(R.color.light_gray_6))
                     dropdownvalue.setTextColor(
                         ContextCompat.getColor(itemView.context, R.color.black)
                     )

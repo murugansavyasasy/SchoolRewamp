@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign soft brand box (info banners, icon tiles, chips) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fourteen" />
+    <solid android:color="@color/sc_primary_soft" />
+</shape>

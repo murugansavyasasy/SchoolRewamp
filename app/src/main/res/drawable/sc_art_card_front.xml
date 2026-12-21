@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustrations: front card, white, 20dp radius, 1.5dp #BFD4F7 stroke -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/twenty" />
+    <solid android:color="@android:color/white" />
+    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_art_card_stroke" />
+</shape>

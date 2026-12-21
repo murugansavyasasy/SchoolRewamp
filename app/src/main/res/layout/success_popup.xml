@@ -1,75 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Result / validation popup (Constant.showTopAlertPopup, showValidationAlertPopup and others), redesign:
+     white card, title, message, OK. Ids and view types are unchanged; btnCancel stays hidden unless a
+     caller shows it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/fourty_five"
-    android:layout_marginTop="@dimen/ten"
-    android:layout_marginEnd="@dimen/fourty_five"
-    android:background="@drawable/rect_white_light_radious"
+    android:layout_marginStart="@dimen/sixteen"
+    android:layout_marginEnd="@dimen/sixteen"
+    android:background="@drawable/sc_dialog_card"
+    android:elevation="@dimen/eight"
     android:orientation="vertical"
-    android:paddingBottom="@dimen/ten">
+    android:padding="@dimen/twenty">
 
     <TextView
         android:id="@+id/alertTitle"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/fifteen"
         android:gravity="center"
+                android:textAlignment="center"
         android:text="@string/isSuccess"
-        android:textColor="@color/black"
-        android:textSize="@dimen/sixteen_sp" />
+        android:textSize="@dimen/twenty_one_sp" />
 
     <TextView
         android:id="@+id/alertMessage"
-        style="@style/CustomTextStylePoppinsRegular"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginStart="@dimen/fifteen_sp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="@dimen/fifteen"
-        android:gravity="center"
-        android:text=""
-        android:textColor="@color/light_gray_4"
-        android:textSize="@dimen/thirteen_sp" />
-
-    <View
+        style="@style/SC.Text"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/point_five"
-        android:layout_marginTop="@dimen/twenty"
-        android:background="@color/mild_grey2" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ten"
+        android:gravity="center"
+                android:textAlignment="center"
+        android:lineSpacingExtra="@dimen/three"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fifteen_sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twenty"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btnCancel"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/fifty_two"
+            android:layout_marginEnd="@dimen/ten"
             android:layout_weight="1"
+            android:background="@drawable/sc_btn_secondary"
             android:gravity="center"
-            android:padding="@dimen/ten"
+            android:textAlignment="center"
             android:text="@string/Cancel"
-            android:textColor="@color/navi_blue2"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/sixteen_sp"
             android:visibility="gone" />
-
 
         <TextView
             android:id="@+id/btnOk"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/fifty_two"
             android:layout_weight="1"
+            android:background="@drawable/sc_msg_cta"
             android:gravity="center"
-            android:padding="@dimen/ten"
+            android:textAlignment="center"
             android:text="@string/permission_ok"
-            android:textColor="@color/navi_blue2"
-            android:textSize="@dimen/fourteen_sp" />
-
+            android:textColor="@color/white"
+            android:textSize="@dimen/sixteen_sp" />
     </LinearLayout>
-
-
 </LinearLayout>

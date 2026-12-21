@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Highlight behind today's newest notification -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/eighteen" />
+    <solid android:color="@color/sc_timeline_card" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_timeline_card_stroke" />
+</shape>

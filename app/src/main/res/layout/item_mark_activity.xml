@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="12dp"
+    android:padding="@dimen/twele"
     android:background="@android:color/white">
 
     <LinearLayout
@@ -16,58 +16,58 @@
 
         <TextView
             android:id="@+id/tvSerialNo"
-            android:layout_width="20dp"
+            android:layout_width="@dimen/twenty"
             android:layout_height="wrap_content"
             android:text="1"
-            android:textColor="#888888"
-            android:textSize="14sp" />
+            android:textColor="@color/light_gray_2"
+            android:textSize="@dimen/fourteen_sp" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginStart="8dp">
+            android:layout_marginStart="@dimen/eight">
 
             <TextView
                 android:id="@+id/tvActivityName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textColor="#1A1A2E"
-                android:textSize="15sp"
+                android:textColor="@color/color_1a1a2e"
+                android:textSize="@dimen/fifteen_sp"
                 android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/four"
                 android:gravity="center_vertical">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_session_forenoon_small"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="2dp"
+                    android:paddingHorizontal="@dimen/eight"
+                    android:paddingVertical="@dimen/two"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
+                        android:layout_width="@dimen/twele"
+                        android:layout_height="@dimen/twele"
                         android:src="@drawable/ic_clock"
-                        app:tint="#1976D2" />
+                        app:tint="@color/notification_accent" />
 
                     <TextView
                         android:id="@+id/tvSession"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
-                        android:textColor="#1976D2"
-                        android:textSize="11sp"
-                        android:layout_marginStart="4dp" />
+                        android:textColor="@color/notification_accent"
+                        android:textSize="@dimen/eleven_sp"
+                        android:layout_marginStart="@dimen/four" />
                 </LinearLayout>
 
                 <TextView
@@ -75,9 +75,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text=""
-                    android:textColor="#888888"
-                    android:textSize="12sp"
-                    android:layout_marginStart="8dp" />
+                    android:textColor="@color/light_gray_2"
+                    android:textSize="@dimen/twele_sp"
+                    android:layout_marginStart="@dimen/eight" />
             </LinearLayout>
 
             <TextView
@@ -85,23 +85,23 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textColor="#888888"
-                android:textSize="12sp"
-                android:layout_marginTop="4dp"
+                android:textColor="@color/light_gray_2"
+                android:textSize="@dimen/twele_sp"
+                android:layout_marginTop="@dimen/four"
                 android:drawableStart="@drawable/ic_book_small"
-                android:drawableTint="#888888"
-                android:drawablePadding="4dp" />
+                android:drawableTint="@color/light_gray_2"
+                android:drawablePadding="@dimen/four" />
 
             <TextView
                 android:id="@+id/tvminmarkdetails"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textColor="#888888"
-                android:textSize="12sp"
-                android:layout_marginTop="4dp"
-                android:drawableTint="#888888"
-                android:drawablePadding="4dp" />
+                android:textColor="@color/light_gray_2"
+                android:textSize="@dimen/twele_sp"
+                android:layout_marginTop="@dimen/four"
+                android:drawableTint="@color/light_gray_2"
+                android:drawablePadding="@dimen/four" />
         </LinearLayout>
 
         <LinearLayout
@@ -115,16 +115,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textColor="#1A1A2E"
-                android:textSize="20sp"
+                android:textColor="@color/color_1a1a2e"
+                android:textSize="@dimen/twenty_sp"
                 android:layout_marginEnd="@dimen/thirteen"
                 android:textStyle="bold" />
 
             <View
                 android:id="@+id/viewMarkUnderline"
-                android:layout_width="40dp"
+                android:layout_width="@dimen/fourty"
                 android:background="@color/primary"
-                android:layout_height="2dp" />
+                android:layout_height="@dimen/two" />
 
             <TextView
                 android:id="@+id/tvMaxMark"
@@ -132,22 +132,22 @@
                 android:layout_height="wrap_content"
                 android:text=""
                 android:layout_marginEnd="@dimen/fifteen"
-                android:textColor="#888888"
-                android:textSize="13sp" />
+                android:textColor="@color/light_gray_2"
+                android:textSize="@dimen/thirteen_sp" />
 
             <ImageView
                 android:id="@+id/imgStatusIcon"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
                 android:layout_marginEnd="@dimen/ten"
                 android:src="@drawable/ic_check_circle"
-                android:layout_marginTop="4dp" />
+                android:layout_marginTop="@dimen/four" />
         </LinearLayout>
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#F0F0F0"
-        android:layout_marginTop="12dp" />
+        android:layout_height="@dimen/one"
+        android:background="@color/color_f0f0f0"
+        android:layout_marginTop="@dimen/twele" />
 </LinearLayout>

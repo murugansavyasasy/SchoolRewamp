@@ -39,12 +39,12 @@ class VoiceHistoryAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return if (viewType == TYPE_SHIMMER) {
             ShimmerViewHolder(
-                ShimmerUtil.wrapWithShimmer(parent, R.layout.history_from_voice_message)
+                ShimmerUtil.wrapWithShimmer(parent, R.layout.item_msg_voice_history)
             )
         } else {
             DataViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.history_from_voice_message, parent, false),
+                    .inflate(R.layout.item_msg_voice_history, parent, false),
                 context
             )
         }
@@ -280,7 +280,7 @@ class VoiceHistoryAdapter(
             imgVoicePlay.setImageDrawable(
                 ContextCompat.getDrawable(
                     context,
-                    if (playing) R.drawable.pause_icon else R.drawable.video_play
+                    if (playing) R.drawable.ic_sc_pause_fill else R.drawable.ic_sc_play_fill
                 )
             )
         }

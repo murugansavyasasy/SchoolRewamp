@@ -9,8 +9,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -180,7 +180,7 @@
             <TextView
                 android:id="@+id/lblClickComplete"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/thirty"
                 android:layout_marginEnd="@dimen/ten"
@@ -243,7 +243,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/eight"
                     android:text="@string/your_attachment_s"
-                    android:textSize="18sp" />
+                    android:textSize="@dimen/eighteen_sp" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -443,7 +443,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ten"
                 android:layout_marginEnd="@dimen/ten"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="@dimen/ten"
                 android:text=""
                 android:textColor="@color/grey"
                 android:textSize="@dimen/thirteen_sp"

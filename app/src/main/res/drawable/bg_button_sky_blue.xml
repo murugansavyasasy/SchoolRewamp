@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OK button of the error dialog: its original sky blue, pill shaped like the other dialog
+     buttons -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/sky_blue0" />
+    <corners android:radius="@dimen/twenty_six" />
+</shape>

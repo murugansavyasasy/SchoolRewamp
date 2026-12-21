@@ -160,7 +160,7 @@ class ProfileRewampFragmentAdapter(
 
         private fun applyEditableStyle(view: View) {
             view.setBackgroundResource(
-                if (isEditMode) R.drawable.field_background else R.drawable.field_underline_bg
+                if (isEditMode) R.drawable.sc_profile_field_edit else R.drawable.field_underline_bg
             )
         }
 

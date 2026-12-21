@@ -1,5 +1,8 @@
 package com.vs.schoolmessenger.School.StudentDetails.Charts
 
+import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -17,7 +20,7 @@ class LineYAxisView @JvmOverloads constructor(
     private val maxValue = 100
 
     private val axisPaint = Paint().apply {
-        color = Color.parseColor("#E0E0E0")
+        color = AppColors.get(R.color.very_dark_gray3)
         strokeWidth = 3f
         isAntiAlias = true
     }

@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Error popup (Constant.errorAlert), redesign: white card, title, scrollable message, OK.
+     Ids and view types are unchanged. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/rect_white"
+    android:layout_margin="@dimen/sixteen"
+    android:background="@drawable/sc_dialog_card"
     android:orientation="vertical"
     android:padding="@dimen/twenty">
 
-    <!-- 🔽 SCROLLABLE CONTENT (USES REMAINING SPACE) -->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:overScrollMode="ifContentScrolls">
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -22,47 +21,37 @@
 
             <TextView
                 android:id="@+id/alertTitle"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:textSize="@dimen/twenty_one_sp" />
+
+            <TextView
+                android:id="@+id/alertMessage"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ten"
                 android:gravity="center"
-                android:textColor="@color/black"
-                android:textSize="@dimen/sixteen_sp" />
-
-            <TextView
-                android:id="@+id/alertMessage"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/twenty"
-                android:textColor="@color/light_gray_4"
-                android:textSize="@dimen/fourteen_sp" />
-
+                android:textAlignment="center"
+                android:lineSpacingExtra="@dimen/three"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fifteen_sp" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- 🔒 FIXED BUTTON (ALWAYS VISIBLE) -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
+    <TextView
+        android:id="@+id/btnOk"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/fifty_two"
         android:layout_marginTop="@dimen/twenty"
-        android:layout_marginBottom="@dimen/ten"
-        app:cardBackgroundColor="@color/sky_blue0"
-        app:cardCornerRadius="@dimen/eight"
-        app:cardElevation="@dimen/four">
-
-        <TextView
-            android:id="@+id/btnOk"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingHorizontal="@dimen/twenty"
-            android:paddingVertical="@dimen/five"
-            android:text="@string/permission_ok"
-            android:textColor="@color/white"
-            android:textSize="@dimen/fourteen_sp" />
-    </androidx.cardview.widget.CardView>
-
+        android:background="@drawable/sc_msg_cta"
+        android:gravity="center"
+            android:textAlignment="center"
+        android:text="@string/permission_ok"
+        android:textColor="@color/white"
+        android:textSize="@dimen/sixteen_sp" />
 </LinearLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the schedule date strip (CommunicationSchool.setupDateStrip) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/sixty_four"
+    android:layout_weight="1"
+    android:background="@drawable/sc_msg_date_cell"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/lblDateCellDay"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:duplicateParentState="true"
+        android:maxLines="1"
+        android:textColor="@color/sc_msg_date_label"
+        android:textSize="@dimen/twele_sp" />
+
+    <TextView
+        android:id="@+id/lblDateCellNumber"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:duplicateParentState="true"
+        android:fontFeatureSettings="tnum"
+        android:textColor="@color/sc_msg_chip_content"
+        android:textSize="@dimen/nineteen_sp" />
+</LinearLayout>

@@ -10,7 +10,7 @@
         android:id="@+id/bottom_linearlayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="0dp"
+        android:layout_marginStart="@dimen/zero"
         android:layout_marginEnd="@dimen/ten"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -20,7 +20,7 @@
 
         <TextView
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="start"

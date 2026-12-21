@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Upcoming event card: the original status colour, with larger corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/purple_color_lite" />
+    <corners android:radius="@dimen/sixteen" />
+</shape>

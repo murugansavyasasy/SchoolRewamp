@@ -1,125 +1,207 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications (Settings row and dashboard bell), redesign: light header, Clear all, grouped list in a card,
+     and an illustrated empty state. Ids and view types are unchanged (rytSearch / imgSearch keep the types
+     they share with school_side_tool_bar). -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gray_white">
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/PrimaryColor"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <LinearLayout
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
 
         <include
             android:id="@+id/toolbarLayout"
-            layout="@layout/school_side_tool_bar" />
+            layout="@layout/school_side_tool_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
+        <!-- Search (hidden, as before) -->
         <RelativeLayout
             android:id="@+id/rytSearch"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/thirty_five"
-            android:layout_below="@+id/toolbarLayout"
-            android:layout_margin="@dimen/ten"
-            android:background="@drawable/rect_grey"
+            android:layout_height="@dimen/fourty_eight"
+            android:layout_marginStart="@dimen/sc_page_gutter"
+            android:layout_marginEnd="@dimen/sc_page_gutter"
+            android:background="@drawable/sc_msg_textarea"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingEnd="@dimen/fourteen"
             android:visibility="gone">
 
             <ImageView
                 android:id="@+id/imgSearch"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/ten"
-                android:src="@drawable/ic_search" />
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_search"
+                app:tint="@color/sc_ink_secondary" />
 
             <EditText
                 android:id="@+id/txtSearchMenu"
+                style="@style/SC.Text.Medium"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_toEndOf="@+id/imgSearch"
-                android:background="@android:color/transparent"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_toEndOf="@id/imgSearch"
+                android:background="@null"
                 android:hint="@string/lblSearch"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp" />
-
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColorHint="@color/sc_ink_muted"
+                android:textSize="@dimen/fifteen_sp" />
         </RelativeLayout>
 
-
-        <TextView
-            android:id="@+id/btn_clearall"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/toolbarLayout"
-            android:layout_alignParentEnd="true"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/bg_calendar_card"
-            android:padding="10dp"
-            android:text="@string/clear_all"
-            android:textColor="@color/PrimaryColor"
-            android:textSize="12sp" />
-
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rcyNotification"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/btn_clearall"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_marginTop="@dimen/fifteen"
-            android:layout_marginEnd="@dimen/fifteen"
-            android:layout_marginBottom="@dimen/twenty"
-            android:background="@drawable/bg_notification_rounded_container"
-            android:clipToPadding="false"
-            android:divider="@null"
-            android:dividerHeight="0dp"
-            android:scrollbars="none" />
+            android:layout_height="@dimen/zero"
+            android:layout_weight="1">
 
-        <LinearLayout
-            android:id="@+id/lytList"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@+id/toolbarLayout"
-            android:gravity="center"
-
-            android:orientation="vertical"
-            android:paddingStart="@dimen/fifteen"
-            android:paddingEnd="@dimen/fifteen"
-            android:visibility="gone">
-
-            <ImageView
-                android:id="@+id/nomessage"
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:layout_gravity="center"
-                android:layout_marginTop="@dimen/twenty"
-                android:src="@drawable/no_notification_message"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp" />
-
-            <TextView
-                android:id="@+id/txtNoData"
-                style="@style/CustomTextStylePoppinsBold"
+            <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/twenty"
-                android:gravity="center"
-                android:text="@string/no_list_found"
-                android:textSize="@dimen/fifteen_sp" />
-        </LinearLayout>
+                android:layout_height="match_parent"
+                android:fillViewport="true">
 
-    </RelativeLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    android:paddingBottom="@dimen/twenty">
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rcyNotification"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <!-- Empty -->
+            <LinearLayout
+                android:id="@+id/lytList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:paddingBottom="@dimen/sixty"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/three_hundred"
+                    android:clipChildren="false"
+                    android:importantForAccessibility="no">
+
+                    <ImageView
+                        android:layout_width="@dimen/three_ninety"
+                        android:layout_height="@dimen/three_ninety"
+                        android:layout_gravity="center"
+                        android:src="@drawable/sc_empty_rings" />
+
+                    <FrameLayout
+                        android:layout_width="@dimen/two_sixty"
+                        android:layout_height="@dimen/two_sixty"
+                        android:layout_gravity="center"
+                        android:clipChildren="false">
+
+                        <ImageView
+                            android:layout_width="@dimen/ninety_six"
+                            android:layout_height="@dimen/ninety_six"
+                            android:layout_gravity="center"
+                            android:background="@drawable/sc_art_badge"
+                            android:elevation="@dimen/six"
+                            android:padding="@dimen/twenty_six"
+                            android:src="@drawable/ic_sc_bell_slash_duo" />
+
+                        <ImageView
+                            android:layout_width="@dimen/fourty_eight"
+                            android:layout_height="@dimen/fourty_eight"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="@dimen/thirty_four"
+                            android:layout_marginEnd="@dimen/eight"
+                            android:background="@drawable/sc_node_soft"
+                            android:elevation="@dimen/four"
+                            android:padding="@dimen/fourteen"
+                            android:src="@drawable/ic_sc_text_aa_bold"
+                            app:tint="@color/sc_primary_strong" />
+
+                        <ImageView
+                            android:layout_width="@dimen/fourty_four"
+                            android:layout_height="@dimen/fourty_four"
+                            android:layout_gravity="bottom|start"
+                            android:layout_marginStart="@dimen/minus_twenty"
+                            android:layout_marginBottom="@dimen/thirty_two"
+                            android:background="@drawable/sc_node_amber"
+                            android:elevation="@dimen/four"
+                            android:padding="@dimen/thirteen"
+                            android:src="@drawable/ic_sc_microphone_bold"
+                            app:tint="@color/sc_emergency_icon" />
+                    </FrameLayout>
+                </FrameLayout>
+
+                <ImageView
+                    android:id="@+id/nomessage"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="@dimen/zero"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txtNoData"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:gravity="center"
+                    android:text="@string/sc_no_notifications"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/twenty_sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Clear all, top-right of the header (asks first) -->
+    <TextView
+        android:id="@+id/btn_clearall"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/fourty_four"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginEnd="@dimen/twele"
+        android:background="@drawable/sc_pill_soft"
+        android:drawablePadding="@dimen/six"
+        android:elevation="@dimen/four"
+        android:gravity="center"
+        android:paddingStart="@dimen/twele"
+        android:paddingEnd="@dimen/fifteen"
+        android:text="@string/clear_all"
+        android:textColor="@color/sc_primary_strong"
+        android:textSize="@dimen/fourteen_point_five_sp"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_sc_broom_bold"
+        app:drawableTint="@color/sc_primary_strong"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 </androidx.constraintlayout.widget.ConstraintLayout>

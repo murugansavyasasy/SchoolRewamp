@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3dp page-loading bar: pale track, brand stripe -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background"><shape><solid android:color="@color/sc_disabled_bg" /></shape></item>
+    <item android:id="@android:id/progress"><clip><shape><solid android:color="@color/sc_primary_strong" /></shape></clip></item>
+</layer-list>

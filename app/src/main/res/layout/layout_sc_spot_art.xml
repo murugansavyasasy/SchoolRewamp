@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable redesign illustration: dotted field, a card behind (+5°), a front card (-3°) with an icon well,
+     a title (or placeholder bar) and two lines, a round badge and two accent dots. Configure with SpotArt.bind.
+     Used by Report bug, Notifications, Exciting Features, Contact us and the web page error state. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/one_eighty"
+    android:clipChildren="false"
+    android:importantForAccessibility="no">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/sc_art_dots" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/sc_art_dots_fade_50" />
+
+    <FrameLayout
+        android:layout_width="@dimen/three_ninety"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
+        android:clipChildren="false">
+
+        <!-- Card behind -->
+        <LinearLayout
+            android:layout_width="@dimen/two_thirty"
+            android:layout_height="@dimen/one_eighteen"
+            android:layout_marginStart="@dimen/eighty_four"
+            android:layout_marginTop="@dimen/twenty_two"
+            android:background="@drawable/sc_art_card_back"
+            android:elevation="@dimen/three"
+            android:orientation="vertical"
+            android:padding="@dimen/sixteen"
+            android:rotation="5">
+
+            <View
+                android:layout_width="@dimen/sixty_four"
+                android:layout_height="@dimen/ten"
+                android:layout_marginStart="@dimen/fourty_four"
+                android:layout_marginTop="@dimen/six"
+                android:background="@drawable/sc_art_bar_light" />
+
+            <View
+                android:layout_width="@dimen/one_sixty"
+                android:layout_height="@dimen/ten"
+                android:layout_marginTop="@dimen/thirty_two"
+                android:background="@drawable/sc_art_bar_light" />
+        </LinearLayout>
+
+        <!-- Front card -->
+        <LinearLayout
+            android:id="@+id/lnrSpotFront"
+            android:layout_width="@dimen/two_fifty_eight"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/sixty_six"
+            android:layout_marginTop="@dimen/thirty"
+            android:background="@drawable/sc_profile_id_card"
+            android:elevation="@dimen/six"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingTop="@dimen/fourteen"
+            android:paddingEnd="@dimen/sixteen"
+            android:paddingBottom="@dimen/sixteen"
+            android:rotation="-3">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgSpotIcon"
+                    android:layout_width="@dimen/thirty_six"
+                    android:layout_height="@dimen/thirty_six"
+                    android:background="@drawable/sc_art_well"
+                    android:backgroundTint="@color/sc_primary_soft"
+                    android:padding="@dimen/seven" />
+
+                <View
+                    android:id="@+id/viewSpotTitleBar"
+                    android:layout_width="@dimen/one_hundred_four"
+                    android:layout_height="@dimen/nine"
+                    android:layout_marginStart="@dimen/ten"
+                    android:background="@drawable/sc_art_bar" />
+
+                <TextView
+                    android:id="@+id/lblSpotTitle"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:textSize="@dimen/fourteen_sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="@dimen/one_ninety"
+                android:layout_height="@dimen/nine"
+                android:layout_marginTop="@dimen/fourteen"
+                android:background="@drawable/sc_art_bar_light" />
+
+            <View
+                android:layout_width="@dimen/one_fourty"
+                android:layout_height="@dimen/nine"
+                android:layout_marginTop="@dimen/eight"
+                android:background="@drawable/sc_art_bar_light" />
+        </LinearLayout>
+
+        <!-- Round badge -->
+        <FrameLayout
+            android:layout_width="@dimen/fifty_two"
+            android:layout_height="@dimen/fifty_two"
+            android:layout_marginStart="@dimen/two_ninety_eight"
+            android:layout_marginTop="@dimen/four"
+            android:background="@drawable/sc_art_badge"
+            android:elevation="@dimen/six">
+
+            <ImageView
+                android:id="@+id/imgSpotBadge"
+                android:layout_width="@dimen/twenty_six"
+                android:layout_height="@dimen/twenty_six"
+                android:layout_gravity="center" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="@dimen/ten"
+            android:layout_height="@dimen/ten"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/fourty"
+            android:layout_marginBottom="@dimen/twenty"
+            android:alpha="0.35"
+            android:background="@drawable/sc_loader_dot" />
+
+        <View
+            android:layout_width="@dimen/seven"
+            android:layout_height="@dimen/seven"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/three_thirty_eight"
+            android:layout_marginBottom="@dimen/twele"
+            android:background="@drawable/sc_art_oval"
+            android:backgroundTint="@color/sc_whats_new_icon_bg" />
+    </FrameLayout>
+</FrameLayout>

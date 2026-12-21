@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.StaffLeaveRequest.Adapter
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -135,7 +137,7 @@ class StaffLeaveRequestHistoryAdapter(
                     R.drawable.bg_leave_approved,
                     R.color.light_red_1
                 )
-                lblLeaveStatus.setTextColor(Color.parseColor("#D32F2F"))
+                lblLeaveStatus.setTextColor(AppColors.get(R.color.color_d32f2f))
                 lblLeaveStatus.visibility= View.VISIBLE
                 options.visibility = View.GONE
                 relbuttons.visibility = View.GONE
@@ -149,7 +151,7 @@ class StaffLeaveRequestHistoryAdapter(
                     R.drawable.bg_leave_approved,
                     R.color.light_green_1
                 )
-                lblLeaveStatus.setTextColor(Color.parseColor("#2E7D32"))
+                lblLeaveStatus.setTextColor(AppColors.get(R.color.dark_green_9))
 
                 lblLeaveStatus.visibility= View.VISIBLE
                 lblLeaveStatus.text=context.getString(R.string.approved)

@@ -29,8 +29,8 @@
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintEnd_toStartOf="@+id/lblFeeName"
             app:layout_constraintBottom_toBottomOf="@+id/flowFeeDetails"
-            android:layout_width="0dp"
-            android:layout_height="0dp">
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero">
         </ImageView>
 
         <TextView
@@ -42,7 +42,7 @@
             app:layout_constraintBottom_toTopOf="@+id/flowFeeDetails"
             android:id="@+id/lblFeeName"
             android:text="Fee Name"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content">
 
         </TextView>
@@ -73,7 +73,7 @@
 
 
         <androidx.constraintlayout.helper.widget.Flow
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_marginTop="@dimen/ten"
             app:layout_constraintEnd_toEndOf="@+id/lblFeeName"
             app:layout_constraintTop_toBottomOf="@+id/lblFeeName"
@@ -82,9 +82,9 @@
             android:id="@+id/flowFeeDetails"
             app:flow_wrapMode="chain"
             app:flow_horizontalBias="0"
-            app:flow_horizontalGap="10dp"
+            app:flow_horizontalGap="@dimen/ten"
             app:flow_horizontalStyle="packed"
-            app:flow_verticalGap="3dp"
+            app:flow_verticalGap="@dimen/three"
             app:constraint_referenced_ids="lblTotal,lblPending,lblDiscount"
             android:layout_height="wrap_content">
         </androidx.constraintlayout.helper.widget.Flow>
@@ -97,7 +97,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/flowFeeDetails"
             app:layout_constraintStart_toEndOf="@+id/lblFeeName"
             android:id="@+id/lnrStatus"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:gravity="center"
             android:orientation="vertical"
             android:layout_height="wrap_content">
@@ -139,7 +139,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/flowFeeDetails"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content">
 
         </androidx.recyclerview.widget.RecyclerView>

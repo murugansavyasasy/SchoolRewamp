@@ -3,9 +3,9 @@
 
     <item>
         <shape>
-            <solid android:color="#F2F2F2" />
-            <stroke android:width="1dp" android:color="#CCC7C7" />
-            <corners android:radius="4dp" />
+            <solid android:color="@color/light_gray2" />
+            <stroke android:width="@dimen/one" android:color="@color/color_ccc7c7" />
+            <corners android:radius="@dimen/four" />
         </shape>
     </item>
 

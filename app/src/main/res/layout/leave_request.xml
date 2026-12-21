@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -140,7 +140,7 @@
                     android:layout_centerInParent="true"
                     android:layout_gravity="center"
                     android:text="@string/no_list_found"
-                    android:textSize="18sp" />
+                    android:textSize="@dimen/eighteen_sp" />
 
 
             </LinearLayout>
@@ -185,7 +185,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_below="@+id/lblHeaderTitle"
-                        android:layout_marginTop="20dp"
+                        android:layout_marginTop="@dimen/twenty"
                         android:gravity="center"
                         android:orientation="horizontal"
                         android:weightSum="3">
@@ -250,7 +250,7 @@
                                             style="@style/CustomTextStylePoppinsBold"
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="3dp"
+                                            android:layout_marginTop="@dimen/three"
                                             android:text="Fri, Jun 2025"
                                             android:textColor="@color/grey"
                                             android:textSize="@dimen/twele_sp" />
@@ -332,7 +332,7 @@
                                             android:layout_marginTop="@dimen/three"
                                             android:text="Fri, Jun 2025"
                                             android:textColor="@color/grey"
-                                            android:textSize="12sp" />
+                                            android:textSize="@dimen/twele_sp" />
 
 
                                     </LinearLayout>

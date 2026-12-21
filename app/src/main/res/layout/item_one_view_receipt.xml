@@ -10,8 +10,8 @@
     <View
         android:id="@+id/viewDivider"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginEnd="8dp"
+        android:layout_height="@dimen/one"
+        android:layout_marginEnd="@dimen/eight"
         android:background="@color/one_view_divider"
         android:visibility="gone" />
 
@@ -19,22 +19,22 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:minHeight="68dp"
+        android:minHeight="@dimen/sixty_eight"
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_one_view_icon_tile_grey"
             android:importantForAccessibility="no"
-            android:padding="9dp"
+            android:padding="@dimen/nine"
             android:src="@drawable/ic_one_view_receipt"
             app:tint="@color/one_view_text_secondary" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/twele"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -44,7 +44,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="monospace"
                 android:textColor="@color/one_view_text"
-                android:textSize="14sp"
+                android:textSize="@dimen/fourteen_sp"
                 android:textStyle="bold"
                 tools:text="INV-003" />
 
@@ -53,9 +53,9 @@
                 style="@style/CustomTextStylePoppinsRegular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="12sp"
+                android:textSize="@dimen/twele_sp"
                 tools:text="20 Jul 2026" />
         </LinearLayout>
 
@@ -64,18 +64,18 @@
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/twele"
             android:textColor="@color/one_view_text"
-            android:textSize="15sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="₹500.00" />
 
         <ImageView
             android:id="@+id/imgViewReceipt"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/one_view_fee_view_receipt"
-            android:padding="12dp"
+            android:padding="@dimen/twele"
             android:src="@drawable/ic_one_view_eye"
             app:tint="@color/one_view_blue_dark" />
 
@@ -85,11 +85,11 @@
             style="@style/CustomTextStylePoppinsRegular"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:paddingEnd="8dp"
+            android:layout_marginStart="@dimen/twele"
+            android:paddingEnd="@dimen/eight"
             android:text="@string/one_view_cert_no_file"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="12sp"
+            android:textSize="@dimen/twele_sp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

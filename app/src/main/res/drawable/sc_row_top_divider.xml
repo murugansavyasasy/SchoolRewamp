@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings row that carries its own hairline on top (inset like the other row dividers) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="@dimen/one" android:gravity="top|fill_horizontal" android:left="@dimen/sixty_eight" android:right="@dimen/fourteen">
+        <shape><solid android:color="@color/color_e9eff7" /></shape>
+    </item>
+</layer-list>

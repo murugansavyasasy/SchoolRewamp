@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard section heading (DashboardMenuAdapter) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lblSectionTitle"
+    style="@style/SC.Text.Title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityHeading="true"
+    android:paddingStart="@dimen/five"
+    android:paddingTop="@dimen/twenty_four"
+    android:paddingEnd="@dimen/five"
+    android:paddingBottom="@dimen/twele" />

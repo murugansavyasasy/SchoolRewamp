@@ -48,7 +48,7 @@
                 <LinearLayout
                     android:layout_marginEnd="@dimen/eight"
                     android:layout_weight="0.7"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
@@ -73,7 +73,7 @@
                 <TextView
                     android:id="@+id/lblLeaveStatus"
                     android:layout_weight="0.3"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:text="Causal"
                     android:layout_gravity="center"
                     android:paddingHorizontal="@dimen/three"
@@ -99,7 +99,7 @@
 
             <LinearLayout
                 android:layout_weight="1"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:layout_height="wrap_content">
@@ -132,7 +132,7 @@
 
             <LinearLayout
                 android:layout_weight="1"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:layout_height="wrap_content">
@@ -168,7 +168,7 @@
             <LinearLayout
                 android:gravity="center"
                 android:layout_weight="1"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:orientation="vertical"
                 android:layout_height="wrap_content">
                 <ImageView
@@ -201,7 +201,7 @@
             <LinearLayout
                 android:gravity="center"
                 android:layout_weight="1"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:orientation="vertical"
                 android:layout_height="wrap_content">
                 <ImageView
@@ -276,7 +276,7 @@
 
             <TextView
                 android:id="@+id/btnCancel"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:text="@string/reject"
                 android:gravity="center"
@@ -292,7 +292,7 @@
 
             <TextView
                 android:id="@+id/btnApprove"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:text="@string/approve"
                 android:textColor="@color/white"

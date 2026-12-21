@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Log out pill on Choose your role; follows the parent's pressed state (duplicateParentState) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape><corners android:radius="@dimen/twenty_two" /><solid android:color="@color/sc_danger_soft" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_card_stroke" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/twenty_two" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_card_stroke" /></shape>
+    </item>
+</selector>

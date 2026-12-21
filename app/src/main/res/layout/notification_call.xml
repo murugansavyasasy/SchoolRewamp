@@ -4,11 +4,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:padding="5dp"
+    android:padding="@dimen/five"
     android:gravity="center_vertical">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical">
@@ -21,42 +21,42 @@
             android:maxLines="1"
             android:textStyle="bold"
             android:textColor="@color/white"
-            android:textSize="15sp"/>
+            android:textSize="@dimen/fifteen_sp"/>
 
         <TextView
             android:id="@+id/message"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Incoming Voice Message"
-            android:textSize="13sp"
+            android:textSize="@dimen/thirteen_sp"
             android:maxLines="1"
             android:textColor="@color/white"
-            android:layout_marginTop="2dp"/>
+            android:layout_marginTop="@dimen/two"/>
     </LinearLayout>
 
     <TextView
         android:id="@+id/btnDecline"
-        android:layout_width="60dp"
-        android:layout_height="35dp"
+        android:layout_width="@dimen/sixty"
+        android:layout_height="@dimen/thirty_five"
         android:gravity="center"
         android:text="Decline"
         android:clickable="true"
         android:focusable="true"
         android:textSize="@dimen/thirteen_sp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/splash_start"
         android:background="@drawable/bg_decline"/>
 
     <TextView
         android:id="@+id/btnAccept"
-        android:layout_width="60dp"
-        android:layout_height="35dp"
-        android:layout_marginStart="8dp"
+        android:layout_width="@dimen/sixty"
+        android:layout_height="@dimen/thirty_five"
+        android:layout_marginStart="@dimen/eight"
         android:gravity="center"
         android:text="Accept"
         android:clickable="true"
         android:focusable="true"
         android:textSize="@dimen/thirteen_sp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/splash_start"
         android:background="@drawable/bg_accept"/>
 
 </LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White-glass pill (e.g. role chip) on a coloured header -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/color_26ffffff" />
+    <corners android:radius="@dimen/twenty" />
+</shape>

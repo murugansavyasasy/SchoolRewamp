@@ -16,8 +16,8 @@
 
         <ImageView
             android:id="@+id/subArrow"
-            android:layout_width="10dp"
-            android:layout_height="10dp"
+            android:layout_width="@dimen/ten"
+            android:layout_height="@dimen/ten"
             android:src="@drawable/circle_bg"
             app:tint="@color/dark_orange_2" />
 
@@ -28,7 +28,7 @@
             android:layout_marginStart="@dimen/ten"
             android:text=""
             android:textColor="@color/black"
-            android:textSize="17sp" >
+            android:textSize="@dimen/seventeen_sp" >
 
         </TextView>
     </LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern input field: soft grey, white with a school-colour border while focused.
+     Put it on the field container with android:addStatesFromChildren="true". -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+            <corners android:radius="@dimen/sixteen" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/PrimaryColor" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/communication_player_bg" />
+            <corners android:radius="@dimen/sixteen" />
+        </shape>
+    </item>
+</selector>

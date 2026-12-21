@@ -3,10 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="14dp"
+    android:layout_marginBottom="@dimen/fourteen"
     android:background="@drawable/lib_bg_card"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="@dimen/twenty">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,9 +18,9 @@
             layout="@layout/item_library_book_cover" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="@dimen/sixteen"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -30,19 +30,19 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_semi_bold"
                 android:textColor="@color/lib_text"
-                android:textSize="19sp"
+                android:textSize="@dimen/nineteen_sp"
                 tools:text="Story book tamil" />
 
             <TextView
                 android:id="@+id/tvBookRef"
                 style="@style/LibMono"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 tools:text="313-ST-ST-TA1" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/eight"
                 android:orientation="horizontal">
 
                 <TextView
@@ -55,7 +55,7 @@
                 <TextView
                     android:id="@+id/tvLanguage"
                     style="@style/LibPill"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="@dimen/eight"
                     android:backgroundTint="@color/lib_neutral_pill"
                     android:textColor="@color/lib_neutral_text"
                     tools:text="Tamil" />
@@ -66,10 +66,10 @@
     <!-- Issued / Due / Time left -->
     <LinearLayout
         style="@style/LibSoftBox"
-        android:layout_marginTop="18dp">
+        android:layout_marginTop="@dimen/eighteen">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -85,7 +85,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -101,7 +101,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="0.8"
             android:orientation="vertical">
@@ -120,8 +120,8 @@
 
     <TextView
         style="@style/LibCardLabel"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginTop="@dimen/twenty"
+        android:layout_marginBottom="@dimen/four"
         android:text="@string/lib_book_details" />
 
     <LinearLayout

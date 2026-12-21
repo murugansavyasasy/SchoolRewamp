@@ -9,7 +9,7 @@
     app:cardCornerRadius="@dimen/ten"
     app:cardUseCompatPadding="true"
     app:cardPreventCornerOverlap="true"
-    app:cardElevation="8dp"
+    app:cardElevation="@dimen/eight"
     app:strokeColor="@color/light_gray_10">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -20,8 +20,8 @@
 
         <ImageView
             android:id="@+id/lblRoomType"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             android:padding="@dimen/ten"
             android:background="@drawable/rect_orange_bg"
             android:src="@drawable/house_icons"
@@ -37,7 +37,7 @@
         <TextView
             android:id="@+id/lblHostelName"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/ten"
             android:layout_marginEnd="@dimen/ten"
@@ -54,7 +54,7 @@
         <TextView
             android:id="@+id/lblSchoolName"
             style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:text="School Name"
@@ -94,7 +94,7 @@
 
         <TextView
             android:id="@+id/lblAddress"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/five"
             android:layout_marginTop="@dimen/ten"
@@ -117,8 +117,8 @@
 
         <View
             android:id="@+id/view"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/one"
             android:layout_marginTop="@dimen/eight"
             app:layout_constraintBottom_toTopOf="@+id/lnrCapacityDetails"
             app:layout_constraintEnd_toEndOf="parent"
@@ -170,7 +170,7 @@
             android:layout_marginStart="@dimen/ten"
             app:layout_constraintBottom_toTopOf="@+id/lblOccupacy"
             android:id="@+id/lnrHostelDetails"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:orientation="vertical"
             app:layout_constraintEnd_toStartOf="@+id/imgNext"
             app:layout_constraintTop_toBottomOf="@+id/view"
@@ -194,7 +194,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/five"
-                android:text="#123"
+                android:text="@color/color_112233"
                 android:textColor="@color/light_gray"
                 android:textSize="@dimen/eighteen_sp"
                 >
@@ -235,7 +235,7 @@
         <TextView
             android:id="@+id/lblOccupacy"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/eight"
             android:text="@string/occupancy_est"
@@ -252,7 +252,7 @@
         <ProgressBar
             android:id="@+id/proOccupancyProgressBar"
             style="@android:style/Widget.ProgressBar.Horizontal"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="@dimen/five"
             android:layout_marginHorizontal="@dimen/five"
             android:layout_marginTop="@dimen/fifteen"

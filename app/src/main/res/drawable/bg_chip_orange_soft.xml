@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft orange info chip (e.g. deadline) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/color_ffefd9" />
+    <corners android:radius="@dimen/fifty" />
+</shape>

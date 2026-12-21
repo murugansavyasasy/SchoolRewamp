@@ -2,8 +2,8 @@
 <!-- Dark book cover: initials on top, two light lines at the bottom -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="64dp"
-    android:layout_height="86dp"
+    android:layout_width="@dimen/sixty_four"
+    android:layout_height="@dimen/eighty_six"
     android:background="@drawable/lib_bg_r10"
     android:backgroundTint="@color/lib_navy">
 
@@ -11,10 +11,10 @@
         android:id="@+id/tvCoverInitials"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp"
+        android:layout_margin="@dimen/ten"
         android:fontFamily="monospace"
         android:textColor="@android:color/white"
-        android:textSize="14sp"
+        android:textSize="@dimen/fourteen_sp"
         android:textStyle="bold"
         tools:text="ST" />
 
@@ -22,20 +22,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="12dp"
+        android:layout_marginStart="@dimen/ten"
+        android:layout_marginEnd="@dimen/ten"
+        android:layout_marginBottom="@dimen/twele"
         android:orientation="vertical">
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="#66FFFFFF" />
+            android:layout_height="@dimen/two"
+            android:background="@color/color_66ffffff" />
 
         <View
-            android:layout_width="24dp"
-            android:layout_height="2dp"
-            android:layout_marginTop="4dp"
-            android:background="#66FFFFFF" />
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/two"
+            android:layout_marginTop="@dimen/four"
+            android:background="@color/color_66ffffff" />
     </LinearLayout>
 </FrameLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawer header decoration: brand rings and a yellow dot at the top right (decor only) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="326dp"
+    android:height="300dp"
+    android:autoMirrored="true"
+    android:viewportWidth="326"
+    android:viewportHeight="300">
+    <path
+        android:pathData="M236,58 a54,54 0 1,0 108,0 a54,54 0 1,0 -108,0"
+        android:strokeAlpha="0.22"
+        android:strokeColor="@color/PrimaryColor"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M192,58 a98,98 0 1,0 196,0 a98,98 0 1,0 -196,0"
+        android:strokeAlpha="0.15"
+        android:strokeColor="@color/PrimaryColor"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M144,58 a146,146 0 1,0 292,0 a146,146 0 1,0 -292,0"
+        android:strokeAlpha="0.09"
+        android:strokeColor="@color/PrimaryColor"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M92,58 a198,198 0 1,0 396,0 a198,198 0 1,0 -396,0"
+        android:strokeAlpha="0.05"
+        android:strokeColor="@color/PrimaryColor"
+        android:strokeWidth="1.5" />
+    <path
+        android:fillColor="@color/sc_whats_new_icon_bg"
+        android:pathData="M285,58 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+</vector>

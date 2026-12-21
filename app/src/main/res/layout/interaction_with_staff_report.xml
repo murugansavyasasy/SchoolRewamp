@@ -31,7 +31,7 @@
 
         <!-- Left Side: Details -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -98,7 +98,7 @@
     <View
         android:id="@+id/viewline"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/one"
         android:layout_below="@id/lytHeader"
         android:layout_marginTop="@dimen/twenty"
         android:background="@color/light_white_4"

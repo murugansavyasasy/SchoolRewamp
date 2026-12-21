@@ -1,198 +1,293 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Password (Auth/MobilePasswordSignIn/PassWord.kt), redesign step 3 of 3: back + progress, title, the
+     number being signed in (lblMobilePill, tap = change number), password field with eye toggle (imgHide,
+     icon swapped in code), "Forgot password?" and Validate, with "Powered by Savyasasy" at the bottom.
+     rytHeader is the back button (isToolBarPrimaryThemePassword consumes its insets). -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_white">
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/PrimaryColor"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/toolbarLayout"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintBottom_toTopOf="@id/lnrPowered"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
 
-        <RelativeLayout
-            android:id="@+id/rytHeader"
-            android:layout_width="@dimen/fourty"
-            android:layout_height="@dimen/fourty"
-            android:layout_margin="@dimen/ten"
-            android:layout_marginTop="?attr/actionBarSize"
-            android:background="@drawable/bg_circle_white"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:id="@+id/imgBack"
-                android:layout_width="@dimen/fifteen"
-                android:layout_height="@dimen/fifteen"
-                android:layout_centerInParent="true"
-                android:src="@drawable/ic_arrow_back_black" />
-        </RelativeLayout>
-
-
         <ScrollView
+            android:paddingStart="@dimen/sc_tablet_inset"
+            android:paddingEnd="@dimen/sc_tablet_inset"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="@dimen/eighty"
-            android:background="@drawable/bg_rect_white_large_top_radius"
-            android:fillViewport="true">
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:scrollbars="none">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="@dimen/fifty">
+                android:orientation="vertical">
 
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
+                <!-- Top bar: back | progress | 3 of 3 -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:layout_marginEnd="@dimen/twenty"
-                    android:gravity="start"
-                    android:text="@string/enter_password_to_proceed"
-                    android:textSize="@dimen/twenty_sp" />
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsRegular"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="start"
-                    android:text="@string/your_password_has_already_been_created_use_your_credentials_to_log_in_and_access_schoolchimes_for_seamless_school_communication_and_management"
-                    android:visibility="gone" />
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/one_fifty"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:adjustViewBounds="true"
-                    android:src="@drawable/ic_password_svg" />
-
-                <!-- Password Section -->
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <TextView
-                        android:id="@+id/lblPassword"
-                        style="@style/CustomTextStylePoppinsRegular"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/twenty"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:layout_marginEnd="@dimen/twenty"
-                        android:text="@string/lblPassword"
-                        android:textSize="@dimen/thirteen_sp" />
+                    android:layout_height="@dimen/fifty_six"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/twele"
+                    android:paddingEnd="@dimen/twenty_four">
 
                     <RelativeLayout
-                        android:id="@+id/rytMobile"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/fourty_five"
-                        android:layout_below="@id/lblPassword"
-                        android:layout_marginStart="@dimen/twenty"
-                        android:layout_marginTop="@dimen/fifteen"
-                        android:layout_marginEnd="@dimen/twenty"
-                        android:background="@drawable/login_bg_rect_grey">
-
-                        <EditText
-                            android:id="@+id/txtPassword"
-                            style="@style/CustomTextStylePoppinsRegular"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/edittext_background_selector"
-                            android:hint="@string/star"
-                            android:inputType="textPassword"
-                            android:textAlignment="viewStart"
-                            android:paddingHorizontal="@dimen/ten"
-                            android:textColor="@color/black"
-                            android:textColorHint="@color/grey"
-                            android:textSize="@dimen/thirteen_sp" />
+                        android:id="@+id/rytHeader"
+                        android:layout_width="@dimen/fourty_eight"
+                        android:layout_height="@dimen/fourty_eight"
+                        android:background="@drawable/sc_back_btn"
+                        android:clickable="true"
+                        android:contentDescription="@string/back"
+                        android:focusable="true">
 
                         <ImageView
-                            android:id="@+id/imgHide"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:layout_marginEnd="@dimen/ten"
-                            android:src="@drawable/password_hide" />
+                            android:id="@+id/imgBack"
+                            android:layout_width="@dimen/twenty_four"
+                            android:layout_height="@dimen/twenty_four"
+                            android:layout_centerInParent="true"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_caret_left" />
                     </RelativeLayout>
 
-                    <TextView
-                        android:id="@+id/lblForgetPassword"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/rytMobile"
-                        android:layout_alignParentEnd="true"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:layout_marginEnd="@dimen/twenty"
-                        android:text="@string/lblForgotPassword"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/fifteen_sp" />
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/four"
+                        android:layout_marginStart="@dimen/twele"
+                        android:layout_weight="1"
+                        android:importantForAccessibility="no"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="@dimen/zero"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/sc_progress_on" />
+
+                        <View
+                            android:layout_width="@dimen/zero"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/six"
+                            android:layout_weight="1"
+                            android:background="@drawable/sc_progress_on" />
+
+                        <View
+                            android:layout_width="@dimen/zero"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/six"
+                            android:layout_weight="1"
+                            android:background="@drawable/sc_progress_on" />
+                    </LinearLayout>
 
                     <TextView
-                        android:id="@+id/btnLoginContinue"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="match_parent"
+                        style="@style/SC.Text.Label"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_below="@id/lblForgetPassword"
-                        android:layout_marginStart="@dimen/twenty"
-                        android:layout_marginTop="@dimen/thirty"
-                        android:layout_marginEnd="@dimen/twenty"
-                        android:background="@drawable/rect_btn_blue"
-                        android:gravity="center"
-                        android:padding="@dimen/ten"
-                        android:text="@string/lblValidate"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/fifteen_sp" />
+                        android:layout_marginStart="@dimen/twele"
+                        android:text="@string/sc_step_3_of_3"
+                        android:textColor="@color/sc_ink_secondary" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SC.Text.H1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/twenty_four"
+                    android:layout_marginTop="@dimen/twele"
+                    android:layout_marginEnd="@dimen/twenty_four"
+                    android:text="@string/enter_password_to_proceed" />
+
+                <!-- Number being signed in: flag, number, "Change" (tap goes back); filled in code -->
+                <LinearLayout
+                    android:id="@+id/lnrMobilePill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/fourty_eight"
+                    android:layout_marginStart="@dimen/twenty_four"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:background="@drawable/sc_number_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/eight"
+                    android:paddingEnd="@dimen/sixteen"
+                    android:visibility="gone">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/imgPillFlag"
+                        android:layout_width="@dimen/twenty_eight"
+                        android:layout_height="@dimen/twenty_eight"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/school_sample"
+                        app:civ_border_color="#14091C3E"
+                        app:civ_border_width="@dimen/one" />
+
+                    <TextView
+                        android:id="@+id/lblMobilePill"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/ten"
+                        android:fontFeatureSettings="tnum"
+                        android:letterSpacing="0.02"
+                        android:textSize="@dimen/sixteen_sp" />
+
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/ten"
+                        android:text="@string/sc_change"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/fourteen_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/lblPassword"
+                    style="@style/SC.Text.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/twenty_four"
+                    android:layout_marginTop="@dimen/twenty_eight"
+                    android:layout_marginEnd="@dimen/twenty_four"
+                    android:text="@string/lblPassword" />
+
+                <RelativeLayout
+                    android:id="@+id/rytMobile"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fifty_six"
+                    android:layout_marginStart="@dimen/twenty_four"
+                    android:layout_marginTop="@dimen/eight"
+                    android:layout_marginEnd="@dimen/twenty_four"
+                    android:addStatesFromChildren="true"
+                    android:background="@drawable/sc_field_bg">
+
+                    <EditText
+                        android:id="@+id/txtPassword"
+                        style="@style/SC.Text.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_toStartOf="@id/imgHide"
+                        android:background="@null"
+                        android:hint="@string/star"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingEnd="@dimen/eight"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink" />
+
+                    <ImageView
+                        android:id="@+id/imgHide"
+                        android:layout_width="@dimen/fourty_eight"
+                        android:layout_height="@dimen/fourty_eight"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/four"
+                        android:background="@drawable/sc_back_btn"
+                        android:contentDescription="@string/lblPassword"
+                        android:padding="@dimen/thirteen"
+                        android:src="@drawable/password_hide" />
                 </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/lblForgetPassword"
+                    style="@style/SC.Text.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="@dimen/six"
+                    android:layout_marginEnd="@dimen/twenty_four"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/fourty_four"
+                    android:text="@string/lblForgotPassword" />
+
+                <!-- Decorative illustration from the design, just above the button; scaled down in code when the gap is short -->
+
+                <FrameLayout
+
+                    android:id="@+id/frmSigninArt"
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="@dimen/zero"
+
+                    android:layout_weight="1"
+
+                    android:clipChildren="false"
+
+                    android:minHeight="@dimen/thirty_two">
+
+
+                    <include
+
+                        android:id="@+id/incSigninArt"
+
+                        layout="@layout/sc_signin_art_password"
+
+                        android:layout_width="@dimen/three_ninety"
+
+                        android:layout_height="@dimen/two_sixty_two"
+
+                        android:layout_gravity="bottom|center_horizontal"
+
+                        android:layout_marginBottom="@dimen/sixteen" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/btnLoginContinue"
+                    style="@style/SC.Button"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="@dimen/twenty_four"
+                    android:layout_marginEnd="@dimen/twenty_four"
+                    android:text="@string/lblValidate" />
+
+                <LinearLayout
+                    android:id="@+id/lnrPowered"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginBottom="@dimen/twenty"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/imgSavyasasy"
+                        android:layout_width="@dimen/fourteen"
+                        android:layout_height="@dimen/twenty"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/savyasasy" />
+
+                    <TextView
+                        style="@style/SC.Text.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/eight"
+                        android:text="@string/powered_by_savyasasy" />
+                </LinearLayout>
             </LinearLayout>
         </ScrollView>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
-    <LinearLayout
-        android:id="@+id/lnrPowered"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/fifteen"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <ImageView
-            android:id="@+id/imgSavyasasy"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
-            android:src="@drawable/savyasasy" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/five"
-            android:text="@string/powered_by_savyasasy"
-            android:textColor="@color/grey"
-            android:textSize="@dimen/twele_sp" />
-    </LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

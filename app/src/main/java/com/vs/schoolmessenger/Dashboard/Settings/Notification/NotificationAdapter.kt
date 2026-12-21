@@ -1,5 +1,17 @@
 package com.vs.schoolmessenger.Dashboard.Settings.Notification
 
+import androidx.core.content.ContextCompat
+
+import java.util.Locale
+
+import java.util.Date
+
+import java.text.SimpleDateFormat
+
+import com.vs.schoolmessenger.Dashboard.School.DashboardMenuIcons
+
+import android.widget.ImageView
+
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -65,6 +77,8 @@ class NotificationAdapter(
                 val nextIsHeader = position < lastIndex && list[position + 1].isHeader
                 val showDivider = position < lastIndex && !nextIsHeader
                 holder.bind(item, showDivider, listener)
+                // Redesign: node style; today's newest in a group gets the highlight and Today chip
+                holder.bindThread(item, position > 0 && list[position - 1].isHeader)
             }
 
             is HeaderViewHolder -> holder.bind(item)
@@ -105,6 +119,30 @@ class NotificationAdapter(
             fab.setOnClickListener {
                 listener.onClickListener(data, it, adapterPosition)
             }
+        }
+
+        fun bindThread(data: NotificationDataClass, isNewestInGroup: Boolean) {
+            val today = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).format(Date())
+            val isTodayNewest = isNewestInGroup && data.sent_on.startsWith(today)
+            val isVoice = data.title?.contains("voice", ignoreCase = true) == true
+            val node = itemView.findViewById<ImageView>(R.id.imgNode)
+            node.setImageResource(if (isVoice) R.drawable.ic_sc_microphone_bold else R.drawable.ic_sc_text_aa_bold)
+            node.setBackgroundResource(
+                when {
+                    isTodayNewest -> R.drawable.sc_node_brand
+                    isVoice -> R.drawable.sc_node_amber
+                    else -> R.drawable.sc_node_soft
+                }
+            )
+            node.imageTintList = ContextCompat.getColorStateList(
+                context, when {
+                    isTodayNewest -> R.color.white
+                    isVoice -> R.color.sc_emergency_icon
+                    else -> R.color.sc_primary_strong
+                }
+            )
+            itemView.findViewById<View>(R.id.viewHighlight).visibility = if (isTodayNewest) View.VISIBLE else View.GONE
+            itemView.findViewById<View>(R.id.lblToday).visibility = if (isTodayNewest) View.VISIBLE else View.GONE
 
         }
     }
@@ -117,30 +155,8 @@ class NotificationAdapter(
         fun bind(data: NotificationDataClass) {
             txtHeader.text = data.category
 
-            when (data.menu_id) {
-                1 -> imgHeader.setBackgroundResource(R.drawable.attendance_report_icon)
-                2 -> imgHeader.setBackgroundResource(R.drawable.assignment_icon_school)
-                3 -> imgHeader.setBackgroundResource(R.drawable.attendance_marking)
-                7 -> imgHeader.setBackgroundResource(R.drawable.communication_icon_dashboard)
-                8 -> imgHeader.setBackgroundResource(R.drawable.collect)
-                9 -> imgHeader.setBackgroundResource(R.drawable.graduationevent)
-                14 -> imgHeader.setBackgroundResource(R.drawable.fee_pending_reports)
-                15 -> imgHeader.setBackgroundResource(R.drawable.home_work_icon_school)
-                18 -> imgHeader.setBackgroundResource(R.drawable.leave_request_icon_school)
-                19 -> imgHeader.setBackgroundResource(R.drawable.lessonplanimage)
-                20 -> imgHeader.setBackgroundResource(R.drawable.lsrw_icon)
-                21 -> imgHeader.setBackgroundResource(R.drawable.attendanceimage)
-                22 -> imgHeader.setBackgroundResource(R.drawable.message_f_management)
-                23 -> imgHeader.setBackgroundResource(R.drawable.noticeboard_icon)
-                26 -> imgHeader.setBackgroundResource(R.drawable.ptm_icon)
-                27 -> imgHeader.setBackgroundResource(R.drawable.quiz_icon)
-                29 -> imgHeader.setBackgroundResource(R.drawable.graduationevent)
-                30 -> imgHeader.setBackgroundResource(R.drawable.schedule_exam_icon)
-                31 -> imgHeader.setBackgroundResource(R.drawable.school_strength)
-                33 -> imgHeader.setBackgroundResource(R.drawable.staff_attendance_report)
-                35 -> imgHeader.setBackgroundResource(R.drawable.student_report)
-                39 -> imgHeader.setBackgroundResource(R.drawable.attachement_icon)
-            }
+            // Redesign: the module's duotone icon (same set as the dashboard)
+            (imgHeader as ImageView).setImageResource(DashboardMenuIcons.iconFor(data.menu_id ?: 0))
         }
     }
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 16dp white square, rotated 45 degrees in code/layout, as the tooltip's pointer -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/three" />
+    <solid android:color="@color/white" />
+</shape>

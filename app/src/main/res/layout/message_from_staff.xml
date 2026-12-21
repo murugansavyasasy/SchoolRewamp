@@ -134,7 +134,7 @@
                     style="@style/CustomTextStylePoppinsBold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="@dimen/four"
                     android:text="Meeting Reminder" />
 
                 <!-- Description -->
@@ -143,7 +143,7 @@
                     style="@style/CustomTextStylePoppinsMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="@dimen/two"
                     android:autoLink="web"
                     android:linksClickable="true"
                     android:text="Please attend the meeting scheduled at 5 PM."

@@ -45,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
-            android:maxWidth="260dp"
+            android:maxWidth="@dimen/two_sixty"
             android:text="@string/whats_new_showcase_message"
             android:textAlignment="viewStart"
             android:textColor="@android:color/white"
@@ -87,8 +87,8 @@
     <!-- after the bubble so it is drawn on top: hides the bubble's top stroke under the tip -->
     <ImageView
         android:id="@+id/imgShowcasePointer"
-        android:layout_width="20dp"
-        android:layout_height="10dp"
+        android:layout_width="@dimen/twenty"
+        android:layout_height="@dimen/ten"
         android:layout_gravity="top|left"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_whats_new_showcase_pointer" />

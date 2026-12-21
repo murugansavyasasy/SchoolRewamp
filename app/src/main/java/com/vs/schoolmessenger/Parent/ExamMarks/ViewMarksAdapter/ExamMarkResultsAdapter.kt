@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Parent.ExamMarks.ViewMarksAdapter
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -68,7 +70,7 @@ class ExamMarkResultsAdapter(
             val bgDrawable = colourPercent.background.mutate() as GradientDrawable
             when {
                 percentage <= 50 -> bgDrawable.setColor(Color.RED)
-                percentage <= 75 -> bgDrawable.setColor(Color.parseColor("#FFA500")) // Orange
+                percentage <= 75 -> bgDrawable.setColor(AppColors.get(R.color.color_ffa500)) // Orange
                 else -> bgDrawable.setColor(Color.GREEN)
             }
             colourPercent.background = bgDrawable

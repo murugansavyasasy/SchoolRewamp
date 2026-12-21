@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages: the message being sent (icon, title, kind) with Edit back to the compose step.
+     Filled by MessagesSteps.bindPassCard. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/lnrPassCard"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/eighty"
+    android:background="@drawable/sc_msg_pass_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingEnd="@dimen/eight"
+>
+
+    <ImageView
+        android:id="@+id/imgPassIcon"
+        android:layout_width="@dimen/fourty_six"
+        android:layout_height="@dimen/fourty_six"
+        android:background="@drawable/sc_msg_pass_icon"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/eleven"
+        android:src="@drawable/ic_sc_microphone_duo" />
+
+    <LinearLayout
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/twele"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblPassTitle"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/seventeen_sp" />
+
+        <TextView
+            android:id="@+id/lblPassSub"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imgPassEdit"
+        android:layout_width="@dimen/fourty_four"
+        android:layout_height="@dimen/fourty_four"
+        android:background="@drawable/sc_msg_round_ghost"
+        android:contentDescription="@string/sc_msg_edit_message"
+        android:padding="@dimen/twele"
+        android:src="@drawable/ic_sc_pencil_simple"
+        app:tint="@color/sc_primary_strong" />
+</LinearLayout>

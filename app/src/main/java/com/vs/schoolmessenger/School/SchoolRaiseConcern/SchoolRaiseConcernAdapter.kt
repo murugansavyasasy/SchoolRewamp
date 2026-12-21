@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.SchoolRaiseConcern
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Context
@@ -407,11 +409,11 @@ class SchoolRaiseConcernAdapter(
 
     private fun statusColors(status: String): Pair<Int, Int> {
         return when (status.trim().lowercase(Locale.getDefault())) {
-            "pending" -> Color.parseColor("#FFF3CD") to Color.parseColor("#B8860B")
-            "acknowledged" -> Color.parseColor("#DCEBFF") to Color.parseColor("#1D5FC2")
-            "resolved", "action taken" -> Color.parseColor("#DFF5E6") to Color.parseColor("#1E8E5A")
-            "rejected" -> Color.parseColor("#FDE8E8") to Color.parseColor("#C0392B")
-            else -> Color.parseColor("#EFEFEF") to Color.parseColor("#666666")
+            "pending" -> AppColors.get(R.color.color_fff3cd) to AppColors.get(R.color.color_b8860b)
+            "acknowledged" -> AppColors.get(R.color.color_dcebff) to AppColors.get(R.color.color_1d5fc2)
+            "resolved", "action taken" -> AppColors.get(R.color.color_dff5e6) to AppColors.get(R.color.color_1e8e5a)
+            "rejected" -> AppColors.get(R.color.one_view_rejected_bg) to AppColors.get(R.color.color_c0392b)
+            else -> AppColors.get(R.color.color_efefef) to AppColors.get(R.color.light_gray_5)
         }
     }
 

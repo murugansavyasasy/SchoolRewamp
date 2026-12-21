@@ -46,7 +46,7 @@
                             android:layout_toStartOf="@+id/imgIcon"
                             android:text="Grade 10 - Section A"
                             android:textColor="@color/black"
-                            android:textSize="15sp"
+                            android:textSize="@dimen/fifteen_sp"
                             android:textStyle="bold" />
 
                         <ImageView

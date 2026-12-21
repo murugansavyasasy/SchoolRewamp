@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in "Mobile number" illustration (Signin-Mobile.dc.html, block bottom 136 / height 214), 390x214.
+     The art (top 180dp) is decorative; the caption "Next, enter your password ->" below it is real text.
+     Elements are placed absolutely (top|start + margins = CSS left/top) and rotated about their centre. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/three_ninety"
+    android:layout_height="@dimen/two_hundred_fourteen"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:importantForAccessibility="no">
+
+    <!-- Decorative art: x0 y0 390x180 (aria-hidden) -->
+    <FrameLayout
+        android:layout_width="@dimen/three_ninety"
+        android:layout_height="@dimen/one_eighty"
+        android:layout_gravity="top|start"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:importantForAccessibility="noHideDescendants">
+
+        <!-- .sc-dots: 16dp dot grid + elliptical fade (60% x 55% at 50% 45%) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/sc_art_dots" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/sc_art_dots_fade_45" />
+
+        <!-- Back card: x87 y22 216x112, rotate 5deg -->
+        <FrameLayout
+            android:layout_width="@dimen/two_hundred_sixteen"
+            android:layout_height="@dimen/hundred_twele"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/eighty_seven"
+            android:layout_marginTop="@dimen/twenty_two"
+            android:background="@drawable/sc_art_card_back"
+            android:elevation="@dimen/three"
+            android:outlineAmbientShadowColor="@color/sc_art_shadow_back"
+            android:outlineSpotShadowColor="@color/sc_art_shadow_back"
+            android:rotation="5"
+            tools:targetApi="p">
+
+            <View
+                android:layout_width="@dimen/thirty_four"
+                android:layout_height="@dimen/thirty_four"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_marginTop="@dimen/sixteen"
+                android:background="@drawable/sc_art_r10"
+                android:backgroundTint="@color/sc_art_skeleton_box" />
+
+            <View
+                android:layout_width="@dimen/ninety_six"
+                android:layout_height="@dimen/ten"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="@dimen/sixty"
+                android:layout_marginTop="@dimen/twenty"
+                android:background="@drawable/sc_art_r5"
+                android:backgroundTint="@color/sc_art_skeleton" />
+
+            <View
+                android:layout_width="@dimen/fifty_eight"
+                android:layout_height="@dimen/nine"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="@dimen/sixty"
+                android:layout_marginTop="@dimen/thirty_eight"
+                android:background="@drawable/sc_art_r5"
+                android:backgroundTint="@color/sc_art_skeleton" />
+        </FrameLayout>
+
+        <!-- Front card: x71 y34 w248, padding 14/14/14/16, rotate -3deg -->
+        <LinearLayout
+            android:layout_width="@dimen/two_fourty_eight"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/seventy_one"
+            android:layout_marginTop="@dimen/thirty_four"
+            android:background="@drawable/sc_art_card_front"
+            android:elevation="@dimen/six"
+            android:orientation="vertical"
+            android:outlineAmbientShadowColor="@color/sc_art_shadow"
+            android:outlineSpotShadowColor="@color/sc_art_shadow"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingTop="@dimen/fourteen"
+            android:paddingEnd="@dimen/fourteen"
+            android:paddingBottom="@dimen/fourteen"
+            android:rotation="-3"
+            tools:targetApi="p">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="@dimen/thirty_four"
+                    android:layout_height="@dimen/thirty_four"
+                    android:background="@drawable/sc_art_r10"
+                    android:backgroundTint="@color/sc_art_tint">
+
+                    <ImageView
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sc_art_device_mobile_duo" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/twenty_sp"
+                        android:maxLines="1"
+                        android:text="@string/sc_art_mobile_number"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/fifteen_sp" />
+
+                    <TextView
+                        style="@style/SC.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/sixteen_sp"
+                        android:maxLines="1"
+                        android:text="@string/sc_art_school_chimes"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/twele_point_five_sp" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="@dimen/twenty_two"
+                    android:layout_height="@dimen/twenty_two"
+                    android:layout_marginStart="@dimen/ten"
+                    android:background="@drawable/sc_art_oval"
+                    android:backgroundTint="@color/sc_primary_strong">
+
+                    <ImageView
+                        android:layout_width="@dimen/twele"
+                        android:layout_height="@dimen/twele"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sc_check_bold"
+                        app:tint="@android:color/white" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Masked number field: h32, padding 0 10, gap 8; flag, divider, 10 dots (gap 5) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/thirty_two"
+                android:layout_marginTop="@dimen/ten"
+                android:background="@drawable/sc_art_field"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/ten">
+
+                <ImageView
+                    android:layout_width="@dimen/eighteen"
+                    android:layout_height="@dimen/eighteen"
+                    android:src="@drawable/sc_art_flag_in" />
+
+                <View
+                    android:layout_width="@dimen/one"
+                    android:layout_height="@dimen/sixteen"
+                    android:layout_marginStart="@dimen/eight"
+                    android:background="@color/sc_art_divider" />
+
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/eight" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+                <View android:layout_width="@dimen/seven" android:layout_height="@dimen/seven" android:layout_marginStart="@dimen/five" android:background="@drawable/sc_art_oval" android:backgroundTint="@color/sc_primary_strong" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Shield badge: x282 y4 48x48 -->
+        <FrameLayout
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/two_eighty_two"
+            android:layout_marginTop="@dimen/four"
+            android:background="@drawable/sc_art_badge"
+            android:elevation="@dimen/six"
+            android:outlineAmbientShadowColor="@color/sc_art_shadow"
+            android:outlineSpotShadowColor="@color/sc_art_shadow"
+            tools:targetApi="p">
+
+            <ImageView
+                android:layout_width="@dimen/twenty_two"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sc_art_shield_check_duo" />
+        </FrameLayout>
+
+        <!-- Accent dots: amber x52 y30 7dp; blue x44 y140 10dp @35% -->
+        <View
+            android:layout_width="@dimen/seven"
+            android:layout_height="@dimen/seven"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/fifty_two"
+            android:layout_marginTop="@dimen/thirty"
+            android:background="@drawable/sc_art_oval"
+            android:backgroundTint="@color/sc_art_amber" />
+
+        <View
+            android:layout_width="@dimen/ten"
+            android:layout_height="@dimen/ten"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/fourty_four"
+            android:layout_marginTop="@dimen/one_fourty"
+            android:alpha="0.35"
+            android:background="@drawable/sc_art_oval"
+            android:backgroundTint="@color/PrimaryColor" />
+    </FrameLayout>
+
+    <!-- Caption (real text): y188, centred, gap 6 -->
+    <LinearLayout
+        android:layout_width="@dimen/three_ninety"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="@dimen/one_eighty_eight"
+        android:focusable="true"
+        android:gravity="center"
+        android:importantForAccessibility="yes"
+        android:orientation="horizontal"
+        android:screenReaderFocusable="true"
+        tools:targetApi="p">
+
+        <TextView
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/twenty_sp"
+            android:text="@string/sc_art_next"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp" />
+
+        <TextView
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/six"
+            android:lineHeight="@dimen/twenty_sp"
+            android:text="@string/sc_art_enter_password"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/fourteen_sp" />
+
+        <ImageView
+            android:layout_width="@dimen/fourteen"
+            android:layout_height="@dimen/fourteen"
+            android:layout_marginStart="@dimen/six"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_art_arrow_right" />
+    </LinearLayout>
+</FrameLayout>

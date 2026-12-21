@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustrations: 10dp rounded rect (tinted per use with backgroundTint) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/ten" />
+    <solid android:color="@android:color/white" />
+</shape>

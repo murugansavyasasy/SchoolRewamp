@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Leading tick of a selected toggle chip (set by ChipToggle.bind) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="@dimen/fifteen" android:height="@dimen/fifteen" android:drawable="@drawable/ic_sc_check_bold_brand" />
+</layer-list>

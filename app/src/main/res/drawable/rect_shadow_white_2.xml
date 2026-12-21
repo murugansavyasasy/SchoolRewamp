@@ -5,66 +5,66 @@
     <item>
         <shape>
             <padding
-                android:bottom="2dp"
-                android:left="2dp"
-                android:right="2dp"
-                android:top="2dp" />
+                android:bottom="@dimen/two"
+                android:left="@dimen/two"
+                android:right="@dimen/two"
+                android:top="@dimen/two" />
 
-            <solid android:color="#00CCCCCC" />
+            <solid android:color="@color/color_00cccccc" />
 
-            <corners android:radius="8dp" />
+            <corners android:radius="@dimen/eight" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="2dp"
-                android:left="2dp"
-                android:right="2dp"
-                android:top="2dp" />
+                android:bottom="@dimen/two"
+                android:left="@dimen/two"
+                android:right="@dimen/two"
+                android:top="@dimen/two" />
 
-            <solid android:color="#10CCCCCC" />
+            <solid android:color="@color/color_10cccccc" />
 
-            <corners android:radius="8dp" />
+            <corners android:radius="@dimen/eight" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="2dp"
-                android:left="2dp"
-                android:right="2dp"
-                android:top="2dp" />
+                android:bottom="@dimen/two"
+                android:left="@dimen/two"
+                android:right="@dimen/two"
+                android:top="@dimen/two" />
 
-            <solid android:color="#20CCCCCC" />
+            <solid android:color="@color/color_20cccccc" />
 
-            <corners android:radius="8dp" />
+            <corners android:radius="@dimen/eight" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="2dp"
-                android:left="0dp"
-                android:right="2dp"
-                android:top="0dp" />
+                android:bottom="@dimen/two"
+                android:left="@dimen/zero"
+                android:right="@dimen/two"
+                android:top="@dimen/zero" />
 
-            <solid android:color="#30CCCCCC" />
+            <solid android:color="@color/color_30cccccc" />
 
-            <corners android:radius="8dp" />
+            <corners android:radius="@dimen/eight" />
         </shape>
     </item>
     <item>
         <shape>
             <padding
-                android:bottom="4dp"
-                android:left="0dp"
-                android:right="4dp"
-                android:top="0dp" />
+                android:bottom="@dimen/four"
+                android:left="@dimen/zero"
+                android:right="@dimen/four"
+                android:top="@dimen/zero" />
 
-            <solid android:color="#60CCCCCC" />
+            <solid android:color="@color/color_60cccccc" />
 
-            <corners android:radius="8dp" />
+            <corners android:radius="@dimen/eight" />
         </shape>
     </item>
 
@@ -73,7 +73,7 @@
         <shape>
             <solid android:color="@android:color/white" />
 
-            <corners android:radius="8dp" />
+            <corners android:radius="@dimen/eight" />
         </shape>
     </item>
 

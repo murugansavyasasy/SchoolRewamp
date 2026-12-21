@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Country list row: white with a hairline under it -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_primary_soft">
+    <item>
+        <layer-list>
+            <item><shape><solid android:color="@color/sc_divider" /></shape></item>
+            <item android:bottom="@dimen/one"><shape><solid android:color="@color/white" /></shape></item>
+        </layer-list>
+    </item>
+</ripple>

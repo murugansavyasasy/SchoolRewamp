@@ -1,9 +1,9 @@
 <!-- res/drawable/rounded_orange_bar.xml -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#38C332" /> <!-- Orange color -->
+    <solid android:color="@color/color_38c332" /> <!-- Orange color -->
     <corners
-        android:bottomLeftRadius="10dp"
-        android:bottomRightRadius="10dp"
-        android:topLeftRadius="15dp"
-        android:topRightRadius="10dp" /> <!-- Only round left corners -->
+        android:bottomLeftRadius="@dimen/ten"
+        android:bottomRightRadius="@dimen/ten"
+        android:topLeftRadius="@dimen/fifteen"
+        android:topRightRadius="@dimen/ten" /> <!-- Only round left corners -->
 </shape>

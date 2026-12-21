@@ -8,12 +8,12 @@
     android:gravity="center_vertical"
     android:layout_marginEnd="@dimen/fifteen"
     android:background="@drawable/bg_file_card"
-    android:padding="12dp">
+    android:padding="@dimen/twele">
 
     <FrameLayout
         android:id="@+id/iconBox"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="@dimen/fourty"
+        android:layout_height="@dimen/fourty"
         android:background="@drawable/bg_icon_box">
 
         <TextView
@@ -22,16 +22,16 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="IMG"
-            android:textSize="10sp"
+            android:textSize="@dimen/ten_sp"
             android:textStyle="bold"
-            android:textColor="#3B82F6" />
+            android:textColor="@color/dark_blue_11" />
     </FrameLayout>
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="@dimen/ten"
         android:orientation="vertical">
 
         <TextView
@@ -40,8 +40,8 @@
             android:layout_height="wrap_content"
             android:text="Sample.jpeg"
             android:textAlignment="viewStart"
-            android:textColor="#111111"
-            android:textSize="14sp"
+            android:textColor="@color/color_111111"
+            android:textSize="@dimen/fourteen_sp"
             android:textStyle="bold"
             android:maxLines="1"
             android:ellipsize="end" />
@@ -51,10 +51,10 @@
             android:id="@+id/tvFileMeta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="@dimen/two"
             android:text="46 KB.IMAGE"
-            android:textColor="#888888"
-            android:textSize="12sp" />
+            android:textColor="@color/light_gray_2"
+            android:textSize="@dimen/twele_sp" />
     </LinearLayout>
 
 </LinearLayout>

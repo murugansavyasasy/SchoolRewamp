@@ -1,5 +1,9 @@
 package com.vs.schoolmessenger.Dashboard.Fragments
 
+import android.graphics.drawable.ColorDrawable
+
+import android.graphics.Color
+
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
@@ -165,11 +169,7 @@ class SettingsFragment : Fragment(), View.OnClickListener {
             ).show()
         }
 
-        if (Constant.isParentChoose) {
-            binding.rlaLblSettings.setBackgroundResource(R.drawable.gradient_theme_school)
-        } else {
-            binding.rlaLblSettings.setBackgroundResource(R.drawable.gradient_theme_school)
-        }
+        // Redesign: the Settings title sits on the white page (no coloured header band)
 
         return binding.root
     }
@@ -392,7 +392,8 @@ class SettingsFragment : Fragment(), View.OnClickListener {
         fun isCheckEnabledButton() {
             if (SharedPreference.getLanguage(requireActivity()) == isSelectedLanguage) {
                 btnConfirm.apply {
-                    alpha = 0.4f
+                    // Redesign: the disabled look comes from the button's state drawable
+                    alpha = 1f
                     isEnabled = false
                 }
             } else {
@@ -544,30 +545,26 @@ class SettingsFragment : Fragment(), View.OnClickListener {
             alertDialog.dismiss()
         }
         alertDialog.show()
-    }
-
-    private fun isSelectedImageSetting(isSelectedImage: ImageView) {
-        imgTamil.setImageResource(R.drawable.ta_language_gray)
-        imgEnglish.setImageResource(R.drawable.en_language_gray)
-        imgThai.setImageResource(R.drawable.th_language_gray)
-        imgHindi.setImageResource(R.drawable.hi_language_gray)
-        imgArabic.setImageResource(R.drawable.ara_language_gray)
-
-        when (isSelectedImage) {
-            imgTamil -> imgTamil.setImageResource(R.drawable.ta_language_orange)
-            imgEnglish -> imgEnglish.setImageResource(R.drawable.en_language_orange)
-            imgThai -> imgThai.setImageResource(R.drawable.th_language_orange)
-            imgHindi -> imgHindi.setImageResource(R.drawable.hi_language_orange)
-            imgArabic -> imgArabic.setImageResource(R.drawable.ara_language_orange)
+        // Redesign: shown as a bottom sheet
+        alertDialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            setGravity(Gravity.BOTTOM)
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            decorView.setPadding(0, 0, 0, 0)
         }
     }
 
+    private fun isSelectedImageSetting(isSelectedImage: ImageView) {
+        // Redesign: the chosen language's option card is activated (brand edge)
+        rlaTamil.isActivated = isSelectedImage == imgTamil
+        rlaEnglish.isActivated = isSelectedImage == imgEnglish
+        rlaThai.isActivated = isSelectedImage == imgThai
+        rlaHindi.isActivated = isSelectedImage == imgHindi
+        rlaArabic.isActivated = isSelectedImage == imgArabic
+    }
+
     private fun isResetBackgroud() {
-        imgTamil.setImageResource(R.drawable.ta_language_gray)
-        imgEnglish.setImageResource(R.drawable.en_language_gray)
-        imgThai.setImageResource(R.drawable.th_language_gray)
-        imgHindi.setImageResource(R.drawable.hi_language_gray)
-        imgArabic.setImageResource(R.drawable.ara_language_gray)
+        listOf(rlaTamil, rlaEnglish, rlaThai, rlaHindi, rlaArabic).forEach { it.isActivated = false }
     }
 
     private fun isRemoveCheckBox() {

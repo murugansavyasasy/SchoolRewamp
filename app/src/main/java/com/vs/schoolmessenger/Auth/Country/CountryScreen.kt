@@ -6,7 +6,8 @@ import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.view.WindowCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.MobileNumber
 import com.vs.schoolmessenger.Auth.TermsConditions.TermsAndConditions
@@ -40,6 +41,8 @@ class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickList
             statusBarBgView = binding.statusBarBackground
         )
         binding.termsCheckbox.buttonTintList = null
+        // Redesign: white header, so dark status-bar icons
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
 
 
         Log.d("CountryScreen", "onCreate triggered")
@@ -98,7 +101,13 @@ class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickList
             isCountrySelected = true
             Constant.country_details = selectedCountry
         }
-        binding.recycleCountry.layoutManager = LinearLayoutManager(this)
+        // Redesign: top-country tiles 3 per row, every other row full width
+        binding.recycleCountry.layoutManager = GridLayoutManager(this, 3).apply {
+            spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int): Int =
+                    if (mAdapter.getItemViewType(position) == CountryListAdapter.VIEW_TYPE_TILE) 1 else 3
+            }
+        }
         binding.recycleCountry.adapter = mAdapter
 
         // re-apply restored/typed search text

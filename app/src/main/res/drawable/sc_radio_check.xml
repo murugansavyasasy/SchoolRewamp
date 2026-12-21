@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable radio dot: brand circle with a white tick when checked, white with a grey ring otherwise -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:width="@dimen/twenty_four" android:height="@dimen/twenty_four">
+                <shape android:shape="oval"><solid android:color="@color/sc_primary_strong" /></shape></item>
+            <item android:width="@dimen/fourteen" android:height="@dimen/fourteen" android:gravity="center"
+                android:drawable="@drawable/ic_sc_check_bold_white" />
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:width="@dimen/twenty_four" android:height="@dimen/twenty_four">
+                <shape android:shape="oval"><solid android:color="@color/white" />
+                    <stroke android:width="@dimen/two" android:color="@color/sc_radio_ring" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

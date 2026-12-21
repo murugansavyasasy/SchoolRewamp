@@ -1,85 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Confirmation dialog (shared by ~25 screens), redesign: white card, title, optional "Selected target"
+     chip, message, Cancel / Yes. Ids and view types are unchanged. lnrMsgTicket is the Messages review
+     ticket (From / To, route, message); it stays hidden unless MessagesReview fills it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/fourty_five"
-    android:layout_marginTop="@dimen/ten"
-    android:layout_marginEnd="@dimen/fourty_five"
-    android:background="@drawable/rect_white_light_radious"
+    android:layout_margin="@dimen/sixteen"
+    android:background="@drawable/sc_dialog_card"
     android:orientation="vertical"
-    android:paddingBottom="@dimen/ten">
+    android:padding="@dimen/twenty">
 
     <TextView
         android:id="@+id/alertTitle"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/fifteen"
-        android:gravity="center"
         android:text="@string/confirmation"
-        android:textSize="@dimen/sixteen_sp" />
+        android:textAlignment="viewStart"
+        android:textSize="@dimen/twenty_one_sp" />
+
+    <!-- Messages review ticket -->
+    <LinearLayout
+        android:id="@+id/lnrMsgTicket"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sixteen"
+        android:background="@drawable/sc_msg_pass_card"
+        android:orientation="vertical"
+        android:padding="@dimen/sixteen"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sc_msg_from"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/twele_point_five_sp" />
+
+                <TextView
+                    android:id="@+id/lblTicketFrom"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/sixteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblTicketFromSub"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sc_msg_to"
+                    android:textAlignment="viewEnd"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/twele_point_five_sp" />
+
+                <TextView
+                    android:id="@+id/lblTicketTo"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:textAlignment="viewEnd"
+                    android:textSize="@dimen/sixteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblTicketToSub"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="viewEnd"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Route: dot, dashes, send icon, dashes, ring -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fourteen"
+            android:layout_marginBottom="@dimen/twele"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="@dimen/nine"
+                android:layout_height="@dimen/nine"
+                android:background="@drawable/sc_msg_dot_filled" />
+
+            <View
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/four"
+                android:layout_marginStart="@dimen/six"
+                android:layout_marginEnd="@dimen/six"
+                android:layout_weight="1"
+                android:background="@drawable/sc_dash_line" />
+
+            <ImageView
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:background="@drawable/sc_msg_round_soft"
+                android:padding="@dimen/ten"
+                android:src="@drawable/ic_sc_paper_plane_tilt"
+                app:tint="@color/sc_primary_strong" />
+
+            <View
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/four"
+                android:layout_marginStart="@dimen/six"
+                android:layout_marginEnd="@dimen/six"
+                android:layout_weight="1"
+                android:background="@drawable/sc_dash_line" />
+
+            <View
+                android:layout_width="@dimen/nine"
+                android:layout_height="@dimen/nine"
+                android:background="@drawable/sc_msg_dot_ring" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblTicketKind"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/twele_point_five_sp" />
+
+        <TextView
+            android:id="@+id/lblTicketTitle"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/three"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/seventeen_sp" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/lblSelectTarget"
-        style="@style/CustomTextStylePoppinsRegular"
+        style="@style/SC.Text.Semibold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="@dimen/ten"
+        android:layout_marginTop="@dimen/fourteen"
+        android:background="@drawable/sc_target_chip"
+        android:paddingStart="@dimen/twele"
+        android:paddingTop="@dimen/six"
+        android:paddingEnd="@dimen/twele"
+        android:paddingBottom="@dimen/six"
         android:text="@string/selected_target_1"
-        android:textColor="@color/black"
+        android:textColor="@color/sc_primary_strong"
         android:textSize="@dimen/fourteen_sp" />
 
     <TextView
         android:id="@+id/alertMessage"
-        style="@style/CustomTextStylePoppinsRegular"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginStart="@dimen/fifteen_sp"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/fifteen"
-        android:gravity="center"
-        android:text="@string/are_you_sure_want_to_send_this_message"
-        android:textColor="@color/black"
-        android:textSize="@dimen/fourteen_sp" />
-
-    <View
+        style="@style/SC.Text"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/point_five"
-        android:layout_marginTop="@dimen/twenty"
-        android:background="@color/mild_grey2" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twele"
+        android:lineSpacingExtra="@dimen/three"
+        android:text="@string/are_you_sure_want_to_send_this_message"
+        android:textAlignment="viewStart"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fifteen_sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/fourty_five"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/ten"
-        android:weightSum="2">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twenty"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btnCancel"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Semibold"
             android:layout_width="@dimen/zero"
-            android:layout_height="match_parent"
+            android:layout_height="@dimen/fifty_two"
             android:layout_weight="1"
+            android:background="@drawable/sc_btn_secondary"
             android:gravity="center"
+            android:textAlignment="center"
             android:text="@string/Cancel"
-            android:textColor="@color/navi_blue2" />
-
-        <View
-            android:layout_width="@dimen/one"
-            android:layout_height="match_parent"
-            android:background="@color/mild_grey2" />
+            android:textSize="@dimen/sixteen_sp" />
 
         <TextView
             android:id="@+id/btnOk"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="@dimen/zero"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_height="@dimen/fifty_two"
+            android:layout_marginStart="@dimen/ten"
+            android:layout_weight="1.4"
+            android:background="@drawable/sc_msg_cta"
             android:gravity="center"
+            android:textAlignment="center"
             android:text="@string/Yes"
-            android:textColor="@color/navi_blue2" />
+            android:textColor="@color/white"
+            android:textSize="@dimen/sixteen_sp" />
     </LinearLayout>
-
 </LinearLayout>

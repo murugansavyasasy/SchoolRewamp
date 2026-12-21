@@ -9,16 +9,16 @@
 
     <ImageView
         android:id="@+id/imgStatus"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="@dimen/twenty"
+        android:layout_height="@dimen/twenty"
         android:src="@drawable/questionmark_circle"/>
 
     <TextView
         android:id="@+id/txtSession"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="@dimen/twele"
         android:text="Morning"
         android:textAlignment="viewStart"
         android:textStyle="bold"/>
@@ -27,6 +27,6 @@
         android:id="@+id/txtStatus"
         android:layout_height="wrap_content"
         android:layout_width="wrap_content"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="2dp"/>
+        android:paddingHorizontal="@dimen/twele"
+        android:paddingVertical="@dimen/two"/>
 </LinearLayout>

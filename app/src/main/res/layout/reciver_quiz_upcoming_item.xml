@@ -76,7 +76,7 @@
 
             <!-- First Column -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/fifteen"
                 android:layout_weight="1"
@@ -90,7 +90,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.3"
                         android:text="@string/subject"
@@ -98,7 +98,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.05"
                         android:text=":"
@@ -107,7 +107,7 @@
                     <TextView
                         android:id="@+id/lblSubject"
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.495"
                         android:text="Tamil"
@@ -124,7 +124,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.3"
                         android:text="@string/level"
@@ -132,7 +132,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.05"
                         android:text=":"
@@ -141,7 +141,7 @@
                     <TextView
                         android:id="@+id/lblLevel"
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.495"
                         android:text="1"
@@ -158,7 +158,7 @@
 
             <!-- Second Column -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/fifteen"
                 android:layout_weight="1"
@@ -172,7 +172,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.5"
                         android:text="@string/max_marks"
@@ -180,7 +180,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.05"
                         android:text=":" />
@@ -188,7 +188,7 @@
                     <TextView
                         android:id="@+id/lblMaxMarks"
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.495"
                         android:text="50"
@@ -204,7 +204,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.5"
                         android:text="@string/question"
@@ -212,7 +212,7 @@
 
                     <TextView
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.05"
                         android:text=":"
@@ -221,7 +221,7 @@
                     <TextView
                         android:id="@+id/lblQuestion"
                         style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.495"
                         android:text="10"

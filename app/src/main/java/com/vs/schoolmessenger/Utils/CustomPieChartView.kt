@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Utils
 
+import com.vs.schoolmessenger.Utils.AppColors
+
 
 import android.animation.ValueAnimator
 import android.content.Context
@@ -26,7 +28,7 @@ class CustomPieChartView @JvmOverloads constructor(
     }
 
     private val progressPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FFA726") // Orange Color
+        color = AppColors.get(R.color.color_ffa726) // Orange Color
         style = Paint.Style.STROKE
         strokeWidth = 30f
         strokeCap = Paint.Cap.ROUND
@@ -46,7 +48,7 @@ class CustomPieChartView @JvmOverloads constructor(
         progressPaint.color = if (value == 100) {
             ContextCompat.getColor(context, R.color.green)
         } else {
-            Color.parseColor("#FFA726") // default orange
+            AppColors.get(R.color.color_ffa726) // default orange
         }
 
         val animator = ValueAnimator.ofInt(0, value).apply {

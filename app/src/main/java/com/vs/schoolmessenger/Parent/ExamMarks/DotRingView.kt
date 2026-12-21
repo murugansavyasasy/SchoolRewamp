@@ -1,5 +1,8 @@
 package com.vs.schoolmessenger.Parent.ExamMarks
 
+import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Utils.AppColors
+
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
@@ -24,9 +27,9 @@ class DotRingView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private val midDotRadius = 11f
     private val innerDotRadius = 7f
 
-    private val outerDotColor = Color.parseColor("#d4e0f6")
-    private val midDotColor = Color.parseColor("#79a7e3")
-    private val innerDotColor = Color.parseColor("#5485e1")
+    private val outerDotColor = AppColors.get(R.color.color_d4e0f6)
+    private val midDotColor = AppColors.get(R.color.color_79a7e3)
+    private val innerDotColor = AppColors.get(R.color.color_5485e1)
 
     private val outerPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val midPaint = Paint(Paint.ANTI_ALIAS_FLAG)

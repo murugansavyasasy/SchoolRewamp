@@ -5,12 +5,12 @@
     android:id="@+id/cardPayment"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="8dp"
-    android:layout_marginEnd="8dp"
-    android:layout_marginTop="6dp"
-    android:layout_marginBottom="6dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="1dp"
+    android:layout_marginStart="@dimen/eight"
+    android:layout_marginEnd="@dimen/eight"
+    android:layout_marginTop="@dimen/six"
+    android:layout_marginBottom="@dimen/six"
+    app:cardCornerRadius="@dimen/fourteen"
+    app:cardElevation="@dimen/one"
     app:cardBackgroundColor="@android:color/white">
 
     <RelativeLayout
@@ -18,16 +18,16 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="12dp"
-        android:paddingEnd="10dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp">
+        android:paddingStart="@dimen/twele"
+        android:paddingEnd="@dimen/ten"
+        android:paddingTop="@dimen/ten"
+        android:paddingBottom="@dimen/ten">
 
         <View
             android:layout_centerVertical="true"
             android:id="@+id/viewStatusDot"
-            android:layout_width="9dp"
-            android:layout_height="9dp"
+            android:layout_width="@dimen/nine"
+            android:layout_height="@dimen/nine"
             android:layout_alignParentStart="true"
             android:layout_marginEnd="@dimen/five"
             android:background="@drawable/bg_payment_pending_dot" />
@@ -55,8 +55,8 @@
                     android:text="₹11,230.00"
                     android:drawablePadding="@dimen/ten"
                     style="@style/CustomTextStylePoppinsBold"
-                    android:textColor="#172033"
-                    android:textSize="17sp"
+                    android:textColor="@color/color_172033"
+                    android:textSize="@dimen/seventeen_sp"
                   />
             </LinearLayout>
 
@@ -64,19 +64,19 @@
                 android:id="@+id/lblDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="@dimen/three"
                 android:text="02-09"
-                android:textColor="#596579"
-                android:textSize="11sp" />
+                android:textColor="@color/color_596579"
+                android:textSize="@dimen/eleven_sp" />
 
             <TextView
                 android:id="@+id/lblProofCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="@dimen/three"
                 android:text="2 photos"
-                android:textColor="#596579"
-                android:textSize="11sp" />
+                android:textColor="@color/color_596579"
+                android:textSize="@dimen/eleven_sp" />
 
         </LinearLayout>
 
@@ -86,14 +86,14 @@
             android:id="@+id/lblStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="4dp"
-            android:paddingEnd="2dp"
+            android:paddingStart="@dimen/four"
+            android:paddingEnd="@dimen/two"
             android:text="Pending"
             android:textAlignment="viewStart"
             android:drawablePadding="@dimen/five"
             android:drawableEnd="@drawable/right_ic_arrow_gray"
-            android:textColor="#E87500"
-            android:textSize="11sp"
+            android:textColor="@color/color_e87500"
+            android:textSize="@dimen/eleven_sp"
             android:textStyle="bold" />
 
     </RelativeLayout>

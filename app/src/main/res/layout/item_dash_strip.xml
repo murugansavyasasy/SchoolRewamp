@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard strip (e.g. Interaction with students): ringed icon, name and description, chevron -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/five"
+    android:paddingTop="@dimen/ten"
+    android:paddingEnd="@dimen/five">
+
+    <LinearLayout
+        android:id="@+id/lnrTile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_dash_tile_outline"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/sixty_eight"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingTop="@dimen/ten"
+        android:paddingEnd="@dimen/twele"
+        android:paddingBottom="@dimen/ten">
+
+        <FrameLayout
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
+            android:background="@drawable/sc_dash_icon_ring">
+
+            <ImageView
+                android:id="@+id/itemIcon"
+                android:layout_width="@dimen/twenty_four"
+                android:layout_height="@dimen/twenty_four"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/itemTitle"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/twenty_sp"
+                android:textSize="@dimen/fifteen_sp" />
+
+            <TextView
+                android:id="@+id/itemDescription"
+                style="@style/SC.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:layout_marginStart="@dimen/twele"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            app:tint="@color/sc_primary_strong" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/imgReadCount"
+        android:layout_width="@dimen/ten"
+        android:layout_height="@dimen/ten"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="@dimen/eight"
+        android:layout_marginEnd="@dimen/eight"
+        android:background="@drawable/bg_red_circle"
+        android:visibility="gone" />
+</FrameLayout>

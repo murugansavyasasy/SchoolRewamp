@@ -3,8 +3,8 @@
 
     <solid android:color="@android:color/white" />
     <corners
-        android:bottomLeftRadius="18dp"
-        android:bottomRightRadius="18dp"
-        android:topLeftRadius="18dp"
-        android:topRightRadius="18dp" />
+        android:bottomLeftRadius="@dimen/eighteen"
+        android:bottomRightRadius="@dimen/eighteen"
+        android:topLeftRadius="@dimen/eighteen"
+        android:topRightRadius="@dimen/eighteen" />
 </shape>

@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,7 +24,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/rytsearch1"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="@dimen/thirty_five"
         android:layout_marginStart="@dimen/ten"
         android:layout_marginTop="@dimen/fifteen"
@@ -47,8 +47,8 @@
 
         <EditText
             android:id="@+id/txtVideoMenu1"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
             android:background="@android:color/transparent"
             android:hint="@string/lblSearch"
             android:imeOptions="actionDone"
@@ -74,7 +74,7 @@
         android:gravity="end"
         android:text="Blocked Student List"
         android:textColor="@color/PrimaryColor"
-        android:textSize="15sp"
+        android:textSize="@dimen/fifteen_sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -82,8 +82,8 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcystudentdata"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:layout_marginTop="@dimen/five"
         android:background="@color/gray_white"
         android:nestedScrollingEnabled="false"
@@ -94,8 +94,8 @@
 
     <LinearLayout
         android:id="@+id/lytList"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/gray_white"
         android:gravity="center"
         android:orientation="vertical"

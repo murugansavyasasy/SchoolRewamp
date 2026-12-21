@@ -7,7 +7,7 @@
 
     <ImageView
         android:id="@+id/imgPicking"
-        android:layout_width="90dp"
+        android:layout_width="@dimen/ninety"
         android:layout_height="match_parent"
         android:layout_marginTop="@dimen/ten"
         android:layout_marginEnd="@dimen/ten"
@@ -23,8 +23,8 @@
         android:layout_height="@dimen/twenty_five"
         android:layout_alignEnd="@+id/imgPicking"
         android:layout_alignParentTop="true"
-        android:layout_marginTop="0dp"
-        android:layout_marginEnd="-11dp"
+        android:layout_marginTop="@dimen/zero"
+        android:layout_marginEnd="@dimen/minus_eleven"
         android:background="@drawable/white_circle_bg"
         android:src="@drawable/del_icon" />
 
@@ -43,8 +43,8 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
+        android:layout_marginStart="@dimen/ten"
+        android:layout_marginEnd="@dimen/ten"
         android:background="@drawable/rect_shadow_white"
         android:padding="@dimen/twenty_five"
         android:visibility="gone">
@@ -61,10 +61,10 @@
 
         <SeekBar
             android:id="@+id/tvDuration"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="@dimen/thirty"
             android:layout_centerVertical="true"
-            android:layout_marginStart="0dp"
+            android:layout_marginStart="@dimen/zero"
             android:layout_marginEnd="@dimen/twele"
             android:layout_toStartOf="@id/lblCurrentDuration"
             android:layout_toEndOf="@id/lblTime" />

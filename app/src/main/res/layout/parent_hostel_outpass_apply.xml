@@ -7,8 +7,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,7 +24,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:background="@color/light_white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -43,7 +43,7 @@
                 android:paddingTop="@dimen/ten"
                 android:paddingHorizontal="@dimen/ten"
                 android:background="@drawable/rect_radius_15"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toTopOf="@+id/lblMessageNote"
                 app:layout_constraintStart_toStartOf="parent"
@@ -61,7 +61,7 @@
                     app:layout_constraintBottom_toTopOf="@+id/lblOutpassReason"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content">
                 </TextView>
 
@@ -94,7 +94,7 @@
                     android:hint="@string/enter_reason_2"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:inputType="textMultiLine"
                     android:gravity="top|start"
                     android:scrollbars="vertical"
@@ -132,14 +132,14 @@
                     android:hint="@string/where_are_you_going"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     app:layout_constraintBottom_toTopOf="@+id/consFromTo"
                     android:layout_height="wrap_content">
 
                 </EditText>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:id="@+id/consFromTo"
                     android:layout_marginTop="@dimen/ten"
                     app:layout_constraintBottom_toTopOf="@+id/consSelectedFromAndToDate"
@@ -154,7 +154,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/lblFromDate"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:text="From Date *"
                         app:layout_constraintEnd_toStartOf="@+id/lblToDate"
                         app:layout_constraintStart_toStartOf="parent"
@@ -168,7 +168,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/lblToDate"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_marginStart="@dimen/five"
                         android:text="To Date *"
                         app:layout_constraintStart_toEndOf="@+id/lblFromDate"
@@ -180,7 +180,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_marginTop="@dimen/five"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -195,7 +195,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/selectedFromDate"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:background="@drawable/bg_stroke_white"
                         android:layout_marginEnd="@dimen/five"
                         android:text=""
@@ -217,7 +217,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/selectedToDate"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:background="@drawable/bg_stroke_white"
                         android:layout_marginStart="@dimen/five"
                         android:text=""
@@ -231,7 +231,7 @@
 
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:id="@+id/consFromToTime"
                     android:layout_marginTop="@dimen/ten"
                     app:layout_constraintBottom_toTopOf="@+id/consSelectedFromAndToDateTime"
@@ -246,7 +246,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/lblFromTime"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:text="From Time *"
                         app:layout_constraintEnd_toStartOf="@+id/lblToTime"
                         app:layout_constraintStart_toStartOf="parent"
@@ -260,7 +260,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/lblToTime"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_marginStart="@dimen/five"
                         android:text="To Time *"
                         app:layout_constraintStart_toEndOf="@+id/lblFromTime"
@@ -272,7 +272,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_marginTop="@dimen/five"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -287,7 +287,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/selectedFromTime"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:background="@drawable/rect_radius_15"
                         android:backgroundTint="@color/light_gray_16"
                         android:layout_marginEnd="@dimen/five"
@@ -306,7 +306,7 @@
                         style="@style/CustomTextStylePoppinsBold"
                         app:layout_constraintTop_toTopOf="parent"
                         android:id="@+id/selectedToTime"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:background="@drawable/rect_radius_15"
                         android:backgroundTint="@color/light_gray_16"
                         android:layout_marginStart="@dimen/five"
@@ -349,7 +349,7 @@
                     android:hint="@string/enter_contact_number"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:inputType="phone"
                     android:digits="0123456789"
                     android:singleLine="true"
@@ -363,7 +363,7 @@
                 <com.google.android.material.button.MaterialButton
 
                     android:id="@+id/lblSubmitRequest"
-                    android:minHeight="0dp"
+                    android:minHeight="@dimen/zero"
                     android:paddingVertical="@dimen/ten"
                     style="@style/CustomTextStylePoppinsBold"
                     android:layout_marginTop="@dimen/ten"
@@ -373,7 +373,7 @@
                     app:layout_constrainedWidth="true"
                     android:layout_marginBottom="@dimen/ten"
                     app:layout_constraintStart_toStartOf="parent"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_marginHorizontal="@dimen/fifteen"
                     android:textColor="@color/white"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -381,7 +381,7 @@
                     app:iconTint="@color/white"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:iconGravity="textStart"
-                    app:iconPadding="4dp"
+                    app:iconPadding="@dimen/four"
                     app:layout_constraintTop_toBottomOf="@+id/edtContactNumber"
                     android:text="@string/submit_request"
                     android:layout_height="wrap_content">
@@ -397,7 +397,7 @@
                 style="@style/CustomTextStylePoppinsBold"
                 app:layout_constraintTop_toBottomOf="@+id/consEntireApplyOutpass"
                 android:id="@+id/lblMessageNote"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:background="@drawable/rect_radius_15"
                 android:backgroundTint="@color/light_blue_15"
                 android:padding="@dimen/fifteen"

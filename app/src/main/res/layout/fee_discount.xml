@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,9 +23,9 @@
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="#f6f8fb"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/color_f6f8fb"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -49,18 +49,18 @@
 
                 <!-- Type -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/twele">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/type"
                         android:textColor="@color/fee_text_grey"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <LinearLayout
                         android:background="@drawable/bg_fee_inner"
@@ -80,18 +80,18 @@
 
                 <!-- Class -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/twele">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/discount_type"
                         android:textColor="@color/fee_text_grey"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <LinearLayout
                         android:background="@drawable/bg_fee_inner"
@@ -116,18 +116,18 @@
 
                 <!-- Class -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/twele">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/fd_class"
                         android:textColor="@color/fee_text_grey"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                    <LinearLayout
                        android:background="@drawable/bg_fee_inner"
@@ -146,18 +146,18 @@
 
                 <!-- Section -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/twele">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/Section"
                         android:textColor="@color/fee_text_grey"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <LinearLayout
                         android:background="@drawable/bg_fee_inner"
@@ -211,8 +211,8 @@
                 android:id="@+id/viewDivider"
                 android:layout_marginVertical="@dimen/three"
                 android:layout_width="match_parent"
-                android:background="#f6f8fb"
-                android:layout_height="2dp">
+                android:background="@color/color_f6f8fb"
+                android:layout_height="@dimen/two">
             </View>
 
             <!-- From / To (visible only when toggle is ON) -->
@@ -225,18 +225,18 @@
                 android:visibility="gone">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:padding="6dp">
+                    android:padding="@dimen/six">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/from"
                         android:textColor="@color/fee_text_grey"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <TextView
                         android:id="@+id/tvFromDate"
@@ -245,7 +245,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/five"
                         android:background="@drawable/bg_fee_inner"
-                        android:backgroundTint="#efeff0"
+                        android:backgroundTint="@color/athens_gray"
                         android:drawableEnd="@drawable/ic_sample_arrow_icon"
                         android:drawablePadding="@dimen/five"
                         android:padding="@dimen/five"
@@ -254,18 +254,18 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:padding="6dp">
+                    android:padding="@dimen/six">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/to"
                         android:textColor="@color/fee_text_grey"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/twele_sp" />
 
                     <TextView
                         android:id="@+id/tvToDate"
@@ -274,7 +274,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/five"
                         android:background="@drawable/bg_fee_inner"
-                        android:backgroundTint="#efeff0"
+                        android:backgroundTint="@color/athens_gray"
                         android:drawableEnd="@drawable/ic_sample_arrow_icon"
                         android:drawablePadding="@dimen/five"
                         android:padding="@dimen/five"
@@ -287,7 +287,7 @@
         <!-- ================= SCROLLING CONTENT ================= -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_height="@dimen/zero"
             android:layout_weight="1">
 
             <androidx.core.widget.NestedScrollView
@@ -307,11 +307,11 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginHorizontal="@dimen/twenty"
+                        android:layout_marginTop="@dimen/twele"
                         android:background="@drawable/bg_fee_card_single"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="@dimen/sixteen">
 
                         <TextView
                             android:id="@+id/labeltypes"
@@ -319,7 +319,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/total_discount"
                             android:textColor="@color/fee_text_grey"
-                            android:textSize="12sp" />
+                            android:textSize="@dimen/twele_sp" />
 
                         <TextView
                             android:id="@+id/tvTotalDiscount"
@@ -328,20 +328,20 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/three"
                             android:textColor="@color/black"
-                            android:textSize="28sp" />
+                            android:textSize="@dimen/twenty_eight_sp" />
 
                         <TextView
                             android:id="@+id/tvRecordsAndCategoriesCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/fee_text_grey"
-                            android:textSize="12sp" />
+                            android:textSize="@dimen/twele_sp" />
 
                         <View
                             android:layout_width="match_parent"
-                            android:layout_height="0.5dp"
+                            android:layout_height="@dimen/point_five"
                             android:layout_marginVertical="@dimen/five"
-                            android:background="#e8e8e8" />
+                            android:background="@color/color_e8e8e8" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -350,7 +350,7 @@
                             android:orientation="horizontal">
 
                             <LinearLayout
-                                android:layout_width="0dp"
+                                android:layout_width="@dimen/zero"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:orientation="vertical">
@@ -360,7 +360,7 @@
                                     android:layout_height="wrap_content"
                                     android:text="@string/discount"
                                     android:textColor="@color/fee_text_grey"
-                                    android:textSize="12sp" />
+                                    android:textSize="@dimen/twele_sp" />
 
                                 <TextView
                                     android:id="@+id/lblPaidFee"
@@ -369,11 +369,11 @@
                                     android:layout_marginTop="@dimen/three"
                                     android:fontFamily="@font/poppins_bold"
                                     android:textColor="@color/fee_orange"
-                                    android:textSize="20sp" />
+                                    android:textSize="@dimen/twenty_sp" />
                             </LinearLayout>
 
                             <LinearLayout
-                                android:layout_width="0dp"
+                                android:layout_width="@dimen/zero"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:orientation="vertical">
@@ -383,7 +383,7 @@
                                     android:layout_height="wrap_content"
                                     android:text="@string/subsidy"
                                     android:textColor="@color/fee_text_grey"
-                                    android:textSize="12sp" />
+                                    android:textSize="@dimen/twele_sp" />
 
                                 <TextView
                                     android:id="@+id/lblDiscountFee"
@@ -392,7 +392,7 @@
                                     android:layout_marginTop="@dimen/three"
                                     android:fontFamily="@font/poppins_bold"
                                     android:textColor="@color/fee_blue"
-                                    android:textSize="20sp" />
+                                    android:textSize="@dimen/twenty_sp" />
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
@@ -401,18 +401,18 @@
                         style="@style/CustomTextStylePoppinsBold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="36dp"
-                        android:layout_marginTop="20dp"
-                        android:layout_marginBottom="8dp"
+                        android:layout_marginStart="@dimen/thirty_six"
+                        android:layout_marginTop="@dimen/twenty"
+                        android:layout_marginBottom="@dimen/eight"
                         android:text="@string/fd_categories"
                         android:textColor="@color/fee_text_grey"
-                        android:textSize="15sp" />
+                        android:textSize="@dimen/fifteen_sp" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rcyFeeDiscount"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginHorizontal="@dimen/twenty"
                         android:nestedScrollingEnabled="false" />
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>

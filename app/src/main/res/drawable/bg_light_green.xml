@@ -2,6 +2,6 @@
     <solid
         android:color="@color/light_custom_green"
         android:shape="rectangle" />
-    <corners android:radius="10dp" />
+    <corners android:radius="@dimen/ten" />
 
 </shape>

@@ -1,77 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One onboarding page (OnboardingAdapter), redesign: the page's illustration on the stage (the
+     adapter inflates sc_onboarding_art_N into frmArt and scales it to fit; pages without one show the
+     API image in imgOnboard), then the title from the API (txtTitle) and the page's feature chips
+     (sc_onboarding_chips_N into frmChips) in a fixed-height block; the stage ends 24dp above the title, like the design, so the page indicator in
+     new_features.xml always sits just above the title. txtDesc stays hidden, as before. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/white">
+    android:layout_height="match_parent">
 
-    <!-- Wave at bottom -->
-    <ImageView
-        android:id="@+id/imgWaveBackground"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:adjustViewBounds="true"
-        android:scaleType="fitXY"
-        android:src="@drawable/wave_primary_colour"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <!-- Main image floating above wave -->
-    <ImageView
-        android:id="@+id/imgOnboard"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="-50dp"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
-        android:src="@drawable/disabled_girl_in_involved_in_business_presentation_discussion"
-        app:layout_constraintBottom_toTopOf="@id/imgWaveBackground"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.35"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintWidth_percent="0.9" />
-
-    <!-- 📝 Scrollable text content -->
-    <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/imgOnboard"
+    <FrameLayout
+        android:id="@+id/frmStage"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:layout_marginBottom="@dimen/twenty_four"
+        android:clipChildren="false"
+        app:layout_constraintBottom_toTopOf="@id/lnrTitleBlock"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <FrameLayout
+            android:id="@+id/frmArt"
+            android:layout_width="@dimen/three_ninety"
+            android:layout_height="@dimen/five_fourty"
+            android:layout_gravity="bottom|center_horizontal"
+            android:clipChildren="false"
+            android:importantForAccessibility="noHideDescendants" />
+
+        <ImageView
+            android:id="@+id/imgOnboard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/twenty_four"
+            android:layout_marginTop="@dimen/sixty_four"
+            android:layout_marginEnd="@dimen/twenty_four"
+            android:layout_marginBottom="@dimen/fourty"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrTitleBlock"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/one_seventy"
+        android:layout_marginStart="@dimen/twenty_four"
+        android:layout_marginEnd="@dimen/twenty_four"
+        android:layout_marginBottom="@dimen/sixteen"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/txtTitle"
+            style="@style/SC.Text.Display"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/twenty"
-            android:paddingTop="60dp">
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:text="" />
 
-            <TextView
-                android:id="@+id/txtTitle"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="4"
-                android:text="Super Easy Transaction"
-                android:textColor="@color/PrimaryColor"
-                android:textSize="@dimen/thirty_sp" />
+        <!-- Chips scroll sideways if a translation makes the row wider than the screen -->
+        <HorizontalScrollView
+            android:id="@+id/frmChips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fourteen"
+            android:overScrollMode="never"
+            android:scrollbars="none" />
+    </LinearLayout>
 
-            <TextView
-                android:id="@+id/txtDesc"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Pay anything, anywhere, anytime more easy with this emoney. This is a long sample text that will now scroll properly without being hidden behind the image or wave. Just keep adding more text to test scrolling comfortably."
-                android:textColor="#808080"
-                android:textSize="@dimen/fourteen_sp"
-                android:visibility="gone" />
-        </LinearLayout>
-
-
-    </ScrollView>
+    <TextView
+        android:id="@+id/txtDesc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

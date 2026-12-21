@@ -2,14 +2,14 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Background color -->
-    <solid android:color="#FEF9E7" />
+    <solid android:color="@color/color_fef9e7" />
 
     <!-- Border -->
     <stroke
-        android:width="1dp"
-        android:color="#FAC53F" />
+        android:width="@dimen/one"
+        android:color="@color/color_fac53f" />
 
     <!-- Corner radius -->
-    <corners android:radius="5dp" />
+    <corners android:radius="@dimen/five" />
 
 </shape>

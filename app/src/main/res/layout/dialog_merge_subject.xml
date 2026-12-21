@@ -5,24 +5,24 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/dialog_bg"
-    android:padding="20dp">
+    android:padding="@dimen/twenty">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Duplicate Subjects Found"
-        android:textColor="#1A1A2E"
-        android:textSize="17sp"
+        android:textColor="@color/color_1a1a2e"
+        android:textSize="@dimen/seventeen_sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginBottom="@dimen/sixteen"
         android:text="The same subject exists in multiple sections.\nChoose how to enter the test details:"
-        android:textColor="#757575"
-        android:textSize="13sp" />
+        android:textColor="@color/color_757575"
+        android:textSize="@dimen/thirteen_sp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcMergeOptions"
@@ -33,8 +33,8 @@
     <Button
         android:id="@+id/btnConfirmMerge"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="20dp"
+        android:layout_height="@dimen/fourty_eight"
+        android:layout_marginTop="@dimen/twenty"
         android:text="Confirm"
         android:textColor="@color/white"
         android:background="@drawable/rect_primary_rounded" />

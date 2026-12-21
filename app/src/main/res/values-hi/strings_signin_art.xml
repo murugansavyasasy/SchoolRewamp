@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustrations (layout/sc_signin_art_*). "School Chimes", "Ramesh Kumar", "SSS ATTENDANCE" stay as-is. -->
+<resources>
+    <string name="sc_art_school_chimes">School Chimes</string>
+    <string name="sc_art_staff_name">Ramesh Kumar</string>
+    <string name="sc_art_school_name">SSS ATTENDANCE</string>
+    <string name="sc_art_mobile_number">मोबाइल नंबर</string>
+    <string name="sc_art_next">आगे,</string>
+    <string name="sc_art_enter_password">अपना पासवर्ड डालें</string>
+    <string name="sc_art_choose_role">अपनी भूमिका चुनें</string>
+    <string name="sc_art_staff_role">प्रधानाचार्य</string>
+    <string name="sc_art_verification_code">सत्यापन कोड</string>
+    <string name="sc_art_new_password">नया पासवर्ड</string>
+</resources>

@@ -7,10 +7,10 @@
 
     <!-- Black stroke/border -->
     <stroke
-        android:width="0.5dp"
+        android:width="@dimen/point_five"
         android:color="@android:color/black" />
 
     <!-- Rounded corners -->
-    <corners android:radius="8dp" />
+    <corners android:radius="@dimen/eight" />
 
 </shape>

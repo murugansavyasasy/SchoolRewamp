@@ -6,7 +6,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/consHeader"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_top_curve"
         android:paddingVertical="@dimen/twenty"
@@ -19,7 +19,7 @@
             android:textAlignment="viewStart"
             android:id="@+id/lblRoomNo"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/ten"
             android:layout_marginEnd="@dimen/five"
@@ -39,7 +39,7 @@
             android:layout_marginEnd="@dimen/fifteen"
             android:padding="@dimen/five"
             android:background="@drawable/circle_bg"
-            android:backgroundTint="#4b70dc"
+            android:backgroundTint="@color/color_4b70dc"
             android:src="@drawable/close_icon"
             app:layout_constraintBottom_toBottomOf="@+id/lblRoomNo"
             app:layout_constraintEnd_toEndOf="parent"
@@ -60,7 +60,7 @@
         <TextView
             android:id="@+id/lblStudentsBeds"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:textAlignment="viewStart"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/ten"
@@ -77,7 +77,7 @@
             android:id="@+id/lblHostelName"
             android:textAlignment="viewStart"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/ten"
             android:text=""
@@ -91,12 +91,12 @@
         </TextView>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/twenty"
             android:layout_marginTop="@dimen/ten"
             android:background="@drawable/green_bg_radius"
-            android:backgroundTint="#335fdc"
+            android:backgroundTint="@color/very_little_blue_7"
             android:padding="@dimen/five"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@+id/lblStudentsBeds"
@@ -106,7 +106,7 @@
             <TextView
                 android:id="@+id/lblProgress"
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ten"
                 android:layout_marginEnd="@dimen/five"
@@ -120,7 +120,7 @@
             <TextView
                 android:id="@+id/lblMarkedPercentage"
                 style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/five"
                 android:gravity="end"
@@ -143,7 +143,7 @@
             <ProgressBar
                 android:id="@+id/proAttendanceProgressBar"
                 style="@android:style/Widget.ProgressBar.Horizontal"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="@dimen/five"
                 android:layout_marginTop="@dimen/fifteen"
                 android:layout_marginBottom="@dimen/eight"
@@ -162,7 +162,7 @@
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nested_scrollview"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/zero"
         android:layout_marginBottom="@dimen/five"
         app:layout_constraintBottom_toTopOf="@+id/lblMarkAttendance"
         app:layout_constraintEnd_toEndOf="parent"
@@ -171,11 +171,11 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp">
+            android:layout_height="@dimen/zero">
 
             <TextView
                 android:id="@+id/lblSelectDate"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/ten"
                 android:layout_marginTop="@dimen/ten"
@@ -292,7 +292,7 @@
 
             <LinearLayout
                 android:id="@+id/activityMain"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
                 android:paddingTop="@dimen/sixteen"
@@ -347,11 +347,11 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/activityMain"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_marginHorizontal="@dimen/five"
                 android:background="@color/light_gray_11"
                 app:layout_constraintBottom_toTopOf="@+id/lblStudenttList"
-                android:layout_height="1dp">
+                android:layout_height="@dimen/one">
 
             </View>
 
@@ -365,14 +365,14 @@
                 app:layout_constraintTop_toBottomOf="@+id/divder2"
                 android:id="@+id/lblStudenttList"
                 app:layout_constraintBottom_toTopOf="@+id/rcRoomAttendance"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content">
 
             </TextView>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcRoomAttendance"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/ten"
                 android:layout_marginTop="@dimen/ten"
@@ -398,7 +398,7 @@
             <TextView
                 android:id="@+id/lblErrorMessage"
                 style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="0dp"
+                android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/twenty"
                 android:gravity="center"
@@ -427,13 +427,13 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/lblMarkAttendance"
         style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/fifteen"
         android:layout_marginTop="@dimen/five"
         android:layout_marginBottom="@dimen/ten"
         android:background="@drawable/primary_rect_radius"
-        android:minHeight="0dp"
+        android:minHeight="@dimen/zero"
         android:paddingVertical="@dimen/ten"
         android:text="@string/mark_attendance"
         android:textColor="@color/white"

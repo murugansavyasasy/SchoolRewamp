@@ -9,23 +9,23 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="8dp"
+        android:layout_margin="@dimen/eight"
         app:cardBackgroundColor="@android:color/white"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="4dp">
+        app:cardCornerRadius="@dimen/twenty"
+        app:cardElevation="@dimen/four">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="14dp">
+            android:padding="@dimen/fourteen">
 
             <!-- Play / Pause -->
             <ImageView
                 android:id="@+id/imgPlayAudio"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="@dimen/fourty_four"
+                android:layout_height="@dimen/fourty_four"
                 android:layout_centerVertical="true"
-                android:padding="10dp"
+                android:padding="@dimen/ten"
                 android:src="@drawable/play_icon_2" />
 
             <!-- Running / Current Time (start side) -->
@@ -34,14 +34,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="@dimen/six"
                 android:layout_toEndOf="@id/imgPlayAudio"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:minWidth="36dp"
+                android:minWidth="@dimen/thirty_six"
                 android:text="0:00"
                 android:textColor="@color/black"
-                android:textSize="14sp" />
+                android:textSize="@dimen/fourteen_sp" />
 
             <!-- Total Duration (end side) -->
             <TextView
@@ -50,25 +50,25 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="@dimen/ten"
                 android:fontFamily="sans-serif-medium"
                 android:text="0:00"
                 android:textColor="@color/black"
-                android:textSize="14sp" />
+                android:textSize="@dimen/fourteen_sp" />
 
             <!-- SeekBar -->
             <SeekBar
                 android:id="@+id/seekBarAudio"
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
+                android:layout_height="@dimen/thirty_six"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_marginEnd="@dimen/ten"
                 android:layout_toStartOf="@id/lblDuration"
                 android:layout_toEndOf="@id/lblCurrentTime"
                 android:max="100"
-                android:paddingStart="9dp"
-                android:paddingEnd="0dp" />
+                android:paddingStart="@dimen/nine"
+                android:paddingEnd="@dimen/zero" />
 
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
@@ -79,10 +79,10 @@
         android:layout_width="@dimen/twenty_five"
         android:layout_height="@dimen/twenty_five"
         android:layout_gravity="top|end"
-        android:layout_marginTop="-2dp"
-        android:layout_marginEnd="-2dp"
+        android:layout_marginTop="@dimen/minus_two"
+        android:layout_marginEnd="@dimen/minus_two"
         android:background="@drawable/white_circle_bg"
-        android:elevation="10dp"
+        android:elevation="@dimen/ten"
         android:src="@drawable/del_icon" />
 
 </FrameLayout>

@@ -1,55 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Call us bottom sheet (OTP.isShowContactNumber, BottomSheetDialog): handle, title and the two support
+     numbers from the API (txtNumberOne / txtNumberTwo, tap opens the dialer). imgOne / imgTwo stay in the
+     layout for the code but the phone badge is drawn on each row. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/light_gray1"
     android:orientation="vertical"
-    android:padding="@dimen/fifteen">
+    android:paddingStart="@dimen/twenty_four"
+    android:paddingTop="@dimen/twele"
+    android:paddingEnd="@dimen/twenty_four"
+    android:paddingBottom="@dimen/twenty_eight">
 
-    <ImageView
-        android:id="@+id/imgOne"
-        android:layout_width="@dimen/fourty_five"
-        android:layout_height="@dimen/fourty_five"
-        android:layout_marginStart="@dimen/ten"
-        android:src="@drawable/phone_call_icon">
-
-    </ImageView>
-
-    <TextView
-        android:id="@+id/txtNumberOne"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_toEndOf="@+id/imgOne"
-        android:padding="@dimen/ten"
-        android:text=""
-        android:textSize="@dimen/fifteen_sp" />
-
-
-    <ImageView
-        android:id="@+id/imgTwo"
-        android:layout_width="@dimen/fourty_five"
-        android:layout_height="@dimen/fourty_five"
-        android:layout_below="@+id/imgOne"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/ten"
-        android:src="@drawable/phone_call_icon">
-
-    </ImageView>
+    <View
+        android:layout_width="@dimen/thirty_six"
+        android:layout_height="@dimen/four"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/sc_sheet_handle" />
 
     <TextView
-        android:id="@+id/txtNumberTwo"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/txtNumberOne"
-        android:layout_marginStart="@dimen/ten"
+        android:layout_marginTop="@dimen/eighteen"
+        android:lineHeight="@dimen/twenty_eight_sp"
+        android:text="@string/contact_us"
+        android:textSize="@dimen/twenty_two_sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eighteen"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/imgOne"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_call_icon"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtNumberOne"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_call_row"
+            android:drawablePadding="@dimen/fourteen"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center_vertical"
+            android:letterSpacing="0.02"
+            android:minHeight="@dimen/sixty_four"
+            android:paddingStart="@dimen/ten"
+            android:paddingEnd="@dimen/sixteen"
+            android:text=""
+            android:textSize="@dimen/nineteen_sp"
+            app:drawableStartCompat="@drawable/sc_call_icon" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/ten"
-        android:layout_toEndOf="@+id/imgTwo"
-        android:padding="@dimen/ten"
-        android:text=""
-        android:textSize="@dimen/fifteen_sp" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
+        <ImageView
+            android:id="@+id/imgTwo"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_call_icon"
+            android:visibility="gone" />
 
-</RelativeLayout>
+        <TextView
+            android:id="@+id/txtNumberTwo"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_call_row"
+            android:drawablePadding="@dimen/fourteen"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center_vertical"
+            android:letterSpacing="0.02"
+            android:minHeight="@dimen/sixty_four"
+            android:paddingStart="@dimen/ten"
+            android:paddingEnd="@dimen/sixteen"
+            android:text=""
+            android:textSize="@dimen/nineteen_sp"
+            app:drawableStartCompat="@drawable/sc_call_icon" />
+    </LinearLayout>
+
+</LinearLayout>

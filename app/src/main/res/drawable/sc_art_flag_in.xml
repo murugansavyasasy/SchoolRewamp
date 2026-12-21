@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign-in illustration: small round India flag (three horizontal stripes, clipped to a circle). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="18"
+    android:viewportHeight="18">
+    <clip-path android:pathData="M0,9a9,9 0,1 0,18 0a9,9 0,1 0,-18 0Z" />
+    <path android:fillColor="@color/sc_art_flag_saffron" android:pathData="M0,0h18v6h-18z" />
+    <path android:fillColor="@android:color/white" android:pathData="M0,6h18v6h-18z" />
+    <path android:fillColor="@color/sc_art_flag_green" android:pathData="M0,12h18v6h-18z" />
+</vector>

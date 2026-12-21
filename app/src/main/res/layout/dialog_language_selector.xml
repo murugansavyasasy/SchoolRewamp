@@ -1,397 +1,430 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="wrap_content"
+<!-- Select language (SettingsFragment), redesign: bottom sheet with option cards (glyph tile, names, radio
+     dot) and Confirm, enabled only for a different language. Ids and view types are unchanged; the chosen
+     row is activated in code. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/sc_sheet_top"
     android:orientation="vertical"
-    android:padding="@dimen/twenty">
+    android:paddingStart="@dimen/twenty"
+    android:paddingTop="@dimen/ten"
+    android:paddingEnd="@dimen/twenty"
+    android:paddingBottom="@dimen/twenty_eight">
+
+    <View
+        android:layout_width="@dimen/fourty"
+        android:layout_height="@dimen/four"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/sc_sheet_handle" />
 
     <RelativeLayout
         android:id="@+id/lblSelectLanguage"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/fifteen"
-            android:text="@string/lblSelectlanguage"
-            android:textColor="@color/black"
-            android:textSize="@dimen/fifteen_sp"
-            android:textStyle="bold">
-
-
-        </TextView>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ten">
 
         <ImageView
             android:id="@+id/imgClose"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
             android:layout_alignParentEnd="true"
-            android:src="@drawable/close_red_color">
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="@dimen/minus_twele"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/Close"
+            android:padding="@dimen/fourteen"
+            android:src="@drawable/ic_sc_x_bold2"
+            app:tint="@color/sc_ink" />
 
-        </ImageView>
-
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/imgClose"
+            android:text="@string/lblSelectlanguage"
+            android:textSize="@dimen/twenty_sp" />
     </RelativeLayout>
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/rlaLanguageSelect"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/lblSelectLanguage">
-
+        android:orientation="vertical">
 
         <RelativeLayout
             android:id="@+id/rlaEnglish"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/five"
-            android:layout_marginTop="@dimen/twenty"
-            android:padding="@dimen/five">
+            android:layout_height="@dimen/seventy_six"
+            android:layout_marginTop="@dimen/ten"
+            android:background="@drawable/sc_option_card"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/sixteen"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/lblGlyphEnglish"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/fifty"
+                android:layout_height="@dimen/fifty"
+                android:layout_centerVertical="true"
+                android:background="@drawable/sc_art_well"
+                android:backgroundTint="@color/sc_primary_soft"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="Aa"
+                android:textAlignment="center"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twenty_sp" />
+
+            <!-- Old language art (kept for the code; hidden) -->
+            <ImageView
+                android:id="@+id/imgEnglish"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/zero"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
 
             <CheckBox
                 android:id="@+id/chEnglish"
-                style="@style/CustomCheckbox"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:button="@drawable/sc_radio_check"
+                android:gravity="center"
+                app:buttonTint="@null" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:padding="@dimen/five"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                tools:ignore="MissingConstraints" />
-
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/chEnglish">
+                android:layout_marginStart="@dimen/fourteen"
+                android:layout_toStartOf="@id/chEnglish"
+                android:layout_toEndOf="@id/lblGlyphEnglish"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/lblEnglish"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/lblEnglish"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textStyle="bold"></TextView>
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblEnglish"
-                    android:layout_marginTop="@dimen/ten"
                     android:text="English"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"></TextView>
-
-                <ImageView
-                    android:id="@+id/imgEnglish"
-                    android:layout_width="@dimen/fourty"
-                    android:layout_height="@dimen/fourty"
-                    android:layout_alignParentEnd="true"
-                    android:src="@drawable/en_language_gray">
-
-                </ImageView>
-            </RelativeLayout>
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
         </RelativeLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/point_five"
-            android:layout_below="@+id/rlaEnglish"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@color/grey">
-
-        </View>
-
 
         <RelativeLayout
             android:id="@+id/rlaTamil"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/rlaEnglish"
-            android:layout_marginStart="@dimen/five"
-            android:layout_marginTop="@dimen/twenty"
-            android:padding="@dimen/five"
+            android:layout_height="@dimen/seventy_six"
+            android:layout_marginTop="@dimen/ten"
+            android:background="@drawable/sc_option_card"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/sixteen"
             android:visibility="gone">
+
+            <TextView
+                android:id="@+id/lblGlyphTamil"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/fifty"
+                android:layout_height="@dimen/fifty"
+                android:layout_centerVertical="true"
+                android:background="@drawable/sc_art_well"
+                android:backgroundTint="@color/sc_primary_soft"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="த"
+                android:textAlignment="center"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twenty_sp" />
+
+            <!-- Old language art (kept for the code; hidden) -->
+            <ImageView
+                android:id="@+id/imgTamil"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/zero"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
 
             <CheckBox
                 android:id="@+id/chTamil"
-                style="@style/CustomCheckbox"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:button="@drawable/sc_radio_check"
+                android:gravity="center"
+                app:buttonTint="@null" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:padding="@dimen/five"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                tools:ignore="MissingConstraints" />
-
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/chTamil">
+                android:layout_marginStart="@dimen/fourteen"
+                android:layout_toStartOf="@id/chTamil"
+                android:layout_toEndOf="@id/lblGlyphTamil"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/lblTamil"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/lblTamil1"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textStyle="bold"></TextView>
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblTamil"
-                    android:layout_marginTop="@dimen/ten"
                     android:text="@string/lblTamil"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"></TextView>
-
-                <ImageView
-                    android:id="@+id/imgTamil"
-                    android:layout_width="@dimen/fourty"
-                    android:layout_height="@dimen/fourty"
-                    android:layout_alignParentEnd="true"
-                    android:src="@drawable/ta_language_gray">
-
-                </ImageView>
-            </RelativeLayout>
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
         </RelativeLayout>
-
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/point_five"
-            android:layout_below="@+id/rlaTamil"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@color/grey">
-
-        </View>
 
         <RelativeLayout
             android:id="@+id/rlaThai"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/rlaTamil"
-            android:layout_marginStart="@dimen/five"
-            android:layout_marginTop="@dimen/twenty"
-            android:padding="@dimen/five"
+            android:layout_height="@dimen/seventy_six"
+            android:layout_marginTop="@dimen/ten"
+            android:background="@drawable/sc_option_card"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/sixteen"
             android:visibility="gone">
+
+            <TextView
+                android:id="@+id/lblGlyphThai"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/fifty"
+                android:layout_height="@dimen/fifty"
+                android:layout_centerVertical="true"
+                android:background="@drawable/sc_art_well"
+                android:backgroundTint="@color/sc_primary_soft"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="ท"
+                android:textAlignment="center"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twenty_sp" />
+
+            <!-- Old language art (kept for the code; hidden) -->
+            <ImageView
+                android:id="@+id/imgThai"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/zero"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
 
             <CheckBox
                 android:id="@+id/chThai"
-                style="@style/CustomCheckbox"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:button="@drawable/sc_radio_check"
+                android:gravity="center"
+                app:buttonTint="@null" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:padding="@dimen/five"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                tools:ignore="MissingConstraints" />
-
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/chThai">
+                android:layout_marginStart="@dimen/fourteen"
+                android:layout_toStartOf="@id/chThai"
+                android:layout_toEndOf="@id/lblGlyphThai"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/lblThai"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/lblThai1"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textStyle="bold"></TextView>
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblThai"
-                    android:layout_marginTop="@dimen/ten"
                     android:text="@string/lblThai"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"></TextView>
-
-                <ImageView
-                    android:id="@+id/imgThai"
-                    android:layout_width="@dimen/fourty"
-                    android:layout_height="@dimen/fourty"
-                    android:layout_alignParentEnd="true"
-                    android:src="@drawable/th_language_gray">
-
-                </ImageView>
-            </RelativeLayout>
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
         </RelativeLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/point_five"
-            android:layout_below="@+id/rlaThai"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@color/grey"></View>
 
         <RelativeLayout
             android:id="@+id/rlaHindi"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/rlaThai"
-            android:layout_marginStart="@dimen/five"
-            android:layout_marginTop="@dimen/twenty"
-            android:padding="@dimen/five"
+            android:layout_height="@dimen/seventy_six"
+            android:layout_marginTop="@dimen/ten"
+            android:background="@drawable/sc_option_card"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/sixteen"
             android:visibility="gone">
+
+            <TextView
+                android:id="@+id/lblGlyphHindi"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/fifty"
+                android:layout_height="@dimen/fifty"
+                android:layout_centerVertical="true"
+                android:background="@drawable/sc_art_well"
+                android:backgroundTint="@color/sc_primary_soft"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="अ"
+                android:textAlignment="center"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twenty_sp" />
+
+            <!-- Old language art (kept for the code; hidden) -->
+            <ImageView
+                android:id="@+id/imgHindi"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/zero"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
 
             <CheckBox
                 android:id="@+id/chHindi"
-                style="@style/CustomCheckbox"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:button="@drawable/sc_radio_check"
+                android:gravity="center"
+                app:buttonTint="@null" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:padding="@dimen/five"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                tools:ignore="MissingConstraints" />
-
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/chHindi">
+                android:layout_marginStart="@dimen/fourteen"
+                android:layout_toStartOf="@id/chHindi"
+                android:layout_toEndOf="@id/lblGlyphHindi"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/lblHindi"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/lblHindi1"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textStyle="bold"></TextView>
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblHindi"
-                    android:layout_marginTop="@dimen/ten"
                     android:text="@string/lblHindi"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"></TextView>
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+        </RelativeLayout>
 
-                <ImageView
-                    android:id="@+id/imgHindi"
-                    android:layout_width="@dimen/fourty"
-                    android:layout_height="@dimen/fourty"
-                    android:layout_alignParentEnd="true"
-                    android:src="@drawable/hi_language_gray">
+        <RelativeLayout
+            android:id="@+id/rlaArabic"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/seventy_six"
+            android:layout_marginTop="@dimen/ten"
+            android:background="@drawable/sc_option_card"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/sixteen"
+            android:visibility="visible">
 
-                </ImageView>
-            </RelativeLayout>
+            <TextView
+                android:id="@+id/lblGlyphArabic"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/fifty"
+                android:layout_height="@dimen/fifty"
+                android:layout_centerVertical="true"
+                android:background="@drawable/sc_art_well"
+                android:backgroundTint="@color/sc_primary_soft"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="ع"
+                android:textAlignment="center"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twenty_sp" />
+
+            <!-- Old language art (kept for the code; hidden) -->
+            <ImageView
+                android:id="@+id/imgArabic"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/zero"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <CheckBox
+                android:id="@+id/chArabic"
+                android:layout_width="@dimen/fourty"
+                android:layout_height="@dimen/fourty"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:button="@drawable/sc_radio_check"
+                android:gravity="center"
+                app:buttonTint="@null" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/fourteen"
+                android:layout_toStartOf="@id/chArabic"
+                android:layout_toEndOf="@id/lblGlyphArabic"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lblArabic"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="عربي"
+                    android:textSize="@dimen/seventeen_sp" />
+
+                <TextView
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Arabic"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
         </RelativeLayout>
 
         <View
             android:id="@+id/view4"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/point_five"
-            android:layout_below="@+id/rlaHindi"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_marginTop="@dimen/ten"
-            android:layout_marginBottom="@dimen/ten"
-            android:background="@color/grey"></View>
-
-
-        <RelativeLayout
-            android:id="@+id/rlaArabic"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/view4"
-            android:layout_marginStart="@dimen/five"
-            android:padding="@dimen/five"
-            android:visibility="visible">
-
-            <CheckBox
-                android:id="@+id/chArabic"
-                style="@style/CustomCheckbox"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:padding="@dimen/five"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                tools:ignore="MissingConstraints" />
-
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/chArabic">
-
-                <TextView
-                    android:id="@+id/lblArabic"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="عربي"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textStyle="bold"></TextView>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblArabic"
-                    android:layout_marginTop="@dimen/ten"
-                    android:text="Arabic"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"></TextView>
-
-                <ImageView
-                    android:id="@+id/imgArabic"
-                    android:layout_width="@dimen/fourty"
-                    android:layout_height="@dimen/fourty"
-                    android:layout_alignParentEnd="true"
-                    android:src="@drawable/hi_language_gray">
-
-                </ImageView>
-            </RelativeLayout>
-        </RelativeLayout>
-
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/point_five"
-            android:layout_below="@+id/rlaArabic"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_marginTop="@dimen/ten"
-            android:layout_marginBottom="@dimen/ten"
-            android:background="@color/grey"
-            android:visibility="gone"></View>
-    </RelativeLayout>
+            android:layout_height="@dimen/zero" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/btnConfirm"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/rlaLanguageSelect"
-        android:layout_centerHorizontal="true"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/fifty_six"
         android:layout_marginTop="@dimen/twenty"
-        android:background="@drawable/rect_btn_orange"
-        android:paddingHorizontal="@dimen/thirteen"
-        android:paddingVertical="@dimen/four"
+        android:background="@drawable/sc_btn_primary_state"
+        android:gravity="center"
         android:text="@string/lblConfirm"
-        android:textColor="@color/white"
-        android:textStyle="bold">
-
-    </TextView>
-</RelativeLayout>
+        android:textAlignment="center"
+        android:textColor="@color/sc_btn_primary_text"
+        android:textSize="@dimen/eighteen_sp" />
+</LinearLayout>

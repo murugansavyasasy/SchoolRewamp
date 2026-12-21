@@ -4,10 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp"
+    android:layout_marginBottom="@dimen/sixteen"
     android:background="@drawable/bg_one_view_card"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/sixteen">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,12 +18,12 @@
         <TextView
             android:id="@+id/lblLeaveReason"
             style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
             android:layout_weight="1"
             android:textColor="@color/one_view_text"
-            android:textSize="16sp"
+            android:textSize="@dimen/sixteen_sp"
             tools:text="Function" />
 
         <!-- Status pill: icon + label, colours set per status in the adapter -->
@@ -31,19 +31,19 @@
             android:id="@+id/lytLeaveStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/twele"
             android:background="@drawable/bg_one_view_status_waiting"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="10dp"
-            android:paddingBottom="4dp">
+            android:paddingStart="@dimen/ten"
+            android:paddingTop="@dimen/four"
+            android:paddingEnd="@dimen/ten"
+            android:paddingBottom="@dimen/four">
 
             <ImageView
                 android:id="@+id/imgLeaveStatus"
-                android:layout_width="12dp"
-                android:layout_height="12dp"
+                android:layout_width="@dimen/twele"
+                android:layout_height="@dimen/twele"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_one_view_status_waiting"
                 app:tint="@color/one_view_waiting_text" />
@@ -53,9 +53,9 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:layout_marginStart="@dimen/four"
                 android:textColor="@color/one_view_waiting_text"
-                android:textSize="12sp"
+                android:textSize="@dimen/twele_sp"
                 tools:text="Waiting" />
         </LinearLayout>
     </LinearLayout>
@@ -63,23 +63,23 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="@dimen/ten"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
             android:background="@drawable/bg_one_view_icon_tile_grey"
             android:importantForAccessibility="no"
-            android:padding="9dp"
+            android:padding="@dimen/nine"
             android:src="@drawable/ic_one_view_calendar"
             app:tint="@color/one_view_text_secondary" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="@dimen/ten"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -89,7 +89,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/one_view_text"
-                android:textSize="14sp"
+                android:textSize="@dimen/fourteen_sp"
                 tools:text="2 Aug 2026" />
 
             <TextView
@@ -97,9 +97,9 @@
                 style="@style/CustomTextStylePoppinsRegular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="@dimen/two"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="12sp"
+                android:textSize="@dimen/twele_sp"
                 tools:text="1 day · Applied 1 Aug 2026" />
         </LinearLayout>
     </LinearLayout>

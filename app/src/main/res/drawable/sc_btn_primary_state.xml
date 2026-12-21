@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable primary button with a disabled look (pale fill) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/sc_disabled_bg" /></shape>
+    </item>
+    <item android:drawable="@drawable/sc_msg_cta" />
+</selector>

@@ -3,21 +3,21 @@
     <!-- Outer White Circle -->
     <item>
         <shape android:shape="oval">
-            <solid android:color="#FFFFFF" />
+            <solid android:color="@color/splash_start" />
             <size
-                android:width="90dp"
-                android:height="90dp" />
+                android:width="@dimen/ninety"
+                android:height="@dimen/ninety" />
         </shape>
     </item>
 
     <!-- Inner Dark Green Circle -->
     <item
-        android:bottom="8dp"
-        android:left="8dp"
-        android:right="8dp"
-        android:top="8dp">
+        android:bottom="@dimen/eight"
+        android:left="@dimen/eight"
+        android:right="@dimen/eight"
+        android:top="@dimen/eight">
         <shape android:shape="oval">
-            <solid android:color="#0B3D02" /> <!-- Deep green center -->
+            <solid android:color="@color/color_0b3d02" /> <!-- Deep green center -->
         </shape>
     </item>
 

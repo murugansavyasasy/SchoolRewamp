@@ -44,7 +44,7 @@
         android:layout_marginEnd="@dimen/ten"
         android:background="@drawable/field_background"
         android:drawableEnd="@drawable/ic_date_time_primary"
-        android:drawablePadding="8dp"
+        android:drawablePadding="@dimen/eight"
         android:gravity="start|center_vertical"
         android:padding="@dimen/ten"
         android:text=""

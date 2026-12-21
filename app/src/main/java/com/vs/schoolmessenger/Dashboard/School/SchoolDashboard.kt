@@ -1,5 +1,11 @@
 package com.vs.schoolmessenger.Dashboard.School
 
+import android.text.style.ForegroundColorSpan
+
+import android.text.Spanned
+
+import android.text.SpannableString
+
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -39,7 +45,6 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.Login
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
-import com.vs.schoolmessenger.BuildConfig
 import com.vs.schoolmessenger.Dashboard.Combination.PrioritySelection
 import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.SchoolProfileRewampFragment
@@ -53,7 +58,6 @@ import com.vs.schoolmessenger.Utils.ChangeLanguage
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
 import com.vs.schoolmessenger.Utils.SharedPreference
-import com.vs.schoolmessenger.Utils.TourDialog
 import com.vs.schoolmessenger.databinding.NavHeaderBinding
 import com.vs.schoolmessenger.databinding.SchoolDashboardBinding
 
@@ -73,7 +77,6 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
     var staffDetails: StaffDetails? = null
 
     var access_token = ""
-    private var isTourDialogShown = false
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var navigationView: NavigationView
 
@@ -83,15 +86,13 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
 
     override fun setupViews() {
         super.setupViews()
-        if(BuildConfig.BASE_APP) {
-            showTourIfNeeded()
-        }
+        // Guided tour: now shown by the home fragment (DashboardTour), once per side
         enableEdgeToEdge()
 
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
             WindowCompat.getInsetsController(window, window.decorView).apply {
-                isAppearanceLightStatusBars = false // WHITE icons
-                isAppearanceLightNavigationBars = false
+                isAppearanceLightStatusBars = true // Redesign: white header, dark icons
+                isAppearanceLightNavigationBars = true
             }
             // Android 10 and below → use legacy fullscreen flags
             window.decorView.systemUiVisibility =
@@ -100,8 +101,8 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
                         View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
         } else {
             WindowCompat.getInsetsController(window, window.decorView).apply {
-                isAppearanceLightStatusBars = false // WHITE icons
-                isAppearanceLightNavigationBars = false
+                isAppearanceLightStatusBars = true // Redesign: white header, dark icons
+                isAppearanceLightNavigationBars = true
             }
             // Android 11 and above → handle insets with customBottomNav
             ViewCompat.setOnApplyWindowInsetsListener(binding.statusBarBackground) { view, insets ->
@@ -139,7 +140,7 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
                     .load(staffDetails!!.staff_profile)
                     .placeholder(R.drawable.default_profile)
                     .error(R.drawable.default_profile)
-                    .circleCrop()
+                    .centerCrop()
                     .diskCacheStrategy(DiskCacheStrategy.ALL)
                     .into(headerBinding.imgProfile)
             }
@@ -156,7 +157,7 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
                     .load(userDetails!!.staff_details[0].staff_profile)
                     .placeholder(R.drawable.default_profile)
                     .error(R.drawable.default_profile)
-                    .circleCrop()
+                    .centerCrop()
                     .dontAnimate()  // Skip fade-in for snappier lists
                     .priority(Priority.HIGH)  // Prioritize over other loads
                     .diskCacheStrategy(DiskCacheStrategy.ALL)
@@ -174,7 +175,7 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
                         .load(userDetails!!.staff_details[0].staff_profile)
                         .placeholder(R.drawable.default_profile)
                         .error(R.drawable.default_profile)
-                        .circleCrop()
+                        .centerCrop()
                         .dontAnimate()  // Skip fade-in for snappier lists
                         .priority(Priority.HIGH)  // Prioritize over other loads
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
@@ -195,6 +196,8 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
             Constant.showImagePreview(this,imageUrl)
         }
 
+
+        bindDrawerHeaderExtras(headerBinding, (if (userDetails!!.staff_role.equals(Constant.isStaffRole)) staffDetails?.school_logo else userDetails!!.staff_details.getOrNull(0)?.school_logo))
 
         FirebaseMessaging.getInstance().isAutoInitEnabled = true
 
@@ -226,9 +229,8 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
         }
 
         binding.navigationView.setNavigationItemSelectedListener { item ->
-            resetMenuBackgrounds()
-            val selectedView = navigationView.findViewById<View>(item.itemId)
-            selectedView?.background = ContextCompat.getDrawable(this, R.drawable.bg_light_blue)
+            // Redesign: the current page is the checked item (soft fill from the NavigationView style)
+            if (item.groupId == R.id.grpDrawerMain) navigationView.setCheckedItem(item.itemId)
             when (item.itemId) {
                 R.id.dashboard_view -> {
                     loadFragment(this, SchoolHomeFragment())
@@ -338,53 +340,35 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
         isGetAcademicYear()
     }
 
+    /** Redesign drawer header: school logo badge on the photo; role / school chips hide when empty. */
+    private fun bindDrawerHeaderExtras(headerBinding: NavHeaderBinding, schoolLogo: String?) {
+        headerBinding.lblRole.visibility = if (headerBinding.lblRole.text.isNullOrBlank()) View.GONE else View.VISIBLE
+        headerBinding.lblSchoolName.visibility =
+            if (headerBinding.lblSchoolName.text.isNullOrBlank()) View.GONE else headerBinding.lblSchoolName.visibility
+        if (!schoolLogo.isNullOrBlank()) {
+            headerBinding.imgSchoolBadge.visibility = View.VISIBLE
+            Glide.with(this).load(schoolLogo).error(R.drawable.school_sample).into(headerBinding.imgSchoolBadge)
+        }
+    }
+
     private fun isHomeMenuBackgroundChange() {
-        navigationView.post {
-
-            val home = navigationView.findViewById<View>(R.id.dashboard_view)
-            val profile = navigationView.findViewById<View>(R.id.view_profile)
-            val settings = navigationView.findViewById<View>(R.id.setting_click)
-            val help = navigationView.findViewById<View>(R.id.help_click)
-            val role = navigationView.findViewById<View>(R.id.role_click)
-            val logout = navigationView.findViewById<View>(R.id.log_out)
-
-            // Highlight home
-            home?.background = ContextCompat.getDrawable(this, R.drawable.bg_light_blue)
-
-            fun applyMargin(view: View?) {
-                if (view == null) return
-                val params = view.layoutParams as? ViewGroup.MarginLayoutParams ?: return
-                params.marginStart = dpToPx(15)
-                params.marginEnd = dpToPx(15)
-                view.layoutParams = params
+        // Redesign: Home is the checked drawer row; Log out reads in red; icons keep their own colours
+        navigationView.itemIconTintList = null
+        navigationView.setCheckedItem(R.id.dashboard_view)
+        navigationView.menu.findItem(R.id.log_out)?.let { logout ->
+            logout.title = SpannableString(getString(R.string.logout)).apply {
+                setSpan(
+                    ForegroundColorSpan(ContextCompat.getColor(this@SchoolDashboard, R.color.sc_danger)),
+                    0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
-            applyMargin(home)
-            applyMargin(profile)
-            applyMargin(settings)
-            applyMargin(help)
-            applyMargin(role)
-            applyMargin(logout)
         }
     }
 
     private fun resetMenuBackgrounds() {
-        val home = navigationView.findViewById<View>(R.id.dashboard_view)
-        val profile = navigationView.findViewById<View>(R.id.view_profile)
-        val settings = navigationView.findViewById<View>(R.id.setting_click)
-        val help = navigationView.findViewById<View>(R.id.help_click)
-        val role = navigationView.findViewById<View>(R.id.role_click)
-        val logout = navigationView.findViewById<View>(R.id.log_out)
-
-        val allItems = listOf(home, profile, settings, help, role, logout)
-
-        allItems.forEach { view ->
-            view?.setBackgroundColor(Color.WHITE)
-        }
+        // Redesign: the checked item carries the highlight, nothing to reset
     }
 
-    private fun dpToPx(dp: Int): Int {
-        return (dp * resources.displayMetrics.density).toInt()
-    }
 
 
     private fun isShowLogoutPopup() {
@@ -470,8 +454,8 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
         super.onResume()
         enableEdgeToEdge()
         WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = false // WHITE icons
-            isAppearanceLightNavigationBars = false
+            isAppearanceLightStatusBars = true // Redesign: white header, dark icons
+            isAppearanceLightNavigationBars = true
         }
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
             // Android 10 and below → use legacy fullscreen flags
@@ -481,8 +465,8 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
                         View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
         } else {
             WindowCompat.getInsetsController(window, window.decorView).apply {
-                isAppearanceLightStatusBars = false // WHITE icons
-                isAppearanceLightNavigationBars = false
+                isAppearanceLightStatusBars = true // Redesign: white header, dark icons
+                isAppearanceLightNavigationBars = true
             }
             // Android 11 and above → handle insets with customBottomNav
             ViewCompat.setOnApplyWindowInsetsListener(binding.statusBarBackground) { view, insets ->
@@ -499,25 +483,4 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
         }
     }
 
-    private fun showTourIfNeeded() {
-        if (isTourDialogShown) return
-        if (!SharedPreference.isTourShown(
-                this,
-                SharedPreference.KEY_SCHOOL_DASHBOARD_TOUR
-            )
-        ) {
-            isTourDialogShown = true
-            val tourImages = arrayListOf(
-                R.drawable.sender_msg,
-                R.drawable.sender_file
-            )
-
-            TourDialog.newInstance(tourImages) {
-                SharedPreference.setTourShown(
-                    this,
-                    SharedPreference.KEY_SCHOOL_DASHBOARD_TOUR
-                )
-            }.show(supportFragmentManager, Constant.parent_dashboard_tour)
-        }
-    }
 }

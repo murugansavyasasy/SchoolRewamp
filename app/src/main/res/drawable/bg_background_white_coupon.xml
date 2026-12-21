@@ -3,21 +3,21 @@
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/bpWhite" />
-            <corners android:radius="20dp" />
+            <corners android:radius="@dimen/twenty" />
         </shape>
     </item>
 
 
     <item
-        android:bottom="0dp"
-        android:left="0dp"
-        android:right="0dp"
-        android:top="0dp">
+        android:bottom="@dimen/zero"
+        android:left="@dimen/zero"
+        android:right="@dimen/zero"
+        android:top="@dimen/zero">
         <shape android:shape="rectangle">
             <solid android:color="@color/bpWhite" />
-            <corners android:radius="20dp" />
+            <corners android:radius="@dimen/twenty" />
             <stroke
-                android:width="1dp"
+                android:width="@dimen/one"
                 android:color="@color/grey" />
         </shape>
     </item>

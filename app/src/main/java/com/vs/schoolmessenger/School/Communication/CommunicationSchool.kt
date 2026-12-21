@@ -1,5 +1,11 @@
 package com.vs.schoolmessenger.School.Communication
 
+import android.widget.LinearLayout
+
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
+import androidx.core.widget.doAfterTextChanged
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -141,14 +147,11 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         isToolBarPrimarySchool(
             mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         Constant.isCommunicationType = 1
         Constant.isVoiceType == 1
 
-        binding.lblHistoryList.paintFlags =
-            binding.lblHistoryList.paintFlags or Paint.UNDERLINE_TEXT_FLAG
-        binding.lblBackToVoiceMessage.paintFlags =
-            binding.lblBackToVoiceMessage.paintFlags or Paint.UNDERLINE_TEXT_FLAG
 
         // Set up listeners for UI elements
         binding.rlaVoiceMessage.setOnClickListener(this)
@@ -190,6 +193,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
             binding.llEmergencyContainer.visibility = View.VISIBLE
         }
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
+        setupComposeRedesign()
 
         if (!checkAndRequestPermissions(this)) {
             return
@@ -315,7 +319,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 player.start()
                 startAudioProgressUpdate()
                 binding.imgVoicePlay.setImageDrawable(
-                    ContextCompat.getDrawable(this, R.drawable.pause_icon)
+                    ContextCompat.getDrawable(this, R.drawable.ic_sc_pause_fill)
                 )
             }
         }
@@ -542,24 +546,25 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
     }
 
     private fun changeLabel() {
-        binding.lblSend.text = resources.getString(R.string.NEXT)
+        binding.lblSend.text = resources.getString(R.string.sc_msg_continue)
         if (Constant.isEmergencyVoiceNoticeBoard == true) {
             if (isMultipleSchool) {
-                binding.lblSend.text = resources.getString(R.string.NEXT)
+                binding.lblSend.text = resources.getString(R.string.sc_msg_continue)
             } else {
                 if (!isEmergency) {
-                    binding.lblSend.text = resources.getString(R.string.NEXT)
+                    binding.lblSend.text = resources.getString(R.string.sc_msg_continue)
                 } else {
                     binding.lblSend.text = resources.getString(R.string.Send)
                 }
             }
         } else {
             if (!isEmergency) {
-                binding.lblSend.text = resources.getString(R.string.NEXT)
+                binding.lblSend.text = resources.getString(R.string.sc_msg_continue)
             } else {
                 binding.lblSend.text = resources.getString(R.string.Send)
             }
         }
+        renderSummary()
     }
 
     private fun startRecording() {
@@ -614,6 +619,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     binding.lottieAnimationView.loop(true)
                     binding.lottieAnimationView.playAnimation()
                     binding.lblDurationOfVoice.visibility = View.VISIBLE
+                    renderRecorder()
                 } catch (e: IOException) {
                     e.printStackTrace()
                 }
@@ -640,8 +646,9 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 recordingHandler.removeCallbacks(recordingRunnable)
                 binding.imgVoiceRecord.visibility = View.VISIBLE
                 binding.lottieAnimationView.visibility = View.GONE
+                renderRecorder()
                 binding.imgVoiceRecord.setImageDrawable(
-                    ContextCompat.getDrawable(this@CommunicationSchool, R.drawable.record_icon)
+                    ContextCompat.getDrawable(this@CommunicationSchool, R.drawable.ic_sc_microphone_fill)
                 )
                 binding.rlaAddLocalFile.visibility = View.GONE
                 val file = File(audioFilePath)
@@ -717,7 +724,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     startAudioProgressUpdate()
                     updateCurrentTime(totalDurationInMillis)
                     binding.imgVoicePlay.setImageDrawable(
-                        ContextCompat.getDrawable(this@CommunicationSchool, R.drawable.pause_icon)
+                        ContextCompat.getDrawable(this@CommunicationSchool, R.drawable.ic_sc_pause_fill)
                     )
                     binding.lblEndDuration.text = "/ " + totalFormatted
                 }
@@ -729,7 +736,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     isPrepared = false
 
                     binding.imgVoicePlay.setImageDrawable(
-                        ContextCompat.getDrawable(this@CommunicationSchool, R.drawable.video_play)
+                        ContextCompat.getDrawable(this@CommunicationSchool, R.drawable.ic_sc_play_fill)
                     )
                     binding.lblStartDuration.text = "00:00"
                     binding.waveformSeekBar.updateWithLevel(0f)
@@ -794,7 +801,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         handler.removeCallbacks(progressUpdater)
         //   binding.waveformSeekBar.updateWithLevel(0f)
         binding.imgVoicePlay.setImageDrawable(
-            ContextCompat.getDrawable(this, R.drawable.video_play)
+            ContextCompat.getDrawable(this, R.drawable.ic_sc_play_fill)
         )
         audioProgressRunnable?.let {
             audioHandler.removeCallbacks(it)
@@ -886,7 +893,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         binding.rytVoiceRecord.visibility = View.VISIBLE
         binding.lblDurationOfVoice.visibility = View.VISIBLE
         binding.imgVoiceRecord.setImageDrawable(
-            ContextCompat.getDrawable(this, R.drawable.record_icon)
+            ContextCompat.getDrawable(this, R.drawable.ic_sc_microphone_fill)
         )
 
         isRecording = false
@@ -912,6 +919,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
         handler.removeCallbacks(progressUpdater)
         recordingHandler.removeCallbacks(recordingRunnable)
+        renderSummary()
     }
 
     private fun infosymbolload(): PopupWindow {
@@ -940,7 +948,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 player.pause() // Pause playback
                 isPlayingVoice = false
                 binding.imgVoicePlay.setImageDrawable(
-                    ContextCompat.getDrawable(this, R.drawable.video_play)
+                    ContextCompat.getDrawable(this, R.drawable.ic_sc_play_fill)
                 )
             }
         }
@@ -1115,6 +1123,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 ) { removedDate ->
                     selectedDates.remove(removedDate)
                     dateAdapter.removeSelectedDate(removedDate)
+                    refreshDateStrip()
                 }
                 binding.gridViewScheduleCall.adapter = selectedDatesAdapter
                 val datePickerPopup = CustomDatePicker(
@@ -1158,6 +1167,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     selectedDates.clear()
                     selectedDates.addAll(validDates)
                     selectedDatesAdapter?.submitSelectedDates(validDates)
+                    refreshDateStrip()
                 }
 
                 datePickerPopup.show(window.decorView.rootView)
@@ -1323,7 +1333,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     lastPosition = mediaPlayer!!.currentPosition
 
                     binding.imgVoicePlay.setImageDrawable(
-                        ContextCompat.getDrawable(this, R.drawable.video_play)
+                        ContextCompat.getDrawable(this, R.drawable.ic_sc_play_fill)
                     )
 
                 } else {
@@ -1339,7 +1349,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                         startAudioProgressUpdate()
 
                         binding.imgVoicePlay.setImageDrawable(
-                            ContextCompat.getDrawable(this, R.drawable.pause_icon)
+                            ContextCompat.getDrawable(this, R.drawable.ic_sc_pause_fill)
                         )
                     }
                 }
@@ -1368,17 +1378,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
             R.id.infosymbol -> {
                 KeyboardUtils.hideKeyboard(this)
-                binding.infosymbol.setOnClickListener {
-                    val popupView = layoutInflater.inflate(R.layout.custom_tooltip, null)
-                    val popupWindow = PopupWindow(
-                        popupView,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        true
-                    )
-                    popupWindow.elevation = 10f
-                    popupWindow.showAsDropDown(binding.infosymbol, -20, 10)
-                }
+                infosymbolload()
             }
 
 
@@ -1724,58 +1724,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
         binding.lnrHistoryList.visibility = View.VISIBLE
         binding.rytNORecordFound.visibility = View.GONE
-        binding.rlaVoiceMessage.background = null
-        binding.rlaScheduleCall.background = null
-        binding.rlaTextMessage.background = null
-
-        isTypeCommunication.background =
-            ContextCompat.getDrawable(this, R.drawable.rect_sky_blue_shadow)
-
-        binding.lblVoiceMessage.setTextColor(ContextCompat.getColor(this, R.color.black))
-        binding.lblScheduleCall.setTextColor(ContextCompat.getColor(this, R.color.black))
-        binding.lblTextMessage.setTextColor(ContextCompat.getColor(this, R.color.black))
-        lblTypeCommunication.setTextColor(ContextCompat.getColor(this, R.color.white))
-        binding.imgVoiceMessage.setImageDrawable(
-            ContextCompat.getDrawable(
-                this, R.drawable.mic_icon_black
-            )
-        )
-        binding.imgScheduleCall.setImageDrawable(
-            ContextCompat.getDrawable(
-                this, R.drawable.call_schedule_icon_black
-            )
-        )
-        binding.imgTextMessage.setImageDrawable(
-            ContextCompat.getDrawable(
-                this, R.drawable.text_icon_black
-            )
-        )
-
-        when (imgTypeCommunication) {
-            binding.imgVoiceMessage -> {
-                binding.imgVoiceMessage.setImageDrawable(
-                    ContextCompat.getDrawable(
-                        this, R.drawable.mic_icon
-                    )
-                )
-            }
-
-            binding.imgScheduleCall -> {
-                binding.imgScheduleCall.setImageDrawable(
-                    ContextCompat.getDrawable(
-                        this, R.drawable.call_schedule_icon
-                    )
-                )
-            }
-
-            binding.imgTextMessage -> {
-                binding.imgTextMessage.setImageDrawable(
-                    ContextCompat.getDrawable(
-                        this, R.drawable.text_icon
-                    )
-                )
-            }
-        }
+        renderComposeMode()
     }
 
     private fun isGetVoiceHistory() {
@@ -1919,7 +1868,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         binding.lottieAnimationView.cancelAnimation()
         binding.lottieAnimationView.progress = 0f
         binding.imgVoiceRecord.setImageDrawable(
-            ContextCompat.getDrawable(this, R.drawable.record_icon)
+            ContextCompat.getDrawable(this, R.drawable.ic_sc_microphone_fill)
         )
         binding.rytVoiceRecord.visibility = View.VISIBLE
         binding.rlaAddLocalFile.visibility = View.VISIBLE
@@ -1960,7 +1909,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         binding.rlaAddLocalFile.visibility = View.GONE
         binding.imgVoiceRecord.setImageDrawable(
             ContextCompat.getDrawable(
-                this@CommunicationSchool, R.drawable.record_icon
+                this@CommunicationSchool, R.drawable.ic_sc_microphone_fill
             )
         )
         mediaRecorder = null
@@ -2245,6 +2194,194 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         }
     }
 
+
+    // ---- Redesign (UI only): selected states, summary footer, timer, date strip, history header ----
+
+    private var isComposeRedesignReady = false
+    private var lastHistoryMode: Boolean? = null
+
+    private fun setupComposeRedesign() {
+        if (isComposeRedesignReady) return
+        isComposeRedesignReady = true
+        // Voice call tile: back to Instant when coming from Text message
+        binding.lnrSendAsVoice.setOnClickListener {
+            if (Constant.isCommunicationType == 3) binding.rlaVoiceMessage.performClick()
+        }
+        binding.lblDurationOfVoice.doAfterTextChanged { renderTimer() }
+        binding.lblEndDuration.doAfterTextChanged { renderRecorder() }
+        binding.lblStartTime.doAfterTextChanged { renderSummary() }
+        binding.lblEndTime.doAfterTextChanged { renderSummary() }
+        // History mode is whenever the code hides lnrHistoryList: hide the compose chrome and retitle the header
+        binding.lnrHistoryList.viewTreeObserver.addOnGlobalLayoutListener { renderHistoryChrome() }
+        setupDateStrip()
+        renderTimer()
+        renderRecorder()
+        renderComposeMode()
+    }
+
+    /** Tiles / chips follow Constant.isCommunicationType (1 instant, 2 schedule, 3 text). */
+    private fun renderComposeMode() {
+        val type = Constant.isCommunicationType
+        binding.rlaVoiceMessage.isSelected = type == 1
+        binding.rlaScheduleCall.isSelected = type == 2
+        binding.rlaTextMessage.isSelected = type == 3
+        binding.lnrSendAsVoice.isSelected = type != 3
+        binding.lnrWhenBlock.isVisible = type != 3 && binding.rlaScheduleCall.isVisible
+        binding.rlaSendVoice.isVisible = type != 3
+        refreshDateStrip()
+        renderSummary()
+    }
+
+    /** Footer summary, emergency row colour and the call-window length. */
+    private fun renderSummary() {
+        binding.llEmergencyContainer.isActivated = isEmergency
+        binding.imgSendIcon.isVisible = binding.lblSend.text == getString(R.string.Send)
+        when (Constant.isCommunicationType) {
+            3 -> {
+                binding.lblComposeSummaryTitle.text = getString(R.string.text_message)
+                binding.lblComposeSummarySub.text = getString(R.string.sc_msg_text_sub)
+            }
+
+            2 -> {
+                binding.lblComposeSummaryTitle.text = getString(R.string.sc_msg_voice_call)
+                binding.lblComposeSummarySub.text = getString(
+                    R.string.sc_msg_summary_scheduled,
+                    binding.lblStartTime.text.toString(), binding.lblEndTime.text.toString()
+                )
+            }
+
+            else -> {
+                binding.lblComposeSummaryTitle.text =
+                    getString(if (isEmergency) R.string.emergency_call else R.string.sc_msg_voice_call)
+                binding.lblComposeSummarySub.text = getString(
+                    R.string.sc_msg_summary_instant,
+                    if (MAX_RECORDING_TIME == 30) Constant._00_30 else Constant._03_00
+                )
+            }
+        }
+        val tf = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
+        val minutes = try {
+            val from = tf.parse(binding.lblStartTime.text.toString())!!.time
+            var to = tf.parse(binding.lblEndTime.text.toString())!!.time
+            if (to < from) to += 24 * 60 * 60 * 1000L
+            ((to - from) / 60000L).toInt()
+        } catch (e: Exception) {
+            null
+        }
+        binding.lblCallWindow.text = minutes?.let { getString(R.string.sc_msg_minutes, it) } ?: ""
+    }
+
+    /** lblDurationOfVoice is set as "mm:ss / mm:ss": show the elapsed part, the limit and a progress bar. */
+    private fun renderTimer() {
+        val text = binding.lblDurationOfVoice.text.toString()
+        if (!text.contains("/")) return
+        val parts = text.split("/").map { it.trim() }
+        fun seconds(t: String) = t.split(":").let { (it.getOrNull(0)?.toIntOrNull() ?: 0) * 60 + (it.getOrNull(1)?.toIntOrNull() ?: 0) }
+        val max = seconds(parts[1])
+        binding.lblMaxDuration.text = parts[1]
+        binding.progressRecording.progress = if (max > 0) (seconds(parts[0]) * 1000 / max).coerceIn(0, 1000) else 0
+        binding.lblDurationOfVoice.text = parts[0]
+    }
+
+    /** Waveform turns brand once a clip is attached; the hint follows recording state. */
+    private fun renderRecorder() {
+        val hasClip = binding.lblEndDuration.text.isNotBlank()
+        binding.rytVoiceRecord.isActivated = hasClip
+        binding.lblRecordHint.isVisible = !hasClip
+        binding.lblRecordHint.setText(
+            if (binding.lottieAnimationView.isVisible) R.string.sc_msg_tap_stop else R.string.sc_msg_tap_mic
+        )
+    }
+
+    private fun renderHistoryChrome() {
+        val history = !binding.lnrHistoryList.isVisible
+        if (history == lastHistoryMode) return
+        lastHistoryMode = history
+        binding.lnrComposeTop.isVisible = !history
+        binding.layoutSteps.root.isVisible = !history
+        binding.lnrComposeFooter.isVisible = !history
+        binding.toolbarLayout.lblParentToolBar.text =
+            if (history) getString(R.string.select_from_history) else Constant.isSelectedMenuName
+        binding.scrollRoot.post { binding.scrollRoot.scrollTo(0, 0) }
+    }
+
+    /** Five days from today ahead of "More dates" (lnrScheduleCall, the existing picker). */
+    private fun setupDateStrip() {
+        val keyFormat = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
+        val dayFormat = SimpleDateFormat("EEE", Locale.getDefault())
+        val numberFormat = SimpleDateFormat("d", Locale.getDefault())
+        val fullFormat = SimpleDateFormat("EEEE d MMMM", Locale.getDefault())
+        val cal = Calendar.getInstance()
+        repeat(5) { index ->
+            val cell = layoutInflater.inflate(R.layout.item_msg_date_cell, binding.lnrDateStrip, false)
+            (cell.layoutParams as LinearLayout.LayoutParams).marginEnd =
+                resources.getDimensionPixelSize(R.dimen.six)
+            val key = keyFormat.format(cal.time)
+            cell.tag = key
+            cell.findViewById<TextView>(R.id.lblDateCellDay).text =
+                if (index == 0) getString(R.string.sc_msg_today) else dayFormat.format(cal.time)
+            cell.findViewById<TextView>(R.id.lblDateCellNumber).text = numberFormat.format(cal.time)
+            cell.contentDescription = fullFormat.format(cal.time)
+            cell.setOnClickListener { toggleStripDate(key) }
+            binding.lnrDateStrip.addView(cell, binding.lnrDateStrip.childCount - 1)
+            cal.add(Calendar.DAY_OF_YEAR, 1)
+        }
+    }
+
+    /** Same rule as the date picker: today can't be picked once the From time has passed. */
+    private fun toggleStripDate(key: String) {
+        KeyboardUtils.hideKeyboard(this)
+        if (selectedDates.contains(key)) {
+            selectedDates.remove(key)
+        } else {
+            val today = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).format(Date())
+            val pickedTimeText = binding.lblStartTime.text.toString()
+            if (key == today && pickedTimeText.isNotEmpty()) {
+                val picked = try {
+                    SimpleDateFormat("hh:mm a", Locale.ENGLISH).parse(pickedTimeText)
+                } catch (e: Exception) {
+                    null
+                }
+                if (picked != null) {
+                    val pickedCal = Calendar.getInstance().apply { time = picked }
+                    val now = Calendar.getInstance()
+                    val pickedToday = Calendar.getInstance().apply {
+                        set(Calendar.HOUR_OF_DAY, pickedCal.get(Calendar.HOUR_OF_DAY))
+                        set(Calendar.MINUTE, pickedCal.get(Calendar.MINUTE))
+                    }
+                    if (pickedToday.before(now)) {
+                        Toast.makeText(
+                            this, "You cannot select today's date with past time.", Toast.LENGTH_SHORT
+                        ).show()
+                        return
+                    }
+                }
+            }
+            selectedDates.add(key)
+        }
+        if (selectedDatesAdapter == null) {
+            val dateAdapter = DateAdapter(this) { }
+            selectedDatesAdapter = SelectedDatesAdapter(
+                context = this,
+                selectedDates = selectedDates.toMutableList(),
+                dateAdapter = dateAdapter
+            ) { removedDate ->
+                selectedDates.remove(removedDate)
+                dateAdapter.removeSelectedDate(removedDate)
+                refreshDateStrip()
+            }
+            binding.gridViewScheduleCall.adapter = selectedDatesAdapter
+        }
+        selectedDatesAdapter?.submitSelectedDates(selectedDates.toList())
+        refreshDateStrip()
+    }
+
+    private fun refreshDateStrip() {
+        for (i in 0 until binding.lnrDateStrip.childCount) {
+            val cell = binding.lnrDateStrip.getChildAt(i)
+            (cell.tag as? String)?.let { cell.isSelected = selectedDates.contains(it) }
+        }
+    }
 
     override fun onBackPressed() {
         if (mAdapter != null) {

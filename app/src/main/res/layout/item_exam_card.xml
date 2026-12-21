@@ -63,7 +63,7 @@
                 android:paddingBottom="@dimen/two"
                 android:text="@string/exam_new_badge"
                 android:textColor="@color/white"
-                android:textSize="8sp"
+                android:textSize="@dimen/eight_sp"
                 android:visibility="gone" />
         </FrameLayout>
 
@@ -103,7 +103,7 @@
                 android:paddingBottom="@dimen/two"
                 android:text="@string/exam_new_badge"
                 android:textColor="@color/white"
-                android:textSize="8sp"
+                android:textSize="@dimen/eight_sp"
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>

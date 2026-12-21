@@ -5,9 +5,9 @@
         android:type="linear"
         android:angle="270"
 
-        android:startColor="#00FFFFFF"
-        android:centerColor="#55FFFFFF"
-        android:endColor="#CCFFFFFF"
+        android:startColor="@color/color_00ffffff"
+        android:centerColor="@color/color_55ffffff"
+        android:endColor="@color/lib_white_80"
 
         android:centerY="0.4"/>
 

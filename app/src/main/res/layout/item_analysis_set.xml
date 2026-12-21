@@ -8,7 +8,7 @@
     app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="@dimen/sixteen"
     app:cardElevation="@dimen/two"
-    app:strokeWidth="0dp"
+    app:strokeWidth="@dimen/zero"
     app:strokeColor="@color/PrimaryColor">
 
     <LinearLayout
@@ -23,8 +23,8 @@
 
             <CheckBox
                 android:id="@+id/cbSet"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="@dimen/twenty_four"
+                android:layout_height="@dimen/twenty_four"
                 android:layout_centerVertical="true"
                 android:button="@drawable/checked_box1"
                 android:background="@null"
@@ -68,8 +68,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/twele"
             app:singleLine="false"
-            app:chipSpacingHorizontal="8dp"
-            app:chipSpacingVertical="6dp" />
+            app:chipSpacingHorizontal="@dimen/eight"
+            app:chipSpacingVertical="@dimen/six" />
 
     </LinearLayout>
 

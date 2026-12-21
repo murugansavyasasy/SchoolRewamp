@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Dashboard.Settings.Faq
 
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -33,6 +35,7 @@ class Faq : BaseActivity<FaqBinding>(), View.OnClickListener {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         isChildDetails = SharedPreference.getChildDetails(this)
         isStaffDetails = SharedPreference.getStaffDetails(this)

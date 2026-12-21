@@ -4,7 +4,7 @@
     android:id="@+id/summarystatics_report"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="8dp"
+    android:padding="@dimen/eight"
     android:scrollbars="none">
 
     <LinearLayout
@@ -14,14 +14,14 @@
 
 
         <LinearLayout
-            android:layout_width="190dp"
+            android:layout_width="@dimen/one_ninety"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
+            android:layout_margin="@dimen/eight"
             android:background="@drawable/bg_card_gradient3"
             android:clipToOutline="true"
-            android:elevation="4dp"
+            android:elevation="@dimen/four"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/sixteen">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -29,8 +29,8 @@
                 android:gravity="center_vertical">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="@dimen/twenty"
+                    android:layout_height="@dimen/twenty"
                     android:src="@drawable/school_needs"
                     app:tint="@color/custom_orange_color" />
 
@@ -39,25 +39,25 @@
                     style="@style/CustomTextStylePoppinsBold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="@dimen/six"
                     android:text="11"
                     android:textColor="@color/black"
-                    android:textSize="17sp" />
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <TextView
                     style="@style/CustomTextStylePoppinsMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="@dimen/four"
                     android:text="@string/total"
                     android:textColor="@color/black"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/eight"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
@@ -68,8 +68,8 @@
                 android:id="@+id/progressbar3"
                 style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="8dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="@dimen/eight"
+                android:layout_marginTop="@dimen/six"
                 android:max="100"
                 android:progress="30"
                 android:progressDrawable="@drawable/progress_custom12" />
@@ -79,7 +79,7 @@
                 android:id="@+id/linear_layodasndkut"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="@dimen/fifteen"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
@@ -92,7 +92,7 @@
                     android:layout_weight="1"
                     android:text="Staffs 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
 
                 <TextView
@@ -104,14 +104,14 @@
                     android:gravity="end"
                     android:text="Students 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="@dimen/fifteen"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -124,26 +124,26 @@
                     android:maxLines="1"
                     android:text="+ 3 from last year"
                     android:textColor="@color/light_gray"
-                    android:textSize="13sp" />
+                    android:textSize="@dimen/thirteen_sp" />
 
                 <ImageView
                     android:id="@+id/arrow_up"
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_width="@dimen/fourteen"
+                    android:layout_height="@dimen/fourteen"
+                    android:layout_marginStart="@dimen/four"
                     android:src="@drawable/arrow_up" />
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="190dp"
+            android:layout_width="@dimen/one_ninety"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
+            android:layout_margin="@dimen/eight"
             android:background="@drawable/bg_card_gradient1"
             android:clipToOutline="true"
-            android:elevation="4dp"
+            android:elevation="@dimen/four"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/sixteen">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -151,8 +151,8 @@
                 android:gravity="center_vertical">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="@dimen/twenty"
+                    android:layout_height="@dimen/twenty"
                     android:src="@drawable/doubleprofile" />
 
                 <TextView
@@ -160,25 +160,25 @@
                     style="@style/CustomTextStylePoppinsBold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="@dimen/six"
                     android:text="11"
                     android:textColor="@color/black"
-                    android:textSize="17sp" />
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <TextView
                     style="@style/CustomTextStylePoppinsMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="@dimen/four"
                     android:text="@string/Students"
                     android:textColor="@color/black"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/eight"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
@@ -189,8 +189,8 @@
                 android:id="@+id/progressbar1"
                 style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="8dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="@dimen/eight"
+                android:layout_marginTop="@dimen/six"
                 android:max="100"
                 android:progress="30"
                 android:progressDrawable="@drawable/progress_custom21" />
@@ -200,7 +200,7 @@
                 android:id="@+id/linear_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="13dp"
+                android:layout_marginTop="@dimen/thirteen"
                 android:orientation="horizontal"
                 android:weightSum="3">
 
@@ -213,7 +213,7 @@
                     android:gravity="start"
                     android:text="boys 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
                 <TextView
                     android:id="@+id/girlscount1"
@@ -224,7 +224,7 @@
                     android:gravity="center"
                     android:text="girls 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
                 <TextView
                     android:id="@+id/otherscount1"
@@ -235,7 +235,7 @@
                     android:gravity="end"
                     android:text="others 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
 
             </LinearLayout>
@@ -244,7 +244,7 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="@dimen/fifteen"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -257,26 +257,26 @@
                     android:maxLines="1"
                     android:text="+ 3 from last year"
                     android:textColor="@color/light_gray"
-                    android:textSize="13sp" />
+                    android:textSize="@dimen/thirteen_sp" />
 
                 <ImageView
                     android:id="@+id/arrow_up1"
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_width="@dimen/fourteen"
+                    android:layout_height="@dimen/fourteen"
+                    android:layout_marginStart="@dimen/four"
                     android:src="@drawable/arrow_up" />
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="190dp"
+            android:layout_width="@dimen/one_ninety"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
+            android:layout_margin="@dimen/eight"
             android:background="@drawable/bg_card_gradient2"
             android:clipToOutline="true"
-            android:elevation="4dp"
+            android:elevation="@dimen/four"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/sixteen">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -284,8 +284,8 @@
                 android:gravity="center_vertical">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="@dimen/twenty"
+                    android:layout_height="@dimen/twenty"
                     android:src="@drawable/teachersvgformat"
                     app:tint="@color/green_56" />
 
@@ -294,25 +294,25 @@
                     style="@style/CustomTextStylePoppinsBold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="@dimen/six"
                     android:text="11"
                     android:textColor="@color/black"
-                    android:textSize="17sp" />
+                    android:textSize="@dimen/seventeen_sp" />
 
                 <TextView
                     style="@style/CustomTextStylePoppinsMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="@dimen/four"
                     android:text="@string/staff"
                     android:textColor="@color/black"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/fourteen_sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/eight"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
@@ -323,8 +323,8 @@
                 android:id="@+id/progressbar2"
                 style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="8dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="@dimen/eight"
+                android:layout_marginTop="@dimen/six"
                 android:max="100"
                 android:progress="30"
                 android:progressDrawable="@drawable/progress_custom21" />
@@ -334,7 +334,7 @@
                 android:id="@+id/linear_layout45"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="13dp"
+                android:layout_marginTop="@dimen/thirteen"
                 android:orientation="horizontal"
                 android:weightSum="3">
 
@@ -347,7 +347,7 @@
                     android:gravity="start"
                     android:text="male 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
                 <TextView
                     android:id="@+id/female_staffcount"
@@ -357,7 +357,7 @@
                     android:gravity="center"
                     android:text="female 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
                 <TextView
                     android:id="@+id/othersstaffcount"
@@ -368,14 +368,14 @@
                     android:gravity="end"
                     android:text="others 3"
                     android:textColor="@color/light_gray"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/eleven_sp" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/sixteen"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -388,13 +388,13 @@
                     android:maxLines="1"
                     android:text="+ 3 from last year"
                     android:textColor="@color/light_gray"
-                    android:textSize="13sp" />
+                    android:textSize="@dimen/thirteen_sp" />
 
                 <ImageView
                     android:id="@+id/arrow_up2"
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_width="@dimen/fourteen"
+                    android:layout_height="@dimen/fourteen"
+                    android:layout_marginStart="@dimen/four"
                     android:src="@drawable/arrow_up" />
             </LinearLayout>
         </LinearLayout>

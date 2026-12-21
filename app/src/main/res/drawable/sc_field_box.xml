@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filled field box (select rows, text areas): pale fill, 1dp line, 14dp corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fourteen" />
+    <solid android:color="@color/sc_field" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_field_stroke" />
+</shape>

@@ -8,8 +8,8 @@
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
         android:background="@color/PrimaryColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -39,20 +39,20 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/ten"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
+                app:cardCornerRadius="@dimen/sixteen"
+                app:cardElevation="@dimen/four"
                 app:cardBackgroundColor="@android:color/white">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="14dp">
+                    android:padding="@dimen/fourteen">
 
                     <!-- Date Layout -->
 
                     <LinearLayout
                         android:id="@+id/rytDateFilter"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
@@ -68,17 +68,17 @@
 
                         <ImageView
                             android:id="@+id/imgCalendar"
-                            android:layout_width="42dp"
-                            android:layout_height="42dp"
+                            android:layout_width="@dimen/fourty_two"
+                            android:layout_height="@dimen/fourty_two"
                             android:background="@drawable/bg_icon_purple_light"
-                            android:padding="10dp"
+                            android:padding="@dimen/ten"
                             android:src="@drawable/ic_calendar"
                             app:tint="@color/PrimaryColor"/>
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="@dimen/twele"
                             android:orientation="vertical">
 
                             <TextView
@@ -86,8 +86,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/all_text"
-                                android:textColor="#9E9E9E"
-                                android:textSize="12sp"/>
+                                android:textColor="@color/light_gray_6"
+                                android:textSize="@dimen/twele_sp"/>
 
                             <TextView
                                 android:id="@+id/txtSelectedDate"
@@ -96,7 +96,7 @@
                                 android:text="@string/select_a_date"
                                 android:textStyle="bold"
                                 android:textColor="@android:color/black"
-                                android:textSize="17sp"/>
+                                android:textSize="@dimen/seventeen_sp"/>
                         </LinearLayout>
 
                     </LinearLayout>
@@ -110,7 +110,7 @@
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:background="@drawable/bg_subject_card"
-                        android:padding="6dp"
+                        android:padding="@dimen/six"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent">

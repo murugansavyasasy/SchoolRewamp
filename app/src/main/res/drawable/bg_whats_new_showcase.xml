@@ -3,8 +3,8 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="@color/dark_blue_color" />
-    <corners android:radius="16dp" />
+    <corners android:radius="@dimen/sixteen" />
     <stroke
-        android:width="0.2dp"
+        android:width="@dimen/zero_point_two"
         android:color="@android:color/white" />
 </shape>

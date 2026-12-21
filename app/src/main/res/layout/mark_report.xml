@@ -42,18 +42,18 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:layout_marginTop="@dimen/ten"
-                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginHorizontal="@dimen/ten"
                     android:background="@drawable/white_bg_card"
-                    android:padding="5dp">
+                    android:padding="@dimen/five">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:padding="5dp">
+                        android:padding="@dimen/five">
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
@@ -63,7 +63,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/scored"
-                                android:textColor="#888888"
+                                android:textColor="@color/light_gray_2"
                                 android:textSize="@dimen/twele_sp" />
 
                             <TextView
@@ -71,19 +71,19 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=""
-                                android:textColor="#1A1A2E"
-                                android:textSize="15sp"
+                                android:textColor="@color/color_1a1a2e"
+                                android:textSize="@dimen/fifteen_sp"
                                 style="@style/CustomTextStylePoppinsBold"
-                                android:layout_marginTop="4dp" />
+                                android:layout_marginTop="@dimen/four" />
                         </LinearLayout>
 
                         <View
-                            android:layout_width="1dp"
+                            android:layout_width="@dimen/one"
                             android:layout_height="match_parent"
-                            android:background="#E8E8E8" />
+                            android:background="@color/color_e8e8e8" />
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
@@ -93,27 +93,27 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/total"
-                                android:textColor="#888888"
-                                android:textSize="13sp" />
+                                android:textColor="@color/light_gray_2"
+                                android:textSize="@dimen/thirteen_sp" />
 
                             <TextView
                                 android:id="@+id/tvTotal"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=""
-                                android:textColor="#1A1A2E"
-                                android:textSize="15sp"
+                                android:textColor="@color/color_1a1a2e"
+                                android:textSize="@dimen/fifteen_sp"
                                 style="@style/CustomTextStylePoppinsBold"
-                                android:layout_marginTop="4dp" />
+                                android:layout_marginTop="@dimen/four" />
                         </LinearLayout>
 
                         <View
-                            android:layout_width="1dp"
+                            android:layout_width="@dimen/one"
                             android:layout_height="match_parent"
-                            android:background="#E8E8E8" />
+                            android:background="@color/color_e8e8e8" />
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical"
@@ -123,18 +123,18 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/percentage"
-                                android:textColor="#888888"
-                                android:textSize="13sp" />
+                                android:textColor="@color/light_gray_2"
+                                android:textSize="@dimen/thirteen_sp" />
 
                             <TextView
                                 android:id="@+id/tvPercentage"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text=""
-                                android:textColor="#2E7D32"
-                                android:textSize="15sp"
+                                android:textColor="@color/dark_green_9"
+                                android:textSize="@dimen/fifteen_sp"
                                 style="@style/CustomTextStylePoppinsBold"
-                                android:layout_marginTop="4dp" />
+                                android:layout_marginTop="@dimen/four" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -143,27 +143,27 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingHorizontal="10dp"
-                        android:paddingBottom="10dp"
-                        android:paddingTop="4dp">
+                        android:paddingHorizontal="@dimen/ten"
+                        android:paddingBottom="@dimen/ten"
+                        android:paddingTop="@dimen/four">
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
                             android:gravity="center_vertical"
-                            android:layout_marginTop="6dp">
+                            android:layout_marginTop="@dimen/six">
                             <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
+                                android:layout_width="@dimen/sixteen"
+                                android:layout_height="@dimen/sixteen"
                                 android:src="@drawable/ic_check_circle_green" />
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
+                                android:layout_marginStart="@dimen/six"
                                 android:text="@string/p_pass"
                                 android:textColor="@color/green"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/twele_sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -171,27 +171,27 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
                             android:gravity="center_vertical"
-                            android:layout_marginTop="4dp">
+                            android:layout_marginTop="@dimen/four">
                             <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
+                                android:layout_width="@dimen/sixteen"
+                                android:layout_height="@dimen/sixteen"
                                 android:src="@drawable/ic_cross_circle" />
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
+                                android:layout_marginStart="@dimen/six"
                                 android:text="@string/f_fail"
                                 android:textColor="@color/red"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/twele_sp" />
                         </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/four"
                             android:text="@string/ab_absent"
-                            android:textColor="#F44336"
-                            android:textSize="12sp"
+                            android:textColor="@color/red_fail"
+                            android:textSize="@dimen/twele_sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
@@ -200,7 +200,7 @@
                     android:id="@+id/rvMarkSubjects"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="10dp"
+                    android:layout_margin="@dimen/ten"
                     android:nestedScrollingEnabled="false" />
 
 
@@ -229,7 +229,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/black"
                         android:text="@string/no_data_available"
-                        android:textSize="14sp" />
+                        android:textSize="@dimen/fourteen_sp" />
                 </LinearLayout>
 
             </LinearLayout>

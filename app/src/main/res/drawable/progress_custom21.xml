@@ -3,8 +3,8 @@
     <!-- Grey → Others (Background / Remaining) -->
     <item android:id="@android:id/background">
         <shape>
-            <corners android:radius="4dp" />
-            <solid android:color="#9E9E9E" />
+            <corners android:radius="@dimen/four" />
+            <solid android:color="@color/light_gray_6" />
         </shape>
     </item>
 
@@ -12,7 +12,7 @@
     <item android:id="@android:id/secondaryProgress">
         <clip>
             <shape>
-                <corners android:radius="4dp" />
+                <corners android:radius="@dimen/four" />
                 <solid android:color="@color/pink" />
             </shape>
         </clip>
@@ -22,8 +22,8 @@
     <item android:id="@android:id/progress">
         <clip>
             <shape>
-                <corners android:radius="4dp" />
-                <solid android:color="#1976D2" />
+                <corners android:radius="@dimen/four" />
+                <solid android:color="@color/notification_accent" />
             </shape>
         </clip>
     </item>

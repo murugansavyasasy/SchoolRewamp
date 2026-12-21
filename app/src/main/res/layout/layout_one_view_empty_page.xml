@@ -12,14 +12,14 @@
     android:orientation="vertical">
 
     <FrameLayout
-        android:layout_width="72dp"
-        android:layout_height="72dp"
+        android:layout_width="@dimen/seventy_two"
+        android:layout_height="@dimen/seventy_two"
         android:background="@drawable/bg_one_view_empty_icon_large">
 
         <ImageView
             android:id="@+id/imgEmptyIcon"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="@dimen/thirty_two"
+            android:layout_height="@dimen/thirty_two"
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_one_view_inbox"
@@ -31,10 +31,10 @@
         style="@style/CustomTextStylePoppinsBold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="@dimen/eighteen"
         android:gravity="center"
         android:textColor="@color/one_view_text"
-        android:textSize="20sp"
+        android:textSize="@dimen/twenty_sp"
         tools:text="Certificates" />
 
     <TextView
@@ -42,9 +42,9 @@
         style="@style/CustomTextStylePoppinsRegular"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="@dimen/four"
         android:gravity="center"
         android:textColor="@color/one_view_text_secondary"
-        android:textSize="15sp"
+        android:textSize="@dimen/fifteen_sp"
         tools:text="No certificates found for the student." />
 </LinearLayout>
