@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- School selection sheet row (design "Choose a school"): round logo, name, pin + address, go circle.
+     Same ids as schools_list_item so SchoolListAdapter's view holder can read it; the checkbox is never shown. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/rlaHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_ss_row"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/twele">
+
+        <FrameLayout
+            android:layout_width="@dimen/fourty_six"
+            android:layout_height="@dimen/fourty_six"
+            android:background="@drawable/sc_ss_logo">
+
+            <ImageView
+                android:id="@+id/imgSchoolLogo"
+                android:layout_width="@dimen/thirty"
+                android:layout_height="@dimen/thirty"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/school_sample" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblSchoolName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.013"
+                android:lineHeight="@dimen/twenty_sp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/fifteen_sp" />
+
+            <TextView
+                android:id="@+id/lblSchoolRegionalName"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/lnrSchoolAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/three"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/fourteen"
+                    android:layout_height="@dimen/fourteen"
+                    android:layout_marginTop="@dimen/two"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sc_map_pin_small"
+                    app:tint="@color/sc_ink_secondary" />
+
+                <TextView
+                    android:id="@+id/lblSchoolAddress"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/five"
+                    android:ellipsize="end"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:maxLines="2"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <CheckBox
+            android:id="@+id/chMultipleSchool"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/imgSingleSchoolArrow"
+            android:layout_width="@dimen/thirty_four"
+            android:layout_height="@dimen/thirty_four"
+            android:background="@drawable/sc_ss_go"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/nine"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            app:tint="@color/sc_primary_strong" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/vwSchoolDivider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:layout_marginStart="@dimen/seventy_two"
+        android:layout_marginTop="@dimen/two"
+        android:layout_marginEnd="@dimen/twele"
+        android:layout_marginBottom="@dimen/two"
+        android:background="@color/sc_ss_line" />
+</LinearLayout>

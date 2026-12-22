@@ -1,5 +1,10 @@
 package com.vs.schoolmessenger.CommonScreens.SchoolList
 
+import android.os.Build
+import android.view.animation.AccelerateInterpolator
+import android.view.animation.DecelerateInterpolator
+import androidx.activity.OnBackPressedCallback
+import androidx.core.view.WindowCompat
 import com.vs.schoolmessenger.Utils.MessagesSteps
 
 import com.vs.schoolmessenger.Utils.applyScLightHeader
@@ -124,6 +129,9 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
 
     private val selectedSchoolIds = mutableListOf<String>()
     var isMultipleSchool = false
+
+    // Single-school menus show the "Choose a school" sheet over the dashboard instead of the full page.
+    private var isSheetPicker = false
     private lateinit var mAdapter: SchoolListAdapter
     private var appViewModel: App? = null
     private var isAccessToken: String? = null
@@ -181,6 +189,7 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         } else if (SELECTED_MENU_ID == Constant.M_LIVE_BUS_TRACKING || SELECTED_MENU_ID == M_MARK_YOUR_ATTENDANCE || SELECTED_MENU_ID == M_LEAVE_REQUEST || SELECTED_MENU_ID == M_STAFF_WISE_ATTENDANCE_REPORT || SELECTED_MENU_ID == M_STUDENT_REPORT || SELECTED_MENU_ID == M_LESSON_PLAN || SELECTED_MENU_ID == M_SCHOOL_STRENGTH || SELECTED_MENU_ID == M_ABSENTEES_REPORT || SELECTED_MENU_ID == M_DAILY_COLLECTION || SELECTED_MENU_ID == M_INTERACTION_WITH_STUDENT || SELECTED_MENU_ID == M_LSRW || SELECTED_MENU_ID == M_FEE_PENDING_REPORT || SELECTED_MENU_ID == M_ATTENDANCE_MARKING || SELECTED_MENU_ID == M_HOMEWORK || SELECTED_MENU_ID == M_SCHOOL_CLASS_EVENTS || SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_PTM || SELECTED_MENU_ID == M_QUIZ_EXAM || SELECTED_MENU_ID == M_MESSAGES_FROM_MANAGEMENT || SELECTED_MENU_ID == M_UPLOAD_MARKS || SELECTED_MENU_ID == M_COUPON_PACKET|| SELECTED_MENU_ID == Constant.M_APPROVE_STAFF_LEAVE_REQUEST|| SELECTED_MENU_ID == Constant.M_STAFF_LEAVE_REQUEST|| SELECTED_MENU_ID == Constant.M_HOSTEL || SELECTED_MENU_ID == Constant.M_CLASSTEST || SELECTED_MENU_ID == Constant.M_RAISECONCERN|| SELECTED_MENU_ID == Constant.M_LIBRARY|| SELECTED_MENU_ID == Constant.M_PRINCIPAL_DISCOUNT) {
             isMultipleSchool = false
             binding.lnrTab.visibility = View.GONE
+            isSheetPicker = true
 
         } else if (SELECTED_MENU_ID == M_NOTICEBOARD) {
             isMultipleSchool = true
@@ -283,12 +292,61 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         binding.radioAll.setBackgroundResource(R.drawable.radio_selected_bg)
         isLoadData()
         if (isNoticeBoard) setupNoticeSchools()
+        if (isSheetPicker) showSchoolSheet()
+    }
+
+    /**
+     * "Choose a school" sheet (design: every single-school menu). The schools are the logged-in user's
+     * staff_details (validate-user response in SharedPreference), the same list the full page shows.
+     * The window is see-through (AppTheme.SchoolPicker), so the dashboard stays visible behind the scrim.
+     */
+    private fun showSchoolSheet() {
+        binding.lnrSchoolPage.visibility = View.GONE
+        binding.main.setBackgroundColor(Color.TRANSPARENT)
+        // The toolbar helper paints the window with the school gradient; clear it so the dashboard shows through.
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        // Status bar view + navigation bar strip (matchNavBarToStatusBar mirrors it) take the scrim colour.
+        binding.statusBarBackground.setBackgroundColor(ContextCompat.getColor(this, R.color.sc_ss_scrim))
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = false
+        binding.vwSheetScrim.visibility = View.VISIBLE
+        binding.lnrSchoolSheet.visibility = View.VISIBLE
+        binding.vwSheetScrim.setOnClickListener { closeSchoolSheet() }
+        binding.imgSheetClose.setOnClickListener { closeSchoolSheet() }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() = closeSchoolSheet()
+        })
+        binding.lnrSchoolSheet.post {
+            binding.lnrSchoolSheet.translationY = binding.lnrSchoolSheet.height.toFloat()
+            binding.lnrSchoolSheet.animate().translationY(0f).setDuration(320)
+                .setInterpolator(DecelerateInterpolator(2f)).start()
+        }
+    }
+
+    private var isSheetClosing = false
+
+    // This window is see-through (AppTheme.SchoolPicker); Android 8.0 throws if such a window asks for an
+    // orientation (BaseActivity locks portrait), so skip it there only. The dashboard below is portrait anyway.
+    override fun setRequestedOrientation(requestedOrientation: Int) {
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.O) return
+        super.setRequestedOrientation(requestedOrientation)
+    }
+
+    private fun closeSchoolSheet() {
+        if (isSheetClosing) return
+        isSheetClosing = true
+        binding.vwSheetScrim.animate().alpha(0f).setDuration(200).start()
+        binding.lnrSchoolSheet.animate().translationY(binding.lnrSchoolSheet.height.toFloat())
+            .setDuration(220).setInterpolator(AccelerateInterpolator()).withEndAction {
+                finish()
+                @Suppress("DEPRECATION") overridePendingTransition(0, 0)
+            }.start()
     }
 
 
 
     private fun isLoadData() {
-        binding.recycleSchools.layoutManager = LinearLayoutManager(this)
+        val list = if (isSheetPicker) binding.rcySheetSchools else binding.recycleSchools
+        list.layoutManager = LinearLayoutManager(this)
         mAdapter = SchoolListAdapter(
             isMultipleSchool,
             selectedSchoolIds,
@@ -297,9 +355,10 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
             this,
             Constant.isShimmerViewDisable,
             noticeRow = isNoticeBoard,
-            onSelectionChanged = { renderNoticeSelection() }
+            onSelectionChanged = { renderNoticeSelection() },
+            sheetRow = isSheetPicker
         )
-        binding.recycleSchools.adapter = mAdapter
+        list.adapter = mAdapter
 
     }
 

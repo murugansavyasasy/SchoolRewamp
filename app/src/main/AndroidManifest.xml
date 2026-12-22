@@ -522,7 +522,7 @@
         <activity
             android:name=".CommonScreens.SchoolList.SchoolList"
             android:configChanges="uiMode|orientation|screenSize"
-            android:theme="@style/AppTheme"
+            android:theme="@style/AppTheme.SchoolPicker"
             android:windowSoftInputMode="adjustPan|adjustResize" />
 
         <activity

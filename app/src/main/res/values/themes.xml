@@ -51,4 +51,11 @@
     <!--        <item name="android:windowFullscreen">true</item>-->
     <!--    </style>-->
 
+    <!-- SchoolList: see-through window so the single-school picker shows as a sheet over the dashboard.
+         The full-page modes (Messages, Files, Notice board) keep their white root, so they look the same. -->
+    <style name="AppTheme.SchoolPicker">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
 </resources>
