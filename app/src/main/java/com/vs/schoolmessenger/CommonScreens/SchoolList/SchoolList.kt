@@ -16,11 +16,23 @@ import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.RadioButton
+import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
+import com.bumptech.glide.Glide
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
+import com.vs.schoolmessenger.databinding.ItemNoticeConfirmSchoolBinding
+import com.vs.schoolmessenger.databinding.SheetNoticeConfirmBinding
+import com.vs.schoolmessenger.databinding.SheetNoticeSentBinding
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.vs.schoolmessenger.AWS.AwsUploadingPreSigned
@@ -232,7 +244,8 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         appViewModel!!.sendnotice?.observe(this) { response ->
             Constant.hideLoading(this@SchoolList)
             if (response != null && response.status) {
-                Constant.showTopAlertPopup(response.message, this)
+                // Module 5: "Success!" sheet with the API's message (OK does what the old popup did)
+                showNoticeSentSheet(response.message)
             } else {
                 Constant.errorAlert(
                     this,
@@ -259,7 +272,7 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         binding.radioGroupSendTo.check(R.id.radioAll)
         binding.radioAll.setBackgroundResource(R.drawable.radio_selected_bg)
         isLoadData()
-
+        if (isNoticeBoard) setupNoticeSchools()
     }
 
 
@@ -272,7 +285,9 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
             isUserDetails!!.staff_details,
             this,
             this,
-            Constant.isShimmerViewDisable
+            Constant.isShimmerViewDisable,
+            noticeRow = isNoticeBoard,
+            onSelectionChanged = { renderNoticeSelection() }
         )
         binding.recycleSchools.adapter = mAdapter
 
@@ -912,6 +927,138 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
     }
 
 
+    // ---------------------------------------------------------------- Module 5: Notice board school step
+
+    private val isNoticeBoard get() = SELECTED_MENU_ID == M_NOTICEBOARD
+
+    private val noticeTargets
+        get() = listOf(
+            Triple(binding.frmTargetAll, binding.viewTargetAllCheck, R.id.radioAll),
+            Triple(binding.frmTargetStaff, binding.viewTargetStaffCheck, R.id.radioStaff),
+            Triple(binding.frmTargetStudent, binding.viewTargetStudentCheck, R.id.radioStudent)
+        )
+
+    /** Step 2 of 2: the notice summary, Select target tiles (they set radioGroupSendTo, which
+     *  noticeboardsendapi() reads), notice school rows and the "Selected N schools / Send" footer. */
+    private fun setupNoticeSchools() {
+        binding.toolbarLayout.lblParentToolBar.text = getString(R.string.sc_nb_school_selection)
+        binding.toolbarLayout.lblSchoolName.text = getString(R.string.sc_nb_choose_school)
+        NoticeBoardUi.showStep(binding.layoutNoticeSteps, 2)
+        binding.layoutNoticeSteps.root.visibility = View.VISIBLE
+        binding.lnrSchoolContent.updatePadding(top = 0)
+
+        // The notice typed on the compose step (CreateNoticeBoard → NoticeBoardDetails, dates "dd-MM-yyyy")
+        val notice = intent.getSerializableExtra(Constant.notice_data) as? NoticeBoardDetails
+        binding.lnrNoticeSummary.isVisible = notice != null
+        if (notice != null) {
+            binding.lblNoticeSummaryTitle.text = notice.title
+            val from = NoticeBoardUi.parseApiDate(notice.txtStartDate)
+            val to = NoticeBoardUi.parseApiDate(notice.txtEndDate)
+            binding.lblNoticeSummaryPeriod.text = if (from != null && to != null) {
+                getString(R.string.sc_nb_period_range, NoticeBoardUi.displayDate(from), NoticeBoardUi.displayDate(to))
+            } else ""
+        }
+        binding.imgNoticeSummaryEdit.setOnClickListener { finish() }
+
+        binding.sendOnlyLayout.visibility = View.GONE
+        binding.lnrNoticeTargets.visibility = View.VISIBLE
+        binding.lblNoticeSchools.visibility = View.VISIBLE
+        binding.recycleSchools.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            topMargin = resources.getDimensionPixelSize(R.dimen.three)
+        }
+        noticeTargets.forEach { (tile, _, radioId) ->
+            tile.setOnClickListener {
+                binding.radioGroupSendTo.check(radioId)
+                renderNoticeTargets()
+            }
+        }
+        renderNoticeTargets()
+
+        // Footer: "Selected / N schools" + a Send button that is disabled until a school is ticked
+        binding.lnrNoticeSelected.visibility = View.VISIBLE
+        binding.rytSend.updatePadding(bottom = resources.getDimensionPixelSize(R.dimen.twenty_four))
+        binding.rytSend.setOnClickListener(null)
+        binding.rytSend.isClickable = false
+        binding.lnrSendCta.apply {
+            isDuplicateParentStateEnabled = false
+            updateLayoutParams<RelativeLayout.LayoutParams> { width = ViewGroup.LayoutParams.WRAP_CONTENT }
+            val pad = resources.getDimensionPixelSize(R.dimen.twenty_two)
+            setPadding(pad, 0, pad, 0)
+            setBackgroundResource(R.drawable.sc_nb_cta)
+            setOnClickListener { onClick(binding.rytSend) }
+        }
+        val content = ContextCompat.getColorStateList(this, R.color.sc_nb_cta_content)
+        binding.lblSend.setTextColor(content)
+        binding.imgSendIcon.imageTintList = content
+        renderNoticeSelection()
+    }
+
+    private fun renderNoticeTargets() {
+        val checked = binding.radioGroupSendTo.checkedRadioButtonId
+        noticeTargets.forEach { (tile, check, radioId) ->
+            tile.isSelected = checked == radioId
+            check.isVisible = checked == radioId
+        }
+    }
+
+    private fun renderNoticeSelection() {
+        if (!isNoticeBoard) return
+        val count = selectedSchoolIds.size
+        binding.lblNoticeSelectedCount.text = if (count == 0) getString(R.string.sc_nb_no_school)
+        else resources.getQuantityString(R.plurals.sc_nb_n_schools, count, count)
+        listOf(binding.lnrSendCta, binding.lblSend, binding.imgSendIcon).forEach { it.isEnabled = count > 0 }
+    }
+
+    /** Ticked schools come from the signed-in user's schools (UserDetails.staff_details). */
+    private fun showNoticeConfirmSheet() {
+        val sheet = BottomSheetDialog(this)
+        val sheetBinding = SheetNoticeConfirmBinding.inflate(layoutInflater)
+        sheetBinding.lblNoticeConfirmCount.text = String.format(java.util.Locale.getDefault(), "%d", selectedSchoolIds.size)
+        isUserDetails?.staff_details.orEmpty()
+            .filter { selectedSchoolIds.contains(it.school_id.toIntOrNull()?.toString() ?: it.school_id) }
+            .forEach { school ->
+                val row = ItemNoticeConfirmSchoolBinding.inflate(layoutInflater, sheetBinding.lnrConfirmSchools, true)
+                row.lblConfirmSchoolName.text = school.school_name
+                if (school.school_logo.isNotBlank()) {
+                    Glide.with(this).load(school.school_logo).error(R.drawable.school_sample).into(row.imgConfirmSchoolLogo)
+                }
+            }
+        sheetBinding.btnNoticeCancel.setOnClickListener { sheet.dismiss() }
+        sheetBinding.lnrNoticeYesSend.setOnClickListener {
+            sheet.dismiss()
+            // Same as the old confirm popup: upload files first when any were picked ("+" placeholder is item 0)
+            if (Constant.selectedFiles.size != 1) isUploadFilesInServer("file") else noticeboardsendapi()
+        }
+        showSheet(sheet, sheetBinding.root)
+    }
+
+    private fun showNoticeSentSheet(message: String) {
+        val sheet = BottomSheetDialog(this)
+        val sheetBinding = SheetNoticeSentBinding.inflate(layoutInflater)
+        sheetBinding.lblNoticeSentMessage.text = message
+        sheet.setCancelable(false)
+        sheetBinding.btnNoticeSentOk.setOnClickListener {
+            // As Constant.showTopAlertPopup's OK: reset the picked files and go back to the dashboard
+            Constant.isAwsUploadedFiles.clear()
+            Constant.selectedFiles.clear()
+            Constant.isCommunicationType = 1
+            sheet.dismiss()
+            startActivity(Intent(this, SchoolDashboard::class.java).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+        }
+        showSheet(sheet, sheetBinding.root)
+    }
+
+    private fun showSheet(sheet: BottomSheetDialog, content: View) {
+        sheet.setContentView(content)
+        sheet.setOnShowListener {
+            sheet.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+                ?.setBackgroundColor(Color.TRANSPARENT)
+        }
+        sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        sheet.behavior.skipCollapsed = true
+        sheet.show()
+    }
+
     fun noticeboardsendapi() {
         runOnUiThread {
             Constant.showLoading(this)
@@ -953,6 +1100,10 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
     }
 
     fun showConfirmationAlert(isSelectTarget: String, isMessage: String) {
+        if (isNoticeBoard) {
+            showNoticeConfirmSheet()
+            return
+        }
         val isTextData = Constant.isTextSendingData
 
         val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)

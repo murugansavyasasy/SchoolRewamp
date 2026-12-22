@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sent sheet: green badge with a white ring and tick -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/sc_success" />
+            <stroke android:width="@dimen/three" android:color="@color/white" />
+        </shape>
+    </item>
+    <item android:width="@dimen/twenty" android:height="@dimen/twenty" android:gravity="center"
+        android:drawable="@drawable/ic_sc_check_bold_white" />
+</layer-list>

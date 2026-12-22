@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages step 3 "Review and send" (RecipientActivity, Messages only). Replaces the audience list and
+     footer while shown; every value is filled in code from the compose step, the audience selection and
+     the signed-in staff (MessagesReview). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sc_page_soft"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/zero"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sc_page_gutter"
+            android:paddingTop="@dimen/twenty"
+            android:paddingEnd="@dimen/sc_page_gutter"
+            android:paddingBottom="@dimen/sixteen">
+
+            <LinearLayout
+                android:id="@+id/lnrReviewCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sc_msg_review_card"
+                android:elevation="@dimen/three"
+                android:orientation="vertical"
+                android:padding="@dimen/eighteen">
+
+                <!-- From (signed-in staff) / To (school and academic year) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/sixteen_sp"
+                            android:text="@string/sc_msg_from"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/twele_point_five_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewFrom"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/three"
+                            android:lineHeight="@dimen/twenty_two_sp"
+                            android:textAlignment="viewStart"
+                            android:textSize="@dimen/seventeen_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewFromSub"
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/sixteen"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/sixteen_sp"
+                            android:text="@string/sc_msg_to"
+                            android:textAlignment="viewEnd"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/twele_point_five_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewTo"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_marginTop="@dimen/three"
+                            android:lineHeight="@dimen/twenty_two_sp"
+                            android:maxWidth="@dimen/one_seventy"
+                            android:textAlignment="viewEnd"
+                            android:textSize="@dimen/seventeen_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewToSub"
+                            style="@style/SC.Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:maxWidth="@dimen/one_seventy"
+                            android:textAlignment="viewEnd"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Route: dot, dashes, send icon, dashes, ring -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginBottom="@dimen/fourteen"
+                    android:gravity="center_vertical"
+                    android:importantForAccessibility="no"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="@dimen/nine"
+                        android:layout_height="@dimen/nine"
+                        android:background="@drawable/sc_msg_dot_filled" />
+
+                    <View
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/four"
+                        android:layout_marginStart="@dimen/eight"
+                        android:layout_marginEnd="@dimen/eight"
+                        android:layout_weight="1"
+                        android:background="@drawable/sc_msg_route_dash"
+                        android:layerType="software" />
+
+                    <ImageView
+                        android:layout_width="@dimen/fourty"
+                        android:layout_height="@dimen/fourty"
+                        android:background="@drawable/sc_msg_round_soft"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/ten"
+                        android:src="@drawable/ic_sc_paper_plane_tilt"
+                        app:tint="@color/sc_primary_strong" />
+
+                    <View
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/four"
+                        android:layout_marginStart="@dimen/eight"
+                        android:layout_marginEnd="@dimen/eight"
+                        android:layout_weight="1"
+                        android:background="@drawable/sc_msg_route_dash"
+                        android:layerType="software" />
+
+                    <View
+                        android:layout_width="@dimen/nine"
+                        android:layout_height="@dimen/nine"
+                        android:background="@drawable/sc_msg_dot_ring" />
+                </LinearLayout>
+
+                <!-- The message: type + title, and when + length -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/lblReviewKind"
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/sixteen_sp"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/twele_point_five_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewTitle"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/three"
+                            android:lineHeight="@dimen/twenty_two_sp"
+                            android:textAlignment="viewStart"
+                            android:textSize="@dimen/seventeen_sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/lnrReviewWhen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/sixteen"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/lblReviewWhen"
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/sixteen_sp"
+                            android:textAlignment="viewEnd"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/twele_point_five_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewLength"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/three"
+                            android:fontFeatureSettings="tnum"
+                            android:lineHeight="@dimen/twenty_two_sp"
+                            android:textAlignment="viewEnd"
+                            android:textSize="@dimen/seventeen_sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Ticket tear line with notches cut into both edges -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/twenty_four"
+                    android:layout_marginStart="@dimen/minus_eighteen"
+                    android:layout_marginTop="@dimen/six"
+                    android:layout_marginEnd="@dimen/minus_eighteen"
+                    android:layout_marginBottom="@dimen/six"
+                    android:importantForAccessibility="no">
+
+                    <View
+                        android:layout_width="@dimen/twenty_four"
+                        android:layout_height="@dimen/twenty_four"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="@dimen/minus_twele"
+                        android:background="@drawable/sc_msg_notch" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/four"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginStart="@dimen/twenty_two"
+                        android:layout_marginEnd="@dimen/twenty_two"
+                        android:background="@drawable/sc_msg_notch_dash"
+                        android:layerType="software" />
+
+                    <View
+                        android:layout_width="@dimen/twenty_four"
+                        android:layout_height="@dimen/twenty_four"
+                        android:layout_gravity="end"
+                        android:layout_marginEnd="@dimen/minus_twele"
+                        android:background="@drawable/sc_msg_notch" />
+                </FrameLayout>
+
+                <!-- Selected target: count, names, type icon -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/sixteen_sp"
+                            android:text="@string/sc_msg_selected_target"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/twele_point_five_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewCount"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/three"
+                            android:lineHeight="@dimen/thirty_sp"
+                            android:textAlignment="viewStart"
+                            android:textSize="@dimen/twenty_six_sp" />
+
+                        <TextView
+                            android:id="@+id/lblReviewNames"
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/two"
+                            android:ellipsize="end"
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:maxLines="2"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/imgReviewTarget"
+                        android:layout_width="@dimen/fourty_six"
+                        android:layout_height="@dimen/fourty_six"
+                        android:layout_marginStart="@dimen/sixteen"
+                        android:background="@drawable/sc_msg_icon_tile"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/eleven" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Shown for a past academic year (same note the old confirmation carried) -->
+            <TextView
+                android:id="@+id/lblReviewNote"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fourteen"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/eight"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty_eight">
+
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/twenty_seven_sp"
+            android:text="@string/sc_msg_review_question"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/twenty_one_sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnReviewCancel"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/fifty_six"
+                android:layout_weight="1"
+                android:background="@drawable/sc_btn_secondary"
+                android:gravity="center"
+                android:text="@string/cancel"
+                android:textAlignment="center"
+                android:textSize="@dimen/seventeen_sp" />
+
+            <LinearLayout
+                android:id="@+id/lnrReviewSend"
+                android:layout_width="@dimen/zero"
+                android:layout_height="@dimen/fifty_six"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_weight="1.4"
+                android:background="@drawable/sc_msg_cta"
+                android:elevation="@dimen/four"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sc_msg_yes_send"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/seventeen_sp" />
+
+                <ImageView
+                    android:layout_width="@dimen/twenty"
+                    android:layout_height="@dimen/twenty"
+                    android:layout_marginStart="@dimen/eight"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sc_paper_plane_tilt_bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

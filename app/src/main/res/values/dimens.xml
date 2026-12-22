@@ -113,6 +113,7 @@
     <dimen name="minus_six">-6dp</dimen>
     <dimen name="minus_four">-4dp</dimen>
     <dimen name="minus_two">-2dp</dimen>
+    <dimen name="minus_one">-1dp</dimen>
     <dimen name="zero_point_two">0.2dp</dimen>
     <dimen name="zero_point_three">0.3dp</dimen>
     <dimen name="zero_point_seven">0.7dp</dimen>
@@ -141,6 +142,7 @@
     <dimen name="seventy_two">72dp</dimen>
     <dimen name="seventy_four">74dp</dimen>
     <dimen name="seventy_six">76dp</dimen>
+    <dimen name="eighty_one">81dp</dimen>
     <dimen name="eighty_three">83dp</dimen>
     <dimen name="eighty_four">84dp</dimen>
     <dimen name="eighty_six">86dp</dimen>
@@ -252,4 +254,14 @@
     <dimen name="sixteen_point_five_sp">16.5sp</dimen>
     <!-- Settings "Exciting Features" tile glow offset -->
     <dimen name="minus_twenty_six">-26dp</dimen>
+    <dimen name="one_forty_eight">148dp</dimen>
+    <dimen name="one_fifty_six">156dp</dimen>
+    <!-- Module 5 notice board -->
+    <dimen name="seventy_seven">77dp</dimen>
+    <dimen name="one_twelve">112dp</dimen>
+    <dimen name="one_forty_nine">149dp</dimen>
+    <dimen name="one_eighty_four">184dp</dimen>
+    <dimen name="one_eighty_six">186dp</dimen>
+    <dimen name="two_twenty_two">222dp</dimen>
+    <dimen name="three_thirty_six">336dp</dimen>
 </resources>

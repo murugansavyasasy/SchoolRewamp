@@ -42,6 +42,8 @@
     <color name="sc_msg_panel_stroke">#E6EDF8</color>
     <color name="sc_msg_pass_stroke">#DCE6F5</color>
     <color name="sc_msg_button_stroke">#CBD6E6</color>
+    <color name="sc_msg_route_dash">#C9D6EA</color>
+    <color name="sc_msg_notch_dash">#D3DDEC</color>
     <color name="sc_switch_off_track">#E3E8F0</color>
     <color name="sc_emergency_bg">#FFF7EA</color>
     <color name="sc_emergency_stroke">#F1D7A8</color>
@@ -66,4 +68,16 @@
     <color name="sc_timeline">#DCE5F2</color>
     <color name="sc_timeline_card">#F5F8FE</color>
     <color name="sc_timeline_card_stroke">#E3ECFA</color>
+    <!-- Notice board (compose / schools / history) -->
+    <color name="sc_nb_card_edge">#BFD4F7</color>
+    <color name="sc_nb_track">#C9D8EF</color>
+    <color name="sc_nb_ring">#D3DFF1</color>
+    <color name="sc_nb_skel">#E3EAF4</color>
+    <color name="sc_nb_skel_light">#EAF0F7</color>
+    <color name="sc_nb_skel_back">#EEF2F7</color>
+    <color name="sc_nb_skel_tile">#F1F5FB</color>
+    <color name="sc_nb_pin_edge">#E2A300</color>
+    <color name="sc_nb_pin_shine">#D9FFFFFF</color>
+    <color name="sc_nb_dot_brand">#594085EF</color>
+    <color name="sc_nb_amber">#F5B83D</color>
 </resources>

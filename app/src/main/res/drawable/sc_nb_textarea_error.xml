@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notice description field when the description is missing (red ring) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fourteen" />
+    <solid android:color="@color/sc_field" />
+    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_danger" />
+</shape>

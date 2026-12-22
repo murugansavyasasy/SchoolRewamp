@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages review ticket tear line: 2dp dashed rule -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="line">
+    <stroke android:width="@dimen/two" android:color="@color/sc_msg_notch_dash"
+        android:dashWidth="@dimen/six" android:dashGap="@dimen/five" />
+</shape>

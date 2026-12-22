@@ -109,6 +109,9 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
     private var isPrepared = false
     var mAdapter: VoiceHistoryAdapter? = null
     var mTextAdapter: TextHistoryAdapter? = null
+    // Compose "Select from history" carousel (latest items of the same history APIs) and the kind it shows
+    private var carouselVoiceAdapter: VoiceHistoryAdapter? = null
+    private var carouselIsText: Boolean? = null
     private lateinit var isVoiceHistoryData: List<VoiceHistoryDetails>
     private lateinit var isTextHistoryData: List<TextDetail>
     private var MAX_RECORDING_TIME = 180
@@ -162,7 +165,9 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         binding.imgVoicePlay.setOnClickListener(this)
         binding.imgVoiceRecord.setOnClickListener(this)
         binding.lottieAnimationView.setOnClickListener(this)
-        binding.lnrHistoryList.setOnClickListener(this)
+        binding.lblHistorySeeAll.setOnClickListener { onClick(binding.lnrHistoryList) }
+        binding.lblHistoryVoice.setOnClickListener { switchHistoryType(text = false) }
+        binding.lblHistoryText.setOnClickListener { switchHistoryType(text = true) }
         binding.rlaBackRecord.setOnClickListener(this)
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.lnrScheduleCall.setOnClickListener(this)
@@ -208,7 +213,13 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
         appViewModel!!.isGetVoiceHistory?.observe(this) { response ->
             Constant.hideLoading(this)
-            if (response != null) {
+            // A voice reply that lands after switching to Text message belongs to neither list
+            if (Constant.isCommunicationType == 3) return@observe
+            showVoiceCarousel(response?.takeIf { it.status }?.data)
+            if (binding.lnrHistoryList.isVisible) return@observe // compose mode: carousel only
+            if (response == null) {
+                showHistoryFailed()
+            } else {
                 if (response.status) {
                     binding.rytNORecordFound.visibility = View.GONE
                     binding.rcyHistoryDataVoiceAndText.visibility = View.VISIBLE
@@ -227,7 +238,12 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
         appViewModel!!.isGetTextHistory?.observe(this) { response ->
             Constant.hideLoading(this)
-            if (response != null) {
+            if (Constant.isCommunicationType != 3) return@observe
+            showTextCarousel(response?.takeIf { it.status }?.data)
+            if (binding.lnrHistoryList.isVisible) return@observe // compose mode: carousel only
+            if (response == null) {
+                showHistoryFailed()
+            } else {
                 if (response.status) {
                     binding.rytNORecordFound.visibility = View.GONE
                     binding.rcyHistoryDataVoiceAndText.visibility = View.VISIBLE
@@ -243,6 +259,8 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                 }
             }
         }
+        carouselIsText = null // (re)load once the observers exist
+        refreshHistoryCarousel()
 
         changeLabel()
         binding.SwitchEmergencyVoice.setOnClickListener {
@@ -942,6 +960,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         if (mAdapter != null) {
             mAdapter!!.releaseMediaPlayer()
         }
+        carouselVoiceAdapter?.releaseMediaPlayer()
         mediaPlayer?.let { player ->
             if (player.isPlaying) {
                 lastPosition = player.currentPosition // Save the current position
@@ -1433,46 +1452,100 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
                 Constant.showLoading(this)
 
-                Handler(Looper.getMainLooper()).postDelayed({
-                    KeyboardUtils.hideKeyboard(this)
-                    stopAudioProgressUpdate()
-                    when (Constant.isCommunicationType) {
-                        1 -> {
-                            binding.rcyHistoryDataVoiceAndText.visibility = View.GONE
-                            binding.lnrHistoryList.visibility = View.GONE
-                            binding.rlaBackRecord.visibility = View.VISIBLE
-                            binding.gridViewScheduleCall.visibility = View.GONE
-                            binding.rlaRecordVoice.visibility = View.GONE
-                            binding.rlaMessageFromText.visibility = View.GONE
-                            binding.rlaSendText.visibility = View.GONE
-                            isGetVoiceHistory()
-                        }
-
-                        2 -> {
-                            binding.rcyHistoryDataVoiceAndText.visibility = View.GONE
-                            binding.lnrHistoryList.visibility = View.GONE
-                            binding.rlaBackRecord.visibility = View.VISIBLE
-                            binding.gridViewScheduleCall.visibility = View.VISIBLE
-                            binding.rlaRecordVoice.visibility = View.GONE
-                            binding.rlaMessageFromText.visibility = View.GONE
-                            binding.rlaSendText.visibility = View.GONE
-                            isGetVoiceHistory()
-                        }
-
-                        else -> {
-                            binding.rcyHistoryDataVoiceAndText.visibility = View.GONE
-                            binding.lnrHistoryList.visibility = View.GONE
-                            binding.rlaBackRecord.visibility = View.VISIBLE
-                            binding.gridViewScheduleCall.visibility = View.GONE
-                            binding.rlaRecordVoice.visibility = View.GONE
-                            binding.rlaMessageFromText.visibility = View.GONE
-                            binding.rlaSendText.visibility = View.GONE
-                            isGetTextHistory()
-                        }
-                    }
-                }, 500)
+                Handler(Looper.getMainLooper()).postDelayed({ showHistoryList() }, 500)
             }
         }
+    }
+
+    /** History mode for the current type: hide the compose blocks and load that history (list shimmer first). */
+    private fun showHistoryList() {
+        KeyboardUtils.hideKeyboard(this)
+        stopAudioProgressUpdate()
+        carouselVoiceAdapter?.releaseMediaPlayer()
+        when (Constant.isCommunicationType) {
+            1 -> {
+                binding.rcyHistoryDataVoiceAndText.visibility = View.GONE
+                binding.lnrHistoryList.visibility = View.GONE
+                binding.rlaBackRecord.visibility = View.VISIBLE
+                binding.gridViewScheduleCall.visibility = View.GONE
+                binding.rlaRecordVoice.visibility = View.GONE
+                binding.rlaMessageFromText.visibility = View.GONE
+                binding.rlaSendText.visibility = View.GONE
+                isGetVoiceHistory()
+            }
+
+            2 -> {
+                binding.rcyHistoryDataVoiceAndText.visibility = View.GONE
+                binding.lnrHistoryList.visibility = View.GONE
+                binding.rlaBackRecord.visibility = View.VISIBLE
+                binding.gridViewScheduleCall.visibility = View.VISIBLE
+                binding.rlaRecordVoice.visibility = View.GONE
+                binding.rlaMessageFromText.visibility = View.GONE
+                binding.rlaSendText.visibility = View.GONE
+                isGetVoiceHistory()
+            }
+
+            else -> {
+                binding.rcyHistoryDataVoiceAndText.visibility = View.GONE
+                binding.lnrHistoryList.visibility = View.GONE
+                binding.rlaBackRecord.visibility = View.VISIBLE
+                binding.gridViewScheduleCall.visibility = View.GONE
+                binding.rlaRecordVoice.visibility = View.GONE
+                binding.rlaMessageFromText.visibility = View.GONE
+                binding.rlaSendText.visibility = View.GONE
+                isGetTextHistory()
+            }
+        }
+        renderHistoryTabs()
+    }
+
+    /** History type chip: switch the compose mode the same way the Send-as tiles do, then load that history. */
+    private fun switchHistoryType(text: Boolean) {
+        if (text == (Constant.isCommunicationType == 3)) return
+        carouselIsText = text // the list reply below also fills the carousel, so no separate carousel call
+        if (text) binding.rlaTextMessage.performClick() else binding.rlaVoiceMessage.performClick()
+        Constant.showLoading(this)
+        showHistoryList()
+    }
+
+    private fun renderHistoryTabs() {
+        binding.lblHistoryVoice.isSelected = Constant.isCommunicationType != 3
+        binding.lblHistoryText.isSelected = Constant.isCommunicationType == 3
+    }
+
+    /** Carousel shows the history of the current kind (voice for Instant / Schedule, text for Text message). */
+    private fun refreshHistoryCarousel() {
+        val text = Constant.isCommunicationType == 3
+        if (text == carouselIsText) return
+        carouselIsText = text
+        carouselVoiceAdapter?.releaseMediaPlayer()
+        binding.rcyHistoryCarousel.isVisible = false
+        if (text) appViewModel!!.isGetTextHistory(isAccessToken!!, this)
+        else appViewModel!!.isGetVoiceHistory(isAccessToken!!, "0", this)
+    }
+
+    private fun showVoiceCarousel(list: List<VoiceHistoryDetails>?) {
+        carouselVoiceAdapter?.releaseMediaPlayer()
+        carouselVoiceAdapter = list?.takeIf { it.isNotEmpty() }
+            ?.let { VoiceHistoryAdapter(it, this, this, Constant.isShimmerViewDisable, compact = true) }
+        binding.rcyHistoryCarousel.adapter = carouselVoiceAdapter
+        binding.rcyHistoryCarousel.isVisible = carouselVoiceAdapter != null
+    }
+
+    private fun showTextCarousel(list: List<TextDetail>?) {
+        carouselVoiceAdapter?.releaseMediaPlayer()
+        carouselVoiceAdapter = null
+        val adapter = list?.takeIf { it.isNotEmpty() }
+            ?.let { TextHistoryAdapter(it, this, this, Constant.isShimmerViewDisable, compact = true) }
+        binding.rcyHistoryCarousel.adapter = adapter
+        binding.rcyHistoryCarousel.isVisible = adapter != null
+    }
+
+    /** No reply from the history API: replace the loading rows with the empty state. */
+    private fun showHistoryFailed() {
+        binding.rcyHistoryDataVoiceAndText.visibility = View.GONE
+        binding.rytNORecordFound.visibility = View.VISIBLE
+        binding.lblNoRecordFound.text = getString(R.string.something_went_wrong_please_try_again_later)
     }
 
     private fun isPastTimeForToday(): Boolean {
@@ -1725,6 +1798,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         binding.lnrHistoryList.visibility = View.VISIBLE
         binding.rytNORecordFound.visibility = View.GONE
         renderComposeMode()
+        refreshHistoryCarousel()
     }
 
     private fun isGetVoiceHistory() {
@@ -2292,6 +2366,8 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
         binding.lnrComposeTop.isVisible = !history
         binding.layoutSteps.root.isVisible = !history
         binding.lnrComposeFooter.isVisible = !history
+        binding.lnrHistoryTabs.isVisible = history
+        renderHistoryTabs()
         binding.toolbarLayout.lblParentToolBar.text =
             if (history) getString(R.string.select_from_history) else Constant.isSelectedMenuName
         binding.scrollRoot.post { binding.scrollRoot.scrollTo(0, 0) }

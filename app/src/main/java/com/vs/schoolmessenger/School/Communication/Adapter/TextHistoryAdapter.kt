@@ -19,11 +19,15 @@ class TextHistoryAdapter(
     private var itemList: List<TextDetail>?,
     private var listener: TextHistoryClickListener,
     private var context: Context,
-    private var isLoading: Boolean
+    private var isLoading: Boolean,
+    // true = compose "Select from history" carousel: card layout, the latest few messages, no month groups
+    private val compact: Boolean = false
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
+    private val rowLayout = if (compact) R.layout.item_msg_text_history_card else R.layout.history_from_text_message
+    private val sentDates = itemList?.map { it.date }.orEmpty()
 
     override fun getItemViewType(position: Int): Int {
         return if (isLoading) TYPE_SHIMMER else TYPE_DATA
@@ -32,11 +36,11 @@ class TextHistoryAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return if (viewType == TYPE_SHIMMER) {
             val shimmerView =
-                ShimmerUtil.wrapWithShimmer(parent, R.layout.history_from_text_message)
+                ShimmerUtil.wrapWithShimmer(parent, rowLayout)
             ShimmerViewHolder(shimmerView)
         } else {
             val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.history_from_text_message, parent, false)
+                .inflate(rowLayout, parent, false)
             DataViewHolder(view, context) // Pass context to DataViewHolder
         }
     }
@@ -44,7 +48,8 @@ class TextHistoryAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is DataViewHolder) {
             // Bind actual data when loading is complete
-            holder.bind(itemList!![position], position, listener, this) // Pass adapter reference
+            holder.bind(itemList!![position], position, listener, this, compact) // Pass adapter reference
+            if (!compact) HistoryMonthGroup.bind(holder.itemView, sentDates, position)
         } else if (holder is ShimmerViewHolder) {
             holder.startShimmer()
         }
@@ -52,6 +57,7 @@ class TextHistoryAdapter(
 
     override fun getItemCount(): Int {
         return if (isLoading) 20 // Show shimmer items while loading
+        else if (compact) minOf(itemList?.size ?: 0, VoiceHistoryAdapter.CAROUSEL_SIZE)
         else itemList?.size ?: 0
     }
 
@@ -70,7 +76,8 @@ class TextHistoryAdapter(
             data: TextDetail,
             position: Int,
             listener: TextHistoryClickListener,
-            adapter: TextHistoryAdapter
+            adapter: TextHistoryAdapter,
+            compact: Boolean
         ) {
             lblTitle.text = data.title
 
@@ -84,7 +91,13 @@ class TextHistoryAdapter(
             ).joinToString(" ")
 
             lblContent.text = data.content
-            isSeeMoreVisibility(lblContent, lblSeeMore)
+            if (!compact) {
+                // A recycled row starts collapsed and unlimited, so the line count below is measured afresh
+                isExpanded = false
+                lblContent.maxLines = Int.MAX_VALUE
+                lblSeeMore.text = context.getString(R.string.see_more)
+                isSeeMoreVisibility(lblContent, lblSeeMore)
+            }
             lblSeeMore.setOnClickListener {
                 isExpanded = !isExpanded
                 updateTextView()

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages audience standard tile: white with a 1dp line; picked = brand fill with a white check badge
+     (16dp, 6dp in from the top end corner) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/sc_primary_strong" /></shape>
+            </item>
+            <item android:width="@dimen/sixteen" android:height="@dimen/sixteen" android:end="@dimen/six"
+                android:top="@dimen/six" android:gravity="top|end">
+                <shape android:shape="oval"><solid android:color="@color/white" /></shape>
+            </item>
+            <item android:width="@dimen/ten" android:height="@dimen/ten" android:end="@dimen/nine"
+                android:top="@dimen/nine" android:gravity="top|end" android:drawable="@drawable/ic_sc_check_bold_brand" />
+        </layer-list>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" /></shape>
+    </item>
+</selector>

@@ -10,6 +10,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Environment
@@ -18,16 +19,26 @@ import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
+import androidx.core.widget.TextViewCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.AWS.AwsUploadingPreSigned
@@ -171,6 +182,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         isAwsUploadingPreSigned = AwsUploadingPreSigned()
         isUserDetails = SharedPreference.getUserDetails(this)
         binding.toolbarLayout.lblParentToolBar.text = isStaffDetails!!.school_name
+        setupMessagesAudience()
         isAssignmentData = intent.getParcelableExtra(Constant.assignment_data)
 
         if (isStaffDetails!!.school_name_regional != "") {
@@ -730,6 +742,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 binding.txtNoData.text = getString(R.string.no_data_found)
             }
         }
+        renderMessagesAudience()
     }
 
 
@@ -831,20 +844,24 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     }
 
     private fun isLoadStaffData(data: List<NameAndIds>) {
-
+        useStandardGrid(false)
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         isGroupStaffAdapter = GroupStaffAdapter(
-            false, data, this@RecipientActivity, this, Constant.isShimmerViewDisable
+            false, data, this@RecipientActivity, this, Constant.isShimmerViewDisable, messagesRow = isMessages
         )
         binding.recyclerView.adapter = isGroupStaffAdapter
+        renderMessagesAudience()
     }
 
     private fun isLoadGroupData(isGetGroupListData: List<NameAndIds>?) {
+        useStandardGrid(false)
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         isGroupStaffAdapter = GroupStaffAdapter(
-            true, isGetGroupListData, this@RecipientActivity, this, Constant.isShimmerViewDisable
+            true, isGetGroupListData, this@RecipientActivity, this, Constant.isShimmerViewDisable,
+            messagesRow = isMessages
         )
         binding.recyclerView.adapter = isGroupStaffAdapter
+        renderMessagesAudience()
     }
 
     private fun isLoadCheckLevelData(data: List<GetCheckLevelData>?) {
@@ -895,6 +912,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 this
             )
         }
+        useStandardGrid(false)
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         isSectionAdapter = SectionListAdapter(
             isSection, this@RecipientActivity, this, Constant.isShimmerViewDisable
@@ -904,11 +922,14 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     }
 
     private fun isLoadTheStandardData(isGetStandard: List<Standard>?) {
-        binding.recyclerView.layoutManager = LinearLayoutManager(this)
+        useStandardGrid(isMessages)
+        binding.recyclerView.layoutManager =
+            if (isMessages) GridLayoutManager(this, 4) else LinearLayoutManager(this)
         isStandardListAdapter = StandardListAdapter(
-            isGetStandard, this, this, Constant.isShimmerViewDisable
+            isGetStandard, this, this, Constant.isShimmerViewDisable, tile = isMessages
         )
         binding.recyclerView.adapter = isStandardListAdapter
+        renderMessagesAudience()
     }
 
     private fun isLoadAcademicYear(isAcademicYear: List<AcademicYear>?) {
@@ -1247,7 +1268,183 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         MessagesSteps.show(binding.layoutSteps, 2)
         binding.layoutSteps.root.visibility = View.VISIBLE
         MessagesSteps.bindPassCard(this, binding.layoutPassCard)
-        binding.lblSend.text = getString(R.string.sc_msg_continue)
+        binding.lblSend.text = getString(R.string.sc_msg_step_review)
+    }
+
+    // ---- Messages step 2 "Choose audience" and step 3 "Review and send" (Messages only) ----
+
+    private val isMessages get() = SELECTED_MENU_ID == M_COMMUNICATION
+
+    /** School card, field labels, tiles and the footer summary + Review button. */
+    private fun setupMessagesAudience() {
+        if (!isMessages) return
+        binding.toolbarLayout.lblParentToolBar.text = getString(R.string.sc_msg_choose_audience)
+
+        // The school the message goes out from: the signed-in staff's school (SharedPreference StaffDetails)
+        val staff = isStaffDetails!!
+        binding.lnrMsgSchool.visibility = View.VISIBLE
+        binding.lblMsgSchoolName.text = staff.school_name
+        // Address, else city (either can be missing in the stored login response)
+        binding.lblMsgSchoolAddress.text =
+            listOf<String?>(staff.school_address, staff.city).firstOrNull { !it.isNullOrBlank() }.orEmpty()
+        binding.lblMsgSchoolAddress.isVisible = binding.lblMsgSchoolAddress.text.isNotBlank()
+        Glide.with(this).load(staff.school_logo).placeholder(R.drawable.school_sample)
+            .error(R.drawable.school_sample).into(binding.imgMsgSchoolLogo)
+        // Change: staff who picked this school on the school list go back to it (same rule as
+        // CommunicationSchool.openRecipientScreen)
+        val role = isUserDetails?.staff_role
+        val canChange = (isUserDetails?.staff_details?.size ?: 0) > 1 &&
+                (role == Constant.isGroupHeadRole || role == Constant.isPrincipalRole || role == Constant.isAdminRole)
+        binding.lblMsgSchoolChange.isVisible = canChange
+        if (canChange) binding.lnrMsgSchoolCard.setOnClickListener { finish() }
+
+        // Field labels 13sp secondary; recipient tiles share the row with no gaps
+        listOf(binding.tvAcademicYearLabel, binding.lblSendToLabel).forEach {
+            it.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            TextViewCompat.setLineHeight(it, resources.getDimensionPixelSize(R.dimen.eighteen))
+            it.setTextColor(ContextCompat.getColor(this, R.color.sc_ink_secondary))
+        }
+        listOf(binding.tapStandards, binding.tabSectionsStudent, binding.tabGroups, binding.tapStaffs).forEach {
+            it.updateLayoutParams<LinearLayout.LayoutParams> { marginStart = 0 }
+        }
+        binding.layoutPassCard.root.updateLayoutParams<LinearLayout.LayoutParams> { bottomMargin = 0 }
+        binding.chAllSelect.setTextColor(ContextCompat.getColor(this, R.color.sc_ink))
+        binding.chAllSelect.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        binding.txtSearch1.hint = getString(R.string.sc_msg_search_groups)
+        binding.recyclerView.addItemDecoration(standardGridGap)
+
+        // Footer: "Selected" + summary, and Review (no icon)
+        val dp22 = resources.getDimensionPixelSize(R.dimen.twenty_two)
+        binding.lnrMsgSelected.visibility = View.VISIBLE
+        binding.imgSendIcon.visibility = View.GONE
+        binding.rytSend.updateLayoutParams<LinearLayout.LayoutParams> {
+            width = LinearLayout.LayoutParams.WRAP_CONTENT
+            weight = 0f
+        }
+        binding.rytSend.minimumWidth = resources.getDimensionPixelSize(R.dimen.one_fifty)
+        binding.rytSend.updatePadding(left = dp22, right = dp22)
+        binding.bottomLayout.updatePadding(bottom = resources.getDimensionPixelSize(R.dimen.twenty_four))
+
+        binding.layoutMsgReview.btnReviewCancel.setOnClickListener { setMessagesReview(false) }
+        binding.layoutMsgReview.lnrReviewSend.setOnClickListener {
+            setMessagesReview(false)
+            sendAfterConfirm()
+        }
+        renderMessagesAudience()
+    }
+
+    /** Selection summary, Select-all position and the always-visible group search, after any change. */
+    private fun renderMessagesAudience() {
+        if (!isMessages) return
+        binding.lblMsgSelectedSummary.text = messagesTargetCount() ?: getString(R.string.sc_msg_none_yet)
+        binding.lnrMsgSelected.isVisible = !binding.btnSpecificStudent.isVisible
+
+        // Select all sits on the heading row for Standards / Groups (as designed); elsewhere it stays under
+        // the standard dropdown, where it selects that standard's sections.
+        val inHeading = isSelectedType == 1 || isSelectedType == 3
+        val target: ViewGroup = if (inHeading) binding.frmHeadingSelectAll else binding.rlaSelectAllRow
+        if (binding.chAllSelect.parent !== target) {
+            (binding.chAllSelect.parent as ViewGroup).removeView(binding.chAllSelect)
+            target.addView(binding.chAllSelect, 0)
+        }
+        binding.frmHeadingSelectAll.isVisible = inHeading
+
+        // Groups: the created date is under each name, and search is always open
+        binding.lblCreatedOn.visibility = View.GONE
+        if (isSelectedType == 3) {
+            val hasGroups = !isGetGroupListData.isNullOrEmpty()
+            binding.rytSearch1.isVisible = hasGroups
+            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
+        }
+    }
+
+    /** "1 group", "3 standards" … from the current selection; the entire school by name; null when none. */
+    private fun messagesTargetCount(): String? {
+        if (isSelectedType == 0) return getString(R.string.entire_school)
+        val (count, plural) = when (isSelectedType) {
+            1 -> isStandardSelectedIds.size to R.plurals.sc_msg_n_standards
+            2 -> isSectionSelectedIds.size to R.plurals.sc_msg_n_sections
+            3 -> isGroupSelectedIds.size to R.plurals.sc_msg_n_groups
+            else -> isGroupSelectedIds.size to R.plurals.sc_msg_n_staff
+        }
+        return if (count == 0) null else resources.getQuantityString(plural, count, count)
+    }
+
+    /** Messages step 3: full-screen review in place of the confirmation pop-up ([note] = academic-year note). */
+    private fun showMessagesReview(note: String) {
+        val review = binding.layoutMsgReview
+        MessagesSteps.fillReviewMessage(this, review)
+        // To: the school and the academic year picked on this screen
+        review.lblReviewTo.text = isStaffDetails?.school_name.orEmpty()
+        review.lblReviewToSub.text = (binding.isSpinner.selectedItem as? AcademicYear)?.year
+            ?.let { getString(R.string.sc_msg_year_line, it) }.orEmpty()
+        review.lblReviewCount.text = messagesTargetCount().orEmpty()
+        review.lblReviewNames.text = when (isSelectedType) {
+            1 -> isStandardSelectedIds.joinToString(", ") { it.name }
+            2 -> isSectionSelectedIds.joinToString(", ") { it.name }
+            3, 4 -> isGroupSelectedIds.joinToString(", ") { it.name }
+            else -> ""
+        }
+        review.lblReviewNames.isVisible = review.lblReviewNames.text.isNotBlank()
+        review.imgReviewTarget.setImageResource(
+            when (isSelectedType) {
+                0 -> R.drawable.ic_sc_recip_buildings
+                1 -> R.drawable.ic_sc_recip_chalkboard
+                2 -> R.drawable.ic_sc_recip_student
+                3 -> R.drawable.ic_sc_recip_users_three
+                else -> R.drawable.ic_sc_recip_id_badge
+            }
+        )
+        // A past academic year keeps the note the pop-up carried
+        review.lblReviewNote.text = note
+        review.lblReviewNote.isVisible = !isCurrentAcademicYear
+        setMessagesReview(true)
+    }
+
+    private fun setMessagesReview(show: Boolean) {
+        binding.layoutMsgReview.root.isVisible = show
+        binding.scrollRytList.isVisible = !show
+        binding.layoutPassCard.root.isVisible = !show
+        binding.bottomLayout.isVisible = !show // Review was tapped in the footer, so it was showing
+        MessagesSteps.show(binding.layoutSteps, if (show) 3 else 2)
+        binding.layoutSteps.root.setBackgroundColor(
+            if (show) ContextCompat.getColor(this, R.color.sc_page_soft) else Color.TRANSPARENT
+        )
+        binding.toolbarLayout.lblParentToolBar.text =
+            getString(if (show) R.string.sc_msg_review_title else R.string.sc_msg_choose_audience)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        // Back on the review returns to the audience step
+        if (isMessages && binding.layoutMsgReview.root.isVisible) {
+            setMessagesReview(false)
+            return
+        }
+        super.onBackPressed()
+    }
+
+    /** Messages standards: 4-column tile grid (10dp gaps) instead of the list card. */
+    private fun useStandardGrid(grid: Boolean) {
+        binding.recyclerView.setBackgroundResource(if (grid) 0 else R.drawable.sc_msg_list_card)
+        val pad = if (grid) 0 else resources.getDimensionPixelSize(R.dimen.four)
+        binding.recyclerView.updatePadding(top = pad, bottom = pad)
+    }
+
+    private val standardGridGap = object : RecyclerView.ItemDecoration() {
+        override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+            val grid = parent.layoutManager as? GridLayoutManager ?: return
+            val position = parent.getChildAdapterPosition(view)
+            if (position < 0) return
+            val gap = resources.getDimensionPixelSize(R.dimen.ten)
+            val span = grid.spanCount
+            val column = position % span
+            val start = column * gap / span
+            val end = gap - (column + 1) * gap / span
+            if (parent.layoutDirection == View.LAYOUT_DIRECTION_RTL) outRect.set(end, 0, start, 0)
+            else outRect.set(start, 0, end, 0)
+            if (position >= span) outRect.top = gap
+        }
     }
 
     private fun changeTapBg(type: Int) {
@@ -1400,6 +1597,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 Log.d("isDropDown", isDropDown.toString())
             }
         }
+        renderMessagesAudience()
     }
 
     private fun isGetGroupList() {
@@ -1794,6 +1992,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
 
     fun showSendConfirmationDialog(isSelectTarget: String, isMessage: String) {
+        if (isMessages) {
+            showMessagesReview(isMessage)
+            return
+        }
         val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
         val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
         alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
@@ -1807,57 +2009,54 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         alertMessage.text = isMessage
         lblSelectTarget.text = isSelectTarget
         lblSelectTarget.visibility = if (isSelectTarget.isEmpty()) View.GONE else View.VISIBLE
-        if (SELECTED_MENU_ID == M_COMMUNICATION) {
-            // Redesign: Messages review ticket (school and the chosen academic year)
-            MessagesSteps.fillReviewTicket(
-                this, dialogView, isStaffDetails?.school_name.orEmpty(),
-                (binding.isSpinner.selectedItem as? AcademicYear)?.year?.let { getString(R.string.sc_msg_year_line, it) }
-            )
-        }
 
         okButton.setOnClickListener {
             alertDialog.dismiss()
-
-            when (SELECTED_MENU_ID) {
-                M_HOMEWORK, M_ATTACHMENTS, M_SCHOOL_CLASS_EVENTS, M_ASSIGNMENT, M_LSRW -> {
-                    if (Constant.selectedFiles.size != 1) {
-                        isUploadFilesInServer("file")
-                    } else {
-                        when (SELECTED_MENU_ID) {
-                            M_HOMEWORK -> isHomeWorkSend()
-                            M_SCHOOL_CLASS_EVENTS -> eventsendapi()
-                            M_ASSIGNMENT -> isAssignmentSend()
-                            M_LSRW -> isLsrwSkillSend()
-                        }
-                    }
-                }
-
-                M_COMMUNICATION -> {
-                    if (Constant.isCommunicationType == 3) {
-                        Constant.isTextSendingData?.let { textData ->
-                            val json = ApiCallRequest.isSendText(
-                                isAcademicYearId,
-                                selectedIds,
-                                textData.isTitle,
-                                textData.isContent,
-                                isTargetType!!
-                            )
-                            appViewModel?.isSendText(isAccessToken!!, json, this)
-                        }
-                    } else {
-                        isUploadFilesInServer("audio")
-                    }
-                }
-
-                Constant.M_QUIZ_EXAM -> {
-                    Constant.showLoading(this)
-                    quizData = QuizTempHolder.quizBody
-                    isSaveCreateExamQuizDetails = QuizDataTempHolder.quizDataBody
-                    submitQuiz()
-                }
-            }
+            sendAfterConfirm()
         }
         btnCancel.setOnClickListener { alertDialog.dismiss() }
+    }
+
+    /** The send that follows "Yes" (the confirmation pop-up, or Yes, send on the Messages review). */
+    private fun sendAfterConfirm() {
+        when (SELECTED_MENU_ID) {
+            M_HOMEWORK, M_ATTACHMENTS, M_SCHOOL_CLASS_EVENTS, M_ASSIGNMENT, M_LSRW -> {
+                if (Constant.selectedFiles.size != 1) {
+                    isUploadFilesInServer("file")
+                } else {
+                    when (SELECTED_MENU_ID) {
+                        M_HOMEWORK -> isHomeWorkSend()
+                        M_SCHOOL_CLASS_EVENTS -> eventsendapi()
+                        M_ASSIGNMENT -> isAssignmentSend()
+                        M_LSRW -> isLsrwSkillSend()
+                    }
+                }
+            }
+
+            M_COMMUNICATION -> {
+                if (Constant.isCommunicationType == 3) {
+                    Constant.isTextSendingData?.let { textData ->
+                        val json = ApiCallRequest.isSendText(
+                            isAcademicYearId,
+                            selectedIds,
+                            textData.isTitle,
+                            textData.isContent,
+                            isTargetType!!
+                        )
+                        appViewModel?.isSendText(isAccessToken!!, json, this)
+                    }
+                } else {
+                    isUploadFilesInServer("audio")
+                }
+            }
+
+            Constant.M_QUIZ_EXAM -> {
+                Constant.showLoading(this)
+                quizData = QuizTempHolder.quizBody
+                isSaveCreateExamQuizDetails = QuizDataTempHolder.quizDataBody
+                submitQuiz()
+            }
+        }
     }
 
     fun eventsendapi() {
@@ -1914,11 +2113,13 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         } else {
             binding.chAllSelect.isChecked = isGroupSelectedIds.size == isGetStaffListData?.size
         }
+        renderMessagesAudience()
     }
 
     override fun onIdUnchecked(group: NameAndIds) {
         isGroupSelectedIds.removeAll { it.id == group.id }
         binding.chAllSelect.isChecked = false
+        renderMessagesAudience()
     }
 
     override fun onIdCheck(isStandard: Standard) {
@@ -1926,17 +2127,20 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             isStandardSelectedIds.add(isStandard)
         }
         binding.chAllSelect.isChecked = isStandardSelectedIds.size == isGetStandard?.size
+        renderMessagesAudience()
     }
 
     override fun onIdUnchecked(isStandard: Standard) {
         isStandardSelectedIds.removeAll { it.id == isStandard.id }
         binding.chAllSelect.isChecked = false
+        renderMessagesAudience()
     }
 
     override fun onIdCheck(data: Section) {
         if (!isSectionSelectedIds.any { it.id == data.id }) {
             isSectionSelectedIds.add(data)
         }
+        renderMessagesAudience()
         val idString = isSectionSelectedIds.joinToString(",") { it.id.toString() }
         Log.d("idString", idString.toString())
         if (SELECTED_MENU_ID == M_HOMEWORK || SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_LSRW || SELECTED_MENU_ID == Constant.M_QUIZ_EXAM) {
@@ -1958,6 +2162,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
     override fun onIdUnchecked(data: Section) {
         isSectionSelectedIds.removeAll { it.id == data.id }
+        renderMessagesAudience()
         val idString = isSectionSelectedIds.joinToString(",") { it.id.toString() }
         Log.d("idString", idString.toString())
         if (SELECTED_MENU_ID == M_HOMEWORK || SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_LSRW || SELECTED_MENU_ID == Constant.M_QUIZ_EXAM) {

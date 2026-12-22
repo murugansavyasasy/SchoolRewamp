@@ -29,6 +29,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -38,6 +39,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.gson.JsonArray
@@ -74,6 +79,7 @@ import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.OnDateSelectedListener
 import com.vs.schoolmessenger.Utils.ProgressDialogHelper
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.CreateNoticeBoardBinding
 import com.vs.schoolmessenger.util.VimeoVideoUpload
 import java.io.File
@@ -115,7 +121,7 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
 
     private var cameraImageFilePath: String? = null
     private val CAMERA_PERMISSION_REQUEST_CODE = 200
-    private var mAdapter: ImagePickingAdapter? = null
+    private var mAdapter: NoticeAttachmentAdapter? = null
     private var appViewModel: App? = null
     private var isAccessToken: String? = null
     private var isStaffDetails: StaffDetails? = null
@@ -136,6 +142,9 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        // Module 5 redesign: light header + step 1 of 2 (Notice / Schools)
+        applyScLightHeader(binding.statusBarBackground)
+        NoticeBoardUi.showStep(binding.layoutNoticeSteps, 1)
         Constant.Remaining = MAX_FILES
 
         appViewModel = ViewModelProvider(this)[App::class.java]
@@ -155,17 +164,8 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
         binding.lnrStartCalendar.setOnClickListener(this)
         binding.lnrEndCalendar.setOnClickListener(this)
         isStaffDetails = SharedPreference.getStaffDetails(this)
-        binding.btnNext.text = getString(R.string.NEXT)
-        val (_, dayOfWeek, fullDate, _) = Constant.getCurrentDateInfo2()
-
-        binding.lblDay.text = dayOfWeek
-        binding.lblEndDay.text = dayOfWeek
-
-        txtStartDate = fullDate
-        txtEndDate = fullDate
-
-        binding.txtStartDate.text = txtStartDate
-        binding.txtEndDate.text = txtEndDate
+        // Dates are set (today → +30 days, as before) and shown by initializeDefaultDates() below
+        binding.btnNext.text = getString(R.string.sc_nb_next)
 
 
         isStaffDetails = SharedPreference.getStaffDetails(this)
@@ -213,10 +213,8 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
                 handleSelectedImages(uris, Constant.VIDEO)
             }
 
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, selectedFiles!!, this)
-        binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-        binding.rcyImages.adapter = mAdapter
+        setupAttachments()
+        setupLivePreview()
 
         appViewModel!!.isEditNoticeBoard?.observe(this) { response ->
             Constant.hideLoading(this@CreateNoticeBoard)
@@ -542,9 +540,6 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
 
                 Constant.DatePicker(this, false, defaultDate = defaultCal) { selectedDate ->
                     txtStartDate = DateFormatterUtil.normalizeToApiFormat(Constant.covertDateFormate(selectedDate))
-                    val (_, formattedDate) = Constant.getDayAndDateOnly2(txtStartDate.toString())// 13 Monday
-                    binding.lblDay.text = formattedDate
-                    binding.txtStartDate.text = txtStartDate
 
                     val sdf = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
                     val startDate = sdf.parse(txtStartDate!!) ?: Date()
@@ -553,11 +548,7 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
                     cal.add(Calendar.DAY_OF_MONTH, 30)
                     val endDate = cal.time
                     txtEndDate = sdf.format(endDate)
-                    val (_, endformattedDate) = Constant.getDayAndDateOnly2(txtEndDate.toString())// 13 Monday
-
-                    binding.lblEndDay.text = endformattedDate
-                    binding.txtEndDate.text = txtEndDate
-
+                    renderPeriod()
                 }
             }
 
@@ -596,9 +587,7 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
                     maxDate = maxDate
                 ) { selectedDate ->
                     txtEndDate = DateFormatterUtil.normalizeToApiFormat(Constant.covertDateFormate(selectedDate))
-                    val (_, endformattedDate) = Constant.getDayAndDateOnly2(txtEndDate.toString())
-                    binding.lblEndDay.text = endformattedDate
-                    binding.txtEndDate.text = txtEndDate
+                    renderPeriod()
                 }
             }
 
@@ -619,20 +608,13 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
         val sdf = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
         val today = Calendar.getInstance().time
         txtStartDate = sdf.format(today)
-        val (_, formattedDate) = Constant.getDayAndDateOnly2(binding.txtStartDate.text.toString())// 13 Monday
-        binding.lblDay.text = formattedDate
-        binding.txtStartDate.text = txtStartDate
         val cal = Calendar.getInstance()
         cal.time = today
         cal.add(Calendar.DAY_OF_MONTH, 30)
         val endDate = cal.time
 
         txtEndDate = sdf.format(endDate)
-        val (_, endformattedDate) = Constant.getDayAndDateOnly2(binding.txtStartDate.text.toString())// 13 Monday
-
-        binding.lblEndDay.text = endformattedDate
-        binding.txtEndDate.text = txtEndDate
-
+        renderPeriod()
     }
 
 
@@ -1184,14 +1166,14 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
         val description = binding.txtDesc.text.toString().trim()
         val txtEndDate = DateFormatterUtil.normalizeToApiFormat(Constant.convertDateFormat(txtEndDate!!))
         val txtStartDate = DateFormatterUtil.normalizeToApiFormat(Constant.convertDateFormat(txtStartDate!!))
+        // Redesign: inline errors under the fields (red line / ring + message) instead of EditText.error
+        showFieldErrors(title.isEmpty(), description.isEmpty())
         if (title.isEmpty()) {
-            binding.txtTitle.error = getString(R.string.This_field_required)
             binding.txtTitle.requestFocus()
             return
         }
 
         if (description.isEmpty()) {
-            binding.txtDesc.error = getString(R.string.This_field_required)
             binding.txtDesc.requestFocus()
             return
         }
@@ -1471,29 +1453,11 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
         binding.txtDesc.setText(data.description)
 
 
-        val inputFormat = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-        val dayFormat = SimpleDateFormat("d", Locale.ENGLISH)
-        val displayFormat = SimpleDateFormat("EEE, MMM yyyy", Locale.ENGLISH)
-
-        try {
-            val startDate = data.visible_from?.let { inputFormat.parse(it) }
-            val endDate = data.visible_to?.let { inputFormat.parse(it) }
-
-
-            binding.lblDay.text = startDate?.let { dayFormat.format(it) } ?: ""
-            binding.lblEndDay.text = endDate?.let { dayFormat.format(it) } ?: ""
-
-
-            binding.txtStartDate.text = startDate?.let { displayFormat.format(it) } ?: ""
-            binding.txtEndDate.text = endDate?.let { displayFormat.format(it) } ?: ""
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-            binding.lblDay.text = ""
-            binding.lblEndDay.text = ""
-            binding.txtStartDate.text = ""
-            binding.txtEndDate.text = ""
-        }
+        // The notice's own period (visible_from / visible_to, "dd-MM-yyyy" from the API) becomes the picked
+        // period, so the card shows it and isUpdateNoticeBoard() sends it back unchanged unless edited
+        NoticeBoardUi.apiToAppDate(data.visible_from)?.let { txtStartDate = it }
+        NoticeBoardUi.apiToAppDate(data.visible_to)?.let { txtEndDate = it }
+        renderPeriod()
 
 
 
@@ -1508,17 +1472,8 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
             }
             selectedFiles.addAll(mappedList)
         }
-        if (selectedFiles.size > 1) {
-            binding.rcyImages.visibility = View.VISIBLE
-            mAdapter = ImagePickingAdapter(this, selectedFiles, this)
-            binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-            binding.rcyImages.adapter = mAdapter
-        } else {
-            binding.rcyImages.visibility = View.VISIBLE
-            mAdapter = ImagePickingAdapter(this, selectedFiles, this)
-            binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-            binding.rcyImages.adapter = mAdapter
-        }
+        setupAttachments()
+        renderPreview()
     }
 
     fun isUpdateNoticeBoard() {
@@ -1547,6 +1502,100 @@ class CreateNoticeBoard : BaseActivity<CreateNoticeBoardBinding>(), OnImageClick
         jsonObject.add(APIKeyNames.file_path, filePathArray)
         appViewModel?.isNoticeBoardUpdate(isAccessToken!!, jsonObject, this)
 
+    }
+
+    // ---------------------------------------------------------------- Module 5 redesign (compose)
+
+    /** Attachment row: "Add" tile + 72dp tiles for Constant.selectedFiles (item 0 is the "+" placeholder). */
+    private fun setupAttachments() {
+        binding.rcyImages.visibility = View.VISIBLE
+        binding.rcyImages.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        mAdapter = NoticeAttachmentAdapter(this, selectedFiles, onAdd = { showBottomDialog() }).also { adapter ->
+            adapter.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
+                override fun onChanged() = renderPreview()
+                override fun onItemRangeInserted(positionStart: Int, itemCount: Int) = renderPreview()
+                override fun onItemRangeRemoved(positionStart: Int, itemCount: Int) = renderPreview()
+            })
+        }
+        binding.rcyImages.adapter = mAdapter
+    }
+
+    /** The preview card follows what is typed; typing also clears that field's error. */
+    private fun setupLivePreview() {
+        binding.txtTitle.doAfterTextChanged {
+            if (binding.lblTitleError.isVisible && !it.isNullOrBlank()) showFieldErrors(false, binding.lblDescError.isVisible)
+            renderPreview()
+        }
+        binding.txtDesc.doAfterTextChanged {
+            if (binding.lblDescError.isVisible && !it.isNullOrBlank()) showFieldErrors(binding.lblTitleError.isVisible, false)
+            renderPreview()
+        }
+        renderPreview()
+    }
+
+    private fun showFieldErrors(titleMissing: Boolean, descMissing: Boolean) {
+        binding.lblTitleError.isVisible = titleMissing
+        binding.txtTitle.setBackgroundResource(
+            if (titleMissing) R.drawable.sc_nb_title_error else R.drawable.sc_msg_underline_field
+        )
+        binding.lblDescError.isVisible = descMissing
+        binding.rytDesc.setBackgroundResource(
+            if (descMissing) R.drawable.sc_nb_textarea_error else R.drawable.sc_msg_textarea
+        )
+    }
+
+    /** From / To cards, the "N days" track, the footer ("Active for N days", "Till …") and the preview date,
+     *  all from the picked dates (txtStartDate / txtEndDate, "dd MMM yyyy"). */
+    private fun renderPeriod() {
+        val start = NoticeBoardUi.parseAppDate(txtStartDate)
+        val end = NoticeBoardUi.parseAppDate(txtEndDate)
+        binding.lblDay.text = start?.let { NoticeBoardUi.dayName(it) }.orEmpty()
+        binding.txtStartDate.text = start?.let { NoticeBoardUi.displayDate(it) } ?: txtStartDate.orEmpty()
+        binding.lblEndDay.text = end?.let { NoticeBoardUi.dayName(it) }.orEmpty()
+        binding.txtEndDate.text = end?.let { NoticeBoardUi.displayDate(it) } ?: txtEndDate.orEmpty()
+        binding.lblPreviewDate.text = start?.let { NoticeBoardUi.monthDay(it) }.orEmpty()
+
+        val days = if (start != null && end != null) NoticeBoardUi.daysText(this, NoticeBoardUi.daysBetween(start, end)) else null
+        binding.lblPeriodDays.text = days.orEmpty()
+        binding.lblActiveFor.isVisible = days != null
+        binding.lblActiveFor.text = days?.let { getString(R.string.sc_nb_active_for, it) }.orEmpty()
+        binding.lblActiveTill.isVisible = end != null
+        binding.lblActiveTill.text = end?.let { getString(R.string.sc_nb_till, NoticeBoardUi.displayDate(it)) }.orEmpty()
+    }
+
+    /** "How it will look on the notice board": title, description and the first two attachments. */
+    private fun renderPreview() {
+        val title = binding.txtTitle.text?.toString()?.trim().orEmpty()
+        val desc = binding.txtDesc.text?.toString()?.trim().orEmpty()
+        binding.lblPreviewTitle.text = title
+        binding.lblPreviewTitle.isVisible = title.isNotEmpty()
+        binding.viewPreviewTitleBar.isVisible = title.isEmpty()
+        binding.lblPreviewDesc.text = desc
+        binding.lblPreviewDesc.isVisible = desc.isNotEmpty()
+        binding.lnrPreviewDescBars.isVisible = desc.isEmpty()
+
+        val files = selectedFiles.drop(1).take(2)
+        binding.lnrPreviewFiles.isVisible = files.isNotEmpty()
+        listOf(binding.imgPreviewFile1, binding.imgPreviewFile2).forEachIndexed { i, img ->
+            val file = files.getOrNull(i)
+            img.isVisible = file != null
+            if (file == null) return@forEachIndexed
+            val media = file.type == FileType.IMAGE || file.type == FileType.VIDEO
+            img.scaleType = if (media) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.CENTER_INSIDE
+            if (media) {
+                img.background = null
+                img.setPadding(0, 0, 0, 0)
+                com.bumptech.glide.Glide.with(img).load(NoticeBoardUi.glideModel(file.path)).centerCrop().into(img)
+            } else {
+                com.bumptech.glide.Glide.with(img).clear(img)
+                img.setBackgroundResource(R.drawable.sc_nb_soft_r10)
+                val pad = resources.getDimensionPixelSize(R.dimen.five)
+                img.setPadding(pad, pad, pad, pad)
+                img.setImageResource(
+                    if (file.type == FileType.AUDIO) R.drawable.ic_sc_nb_file_audio_duo else R.drawable.ic_sc_nb_file_doc_duo
+                )
+            }
+        }
     }
 
     override fun onResume() {

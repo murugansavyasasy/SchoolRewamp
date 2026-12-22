@@ -20,8 +20,14 @@ class SchoolListAdapter(
     private var itemList: List<StaffDetails>?,
     private var listener: SchoolListClickListener,
     private var context: Context,
-    private var isLoading: Boolean
+    private var isLoading: Boolean,
+    // Notice board redesign (Module 5) only: item_notice_school rows; the row toggles its checkbox and
+    // onSelectionChanged lets SchoolList update the "Selected" footer. Other menus keep the defaults.
+    private val noticeRow: Boolean = false,
+    private val onSelectionChanged: (() -> Unit)? = null
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+    private val rowLayout get() = if (noticeRow) R.layout.item_notice_school else R.layout.schools_list_item
 
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
@@ -32,19 +38,20 @@ class SchoolListAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return if (viewType == TYPE_SHIMMER) {
-            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, R.layout.schools_list_item)
+            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, rowLayout)
             ShimmerViewHolder(shimmerView)
         } else {
             val view =
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.schools_list_item, parent, false)
+                    .inflate(rowLayout, parent, false)
             DataViewHolder(view, context) // Pass context to DataViewHolder
         }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is DataViewHolder) {
-            holder.bind(itemList!![position], position, listener, isMultipleSchool, selectedIds)
+            if (noticeRow) holder.bindNotice(itemList!![position], selectedIds, onSelectionChanged)
+            else holder.bind(itemList!![position], position, listener, isMultipleSchool, selectedIds)
         } else if (holder is ShimmerViewHolder) {
             holder.startShimmer()
         }
@@ -61,7 +68,7 @@ class SchoolListAdapter(
         val lblSchoolName: TextView = itemView.findViewById(R.id.lblSchoolName)
         val lblSchoolAddress: TextView = itemView.findViewById(R.id.lblSchoolAddress)
         val lblSchoolRegionalName: TextView = itemView.findViewById(R.id.lblSchoolRegionalName)
-        val rlaHeader: RelativeLayout = itemView.findViewById(R.id.rlaHeader)
+        val rlaHeader: View = itemView.findViewById(R.id.rlaHeader)
         val chMultipleSchool: CheckBox = itemView.findViewById(R.id.chMultipleSchool)
         val imgSingleSchoolArrow: ImageView = itemView.findViewById(R.id.imgSingleSchoolArrow)
 
@@ -112,6 +119,38 @@ class SchoolListAdapter(
                 }
             }
 
+        }
+
+        /** Notice board row: the checkbox follows selectedIds (school_id as Int string, as bind() stores it). */
+        fun bindNotice(
+            data: StaffDetails,
+            selectedIds: MutableList<String>,
+            onSelectionChanged: (() -> Unit)?
+        ) {
+            lblSchoolName.text = data.school_name
+            lblSchoolRegionalName.visibility = View.GONE
+            lblSchoolAddress.text = data.school_address
+            (lblSchoolAddress.parent as? View)?.visibility =
+                if (data.school_address.isNullOrBlank()) View.GONE else View.VISIBLE
+            if (!data.school_logo.isNullOrBlank()) {
+                Glide.with(context).load(data.school_logo).error(R.drawable.school_sample).into(imgSchoolLogo)
+            } else {
+                imgSchoolLogo.setImageResource(R.drawable.school_sample)
+            }
+            val schoolId = data.school_id.toIntOrNull()?.toString() ?: data.school_id
+            chMultipleSchool.setOnCheckedChangeListener(null)
+            chMultipleSchool.isChecked = selectedIds.contains(schoolId)
+            rlaHeader.isActivated = chMultipleSchool.isChecked
+            chMultipleSchool.setOnClickListener {
+                if (chMultipleSchool.isChecked) {
+                    if (!selectedIds.contains(schoolId)) selectedIds.add(schoolId)
+                } else {
+                    selectedIds.remove(schoolId)
+                }
+                rlaHeader.isActivated = chMultipleSchool.isChecked
+                onSelectionChanged?.invoke()
+            }
+            rlaHeader.setOnClickListener { chMultipleSchool.performClick() }
         }
     }
 

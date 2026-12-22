@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compose "Select from history" carousel card, voice (VoiceHistoryAdapter compact mode).
+     Same ids as item_msg_voice_history.xml; the waveform and the playing position are not shown here. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/two_hundred_sixteen"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/ten"
+    android:background="@drawable/sc_msg_history_card"
+    android:orientation="vertical"
+    android:padding="@dimen/twele">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/imgVoicePlay"
+            android:layout_width="@dimen/thirty_eight"
+            android:layout_height="@dimen/thirty_eight"
+            android:background="@drawable/sc_msg_round_soft"
+            android:contentDescription="@string/sc_msg_play_recording"
+            android:padding="@dimen/eleven"
+            android:src="@drawable/ic_sc_play_fill"
+            app:tint="@color/sc_primary_strong" />
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ten"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblTitle"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:lineHeight="@dimen/twenty_sp"
+                android:maxLines="1"
+                android:text=""
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/fifteen_sp" />
+
+            <TextView
+                android:id="@+id/lblEndDuration"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:lineHeight="@dimen/seventeen_sp"
+                android:text=""
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/lblnewiconVoice"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <com.vs.schoolmessenger.Utils.WaveformSeekBar
+        android:id="@+id/waveformSeekBar"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/lblStartDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:00"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ten"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblDate"
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/seventeen_sp"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/twele_point_five_sp" />
+
+        <TextView
+            android:id="@+id/lblTime"
+            style="@style/SC.Text"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/five"
+            android:layout_weight="1"
+            android:lineHeight="@dimen/seventeen_sp"
+            android:maxLines="1"
+            android:text=""
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_muted"
+            android:textSize="@dimen/twele_point_five_sp" />
+
+        <TextView
+            android:id="@+id/lblSeeMoreClick"
+            android:layout_width="@dimen/zero"
+            android:layout_height="@dimen/zero"
+            android:visibility="gone" />
+
+        <RelativeLayout
+            android:id="@+id/rlaSendVoice"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/thirty_six"
+            android:layout_marginStart="@dimen/eight"
+            android:background="@drawable/sc_msg_select_pill"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/twele">
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="@string/select"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/fourteen_sp" />
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

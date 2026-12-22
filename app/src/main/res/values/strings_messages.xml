@@ -56,4 +56,66 @@
     <string name="sc_clear_all_q">Clear all notifications?</string>
     <string name="sc_today">Today</string>
     <string name="sc_no_notifications">You have no notifications.</string>
+    <string name="sc_msg_see_all">See all</string>
+    <string name="sc_msg_history_voice">Voice calls</string>
+    <string name="sc_msg_history_text">Text messages</string>
+    <string name="sc_msg_choose_audience">Choose audience</string>
+    <string name="sc_msg_school">School</string>
+    <string name="sc_msg_none_yet">None yet</string>
+    <string name="sc_msg_search_groups">Search groups</string>
+    <string name="sc_msg_group_created_on">Group created on %1$s</string>
+    <string name="sc_msg_review_title">Review and send</string>
+    <string name="sc_msg_review_question">Are you sure you want to send?</string>
+    <string name="sc_msg_selected_target">Selected target</string>
+    <string name="sc_msg_pass_with_length">%1$s, %2$s</string>
+    <plurals name="sc_msg_n_groups">
+        <item quantity="one">%d group</item>
+        <item quantity="other">%d groups</item>
+    </plurals>
+    <plurals name="sc_msg_n_standards">
+        <item quantity="one">%d standard</item>
+        <item quantity="other">%d standards</item>
+    </plurals>
+    <plurals name="sc_msg_n_sections">
+        <item quantity="one">%d section</item>
+        <item quantity="other">%d sections</item>
+    </plurals>
+    <plurals name="sc_msg_n_staff">
+        <item quantity="one">%d staff member</item>
+        <item quantity="other">%d staff members</item>
+    </plurals>
+    <string name="sc_nb_step_notice">Notice</string>
+    <string name="sc_nb_step_schools">Schools</string>
+    <string name="sc_nb_history">History</string>
+    <string name="sc_nb_title_error">Enter a title</string>
+    <string name="sc_nb_desc_error">Enter a description</string>
+    <string name="sc_nb_active_period">Notice active period</string>
+    <string name="sc_nb_add_attachment">Add attachment</string>
+    <string name="sc_nb_add">Add</string>
+    <string name="sc_nb_preview_caption">How it will look on the notice board</string>
+    <plurals name="sc_nb_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="sc_nb_active_for">Active for %1$s</string>
+    <string name="sc_nb_till">Till %1$s</string>
+    <string name="sc_nb_period_range">%1$s to %2$s</string>
+    <string name="sc_nb_next">Next</string>
+    <string name="sc_nb_school_selection">School selection</string>
+    <string name="sc_nb_choose_school">Choose your school</string>
+    <string name="sc_nb_edit_notice">Edit notice</string>
+    <string name="sc_nb_select_target">Select target</string>
+    <plurals name="sc_nb_n_schools">
+        <item quantity="one">%d school</item>
+        <item quantity="other">%d schools</item>
+    </plurals>
+    <string name="sc_nb_no_school">No school</string>
+    <string name="sc_nb_confirm_title">Are you sure you want to send?</string>
+    <string name="sc_nb_search_hint">Search notices</string>
+    <string name="sc_nb_no_match">No notices match “%1$s”</string>
+    <string name="sc_nb_no_match_hint">Check the spelling or search for another word.</string>
+    <string name="sc_nb_remove_attachment">Remove attachment</string>
+    <string name="sc_nb_close_search">Close search</string>
+    <string name="sc_nb_more_options">More options</string>
+    <string name="sc_nb_all_schools">All Schools</string>
 </resources>

@@ -18,11 +18,14 @@ class GroupStaffAdapter(
     var itemList: List<NameAndIds>?,
     private var listener: GroupListClickListener,
     private var context: Context,
-    private var isLoading: Boolean
+    private var isLoading: Boolean,
+    // Messages audience row (item_msg_recipient_row): "Group created on <date>" under the group name
+    private val messagesRow: Boolean = false
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
+    private val rowLayout = if (messagesRow) R.layout.item_msg_recipient_row else R.layout.group_list_item
 
     // Maintain selected item IDs
     private val selectedIds = mutableSetOf<Int>()
@@ -33,11 +36,11 @@ class GroupStaffAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return if (viewType == TYPE_SHIMMER) {
-            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, R.layout.group_list_item)
+            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, rowLayout)
             ShimmerViewHolder(shimmerView)
         } else {
             val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.group_list_item, parent, false)
+                .inflate(rowLayout, parent, false)
             DataViewHolder(view)
         }
     }
@@ -70,7 +73,9 @@ class GroupStaffAdapter(
             if (isGroup) {
                 data.created_on.takeIf { it.isNotEmpty() }?.let {
                     lblCreated.visibility = View.VISIBLE
-                    lblCreated.text = Constant.convertDateTimeFormat(it)
+                    val date = Constant.convertDateTimeFormat(it)
+                    lblCreated.text =
+                        if (messagesRow) context.getString(R.string.sc_msg_group_created_on, date) else date
                 } ?: run {
                     lblCreated.visibility = View.GONE
                 }

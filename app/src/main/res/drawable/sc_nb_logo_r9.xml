@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small school logo tile, 9dp corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/nine" />
+    <solid android:color="@color/white" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" />
+</shape>

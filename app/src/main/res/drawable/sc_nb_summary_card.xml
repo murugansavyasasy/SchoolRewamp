@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notice summary on the school step, 20dp corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/twenty" />
+    <solid android:color="@color/sc_page_soft" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_msg_pass_stroke" />
+</shape>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Middle row of a history month card: side lines only -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="@dimen/minus_one" android:bottom="@dimen/minus_one">
+        <shape>
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" />
+        </shape>
+    </item>
+</layer-list>

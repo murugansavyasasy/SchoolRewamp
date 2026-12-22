@@ -32,6 +32,7 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.NoticeBoard.Model.NoticeStaffData
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.ShimmerUtil
+import com.vs.schoolmessenger.databinding.ItemNoticeHistoryBinding
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -43,7 +44,9 @@ class SchoolNoticeBoardAdapter(
     var isLoading: Boolean,
     private val noDataImage: ImageView?,
     private val noDataText: TextView?,
-    private val isParentNoticeBoard: Boolean
+    private val isParentNoticeBoard: Boolean,
+    // School-side history (NoticeBoardReport): Module 5 history card with day headings
+    private val schoolHistory: Boolean = false
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
@@ -64,9 +67,12 @@ class SchoolNoticeBoardAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val rowLayout = if (schoolHistory) R.layout.item_notice_history else R.layout.notice_board_rewamp_card
         return if (viewType == TYPE_SHIMMER) {
-            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, R.layout.notice_board_rewamp_card)
+            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, rowLayout)
             ShimmerViewHolder(shimmerView)
+        } else if (schoolHistory) {
+            NoticeHistoryHolder(ItemNoticeHistoryBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         } else {
             val view = LayoutInflater.from(parent.context)
                 .inflate(R.layout.notice_board_rewamp_card, parent, false)
@@ -75,7 +81,11 @@ class SchoolNoticeBoardAdapter(
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
+        if (holder is NoticeHistoryHolder) {
+            filteredList.getOrNull(position)?.let {
+                holder.bind(it, filteredList.getOrNull(position - 1), listener, isParentNoticeBoard)
+            }
+        } else if (holder is DataViewHolder) {
             filteredList.getOrNull(position)?.let {
                 holder.bind(it, position, this)
             }
@@ -264,33 +274,8 @@ class SchoolNoticeBoardAdapter(
             remaindertag.setOnClickListener { showReminderPicker(context) }
         }
 
-        private fun openPreview(noticeData: NoticeStaffData) {
-            val convertedList = noticeData.file_path?.map {
-                GetFilePathDetails(type = it.type, url = it.url)
-            } ?: emptyList()
-            Constant.isVideoPostedDate = noticeData.created_on
-            val preview = FilePreview(
-                id = noticeData.id,
-                title = noticeData.title,
-                description = noticeData.description,
-                subjectName = "",
-                sentBy = noticeData.sent_by,
-                thumbnail = "",
-                isUnread = true,
-                intended_for = noticeData.intended_for,
-                school_name = noticeData.school_name,
-                created_date = noticeData.created_on,
-                isParentAssignment = isParentNoticeBoard,
-                isCompleted = true,
-                isMenuType = Constant.M_NOTICEBOARD,
-                fileList = convertedList
-            )
-            Log.d("previewData", preview.toString())
-            val intent = Intent(context, ChildHomeWork::class.java)
-            intent.putExtra(Constant.isPreViewData, preview)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            context.startActivity(intent)
-        }
+        private fun openPreview(noticeData: NoticeStaffData) =
+            openNoticePreview(context, noticeData, isParentNoticeBoard)
 
         private fun setupPreviewListeners(noticeData: NoticeStaffData) {
             header.setOnClickListener {
@@ -348,6 +333,37 @@ class SchoolNoticeBoardAdapter(
 //                    ).show()
 //                }
             }
+        }
+    }
+
+    companion object {
+        /** Opens the notice preview (ChildHomeWork) with the notice's own data; used by both row types. */
+        fun openNoticePreview(context: Context, noticeData: NoticeStaffData, isParentNoticeBoard: Boolean) {
+            val convertedList = noticeData.file_path?.map {
+                GetFilePathDetails(type = it.type, url = it.url)
+            } ?: emptyList()
+            Constant.isVideoPostedDate = noticeData.created_on
+            val preview = FilePreview(
+                id = noticeData.id,
+                title = noticeData.title,
+                description = noticeData.description,
+                subjectName = "",
+                sentBy = noticeData.sent_by,
+                thumbnail = "",
+                isUnread = true,
+                intended_for = noticeData.intended_for,
+                school_name = noticeData.school_name,
+                created_date = noticeData.created_on,
+                isParentAssignment = isParentNoticeBoard,
+                isCompleted = true,
+                isMenuType = Constant.M_NOTICEBOARD,
+                fileList = convertedList
+            )
+            Log.d("previewData", preview.toString())
+            val intent = Intent(context, ChildHomeWork::class.java)
+            intent.putExtra(Constant.isPreViewData, preview)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            context.startActivity(intent)
         }
     }
 

@@ -139,6 +139,37 @@
         <item name="cornerSize">@dimen/sixteen</item>
     </style>
 
+    <!-- Messages audience school logo: 11dp corners -->
+    <style name="SC.Shape.R18" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/eighteen</item>
+    </style>
+
+    <style name="SC.Shape.R12" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/twele</item>
+    </style>
+
+    <style name="SC.Shape.R10" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ten</item>
+    </style>
+
+    <style name="SC.Shape.R8" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/eight</item>
+    </style>
+
+    <style name="SC.Shape.R6" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/six</item>
+    </style>
+
+    <style name="SC.Shape.R11" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/eleven</item>
+    </style>
+
     <style name="SC.Shape.SchoolMini" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">@dimen/nine</item>

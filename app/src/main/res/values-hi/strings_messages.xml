@@ -56,4 +56,66 @@
     <string name="sc_clear_all_q">सभी सूचनाएं हटाएं?</string>
     <string name="sc_today">आज</string>
     <string name="sc_no_notifications">आपके पास कोई सूचना नहीं है।</string>
+    <string name="sc_msg_see_all">सभी देखें</string>
+    <string name="sc_msg_history_voice">वॉइस कॉल</string>
+    <string name="sc_msg_history_text">टेक्स्ट संदेश</string>
+    <string name="sc_msg_choose_audience">प्राप्तकर्ता चुनें</string>
+    <string name="sc_msg_school">स्कूल</string>
+    <string name="sc_msg_none_yet">अभी कोई नहीं</string>
+    <string name="sc_msg_search_groups">समूह खोजें</string>
+    <string name="sc_msg_group_created_on">समूह %1$s को बनाया गया</string>
+    <string name="sc_msg_review_title">जाँचें और भेजें</string>
+    <string name="sc_msg_review_question">क्या आप वाकई भेजना चाहते हैं?</string>
+    <string name="sc_msg_selected_target">चयनित प्राप्तकर्ता</string>
+    <string name="sc_msg_pass_with_length">%1$s, %2$s</string>
+    <plurals name="sc_msg_n_groups">
+        <item quantity="one">%d समूह</item>
+        <item quantity="other">%d समूह</item>
+    </plurals>
+    <plurals name="sc_msg_n_standards">
+        <item quantity="one">%d कक्षा</item>
+        <item quantity="other">%d कक्षाएँ</item>
+    </plurals>
+    <plurals name="sc_msg_n_sections">
+        <item quantity="one">%d सेक्शन</item>
+        <item quantity="other">%d सेक्शन</item>
+    </plurals>
+    <plurals name="sc_msg_n_staff">
+        <item quantity="one">%d स्टाफ सदस्य</item>
+        <item quantity="other">%d स्टाफ सदस्य</item>
+    </plurals>
+    <string name="sc_nb_step_notice">सूचना</string>
+    <string name="sc_nb_step_schools">विद्यालय</string>
+    <string name="sc_nb_history">इतिहास</string>
+    <string name="sc_nb_title_error">शीर्षक दर्ज करें</string>
+    <string name="sc_nb_desc_error">विवरण दर्ज करें</string>
+    <string name="sc_nb_active_period">सूचना की सक्रिय अवधि</string>
+    <string name="sc_nb_add_attachment">अटैचमेंट जोड़ें</string>
+    <string name="sc_nb_add">जोड़ें</string>
+    <string name="sc_nb_preview_caption">सूचना पट्ट पर यह ऐसा दिखेगा</string>
+    <plurals name="sc_nb_days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <string name="sc_nb_active_for">%1$s के लिए सक्रिय</string>
+    <string name="sc_nb_till">%1$s तक</string>
+    <string name="sc_nb_period_range">%1$s से %2$s तक</string>
+    <string name="sc_nb_next">आगे</string>
+    <string name="sc_nb_school_selection">विद्यालय चयन</string>
+    <string name="sc_nb_choose_school">अपना विद्यालय चुनें</string>
+    <string name="sc_nb_edit_notice">सूचना संपादित करें</string>
+    <string name="sc_nb_select_target">लक्ष्य चुनें</string>
+    <plurals name="sc_nb_n_schools">
+        <item quantity="one">%d विद्यालय</item>
+        <item quantity="other">%d विद्यालय</item>
+    </plurals>
+    <string name="sc_nb_no_school">कोई विद्यालय नहीं</string>
+    <string name="sc_nb_confirm_title">क्या आप वाकई भेजना चाहते हैं?</string>
+    <string name="sc_nb_search_hint">सूचनाएँ खोजें</string>
+    <string name="sc_nb_no_match">“%1$s” से मेल खाती कोई सूचना नहीं</string>
+    <string name="sc_nb_no_match_hint">वर्तनी जाँचें या कोई दूसरा शब्द खोजें।</string>
+    <string name="sc_nb_remove_attachment">अटैचमेंट हटाएँ</string>
+    <string name="sc_nb_close_search">खोज बंद करें</string>
+    <string name="sc_nb_more_options">और विकल्प</string>
+    <string name="sc_nb_all_schools">सभी विद्यालय</string>
 </resources>

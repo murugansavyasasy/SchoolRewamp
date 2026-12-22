@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Preview: front card with a brand-soft edge -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/twenty" />
+    <solid android:color="@color/white" />
+    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_nb_card_edge" />
+</shape>

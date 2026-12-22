@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compose "Select from history" carousel card, text (TextHistoryAdapter compact mode).
+     Same ids as history_from_text_message.xml; no "See more" here. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/two_hundred_sixteen"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/ten"
+    android:background="@drawable/sc_msg_history_card"
+    android:orientation="vertical"
+    android:padding="@dimen/twele">
+
+    <TextView
+        android:id="@+id/lblTitle"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:lineHeight="@dimen/twenty_sp"
+        android:maxLines="1"
+        android:text=""
+        android:textAlignment="viewStart"
+        android:textSize="@dimen/fifteen_sp" />
+
+    <TextView
+        android:id="@+id/lblContent"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/two"
+        android:ellipsize="end"
+        android:lineHeight="@dimen/twenty_sp"
+        android:maxLines="2"
+        android:text=""
+        android:textAlignment="viewStart"
+        android:textSize="@dimen/fourteen_sp" />
+
+    <TextView
+        android:id="@+id/lblSeeMore"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eight"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblDate"
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/seventeen_sp"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/twele_point_five_sp" />
+
+        <TextView
+            android:id="@+id/lblTime"
+            style="@style/SC.Text"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/five"
+            android:layout_weight="1"
+            android:lineHeight="@dimen/seventeen_sp"
+            android:maxLines="1"
+            android:text=""
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_muted"
+            android:textSize="@dimen/twele_point_five_sp" />
+
+        <RelativeLayout
+            android:id="@+id/rlaSelectText"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/thirty_six"
+            android:layout_marginStart="@dimen/eight"
+            android:background="@drawable/sc_msg_select_pill"
+            android:paddingStart="@dimen/twele"
+            android:paddingEnd="@dimen/twele">
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="@string/select"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/fourteen_sp" />
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

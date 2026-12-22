@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- School selection (shared by ~30 dashboard menus, Files, Notice board and Messages), redesign. Every id
      read by SchoolList keeps its view type; the two tabs are segments selected via isSelected in code.
-     layoutSteps / layoutPassCard show only for Messages. -->
+     layoutSteps / layoutPassCard show only for Messages; layoutNoticeSteps, lnrNoticeSummary, lnrNoticeTargets,
+     lblNoticeSchools and lnrNoticeSelected only for Notice board (Module 5). -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -51,6 +52,13 @@
             android:visibility="gone" />
 
         <include
+            android:id="@+id/layoutNoticeSteps"
+            layout="@layout/layout_notice_steps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <include
             android:id="@+id/layoutPassCard"
             layout="@layout/layout_msg_pass_card"
             android:layout_width="match_parent"
@@ -62,6 +70,7 @@
             android:visibility="gone" />
 
         <LinearLayout
+            android:id="@+id/lnrSchoolContent"
             android:layout_width="match_parent"
             android:layout_height="@dimen/zero"
             android:layout_weight="1"
@@ -69,6 +78,234 @@
             android:paddingStart="@dimen/sc_page_gutter"
             android:paddingTop="@dimen/eight"
             android:paddingEnd="@dimen/sc_page_gutter">
+
+            <!-- Notice board: the notice being sent (title + active period), Edit goes back to it -->
+            <LinearLayout
+                android:id="@+id/lnrNoticeSummary"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/seventy_six"
+                android:background="@drawable/sc_nb_summary_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/fourteen"
+                android:paddingEnd="@dimen/six"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/fourty_six"
+                    android:layout_height="@dimen/fourty_six"
+                    android:background="@drawable/sc_nb_white_r14"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/eleven"
+                    android:src="@drawable/ic_sc_nb_megaphone_duo" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/twele"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/lblNoticeSummaryTitle"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:lineHeight="@dimen/twenty_two_sp"
+                        android:maxLines="1"
+                        android:textAlignment="viewStart"
+                        android:textSize="@dimen/seventeen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblNoticeSummaryPeriod"
+                        style="@style/SC.Text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:maxLines="1"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/imgNoticeSummaryEdit"
+                    android:layout_width="@dimen/fourty_four"
+                    android:layout_height="@dimen/fourty_four"
+                    android:background="@drawable/sc_msg_round_ghost"
+                    android:contentDescription="@string/sc_nb_edit_notice"
+                    android:padding="@dimen/twele"
+                    android:src="@drawable/ic_sc_pencil_simple"
+                    app:tint="@color/sc_primary_strong" />
+            </LinearLayout>
+
+            <!-- Notice board: Select target (All / Staff / Student), drives radioGroupSendTo -->
+            <LinearLayout
+                android:id="@+id/lnrNoticeTargets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:text="@string/sc_nb_select_target"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eight"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/frmTargetAll"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/ninety_two"
+                        android:layout_weight="1"
+                        android:background="@drawable/sc_nb_target_tile">
+
+                        <ImageView
+                            android:layout_width="@dimen/thirty_eight"
+                            android:layout_height="@dimen/thirty_eight"
+                            android:layout_marginStart="@dimen/twele"
+                            android:layout_marginTop="@dimen/fourteen"
+                            android:background="@drawable/sc_nb_soft_r12"
+                            android:importantForAccessibility="no"
+                            android:padding="@dimen/eight"
+                            android:src="@drawable/ic_sc_users_three_duo" />
+
+                        <TextView
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="@dimen/twele"
+                            android:layout_marginEnd="@dimen/eight"
+                            android:layout_marginBottom="@dimen/twele"
+                            android:ellipsize="end"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:maxLines="1"
+                            android:text="@string/all"
+                            android:textSize="@dimen/fifteen_sp" />
+
+                        <View
+                            android:id="@+id/viewTargetAllCheck"
+                            android:layout_width="@dimen/twenty_two"
+                            android:layout_height="@dimen/twenty_two"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="@dimen/ten"
+                            android:layout_marginEnd="@dimen/ten"
+                            android:background="@drawable/sc_msg_check_badge_on"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/frmTargetStaff"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/ninety_two"
+                        android:layout_marginStart="@dimen/ten"
+                        android:layout_weight="1"
+                        android:background="@drawable/sc_nb_target_tile">
+
+                        <ImageView
+                            android:layout_width="@dimen/thirty_eight"
+                            android:layout_height="@dimen/thirty_eight"
+                            android:layout_marginStart="@dimen/twele"
+                            android:layout_marginTop="@dimen/fourteen"
+                            android:background="@drawable/sc_nb_soft_r12"
+                            android:importantForAccessibility="no"
+                            android:padding="@dimen/eight"
+                            android:src="@drawable/ic_sc_id_badge_duo" />
+
+                        <TextView
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="@dimen/twele"
+                            android:layout_marginEnd="@dimen/eight"
+                            android:layout_marginBottom="@dimen/twele"
+                            android:ellipsize="end"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:maxLines="1"
+                            android:text="@string/staff"
+                            android:textSize="@dimen/fifteen_sp" />
+
+                        <View
+                            android:id="@+id/viewTargetStaffCheck"
+                            android:layout_width="@dimen/twenty_two"
+                            android:layout_height="@dimen/twenty_two"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="@dimen/ten"
+                            android:layout_marginEnd="@dimen/ten"
+                            android:background="@drawable/sc_msg_check_badge_on"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/frmTargetStudent"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="@dimen/ninety_two"
+                        android:layout_marginStart="@dimen/ten"
+                        android:layout_weight="1"
+                        android:background="@drawable/sc_nb_target_tile">
+
+                        <ImageView
+                            android:layout_width="@dimen/thirty_eight"
+                            android:layout_height="@dimen/thirty_eight"
+                            android:layout_marginStart="@dimen/twele"
+                            android:layout_marginTop="@dimen/fourteen"
+                            android:background="@drawable/sc_nb_soft_r12"
+                            android:importantForAccessibility="no"
+                            android:padding="@dimen/eight"
+                            android:src="@drawable/ic_sc_student_duo" />
+
+                        <TextView
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="@dimen/twele"
+                            android:layout_marginEnd="@dimen/eight"
+                            android:layout_marginBottom="@dimen/twele"
+                            android:ellipsize="end"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:maxLines="1"
+                            android:text="@string/student"
+                            android:textSize="@dimen/fifteen_sp" />
+
+                        <View
+                            android:id="@+id/viewTargetStudentCheck"
+                            android:layout_width="@dimen/twenty_two"
+                            android:layout_height="@dimen/twenty_two"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="@dimen/ten"
+                            android:layout_marginEnd="@dimen/ten"
+                            android:background="@drawable/sc_msg_check_badge_on"
+                            android:visibility="gone" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lblNoticeSchools"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:text="@string/sc_nb_step_schools"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                android:visibility="gone" />
 
             <!-- Select recipient / Send to multiple schools -->
             <LinearLayout
@@ -244,9 +481,42 @@
                 android:paddingBottom="@dimen/twele"
                 android:visibility="gone">
 
+                <!-- Notice board: how many schools are ticked -->
                 <LinearLayout
+                    android:id="@+id/lnrNoticeSelected"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_toStartOf="@+id/lnrSendCta"
+                    android:layout_marginEnd="@dimen/twele"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        style="@style/SC.Text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:text="@string/sc_selected"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblNoticeSelectedCount"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/twenty_two_sp"
+                        android:maxLines="1"
+                        android:textSize="@dimen/seventeen_sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lnrSendCta"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/fifty_six"
+                    android:layout_alignParentEnd="true"
                     android:background="@drawable/sc_msg_cta"
                     android:duplicateParentState="true"
                     android:gravity="center"
@@ -262,6 +532,7 @@
                         android:textSize="@dimen/eighteen_sp" />
 
                     <ImageView
+                        android:id="@+id/imgSendIcon"
                         android:layout_width="@dimen/twenty"
                         android:layout_height="@dimen/twenty"
                         android:layout_marginStart="@dimen/eight"

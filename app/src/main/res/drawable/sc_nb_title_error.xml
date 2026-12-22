@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notice title underline when the title is missing (red) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="@dimen/minus_four" android:left="@dimen/minus_four" android:right="@dimen/minus_four">
+        <shape><solid android:color="@android:color/transparent" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_danger" /></shape>
+    </item>
+</layer-list>

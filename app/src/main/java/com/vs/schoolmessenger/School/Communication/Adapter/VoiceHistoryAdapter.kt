@@ -25,11 +25,15 @@ class VoiceHistoryAdapter(
     private var itemList: List<VoiceHistoryDetails>?,
     private var listener: VoiceHistoryClickListener,
     private var context: Context,
-    private var isLoading: Boolean
+    private var isLoading: Boolean,
+    // true = compose "Select from history" carousel: card layout, the latest CAROUSEL_SIZE clips, no month groups
+    private val compact: Boolean = false
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
+    private val rowLayout = if (compact) R.layout.item_msg_voice_history_card else R.layout.item_msg_voice_history
+    private val sentOnDates = itemList?.map { it.sentOn }.orEmpty()
 
     var currentlyPlayingHolder: DataViewHolder? = null
 
@@ -39,12 +43,12 @@ class VoiceHistoryAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return if (viewType == TYPE_SHIMMER) {
             ShimmerViewHolder(
-                ShimmerUtil.wrapWithShimmer(parent, R.layout.item_msg_voice_history)
+                ShimmerUtil.wrapWithShimmer(parent, rowLayout)
             )
         } else {
             DataViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.item_msg_voice_history, parent, false),
+                    .inflate(rowLayout, parent, false),
                 context
             )
         }
@@ -53,12 +57,21 @@ class VoiceHistoryAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is DataViewHolder) {
             holder.bind(itemList!![position], listener, this)
+            if (!compact) HistoryMonthGroup.bind(holder.itemView, sentOnDates, position)
         } else if (holder is ShimmerViewHolder) {
             holder.startShimmer()
         }
     }
 
-    override fun getItemCount() = if (isLoading) 20 else itemList?.size ?: 0
+    override fun getItemCount() = when {
+        isLoading -> 20
+        compact -> minOf(itemList?.size ?: 0, CAROUSEL_SIZE)
+        else -> itemList?.size ?: 0
+    }
+
+    companion object {
+        const val CAROUSEL_SIZE = 3
+    }
 
     class DataViewHolder(itemView: View, private val context: Context) :
         RecyclerView.ViewHolder(itemView) {

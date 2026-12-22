@@ -37,6 +37,7 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.NoticeboardReportBinding
 
 class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardClickListener,
@@ -66,6 +67,7 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
 
@@ -103,6 +105,11 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
             }
         }
 
+        // Module 5 history: close (x) in the search bar works like the toolbar search toggle,
+        // the school filter row opens the school dropdown
+        binding.imgCloseSearch.setOnClickListener { binding.toolbarLayout.imgSearchToolBar.performClick() }
+        binding.rytSpinner.setOnClickListener { binding.schoollistfilter.performClick() }
+
         binding.toolbarLayout.layoutCreateSlot.visibility = View.GONE
         binding.toolbarLayout.layoutCreateSlot.setOnClickListener {
             val intent = Intent(this, CreateNoticeBoard::class.java)
@@ -115,9 +122,10 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
 
         noticeboardadapter = SchoolNoticeBoardAdapter(
             emptyList(), this, this, false,
-            binding.nomessage,
-            binding.txtNoData,
-            false
+            null, // empty / no-match states are shown by onSearchResultEmpty
+            null,
+            false,
+            schoolHistory = true
         )
         binding.rcyNoticeBoard.adapter = noticeboardadapter
         binding.rcyNoticeBoard.layoutManager = LinearLayoutManager(this)
@@ -138,7 +146,7 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
             binding.rytSpinner.visibility = View.GONE
             isAccessToken = isStaffDetails!!.access_token
             isGetNoticeBoardList()
-            binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+            binding.toolbarLayout.lblSchoolName.visibility = View.GONE // Module 5 history: no subtitle
             binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
         } else {
             if (userDetails?.staff_details?.size!! > 1) {
@@ -149,7 +157,7 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
                 isAccessToken = userDetails!!.staff_details.get(0).access_token
                 binding.rytSpinner.visibility = View.GONE
                 isGetNoticeBoardList()
-                binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+                binding.toolbarLayout.lblSchoolName.visibility = View.GONE // Module 5 history: no subtitle
                 binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
             }
         }
@@ -234,7 +242,7 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
 
         // Prepare list for spinner ("All" + school names)
         val schoolNames = mutableListOf<String>()
-        schoolNames.add("All Schools")
+        schoolNames.add(getString(R.string.sc_nb_all_schools))
         schoolNames.addAll(staffList.map { it.school_name })
 
         // Use your custom spinner adapter instead of ArrayAdapter
@@ -280,7 +288,7 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
                             )
 
                             isloadhomeworkData(filteredList)
-                            binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+                            binding.toolbarLayout.lblSchoolName.visibility = View.GONE // Module 5 history: no subtitle
                             binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
                         }
                     }
@@ -347,7 +355,7 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
         binding.txtNoData.visibility = View.GONE
         binding.rcyNoticeBoard.visibility = View.VISIBLE
 
-        binding.rcyNoticeBoard.layoutManager = GridLayoutManager(this, 2)
+        binding.rcyNoticeBoard.layoutManager = LinearLayoutManager(this)
         binding.rcyNoticeBoard.isNestedScrollingEnabled = false
         noticeboardadapter.isLoading = true
         noticeboardadapter.notifyDataSetChanged()
@@ -405,17 +413,16 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
 
     override fun onSearchResultEmpty(isEmpty: Boolean) {
         Log.d("SearchResult", "Search result empty? $isEmpty for query '${binding.edtSearch.text}'")
-        if (isEmpty) {
-            Log.d("NOData", "NoData")
-            binding.rcyNoticeBoard.visibility = View.GONE
-            binding.nomessage.visibility = View.VISIBLE
-            binding.txtNoData.visibility = View.VISIBLE
-        } else {
-            Log.d("NOData", "Data")
-            binding.rcyNoticeBoard.visibility = View.VISIBLE
-            binding.nomessage.visibility = View.GONE
-            binding.txtNoData.visibility = View.GONE
-        }
+        val query = binding.edtSearch.text?.toString()?.trim().orEmpty()
+        // A search with no hits shows the "no notices match" state; an empty list shows the no-notices state
+        val noMatch = isEmpty && query.isNotEmpty()
+        val noNotices = isEmpty && query.isEmpty()
+        binding.rcyNoticeBoard.visibility = if (isEmpty) View.GONE else View.VISIBLE
+        binding.lnrNoMatch.visibility = if (noMatch) View.VISIBLE else View.GONE
+        binding.lblNoMatchTitle.text = if (noMatch) getString(R.string.sc_nb_no_match, query) else ""
+        binding.nomessage.visibility = if (noNotices) View.VISIBLE else View.GONE
+        binding.txtNoData.visibility = if (noNotices) View.VISIBLE else View.GONE
+        if (noNotices) binding.txtNoData.text = getString(R.string.no_notices_available)
     }
 
     fun showSendConfirmationDialog(isNoticeBoardUpdate: Boolean) {

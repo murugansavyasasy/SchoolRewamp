@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notice board history row (SchoolNoticeBoardAdapter, schoolHistory = true), Module 5 design: a day heading
+     on the first notice of each day, then the notice card (title, time, description and up to two
+     attachments + "+N"). Everything comes from the notice-board report API (NoticeStaffData). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/ten">
+
+    <TextView
+        android:id="@+id/lblNoticeDay"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/four"
+        android:layout_marginTop="@dimen/ten"
+        android:layout_marginEnd="@dimen/four"
+        android:layout_marginBottom="@dimen/ten"
+        android:accessibilityHeading="true"
+        android:lineHeight="@dimen/twenty_sp"
+        android:textSize="@dimen/fourteen_sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/cardNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_nb_history_card"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/twele"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/fourteen"
+        android:paddingBottom="@dimen/fourteen">
+
+        <ImageView
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
+            android:background="@drawable/sc_nb_soft_r12"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/nine"
+            android:src="@drawable/ic_sc_nb_megaphone_duo" />
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/lblNoticeTitle"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:lineHeight="@dimen/twenty_two_sp"
+                    android:maxLines="1"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/sixteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblNoticeTime"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:fontFeatureSettings="tnum"
+                    android:lineHeight="@dimen/sixteen_sp"
+                    android:maxLines="1"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/twele_sp" />
+
+                <ImageView
+                    android:id="@+id/imgNoticeOptions"
+                    android:layout_width="@dimen/twenty_eight"
+                    android:layout_height="@dimen/twenty_two"
+                    android:layout_marginStart="@dimen/two"
+                    android:layout_marginEnd="@dimen/minus_six"
+                    android:background="@drawable/sc_msg_round_ghost"
+                    android:contentDescription="@string/sc_nb_more_options"
+                    android:src="@drawable/ic_more_vert"
+                    android:visibility="gone"
+                    app:tint="@color/sc_ink_secondary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lblNoticeDesc"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:ellipsize="end"
+                android:lineHeight="@dimen/twenty_sp"
+                android:maxLines="2"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp" />
+
+            <LinearLayout
+                android:id="@+id/lnrNoticeFiles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ten"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:id="@+id/frmFile1"
+                    android:layout_width="@dimen/fourty_four"
+                    android:layout_height="@dimen/fourty_four">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgFile1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/SC.Shape.R12"
+                        app:strokeColor="@color/sc_field_stroke"
+                        app:strokeWidth="@dimen/one" />
+
+                    <ImageView
+                        android:id="@+id/imgFileIcon1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/sc_nb_soft_r12"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/ten" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/frmFile2"
+                    android:layout_width="@dimen/fourty_four"
+                    android:layout_height="@dimen/fourty_four"
+                    android:layout_marginStart="@dimen/six">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgFile2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/SC.Shape.R12"
+                        app:strokeColor="@color/sc_field_stroke"
+                        app:strokeWidth="@dimen/one" />
+
+                    <ImageView
+                        android:id="@+id/imgFileIcon2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/sc_nb_soft_r12"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/ten" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/lblFileMore"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="@dimen/fourty_four"
+                    android:layout_height="@dimen/fourty_four"
+                    android:layout_marginStart="@dimen/six"
+                    android:background="@drawable/sc_nb_more_tile"
+                    android:gravity="center"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/fourteen_sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

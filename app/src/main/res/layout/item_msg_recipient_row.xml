@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages audience: group / staff row (GroupStaffAdapter with this layout). Same ids as group_list_item;
+     the group's created date sits under its name ("Group created on …"). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/sixty_four"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/ten"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/ten">
+
+    <CheckBox
+        android:id="@+id/chMultipleSchool"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/fourty"
+        android:button="@drawable/sc_checkbox"
+        android:minWidth="@dimen/zero"
+        android:minHeight="@dimen/zero"
+        app:buttonTint="@null" />
+
+    <LinearLayout
+        android:id="@+id/lnrViews"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fourteen"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblgroupname"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/twenty_two_sp"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/sixteen_sp" />
+
+        <TextView
+            android:id="@+id/lblCreated"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/lblDesignation"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

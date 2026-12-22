@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One ticked school in the notice send confirmation: small logo tile + school name (StaffDetails). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ten"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:layout_width="@dimen/thirty_two"
+        android:layout_height="@dimen/thirty_two"
+        android:background="@drawable/sc_nb_logo_r9">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgConfirmSchoolLogo"
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/school_sample"
+            app:shapeAppearanceOverlay="@style/SC.Shape.R6" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/lblConfirmSchoolName"
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/ten"
+        android:layout_weight="1"
+        android:lineHeight="@dimen/twenty_sp"
+        android:textSize="@dimen/fourteen_sp" />
+</LinearLayout>

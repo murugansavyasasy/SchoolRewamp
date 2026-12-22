@@ -56,4 +56,60 @@
     <string name="sc_clear_all_q">ล้างการแจ้งเตือนทั้งหมด?</string>
     <string name="sc_today">วันนี้</string>
     <string name="sc_no_notifications">คุณไม่มีการแจ้งเตือน</string>
+    <string name="sc_msg_see_all">ดูทั้งหมด</string>
+    <string name="sc_msg_history_voice">การโทรด้วยเสียง</string>
+    <string name="sc_msg_history_text">ข้อความ</string>
+    <string name="sc_msg_choose_audience">เลือกผู้รับ</string>
+    <string name="sc_msg_school">โรงเรียน</string>
+    <string name="sc_msg_none_yet">ยังไม่ได้เลือก</string>
+    <string name="sc_msg_search_groups">ค้นหากลุ่ม</string>
+    <string name="sc_msg_group_created_on">สร้างกลุ่มเมื่อ %1$s</string>
+    <string name="sc_msg_review_title">ตรวจสอบและส่ง</string>
+    <string name="sc_msg_review_question">คุณแน่ใจหรือไม่ว่าต้องการส่ง</string>
+    <string name="sc_msg_selected_target">ผู้รับที่เลือก</string>
+    <string name="sc_msg_pass_with_length">%1$s, %2$s</string>
+    <plurals name="sc_msg_n_groups">
+        <item quantity="other">%d กลุ่ม</item>
+    </plurals>
+    <plurals name="sc_msg_n_standards">
+        <item quantity="other">%d ระดับชั้น</item>
+    </plurals>
+    <plurals name="sc_msg_n_sections">
+        <item quantity="other">%d ห้องเรียน</item>
+    </plurals>
+    <plurals name="sc_msg_n_staff">
+        <item quantity="other">%d บุคลากร</item>
+    </plurals>
+    <string name="sc_nb_step_notice">ประกาศ</string>
+    <string name="sc_nb_step_schools">โรงเรียน</string>
+    <string name="sc_nb_history">ประวัติ</string>
+    <string name="sc_nb_title_error">ใส่หัวข้อ</string>
+    <string name="sc_nb_desc_error">ใส่รายละเอียด</string>
+    <string name="sc_nb_active_period">ช่วงเวลาที่ประกาศแสดง</string>
+    <string name="sc_nb_add_attachment">เพิ่มไฟล์แนบ</string>
+    <string name="sc_nb_add">เพิ่ม</string>
+    <string name="sc_nb_preview_caption">หน้าตาบนกระดานประกาศ</string>
+    <plurals name="sc_nb_days">
+        <item quantity="other">%d วัน</item>
+    </plurals>
+    <string name="sc_nb_active_for">แสดง %1$s</string>
+    <string name="sc_nb_till">ถึง %1$s</string>
+    <string name="sc_nb_period_range">%1$s ถึง %2$s</string>
+    <string name="sc_nb_next">ถัดไป</string>
+    <string name="sc_nb_school_selection">เลือกโรงเรียน</string>
+    <string name="sc_nb_choose_school">เลือกโรงเรียนของคุณ</string>
+    <string name="sc_nb_edit_notice">แก้ไขประกาศ</string>
+    <string name="sc_nb_select_target">เลือกกลุ่มเป้าหมาย</string>
+    <plurals name="sc_nb_n_schools">
+        <item quantity="other">%d โรงเรียน</item>
+    </plurals>
+    <string name="sc_nb_no_school">ยังไม่เลือกโรงเรียน</string>
+    <string name="sc_nb_confirm_title">ต้องการส่งใช่ไหม</string>
+    <string name="sc_nb_search_hint">ค้นหาประกาศ</string>
+    <string name="sc_nb_no_match">ไม่พบประกาศที่ตรงกับ “%1$s”</string>
+    <string name="sc_nb_no_match_hint">ตรวจการสะกด หรือค้นหาด้วยคำอื่น</string>
+    <string name="sc_nb_remove_attachment">ลบไฟล์แนบ</string>
+    <string name="sc_nb_close_search">ปิดการค้นหา</string>
+    <string name="sc_nb_more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="sc_nb_all_schools">ทุกโรงเรียน</string>
 </resources>
