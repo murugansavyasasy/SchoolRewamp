@@ -19,6 +19,7 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.AWS.AwsUploadingPreSigned
@@ -31,7 +32,9 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.ApiCallRequest
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Assignment.AssignmentReport
 import com.vs.schoolmessenger.School.Assignment.DataClass.AssignmentSendingData
+import com.vs.schoolmessenger.School.Assignment.Utils.TpSendPopups
 import com.vs.schoolmessenger.Utils.AwsUploadedFiles
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.M_ASSIGNMENT
@@ -67,6 +70,12 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
     var isAcademicYear: String? = null
     var isAwsUploadingPreSigned: AwsUploadingPreSigned? = null
     private var isStudentList: List<NameAndIds> = listOf()
+
+    // Tasks & Projects (design Tasks-Students): tile grid, selection tray and its own popups. Other modules unchanged.
+    private val isTasks get() = SELECTED_MENU_ID == M_ASSIGNMENT
+
+    // avatar colour = position in the student list API response (same colour on tile, tray and popups)
+    private val tpSlotOf: (NameAndIds) -> Int = { s -> isStudentList.indexOfFirst { it.id == s.id }.coerceAtLeast(0) }
     var isTargetType: Int? = null
     var isCircularType: String? = null
     var isIframe = ""
@@ -90,6 +99,16 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
         binding.toolbarLayout.rytSearch.visibility = View.VISIBLE
         binding.toolbarLayout.cbSelect.visibility = View.VISIBLE
         binding.toolbarLayout.rytFilter.visibility = View.GONE
+        if (isTasks) {
+            binding.toolbarLayout.lblParentToolBar.text = getString(R.string.sc_tp_students_list)
+            binding.rytSend.visibility = View.GONE
+            binding.lnrTpTray.visibility = View.VISIBLE
+            binding.lnrTpSend.setOnClickListener { if (it.isEnabled) onClick(binding.rytSend) }
+            val px = { dp: Float -> (dp * resources.displayMetrics.density).toInt() }
+            // 16dp page gutter / 10dp grid gap: tiles carry 5dp padding each
+            binding.rcySpecificStudent.setPadding(px(11f), px(9f), px(11f), px(15f))
+            updateTpTray()
+        }
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
         Constant.hideLoading(this)
@@ -145,6 +164,7 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
                 isSpecificStudent.clear()
                 mAdapter.selectAll(false)
             }
+            updateTpTray()
         }
 
         appViewModel!!.isAttachmentSend?.observe(this) { response ->
@@ -182,7 +202,8 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
             Constant.hideLoading(this@SpecificStudent)
             if (response != null) {
                 if (response.status) {
-                    Constant.showTopAlertPopup(response.message, this)
+                    if (isTasks) showTpSuccess(response.message)
+                    else Constant.showTopAlertPopup(response.message, this)
                     val mobileNumber = SharedPreference.getMobileNumber(this)
                     val jsonObject = JsonObject().apply {
                         addProperty(APIKeyNames.mobile_number, mobileNumber)
@@ -258,18 +279,21 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
     }
 
 
+    private fun studentLayoutManager() =
+        if (isTasks) GridLayoutManager(this, 2) else LinearLayoutManager(this)
+
     private fun isStudentData() {
-        binding.rcySpecificStudent.layoutManager = LinearLayoutManager(this)
+        binding.rcySpecificStudent.layoutManager = studentLayoutManager()
         mAdapter = SpecificStudentAdapter(
-            isStudentData, this, this, Constant.isShimmerViewDisable
+            isStudentData, this, this, Constant.isShimmerViewDisable, if (isTasks) tpSlotOf else null
         )
         binding.rcySpecificStudent.adapter = mAdapter
     }
 
     private fun isGetStudentList(isSelectedId: ArrayList<String>, isAcademicYearId: Int) {
-        binding.rcySpecificStudent.layoutManager = LinearLayoutManager(this)
+        binding.rcySpecificStudent.layoutManager = studentLayoutManager()
         mAdapter = SpecificStudentAdapter(
-            null, this, this, Constant.isShimmerViewShow
+            null, this, this, Constant.isShimmerViewShow, if (isTasks) tpSlotOf else null
         )
         binding.rcySpecificStudent.adapter = mAdapter
 
@@ -670,6 +694,21 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
                             resources.getString(R.string.are_you_sure_you_want_to_sent)
                     }
 
+                    if (isTasks) {
+                        val task = intent.getParcelableExtra<AssignmentSendingData>(Constant.assignment_data)
+                        TpSendPopups.showConfirm(
+                            this, isSpecificStudent.toList(), tpSlotOf,
+                            taskTitle = task?.isTitle, deadline = task?.isDate,
+                            // past year: the same academic-year note; current year: design wording
+                            note = if (isCurrentAcademicYear) getString(R.string.sc_tp_confirm_send)
+                            else isAcademicYearNote.toString()
+                        ) {
+                            // same as the Yes of the shared confirmation for M_ASSIGNMENT
+                            if (Constant.selectedFiles.size != 1) isUploadFilesInServer("file")
+                            else isAssignmentSend()
+                        }
+                        return
+                    }
                     showSendConfirmationDialog(
                         resources.getString(R.string.selected_target_1) + selectedIds.size.toString() + " " + resources.getString(
                             R.string.Student_s
@@ -791,10 +830,46 @@ class SpecificStudent : BaseActivity<SpecificStudentBinding>(), SpecificStudentS
             isSpecificStudent.add(data)
         }
         binding.toolbarLayout.cbSelect.isChecked = isSpecificStudent.size == isStudentList.size
+        updateTpTray()
     }
 
     override fun onIdUnchecked(data: NameAndIds) {
         isSpecificStudent.removeAll { it.id == data.id }
         binding.toolbarLayout.cbSelect.isChecked = false
+        updateTpTray()
+    }
+
+    // Tasks & Projects footer: avatars + "n students selected" / first name, Send enabled only with a pick.
+    private fun updateTpTray() {
+        if (!isTasks) return
+        val picks = isSpecificStudent
+        val n = picks.size
+        binding.fytTpTrayEmpty.visibility = if (n == 0) View.VISIBLE else View.GONE
+        binding.lnrTpStack.visibility = if (n == 0) View.GONE else View.VISIBLE
+        TpSendPopups.fillStack(this, binding.lnrTpStack, picks, tpSlotOf, 36f, 14f)
+        binding.lblTpTrayTitle.text = if (n == 0) getString(R.string.sc_tp_no_student)
+        else resources.getQuantityString(R.plurals.sc_tp_students_selected, n, n)
+        binding.lblTpTraySub.text = when (n) {
+            0 -> getString(R.string.sc_tp_tap_student)
+            1 -> picks[0].name
+            else -> getString(R.string.sc_tp_and_more, picks[0].name, n - 1)
+        }
+        binding.lnrTpSend.isEnabled = n > 0
+        binding.lnrTpSend.setBackgroundResource(if (n > 0) R.drawable.sc_tp_send_on else R.drawable.sc_tp_send_off)
+        val fg = getColor(if (n > 0) R.color.white else R.color.sc_tp_send_off_text)
+        binding.lblTpSend.setTextColor(fg)
+        binding.imgTpSend.setColorFilter(fg)
+    }
+
+    // Sent: success popup with the API message; OK clears the picked files (like showTopAlertPopup) and
+    // opens History (dashboard underneath) so the new task is shown first.
+    private fun showTpSuccess(message: String?) {
+        TpSendPopups.showSuccess(this, isSpecificStudent.toList(), tpSlotOf, message) {
+            Constant.isAwsUploadedFiles.clear()
+            Constant.selectedFiles.clear()
+            Constant.isCommunicationType = 1
+            val home = Intent(this, SchoolDashboard::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivities(arrayOf(home, Intent(this, AssignmentReport::class.java)))
+        }
     }
 }

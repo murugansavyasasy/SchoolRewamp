@@ -179,4 +179,33 @@
     <string name="sc_lw_choose_target">Choose standard or section</string>
     <string name="sc_lw_open_calendar">Open calendar</string>
     <string name="sc_pick_title">Add attachment</string>
+    <string name="sc_tp_choose_recipients">Choose recipients</string>
+    <string name="sc_tp_attach_file">Attach a file</string>
+    <string name="sc_tp_submission_progress">Submission Progress</string>
+    <string name="sc_tp_more_options">More options</string>
+    <string name="sc_tp_students_list">Students list</string>
+    <string name="sc_tp_no_student">No student selected</string>
+    <string name="sc_tp_tap_student">Tap a student to select</string>
+    <plurals name="sc_tp_students_selected">
+        <item quantity="one">%d student selected</item>
+        <item quantity="other">%d students selected</item>
+    </plurals>
+    <plurals name="sc_tp_students_count">
+        <item quantity="one">%d student</item>
+        <item quantity="other">%d students</item>
+    </plurals>
+    <string name="sc_tp_and_more">%1$s and %2$d more</string>
+    <string name="sc_tp_selected">Selected</string>
+    <string name="sc_tp_selected_target">Selected target:</string>
+    <string name="sc_tp_target_students">%d Student(s)</string>
+    <string name="sc_tp_confirm_send">Are you sure you want to send?</string>
+    <string name="sc_tp_success_title">Success!</string>
+    <string name="sc_tp_sent_to">Sent to</string>
+    <string name="sc_tp_filter_all">All (%d)</string>
+    <string name="sc_tp_filter_submitted">Submitted (%d)</string>
+    <string name="sc_tp_filter_pending">Pending (%d)</string>
+    <string name="sc_tp_submitted_of">%1$d/%2$d submitted</string>
+    <string name="sc_tp_due_on">Due %s</string>
+    <string name="sc_tp_submitted_on">Submitted %s</string>
+    <string name="sc_tp_search_students">Search students</string>
 </resources>

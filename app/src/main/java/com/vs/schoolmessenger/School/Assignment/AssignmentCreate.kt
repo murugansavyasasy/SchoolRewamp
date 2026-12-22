@@ -68,6 +68,7 @@ import com.vs.schoolmessenger.Utils.Constant.M_NOTICEBOARD
 import com.vs.schoolmessenger.Utils.Constant.M_SCHOOL_CLASS_EVENTS
 import com.vs.schoolmessenger.Utils.Constant.SELECTED_MENU_ID
 import com.vs.schoolmessenger.Utils.DateFormatterUtil
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.OnDateSelectedListener
@@ -153,6 +154,9 @@ class AssignmentCreate : BaseActivity<AssignmentBinding>(), AssignmentClickListe
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
+        binding.toolbarLayout.lblSchoolName.typeface =
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.anek_latin_semibold)
         Constant.Remaining = MAX_FILES
 
 
@@ -185,10 +189,14 @@ class AssignmentCreate : BaseActivity<AssignmentBinding>(), AssignmentClickListe
                 )
             )
         }
-        binding.btnChooseRecipient.text = getString(R.string.ChooseRecipients)
+        binding.btnChooseRecipient.text = getString(R.string.sc_tp_choose_recipients)
         binding.rcyImages.visibility = View.VISIBLE
+        // the whole footer button and the dashed "Attach a file" field are the tap targets
+        binding.lnrChooseRecipient.setOnClickListener { binding.btnChooseRecipient.performClick() }
+        binding.lnrAttach.setOnClickListener { showBottomDialog() }
 
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles!!, this)
+        // item 0 of selectedFiles stays the "add" placeholder the send flow counts on; the dashed field replaces its tile
+        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles!!, this, showAddTile = false)
         binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
         binding.rcyImages.adapter = mAdapter
 
@@ -234,6 +242,7 @@ class AssignmentCreate : BaseActivity<AssignmentBinding>(), AssignmentClickListe
         binding.lblDay.text = formattedDate
         Log.d("formattedDate", formattedDate)
         Log.d("formattedDate", binding.lblDay.text.toString())
+        bindDateTile(isSelectedDate)
         binding.lblTimePick.text = Constant.getCurrentTime()
 
         appViewModel!!.isAssignmentUpdate?.observe(this) { response ->
@@ -351,6 +360,7 @@ class AssignmentCreate : BaseActivity<AssignmentBinding>(), AssignmentClickListe
                 adapter.notifyDataSetChanged()
 
                 isAssignmentType = itemsCategory[position]
+                binding.lblCategoryValue.text = isAssignmentType
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {}
@@ -639,7 +649,18 @@ class AssignmentCreate : BaseActivity<AssignmentBinding>(), AssignmentClickListe
         binding.txtStartDate.text = DateFormatterUtil.normalizeToApiFormat(Constant.convertToReadableDate(date))
         val (_, formattedDate) = Constant.getDayAndDateOnly2(binding.txtStartDate.text.toString())// 13 Monday
         binding.lblDay.text = formattedDate
+        bindDateTile(isSelectedDate)
         Log.d("isSelectedDate", isSelectedDate)
+    }
+
+    // Calendar tile on the submission date field: month band + day number of the picked date
+    // (dd-MM-yyyy from the picker, or dd MMM yyyy when an existing task is edited)
+    private fun bindDateTile(date: String) {
+        val parsed = listOf("dd-MM-yyyy", "dd MMM yyyy").firstNotNullOfOrNull { pattern ->
+            runCatching { SimpleDateFormat(pattern, Locale.ENGLISH).apply { isLenient = false }.parse(date) }.getOrNull()
+        }
+        binding.lblDateMonth.text = parsed?.let { SimpleDateFormat("MMM", Locale.getDefault()).format(it) } ?: ""
+        binding.lblDateDay.text = parsed?.let { SimpleDateFormat("d", Locale.getDefault()).format(it) } ?: ""
     }
 
     private fun openCameraIntent() {
@@ -1478,11 +1499,12 @@ class AssignmentCreate : BaseActivity<AssignmentBinding>(), AssignmentClickListe
         binding.txtStartDate.text = DateFormatterUtil.normalizeToApiFormat(Constant.covertDateFormate(data.created_date))
         val (_, formattedDate) = Constant.getDayAndDateOnly2(binding.txtStartDate.text.toString())// 13 Monday
         binding.lblDay.text = formattedDate
+        bindDateTile(binding.txtStartDate.text.toString())
         binding.lblTimePick.text = data.created_time
 
 
         binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this)
+        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this, showAddTile = false)
         binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
         binding.rcyImages.adapter = mAdapter
     }

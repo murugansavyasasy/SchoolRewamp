@@ -173,4 +173,31 @@
     <string name="sc_lw_choose_target">เลือกชั้นหรือห้อง</string>
     <string name="sc_lw_open_calendar">เปิดปฏิทิน</string>
     <string name="sc_pick_title">เพิ่มไฟล์แนบ</string>
+    <string name="sc_tp_choose_recipients">เลือกผู้รับ</string>
+    <string name="sc_tp_attach_file">แนบไฟล์</string>
+    <string name="sc_tp_submission_progress">ความคืบหน้าการส่งงาน</string>
+    <string name="sc_tp_more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="sc_tp_students_list">รายชื่อนักเรียน</string>
+    <string name="sc_tp_no_student">ยังไม่ได้เลือกนักเรียน</string>
+    <string name="sc_tp_tap_student">แตะนักเรียนเพื่อเลือก</string>
+    <plurals name="sc_tp_students_selected">
+        <item quantity="other">เลือกนักเรียนแล้ว %d คน</item>
+    </plurals>
+    <plurals name="sc_tp_students_count">
+        <item quantity="other">นักเรียน %d คน</item>
+    </plurals>
+    <string name="sc_tp_and_more">%1$s และอีก %2$d คน</string>
+    <string name="sc_tp_selected">เลือกแล้ว</string>
+    <string name="sc_tp_selected_target">เป้าหมายที่เลือก:</string>
+    <string name="sc_tp_target_students">นักเรียน %d คน</string>
+    <string name="sc_tp_confirm_send">คุณแน่ใจหรือไม่ว่าต้องการส่ง?</string>
+    <string name="sc_tp_success_title">สำเร็จ!</string>
+    <string name="sc_tp_sent_to">ส่งถึง</string>
+    <string name="sc_tp_filter_all">ทั้งหมด (%d)</string>
+    <string name="sc_tp_filter_submitted">ส่งแล้ว (%d)</string>
+    <string name="sc_tp_filter_pending">รอส่ง (%d)</string>
+    <string name="sc_tp_submitted_of">ส่งแล้ว %1$d/%2$d</string>
+    <string name="sc_tp_due_on">กำหนดส่ง %s</string>
+    <string name="sc_tp_submitted_on">ส่งเมื่อ %s</string>
+    <string name="sc_tp_search_students">ค้นหานักเรียน</string>
 </resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tasks detail student row (design LSRW-Task): initial avatar, name, class - section, due / submitted date,
+     status pill. Submitted rows open the student's submission. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lnrSubmissionRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/twele"
+        android:paddingBottom="@dimen/twele">
+
+        <TextView
+            android:id="@+id/lblRowAvatar"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textSize="@dimen/seventeen_sp" />
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginEnd="@dimen/ten"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblRowName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sixteen_sp" />
+
+            <TextView
+                android:id="@+id/lblRowClass"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                android:id="@+id/lblRowDate"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/thirteen_sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lnrRowStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/thirty"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/nine"
+            android:paddingEnd="@dimen/eleven">
+
+            <ImageView
+                android:id="@+id/imgRowStatus"
+                android:layout_width="@dimen/fourteen"
+                android:layout_height="@dimen/fourteen"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/lblRowStatus"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/five"
+                android:textSize="@dimen/thirteen_sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_tp_row_line" />
+</LinearLayout>

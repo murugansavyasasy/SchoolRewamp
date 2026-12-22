@@ -179,4 +179,33 @@
     <string name="sc_lw_choose_target">வகுப்பு அல்லது பிரிவைத் தேர்ந்தெடு</string>
     <string name="sc_lw_open_calendar">நாட்காட்டியைத் திற</string>
     <string name="sc_pick_title">இணைப்பைச் சேர்</string>
+    <string name="sc_tp_choose_recipients">பெறுநர்களைத் தேர்ந்தெடு</string>
+    <string name="sc_tp_attach_file">கோப்பை இணை</string>
+    <string name="sc_tp_submission_progress">சமர்ப்பிப்பு முன்னேற்றம்</string>
+    <string name="sc_tp_more_options">மேலும் விருப்பங்கள்</string>
+    <string name="sc_tp_students_list">மாணவர் பட்டியல்</string>
+    <string name="sc_tp_no_student">மாணவர் யாரும் தேர்ந்தெடுக்கப்படவில்லை</string>
+    <string name="sc_tp_tap_student">தேர்ந்தெடுக்க ஒரு மாணவரைத் தட்டவும்</string>
+    <plurals name="sc_tp_students_selected">
+        <item quantity="one">%d மாணவர் தேர்ந்தெடுக்கப்பட்டார்</item>
+        <item quantity="other">%d மாணவர்கள் தேர்ந்தெடுக்கப்பட்டனர்</item>
+    </plurals>
+    <plurals name="sc_tp_students_count">
+        <item quantity="one">%d மாணவர்</item>
+        <item quantity="other">%d மாணவர்கள்</item>
+    </plurals>
+    <string name="sc_tp_and_more">%1$s மற்றும் மேலும் %2$d</string>
+    <string name="sc_tp_selected">தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="sc_tp_selected_target">தேர்ந்தெடுக்கப்பட்ட இலக்கு:</string>
+    <string name="sc_tp_target_students">%d மாணவர்(கள்)</string>
+    <string name="sc_tp_confirm_send">நிச்சயமாக அனுப்ப விரும்புகிறீர்களா?</string>
+    <string name="sc_tp_success_title">வெற்றி!</string>
+    <string name="sc_tp_sent_to">அனுப்பப்பட்டது</string>
+    <string name="sc_tp_filter_all">அனைத்தும் (%d)</string>
+    <string name="sc_tp_filter_submitted">சமர்ப்பித்தவை (%d)</string>
+    <string name="sc_tp_filter_pending">நிலுவையில் (%d)</string>
+    <string name="sc_tp_submitted_of">%1$d/%2$d சமர்ப்பிக்கப்பட்டது</string>
+    <string name="sc_tp_due_on">கடைசி நாள் %s</string>
+    <string name="sc_tp_submitted_on">சமர்ப்பித்தது %s</string>
+    <string name="sc_tp_search_students">மாணவர்களைத் தேடு</string>
 </resources>

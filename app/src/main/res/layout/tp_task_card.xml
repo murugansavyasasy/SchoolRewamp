@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tasks & Projects history card (design Tasks-History): subject tab, a sheet peeking behind, the card with
+     title, description, category chip, assigned / deadline dates, submission progress and attachments.
+     Tab and card colours come from the subject (AssignmentAdapter). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/sixteen">
+
+    <View
+        android:layout_width="@dimen/sc_tp_paper_w"
+        android:layout_height="@dimen/sc_tp_paper_h"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="@dimen/twenty"
+        android:layout_marginEnd="@dimen/twenty_six"
+        android:background="@drawable/sc_tp_paper"
+        android:importantForAccessibility="no"
+        android:rotation="2.5" />
+
+    <LinearLayout
+        android:id="@+id/lnrSubjectTab"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/sc_tp_tab_h"
+        android:layout_gravity="top|start"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/twele"
+        android:paddingEnd="@dimen/sixteen">
+
+        <ImageView
+            android:id="@+id/imgSubject"
+            android:layout_width="@dimen/sixteen"
+            android:layout_height="@dimen/sixteen"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_tp_book" />
+
+        <TextView
+            android:id="@+id/lblSubject"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/seven"
+            android:letterSpacing="0.03"
+            android:maxLines="1"
+            android:textSize="@dimen/sc_tp_tab_sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/headerrelative_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sc_tp_tab_h"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/eighteen"
+        android:paddingTop="@dimen/eighteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/seventeen">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lblTitle"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_ink"
+                    android:textSize="@dimen/sc_tp_title_sp" />
+
+                <TextView
+                    android:id="@+id/lblDescription"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/sc_tp_desc_sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/options"
+                android:layout_width="@dimen/fourty_four"
+                android:layout_height="@dimen/fourty_four"
+                android:layout_marginTop="@dimen/sc_tp_minus_ten"
+                android:layout_marginEnd="@dimen/sc_tp_minus_ten"
+                android:background="@drawable/sc_tp_ghost"
+                android:contentDescription="@string/sc_tp_more_options"
+                android:scaleType="center"
+                android:src="@drawable/ic_sc_tp_more"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/thirty"
+            android:layout_marginTop="@dimen/twele"
+            android:background="@drawable/sc_tp_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/nine"
+            android:paddingEnd="@dimen/eleven">
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_tp_category_sm" />
+
+            <TextView
+                android:id="@+id/lblCategory"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/six"
+                android:letterSpacing="0.015"
+                android:maxLines="1"
+                android:textColor="@color/sc_tp_chip_text"
+                android:textSize="@dimen/sc_tp_label_sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fourteen"
+            android:background="@drawable/sc_tp_dates"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/twele"
+                android:paddingTop="@dimen/ten"
+                android:paddingEnd="@dimen/twele"
+                android:paddingBottom="@dimen/ten">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/fourteen"
+                        android:layout_height="@dimen/fourteen"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_tp_calendar" />
+
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/five"
+                        android:text="@string/Assigned"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/sc_tp_small_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/lblassigned"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:maxLines="1"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/sixteen_sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="@dimen/one"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/ten"
+                android:layout_marginBottom="@dimen/ten"
+                android:background="@color/sc_tp_divider" />
+
+            <LinearLayout
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/twele"
+                android:paddingTop="@dimen/ten"
+                android:paddingEnd="@dimen/twele"
+                android:paddingBottom="@dimen/ten">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/fourteen"
+                        android:layout_height="@dimen/fourteen"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_tp_hourglass" />
+
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/five"
+                        android:text="@string/Deadline"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/sc_tp_small_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/lbldeadline"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:maxLines="1"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/sc_tp_deadline"
+                    android:textSize="@dimen/sixteen_sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/sc_tp_submission_progress"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_tp_label_sp" />
+
+            <TextView
+                android:id="@+id/lblSubmittedCount"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/eighteen_sp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBarAssignment"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/eight"
+            android:layout_marginTop="@dimen/nine"
+            android:progressDrawable="@drawable/sc_tp_progress" />
+
+        <!-- attachments: same avatar row as before (ImageSliderAdapter) + "+n"; its 36dp items carry 10dp
+             top/bottom margins, so 4dp + 10dp = the design's 14dp gap and -10dp keeps the 17dp bottom padding -->
+        <LinearLayout
+            android:id="@+id/rytList2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/four"
+            android:layout_marginBottom="@dimen/sc_tp_minus_ten"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rcyAssignment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <TextView
+                android:id="@+id/total_numbers"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/sc_tp_stack"
+                android:layout_height="@dimen/sc_tp_stack"
+                android:layout_marginStart="@dimen/sc_tp_minus_eight"
+                android:background="@drawable/sc_tp_more_pill"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/thirteen_sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

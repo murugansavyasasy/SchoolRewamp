@@ -30,7 +30,9 @@ import java.io.File
 class ImagePickingAdapter(
     private val context: Context,
     private val items: MutableList<FileItem>,
-    private val listener: OnImageClickListener
+    private val listener: OnImageClickListener,
+    // false: the screen has its own "add" button, so item 0 (the add placeholder) takes no space
+    private val showAddTile: Boolean = true
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -55,6 +57,7 @@ class ImagePickingAdapter(
             val glm = GridLayoutManager(recyclerView.context, 3)
             glm.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
                 override fun getSpanSize(position: Int): Int {
+                    if (position == 0 && !showAddTile) return 3
                     return when (getItemViewType(position)) {
                         TYPE_AUDIO -> 3
                         else -> 1
@@ -77,6 +80,7 @@ class ImagePickingAdapter(
         val img: ImageView = v.findViewById(R.id.imgPicking)
         val del: ImageView = v.findViewById(R.id.imgDelete)
         val imgVideo: ImageView = v.findViewById(R.id.imgVideo)
+        val baseHeight: Int = v.layoutParams?.height ?: ViewGroup.LayoutParams.WRAP_CONTENT
     }
 
     inner class AudioViewHolder(v: View) : RecyclerView.ViewHolder(v) {
@@ -114,6 +118,17 @@ class ImagePickingAdapter(
 
     private fun bindMedia(holder: MediaViewHolder, pos: Int) {
         val item = items[pos]
+
+        if (pos == 0 && !showAddTile) {
+            holder.itemView.visibility = View.GONE
+            holder.itemView.layoutParams = holder.itemView.layoutParams.apply { height = 0 }
+            return
+        }
+        // a recycled holder may come from the hidden add tile
+        if (holder.itemView.visibility != View.VISIBLE) {
+            holder.itemView.visibility = View.VISIBLE
+            holder.itemView.layoutParams = holder.itemView.layoutParams.apply { height = holder.baseHeight }
+        }
 
         if (pos == 0) {
             holder.img.setImageResource(R.drawable.add_image)

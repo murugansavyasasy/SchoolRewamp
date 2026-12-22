@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tasks & Projects task detail (school side, opened from History). Built from the approved Tasks-History card
+     and LSRW-Task detail: the task card itself, who it was sent to, attachment tiles and the submissions sheet
+     (filter chips, search, student rows). Every value comes from the report / target / student-list APIs. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sc_tp_page">
+
+    <View
+        android:id="@+id/statusBarBackground"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrDetail"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="@dimen/twenty_four"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingTop="@dimen/sixteen"
+            android:paddingEnd="@dimen/sixteen">
+
+            <!-- the task, drawn like its History card -->
+            <include
+                android:id="@+id/cardTask"
+                layout="@layout/tp_task_card" />
+
+            <!-- Sent to: classes / sections / students from the target API -->
+            <LinearLayout
+                android:id="@+id/lnrSentTo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_lw_users"
+                        app:tint="@color/sc_ink_secondary" />
+
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/eight"
+                        android:layout_weight="1"
+                        android:text="@string/sc_tp_sent_to"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/sixteen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblSentType"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/flxTargets"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ten"
+                    app:flexWrap="wrap" />
+            </LinearLayout>
+
+            <!-- Attachments -->
+            <LinearLayout
+                android:id="@+id/lnrAttachments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eighteen"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_lw_paperclip" />
+
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/eight"
+                        android:layout_weight="1"
+                        android:text="@string/attachments"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/sixteen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblAttachCount"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcyAttachments"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sc_tp_minus_five"
+                    android:layout_marginTop="@dimen/five"
+                    android:layout_marginEnd="@dimen/sc_tp_minus_five"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+
+            <!-- Submissions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty"
+                android:background="@drawable/sc_tp_sheet"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingTop="@dimen/eighteen"
+                android:paddingEnd="@dimen/sixteen"
+                android:paddingBottom="@dimen/eight">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/student_submissions"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/sixteen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblSubmittedOf"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/sc_tp_label_sp" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sc_tp_minus_sixteen"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:layout_marginEnd="@dimen/sc_tp_minus_sixteen"
+                    android:clipToPadding="false"
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingEnd="@dimen/eight"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/lnrFilters"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <LinearLayout
+                    android:id="@+id/rytStudentSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fifty"
+                    android:layout_marginTop="@dimen/four"
+                    android:background="@drawable/sc_msg_textarea"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/fourteen"
+                    android:paddingEnd="@dimen/fourteen">
+
+                    <ImageView
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_lw_search" />
+
+                    <EditText
+                        android:id="@+id/edtStudentSearch"
+                        style="@style/SC.Text"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/ten"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="@string/sc_tp_search_students"
+                        android:imeOptions="actionSearch"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textColorHint="@color/sc_tp_optional"
+                        android:textSize="@dimen/sixteen_sp" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcySubmissions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/six"
+                    android:nestedScrollingEnabled="false" />
+
+                <LinearLayout
+                    android:id="@+id/lnrNoSubmissions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/twenty_four"
+                    android:paddingBottom="@dimen/twenty_four"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="@dimen/sixty"
+                        android:layout_height="@dimen/sixty"
+                        android:background="@drawable/sc_msg_round_soft"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/sixteen"
+                        android:src="@drawable/ic_sc_student_duo" />
+
+                    <TextView
+                        android:id="@+id/lblNoSubmissions"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/twele"
+                        android:textAlignment="center"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fifteen_sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

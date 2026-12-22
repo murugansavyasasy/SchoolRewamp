@@ -18,6 +18,7 @@ import android.widget.AdapterView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -44,6 +45,7 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.AssignmentReportBinding
 
 class AssignmentReport : BaseActivity<AssignmentReportBinding>(),
@@ -87,6 +89,10 @@ class AssignmentReport : BaseActivity<AssignmentReportBinding>(),
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        // Tasks & Projects history: white header like the design (title bold, school name semibold).
+        applyScLightHeader(binding.statusBarBackground)
+        binding.toolbarLayout.lblSchoolName.typeface =
+            ResourcesCompat.getFont(this, R.font.anek_latin_semibold)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -237,7 +243,7 @@ class AssignmentReport : BaseActivity<AssignmentReportBinding>(),
                 if (response.status) {
                     val isAssignmentReport = response.data ?: emptyList() // Ensure non-null
                     isAssignmentReportData = isAssignmentReport
-                    loadAssignmentReportData()
+                    loadAssignmentReportData(response.message)
                     if (fromNotification) {
                         scrollToMessageId(headerId)
                     }
@@ -245,7 +251,7 @@ class AssignmentReport : BaseActivity<AssignmentReportBinding>(),
                     imm.hideSoftInputFromWindow(binding.toolbarLayout.txtSearch.windowToken, 0)
                 } else {
                     isAssignmentReportData = emptyList()
-                    loadAssignmentReportData()
+                    loadAssignmentReportData(response.message)
                     val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
                     imm.hideSoftInputFromWindow(binding.toolbarLayout.txtSearch.windowToken, 0)
                 }
@@ -361,7 +367,8 @@ class AssignmentReport : BaseActivity<AssignmentReportBinding>(),
         appViewModel?.isGetAssignmentReport(isAccessToken!!, isAcademicYearId, this)
     }
 
-    private fun loadAssignmentReportData() {
+    // emptyMessage: the report API's "message" (shown when there are no tasks), else the default text.
+    private fun loadAssignmentReportData(emptyMessage: String? = null) {
         val query = binding.toolbarLayout.txtSearch.text.toString().trim() // Capture current query
         val hasData = !isAssignmentReportData.isNullOrEmpty()
         if (!hasData) {
@@ -369,7 +376,8 @@ class AssignmentReport : BaseActivity<AssignmentReportBinding>(),
             binding.toolbarLayout.rytSearch.visibility = View.GONE
             binding.rcyAssignmentReport.visibility = View.GONE
             binding.lytNoDataFound.visibility = View.VISIBLE
-            binding.noDataFound.text = getString(R.string.no_data_found) // Set message if needed
+            binding.noDataFound.text =
+                emptyMessage?.takeIf { it.isNotBlank() } ?: getString(R.string.no_data_found)
             isAssignmentAdapter = null
         } else {
             binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE

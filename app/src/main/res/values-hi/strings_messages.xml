@@ -179,4 +179,33 @@
     <string name="sc_lw_choose_target">कक्षा या सेक्शन चुनें</string>
     <string name="sc_lw_open_calendar">कैलेंडर खोलें</string>
     <string name="sc_pick_title">अटैचमेंट जोड़ें</string>
+    <string name="sc_tp_choose_recipients">प्राप्तकर्ता चुनें</string>
+    <string name="sc_tp_attach_file">फ़ाइल संलग्न करें</string>
+    <string name="sc_tp_submission_progress">जमा करने की प्रगति</string>
+    <string name="sc_tp_more_options">और विकल्प</string>
+    <string name="sc_tp_students_list">छात्रों की सूची</string>
+    <string name="sc_tp_no_student">कोई छात्र नहीं चुना गया</string>
+    <string name="sc_tp_tap_student">चुनने के लिए किसी छात्र पर टैप करें</string>
+    <plurals name="sc_tp_students_selected">
+        <item quantity="one">%d छात्र चुना गया</item>
+        <item quantity="other">%d छात्र चुने गए</item>
+    </plurals>
+    <plurals name="sc_tp_students_count">
+        <item quantity="one">%d छात्र</item>
+        <item quantity="other">%d छात्र</item>
+    </plurals>
+    <string name="sc_tp_and_more">%1$s और %2$d अन्य</string>
+    <string name="sc_tp_selected">चयनित</string>
+    <string name="sc_tp_selected_target">चयनित लक्ष्य:</string>
+    <string name="sc_tp_target_students">%d छात्र</string>
+    <string name="sc_tp_confirm_send">क्या आप वाकई भेजना चाहते हैं?</string>
+    <string name="sc_tp_success_title">सफल!</string>
+    <string name="sc_tp_sent_to">भेजा गया</string>
+    <string name="sc_tp_filter_all">सभी (%d)</string>
+    <string name="sc_tp_filter_submitted">जमा किया (%d)</string>
+    <string name="sc_tp_filter_pending">लंबित (%d)</string>
+    <string name="sc_tp_submitted_of">%1$d/%2$d जमा</string>
+    <string name="sc_tp_due_on">अंतिम तिथि %s</string>
+    <string name="sc_tp_submitted_on">जमा किया %s</string>
+    <string name="sc_tp_search_students">छात्र खोजें</string>
 </resources>

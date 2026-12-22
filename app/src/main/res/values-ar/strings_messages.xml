@@ -203,4 +203,33 @@
     <string name="sc_lw_choose_target">اختر الصف أو الشعبة</string>
     <string name="sc_lw_open_calendar">فتح التقويم</string>
     <string name="sc_pick_title">إضافة مرفق</string>
+    <string name="sc_tp_choose_recipients">اختر المستلمين</string>
+    <string name="sc_tp_attach_file">إرفاق ملف</string>
+    <string name="sc_tp_submission_progress">تقدم التسليم</string>
+    <string name="sc_tp_more_options">خيارات أخرى</string>
+    <string name="sc_tp_students_list">قائمة الطلاب</string>
+    <string name="sc_tp_no_student">لم يتم اختيار أي طالب</string>
+    <string name="sc_tp_tap_student">اضغط على طالب لاختياره</string>
+    <plurals name="sc_tp_students_selected">
+        <item quantity="one">تم اختيار طالب واحد</item>
+        <item quantity="other">تم اختيار %d طلاب</item>
+    </plurals>
+    <plurals name="sc_tp_students_count">
+        <item quantity="one">طالب واحد</item>
+        <item quantity="other">%d طلاب</item>
+    </plurals>
+    <string name="sc_tp_and_more">%1$s و%2$d آخرين</string>
+    <string name="sc_tp_selected">محدد</string>
+    <string name="sc_tp_selected_target">الهدف المحدد:</string>
+    <string name="sc_tp_target_students">%d طالب/طلاب</string>
+    <string name="sc_tp_confirm_send">هل أنت متأكد أنك تريد الإرسال؟</string>
+    <string name="sc_tp_success_title">تم بنجاح!</string>
+    <string name="sc_tp_sent_to">أُرسل إلى</string>
+    <string name="sc_tp_filter_all">الكل (%d)</string>
+    <string name="sc_tp_filter_submitted">تم التسليم (%d)</string>
+    <string name="sc_tp_filter_pending">قيد الانتظار (%d)</string>
+    <string name="sc_tp_submitted_of">%1$d/%2$d تم التسليم</string>
+    <string name="sc_tp_due_on">الموعد %s</string>
+    <string name="sc_tp_submitted_on">سُلّم %s</string>
+    <string name="sc_tp_search_students">ابحث عن الطلاب</string>
 </resources>

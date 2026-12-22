@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tasks detail attachment tile (design LSRW-Task): type badge, folded corner, file name and size. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/five">
+
+    <LinearLayout
+        android:id="@+id/lnrAttachTile"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sc_tp_att_h"
+        android:background="@drawable/sc_tp_att_tile"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/ten"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/ten"
+        android:paddingBottom="@dimen/ten">
+
+        <TextView
+            android:id="@+id/lblAttachType"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/twenty_six"
+            android:background="@drawable/sc_tp_type_badge"
+            android:gravity="center"
+            android:letterSpacing="0.03"
+            android:paddingStart="@dimen/eight"
+            android:paddingEnd="@dimen/eight"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/twele_sp" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/zero"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/lblAttachName"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="middle"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/sc_tp_small_sp" />
+
+        <TextView
+            android:id="@+id/lblAttachSize"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/twele_sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="@dimen/twenty_two"
+        android:layout_height="@dimen/twenty_two"
+        android:layout_gravity="top|end"
+        android:background="@drawable/sc_tp_att_fold"
+        android:importantForAccessibility="no" />
+</FrameLayout>

@@ -128,6 +128,97 @@
                         android:src="@drawable/ic_sc_paper_plane_tilt_bold" />
                 </LinearLayout>
             </RelativeLayout>
+
+            <!-- Tasks & Projects only (SpecificStudent shows it for M_ASSIGNMENT instead of rytSend):
+                 who is selected (avatar stack + text) and the Send button, disabled until someone is picked. -->
+            <LinearLayout
+                android:id="@+id/lnrTpTray"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fifty_six"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:id="@+id/fytTpTrayEmpty"
+                    android:layout_width="@dimen/sc_tp_icon_box"
+                    android:layout_height="@dimen/sc_tp_icon_box"
+                    android:background="@drawable/sc_tp_tray_empty">
+
+                    <ImageView
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_tp_user" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/lnrTpStack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:layout_marginEnd="@dimen/twele"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/lblTpTrayTitle"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/sc_tp_name_sp" />
+
+                    <TextView
+                        android:id="@+id/lblTpTraySub"
+                        style="@style/SC.Text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lnrTpSend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/fifty_six"
+                    android:background="@drawable/sc_tp_send_off"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/twenty_four"
+                    android:paddingEnd="@dimen/twenty_four">
+
+                    <TextView
+                        android:id="@+id/lblTpSend"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Send"
+                        android:textColor="@color/sc_tp_send_off_text"
+                        android:textSize="@dimen/eighteen_sp" />
+
+                    <ImageView
+                        android:id="@+id/imgTpSend"
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
+                        android:layout_marginStart="@dimen/eight"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_tp_send" />
+                </LinearLayout>
+            </LinearLayout>
         </FrameLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
