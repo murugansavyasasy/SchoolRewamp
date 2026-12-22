@@ -1,220 +1,269 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Admin message card (MessageFromStaffAdapter), Module 6 redesign: sender initials, name, role tag and New tag,
+     title, description (text / attachment messages), when it was posted, then the school strip (logo + name)
+     with View. Everything comes from GetMessagesStaffData; the logo from the signed-in staff's school list. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rlaHeader"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/rect_shadow_white"
-    android:clipChildren="false"
-    android:clipToPadding="false"
-    android:paddingStart="@dimen/five"
-    android:paddingTop="@dimen/fifteen"
-    android:paddingEnd="@dimen/five"
-    android:paddingBottom="@dimen/five">
+    android:layout_marginBottom="@dimen/twele"
+    android:background="@drawable/sc_am_card"
+    android:orientation="vertical"
+    android:padding="@dimen/one">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/twele"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/twele">
 
-        <ImageView
-            android:id="@+id/imgReadStatus"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
-            android:layout_alignParentEnd="true"
-            android:elevation="@dimen/ten"
-            android:layout_marginEnd="@dimen/five"
-            android:src="@drawable/new_icon1"
-            android:visibility="gone">
+        <TextView
+            android:id="@+id/lblLogo"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:background="@drawable/sc_am_avatar"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:letterSpacing="0.03"
+            android:maxLines="1"
+            android:textAlignment="center"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fifteen_sp" />
 
-        </ImageView>
-
-
-        <RelativeLayout
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:padding="@dimen/ten">
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/two">
 
-            <RelativeLayout
-                android:id="@+id/ryrEmergencyvoice"
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/imgEmergency"
-                    android:layout_width="@dimen/twenty"
-                    android:layout_height="@dimen/twenty"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="@dimen/five"
-                    android:src="@drawable/emergencyvoice_indicator">
-
-                </ImageView>
+                android:layout_height="wrap_content">
 
                 <TextView
-                    android:id="@+id/lblEmergency"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
+                    android:id="@+id/lblName"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_toEndOf="@+id/imgEmergency"
-                    android:text="@string/emergency_message"
-                    android:textColor="@color/red"
-                    android:textSize="@dimen/sixteen_sp"></TextView>
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/lnrDetails"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/ryrEmergencyvoice"
-                android:layout_marginTop="@dimen/ten">
+                    android:ellipsize="end"
+                    android:lineHeight="@dimen/twenty_sp"
+                    android:maxLines="1"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/fifteen_sp"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/lblRole"
+                    app:layout_constraintHorizontal_bias="0"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/lblLogo"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="@dimen/fifty"
-                    android:layout_height="@dimen/fifty"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/bg_light_blue_circle"
-                    android:backgroundTint="@color/PrimaryColor"
+                    android:id="@+id/lblRole"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/twenty_two"
+                    android:layout_marginStart="@dimen/eight"
+                    android:background="@drawable/sc_am_role_tag"
+                    android:ellipsize="end"
                     android:gravity="center"
-                    android:text="SA"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/sixteen_sp" />
+                    android:maxLines="1"
+                    android:paddingTop="@dimen/two"
+                    android:paddingBottom="@dimen/two"
+                    app:layout_constrainedWidth="true"
+                    android:paddingStart="@dimen/eight"
+                    android:paddingEnd="@dimen/eight"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/twele_sp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/lnrTags"
+                    app:layout_constraintStart_toEndOf="@id/lblName"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:id="@+id/lnrTags"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:layout_toEndOf="@+id/lblLogo"
-                    android:orientation="vertical">
+                    android:layout_marginStart="@dimen/eight"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
+                    <!-- Emergency voice -->
                     <TextView
-                        android:id="@+id/lblName"
-                        style="@style/CustomTextStylePoppinsBold"
+                        android:id="@+id/ryrEmergencyvoice"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Dr. Senthana Abert"
-                        android:textSize="@dimen/fourteen_sp" />
+                        android:minHeight="@dimen/twenty_two"
+                        android:background="@drawable/sc_am_emergency_tag"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="@dimen/two"
+                        android:paddingBottom="@dimen/two"
+                        android:paddingStart="@dimen/nine"
+                        android:paddingEnd="@dimen/nine"
+                        android:text="@string/emergency_voice"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/twele_sp"
+                        android:visibility="gone" />
 
-                    <TextView
-                        android:id="@+id/lblRole"
-                        style="@style/CustomTextStylePoppinsBold"
+                    <!-- Unread -->
+                    <LinearLayout
+                        android:id="@+id/imgReadStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/five"
-                        android:background="@drawable/light_blue_radius_bg"
-                        android:paddingHorizontal="@dimen/thirteen"
-                        android:paddingVertical="@dimen/four"
-                        android:text=" Vice Principal "
-                        android:textColor="@color/PrimaryColor"
-                        android:textSize="@dimen/twele_sp" />
+                        android:minHeight="@dimen/twenty_two"
+                        android:layout_marginStart="@dimen/six"
+                        android:background="@drawable/sc_am_new_tag"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/nine"
+                        android:paddingEnd="@dimen/nine"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="@dimen/six"
+                            android:layout_height="@dimen/six"
+                            android:background="@drawable/sc_am_white_dot" />
+
+                        <TextView
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/five"
+                            android:lineHeight="@dimen/sixteen_sp"
+                            android:text="@string/sc_am_new"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/twele_sp" />
+                    </LinearLayout>
                 </LinearLayout>
-            </RelativeLayout>
-            <!-- Logo -->
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-            <!-- Details Section -->
-            <LinearLayout
-                android:id="@+id/rlaDetails"
+            <TextView
+                android:id="@+id/lblTitle"
+                style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lnrDetails"
-                android:layout_marginStart="@dimen/six"
-                android:layout_marginTop="@dimen/five"
-                android:orientation="vertical">
+                android:layout_marginTop="@dimen/six"
+                android:lineHeight="@dimen/twenty_two_sp"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/seventeen_sp" />
 
+            <TextView
+                android:id="@+id/lblDescription"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:lineHeight="@dimen/twenty_sp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                android:visibility="gone" />
 
-                <!-- Title -->
-                <TextView
-                    android:id="@+id/lblTitle"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/four"
-                    android:text="Meeting Reminder" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eight"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <!-- Description -->
-                <TextView
-                    android:id="@+id/lblDescription"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/two"
-                    android:autoLink="web"
-                    android:linksClickable="true"
-                    android:text="Please attend the meeting scheduled at 5 PM."
-                    android:textColor="@color/gnt_gray"
-
-                    />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/one"
-                    android:layout_marginTop="@dimen/five"
-                    android:background="@color/light_white_2">
-
-                </View>
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/five">
-
-                    <TextView
-                        android:id="@+id/lblTimeDate"
-                        style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginTop="@dimen/five"
-                        android:textAlignment="viewStart"
-                        android:layout_toStartOf="@+id/lblView"
-                        android:drawableStart="@drawable/clock_icon_small"
-                        android:drawablePadding="@dimen/five"
-                        android:text="Today 04:45 PM  "
-                        android:textColor="@color/gnt_gray"
-                        android:textSize="@dimen/twele_sp"></TextView>
-
-                    <TextView
-                        android:id="@+id/lblView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="end"
-                        android:layout_marginTop="@dimen/ten"
-                        android:layout_marginEnd="@dimen/ten"
-                        android:background="@drawable/rect_fill_primary_colour"
-                        android:drawableStart="@drawable/eye_fill_icon"
-                        android:drawablePadding="@dimen/three"
-                        android:gravity="center"
-                        android:paddingHorizontal="@dimen/thirteen"
-                        android:paddingVertical="@dimen/four"
-                        android:text="@string/view"
-                        android:textColor="@color/white"></TextView>
-
-                </RelativeLayout>
+                <ImageView
+                    android:layout_width="@dimen/fifteen"
+                    android:layout_height="@dimen/fifteen"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sc_clock"
+                    app:tint="@color/sc_ink_secondary" />
 
                 <TextView
-                    android:id="@+id/lblSchoolName"
-                    style="@style/CustomTextStylePoppinsMedium"
+                    android:id="@+id/lblTimeDate"
+                    style="@style/SC.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_toStartOf="@+id/lblTimeDate"
-                    android:text=""
-                    android:textColor="@color/gnt_gray"
-                    android:textSize="@dimen/twele_sp">
-
-                </TextView>
-
+                    android:layout_marginStart="@dimen/six"
+                    android:fontFeatureSettings="tnum"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
             </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 
-        </RelativeLayout>
-    </RelativeLayout>
-</RelativeLayout>
+    <!-- School strip -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twele"
+        android:background="@drawable/sc_am_school_strip"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/twele"
+        android:paddingTop="@dimen/eleven"
+        android:paddingEnd="@dimen/nine"
+        android:paddingBottom="@dimen/nine">
+
+        <FrameLayout
+            android:layout_width="@dimen/twenty_eight"
+            android:layout_height="@dimen/twenty_eight"
+            android:background="@drawable/sc_am_logo_tile"
+            android:importantForAccessibility="noHideDescendants">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgSchoolLogo"
+                android:layout_width="@dimen/twenty_two"
+                android:layout_height="@dimen/twenty_two"
+                android:layout_gravity="center"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:shapeAppearanceOverlay="@style/SC.Shape.R6" />
+
+            <ImageView
+                android:id="@+id/imgSchoolIcon"
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sc_nb_buildings_duo" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/lblSchoolName"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ten"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:letterSpacing="0.016"
+            android:lineHeight="@dimen/sixteen_sp"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/twele_point_five_sp" />
+
+        <TextView
+            android:id="@+id/lblView"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/fourty_four"
+            android:layout_marginStart="@dimen/ten"
+            android:background="@drawable/sc_pill_soft"
+            android:drawablePadding="@dimen/seven"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/thirteen"
+            android:paddingEnd="@dimen/sixteen"
+            android:text="@string/View"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fourteen_sp"
+            app:drawableStartCompat="@drawable/ic_sc_am_eye_bold" />
+    </LinearLayout>
+</LinearLayout>

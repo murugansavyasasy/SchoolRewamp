@@ -95,6 +95,7 @@ import java.io.File
 import kotlin.collections.filter
 import kotlin.collections.isNotEmpty
 import kotlin.collections.orEmpty
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 
 class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickListener,
@@ -156,6 +157,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
     override fun setupViews() {
         super.setupViews()
+        keepContentAboveKeyboard() // keyboard: content stays above it (edge-to-edge)
         isToolBarPrimarySchool(
             mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
         )

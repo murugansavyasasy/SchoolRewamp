@@ -74,7 +74,7 @@
             android:layout_toStartOf="@id/lblSelectPill"
             android:layout_toEndOf="@id/cardImage"
             android:ellipsize="end"
-            android:maxLines="1"
+            android:maxLines="2"
             android:text="" />
 
         <RelativeLayout
@@ -83,7 +83,8 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/lblStaffName"
             android:layout_alignStart="@id/lblStaffName"
-            android:layout_marginTop="@dimen/three">
+            android:layout_marginTop="@dimen/three"
+            android:layout_toStartOf="@id/lblSelectPill">
 
             <TextView
                 android:id="@+id/lblRole"

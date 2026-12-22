@@ -57,6 +57,7 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 class ReportTheBug : BaseActivity<ReportBugBinding>(), View.OnClickListener, OnImageClickListener {
 
@@ -82,6 +83,7 @@ class ReportTheBug : BaseActivity<ReportBugBinding>(), View.OnClickListener, OnI
 
     override fun setupViews() {
         super.setupViews()
+        keepContentAboveKeyboard() // keyboard: content stays above it (edge-to-edge)
         binding.btnReportBug.setOnClickListener(this)
         binding.btnOpenNextPage.setOnClickListener(this)
 

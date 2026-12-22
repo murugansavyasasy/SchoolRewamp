@@ -142,4 +142,14 @@
     <string name="sc_nb_close_search">إغلاق البحث</string>
     <string name="sc_nb_more_options">خيارات أخرى</string>
     <string name="sc_nb_all_schools">كل المدارس</string>
+    <string name="sc_am_search_hint">ابحث في الرسائل</string>
+    <string name="sc_am_no_match">لا توجد رسائل تطابق “%1$s”</string>
+    <string name="sc_am_new">جديد</string>
+    <string name="sc_am_posted_on">تاريخ النشر</string>
+    <string name="sc_am_posted_by">نشرها</string>
+    <string name="sc_am_play">تشغيل الرسالة الصوتية</string>
+    <string name="sc_am_pause">إيقاف الرسالة الصوتية مؤقتًا</string>
+    <string name="sc_am_view_from">عرض %1$s من %2$s</string>
+    <string name="sc_show_password">إظهار كلمة المرور</string>
+    <string name="sc_hide_password">إخفاء كلمة المرور</string>
 </resources>

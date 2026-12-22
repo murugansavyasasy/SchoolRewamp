@@ -118,4 +118,14 @@
     <string name="sc_nb_close_search">खोज बंद करें</string>
     <string name="sc_nb_more_options">और विकल्प</string>
     <string name="sc_nb_all_schools">सभी विद्यालय</string>
+    <string name="sc_am_search_hint">संदेश खोजें</string>
+    <string name="sc_am_no_match">“%1$s” से मेल खाता कोई संदेश नहीं</string>
+    <string name="sc_am_new">नया</string>
+    <string name="sc_am_posted_on">पोस्ट करने की तारीख</string>
+    <string name="sc_am_posted_by">पोस्ट करने वाले</string>
+    <string name="sc_am_play">वॉइस संदेश चलाएँ</string>
+    <string name="sc_am_pause">वॉइस संदेश रोकें</string>
+    <string name="sc_am_view_from">%2$s का %1$s देखें</string>
+    <string name="sc_show_password">पासवर्ड दिखाएँ</string>
+    <string name="sc_hide_password">पासवर्ड छिपाएँ</string>
 </resources>

@@ -18,6 +18,7 @@ import com.vs.schoolmessenger.Repository.Auth
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.PasswordGenerationNewBinding
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 class PasswordGeneration : BaseActivity<PasswordGenerationNewBinding>(), View.OnClickListener {
 
@@ -33,6 +34,7 @@ class PasswordGeneration : BaseActivity<PasswordGenerationNewBinding>(), View.On
 
     override fun setupViews() {
         super.setupViews()
+        keepContentAboveKeyboard() // keyboard: content stays above it (edge-to-edge)
         isToolBarPrimaryTheme1(
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
@@ -255,10 +257,12 @@ class PasswordGeneration : BaseActivity<PasswordGenerationNewBinding>(), View.On
             binding.txtConfirmPassword.inputType =
                 InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             binding.imgHide1.setImageResource(R.drawable.password_hide)
+            binding.imgHide1.contentDescription = getString(R.string.sc_show_password)
         } else {
             binding.txtConfirmPassword.inputType =
                 InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
             binding.imgHide1.setImageResource(R.drawable.password_view)
+            binding.imgHide1.contentDescription = getString(R.string.sc_hide_password)
         }
         binding.txtConfirmPassword.setSelection(binding.txtConfirmPassword.text?.length ?: 0)
         isCreatePasswordVisible = !isCreatePasswordVisible
@@ -270,10 +274,12 @@ class PasswordGeneration : BaseActivity<PasswordGenerationNewBinding>(), View.On
             binding.txtCreatePassword.inputType =
                 InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             binding.imgHide.setImageResource(R.drawable.password_hide)
+            binding.imgHide.contentDescription = getString(R.string.sc_show_password)
         } else {
             binding.txtCreatePassword.inputType =
                 InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
             binding.imgHide.setImageResource(R.drawable.password_view)
+            binding.imgHide.contentDescription = getString(R.string.sc_hide_password)
         }
         binding.txtCreatePassword.setSelection(binding.txtCreatePassword.text?.length ?: 0)
         isPasswordVisible = !isPasswordVisible

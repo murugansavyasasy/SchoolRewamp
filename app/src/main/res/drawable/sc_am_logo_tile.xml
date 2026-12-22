@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- School logo tile in the card strip. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/eight" />
+    <solid android:color="@color/white" />
+    <stroke
+        android:width="@dimen/one"
+        android:color="@color/sc_art_footer_stroke" />
+</shape>

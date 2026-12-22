@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- "Top countries" tile (CountryListAdapter, positions 0-2; 3 per row): flag top-left, name bottom-left,
-     tick badge top-right when selected. Same ids as country_list_item so one ViewHolder binds both. -->
+     tick badge top-right when selected. Same ids as country_list_item so one ViewHolder binds both.
+     At least 96dp tall; grows when a long country name (backend) wraps to a second line or the font is large. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -13,11 +14,12 @@
         android:layout_height="wrap_content"
         android:visibility="gone" />
 
-    <RelativeLayout
+    <FrameLayout
         android:id="@+id/rytCountry"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/ninety_six"
+        android:layout_height="wrap_content"
         android:background="@drawable/sc_country_tile"
+        android:minHeight="@dimen/ninety_six"
         android:paddingStart="@dimen/twele"
         android:paddingTop="@dimen/fourteen"
         android:paddingEnd="@dimen/twele"
@@ -27,27 +29,31 @@
             android:id="@+id/imgCountryLogo"
             android:layout_width="@dimen/thirty_two"
             android:layout_height="@dimen/thirty_two"
+            android:layout_gravity="top|start"
             android:src="@drawable/school_sample"
             app:civ_border_color="#14091C3E"
             app:civ_border_width="@dimen/one" />
 
+        <!-- below the flag (32dp + 8dp gap), sits at the bottom of the tile -->
         <TextView
             android:id="@+id/lblCountryName"
             style="@style/SC.Text.Semibold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
+            android:layout_gravity="bottom|start"
+            android:layout_marginTop="@dimen/fourty"
             android:ellipsize="end"
-            android:maxLines="1"
+            android:maxLines="2"
             android:text=""
+            android:textAlignment="viewStart"
             android:textSize="@dimen/sixteen_sp" />
 
         <LinearLayout
             android:id="@+id/lnrRadio"
             android:layout_width="@dimen/twenty"
             android:layout_height="@dimen/twenty"
-            android:layout_alignParentEnd="true"
+            android:layout_gravity="top|end"
             android:background="@drawable/sc_check_badge"
             android:visibility="gone" />
-    </RelativeLayout>
+    </FrameLayout>
 </FrameLayout>

@@ -112,4 +112,14 @@
     <string name="sc_nb_close_search">ปิดการค้นหา</string>
     <string name="sc_nb_more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="sc_nb_all_schools">ทุกโรงเรียน</string>
+    <string name="sc_am_search_hint">ค้นหาข้อความ</string>
+    <string name="sc_am_no_match">ไม่มีข้อความที่ตรงกับ “%1$s”</string>
+    <string name="sc_am_new">ใหม่</string>
+    <string name="sc_am_posted_on">โพสต์เมื่อ</string>
+    <string name="sc_am_posted_by">โพสต์โดย</string>
+    <string name="sc_am_play">เล่นข้อความเสียง</string>
+    <string name="sc_am_pause">หยุดข้อความเสียงชั่วคราว</string>
+    <string name="sc_am_view_from">ดู %1$s จาก %2$s</string>
+    <string name="sc_show_password">แสดงรหัสผ่าน</string>
+    <string name="sc_hide_password">ซ่อนรหัสผ่าน</string>
 </resources>

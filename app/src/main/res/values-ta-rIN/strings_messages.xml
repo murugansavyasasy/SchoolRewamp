@@ -118,4 +118,14 @@
     <string name="sc_nb_close_search">தேடலை மூடு</string>
     <string name="sc_nb_more_options">மேலும் விருப்பங்கள்</string>
     <string name="sc_nb_all_schools">அனைத்துப் பள்ளிகள்</string>
+    <string name="sc_am_search_hint">செய்திகளைத் தேடு</string>
+    <string name="sc_am_no_match">“%1$s” உடன் பொருந்தும் செய்திகள் இல்லை</string>
+    <string name="sc_am_new">புதியது</string>
+    <string name="sc_am_posted_on">பதிவிட்ட நாள்</string>
+    <string name="sc_am_posted_by">பதிவிட்டவர்</string>
+    <string name="sc_am_play">குரல் செய்தியை இயக்கு</string>
+    <string name="sc_am_pause">குரல் செய்தியை இடைநிறுத்து</string>
+    <string name="sc_am_view_from">%2$s அனுப்பிய %1$s ஐப் பார்</string>
+    <string name="sc_show_password">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="sc_hide_password">கடவுச்சொல்லை மறை</string>
 </resources>

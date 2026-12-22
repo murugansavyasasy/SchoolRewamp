@@ -98,7 +98,8 @@
                         <FrameLayout
                             android:id="@+id/lnrSendAsVoice"
                             android:layout_width="@dimen/zero"
-                            android:layout_height="@dimen/ninety_six"
+                            android:layout_height="match_parent"
+                            android:minHeight="@dimen/ninety_six"
                             android:layout_weight="1"
                             android:background="@drawable/sc_msg_option_tile"
                             android:foreground="?attr/selectableItemBackground"
@@ -123,6 +124,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="bottom"
+                                android:layout_marginTop="@dimen/thirty_eight"
                                 android:orientation="vertical">
 
                                 <TextView
@@ -149,7 +151,8 @@
                         <RelativeLayout
                             android:id="@+id/rlaTextMessage"
                             android:layout_width="@dimen/zero"
-                            android:layout_height="@dimen/ninety_six"
+                            android:layout_height="match_parent"
+                            android:minHeight="@dimen/ninety_six"
                             android:layout_marginStart="@dimen/ten"
                             android:layout_weight="1"
                             android:background="@drawable/sc_msg_option_tile"
@@ -177,7 +180,7 @@
                                 style="@style/SC.Text.Bold"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_above="@id/lblTextMessageSub"
+                                android:layout_below="@id/imgTextMessage"
                                 android:maxLines="1"
                                 android:text="@string/text_message"
                                 android:textAlignment="viewStart"
@@ -188,7 +191,7 @@
                                 style="@style/SC.Text"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
+                                android:layout_below="@id/lblTextMessage"
                                 android:maxLines="1"
                                 android:text="@string/sc_msg_text_sub"
                                 android:textAlignment="viewStart"
@@ -956,7 +959,8 @@
                         android:id="@+id/edtTitleTextMessage"
                         style="@style/SC.Text.Semibold"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/fourty_four"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/fourty_four"
                         android:layout_marginTop="@dimen/two"
                         android:background="@drawable/sc_msg_underline_field"
                         android:hint="@string/sc_msg_enter_title"

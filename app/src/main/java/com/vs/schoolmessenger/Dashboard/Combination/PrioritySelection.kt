@@ -72,6 +72,18 @@ class PrioritySelection : BaseActivity<RoleSelecionBinding>(), View.OnClickListe
         binding.lblTeacher.setOnClickListener(this)
         binding.btnGo.setOnClickListener(this)
         binding.lytLogout.setOnClickListener(this)
+        // The Proceed button floats over the end of the dock label: keep the label's text clear of the button's
+        // real width (it grows with the language and font size) instead of a fixed gap
+        binding.btnGo.addOnLayoutChangeListener { button, _, _, _, _, _, _, _, _ ->
+            val gap = resources.getDimensionPixelSize(R.dimen.twenty_two)
+            val end = button.width + gap
+            if (button.visibility == View.VISIBLE && binding.proceedlabel.paddingEnd != end) {
+                binding.proceedlabel.setPaddingRelative(
+                    binding.proceedlabel.paddingStart, binding.proceedlabel.paddingTop,
+                    end, binding.proceedlabel.paddingBottom
+                )
+            }
+        }
 
         authViewModel = ViewModelProvider(this).get(Auth::class.java)
         authViewModel!!.init()

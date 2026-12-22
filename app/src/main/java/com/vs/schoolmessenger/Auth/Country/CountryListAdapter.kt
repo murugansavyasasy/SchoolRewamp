@@ -36,7 +36,7 @@ class CountryListAdapter(
         private val nameText: TextView = itemView.findViewById(R.id.lblCountryName)
         private val lblAllCountry: TextView = itemView.findViewById(R.id.lblAllCountry)
         private val imgCountryLogo: CircleImageView = itemView.findViewById(R.id.imgCountryLogo)
-        private val rytCountry: RelativeLayout = itemView.findViewById(R.id.rytCountry)
+        private val rytCountry: View = itemView.findViewById(R.id.rytCountry)
         private val lnrRadio: LinearLayout = itemView.findViewById(R.id.lnrRadio)
 
         init {

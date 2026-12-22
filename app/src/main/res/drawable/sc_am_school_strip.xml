@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Admin message card: school strip (soft grey with a top hairline, rounded to sit inside the card stroke). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners
+                android:bottomLeftRadius="@dimen/nineteen"
+                android:bottomRightRadius="@dimen/nineteen" />
+            <solid android:color="@color/sc_art_footer_stroke" />
+        </shape>
+    </item>
+    <item android:top="@dimen/one">
+        <shape>
+            <corners
+                android:bottomLeftRadius="@dimen/nineteen"
+                android:bottomRightRadius="@dimen/nineteen" />
+            <solid android:color="@color/sc_art_footer_bg" />
+        </shape>
+    </item>
+</layer-list>

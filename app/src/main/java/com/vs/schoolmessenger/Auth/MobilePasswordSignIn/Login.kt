@@ -24,6 +24,7 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.fingerPrintAunthenticateListener
 import com.vs.schoolmessenger.databinding.LoginNewBinding
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 class Login : BaseActivity<LoginNewBinding>(), View.OnClickListener,
     fingerPrintAunthenticateListener {
@@ -42,6 +43,7 @@ class Login : BaseActivity<LoginNewBinding>(), View.OnClickListener,
 
     override fun setupViews() {
         super.setupViews()
+        keepContentAboveKeyboard() // keyboard: content stays above it (edge-to-edge)
         binding.imgBrandLogo.showWholeLogoForWhiteLabel()
         binding.imgHide.setOnClickListener(this)
         binding.btnLoginContinue.setOnClickListener(this)
@@ -247,10 +249,12 @@ class Login : BaseActivity<LoginNewBinding>(), View.OnClickListener,
             binding.txtPassword.inputType =
                 InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             binding.imgHide.setImageResource(R.drawable.password_hide)
+            binding.imgHide.contentDescription = getString(R.string.sc_show_password)
         } else {
             binding.txtPassword.inputType =
                 InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
             binding.imgHide.setImageResource(R.drawable.password_view)
+            binding.imgHide.contentDescription = getString(R.string.sc_hide_password)
         }
         binding.txtPassword.setSelection(binding.txtPassword.text?.length ?: 0)
         isPasswordVisible = !isPasswordVisible

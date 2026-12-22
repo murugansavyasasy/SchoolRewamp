@@ -1,11 +1,12 @@
 package com.vs.schoolmessenger.School.MessageFromManagement
 
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.media.AudioManager
+import android.os.Build
 import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
@@ -17,16 +18,18 @@ import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.RelativeLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
@@ -42,8 +45,10 @@ import com.vs.schoolmessenger.School.MessageFromManagement.Model.GetMessagesStaf
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.MessageFromManagementBinding
 import me.relex.circleindicator.CircleIndicator2
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 
 class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
@@ -67,6 +72,10 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
     private var currentSeekBar: SeekBar? = null
     private var currentLblCurrent: TextView? = null
 
+    // Detail sheet voice waveform (moves while the voice message plays)
+    private var currentWave: ViewGroup? = null
+    private var waveAnimators: List<ValueAnimator> = emptyList()
+
     var TYPE: String? = ""
     var selectedSchoolId = Constant.All_Schools
     var isMultipleSchool = false
@@ -88,11 +97,13 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
 
     override fun setupViews() {
         super.setupViews()
+        keepContentAboveKeyboard() // keyboard: content stays above it (edge-to-edge)
 
         isToolBarPrimarySchool(
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.lblArchiveMsg.setOnClickListener(this)
@@ -127,7 +138,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
             isAccessToken = isStaffDetails!!.access_token
             isMultipleSchool = false
             isGetMessageFromStaff()
-            binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+            binding.toolbarLayout.lblSchoolName.visibility = View.GONE // Module 6: school shows on each card, not in the header
             binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
         } else {
             if (userDetails?.staff_details?.size!! > 1) {
@@ -141,7 +152,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
                 binding.rytSpinner.visibility = View.GONE
                 isMultipleSchool = false
                 isGetMessageFromStaff()
-                binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+                binding.toolbarLayout.lblSchoolName.visibility = View.GONE // Module 6: school shows on each card, not in the header
                 binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
             }
         }
@@ -151,6 +162,10 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
         } else {
             binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
         }
+        // Empty-state card shows the module name, as in the header (menu name from the dashboard API)
+        binding.lblEmptyCardTitle.text = binding.toolbarLayout.lblParentToolBar.text
+        // Close (x) in the search field works like the toolbar search toggle
+        binding.imgCloseSearch.setOnClickListener { binding.toolbarLayout.imgSearchToolBar.performClick() }
 
         isMenuCount = Constant.isSchoolMenuCount
 
@@ -372,8 +387,9 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
             } else {
                 binding.rytSearch1.visibility = View.VISIBLE
                 binding.txtSearch1.text.clear()
+                binding.txtSearch1.requestFocus()
                 val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearch1.windowToken, 0)
+                imm.showSoftInput(binding.txtSearch1, InputMethodManager.SHOW_IMPLICIT)
 
             }
         }
@@ -448,7 +464,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
 
 
         val schoolNames = mutableListOf<String>()
-        schoolNames.add("All Schools")
+        schoolNames.add(getString(R.string.sc_nb_all_schools))
         schoolNames.addAll(staffList.map { it.school_name })
 
         val adapter1 = SpinnerLoadingAdapter(this, schoolNames)
@@ -520,7 +536,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
                                         "Selected school id: ${selectedStaff.school_id}"
                             )
 
-                            binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+                            binding.toolbarLayout.lblSchoolName.visibility = View.GONE // Module 6: school shows on each card, not in the header
                             binding.toolbarLayout.lblSchoolName.text =
                                 selectedStaff.school_name
 
@@ -562,9 +578,17 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
         }
 
         // 🔹 Update UI
+        val query = text.trim()
+        binding.lnrNoMatch.visibility = View.GONE
         if (filteredList.isNotEmpty()) {
             ShowData()
             adapter.updateData(filteredList)
+        } else if (query.isNotEmpty()) {
+            // Search with no match
+            binding.rcMessageStaff.visibility = View.GONE
+            binding.lytList.visibility = View.GONE
+            binding.lnrNoMatch.visibility = View.VISIBLE
+            binding.lblNoMatchTitle.text = getString(R.string.sc_am_no_match, query)
         } else {
             binding.rlaMessageFFromStaff.visibility = View.VISIBLE
             binding.rcMessageStaff.visibility = View.GONE
@@ -636,11 +660,20 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
 
         val dialogView =
             LayoutInflater.from(activity).inflate(R.layout.msg_from_staff_preview, null)
-        val builder = AlertDialog.Builder(activity).setView(dialogView)
-        val alertDialog = builder.create()
-        alertDialog.setCancelable(false)
-        alertDialog.setCanceledOnTouchOutside(false)
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        // Module 6 design: the message opens in a bottom sheet (scrim tap, swipe or x closes it)
+        val alertDialog = BottomSheetDialog(activity)
+        alertDialog.setContentView(dialogView)
+        alertDialog.setOnShowListener {
+            alertDialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+                ?.setBackgroundColor(Color.TRANSPARENT)
+        }
+        alertDialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        alertDialog.behavior.skipCollapsed = true
+        alertDialog.setOnDismissListener {
+            releaseMediaPlayer()
+            currentWave = null
+            isDialogShowing = false
+        }
 
         if (!activity.isFinishing && !activity.isDestroyed) {
             alertDialog.show()
@@ -648,13 +681,13 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
 
         val recyclerView = dialogView.findViewById<RecyclerView>(R.id.rcAttachement)
         val indicator = dialogView.findViewById<CircleIndicator2>(R.id.indicator)
-        dialogView.findViewById<TextView>(R.id.lblSentTime)
         val lblSendBy = dialogView.findViewById<TextView>(R.id.lblSendBy)
         val tvTitle = dialogView.findViewById<TextView>(R.id.tvTitle)
         val tvDescription = dialogView.findViewById<TextView>(R.id.tvDescription)
         val imgBack = dialogView.findViewById<ImageView>(R.id.imgBack)
-        val rlaAudioDetails = dialogView.findViewById<RelativeLayout>(R.id.rlaAudioDetails)
-        val rytDescription = dialogView.findViewById<RelativeLayout>(R.id.rytDescription)
+        val rlaAudioDetails = dialogView.findViewById<View>(R.id.rlaAudioDetails)
+        val rytDescription = dialogView.findViewById<View>(R.id.rytDescription)
+        currentWave = dialogView.findViewById(R.id.lnrVoiceWave)
         val lblEmergency = dialogView.findViewById<TextView>(R.id.lblEmergency)
         val imgEmergency = dialogView.findViewById<ImageView>(R.id.imgEmergency)
         val tvPostOn = dialogView.findViewById<TextView>(R.id.tvPostOn)
@@ -668,7 +701,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
         val recentSeekbarlayout: LinearLayout = dialogView.findViewById(R.id.recentSeekbarlayout)
 
         tvTitle.text = data.title
-        lblSendBy.text = "${getString(R.string.posted_by)} ${data.sent_by}"
+        lblSendBy.text = data.sent_by
         tvPostOn.text = "${Constant.isFormatDate(data.date.toString())} ${data.time}"
 
 
@@ -746,10 +779,44 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
             }
         }
 
+        // A text / attachment message without a description shows no Message panel
+        if (data.description.isNullOrBlank()) rytDescription.visibility = View.GONE
+
         imgBack.setOnClickListener {
-            releaseMediaPlayer()
-            isDialogShowing = false
             alertDialog.dismiss()
+        }
+    }
+
+    /** Play / pause icon of the detail sheet player, its spoken label and the waveform movement. */
+    private fun showPlaying(imgPlayPause: ImageView?, playing: Boolean) {
+        imgPlayPause?.setImageResource(if (playing) R.drawable.ic_sc_pause_fill else R.drawable.ic_sc_play_fill)
+        imgPlayPause?.contentDescription =
+            getString(if (playing) R.string.sc_am_pause else R.string.sc_am_play)
+        waveAnimators.forEach { it.cancel() }
+        waveAnimators = emptyList()
+        val wave = currentWave ?: return
+        val bars = (0 until wave.childCount).map { wave.getChildAt(it) }.filter { it !is android.widget.Space }
+        bars.forEach { it.scaleY = 1f }
+        val motionOn = Build.VERSION.SDK_INT < Build.VERSION_CODES.O || ValueAnimator.areAnimatorsEnabled()
+        if (!playing || !motionOn) return
+        // Bars shrink to 45% and back every 900 ms, offset like the design (every 2nd/3rd/5th/7th bar)
+        waveAnimators = bars.mapIndexed { i, bar ->
+            val n = i + 1
+            val offset = when {
+                n % 7 == 0 -> 770L
+                n % 5 == 0 -> 550L
+                n % 3 == 0 -> 330L
+                n % 2 == 0 -> 220L
+                else -> 0L
+            }
+            ObjectAnimator.ofFloat(bar, View.SCALE_Y, 1f, 0.45f).apply {
+                duration = 450
+                repeatCount = ValueAnimator.INFINITE
+                repeatMode = ValueAnimator.REVERSE
+                interpolator = AccelerateDecelerateInterpolator()
+                start()
+                currentPlayTime = offset
+            }
         }
     }
 
@@ -834,13 +901,14 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
 
         seekBarLayout.visibility = View.VISIBLE
         lblCurrent.text = "00:00"
-        lblTotal.text = milliSecondsToTimer(data.duration!! * 1000L)
+        lblTotal.text = milliSecondsToTimer((data.duration ?: 0) * 1000L)
+        showPlaying(imgPlayPause, false)
 
         imgPlayPause.setOnClickListener {
             if (mediaPlayer?.isPlaying == true) {
                 // 🔹 Pause
                 mediaPlayer?.pause()
-                imgPlayPause.setImageResource(R.drawable.play_icon_2)
+                showPlaying(imgPlayPause, false)
             } else {
                 if (mediaPlayer == null) {
                     mediaPlayer = MediaPlayer().apply {
@@ -851,7 +919,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
                             lblTotal.text = milliSecondsToTimer(mp.duration.toLong())
 
                             mp.start()
-                            imgPlayPause.setImageResource(R.drawable.pause_icon_2)
+                            showPlaying(imgPlayPause, true)
 
                             seekBar.progress = 0
                             lblCurrent.text = "00:00"
@@ -860,10 +928,10 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
                         }
 
                         setOnCompletionListener {
-                            imgPlayPause.setImageResource(R.drawable.play_icon_2)
+                            showPlaying(imgPlayPause, false)
                             seekBar.progress = 0
                             lblCurrent.text = "00:00"
-                            handler?.removeCallbacks(updateRunnable!!)
+                            updateRunnable?.let { handler?.removeCallbacks(it) }
                         }
 
                         setOnErrorListener { _, what, extra ->
@@ -884,7 +952,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
                 } else {
                     // Already prepared → resume
                     mediaPlayer?.start()
-                    imgPlayPause.setImageResource(R.drawable.pause_icon_2)
+                    showPlaying(imgPlayPause, true)
                     updateSeekBar(mediaPlayer!!, seekBar, lblCurrent, lblTotal)
                 }
             }
@@ -911,7 +979,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
         lblCurrent: TextView,
         lblTotal: TextView
     ) {
-        handler?.removeCallbacks(updateRunnable ?: return)
+        updateRunnable?.let { handler?.removeCallbacks(it) }
 
         handler = Handler(Looper.getMainLooper())
         updateRunnable = object : Runnable {
@@ -940,7 +1008,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
     }
 
     private fun releaseMediaPlayer() {
-        handler?.removeCallbacks(updateRunnable ?: return)
+        updateRunnable?.let { handler?.removeCallbacks(it) }
         updateRunnable = null
         handler = null
 
@@ -948,7 +1016,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
         mediaPlayer = null
 
         // RESET UI STATE
-        currentPlayPause?.setImageResource(R.drawable.play_icon_2)
+        showPlaying(currentPlayPause, false)
         currentSeekBar?.progress = 0
         currentLblCurrent?.text = "00:00"
     }

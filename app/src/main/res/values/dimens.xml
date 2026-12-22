@@ -264,4 +264,9 @@
     <dimen name="one_eighty_six">186dp</dimen>
     <dimen name="two_twenty_two">222dp</dimen>
     <dimen name="three_thirty_six">336dp</dimen>
+    <!-- Module 6 admin messages -->
+    <dimen name="seventy_nine">79dp</dimen>
+    <dimen name="one_sixteen">116dp</dimen>
+    <dimen name="two_seventy">270dp</dimen>
+    <dimen name="two_ninety_six">296dp</dimen>
 </resources>

@@ -101,7 +101,10 @@
 
     <!-- Buttons (TextView-based so existing view types stay) -->
     <style name="SC.Button" parent="">
-        <item name="android:layout_height">@dimen/fifty_six</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/fifty_six</item>
+        <item name="android:paddingTop">@dimen/eight</item>
+        <item name="android:paddingBottom">@dimen/eight</item>
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">@font/anek_latin_bold</item>
         <item name="fontFamily">@font/anek_latin_bold</item>

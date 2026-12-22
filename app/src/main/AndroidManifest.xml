@@ -172,7 +172,7 @@
             android:name=".CommonScreens.SelectRecipient.RecipientActivity"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize"
+            android:windowSoftInputMode="adjustResize"
             tools:ignore="DuplicateActivity" />
         <activity
             android:name=".Parent.QuizExam.AttendQuiz"
@@ -251,12 +251,12 @@
             android:name=".Auth.MobilePasswordSignIn.MobileNumber"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Auth.MobilePasswordSignIn.PassWord"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".School.LeaveRequests.LeaveRequests"
             android:configChanges="uiMode|orientation|screenSize"
@@ -338,12 +338,12 @@
             android:name=".Auth.OTP.OTP"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Auth.CreateResetChangePassword.PasswordGeneration"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Auth.TermsConditions.TermsAndConditions"
             android:configChanges="uiMode|orientation|screenSize"
@@ -353,7 +353,7 @@
             android:name=".Auth.MobilePasswordSignIn.Login"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|stateHidden" />
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".Auth.Introduction.Introduction"
             android:configChanges="uiMode|orientation|screenSize"
@@ -378,7 +378,7 @@
             android:name=".Auth.Country.CountryScreen"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Dashboard.Settings.Notification.Notification"
             android:configChanges="uiMode|orientation|screenSize"
@@ -399,7 +399,7 @@
             android:name=".Dashboard.Settings.ReportTheBug.ReportTheBug"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".School.Assignment.AssignmentStudentList"
             android:configChanges="uiMode|orientation|screenSize"
@@ -456,7 +456,7 @@
             android:name=".School.Communication.CommunicationSchool"
             android:configChanges="uiMode|keyboardHidden|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|stateHidden" />
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".CommonScreens.SpecificStudent.SpecificStudent"
             android:configChanges="uiMode|orientation|screenSize"
@@ -508,7 +508,7 @@
             android:name=".School.NoticeBoard.CreateNoticeBoard"
             android:configChanges="uiMode|orientation|screenSize|keyboardHidden"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".School.LSRW.ActiveTaskList"
             android:configChanges="uiMode|orientation|screenSize"
@@ -648,7 +648,7 @@
             android:name=".School.MessageFromManagement.MessageFromManagement"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".School.AbsenteesMarking.AttendanceMark"
             android:configChanges="uiMode|orientation|screenSize"
@@ -746,7 +746,7 @@
             android:configChanges="uiMode|orientation|screenSize"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
         <activity
             android:name=".School.Event.EventReport"
             android:configChanges="uiMode|orientation|screenSize"

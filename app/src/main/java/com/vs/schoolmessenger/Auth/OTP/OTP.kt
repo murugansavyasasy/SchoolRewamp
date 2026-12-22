@@ -34,6 +34,7 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.MySMSBroadcastReceiver
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.OtpNewBinding
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
 
@@ -49,6 +50,7 @@ class OTP : BaseActivity<OtpNewBinding>(), View.OnClickListener {
 
     override fun setupViews() {
         super.setupViews()
+        keepContentAboveKeyboard() // keyboard: content stays above it (edge-to-edge)
 
         isToolBarPrimaryThemePassword(
             mainViewId = R.id.main,

@@ -6,8 +6,15 @@ import android.text.Spanned
 import android.text.TextPaint
 import android.text.style.MetricAffectingSpan
 import android.view.View
+import android.view.ViewGroup
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.children
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.navigation.NavigationView
 import com.vs.schoolmessenger.R
 
@@ -27,6 +34,32 @@ fun NavigationView.useFooterForAccountItems() {
     }
     menu.setGroupVisible(R.id.grpDrawerAccount, false)
     boldCheckedRowOnOpen()
+    keepFooterClearOfNavigationBar(footer)
+}
+
+/**
+ * Edge-to-edge: the NavigationView consumes the window insets for its own menu, so the footer would sit
+ * under the gesture / 3-button navigation bar. Lift it by the navigation bar height and keep the menu's
+ * last rows scrollable above it (short screens, landscape, large font), re-checked on every layout.
+ */
+private fun NavigationView.keepFooterClearOfNavigationBar(footer: View) {
+    val baseMargin = (footer.layoutParams as? ViewGroup.MarginLayoutParams)?.bottomMargin ?: return
+    val menuList = children.firstOrNull { it is RecyclerView }
+    fun apply() {
+        val navigationBar = ViewCompat.getRootWindowInsets(footer)
+            ?.getInsets(WindowInsetsCompat.Type.systemBars())?.bottom ?: 0
+        val margin = baseMargin + navigationBar
+        if ((footer.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin != margin) {
+            footer.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = margin }
+        }
+        val clear = footer.height + margin
+        if (menuList != null && menuList.paddingBottom != clear) {
+            (menuList as? ViewGroup)?.clipToPadding = false
+            menuList.updatePadding(bottom = clear)
+        }
+    }
+    footer.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> apply() }
+    menuList?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> apply() }
 }
 
 /**

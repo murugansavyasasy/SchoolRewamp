@@ -21,6 +21,7 @@ import com.vs.schoolmessenger.Repository.Auth
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.MobileNumberNewBinding
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 class MobileNumber : BaseActivity<MobileNumberNewBinding>(), View.OnClickListener {
 
@@ -32,6 +33,7 @@ class MobileNumber : BaseActivity<MobileNumberNewBinding>(), View.OnClickListene
 
     override fun setupViews() {
         super.setupViews()
+        keepContentAboveKeyboard() // keyboard: content stays above it (edge-to-edge)
         binding.imgBrandLogo.showWholeLogoForWhiteLabel()
 
         isToolBarPrimaryTheme1(

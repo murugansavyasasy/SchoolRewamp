@@ -80,4 +80,8 @@
     <color name="sc_nb_pin_shine">#D9FFFFFF</color>
     <color name="sc_nb_dot_brand">#594085EF</color>
     <color name="sc_nb_amber">#F5B83D</color>
+    <!-- Module 6 admin messages -->
+    <color name="sc_am_avatar_ring">#D9E5F8</color>
+    <color name="sc_am_wave">#C3D5F2</color>
+    <color name="sc_am_handle">#C9D3E2</color>
 </resources>

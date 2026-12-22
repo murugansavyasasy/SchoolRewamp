@@ -22,6 +22,7 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.ToastManager
 import com.vs.schoolmessenger.databinding.CountryListScreenBinding
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 
 class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickListener,
     CountryClickListener {
@@ -39,6 +40,9 @@ class CountryScreen : BaseActivity<CountryListScreenBinding>(), View.OnClickList
 
     override fun setupViews() {
         super.setupViews()
+        // keyboard: content stays above it (edge-to-edge); while searching, the terms / Continue panel steps
+        // aside so the country results keep the space on short phones
+        keepContentAboveKeyboard { shown -> binding.lnrNext.visibility = if (shown) View.GONE else View.VISIBLE }
         binding.rytBack.setOnClickListener(this)
         binding.btnContinue.setOnClickListener(this)
         isToolBarPrimaryTheme1(

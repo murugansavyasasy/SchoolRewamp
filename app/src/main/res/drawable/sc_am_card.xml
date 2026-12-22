@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Admin message card: white, 20dp corners, tile stroke; the school strip sits inside at the bottom. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/sc_pressed_overlay">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/twenty" />
+            <solid android:color="@color/white" />
+            <stroke
+                android:width="@dimen/one"
+                android:color="@color/sc_tile_stroke" />
+        </shape>
+    </item>
+</ripple>

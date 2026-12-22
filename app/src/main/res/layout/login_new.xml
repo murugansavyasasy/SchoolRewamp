@@ -176,7 +176,7 @@
                     android:background="@null"
                     android:hint="@string/sc_hint_enter_password"
                     android:importantForAutofill="no"
-                    android:inputType="textPassword|textCapSentences"
+                    android:inputType="textPassword"
                     android:maxLines="1"
                     android:paddingStart="@dimen/sixteen"
                     android:paddingEnd="@dimen/eight"
@@ -191,7 +191,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="@dimen/four"
                     android:background="@drawable/sc_back_btn"
-                    android:contentDescription="@string/lblPassword"
+                    android:contentDescription="@string/sc_show_password"
                     android:padding="@dimen/thirteen"
                     android:src="@drawable/password_hide" />
             </RelativeLayout>

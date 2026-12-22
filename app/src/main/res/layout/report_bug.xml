@@ -231,22 +231,33 @@
             android:paddingEnd="@dimen/sc_page_gutter"
             android:paddingBottom="@dimen/twenty_four">
 
-            <TextView
+            <FrameLayout
                 android:id="@+id/btnReportBug"
-                style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="wrap_content"
                 android:background="@drawable/sc_msg_cta"
-                android:drawablePadding="@dimen/eight"
-                android:gravity="center"
-                android:paddingStart="@dimen/one_twenty"
-                android:paddingEnd="@dimen/one_twenty"
-                android:text="@string/send_mail"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="@dimen/eighteen_sp"
-                app:drawableStartCompat="@drawable/ic_sc_envelope_simple_bold"
-                app:drawableTint="@color/white" />
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="@dimen/fifty_six"
+                android:paddingStart="@dimen/twenty"
+                android:paddingTop="@dimen/eight"
+                android:paddingEnd="@dimen/twenty"
+                android:paddingBottom="@dimen/eight">
+
+                <TextView
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:drawablePadding="@dimen/eight"
+                    android:gravity="center"
+                    android:text="@string/send_mail"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/eighteen_sp"
+                    app:drawableStartCompat="@drawable/ic_sc_envelope_simple_bold"
+                    app:drawableTint="@color/white" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/btnOpenNextPage"

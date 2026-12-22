@@ -116,7 +116,8 @@
                         android:id="@+id/txtTitle"
                         style="@style/SC.Text.Semibold"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/fourty_four"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/fourty_four"
                         android:background="@drawable/sc_msg_underline_field"
                         android:hint="@string/enter_title"
                         android:importantForAutofill="no"
@@ -158,7 +159,7 @@
                     <FrameLayout
                         android:id="@+id/rytDesc"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/one_twenty"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/eight"
                         android:background="@drawable/sc_msg_textarea">
 
@@ -166,7 +167,8 @@
                             android:id="@+id/txtDesc"
                             style="@style/SC.Text.Medium"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/one_twenty"
                             android:background="@android:color/transparent"
                             android:gravity="top|start"
                             android:hint="@string/Enterdescription"
@@ -276,7 +278,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:lineHeight="@dimen/twenty_two_sp"
-                                android:maxLines="1"
+                                android:maxLines="2"
                                 android:textSize="@dimen/seventeen_sp" />
                         </LinearLayout>
 
@@ -388,7 +390,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:lineHeight="@dimen/twenty_two_sp"
-                                android:maxLines="1"
+                                android:maxLines="2"
                                 android:textAlignment="viewEnd"
                                 android:textSize="@dimen/seventeen_sp" />
                         </LinearLayout>
@@ -440,7 +442,8 @@
                 <FrameLayout
                     android:id="@+id/frmNoticePreview"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/two_sixty_two"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/two_sixty_two"
                     android:layout_marginStart="@dimen/minus_sixteen"
                     android:layout_marginTop="@dimen/ten"
                     android:layout_marginEnd="@dimen/minus_sixteen"
@@ -679,7 +682,8 @@
         <LinearLayout
             android:id="@+id/lnrNoticeFooter"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/ninety_two"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/ninety_two"
             android:background="@drawable/sc_msg_footer"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -700,8 +704,9 @@
                     style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:lineHeight="@dimen/twenty_two_sp"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textSize="@dimen/sixteen_sp" />
 
                 <TextView
@@ -709,8 +714,9 @@
                     style="@style/SC.Text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:lineHeight="@dimen/eighteen_sp"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/thirteen_sp" />
             </LinearLayout>
@@ -719,7 +725,8 @@
                 android:id="@+id/btnNext"
                 style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/fifty_six"
                 android:background="@drawable/sc_msg_cta"
                 android:gravity="center"
                 android:maxLines="1"

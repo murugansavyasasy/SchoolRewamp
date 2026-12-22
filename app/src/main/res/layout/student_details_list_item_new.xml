@@ -54,7 +54,7 @@
             android:layout_toStartOf="@id/lblSelectPill"
             android:layout_toEndOf="@id/profileContainer"
             android:ellipsize="end"
-            android:maxLines="1"
+            android:maxLines="2"
             android:text="" />
 
         <TextView

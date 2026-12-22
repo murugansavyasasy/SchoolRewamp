@@ -6,13 +6,15 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.RelativeLayout
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.MessageFromManagement.Model.GetMessagesStaffData
 import com.vs.schoolmessenger.School.MessageFromManagement.MsgStaffListener
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.ShimmerUtil
 
 class MessageFromStaffAdapter(
@@ -24,6 +26,14 @@ class MessageFromStaffAdapter(
 
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
+
+    // School logo for the card's school strip: the signed-in staff's schools (session), matched by school_id
+    private val schoolLogos: Map<String, String> by lazy {
+        val logos = SharedPreference.getUserDetails(context)?.staff_details.orEmpty()
+            .associate { it.school_id to it.school_logo }.toMutableMap()
+        SharedPreference.getStaffDetails(context)?.let { logos.putIfAbsent(it.school_id, it.school_logo) }
+        logos
+    }
 
     override fun getItemViewType(position: Int): Int {
         return if (isLoading) TYPE_SHIMMER else TYPE_DATA
@@ -94,9 +104,11 @@ class MessageFromStaffAdapter(
         private val lblSchoolName: TextView = itemView.findViewById(R.id.lblSchoolName)
         private val lblDescription: TextView = itemView.findViewById(R.id.lblDescription)
         private val imgReadStatus: View = itemView.findViewById(R.id.imgReadStatus)
-        private val ryrEmergencyvoice: RelativeLayout =
-            itemView.findViewById(R.id.ryrEmergencyvoice)
-        private val rlaHeader: RelativeLayout = itemView.findViewById(R.id.rlaHeader)
+        private val ryrEmergencyvoice: View = itemView.findViewById(R.id.ryrEmergencyvoice)
+        private val rlaHeader: View = itemView.findViewById(R.id.rlaHeader)
+        private val lblView: TextView = itemView.findViewById(R.id.lblView)
+        private val imgSchoolLogo: ImageView = itemView.findViewById(R.id.imgSchoolLogo)
+        private val imgSchoolIcon: ImageView = itemView.findViewById(R.id.imgSchoolIcon)
 
         fun bind(data: GetMessagesStaffData, position: Int) {
             lblTitle.text = data.title
@@ -104,7 +116,7 @@ class MessageFromStaffAdapter(
             lblLogo.text = Constant.getInitials(name)
             lblName.text = name
 
-            if (data.role!!.isNotEmpty()) {
+            if (!data.role.isNullOrBlank()) {
                 lblRole.text = data.role
                 lblRole.visibility = View.VISIBLE
             } else {
@@ -118,6 +130,11 @@ class MessageFromStaffAdapter(
 
 
             lblSchoolName.text = data.school_name
+            val logo = schoolLogos[data.school_id]
+            imgSchoolLogo.visibility = if (logo.isNullOrBlank()) View.GONE else View.VISIBLE
+            imgSchoolIcon.visibility = if (logo.isNullOrBlank()) View.VISIBLE else View.GONE
+            if (logo.isNullOrBlank()) Glide.with(imgSchoolLogo).clear(imgSchoolLogo)
+            else Glide.with(imgSchoolLogo).load(logo).centerCrop().into(imgSchoolLogo)
 
             lblTimeDate.text = "${Constant.isFormatDate(data.date.toString())} ${data.time}"
 
@@ -128,29 +145,26 @@ class MessageFromStaffAdapter(
 
             lblDescription.apply {
                 ellipsize = TextUtils.TruncateAt.END
-                maxLines = 3
+                maxLines = 2
             }
 
             imgReadStatus.visibility = if (data.is_unread) View.VISIBLE else View.GONE
 
-            when (data.type) {
-                Constant.TEXT -> {
-                    lblDescription.visibility = View.VISIBLE
-                    lblDescription.text = data.description
-                }
+            // Text and attachment messages show their description (2 lines); voice messages none
+            val showDescription = (data.type == Constant.TEXT || data.type == Constant.ATTACHMENT_) &&
+                    !data.description.isNullOrBlank()
+            lblDescription.visibility = if (showDescription) View.VISIBLE else View.GONE
+            lblDescription.text = if (showDescription) data.description else ""
 
-                Constant.VOICE -> lblDescription.visibility = View.GONE
-                Constant.ATTACHMENT_ -> {
-                    lblDescription.visibility = View.VISIBLE
-                    lblDescription.text = data.description
-                }
-            }
-
-            rlaHeader.setOnClickListener {
+            val open = View.OnClickListener {
                 Constant.isVideoPostedDate = data.date.toString() + " " + data.time
                 imgReadStatus.visibility = View.GONE
                 listener.onStaffClick(data)
             }
+            rlaHeader.setOnClickListener(open)
+            lblView.setOnClickListener(open)
+            lblView.contentDescription =
+                context.getString(R.string.sc_am_view_from, data.title.orEmpty(), name)
         }
     }
 

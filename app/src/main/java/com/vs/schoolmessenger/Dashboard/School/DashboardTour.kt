@@ -20,6 +20,8 @@ import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.NestedScrollView
 import com.vs.schoolmessenger.R
 
@@ -143,17 +145,25 @@ class DashboardTour(
     }
 
     private fun placeTip(spot: RectF) {
+        val margin = activity.resources.getDimension(R.dimen.sixteen)
+        // Designed 310dp wide, narrower on small screens so it never runs off the side
+        val designWidth = activity.resources.getDimensionPixelSize(R.dimen.three_hundred_ten)
+        val tipWidth = if (overlay.width > 0) minOf(designWidth, (overlay.width - 2 * margin).toInt()) else designWidth
+        if (tip.layoutParams.width != tipWidth) tip.layoutParams = tip.layoutParams.apply { width = tipWidth }
         tip.measure(
-            View.MeasureSpec.makeMeasureSpec((activity.resources.getDimension(R.dimen.three_hundred_ten)).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(tipWidth, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         )
         val tipW = tip.measuredWidth
         val tipH = tip.measuredHeight
-        val margin = activity.resources.getDimension(R.dimen.sixteen)
+        // Edge-to-edge: the overlay covers the status and navigation bars, keep the tip between them
+        val bars = ViewCompat.getRootWindowInsets(overlay)?.getInsets(WindowInsetsCompat.Type.systemBars())
+        val minTop = margin + (bars?.top ?: 0)
+        val maxBottom = overlay.height - margin - (bars?.bottom ?: 0)
         val gap = activity.resources.getDimension(R.dimen.eighteen)
         val left = (spot.centerX() - tipW / 2f).coerceIn(margin, (overlay.width - tipW - margin).coerceAtLeast(margin))
-        val below = spot.bottom + gap + tipH <= overlay.height - margin
-        val top = if (below) spot.bottom + gap else (spot.top - gap - tipH).coerceAtLeast(margin)
+        val below = spot.bottom + gap + tipH <= maxBottom
+        val top = if (below) spot.bottom + gap else (spot.top - gap - tipH).coerceAtLeast(minTop)
         tip.translationX = left
         tip.translationY = top
         // Caret under / over the target centre

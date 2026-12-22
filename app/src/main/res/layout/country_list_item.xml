@@ -23,10 +23,13 @@
     <RelativeLayout
         android:id="@+id/rytCountry"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/fifty_six"
+        android:layout_height="wrap_content"
         android:background="@drawable/sc_country_row"
+        android:minHeight="@dimen/fifty_six"
         android:paddingStart="@dimen/twele"
-        android:paddingEnd="@dimen/twele">
+        android:paddingTop="@dimen/eight"
+        android:paddingEnd="@dimen/twele"
+        android:paddingBottom="@dimen/eight">
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/imgCountryLogo"
@@ -48,7 +51,7 @@
             android:layout_toStartOf="@id/lnrRadio"
             android:layout_toEndOf="@id/imgCountryLogo"
             android:ellipsize="end"
-            android:maxLines="1"
+            android:maxLines="2"
             android:text=""
             android:textSize="@dimen/sixteen_sp" />
 
