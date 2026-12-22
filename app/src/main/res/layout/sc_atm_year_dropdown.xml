@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): academic year dropdown (184dp wide, 6dp inner padding). The rounded white
+     background with ring is the PopupWindow background (sc_atm_dropdown_bg); rows are item_atm_year_option. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/one_eighty_four"
+    android:layout_height="wrap_content"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:id="@+id/lnrAtmYearOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/six" />
+</ScrollView>

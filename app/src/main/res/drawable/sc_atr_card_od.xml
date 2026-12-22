@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roster student card: on duty -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/eighteen" />
+    <solid android:color="@color/sc_atr_card_od_bg" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_atr_card_od_line" />
+</shape>

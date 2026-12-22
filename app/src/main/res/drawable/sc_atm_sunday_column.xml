@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): soft rounded column behind the Sunday days (4dp in from each side, radius 15) -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="@dimen/four"
+    android:insetRight="@dimen/four">
+    <shape>
+        <corners android:radius="@dimen/fifteen" />
+        <solid android:color="@color/sc_atm_sunday_column" />
+    </shape>
+</inset>

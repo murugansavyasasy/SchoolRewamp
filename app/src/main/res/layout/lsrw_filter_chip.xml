@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW dashboard filter chip (LsrwFilterAdapter): selected = ink fill + check, else outline -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/fourty"
+    android:layout_marginEnd="@dimen/eight"
+    android:layout_marginBottom="@dimen/eight"
+    android:background="@drawable/sc_lw_chip_off"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingEnd="@dimen/fourteen">
+
+    <ImageView
+        android:id="@+id/imgFilterCheck"
+        android:layout_width="@dimen/fifteen"
+        android:layout_height="@dimen/fifteen"
+        android:layout_marginEnd="@dimen/six"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sc_lw_check_white"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/txtFilter"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:lineHeight="@dimen/twenty_sp"
+        android:maxLines="1"
+        android:textColor="@color/sc_ink"
+        android:textSize="@dimen/fourteen_point_five_sp"
+        tools:text="Listening" />
+</LinearLayout>

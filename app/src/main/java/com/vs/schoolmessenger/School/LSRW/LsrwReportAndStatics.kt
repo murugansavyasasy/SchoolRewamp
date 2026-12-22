@@ -1,5 +1,10 @@
 package com.vs.schoolmessenger.School.LSRW
 
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import androidx.core.view.updateLayoutParams
+import androidx.core.content.res.ResourcesCompat
+import android.widget.ImageView
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
@@ -46,7 +51,12 @@ class LsrwReportAndStatics : BaseActivity<LsrwReportstaticsBinding>(), View.OnCl
     override fun setupViews() {
         super.setupViews()
 
-        setupToolbarBlueWhite()
+        isToolBarPrimarySchool(
+            mainViewId = R.id.main,
+            statusBarBgView = binding.statusBarBackground
+        )
+        applyScLightHeader(binding.statusBarBackground)
+        styleMonthPill()
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
 
@@ -169,6 +179,30 @@ class LsrwReportAndStatics : BaseActivity<LsrwReportstaticsBinding>(), View.OnCl
         }
     }
 
+    /** Month selector of the shared toolbar shown as the design's pill (look set here, toolbar file unchanged). */
+    private fun styleMonthPill() {
+        val pill = binding.toolbarLayout.monthSelectorLayout
+        pill.setBackgroundResource(R.drawable.sc_lw_month_pill)
+        pill.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            height = resources.getDimensionPixelSize(R.dimen.sc_lw_month_pill_height)
+            marginEnd = resources.getDimensionPixelSize(R.dimen.twele)
+        }
+        pill.setPaddingRelative(
+            resources.getDimensionPixelSize(R.dimen.fourteen), 0, resources.getDimensionPixelSize(R.dimen.twele), 0
+        )
+        (pill.getChildAt(1) as? ImageView)?.apply {
+            setImageResource(R.drawable.ic_sc_lw_caret_down)
+            updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                width = resources.getDimensionPixelSize(R.dimen.sixteen)
+                height = resources.getDimensionPixelSize(R.dimen.sixteen)
+                marginStart = resources.getDimensionPixelSize(R.dimen.six)
+                marginEnd = 0
+            }
+        }
+        binding.toolbarLayout.lblDropDownMonth.setPadding(0, 0, 0, 0)
+        pill.setOnClickListener { binding.toolbarLayout.lblDropDownMonth.performClick() }
+    }
+
     private fun setupMonthSpinner() {
         val months = DateFormatSymbols().months.take(12)
 
@@ -176,9 +210,18 @@ class LsrwReportAndStatics : BaseActivity<LsrwReportstaticsBinding>(), View.OnCl
             this, android.R.layout.simple_spinner_item, months
         ) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                // month pill text: calendar icon + month name in brand bold (design "Report & Analytics")
                 val view = super.getView(position, convertView, parent) as TextView
-                view.setTextColor(ContextCompat.getColor(context, android.R.color.white))
-                view.textSize = 16f
+                view.setTextColor(ContextCompat.getColor(context, R.color.sc_primary_strong))
+                view.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.fifteen_sp))
+                view.typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+                // absolute side: the spinner measures this view detached, before a relative (start) drawable resolves
+                val rtl = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+                view.setCompoundDrawablesWithIntrinsicBounds(
+                    if (rtl) 0 else R.drawable.ic_sc_lw_calendar, 0, if (rtl) R.drawable.ic_sc_lw_calendar else 0, 0
+                )
+                view.compoundDrawablePadding = resources.getDimensionPixelSize(R.dimen.six)
+                view.setPadding(0, 0, 0, 0)
                 return view
             }
 

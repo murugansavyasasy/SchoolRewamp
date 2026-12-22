@@ -34,6 +34,7 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.JsonObject
+import com.vs.schoolmessenger.Utils.removeNavBarScrim
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.Login
@@ -71,6 +72,7 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
         // Guided tour: now shown by the home fragment (DashboardTour), once per side
         setupToolbarBlueWhite()
         enableEdgeToEdge()
+        removeNavBarScrim() // bottom strip = app colour, dimmed by popups
 
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
             WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -373,6 +375,7 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
     override fun onResume() {
         super.onResume()
         enableEdgeToEdge()
+        removeNavBarScrim() // bottom strip = app colour, dimmed by popups
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
             WindowCompat.getInsetsController(window, window.decorView).apply {
                 isAppearanceLightStatusBars = true // Redesign: white header, dark icons

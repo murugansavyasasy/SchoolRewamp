@@ -1,28 +1,31 @@
 package com.vs.schoolmessenger.School.AbsenteesMarking
 
-import android.app.Activity
-import android.app.AlertDialog
+import android.app.Dialog
+import android.content.Intent
 import android.graphics.Color
-import android.graphics.PorterDuff
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.InsetDrawable
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
+import android.view.Window
 import android.view.inputmethod.InputMethodManager
-import android.widget.AdapterView
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
-import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.SortType
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
@@ -31,9 +34,18 @@ import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingAdapter.Ab
 import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingModel.GetAttendanceDetails.GetAttendanceStudentListData
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
-import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.AbsenteesStudentMarkingBinding
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
+/**
+ * Mark student attendance roster (design frames Attendance-Roster / RosterMarked / Confirm / ConfirmOD / Success).
+ * Class, section, date, academic year and Full/Half day come from AttendanceMark via
+ * Constant.isMarkAttendanceDataSending; students come from get-student-list. Submitting keeps the existing body.
+ */
 class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
     AbsenteesSelectionListener,
     View.OnClickListener {
@@ -54,8 +66,14 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
     var isHalfDay: String? = null
     var isEditAttendance: Boolean? = null
     var isCurrentAttendanceType: String? = null
-    private var filterSelectedOption: String? = null
 
+    // Name sort (design: one pill toggling A-Z / Z-A)
+    private var sortAscending = true
+
+    // Latest counts (summary card), reused by the success dialog
+    private var presentCount = 0
+    private var absentCount = 0
+    private var odCount = 0
 
     override fun getViewBinding(): AbsenteesStudentMarkingBinding {
         return AbsenteesStudentMarkingBinding.inflate(layoutInflater)
@@ -67,12 +85,24 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
+        // applyScLightHeader restyles the first imgSearch / cbSelect it finds; keep this screen's design styling
+        binding.toolbarLayout.imgSearch.imageTintList =
+            ContextCompat.getColorStateList(this, R.color.sc_ink)
+        binding.cbSelect.setButtonDrawable(R.drawable.sc_atr_checkbox_all)
+        keepContentAboveKeyboard()
+
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.rytSend.setOnClickListener(this)
+        binding.toolbarLayout.imgSearch.setOnClickListener(this)
+        binding.imgCloseSearch.setOnClickListener(this)
+        binding.lnrSort.setOnClickListener(this)
+
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
         isStaffDetails = SharedPreference.getStaffDetails(this)
         isAccessToken = isStaffDetails!!.access_token
+        // All from AttendanceMark (Constant.isMarkAttendanceDataSending)
         isStandardName = Constant.isMarkAttendanceDataSending?.class_name.toString()
         isSectionName = Constant.isMarkAttendanceDataSending?.section_name.toString()
         isSectionId = Constant.isMarkAttendanceDataSending?.section_id
@@ -88,59 +118,24 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
             isCurrentAttendanceType = isFullDay
         }
 
-        binding.toolbarLayout.imgSearch.setColorFilter(
-            ContextCompat.getColor(this, R.color.white),
-            PorterDuff.Mode.SRC_IN
-        )
-        binding.toolbarLayout.imgBack.setColorFilter(
-            ContextCompat.getColor(this, R.color.white),
-            PorterDuff.Mode.SRC_IN
-        )
-
-        binding.toolbarLayout.imgSearch.setOnClickListener {
-            if (binding.rlaSortSearch.visibility == View.VISIBLE) {
-                binding.rlaSortSearch.visibility = View.GONE
-                binding.txtSearchMenu.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
-            } else {
-                binding.rlaSortSearch.visibility = View.VISIBLE
-                binding.txtSearchMenu.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
-            }
-        }
-
-
-        val filterCaterotyType = listOf(
-            getString(R.string.nameasc),
-            getString(R.string.namedsc),
-            getString(R.string.admis_no_asc),
-            getString(R.string.admis_no_dsc),
-            getString(R.string.rollasc),
-            getString(R.string.rolldsc)
-        )
-
         binding.cbSelect.setOnClickListener {
             mAdapter.setAllAbsent(binding.cbSelect.isChecked, isCurrentAttendanceType.toString())
             isCountAttendance()
         }
 
-
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
         binding.toolbarLayout.lblParentToolBar.visibility = View.VISIBLE
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
         binding.toolbarLayout.lblSchoolName.text = isStandardName + "-" + isSectionName
-
+        showSortState()
 
         appViewModel!!.isSendAbsenteeSMS?.observe(this) { response ->
             if (response != null) {
+                Constant.hideLoading(this@AbsenteesStudentMark)
+                Log.d("isSendAbsenteeSMS", response.message)
                 if (response.status) {
-                    Constant.hideLoading(this@AbsenteesStudentMark)
-                    Log.d("isSendAbsenteeSMS", response.message)
-                    Constant.showRedirecttoAttendanceMark(getString(R.string.success), response.message, this)
+                    showSuccessDialog(response.message)
                 } else {
-                    Constant.hideLoading(this@AbsenteesStudentMark)
                     Constant.showRedirecttoAttendanceMark(getString(R.string.fail), response.message, this)
                 }
 
@@ -154,7 +149,6 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
                 Log.d("jsonObject", jsonObject.toString())
                 appViewModel?.isAddRewardPoints("" ?: "", jsonObject, this)
 
-
             } else {
                 Constant.hideLoading(this@AbsenteesStudentMark)
                 Constant.showRedirecttoAttendanceMark(
@@ -165,50 +159,36 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
             }
         }
 
-
         appViewModel!!.getAttendanceStudentList!!.observe(this) { response ->
             if (response != null) {
                 if (response.status) {
                     binding.rytSearchBar.visibility = View.VISIBLE
-                    binding.imgSearch.isEnabled = true
-                    binding.lnrHeader.visibility = View.VISIBLE
+                    binding.lnrSummary.visibility = View.VISIBLE
                     binding.recycleStudents.visibility = View.VISIBLE
                     binding.cbSelect.visibility = View.VISIBLE
-                    binding.rytSend.visibility = View.VISIBLE
+                    binding.lnrFooter.visibility = View.VISIBLE
                     isEditAttendance = response.data.get(0).is_edit
-                    binding.toolbarLayout.tvTotalStrengthCount.text =
+                    // total_strength from get-student-list
+                    binding.tvTotalStrengthCount.text =
                         response.data.get(0).total_strength
                             ?.toIntOrNull()
                             ?.let { String.format(Constant.time02d, it) }
                             ?: Constant.zero
-                    studentsList = response.data.get(0).attd_details
-                    FilterAttendanceList = response.data.get(0).attd_details
+                    // Shown in the design's name order (the sort pill starts on Name A-Z)
+                    val students = sortByName(response.data.get(0).attd_details)
+                    studentsList = students
+                    FilterAttendanceList = students
                     originalAttendanceList = response.data.get(0).attd_details
-                    loadStudentAbsenteesList(studentsList!!)
+                    loadStudentAbsenteesList(students)
 
                 } else {
                     isEditAttendance = false
-                    binding.rytSearchBar.visibility = View.GONE
-                    binding.toolbarLayout.imgSearch.visibility = View.GONE
-                    binding.lnrHeader.visibility = View.GONE
-                    binding.imgSearch.isEnabled = false
-                    binding.toolbarLayout.tvTotalStrengthCount.text ="-"
-                    binding.recycleStudents.visibility = View.GONE
-                    binding.rlaSortSearch.visibility = View.GONE
-                    binding.cbSelect.visibility = View.GONE
-                    binding.rytSend.visibility = View.GONE
+                    hideRoster()
                     ErrorMessage(response.message)
                 }
             } else {
                 isEditAttendance = false
-                binding.toolbarLayout.tvTotalStrengthCount.text ="-"
-                binding.rytSearchBar.visibility = View.GONE
-                binding.toolbarLayout.imgSearch.visibility = View.GONE
-                binding.imgSearch.isEnabled = false
-                binding.recycleStudents.visibility = View.GONE
-                binding.rlaSortSearch.visibility = View.GONE
-                binding.cbSelect.visibility = View.GONE
-                binding.rytSend.visibility = View.GONE
+                hideRoster()
                 ErrorMessage(getString(R.string.no_student_found))
             }
 
@@ -219,94 +199,53 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
             }
         }
 
-        setupFilterCaterotyType(filterCaterotyType)
-
         binding.txtSearchMenu.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
             }
 
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-
             }
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 filter(s.toString())
                 binding.cbSelect.visibility =
                     if (!s.isNullOrEmpty()) View.GONE else View.VISIBLE
-
             }
         })
 
         isLoadData()
     }
 
-
-    private fun setupFilterCaterotyType(filterCaterotyType: List<String>) {
-        val adapter = SpinnerLoadingAdapter(this, filterCaterotyType)
-        binding.isSpinnerSort.adapter = adapter
-
-        binding.isSpinnerSort.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long
-                ) {
-                    handleSpinnerSelection(position, adapter, filterCaterotyType)
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
-        // Preselect first item manually
-        adapter.selectedPosition = 0
-        binding.isSpinnerSort.setSelection(0)
-        adapter.notifyDataSetChanged()
-        handleSpinnerSelection(0, adapter, filterCaterotyType)
+    /** No students (API status false / no response): only the message stays. */
+    private fun hideRoster() {
+        binding.tvTotalStrengthCount.text = "-"
+        binding.toolbarLayout.imgSearch.visibility = View.GONE
+        binding.rlaSortSearch.visibility = View.GONE
+        binding.lnrSummary.visibility = View.GONE
+        binding.rytSearchBar.visibility = View.GONE
+        binding.recycleStudents.visibility = View.GONE
+        binding.cbSelect.visibility = View.GONE
+        binding.lnrFooter.visibility = View.GONE
     }
 
-    private fun sortData(sortType: SortType) {
-        val sortedList = when (sortType) {
-            SortType.NO_ASC -> studentsList!!.sortedWith(compareBy(Constant.naturalComparator) { it.admission_no })
-            SortType.NO_DESC -> studentsList!!.sortedWith(compareByDescending(Constant.naturalComparator) { it.admission_no })
-            SortType.NAME_ASC -> studentsList!!.sortedBy { it.name?.lowercase() }
-            SortType.NAME_DESC -> studentsList!!.sortedByDescending { it.name?.lowercase() }
-            SortType.REG_ASC -> studentsList!!.sortedWith(compareBy(Constant.naturalComparator) { it.roll_no })
-            SortType.REG_DSC -> studentsList!!.sortedWith(compareByDescending(Constant.naturalComparator) { it.roll_no })
-        }
+    // ---- Search (header search button shows the field; filter by name, admission no, roll no) ----
 
-        mAdapter.updateData(sortedList)
+    private fun openSearch() {
+        binding.rlaSortSearch.visibility = View.VISIBLE
+        binding.txtSearchMenu.requestFocus()
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.showSoftInput(binding.txtSearchMenu, InputMethodManager.SHOW_IMPLICIT)
     }
 
-
-    private fun handleSpinnerSelection(
-        position: Int,
-        adapter: SpinnerLoadingAdapter,
-        filterCaterotyType: List<String>
-    ) {
-        if (adapter.selectedPosition != position) {
-            binding.txtSearchMenu.text.clear()
-            adapter.selectedPosition = position
-            adapter.notifyDataSetChanged()
-
-            filterSelectedOption = filterCaterotyType[position]
-
-            val sortType = when (filterSelectedOption) {
-                getString(R.string.admis_no_asc) -> SortType.NO_ASC
-                getString(R.string.admis_no_dsc) -> SortType.NO_DESC
-                getString(R.string.nameasc) -> SortType.NAME_ASC
-                getString(R.string.namedsc) -> SortType.NAME_DESC
-                getString(R.string.rollasc) -> SortType.REG_ASC
-                getString(R.string.rolldsc) -> SortType.REG_DSC
-                else -> null
-            }
-
-            sortType?.let { sortData(it) }
-        }
+    private fun closeSearch() {
+        binding.txtSearchMenu.text.clear()
+        binding.rlaSortSearch.visibility = View.GONE
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
     }
-
 
     private fun filter(text: String) {
+        if (!::mAdapter.isInitialized) return
         val searchWords = text.trim().lowercase().split("\\s+".toRegex())
 
         val filteredList = if (searchWords.isEmpty() || searchWords.first().isBlank()) {
@@ -333,6 +272,33 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
         }
     }
 
+    // ---- Sort (Name A-Z / Z-A) ----
+
+    private fun sortByName(list: List<GetAttendanceStudentListData>): List<GetAttendanceStudentListData> =
+        if (sortAscending) list.sortedBy { it.name?.lowercase() }
+        else list.sortedByDescending { it.name?.lowercase() }
+
+    private fun toggleSort() {
+        sortAscending = !sortAscending
+        showSortState()
+        val current = FilterAttendanceList ?: return
+        val sorted = sortByName(current)
+        FilterAttendanceList = sorted
+        studentsList = sorted
+        if (::mAdapter.isInitialized) {
+            val query = binding.txtSearchMenu.text?.toString().orEmpty()
+            if (query.isBlank()) mAdapter.updateData(sorted) else filter(query)
+        }
+    }
+
+    private fun showSortState() {
+        val label = getString(if (sortAscending) R.string.nameasc else R.string.namedsc)
+        binding.lblSort.text = label
+        binding.imgSort.setImageResource(
+            if (sortAscending) R.drawable.ic_sc_at_sort_az else R.drawable.ic_sc_at_sort_za
+        )
+        binding.lnrSort.contentDescription = getString(R.string.sc_atr_sort_cd, label)
+    }
 
     fun ShowData() {
         binding.recycleStudents.visibility = View.VISIBLE
@@ -344,22 +310,17 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
         binding.noDataFound.text = ErrorMessage
     }
 
-    override fun onResume() {
-        super.onResume()
-
-    }
-
-    fun isLoadData(){
+    fun isLoadData() {
         mAdapter = AbsenteesMarkAdapter(null, "", this, Constant.isShimmerViewShow, this)
         binding.recycleStudents.layoutManager = LinearLayoutManager(this)
         binding.recycleStudents.adapter = mAdapter
         binding.recycleStudents.isNestedScrollingEnabled = false
         appViewModel!!.getAttendanceStudentList(
-            isAccessToken!!,
+            isAccessToken,
             Constant.isMarkAttendanceDataSending?.class_id.toString(),
             isSectionId!!.toString(),
             Constant.isMarkAttendanceDataSending?.attendance_date!!,
-            Constant.isMarkAttendanceDataSending?.academic_year_id.toString()?:"",
+            Constant.isMarkAttendanceDataSending?.academic_year_id.toString(),
             isFullDay.toString(),
             this
         )
@@ -380,10 +341,9 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
                     this
                 )
             binding.recycleStudents.adapter = mAdapter
-//            binding.recycleStudents.isNestedScrollingEnabled = false
 
             //we are checking whether all are marked as present or absent at initial time
-            binding.cbSelect.isChecked = studentsList?.all { student ->
+            binding.cbSelect.isChecked = studentsList.all { student ->
                 val parts = student.att_status.split("/")
                 when (isCurrentAttendanceType) {
                     Constant.secondHalf -> parts.getOrNull(1)
@@ -394,7 +354,7 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
 
                     else -> false
                 }
-            } == true
+            }
 
         } else {
             binding.toolbarLayout.imgSearch.visibility = View.GONE
@@ -402,197 +362,89 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
             binding.rytSearchBar.visibility = View.GONE
             ErrorMessage(getString(R.string.no_student_found))
         }
-
     }
 
-    fun showResumeListDialog(
-        activity: Activity,
-        selectedFinalList: List<GetAttendanceStudentListData>,
-    ) {
-        if (activity.isFinishing || activity.isDestroyed) return
+    // ---- Confirm sheet (Absent / Late / OD tabs, Remove, Cancel / Confirm) ----
 
-        val dialogView = LayoutInflater.from(activity).inflate(R.layout.absentees_final_list, null)
-        val builder = AlertDialog.Builder(activity)
-        builder.setView(dialogView)
-        val alertDialog = builder.create()
-        alertDialog.setCancelable(false)
-        alertDialog.setCanceledOnTouchOutside(false)
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+    private fun showResumeListDialog(selectedFinalList: List<GetAttendanceStudentListData>) {
+        if (isFinishing || isDestroyed) return
 
-        if (!activity.isFinishing && !activity.isDestroyed) {
-            alertDialog.show()
+        val dialogView = layoutInflater.inflate(R.layout.absentees_final_list, null)
+        val sheet = BottomSheetDialog(this)
+        sheet.setContentView(dialogView)
+        sheet.setOnShowListener {
+            sheet.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+                ?.setBackgroundColor(Color.TRANSPARENT)
         }
+        sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        sheet.behavior.skipCollapsed = true
 
-        val lblClose = dialogView.findViewById<TextView>(R.id.lblClose)
-        val lblMarkAsAbsent = dialogView.findViewById<TextView>(R.id.lblMarkAsAbsent)
+        val tabs = listOf<TextView>(
+            dialogView.findViewById(R.id.tabOneName),
+            dialogView.findViewById(R.id.tabTwoName),
+            dialogView.findViewById(R.id.tabThreeName)
+        )
         val rcFinalList = dialogView.findViewById<RecyclerView>(R.id.rcFinalList)
-        val noDataFound = dialogView.findViewById<TextView>(R.id.noDataFound)
-        dialogView.findViewById<TextView>(R.id.lblAbsenteesListCount)
         val lytNoDataFound = dialogView.findViewById<LinearLayout>(R.id.lytNoDataFound)
-        val lnrTabThreeName = dialogView.findViewById<LinearLayout>(R.id.lnrTabThreeName)
-        val lnrTabTwoName = dialogView.findViewById<LinearLayout>(R.id.lnrTabTwoName)
-        val lnrTabOneName = dialogView.findViewById<LinearLayout>(R.id.lnrTabOneName)
-        val tabThreeName = dialogView.findViewById<TextView>(R.id.tabThreeName)
-        val tabTwoName = dialogView.findViewById<TextView>(R.id.tabTwoName)
-        val tabOneName = dialogView.findViewById<TextView>(R.id.tabOneName)
-        val line3 = dialogView.findViewById<View>(R.id.line3)
-        val line2 = dialogView.findViewById<View>(R.id.line2)
-        val line1 = dialogView.findViewById<View>(R.id.line1)
+        val frmEmptyTile = dialogView.findViewById<FrameLayout>(R.id.frmEmptyTile)
+        val imgEmptyTile = dialogView.findViewById<ImageView>(R.id.imgEmptyTile)
+        val imgEmptyOd = dialogView.findViewById<ImageView>(R.id.imgEmptyOd)
+        val noDataFound = dialogView.findViewById<TextView>(R.id.noDataFound)
 
+        // Tab order: Absent (A), Late (P~), OD — current half only
+        val lists = listOf(
+            filterByType(selectedFinalList, Constant.school).toMutableList(),
+            filterByType(selectedFinalList, Constant.Late).toMutableList(),
+            filterByType(selectedFinalList, Constant.OD).toMutableList()
+        )
+        val tabLabels = listOf(R.string.sc_atr_tab_absent, R.string.sc_atr_tab_late, R.string.sc_atr_tab_od)
+        val emptyLabels =
+            listOf(R.string.sc_atr_empty_absent, R.string.sc_atr_empty_late, R.string.sc_atr_empty_od)
+        val tabLift = resources.getDimension(R.dimen.two)
+        var activeTab = 0
 
-        // Lists that persist user changes
-        val removedStudents = mutableListOf<GetAttendanceStudentListData>()
-        val absenteesList = filterByType(selectedFinalList, Constant.school).toMutableList()
-        val lateComerList = filterByType(selectedFinalList, Constant.Late).toMutableList()
-        val odList = filterByType(selectedFinalList, Constant.OD).toMutableList()
-
-        var activeTab = 1 // 1 = Absent, 2 = Late, 3 = OD
-
-        fun updateTabUI(tab: Int) {
-            val blue = ContextCompat.getColor(activity, R.color.iconBlue)
-            val black = ContextCompat.getColor(activity, R.color.black)
-            val gray = R.color.athens_gray
-
-            lnrTabOneName.isEnabled = tab != 1
-            lnrTabTwoName.isEnabled = tab != 2
-            lnrTabThreeName.isEnabled = tab != 3
-
-            tabOneName.setTextColor(if (tab == 1) blue else black)
-            tabTwoName.setTextColor(if (tab == 2) blue else black)
-            tabThreeName.setTextColor(if (tab == 3) blue else black)
-
-            line1.setBackgroundResource(if (tab == 1) R.color.iconBlue else gray)
-            line2.setBackgroundResource(if (tab == 2) R.color.iconBlue else gray)
-            line3.setBackgroundResource(if (tab == 3) R.color.iconBlue else gray)
-        }
-
-        fun updateAdapter(list: MutableList<GetAttendanceStudentListData>, label: String) {
-            val allEmpty = absenteesList.isEmpty() && lateComerList.isEmpty() && odList.isEmpty()
-
-            if (allEmpty) {
-                // All tabs are empty
-                rcFinalList.visibility = View.GONE
-                lytNoDataFound.visibility = View.VISIBLE
-                noDataFound.text = getString(R.string.All_students_are_marked_as_present)
-                tabOneName.text = "${getString(R.string.absent)} (${absenteesList.size})"
-                tabTwoName.text = "${getString(R.string.Late_2)} (${lateComerList.size})"
-                tabThreeName.text = "${getString(R.string.OD)} (${odList.size})"
-                return
+        fun render() {
+            tabs.forEachIndexed { i, tab ->
+                tab.text = getString(tabLabels[i], lists[i].size)
+                tab.isSelected = i == activeTab
+                tab.elevation = if (i == activeTab) tabLift else 0f
             }
-
-
-            if (list.isEmpty()) {
-                rcFinalList.visibility = View.GONE
-                lytNoDataFound.visibility = View.VISIBLE
-                tabOneName.text = "${getString(R.string.absent)} (${absenteesList.size})"
-                tabTwoName.text = "${getString(R.string.Late_2)} (${lateComerList.size})"
-                tabThreeName.text = "${getString(R.string.OD)} (${odList.size})"
-                noDataFound.text =
-                    "${getString(R.string.No)} $label ${getString(R.string.students_found)}"
-                return
+            val isEmpty = lists[activeTab].isEmpty()
+            rcFinalList.visibility = if (isEmpty) View.GONE else View.VISIBLE
+            lytNoDataFound.visibility = if (isEmpty) View.VISIBLE else View.GONE
+            if (isEmpty) {
+                val isOd = activeTab == 2
+                frmEmptyTile.visibility = if (isOd) View.GONE else View.VISIBLE
+                imgEmptyOd.visibility = if (isOd) View.VISIBLE else View.GONE
+                imgEmptyTile.setImageResource(
+                    if (activeTab == 0) R.drawable.ic_sc_at_smiley_duo else R.drawable.ic_sc_at_clock_duo
+                )
+                noDataFound.setText(emptyLabels[activeTab])
             }
-
-            rcFinalList.visibility = View.VISIBLE
-            lytNoDataFound.visibility = View.GONE
-            tabOneName.text = "${getString(R.string.absent)} (${absenteesList.size})"
-            tabTwoName.text = "${getString(R.string.Late_2)} (${lateComerList.size})"
-            tabThreeName.text = "${getString(R.string.OD)} (${odList.size})"
-
-            rcFinalList.layoutManager = LinearLayoutManager(activity)
-            rcFinalList.adapter = AbsenteesFinalListAdapter(
-                list,
-                context = activity,
-                isLoading = false,
-                onRemove = { data ->
-                    removedStudents.add(data)
-                    when (activeTab) {
-                        1 -> tabOneName.text =
-                            "${getString(R.string.absent)} (${absenteesList.size})"
-
-                        2 -> tabTwoName.text =
-                            "${getString(R.string.Late_2)}  (${lateComerList.size})"
-
-                        3 -> tabThreeName.text = "${getString(R.string.OD)} (${odList.size})"
-                    }
-
-                    // Handle "no data" case
-                    if (absenteesList.isEmpty() && activeTab == 1 ||
-                        lateComerList.isEmpty() && activeTab == 2 ||
-                        odList.isEmpty() && activeTab == 3
-                    ) {
-                        rcFinalList.visibility = View.GONE
-                        lytNoDataFound.visibility = View.VISIBLE
-                        noDataFound.text = "${R.string.No} ${
-                            when (activeTab) {
-                                1 -> "${getString(R.string.absent)}"
-                                2 -> "${getString(R.string.Late_2)}"
-                                else -> "${getString(R.string.OD)}"
-                            }
-                        } ${getString(R.string.students_found)}"
-                    }
-
-                    // Also re-check after removal if all are now empty
-                    if (absenteesList.isEmpty() && lateComerList.isEmpty() && odList.isEmpty()) {
-                        rcFinalList.visibility = View.GONE
-                        lytNoDataFound.visibility = View.VISIBLE
-                        noDataFound.text = getString(R.string.All_students_are_marked_as_present)
-                        tabOneName.text = "${getString(R.string.absent)} (${absenteesList.size})"
-                        tabTwoName.text = "${getString(R.string.Late_2)} (${lateComerList.size})"
-                        tabThreeName.text = "${getString(R.string.OD)} (${odList.size})"
-                    }
-
-                },
-                onListCountChange = { count ->
-                    when (activeTab) {
-                        1 -> tabOneName.text = "${getString(R.string.absent)} ($count)"
-                        2 -> tabTwoName.text = "${getString(R.string.Late_2)} ($count)"
-                        3 -> tabThreeName.text = "${getString(R.string.OD)} ($count)"
-                    }
-                }
-            )
         }
 
-        // Initial
-        updateTabUI(1)
-        updateAdapter(absenteesList, getString(R.string.absent))
-
-        // Tab click listeners
-        lnrTabOneName.setOnClickListener {
-            activeTab = 1
-            updateTabUI(1)
-            updateAdapter(absenteesList, getString(R.string.absent))
+        fun showTab(index: Int) {
+            activeTab = index
+            rcFinalList.adapter = AbsenteesFinalListAdapter(lists[index]) { removed ->
+                // Remove: back to present for the current half; roster counts and seats follow
+                mAdapter.unselectStudents(listOf(removed))
+                render()
+            }
+            render()
         }
 
-        lnrTabTwoName.setOnClickListener {
-            activeTab = 2
-            updateTabUI(2)
-            updateAdapter(lateComerList, getString(R.string.Late_2))
-        }
+        rcFinalList.layoutManager = LinearLayoutManager(this)
+        tabs.forEachIndexed { i, tab -> tab.setOnClickListener { if (activeTab != i) showTab(i) } }
+        showTab(0)
 
-        lnrTabThreeName.setOnClickListener {
-            activeTab = 3
-            updateTabUI(3)
-            updateAdapter(odList, getString(R.string.OD))
-        }
-
-
-
-
-        lblMarkAsAbsent.setOnClickListener {
-            alertDialog.dismiss()
-            mAdapter.unselectStudents(removedStudents)
+        dialogView.findViewById<View>(R.id.lblClose).setOnClickListener { sheet.dismiss() }
+        dialogView.findViewById<View>(R.id.lblMarkAsAbsent).setOnClickListener {
+            sheet.dismiss()
             isMarkAttendance()
         }
 
-
-        lblClose.setOnClickListener {
-            alertDialog.dismiss()
-            mAdapter.unselectStudents(removedStudents)
-
-        }
-
+        sheet.show()
     }
-
 
     fun filterByType(
         list: List<GetAttendanceStudentListData>,
@@ -609,6 +461,56 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
         }
     }
 
+    // ---- Success dialog (design frame Attendance-Success) ----
+
+    private fun showSuccessDialog(message: String) {
+        if (isFinishing || isDestroyed) return
+
+        val view = layoutInflater.inflate(R.layout.dialog_atr_success, null)
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setContentView(view)
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.window?.apply {
+            val inset = resources.getDimensionPixelSize(R.dimen.twenty_two)
+            setBackgroundDrawable(InsetDrawable(ColorDrawable(Color.TRANSPARENT), inset, 0, inset, 0))
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
+
+        // message from send-absentees-sms-with-session-type
+        view.findViewById<TextView>(R.id.lblSuccessMessage).text = message
+        view.findViewById<TextView>(R.id.lblSuccessClass).text = "$isStandardName-$isSectionName"
+        view.findViewById<TextView>(R.id.lblSuccessDate).text =
+            formatAttendanceDate(Constant.isMarkAttendanceDataSending?.attendance_date)
+        view.findViewById<TextView>(R.id.lblSuccessPresent).text = formatCount(presentCount)
+        view.findViewById<TextView>(R.id.lblSuccessAbsent).text = formatCount(absentCount)
+        view.findViewById<TextView>(R.id.lblSuccessOd).text = formatCount(odCount)
+
+        view.findViewById<View>(R.id.lblSuccessOk).setOnClickListener {
+            dialog.dismiss()
+            val intent = Intent(this, AttendanceMark::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            startActivity(intent)
+            finish()
+        }
+
+        dialog.show()
+    }
+
+    /** attendance_date is "dd-MM-yyyy" (set by AttendanceMark); shown as "Tue, Dec 15 2026". */
+    private fun formatAttendanceDate(date: String?): String {
+        if (date.isNullOrBlank()) return ""
+        return try {
+            val parsed = LocalDate.parse(date, DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH))
+            parsed.format(DateTimeFormatter.ofPattern("EEE, MMM d yyyy", Locale.getDefault()))
+        } catch (e: Exception) {
+            date
+        }
+    }
+
+    private fun formatCount(count: Int): String =
+        if (count > 0) String.format(Constant.time02d, count) else Constant.zero
 
     override fun onPause() {
         super.onPause()
@@ -621,41 +523,21 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
                 onBackPressed()
             }
 
+            R.id.imgSearch -> {
+                if (binding.rlaSortSearch.visibility == View.VISIBLE) closeSearch() else openSearch()
+            }
+
+            R.id.imgCloseSearch -> closeSearch()
+
+            R.id.lnrSort -> toggleSort()
+
             R.id.rytSend -> {
-                //  Check if all are "PRESENT" based on isCurrentAttendanceType
-
-                val allPresent = studentsList?.all { student ->
-                    val parts = student.att_status.split("/")
-                    val currentStatus = when (isCurrentAttendanceType) {
-                        Constant.secondHalf -> parts.getOrNull(1) ?: Constant.P  // second half
-                        else -> parts.getOrNull(0) ?: Constant.P  // first half or full day
-                    }
-                    currentStatus.equals(Constant.P, ignoreCase = true)
-                } == true
-
-
-
-                if (!studentsList.isNullOrEmpty() && !allPresent) {
-                    Log.d("FinalList", studentsList.toString())
-                    showResumeListDialog(this, studentsList!!)
-                } else {
-                    Constant.showSendConfirmationDialog(
-                        this,
-                        getString(R.string.confirmation),
-                        getString(R.string.permission_ok),
-                        getString(R.string.Cancel),
-                        "",
-                        getString(R.string.are_you_sure_want_to_submit_the_attendance)
-                    ) { confirmed ->
-                        if (confirmed) {
-                            isMarkAttendance()
-                        }
-                    }
+                if (!studentsList.isNullOrEmpty()) {
+                    showResumeListDialog(studentsList!!)
                 }
             }
         }
     }
-
 
     private fun isMarkAttendance() {
         val hasAbsent = studentsList!!.any { student ->
@@ -692,7 +574,6 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
                 getString(R.string.something_went_wrong_please_try_again_later)
             )
         }
-
     }
 
     private fun isUpdateMarkAtttendance() {
@@ -742,10 +623,8 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
             Log.d("AttendanceList", studentsList.toString())
         }
         Constant.showLoading(this)
-        appViewModel?.isUpdateSendAbsenteeSMS(isAccessToken!!, jsonObject, this)
-
+        appViewModel?.isUpdateSendAbsenteeSMS(isAccessToken, jsonObject, this)
     }
-
 
     override fun onSelectionChanged(selectedIds: List<GetAttendanceStudentListData>) {
         selectedIds.forEach { updated ->
@@ -766,17 +645,14 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
                 else -> false
             }
         } == true
-
     }
-
 
     fun isCountAttendance() {
         val currentList = studentsList ?: return
 
-        var presentCount = 0
-        var absentCount = 0
-        var odCount = 0
-
+        var present = 0
+        var absent = 0
+        var onDuty = 0
 
         for (student in currentList) {
             val parts = student.att_status?.split("/") ?: listOf("P", "P")
@@ -785,7 +661,7 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
 
             // Decide which half to use based on current attendance type
             val currentStatus = when (isCurrentAttendanceType) {
-                "F" -> firstHalf             // Full day → take first half’s status
+                "F" -> firstHalf             // Full day → take first half's status
                 "FH" -> firstHalf            // First half → take first half
                 "SH" -> secondHalf           // Second half → take second half
                 else -> firstHalf
@@ -793,20 +669,20 @@ class AbsenteesStudentMark : BaseActivity<AbsenteesStudentMarkingBinding>(),
 
             // Count based on that selected status
             when (currentStatus) {
-                "P" -> presentCount++
-                "A" -> absentCount++
-                "OD" -> odCount++
-                "P~" -> presentCount++   //here late means we adding that in present
+                "P" -> present++
+                "A" -> absent++
+                "OD" -> onDuty++
+                "P~" -> present++   //here late means we adding that in present
             }
         }
 
-        binding.toolbarLayout.tvPresentCount.text =
-            if (presentCount > 0) String.format(Constant.time02d, presentCount) else Constant.zero
-        binding.toolbarLayout.tvAbsentCount.text =
-            if (absentCount > 0) String.format(Constant.time02d, absentCount) else Constant.zero
-        binding.toolbarLayout.tvodCount.text =
-            if (odCount > 0) String.format(Constant.time02d, odCount) else Constant.zero
-
+        presentCount = present
+        absentCount = absent
+        odCount = onDuty
+        binding.tvPresentCount.text = formatCount(present)
+        binding.tvAbsentCount.text = formatCount(absent)
+        binding.tvodCount.text = formatCount(onDuty)
+        // Seats row: one per student (design: present, then on duty, then absent)
+        binding.seatsView.setCounts(present, onDuty, absent)
     }
-
 }

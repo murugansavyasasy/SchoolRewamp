@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File picker sheet (filepick_bottom_sheet). -->
+<resources>
+    <dimen name="sc_pick_sheet_radius">28dp</dimen>
+    <dimen name="sc_pick_icon_box">60dp</dimen>
+    <dimen name="sc_pick_icon_radius">18dp</dimen>
+    <dimen name="sc_pick_pad">12dp</dimen>
+    <dimen name="sc_pick_label_sp">13.5sp</dimen>
+</resources>

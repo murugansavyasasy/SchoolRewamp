@@ -82,22 +82,23 @@
                 android:id="@+id/rlaLogout"
                 android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
-                android:minHeight="@dimen/fifty_four"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_weight="1"
                 android:background="@drawable/sc_btn_danger_18"
                 android:clickable="true"
-                android:focusable="true"
-                android:gravity="center">
+                android:focusable="true">
 
+                <!-- minHeight on the label (not the RelativeLayout): a wrap_content RelativeLayout with
+                     minHeight centres its child before the minimum applies, which pushed the label down -->
                 <TextView
                     android:id="@+id/lblLogout"
                     style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerInParent="true"
+                    android:layout_centerHorizontal="true"
                     android:drawablePadding="@dimen/eight"
                     android:gravity="center_vertical"
+                    android:minHeight="@dimen/fifty_four"
                     android:text="@string/lblLogout"
                     android:textColor="@color/white"
                     android:textSize="@dimen/seventeen_sp"

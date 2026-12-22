@@ -1,13 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW Report & Analytics (LsrwReportAndStatics). Module 8: light header with the month pill and the
+     empty state of the design ("Report & Analytics"); the report sections keep their existing look. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
+    <View
+        android:id="@+id/statusBarBackground"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/zero"
+        android:layout_alignParentTop="true"
+        android:background="@color/white" />
+
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/school_side_tool_bar" />
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/statusBarBackground" />
 
 
     <Spinner
@@ -192,19 +205,23 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <ImageView
+                <include
                     android:id="@+id/noDataImage"
-                    android:layout_width="@dimen/two_hundred"
-                    android:layout_height="@dimen/two_hundred"
-                    android:src="@drawable/nofilefoundsvg" />
+                    layout="@layout/lsrw_empty_chart" />
 
+                <!-- API message when sent (LsrwReportAndStatics) -->
                 <TextView
                     android:id="@+id/noDataFound"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text=""
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:layout_marginStart="@dimen/sc_page_gutter"
+                    android:layout_marginTop="@dimen/eighteen"
+                    android:layout_marginEnd="@dimen/sc_page_gutter"
+                    android:lineHeight="@dimen/twenty_four_sp"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_ink"
+                    android:textSize="@dimen/eighteen_sp" />
             </LinearLayout>
 
         </LinearLayout>

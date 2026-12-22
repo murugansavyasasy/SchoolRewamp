@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Confirm sheet note card (absent call warning) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/sixteen" />
+    <solid android:color="@color/sc_atr_note_bg" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_atr_note_line" />
+</shape>

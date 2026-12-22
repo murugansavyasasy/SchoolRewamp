@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): one academic year in the year dropdown (year text from
+     Constant.isAcademicYearList); selected = light brand row, brand text and a check -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_atm_dropdown_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/fourty_eight"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingEnd="@dimen/fourteen">
+
+    <TextView
+        android:id="@+id/lblAtmYear"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:lineHeight="@dimen/twenty_two_sp"
+        android:textColor="@color/sc_ink"
+        android:textSize="@dimen/sixteen_sp" />
+
+    <ImageView
+        android:id="@+id/imgAtmYearCheck"
+        android:layout_width="@dimen/eighteen"
+        android:layout_height="@dimen/eighteen"
+        android:layout_marginStart="@dimen/eight"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sc_check_bold_brand"
+        android:visibility="invisible" />
+</LinearLayout>

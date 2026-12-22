@@ -28,6 +28,18 @@ Unit tests: `./gradlew :app:testDefaultFlavorDebugUnitTest --tests "<class>"` (J
   `isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)`.
   Title `toolbarLayout.lblParentToolBar`, subtitle `toolbarLayout.lblSchoolName`, back `toolbarLayout.imgBack`.
   `isToolBarPrimarySchool` looks up `R.id.toolbarLayout` and `R.id.rytHeader` — any custom toolbar must keep both ids.
+- Edge-to-edge (every screen, both sides):
+  - Status bar and bottom navigation bar are always the same colour, and their icons the same light/dark.
+    `Utils/ScNavBar.kt` `matchNavBarToStatusBar(mainView, statusBarBg)` paints the root's bottom inset with the
+    status bar view's colour; it is already called inside the BaseActivity bar helpers (`isToolBarPrimarySchool`,
+    `isToolBarPrimaryParent`, `isPrioritySelection`, `isToolBarPrimaryTheme1`, `isToolBarPrimaryThemePassword`,
+    `classtesttool`). A screen with its own insets handling must call it too. Never colour the nav bar separately.
+  - Redesigned (light header via `applyScLightHeader`) screens: the `toolbarLayout` `<include>` must set
+    `android:layout_width="0dp"` + `android:layout_height="wrap_content"`, otherwise its constraints are ignored
+    and the header slides under the status bar.
+  - Centred text in a button: `SC.Text` sets `textAlignment=viewStart`, so add `android:textAlignment="center"`;
+    don't combine a RelativeLayout `minHeight` + `gravity="center"` with a `centerInParent` child (text drops).
+  - Check on the emulator with both gesture and 3-button navigation.
 - Common file viewer: `Constant.commonFileList.clear(); add(CommonFileData(type, path)); Constant.selectedFileIndex = 0;`
   start `CommonScreens/FilesViewActivity`. Types are exact upper-case names (`Constant.PDF`, `Constant.IMAGE`, ...).
 

@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.LSRW
 
+import com.vs.schoolmessenger.School.LSRW.Utils.LsrwTaskRow
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
@@ -126,6 +128,7 @@ class CreateNewTask : BaseActivity<CreateNewtaskLsrwBinding>(), View.OnClickList
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
         Constant.Remaining = MAX_FILES
 
         appViewModel = ViewModelProvider(this)[App::class.java]
@@ -135,8 +138,8 @@ class CreateNewTask : BaseActivity<CreateNewtaskLsrwBinding>(), View.OnClickList
         isAccessToken = isStaffDetails?.access_token
 
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.visibility = View.GONE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails?.school_name
+        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+        binding.toolbarLayout.lblSchoolName.text = getString(R.string.sc_lw_new_task)
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.edtdate.setOnClickListener {
             if (isSelectedDate.isNotEmpty()) {
@@ -188,6 +191,9 @@ class CreateNewTask : BaseActivity<CreateNewtaskLsrwBinding>(), View.OnClickList
         }
 
         binding.btnChooseRecipient.setOnClickListener(this)
+        // "Add a file" opens the same picker as the adapter's add tile; the calendar icon opens the date picker
+        binding.lnrAddFile.setOnClickListener { showBottomDialog() }
+        binding.imgOpenCalendar.setOnClickListener { binding.edtdate.performClick() }
 
         tabList = listOf(
             binding.listeningLayout,
@@ -210,7 +216,7 @@ class CreateNewTask : BaseActivity<CreateNewtaskLsrwBinding>(), View.OnClickList
 
         binding.rcyImages.visibility = View.VISIBLE
 
-        mAdapter = LSRWImagePickingAdapter(this, Constant.selectedFiles!!, this)
+        mAdapter = LSRWImagePickingAdapter(this, Constant.selectedFiles!!, this, showAddTile = false)
         binding.rcyImages.layoutManager = GridLayoutManager(this, 1)
         binding.rcyImages.adapter = mAdapter
 
@@ -358,8 +364,22 @@ class CreateNewTask : BaseActivity<CreateNewtaskLsrwBinding>(), View.OnClickList
 
 
     private fun setSelectedTab(selected: LinearLayout) {
-        tabList.forEach { it.setBackgroundResource(R.drawable.btn_unselected) }
-        selected.setBackgroundResource(R.drawable.btn_selected)
+        // Design tiles: selected = filled with the skill colour and lifted 3dp, others white with a line
+        val skills = mapOf(
+            binding.listeningLayout to Constant.Listening,
+            binding.speakingLayout to Constant.Speaking,
+            binding.readingLayout to Constant.Reading,
+            binding.writingLayout to Constant.Writing
+        )
+        tabList.forEach { tile ->
+            val on = tile == selected
+            tile.setBackgroundResource(if (on) R.drawable.sc_lw_tile_on else R.drawable.sc_lw_tile)
+            tile.backgroundTintList = if (on) {
+                ContextCompat.getColorStateList(this, LsrwTaskRow.skillStyle(skills[tile]).bg)
+            } else null
+            tile.translationY = if (on) resources.getDimension(R.dimen.sc_lw_tile_lift) else 0f
+            tile.isSelected = on
+        }
         selectedSkill = when (selected.id) {
             binding.listeningLayout.id -> Constant.Listening
             binding.speakingLayout.id -> Constant.Speaking

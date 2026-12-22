@@ -7,26 +7,31 @@ import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.flexbox.FlexWrap
+import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.LSRW.Adapter.LsRwDashboardAdapter
 import com.vs.schoolmessenger.School.LSRW.Adapter.LsrwAdapter
 import com.vs.schoolmessenger.School.LSRW.Adapter.LsrwCompletedAdapter
 import com.vs.schoolmessenger.School.LSRW.Adapter.LsrwFilterAdapter
 import com.vs.schoolmessenger.School.LSRW.Listener.lsrwskillreportlistener
 import com.vs.schoolmessenger.School.LSRW.Model.LsrwTask
 import com.vs.schoolmessenger.School.LSRW.Model.Overview
+import com.vs.schoolmessenger.School.LSRW.Utils.LsrwTaskRow
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.LsrwSkillMainBinding
 
 class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
@@ -41,7 +46,6 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
     private var isStaffDetails: StaffDetails? = null
 
     private lateinit var adapter: LsrwAdapter
-    private lateinit var dashboardviewadapter: LsRwDashboardAdapter
     private lateinit var completedviewadapter: LsrwCompletedAdapter
     private lateinit var filterAdapter: LsrwFilterAdapter
 
@@ -62,6 +66,7 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
 
@@ -69,49 +74,18 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
         isAccessToken = isStaffDetails?.access_token
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.text =
-            getString(R.string.listening_speaking_reading_writing)
+        binding.toolbarLayout.lblSchoolName.text = getString(R.string.sc_lw_subtitle)
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.newtaskbutton.setOnClickListener(this)
+        binding.lblActiveSeeAll.setOnClickListener { openActiveTasks() }
+        binding.lblCompletedSeeAll.setOnClickListener { openCompletedTasks() }
 
         binding.rcylsrwreport.layoutManager = LinearLayoutManager(this)
-        adapter = LsrwAdapter(
-            itemList = emptyList(),
-            context = this,
-            this,
-            noDataImage = binding.noDataImage,
-            noDataText = binding.noDataFound
-        )
+        adapter = LsrwAdapter(itemList = emptyList(), context = this, this)
         binding.rcylsrwreport.adapter = adapter
         binding.rcylsrwcompletedreport.layoutManager = LinearLayoutManager(this)
-        completedviewadapter = LsrwCompletedAdapter(
-            itemList = emptyList(),
-            context = this,
-            this,
-            noDataImage = binding.noDataImage,
-            noDataText = binding.noDataFound
-        )
+        completedviewadapter = LsrwCompletedAdapter(itemList = emptyList(), context = this, this)
         binding.rcylsrwcompletedreport.adapter = completedviewadapter
-        binding.rcylsrwheader.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        dashboardviewadapter = LsRwDashboardAdapter(
-            itemList = emptyList(),
-            context = this,
-            onDashboardClick = {
-                val intent = Intent(this, ActiveTaskList::class.java)
-                intent.putParcelableArrayListExtra(Constant.TASK_LIST, ArrayList(allTaskItems))
-                startActivity(intent)
-            },
-            onCompletedClick = {
-                val intent = Intent(this, CompletedTaskList::class.java)
-                intent.putParcelableArrayListExtra(
-                    Constant.COMPLETED_TASK_LIST,
-                    ArrayList(allCompletedItems)
-                )
-                startActivity(intent)
-            }
-        )
-        binding.rcylsrwheader.adapter = dashboardviewadapter
         fetchLsrwSkillReportData()
 
         appViewModel?.islsrwskillsreport?.observe(this) { response ->
@@ -119,7 +93,7 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
             if (response?.status == true && !response.data.isNullOrEmpty()) {
                 val data = response.data[0]
                 allOverviewItems = data.overview
-                dashboardviewadapter.updateList(allOverviewItems)
+                bindOverview(allOverviewItems)
                 allTaskItems = data.active
                 adapter.updateList(allTaskItems)
                 allCompletedItems = data.completed
@@ -169,6 +143,113 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
         super.onBackPressed()
     }
 
+    private fun openActiveTasks() {
+        val intent = Intent(this, ActiveTaskList::class.java)
+        intent.putParcelableArrayListExtra(Constant.TASK_LIST, ArrayList(allTaskItems))
+        startActivity(intent)
+    }
+
+    private fun openCompletedTasks() {
+        val intent = Intent(this, CompletedTaskList::class.java)
+        intent.putParcelableArrayListExtra(Constant.COMPLETED_TASK_LIST, ArrayList(allCompletedItems))
+        startActivity(intent)
+    }
+
+    /**
+     * Overview cards from skills-report `overview` (title / value / subtitle shown as sent), matched by the
+     * API titles. Tap: value 0 shows the info note, otherwise Active -> ActiveTaskList,
+     * Avg. Performance -> LsrwReportAndStatics, Completed -> CompletedTaskList (same targets as before).
+     */
+    private fun bindOverview(items: List<Overview>) {
+        binding.lnrOverview.visibility = if (items.isEmpty()) View.GONE else View.VISIBLE
+        val active = items.firstOrNull { it.title == Constant.Active_Tasks }
+        val avg = items.firstOrNull { it.title == Constant.Avg_Performance }
+        val completed = items.firstOrNull { it.title == Constant.Completed_Tasks }
+
+        binding.cardActiveTasks.visibility = if (active != null) View.VISIBLE else View.INVISIBLE
+        active?.let {
+            binding.lblActiveValue.text = it.value
+            binding.lblActiveTitle.text = it.title
+            binding.lblActiveSubtitle.text = it.subtitle
+        }
+        binding.cardActiveTasks.setOnClickListener { card ->
+            if (active?.value == Constant.zero) showInfoNote(card, getString(R.string.no_active_tasks_available))
+            else if (active != null) openActiveTasks()
+        }
+
+        binding.cardCompletedTasks.visibility = if (completed != null) View.VISIBLE else View.INVISIBLE
+        completed?.let {
+            binding.lblCompletedValue.text = it.value
+            binding.lblCompletedTitle.text = it.title
+            binding.lblCompletedSubtitle.text = it.subtitle
+        }
+        binding.cardCompletedTasks.setOnClickListener { card ->
+            if (completed?.value == Constant.zero) showInfoNote(card, getString(R.string.no_completed_tasks_available))
+            else if (completed != null) openCompletedTasks()
+        }
+
+        binding.cardAvgPerformance.visibility = if (avg != null) View.VISIBLE else View.GONE
+        avg?.let {
+            binding.lblAvgTitle.text = it.title
+            binding.lblAvgValue.text = it.value
+            binding.lblAvgSubtitle.text = it.subtitle
+        }
+        buildPerformanceGrid(LsrwTaskRow.parseRatio(avg?.value))
+        binding.cardAvgPerformance.setOnClickListener { card ->
+            if (avg?.value == Constant.zero) showInfoNote(card, getString(R.string.no_performance_data_available))
+            else if (avg != null) startActivity(Intent(this, LsrwReportAndStatics::class.java))
+        }
+    }
+
+    /** Avg. Performance squares: one per slot of "done/total" (at most 77 = 11 x 7, proportional above). */
+    private fun buildPerformanceGrid(ratio: Pair<Int, Int>?) {
+        val grid = binding.grdPerformance
+        grid.removeAllViews()
+        if (ratio == null || ratio.second == 0) {
+            grid.visibility = View.GONE
+            return
+        }
+        val maxCells = 77
+        val (done, total) = ratio
+        val cells = minOf(total, maxCells)
+        val filled = if (total <= maxCells) done else Math.round(done * maxCells.toFloat() / total)
+        val size = resources.getDimensionPixelSize(R.dimen.ten)
+        val gap = resources.getDimensionPixelSize(R.dimen.three)
+        val on = ContextCompat.getColorStateList(this, R.color.sc_lw_success)
+        val off = ContextCompat.getColorStateList(this, R.color.sc_lw_track)
+        val columns = grid.columnCount
+        for (i in 0 until cells) {
+            grid.addView(View(this).apply {
+                setBackgroundResource(R.drawable.sc_lw_r3)
+                backgroundTintList = if (i < filled) on else off
+            }, GridLayout.LayoutParams().apply {
+                width = size
+                height = size
+                if (i % columns != 0) marginStart = gap
+                if (i >= columns) topMargin = gap
+            })
+        }
+        grid.contentDescription = getString(R.string.sc_lw_performance_grid, done, total)
+        grid.visibility = View.VISIBLE
+    }
+
+    /** Navy info note under [anchor] (design "No active tasks"), with a light scrim over the page. */
+    private fun showInfoNote(anchor: View, message: String) {
+        val view = LayoutInflater.from(this).inflate(R.layout.lsrw_info_note, null)
+        view.findViewById<TextView>(R.id.lblInfoMessage).text = message
+        // inflated without a parent, so the note's 250dp width is given here
+        val popup = PopupWindow(
+            view, resources.getDimensionPixelSize(R.dimen.two_fifty), ViewGroup.LayoutParams.WRAP_CONTENT, true
+        )
+        popup.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        view.findViewById<View>(R.id.btnInfoOk).setOnClickListener { popup.dismiss() }
+        popup.setOnDismissListener { binding.viewInfoScrim.visibility = View.GONE }
+        binding.viewInfoScrim.visibility = View.VISIBLE
+        // bubble sits 12dp under the card; the note's top padding + pointer half take 10dp of that
+        popup.showAsDropDown(anchor, 0, resources.getDimensionPixelSize(R.dimen.two), android.view.Gravity.START)
+    }
+
+
     private fun RedirectToNewTaskPage() {
         val intent = Intent(this, CreateNewTask::class.java)
         startActivity(intent)
@@ -211,7 +292,16 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
             )
         }
 
-        filterAdapter = LsrwFilterAdapter(rearrangedFilters) { selectedFilter ->
+        // Chip text: skill names as the API sends them (activity_type); All / Pending / Completed localised
+        val labelOf: (String) -> String = {
+            when (it) {
+                allFilter -> getString(R.string.all)
+                pendingFilter -> getString(R.string.pending)
+                completedFilter -> getString(R.string.completed)
+                else -> it
+            }
+        }
+        filterAdapter = LsrwFilterAdapter(rearrangedFilters, labelOf) { selectedFilter ->
             val filteredActive: List<LsrwTask>
             val filteredCompleted: List<LsrwTask>
 
@@ -243,8 +333,7 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
             handleVisibility(filteredActive, filteredCompleted, getString(R.string.no_data_found))
         }
 
-        binding.rcyFilter.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        binding.rcyFilter.layoutManager = FlexboxLayoutManager(this).apply { flexWrap = FlexWrap.WRAP }
         binding.rcyFilter.adapter = filterAdapter
     }
 
@@ -257,19 +346,15 @@ class LsrwMain : BaseActivity<LsrwSkillMainBinding>(), View.OnClickListener,
         val hasActive = active.isNotEmpty()
         val hasCompleted = completed.isNotEmpty()
         binding.rcylsrwreport.visibility = if (hasActive) View.VISIBLE else View.GONE
-        binding.headerLabel.visibility = if (hasActive) View.VISIBLE else View.GONE
+        binding.lnrActiveHeader.visibility = if (hasActive) View.VISIBLE else View.GONE
         binding.rcylsrwcompletedreport.visibility = if (hasCompleted) View.VISIBLE else View.GONE
-        binding.completedLabel.visibility = if (hasCompleted) View.VISIBLE else View.GONE
+        binding.lnrCompletedHeader.visibility = if (hasCompleted) View.VISIBLE else View.GONE
         if (!hasActive && !hasCompleted) {
             binding.lytNoDataFound.visibility = View.VISIBLE
-            binding.noDataFound.visibility = View.VISIBLE
-            binding.noDataImage.visibility = View.VISIBLE
             binding.noDataFound.text = ErrorMsg
 
         } else {
             binding.lytNoDataFound.visibility = View.GONE
-            binding.noDataFound.visibility = View.GONE
-            binding.noDataImage.visibility = View.GONE
         }
     }
 

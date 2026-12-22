@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): tappable class row (sc_atm_row_card with a press ripple) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item android:drawable="@drawable/sc_atm_row_card" />
+</ripple>

@@ -199,7 +199,13 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
                 if (isAcademicYearList == data) return@observe
                 isAcademicYearList = data
                 val activeYear = data.find { it.current_academic_year == true }
-                Constant.isCurrentAcademicYearId = activeYear?.id!!
+                activeYear?.id?.let { Constant.isCurrentAcademicYearId = it }
+                // Screen opened without a year list (e.g. restored after the app process was killed):
+                // fill the dropdown now that get-academic-year-list answered
+                if (isAcademicYearId == -1) {
+                    isLoadAcademicYear(data)
+                    isAcademicYearId = data.firstOrNull()?.id ?: -1
+                }
             }
         }
 
@@ -255,8 +261,12 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
             }
         }
 
+        // Constant.isAcademicYearList is loaded by the dashboard; it is null when Android restores this
+        // screen after the app process was killed, so fetch it here instead of crashing
+        val hasYears = !isAcademicYearList.isNullOrEmpty()
         isLoadAcademicYear(isAcademicYearList)
-        isAcademicYearId = isAcademicYearList!![0].id
+        isAcademicYearId = isAcademicYearList?.firstOrNull()?.id ?: -1
+        if (!hasYears) isGetAcademicYear()
 
         binding.radioGroupSendTo.setOnCheckedChangeListener { group, checkedId ->
             for (i in 0 until group.childCount) {

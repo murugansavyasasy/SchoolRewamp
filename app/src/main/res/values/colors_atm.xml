@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (part A): Mark attendance screen (AttendanceMark) colour tokens that are not in colors_redesign.xml -->
+<resources>
+    <!-- Calendar: days after today / before the allowed range -->
+    <color name="sc_atm_day_disabled">#A3AEBF</color>
+    <!-- Calendar: soft Sunday column behind the grid -->
+    <color name="sc_atm_sunday_column">#FDF1F0</color>
+    <!-- Report counts (same tints as the roster summary) -->
+    <color name="sc_atm_present_soft">#F0F8F4</color>
+    <color name="sc_atm_absent_soft">#FDF3F2</color>
+    <color name="sc_atm_od_soft">#FFF8E8</color>
+</resources>

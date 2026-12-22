@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 part B: roster screen dimens not in values/dimens.xml -->
+<resources>
+    <dimen name="sc_atr_fifteen_point_five_sp">15.5sp</dimen>
+    <dimen name="sc_atr_sheet_panel">236dp</dimen>
+</resources>

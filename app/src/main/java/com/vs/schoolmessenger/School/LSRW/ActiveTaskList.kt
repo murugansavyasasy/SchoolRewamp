@@ -33,6 +33,7 @@ import com.vs.schoolmessenger.School.LSRW.Adapter.LsrwAdapter
 import com.vs.schoolmessenger.School.LSRW.Listener.lsrwskillreportlistener
 import com.vs.schoolmessenger.School.LSRW.Model.LsrwTask
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.ActivityTasklistBinding
 
@@ -67,6 +68,7 @@ class ActiveTaskList : BaseActivity<ActivityTasklistBinding>(), View.OnClickList
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -84,6 +86,9 @@ class ActiveTaskList : BaseActivity<ActivityTasklistBinding>(), View.OnClickList
             } else {
                 binding.rytSearchbox.visibility = View.VISIBLE
                 binding.txtSearchBox.text.clear()
+                binding.txtSearchBox.requestFocus()
+                androidx.core.view.WindowCompat.getInsetsController(window, binding.txtSearchBox)
+                    .show(androidx.core.view.WindowInsetsCompat.Type.ime())
             }
         }
 
@@ -101,14 +106,14 @@ class ActiveTaskList : BaseActivity<ActivityTasklistBinding>(), View.OnClickList
             ShowData()
             binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
             binding.rcyactivetaskrcy.layoutManager = LinearLayoutManager(this)
-            adapter = LsrwAdapter(
-                itemList = taskList,
-                context = this,
-                this,
-                noDataImage = binding.noDataImage,
-                noDataText = binding.noDataFound
-            )
+            adapter = LsrwAdapter(itemList = taskList, context = this, this)
             binding.rcyactivetaskrcy.adapter = adapter
+        }
+
+        binding.imgSearchClose.setOnClickListener {
+            binding.txtSearchBox.text.clear()
+            binding.rytSearchbox.visibility = View.GONE
+            binding.root.hideKeyboard()
         }
 
         binding.txtSearchBox.addTextChangedListener(object : TextWatcher {

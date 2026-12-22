@@ -495,14 +495,18 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         val alertMessage: TextView = view.findViewById(R.id.alertMessage)
         alertTitle.text = Constant.isGlobalVariableData!!.contact_alert_title
         alertMessage.text = Constant.isGlobalVariableData!!.contact_alert_content
+        // caller name in the illustration = the name the contact is saved with (API contact_display_name)
+        view.findViewById<TextView>(R.id.lblScpCallerName).text =
+            Constant.isGlobalVariableData!!.contact_display_name?.takeIf { it.isNotBlank() } ?: getString(R.string.app_name)
 
-        val btnSave: TextView = view.findViewById(R.id.lblSave)
+        // lblSave is the button row (icon + label) in the redesigned popup
+        val btnSave: View = view.findViewById(R.id.lblSave)
         val btnNo: TextView = view.findViewById(R.id.lblNo)
 
         val rootView = requireActivity().findViewById<ViewGroup>(android.R.id.content)
 
         val dimView = View(activity).apply {
-            setBackgroundColor(AppColors.get(R.color.light_gray_8))
+            setBackgroundColor(AppColors.get(R.color.sc_scp_scrim)) // design scrim
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
@@ -535,6 +539,9 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         btnNo.setOnClickListener {
             closePopup()
         }
+        // design: the close (X) button and a tap on the dimmed background also dismiss
+        view.findViewById<View>(R.id.btnScpClose).setOnClickListener { closePopup() }
+        dimView.setOnClickListener { closePopup() }
         dimView.isFocusable = true
         dimView.isFocusableInTouchMode = true
     }

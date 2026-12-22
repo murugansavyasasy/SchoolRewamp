@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 part B: roster screen (AbsenteesStudentMark), confirm sheet and success dialog colours -->
+<resources>
+    <color name="sc_atr_seg_track">#F1F4F9</color>
+    <color name="sc_atr_switch_off">#CBD5E3</color>
+    <color name="sc_atr_tile_present">#F0F8F4</color>
+    <color name="sc_atr_tile_absent">#FDF3F2</color>
+    <color name="sc_atr_tile_od">#FFF8E8</color>
+    <color name="sc_atr_card_absent_bg">#FFF7F6</color>
+    <color name="sc_atr_card_absent_line">#F3CBC6</color>
+    <color name="sc_atr_card_od_bg">#FFFBF2</color>
+    <color name="sc_atr_card_od_line">#F0DCAA</color>
+    <color name="sc_atr_avatar_absent">#FDECEA</color>
+    <color name="sc_atr_seat_od_ring">#E7C471</color>
+    <color name="sc_atr_seat_absent_ring">#E2A39C</color>
+    <color name="sc_atr_note_bg">#FFF4F2</color>
+    <color name="sc_atr_note_line">#F4CFC9</color>
+    <color name="sc_atr_note_text">#9C2A21</color>
+    <color name="sc_atr_remove_bg">#FDECEA</color>
+    <color name="sc_atr_knob_shadow">#4D091C3E</color>
+    <color name="sc_atr_ripple_light">#33FFFFFF</color>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strike line through the "Spam?" tag (used as the tag's foreground): 2dp, 6dp in from each side -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="@dimen/two"
+        android:gravity="fill_horizontal|center_vertical"
+        android:left="@dimen/six"
+        android:right="@dimen/six">
+        <shape>
+            <solid android:color="@color/sc_danger" />
+            <corners android:radius="@dimen/one" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,230 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign (Mark student attendance roster header): white bar with back, title + class-section, and search.
+     Used only by AbsenteesStudentMark (include id toolbarLayout). isToolBarPrimarySchool needs toolbarLayout +
+     rytHeader; applyScLightHeader restyles imgBack / lytTitleAndName / lblParentToolBar / lblSchoolName. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:clipChildren="false"
-    android:clipToPadding="false"
-    android:paddingBottom="@dimen/fifty">
+    android:layout_height="wrap_content">
 
     <RelativeLayout
         android:id="@+id/rytHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_header_rounded"
-        android:paddingBottom="@dimen/eighty">
+        android:background="@color/white"
+        android:paddingTop="@dimen/six"
+        android:paddingBottom="@dimen/six">
 
-        <RelativeLayout
+        <ImageView
+            android:id="@+id/imgBack"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/four"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/back"
+            android:padding="@dimen/twele"
+            android:src="@drawable/ic_sc_caret_left" />
+
+        <LinearLayout
+            android:id="@+id/lytTitleAndName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten">
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/four"
+            android:layout_toStartOf="@+id/imgSearch"
+            android:layout_toEndOf="@+id/imgBack"
+            android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/imgBack"
-                android:layout_width="@dimen/thirty_five"
-                android:layout_height="@dimen/thirty_five"
-                android:layout_centerVertical="true"
-                android:src="@drawable/left_arrow">
-
-            </ImageView>
-
-            <LinearLayout
-                android:id="@+id/lytTitleAndName"
+            <!-- Constant.isSelectedMenuName (menu title) -->
+            <TextView
+                android:id="@+id/lblParentToolBar"
+                style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@+id/imgSearch"
-                android:layout_toEndOf="@+id/imgBack"
-                android:orientation="vertical">
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/twenty_four_sp"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/nineteen_sp"
+                tools:text="Mark student attendance" />
 
-                <TextView
-                    android:id="@+id/lblParentToolBar"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="I-B"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/fifteen_sp">
+            <!-- "class_name-section_name" from Constant.isMarkAttendanceDataSending -->
+            <TextView
+                android:id="@+id/lblSchoolName"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/one"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                tools:text="LKG-A" />
+        </LinearLayout>
 
-                </TextView>
-
-                <TextView
-                    android:id="@+id/lblSchoolName"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="New School Rewamp Chennai"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/twele_sp"
-                    android:visibility="visible">
-
-                </TextView>
-
-            </LinearLayout>
-
-            <ImageView
-                android:id="@+id/imgSearch"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/fifteen"
-                android:src="@drawable/search_icon">
-
-            </ImageView>
-        </RelativeLayout>
+        <ImageView
+            android:id="@+id/imgSearch"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="@dimen/eight"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/sc_atr_search_students"
+            android:padding="@dimen/twele"
+            android:src="@drawable/ic_sc_search"
+            app:tint="@color/sc_ink" />
     </RelativeLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignBottom="@id/rytHeader"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:gravity="center_horizontal"
-        android:orientation="horizontal"
-        android:paddingBottom="@dimen/five"
-        android:translationY="@dimen/fifty"
-        android:weightSum="4.5">
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/eight"
-            android:layout_weight="1"
-            app:cardBackgroundColor="@android:color/white"
-            app:cardCornerRadius="@dimen/twele"
-            app:cardElevation="@dimen/six">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingVertical="@dimen/twenty_five">
-
-                <TextView
-                    android:id="@+id/tvTotalStrengthCount"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="-"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/twenty_two_sp" />
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/total"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <!-- Present Card -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/eight"
-            android:layout_weight="1"
-            app:cardBackgroundColor="@android:color/white"
-            app:cardCornerRadius="@dimen/twele"
-            app:cardElevation="@dimen/six">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingVertical="@dimen/twenty_five">
-
-                <TextView
-                    android:id="@+id/tvPresentCount"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="-"
-                    android:textColor="@color/green_3"
-                    android:textSize="@dimen/twenty_two_sp" />
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/present"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <!-- Absent Card -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            app:cardBackgroundColor="@android:color/white"
-            app:cardCornerRadius="@dimen/twele"
-            app:cardElevation="@dimen/six">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingVertical="@dimen/twenty_five">
-
-                <TextView
-                    android:id="@+id/tvAbsentCount"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="-"
-                    android:textColor="@color/light_red_2"
-                    android:textSize="@dimen/twenty_two_sp" />
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Absent"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/eight"
-            android:layout_weight="1"
-            app:cardBackgroundColor="@android:color/white"
-            app:cardCornerRadius="@dimen/twele"
-            app:cardElevation="@dimen/six">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingVertical="@dimen/twenty_five">
-
-                <TextView
-                    android:id="@+id/tvodCount"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="-"
-                    android:textColor="@color/light_yellow_6"
-                    android:textSize="@dimen/twenty_two_sp" />
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="On Duty"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-    </LinearLayout>
 
 </RelativeLayout>

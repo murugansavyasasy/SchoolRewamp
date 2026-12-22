@@ -1,62 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign (confirm sheet row, design frame Attendance-Confirm): name, admission / roll no and a Remove pill.
+     Used only by AbsenteesFinalListAdapter. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:layout_marginBottom="@dimen/eight"
+    android:background="@drawable/sc_atr_sheet_row"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingTop="@dimen/ten"
+    android:paddingEnd="@dimen/ten"
+    android:paddingBottom="@dimen/ten">
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
-        android:background="@drawable/rect_shadow_white"
-        android:gravity="center"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/five"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingVertical="@dimen/five">
-
-            <TextView
-                android:id="@+id/lblName"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="@dimen/sixteen_sp" />
-
-            <TextView
-                android:id="@+id/lblRegNo"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textColor="@color/mild_grey_dark" />
-
-            <TextView
-                android:id="@+id/lblAdmissionNo"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textColor="@color/mild_grey_dark" />
-        </LinearLayout>
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/btnRemove"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
+            android:id="@+id/lblName"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/five"
-            android:background="@drawable/red_rounded_rectangle"
-            android:gravity="center"
-            android:paddingHorizontal="@dimen/ten"
-            android:paddingVertical="@dimen/five"
-            android:text="@string/remove"
-            android:textColor="@color/white" />
+            android:ellipsize="end"
+            android:lineHeight="@dimen/twenty_two_sp"
+            android:maxLines="2"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/sixteen_sp"
+            tools:text="Balu Saran" />
+
+        <!-- admission_no / roll_no from get-student-list (hidden when both are empty) -->
+        <TextView
+            android:id="@+id/lblAdmissionNo"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/one"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="Admission no: SS-29" />
     </LinearLayout>
 
-    <!--   if suppose OD feature comes  we use rect_red_stroke drawable for absent  and yellow stoke for OD(OD drawable we not created)  -->
+    <TextView
+        android:id="@+id/btnRemove"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/fourty_four"
+        android:layout_marginStart="@dimen/twele"
+        android:background="@drawable/sc_atr_remove_pill"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:maxLines="1"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:text="@string/remove"
+        android:textColor="@color/sc_danger"
+        android:textSize="@dimen/fourteen_sp" />
 </LinearLayout>

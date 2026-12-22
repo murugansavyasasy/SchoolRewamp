@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW report month pill: soft brand fill, r22 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#14185CC7">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/twenty_two" />
+            <solid android:color="@color/sc_lw_brand_bg" />
+        </shape>
+    </item>
+</ripple>

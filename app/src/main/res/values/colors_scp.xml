@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Save-contacts popup (design frame Principal-SaveContacts) -->
+<resources>
+    <color name="sc_scp_scrim">#8F091C3E</color>
+    <color name="sc_scp_illus">#EEF4FE</color>
+    <color name="sc_scp_ring">#DCE8FB</color>
+    <color name="sc_scp_ring_strong">#C9DCF8</color>
+    <color name="sc_scp_spam_bg">#FDECEA</color>
+    <color name="sc_scp_spam_stroke">#F4C7C2</color>
+    <color name="sc_scp_close_bg">#EBFFFFFF</color>
+</resources>

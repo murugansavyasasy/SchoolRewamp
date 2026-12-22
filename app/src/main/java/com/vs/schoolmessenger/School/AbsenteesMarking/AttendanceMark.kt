@@ -2,8 +2,6 @@ package com.vs.schoolmessenger.School.AbsenteesMarking
 
 import android.content.Intent
 import android.graphics.PorterDuff
-import android.graphics.drawable.GradientDrawable
-import android.support.annotation.DrawableRes
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableString
@@ -11,59 +9,54 @@ import android.text.SpannableStringBuilder
 import android.text.TextWatcher
 import android.text.style.AbsoluteSizeSpan
 import android.text.style.ForegroundColorSpan
-import android.util.Log
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import android.widget.AdapterView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
-import android.widget.Toast
-import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.google.gson.JsonArray
-import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
-import com.vs.schoolmessenger.CommonScreens.SchoolList.AcademicYearAdapter
-import com.vs.schoolmessenger.CommonScreens.SelectRecipient.SectionList.Section
-import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.Standard
-import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.StandardDropDownListAdapter
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingAdapter.AttendanceStudentReportAdapter
 import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingModel.MarkAttendanceDataSending
 import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingModel.StudentAttendanceReportData
-import com.vs.schoolmessenger.School.AbsenteesMarking.CustomCalendarFragement.CustomCalendarFragment
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
-import com.vs.schoolmessenger.Utils.SectionDropDownListAdapter
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.AttendanceMarkBinding
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
-class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
-    CustomCalendarFragment.CalendarDateListener, View.OnClickListener {
-
+/**
+ * Mark student attendance (Module 7 redesign).
+ * Mark attendance tab: calendar (today minus 1 year .. today) -> academic year -> Full day / Half day ->
+ * "Standards" list (get-standards, one row per class-section) -> Mark opens AbsenteesStudentMark.
+ * Reports tab: same calendar / year / list; a class row shows that class's report for the picked date here.
+ * Nothing is passed by Intent: the picked class, date and type go through Constant.isMarkAttendanceDataSending
+ * (isSaveMarkAttendanceDetails), as before.
+ */
+class AttendanceMark : BaseActivity<AttendanceMarkBinding>(), View.OnClickListener {
 
     lateinit var mAdapter: AttendanceStudentReportAdapter
-    private lateinit var studentsList: List<StudentAttendanceReportData>
+    private var studentsList: List<StudentAttendanceReportData> = emptyList()
     private var appViewModel: App? = null
-    var isSection: List<Section>? = null
     private var isAccessToken: String? = null
     private var isStandardName: String? = null
     private var isSectionName: String? = null
-    private var isSelectedIds: List<String>? = null
-    var isValidAcademicYear = false
     var isAcademicYear: List<AcademicYear>? = null
     var AllPresent = ""
     var SessionType = ""
@@ -76,14 +69,17 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
     var isAcademicYearId = -1
 
     var SelectedDate: String? = null
-    var isCurrentAcademicYear = true
-    var isSectionId = -1
-    var isGetStandard: List<Standard>? = null
     private var isStandardId: Int? = null
     private var SectionID: Int? = null
-    private var callApi = false
-    private var hasUserSelectedSection = false
 
+    /** true = Reports tab */
+    private var callApi = false
+
+    private lateinit var classAdapter: AttendanceClassAdapter
+    private var yearPopup: PopupWindow? = null
+
+    // Selected date label, e.g. "Tue, Dec 15 2026" (device locale)
+    private val dateLabelFormatter = DateTimeFormatter.ofPattern("EEE, MMM d yyyy", Locale.getDefault())
 
     override fun getViewBinding(): AttendanceMarkBinding {
         return AttendanceMarkBinding.inflate(layoutInflater)
@@ -95,231 +91,94 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
+        // Reports search field: keep it above the keyboard
+        keepContentAboveKeyboard()
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         AttendanceType = Constant.fullDay
-        isSelectedDate = LocalDate.now()
-        binding.AttendanceSelectedDate.text = Constant.formatToPretty(isSelectedDate.toString())
-        SelectedDate = Constant.formatToUi2(isSelectedDate.toString())
+        // Today is picked at start: sets SelectedDate ("dd-MM-yyyy", sent to the APIs) and the date label
+        onDateSelected(LocalDate.now())
         binding.imgInfo.setColorFilter(
-            ContextCompat.getColor(this, R.color.PrimaryColor),
+            ContextCompat.getColor(this, R.color.sc_primary_strong),
             PorterDuff.Mode.SRC_IN
         )
-
-        styleLabel(
-            binding.lblFullDay,
-            R.drawable.mild_gray_radius,
-            R.color.PrimaryColor,
-            R.color.white
-        )
-        styleLabel(binding.lblHalfDay, R.drawable.mild_gray_radius, R.color.gray, R.color.black)
-
-        binding.rlaStandard.setOnClickListener(this)
-        binding.rlaSection.setOnClickListener(this)
-        binding.btnAbsent.setOnClickListener(this)
-        binding.imgSearch.setOnClickListener(this)
-        binding.btnSelectPresent.setOnClickListener(this)
 
         binding.lblFullDay.setOnClickListener(this)
         binding.lblHalfDay.setOnClickListener(this)
         binding.lblFirstHalf.setOnClickListener(this)
         binding.lblSecondHalf.setOnClickListener(this)
-        updateActionButtonsState()
+        binding.rytAcademicYear.setOnClickListener(this)
+        binding.imgCloseReport.setOnClickListener(this)
+        showAttendanceType()
+
         isStaffDetails = SharedPreference.getStaffDetails(this)
         isAccessToken = isStaffDetails!!.access_token
-        Log.d("isAccessToken", isStaffDetails!!.access_token)
+        // Title = the menu name from the dashboard; subtitle = the chosen school (StaffDetails)
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
         binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
-        loadFromCalendar()
+
+        // Calendar: same range as before (one year back .. today); days after today can't be picked
+        val today = LocalDate.now()
+        AttendanceMarkCalendar(
+            monthTitle = binding.lblCalendarMonth,
+            prevButton = binding.imgPrevMonth,
+            nextButton = binding.imgNextMonth,
+            grid = binding.lnrCalendarGrid,
+            minDate = today.minusYears(1),
+            maxDate = today,
+            selected = today,
+            onDateSelected = ::onDateSelected
+        )
+
+        // Standards list: one row per class-section of get-standards
+        classAdapter = AttendanceClassAdapter { row -> onClassPicked(row) }
+        binding.rcyClasses.layoutManager = LinearLayoutManager(this)
+        binding.rcyClasses.adapter = classAdapter
+        binding.rcyClasses.isNestedScrollingEnabled = false
 
         binding.imgSearchicon.setOnClickListener {
-            if (binding.rytSearchbox.visibility == View.VISIBLE) {
-                binding.rytSearchbox.visibility = View.GONE
-                binding.txtSearchBox.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.toolbarLayout.imgSearch.windowToken, 0)
-            } else {
-                binding.rytSearchbox.visibility = View.VISIBLE
-                binding.txtSearchBox.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.toolbarLayout.imgSearch.windowToken, 0)
-
-            }
+            binding.txtSearchBox.text.clear()
+            binding.rytSearchbox.visibility =
+                if (binding.rytSearchbox.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+            hideKeyboard()
         }
 
         binding.imgInfo.setOnClickListener {
             showCustomPopupMenu()
         }
 
-
-        binding.lnrTabOneName.setOnClickListener {
-            binding.lnrTabOneName.isEnabled = false
-            binding.lnrTabTwoName.isEnabled = true
-            binding.line1.setBackgroundResource(R.color.PrimaryColor)
-            binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.line2.setBackgroundResource(R.color.athens_gray)
-            callApi = false
-            binding.txtSearchBox.text.clear()
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(binding.txtSearchBox.windowToken, 0)
-            binding.calendarFromFragmentContainer.visibility = View.VISIBLE
-            binding.lnrAttendanceReport.visibility = View.GONE
-            binding.rytSearchbox.visibility = View.GONE
-            loadFromCalendar()
-            isGetStandardSection()
-        }
-
-        binding.lnrTabTwoName.setOnClickListener {
-            binding.lnrTabOneName.isEnabled = true
-            binding.lnrTabTwoName.isEnabled = false
-            binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.line2.setBackgroundResource(R.color.PrimaryColor)
-            binding.line1.setBackgroundResource(R.color.athens_gray)
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(binding.txtSearchBox.windowToken, 0)
-            callApi = true
-            binding.rytSearchbox.visibility = View.GONE
-            binding.btnAbsent.visibility = View.GONE
-            binding.lnrClasses2.visibility = View.GONE
-            binding.lnrClasses1.visibility = View.GONE
-            binding.lblAttendanceOptions.visibility = View.GONE
-            binding.rcyAttendanceReport.visibility = View.VISIBLE
-            binding.calendarFromFragmentContainer.visibility = View.VISIBLE
-            binding.lnrAttendanceReport.visibility = View.VISIBLE
-            loadData()
-        }
-
+        binding.lnrTabOneName.setOnClickListener { selectTab(reports = false) }
+        binding.lnrTabTwoName.setOnClickListener { selectTab(reports = true) }
+        selectTab(reports = false)
 
         binding.txtSearchBox.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-
-            }
-
+            override fun afterTextChanged(s: Editable?) {}
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                Log.d("TEXTCOMING", "Text changed to: ${s.toString()}")
                 filter(s.toString())
             }
         })
 
-
-        appViewModel!!.isSendAbsenteeSMS?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    Constant.hideLoading(this@AttendanceMark)
-                    Log.d("isSendAbsenteeSMS", response.message)
-                    Constant.showDataValidation(
-                        resources.getString(R.string.success),
-                        response.message,
-                        this
-                    )
-                } else {
-                    Constant.showDataValidation(
-                        resources.getString(R.string.fail),
-                        response.message,
-                        this
-                    )
-                }
-            } else {
-                Constant.showDataValidation(
-                    getString(R.string.fail),
-                    getString(R.string.something_went_wrong_please_try_again_later),
-                    this
-                )
-            }
-        }
-
+        // Academic years: Constant.isAcademicYearList (get-academic-year-list, current year first)
         isAcademicYear = isAcademicYearList
-        isValidAcademicYear =
-            isAcademicYear?.any { it.current_academic_year == true } == true
-        isAcademicYearId = isAcademicYear!![0].id
-        isCurrentAcademicYear = isAcademicYear!![0].current_academic_year
-        isLoadAcademicYear(isAcademicYear)
+        isAcademicYear?.firstOrNull()?.let { selectAcademicYear(it, reload = false) }
         isGetStandardSection()
-
 
         appViewModel!!.isStandardSectionList?.observe(this) { response ->
             Constant.hideLoading(this@AttendanceMark)
-            if (response != null) {
-                if (response.status) {
-                    isGetStandard = response.data
-                    isGetStandard?.size?.let {
-                        if (it > 0) {
-                            binding.lnrClasses.visibility = View.VISIBLE
-                            isStandardId = isGetStandard!!.get(0).id
-                            if (isGetStandard!!.get(0).sections.size > 0) {
-                                isSection = isGetStandard!!.get(0).sections
-                                SectionID = isGetStandard!!.get(0).sections.get(0).id
-                            } else {
-                                Toast.makeText(
-                                    this,
-                                    getString(R.string.no_section_found),
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                            isLoadStandard(isGetStandard)
-                            val firstStandard = isGetStandard!![0]
-                            binding.calendarFromFragmentContainer.visibility = View.VISIBLE
-                            binding.lnrClasses.visibility = View.VISIBLE
-                            binding.btnAbsent.visibility = View.VISIBLE
-                            binding.lblAttendanceOptions.visibility = View.VISIBLE
-                            binding.lnrClasses1.visibility = View.VISIBLE
-                            binding.lytNoDataFound1.visibility = View.GONE
-                            //To Assign Standard and Section in early to use in AbsenteesStudentMark.kt
-                            updateStandardAndSection(firstStandard)
-                            if (callApi) {
-                                binding.btnAbsent.visibility = View.GONE
-                                binding.lnrClasses2.visibility = View.GONE
-                                binding.lnrClasses1.visibility = View.GONE
-                                binding.lblAttendanceOptions.visibility = View.GONE
-                                loadData()
-                                ShowData()
-                            }
-                        } else {
-                            if (callApi) {
-                                binding.btnAbsent.visibility = View.GONE
-                                binding.lnrClasses2.visibility = View.GONE
-                                binding.lnrClasses1.visibility = View.GONE
-                                binding.lblAttendanceOptions.visibility = View.GONE
-                                binding.lnrAttendanceReport.visibility = View.GONE
-                            }
-                            isStandardId = null
-                            SectionID = null
-                            binding.lnrClasses.visibility = View.GONE
-                            binding.btnAbsent.visibility = View.GONE
-                            binding.lblAttendanceOptions.visibility = View.GONE
-                            binding.lnrClasses1.visibility = View.GONE
-                            binding.lnrClasses2.visibility = View.GONE
-                            binding.lytNoDataFound1.visibility = View.VISIBLE
-                            binding.noDataFound1.text = getString(R.string.no_standard_found)
-                        }
-                    }
-                } else {
-                    isStandardId = null
-                    SectionID = null
-                    if (callApi) {
-                        binding.btnAbsent.visibility = View.GONE
-                        binding.lnrClasses2.visibility = View.GONE
-                        binding.lnrClasses1.visibility = View.GONE
-                        binding.lblAttendanceOptions.visibility = View.GONE
-                        binding.lnrAttendanceReport.visibility = View.GONE
-                    }
-                    binding.lnrClasses.visibility = View.GONE
-                    binding.btnAbsent.visibility = View.GONE
-                    binding.lblAttendanceOptions.visibility = View.GONE
-                    binding.lnrClasses1.visibility = View.GONE
-                    binding.lnrClasses2.visibility = View.GONE
-                    binding.lytNoDataFound1.visibility = View.VISIBLE
-                    binding.noDataFound1.text = response.message
-                }
-
+            if (response != null && response.status) {
+                val rows = AttendanceClassRow.from(response.data)
+                classAdapter.submit(rows, callApi)
+                if (rows.isEmpty()) showNoStandards(null) else binding.lytNoDataFound1.visibility = View.GONE
+            } else {
+                classAdapter.submit(emptyList(), callApi)
+                showNoStandards(response?.message)
             }
+            // The year changed: a report that was open belongs to the old list
+            closeReport()
         }
 
         appViewModel!!.isGetStudentAttendanceReportData?.observe(this) { response ->
@@ -339,26 +198,23 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
                         binding.marqueeText.visibility = View.GONE
                     }
 
-                    studentsList?.size?.let {
-                        if (it > 0) {
-                            ShowData()
-                            loadStudentReport(studentsList)
-                            binding.imgSearchicon.visibility = View.VISIBLE
-                            binding.rytInfoDetails.visibility = View.VISIBLE
-                            binding.lnrAttendancePercentageRate.visibility = View.VISIBLE
+                    if (studentsList.isNotEmpty()) {
+                        ShowData()
+                        loadStudentReport(studentsList)
+                        binding.imgSearchicon.visibility = View.VISIBLE
+                        binding.rytInfoDetails.visibility = View.VISIBLE
+                        binding.lnrAttendancePercentageRate.visibility = View.VISIBLE
+                    } else {
+                        if (response.message == Constant.This_day_is_marked_as_a_holiday) {
+                            ErrorMessage(response.message, R.drawable.no_holiday_message)
                         } else {
-                            if (response.message == Constant.This_day_is_marked_as_a_holiday) {
-                                ErrorMessage(response.message, R.drawable.no_holiday_message)
-                            } else {
-                                ErrorMessage(response.message, R.drawable.no_attendance_taken)
-                            }
-                            binding.rcyAttendanceReport.visibility = View.GONE
-                            binding.imgSearchicon.visibility = View.GONE
-                            binding.rytInfoDetails.visibility = View.GONE
-                            binding.lnrAttendancePercentageRate.visibility = View.GONE
+                            ErrorMessage(response.message, R.drawable.no_attendance_taken)
                         }
+                        binding.rcyAttendanceReport.visibility = View.GONE
+                        binding.imgSearchicon.visibility = View.GONE
+                        binding.rytInfoDetails.visibility = View.GONE
+                        binding.lnrAttendancePercentageRate.visibility = View.GONE
                     }
-
                 } else {
                     binding.marqueeText.visibility = View.GONE
 
@@ -383,8 +239,66 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
                 binding.lnrAttendancePercentageRate.visibility = View.GONE
             }
         }
+    }
 
+    /** Mark attendance (reports = false) / Reports (reports = true) segment. */
+    private fun selectTab(reports: Boolean) {
+        callApi = reports
+        binding.lnrTabOneName.isSelected = !reports
+        binding.lnrTabTwoName.isSelected = reports
+        binding.lnrTabOneName.isEnabled = reports
+        binding.lnrTabTwoName.isEnabled = !reports
+        hideKeyboard()
+        // Full day / Half day only matters for marking
+        showAttendanceType()
+        classAdapter.setReportMode(reports)
+        closeReport()
+    }
 
+    /** "No standards found." — the API message when one is sent, else the default text. */
+    private fun showNoStandards(message: String?) {
+        binding.lytNoDataFound1.visibility = View.VISIBLE
+        binding.noDataFound1.text =
+            if (message.isNullOrBlank()) getString(R.string.sc_atm_no_standards) else message
+    }
+
+    /** A class-section row was tapped: Mark tab opens the roster, Reports tab shows its report here. */
+    private fun onClassPicked(row: AttendanceClassRow) {
+        // Ids and names from get-standards (Standard / Section)
+        isStandardId = row.standard.id
+        isStandardName = row.standard.name
+        SectionID = row.section.id
+        isSectionName = row.section.name
+        if (callApi) {
+            binding.lblReportClassName.text = row.title
+            binding.lnrStandards.visibility = View.GONE
+            binding.lnrReportClass.visibility = View.VISIBLE
+            binding.rytSearchbox.visibility = View.GONE
+            binding.txtSearchBox.text.clear()
+            loadData()
+        } else {
+            //We are saving the details in Data class to use in the next screen
+            isSaveMarkAttendanceDetails()
+            startActivity(Intent(this, AbsenteesStudentMark::class.java))
+        }
+    }
+
+    /** Back from a class report to the Standards list. */
+    private fun closeReport() {
+        binding.lnrReportClass.visibility = View.GONE
+        binding.lnrAttendanceReport.visibility = View.GONE
+        binding.rytSearchbox.visibility = View.GONE
+        binding.txtSearchBox.text.clear()
+        binding.lnrStandards.visibility = View.VISIBLE
+    }
+
+    private fun showSelectedDate(date: LocalDate) {
+        binding.AttendanceSelectedDate.text = date.format(dateLabelFormatter)
+    }
+
+    private fun hideKeyboard() {
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(binding.txtSearchBox.windowToken, 0)
     }
 
     private fun setMarqueeText(textView: TextView, message: String) {
@@ -412,33 +326,24 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
         }
     }
 
-
     private fun filter(text: String) {
+        if (!::mAdapter.isInitialized) return
         val filteredList = if (text.isBlank()) {
             studentsList
         } else {
-
             val searchWords = text.trim().lowercase().split("\\s+".toRegex())
-
             studentsList.filter { student ->
                 val fieldsToSearch = listOf(
                     student.student_name.lowercase(),
                     student.admission_no.lowercase(),
                 )
-
-                // Check if ALL search words are found in ANY of the fields(feildTosearch List i.e admission_no,student_name...etc)
-                searchWords.all { word ->
-                    fieldsToSearch.any { field ->
-                        field.contains(word)
-                    }
-                }
+                // Every search word must be found in one of the fields
+                searchWords.all { word -> fieldsToSearch.any { field -> field.contains(word) } }
             }
         }
 
         if (filteredList.isNotEmpty()) {
-            Log.d("Filter Coming", filteredList.toString())
             mAdapter.updateData(filteredList)
-            Log.d("Filter Caming", filteredList.toString())
             ShowData()
         } else {
             binding.rcyAttendanceReport.visibility = View.GONE
@@ -446,61 +351,9 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
         }
     }
 
-
     private fun isGetStandardSection() {
         Constant.showLoading(this@AttendanceMark)
         appViewModel!!.isGetStandardSection(isAccessToken!!.toString(), isAcademicYearId, this)
-    }
-
-
-    private fun updateStandardAndSection(standard: Standard?) {
-        if (standard == null) {
-            // No Standard Found
-            isStandardId = null
-            SectionID = null
-            isStandardName = null
-            isSectionName = null
-
-            binding.rlaSection.isEnabled = false
-            binding.rlaSection.isClickable = false
-            //Checking Whether to enable the Select All as present and Mark Absentees button
-            updateActionButtonsState()
-            return
-        }
-        // Set selected Standard
-        isStandardId = standard.id
-        isSection = standard.sections
-
-        isStandardName = standard.name
-        val sections = standard.sections
-        if (!sections.isNullOrEmpty()) {
-            val defaultSection = sections[0]
-            SectionID = defaultSection.id
-            isSectionName = defaultSection.name
-            if (sections.size == 1) {
-                // Only one section -> disable dropdown
-                binding.rlaSection.isEnabled = false
-                binding.rlaSection.isClickable = false
-            } else {
-                // Multiple sections -> enable dropdown
-                binding.rlaSection.isEnabled = true
-                binding.rlaSection.isClickable = true
-            }
-
-        } else {
-            // No sections -> reset and disable section dropdown
-            SectionID = null
-            isSection = null
-            isSectionName = null
-            binding.rlaSection.isEnabled = false
-            binding.rlaSection.isClickable = false
-            //Checking Whether to enable the Select All as present and Mark Absentees button
-            updateActionButtonsState()
-            return
-        }
-        //Checking Whether to enable the Select All as present and Mark Absentees button
-        updateActionButtonsState()
-
     }
 
     fun ErrorMessage(ErrorMessage: String, drawableRes: Int) {
@@ -518,278 +371,114 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
         binding.lytNoDataFound.visibility = View.GONE
     }
 
-
-    private fun loadFromCalendar() {
-        val today = LocalDate.now()
-        val minFromDate =
-            today.minusYears(1) //LocalDate.of(2025, 9, 10)   // 10 Sep 2025 To handle the only for Specify date
-        val maxFromDate = today
-
-
-        val fromFragment = CustomCalendarFragment.newInstance(
-            minDate = minFromDate.toString(),
-            maxDate = maxFromDate.toString(),
-            selectedDate = isSelectedDate?.toString(),
-            tag = Constant.FROM_DATE
-        )
-
-        supportFragmentManager.beginTransaction()
-            .replace(binding.calendarFromFragmentContainer.id, fromFragment, "FROM_CALENDAR")
-            .commit()
-
-        binding.calendarFromFragmentContainer.visibility = View.VISIBLE
-    }
-
-    override fun onDateSelected(date: String, tag: String) {
-        val selected = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
-
-        when (tag) {
-            Constant.FROM_DATE -> {
-                Log.d("selectedDate", selected.toString())
-                SelectedDate = Constant.formatToUi2(selected.toString())
-                isSelectedDate = selected//This Date for Fragemnt to change the next date
-                binding.AttendanceSelectedDate.text = Constant.formatToPretty(selected.toString())
-                if (callApi) {
-                    binding.rytSearchbox.visibility = View.GONE
-                    binding.txtSearchBox.text.clear()
-                    loadData()
-                }
-            }
+    private fun onDateSelected(selected: LocalDate) {
+        SelectedDate = Constant.formatToUi2(selected.toString()) // "dd-MM-yyyy", sent to the APIs
+        isSelectedDate = selected
+        showSelectedDate(selected)
+        // Reports tab with a class open: reload its report for the new day
+        if (callApi && binding.lnrReportClass.visibility == View.VISIBLE) {
+            binding.rytSearchbox.visibility = View.GONE
+            binding.txtSearchBox.text.clear()
+            loadData()
         }
     }
 
-
     override fun onClick(p0: View?) {
         when (p0?.id) {
-            R.id.imgBack -> {
-                onBackPressed()
-            }
-
-            R.id.btnSelectPresent -> {
-
-                Constant.showSendConfirmationDialog(
-                    this,
-                    getString(R.string.confirmation),
-                    getString(R.string.permission_ok),
-                    getString(R.string.Cancel),
-                    "",
-                    getString(R.string.MarkAllPresent)
-                ) { confirmed ->
-                    if (confirmed) {
-                        Constant.showLoading(this)
-                        isMarkAttendance()
-                    }
-                }
-            }
-
+            R.id.imgBack -> onBackPressed()
 
             R.id.lblFullDay -> {
-                SessionType = ""
                 AttendanceType = Constant.fullDay
-
-                styleLabel(
-                    binding.lblFullDay,
-                    R.drawable.mild_gray_radius,
-                    R.color.PrimaryColor,
-                    R.color.white
-                )
-                styleLabel(
-                    binding.lblHalfDay,
-                    R.drawable.mild_gray_radius,
-                    R.color.gray,
-                    R.color.black
-                )
-                binding.lnrClasses2.visibility = View.GONE
-
+                SessionType = ""
+                showAttendanceType()
             }
 
             R.id.lblHalfDay -> {
                 AttendanceType = Constant.halfDay
-
-                styleLabel(
-                    binding.lblFullDay,
-                    R.drawable.mild_gray_radius,
-                    R.color.gray,
-                    R.color.black
-                )
-                styleLabel(
-                    binding.lblHalfDay,
-                    R.drawable.mild_gray_radius,
-                    R.color.PrimaryColor,
-                    R.color.white
-                )
-                binding.lnrClasses2.visibility = View.VISIBLE
-
-                binding.lnrClasses2.visibility = View.VISIBLE
-                SessionType = Constant.firstHalf
-                styleLabel(
-                    binding.lblFirstHalf,
-                    R.drawable.gray_bg_radius,
-                    R.color.green,
-                    R.color.white
-                )
-                styleLabel(
-                    binding.lblSecondHalf,
-                    R.drawable.gray_bg_radius,
-                    R.color.gray,
-                    R.color.black
-                )
-
+                // Half day starts on the first half, as before
+                if (SessionType.isEmpty()) SessionType = Constant.firstHalf
+                showAttendanceType()
             }
 
             R.id.lblFirstHalf -> {
                 SessionType = Constant.firstHalf
-                styleLabel(
-                    binding.lblFirstHalf,
-                    R.drawable.gray_bg_radius,
-                    R.color.green,
-                    R.color.white
-                )
-                styleLabel(
-                    binding.lblSecondHalf,
-                    R.drawable.gray_bg_radius,
-                    R.color.gray,
-                    R.color.black
-                )
+                showAttendanceType()
             }
 
             R.id.lblSecondHalf -> {
                 SessionType = Constant.secondHalf
-
-                styleLabel(
-                    binding.lblFirstHalf,
-                    R.drawable.gray_bg_radius,
-                    R.color.gray,
-                    R.color.black
-                )
-                styleLabel(
-                    binding.lblSecondHalf,
-                    R.drawable.gray_bg_radius,
-                    R.color.green,
-                    R.color.white
-                )
-
+                showAttendanceType()
             }
 
-            R.id.btnAbsent -> {
+            R.id.rytAcademicYear -> showAcademicYearDropdown()
 
-                val intent = Intent(this, AbsenteesStudentMark::class.java)
-                //We are saving the details in Data class to use in the next screen
-                isSaveMarkAttendanceDetails()
-                startActivity(intent)
-            }
-
+            R.id.imgCloseReport -> closeReport()
         }
-        updateActionButtonsState()
     }
 
-    private fun styleLabel(
-        view: TextView,
-        @DrawableRes drawableRes: Int,
-        @ColorRes bgColorRes: Int,
-        @ColorRes textColorRes: Int
-    ) {
-        val drawable = ContextCompat.getDrawable(view.context, drawableRes)?.mutate()
-        if (drawable is GradientDrawable) {
-            drawable.setColor(ContextCompat.getColor(view.context, bgColorRes))
+    /** Full day / Half day (+ First half / Second half) segments; shown on the Mark attendance tab only. */
+    private fun showAttendanceType() {
+        val isHalf = AttendanceType == Constant.halfDay
+        binding.lnrClasses1.visibility = if (callApi) View.GONE else View.VISIBLE
+        binding.lnrClasses2.visibility = if (!callApi && isHalf) View.VISIBLE else View.GONE
+        binding.lblFullDay.isSelected = !isHalf
+        binding.lblHalfDay.isSelected = isHalf
+        binding.lblFirstHalf.isSelected = SessionType == Constant.firstHalf
+        binding.lblSecondHalf.isSelected = SessionType == Constant.secondHalf
+    }
+
+    /** Academic-year pill: dropdown of Constant.isAcademicYearList, the picked one has a check. */
+    private fun showAcademicYearDropdown() {
+        val years = isAcademicYear.orEmpty()
+        if (years.isEmpty()) return
+        val content = layoutInflater.inflate(R.layout.sc_atm_year_dropdown, null)
+        val options = content.findViewById<LinearLayout>(R.id.lnrAtmYearOptions)
+        val popup = PopupWindow(
+            content,
+            resources.getDimensionPixelSize(R.dimen.one_eighty_four),
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            true
+        )
+        years.forEach { year ->
+            val row = layoutInflater.inflate(R.layout.item_atm_year_option, options, false)
+            val picked = year.id == isAcademicYearId
+            row.findViewById<TextView>(R.id.lblAtmYear).apply {
+                text = year.year
+                // design: picked year in brand, others in ink
+                setTextColor(
+                    ContextCompat.getColor(
+                        this@AttendanceMark,
+                        if (picked) R.color.sc_primary_strong else R.color.sc_ink
+                    )
+                )
+            }
+            row.findViewById<ImageView>(R.id.imgAtmYearCheck).visibility =
+                if (picked) View.VISIBLE else View.INVISIBLE
+            row.isSelected = picked
+            row.setOnClickListener {
+                popup.dismiss()
+                if (year.id != isAcademicYearId) selectAcademicYear(year, reload = true)
+            }
+            options.addView(row)
         }
-        view.background = drawable
-        view.setTextColor(ContextCompat.getColor(view.context, textColorRes))
+        // white card, radius 16, #DDE6F3 ring (design); the elevation draws its shadow
+        popup.setBackgroundDrawable(ContextCompat.getDrawable(this, R.drawable.sc_atm_dropdown_bg))
+        popup.elevation = resources.getDimension(R.dimen.twele)
+        popup.setOnDismissListener { yearPopup = null }
+        yearPopup = popup
+        popup.showAsDropDown(binding.rytAcademicYear, 0, resources.getDimensionPixelSize(R.dimen.eight), Gravity.END)
     }
 
-
-    private fun isLoadAcademicYear(isAcademicYear: List<AcademicYear>?) {
-        val adapter = AcademicYearAdapter(this, isAcademicYear)
-        binding.isSpinner.adapter = adapter
-
-        binding.isSpinner.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    val selectedOption = isAcademicYear!![position]
-                    isAcademicYearId = selectedOption.id
-                    isGetStandardSection()
-                    if (callApi) {
-                        binding.txtSearchBox.text.clear()
-                        loadData()
-                    }
-                    binding.txtSearchBox.text.clear()
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
+    private fun selectAcademicYear(year: AcademicYear, reload: Boolean) {
+        isAcademicYearId = year.id
+        binding.lblAcademicYear.text = year.year
+        binding.rytAcademicYear.contentDescription = getString(R.string.sc_atm_academic_year_cd, year.year)
+        if (reload) isGetStandardSection()
     }
 
-    private fun isLoadStandard(isStandard: List<Standard>?) {
-        val adapter = StandardDropDownListAdapter(this, isStandard)
-        binding.isSpinnerStandard.adapter = adapter
-        binding.isSpinnerStandard.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    val selectedOption = isStandard!![position]
-                    updateStandardAndSection(selectedOption)
-                    Log.d(
-                        "DropdownMenu",
-                        "Clicked Standard Year: ID = ${isStandard[position].id}, Year = ${isStandard[position].name}"
-                    )
-
-                    hasUserSelectedSection = false
-                    isSectionId = isStandard.get(position).id
-                    isSection = isStandard[position].sections
-
-                    isLoadSection(isSection)
-                    if (callApi) {
-                        binding.txtSearchBox.text.clear()
-                        loadData()
-
-                    }
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
-    }
-
-    private fun isLoadSection(isSection: List<Section>?) {
-        val adapter = SectionDropDownListAdapter(this, isSection)
-        binding.isSpinnerSection.adapter = adapter
-        binding.isSpinnerSection.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    val selectedOption = isSection!![position]
-                    Log.d(
-                        "DropdownMenu",
-                        "Clicked Standard Year: ID = ${isSection[position].id}, Year = ${isSection[position].name}"
-                    )
-                    if (hasUserSelectedSection) {
-                        SectionID = selectedOption.id
-                        isSectionName = selectedOption.name
-                        if (callApi == true) {
-                            binding.txtSearchBox.text.clear()
-                            loadData()
-                        }
-                    } else {
-                        // First auto-trigger — just set the flag and skip loadData
-                        hasUserSelectedSection = true
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
+    override fun onDestroy() {
+        yearPopup?.dismiss()
+        super.onDestroy()
     }
 
     private fun isSaveMarkAttendanceDetails() {
@@ -806,55 +495,10 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
         )
         //We are Saving all the data in Constant as List Here
         Constant.isMarkAttendanceDataSending = saveAttendanceData
-        Log.d("saveAttendanceData", saveAttendanceData.toString())
-    }
-
-
-    private fun updateActionButtonsState() {
-        if (isStandardId != null && SectionID != null) {
-            binding.btnAbsent.setBackgroundResource(R.drawable.bg_btn_blue)
-            binding.btnAbsent.background.setTint(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.btnAbsent.isEnabled = true
-        } else {
-            binding.btnAbsent.isEnabled = false
-            binding.btnAbsent.setBackgroundResource(R.drawable.bg_btn_blue)
-
-        }
-    }
-
-    private fun isMarkAttendance() {
-        if (isStandardId != null && SectionID != null &&
-            ((SessionType == "" && AttendanceType == Constant.fullDay)
-                    || (AttendanceType == Constant.halfDay && (SessionType == Constant.firstHalf || SessionType == Constant.secondHalf)))
-            && SelectedDate != null && isSelectedIds?.size == null
-        ) {
-            AllPresent = Constant.allPresent
-            val jsonObject = JsonObject().apply {
-                addProperty(APIKeyNames.class_id, isStandardId.toString())
-                addProperty(APIKeyNames.section_id, SectionID.toString())
-                addProperty(APIKeyNames.all_present, AllPresent)
-                addProperty(APIKeyNames.attendance_type, AttendanceType)
-                addProperty(APIKeyNames.session_type, SessionType)
-                addProperty(APIKeyNames.attendance_date, SelectedDate)
-                val studentArray = JsonArray().apply {
-                    isSelectedIds?.forEach { id ->
-                        add(JsonObject().apply {
-                            addProperty(APIKeyNames.id_, id.toString())
-                        })
-                    }
-                }
-                add(APIKeyNames.student_id, studentArray)
-                Log.d("AbsenteesList", studentArray.toString())
-
-            }
-            appViewModel?.isUpdateSendAbsenteeSMS(isAccessToken!!, jsonObject, this)
-        }
-
     }
 
     fun loadData() {
-        //In API,we have From Date and To Date but we actually going to pass only One date(that we getting from ID:rlaDayDatePicker) in both From and To Date
-        //Till now this is our requirement(one Day picker we are using so From and To Date)
+        //In API,we have From Date and To Date but we actually going to pass only One date in both From and To Date
         fromDate = SelectedDate.toString()
         toDate = SelectedDate.toString()
 
@@ -879,8 +523,6 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(),
         } else {
             binding.lnrAttendanceReport.visibility = View.GONE
         }
-
-
     }
 
     private fun loadStudentReport(studentReportData: List<StudentAttendanceReportData>) {

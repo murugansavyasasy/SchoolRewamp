@@ -1,235 +1,275 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Shared file picker sheet (15 screens). Tiles flow 3 per row; a caller hiding a tile closes the gap.
+     Keep every id and the RelativeLayout tile type: callers use findViewById<RelativeLayout>. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/rounded_top_corners"
-    android:padding="@dimen/five">
+    android:paddingStart="@dimen/ten"
+    android:paddingEnd="@dimen/ten"
+    android:paddingBottom="@dimen/ten">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_pick_sheet"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_pick_pad"
+        android:paddingTop="@dimen/ten"
+        android:paddingEnd="@dimen/sc_pick_pad"
+        android:paddingBottom="@dimen/fourteen">
+
+        <View
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/four"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/sc_pick_handle" />
 
         <TextView
             android:id="@+id/lblChooseFileType"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/fifteen"
-            android:text="@string/pick_your_file_type"
-            android:textColor="@color/black"
-            android:textSize="@dimen/fifteen_sp"
-            android:visibility="gone">
+            android:layout_marginTop="@dimen/fourteen"
+            android:accessibilityHeading="true"
+            android:paddingStart="@dimen/eight"
+            android:paddingEnd="@dimen/eight"
+            android:text="@string/sc_pick_title"
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/eighteen_sp" />
 
-        </TextView>
-
-
-        <RelativeLayout
+        <com.google.android.flexbox.FlexboxLayout
             android:id="@+id/lnrFilePick"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/lblChooseFileType"
-            android:layout_marginTop="@dimen/fifteen">
-
-
-            <RelativeLayout
-                android:id="@+id/rlaGallery"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/fourty"
-                android:layout_marginTop="@dimen/ten">
-
-                <ImageView
-                    android:id="@+id/imgGallery"
-                    android:layout_width="@dimen/fourty_five"
-                    android:layout_height="@dimen/fourty_five"
-                    android:layout_centerHorizontal="true"
-                    android:background="@drawable/bg_rect_white"
-                    android:padding="@dimen/ten"
-                    android:src="@drawable/gallery_icon"></ImageView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/imgGallery"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:paddingBottom="@dimen/ten"
-                    android:text="@string/gallery">
-
-                </TextView>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rlaCamera"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/ten">
-
-                <ImageView
-                    android:id="@+id/imgCamera"
-                    android:layout_width="@dimen/fourty_five"
-                    android:layout_height="@dimen/fourty_five"
-                    android:layout_centerHorizontal="true"
-                    android:background="@drawable/bg_rect_white"
-                    android:padding="@dimen/ten"
-                    android:src="@drawable/camera_icon"></ImageView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/imgCamera"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:paddingBottom="@dimen/ten"
-                    android:text="@string/camera">
-
-                </TextView>
-
-            </RelativeLayout>
-
-
-            <RelativeLayout
-                android:id="@+id/rlaVideo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_marginStart="@dimen/thirty"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/fourty">
-
-                <ImageView
-                    android:id="@+id/imgDocument"
-                    android:layout_width="@dimen/fourty_five"
-                    android:layout_height="@dimen/fourty_five"
-                    android:layout_centerHorizontal="true"
-                    android:background="@drawable/bg_rect_white"
-                    android:padding="@dimen/ten"
-                    android:src="@drawable/ic_document"></ImageView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/imgDocument"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:paddingBottom="@dimen/ten"
-                    android:text="@string/document">
-
-                </TextView>
-            </RelativeLayout>
-        </RelativeLayout>
-
+            android:layout_marginTop="@dimen/ten"
+            app:flexWrap="wrap"
+            app:justifyContent="flex_start">
 
         <RelativeLayout
-            android:layout_width="match_parent"
+            android:id="@+id/rlaGallery"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/lnrFilePick"
-            android:layout_marginTop="@dimen/fifteen"
-            android:layout_marginBottom="@dimen/twenty">
+            android:background="@drawable/sc_pick_tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="@dimen/ten"
+            android:paddingBottom="@dimen/ten"
+            app:layout_flexBasisPercent="33.3%">
 
-
-            <RelativeLayout
-                android:id="@+id/rlaVideoPick"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/fourty"
-                android:layout_marginTop="@dimen/ten">
-
-                <ImageView
-                    android:id="@+id/imgVideopick"
-                    android:layout_width="@dimen/fourty_five"
-                    android:layout_height="@dimen/fourty_five"
-                    android:layout_centerHorizontal="true"
-                    android:background="@drawable/bg_rect_white"
-                    android:padding="@dimen/ten"
-                    android:src="@drawable/video_icon"></ImageView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/imgVideopick"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:paddingBottom="@dimen/ten"
-                    android:text="@string/video">
-
-                </TextView>
-            </RelativeLayout>
-
-
-            <RelativeLayout
-                android:id="@+id/rlaVoice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+            <ImageView
+                android:id="@+id/imgGallery"
+                android:layout_width="@dimen/sc_pick_icon_box"
+                android:layout_height="@dimen/sc_pick_icon_box"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/ten"
-                android:visibility="gone">
+                android:background="@drawable/sc_pick_icon_gallery"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_sc_pick_gallery" />
 
-                <ImageView
-                    android:id="@+id/imgVoice"
-                    android:layout_width="@dimen/fourty_five"
-                    android:layout_height="@dimen/fourty_five"
-                    android:layout_centerHorizontal="true"
-                    android:background="@drawable/bg_rect_white"
-                    android:padding="@dimen/ten"
-                    android:src="@drawable/audio_icon2">
-
-                </ImageView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/imgVoice"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:paddingBottom="@dimen/ten"
-                    android:text="@string/audio_file">
-
-                </TextView>
-            </RelativeLayout>
-
-
-            <RelativeLayout
-                android:id="@+id/rlavoicerecorder"
-                android:layout_width="wrap_content"
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/thirty"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/imgVoicerecord"
-                    android:layout_width="@dimen/fourty_five"
-                    android:layout_height="@dimen/fourty_five"
-                    android:layout_centerHorizontal="true"
-                    android:background="@drawable/bg_rect_white"
-                    android:padding="@dimen/ten"
-                    android:src="@drawable/record_voice_icon">
-
-                </ImageView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/imgVoicerecord"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:paddingBottom="@dimen/ten"
-                    android:text="@string/audio_record">
-
-                </TextView>
-            </RelativeLayout>
-
-
+                android:layout_below="@+id/imgGallery"
+                android:layout_marginTop="@dimen/eight"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingStart="@dimen/four"
+                android:paddingEnd="@dimen/four"
+                android:text="@string/gallery"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sc_pick_label_sp" />
         </RelativeLayout>
-    </RelativeLayout>
-</RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rlaCamera"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_pick_tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="@dimen/ten"
+            android:paddingBottom="@dimen/ten"
+            app:layout_flexBasisPercent="33.3%">
+
+            <ImageView
+                android:id="@+id/imgCamera"
+                android:layout_width="@dimen/sc_pick_icon_box"
+                android:layout_height="@dimen/sc_pick_icon_box"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/sc_pick_icon_camera"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_sc_pick_camera" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/imgCamera"
+                android:layout_marginTop="@dimen/eight"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingStart="@dimen/four"
+                android:paddingEnd="@dimen/four"
+                android:text="@string/camera"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sc_pick_label_sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rlaVideo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_pick_tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="@dimen/ten"
+            android:paddingBottom="@dimen/ten"
+            app:layout_flexBasisPercent="33.3%">
+
+            <ImageView
+                android:id="@+id/imgDocument"
+                android:layout_width="@dimen/sc_pick_icon_box"
+                android:layout_height="@dimen/sc_pick_icon_box"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/sc_pick_icon_document"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_sc_pick_document" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/imgDocument"
+                android:layout_marginTop="@dimen/eight"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingStart="@dimen/four"
+                android:paddingEnd="@dimen/four"
+                android:text="@string/document"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sc_pick_label_sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rlaVideoPick"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_pick_tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="@dimen/ten"
+            android:paddingBottom="@dimen/ten"
+            app:layout_flexBasisPercent="33.3%">
+
+            <ImageView
+                android:id="@+id/imgVideopick"
+                android:layout_width="@dimen/sc_pick_icon_box"
+                android:layout_height="@dimen/sc_pick_icon_box"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/sc_pick_icon_video"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_sc_pick_video" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/imgVideopick"
+                android:layout_marginTop="@dimen/eight"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingStart="@dimen/four"
+                android:paddingEnd="@dimen/four"
+                android:text="@string/video"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sc_pick_label_sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rlaVoice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_pick_tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="@dimen/ten"
+            android:paddingBottom="@dimen/ten"
+            android:visibility="gone"
+            app:layout_flexBasisPercent="33.3%">
+
+            <ImageView
+                android:id="@+id/imgVoice"
+                android:layout_width="@dimen/sc_pick_icon_box"
+                android:layout_height="@dimen/sc_pick_icon_box"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/sc_pick_icon_audio"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_sc_pick_audio" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/imgVoice"
+                android:layout_marginTop="@dimen/eight"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingStart="@dimen/four"
+                android:paddingEnd="@dimen/four"
+                android:text="@string/audio_file"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sc_pick_label_sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rlavoicerecorder"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_pick_tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="@dimen/ten"
+            android:paddingBottom="@dimen/ten"
+            android:visibility="gone"
+            app:layout_flexBasisPercent="33.3%">
+
+            <ImageView
+                android:id="@+id/imgVoicerecord"
+                android:layout_width="@dimen/sc_pick_icon_box"
+                android:layout_height="@dimen/sc_pick_icon_box"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/sc_pick_icon_record"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_sc_pick_record" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/imgVoicerecord"
+                android:layout_marginTop="@dimen/eight"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingStart="@dimen/four"
+                android:paddingEnd="@dimen/four"
+                android:text="@string/audio_record"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sc_pick_label_sp" />
+        </RelativeLayout>
+        </com.google.android.flexbox.FlexboxLayout>
+    </LinearLayout>
+</FrameLayout>

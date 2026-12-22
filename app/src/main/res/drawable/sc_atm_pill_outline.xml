@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): academic year pill, white with a 1dp #CBD6E6 ring, radius 22 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/twenty_two" />
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_msg_button_stroke" />
+        </shape>
+    </item>
+</ripple>

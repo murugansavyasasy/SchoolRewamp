@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Confirm sheet: white with 26dp top corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:topLeftRadius="@dimen/twenty_six" android:topRightRadius="@dimen/twenty_six" />
+    <solid android:color="@color/white" />
+</shape>

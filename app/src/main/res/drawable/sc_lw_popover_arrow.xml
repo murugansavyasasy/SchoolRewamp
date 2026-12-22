@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 14dp rounded square rotated 45deg: the info note's pointer -->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android" android:fromDegrees="45" android:pivotX="50%" android:pivotY="50%">
+    <shape android:shape="rectangle">
+        <corners android:radius="3dp" />
+        <solid android:color="@color/sc_ink" />
+    </shape>
+</rotate>

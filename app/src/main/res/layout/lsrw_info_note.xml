@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW overview info note (design "No active tasks"): navy bubble with a pointer, shown under the tapped
+     overview card when its value is 0 (LsrwMain.showInfoNote) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/two_fifty"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingTop="@dimen/three">
+
+    <View
+        android:layout_width="@dimen/fourteen"
+        android:layout_height="@dimen/fourteen"
+        android:layout_marginStart="@dimen/thirty_four"
+        android:background="@drawable/sc_lw_r3"
+        android:backgroundTint="@color/sc_ink"
+        android:rotation="45" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/seven"
+        android:background="@drawable/sc_lw_popover"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/ten">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
+                android:layout_marginEnd="@dimen/eight"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_lw_info" />
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:lineHeight="@dimen/twenty_two_sp"
+                android:text="@string/info"
+                android:textColor="@color/white"
+                android:textSize="@dimen/sixteen_sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblInfoMessage"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/four"
+            android:lineHeight="@dimen/twenty_one_sp"
+            android:textColor="@color/sc_lw_pop_text"
+            android:textSize="@dimen/fourteen_point_five_sp"
+            tools:text="No Active Tasks Available" />
+
+        <TextView
+            android:id="@+id/btnInfoOk"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/fourty"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/two"
+            android:layout_marginEnd="@dimen/minus_eight"
+            android:background="@drawable/sc_lw_ghost_r20"
+            android:gravity="center"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingEnd="@dimen/fourteen"
+            android:text="@string/permission_ok"
+            android:textAlignment="center"
+            android:textColor="@color/sc_lw_pop_accent"
+            android:textSize="@dimen/fifteen_sp" />
+    </LinearLayout>
+</FrameLayout>

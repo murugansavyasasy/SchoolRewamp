@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Save-contacts illustration: 3 signal rings around (94,84), resting state of the design animation -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="188dp"
+    android:height="170dp"
+    android:viewportWidth="188"
+    android:viewportHeight="170">
+    <path android:strokeColor="@color/sc_scp_ring" android:strokeWidth="1.2"
+        android:pathData="M56,84a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+    <path android:strokeColor="@color/sc_scp_ring" android:strokeWidth="1.2"
+        android:pathData="M38,84a56,56 0,1 1,112 0a56,56 0,1 1,-112 0" />
+    <path android:strokeColor="@color/sc_scp_ring" android:strokeWidth="1.2"
+        android:pathData="M20,84a74,74 0,1 1,148 0a74,74 0,1 1,-148 0" />
+    <path android:strokeAlpha="0.5" android:strokeColor="@color/sc_scp_ring_strong" android:strokeWidth="1.6"
+        android:pathData="M56,84a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+    <path android:strokeAlpha="0.5" android:strokeColor="@color/sc_scp_ring_strong" android:strokeWidth="1.6"
+        android:pathData="M38,84a56,56 0,1 1,112 0a56,56 0,1 1,-112 0" />
+    <path android:strokeAlpha="0.5" android:strokeColor="@color/sc_scp_ring_strong" android:strokeWidth="1.6"
+        android:pathData="M20,84a74,74 0,1 1,148 0a74,74 0,1 1,-148 0" />
+</vector>

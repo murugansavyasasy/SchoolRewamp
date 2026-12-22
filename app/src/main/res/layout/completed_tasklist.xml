@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Completed LSRW tasks (CompletedTaskList), Module 8 redesign ("Completed tasks" frame): light header with search,
+     the search field (subject / title filter), task rows (lsrw_task_row) and the empty state. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -6,33 +8,38 @@
     android:layout_height="match_parent"
     android:background="@color/white">
 
+    <!-- Shared toolbar: MenuAds wraps the view with this id (keep it first under the root) -->
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/statusBarBackground" />
+
     <View
         android:id="@+id/statusBarBackground"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <include
-        android:id="@+id/toolbarLayout"
-        layout="@layout/school_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
-
-
-    <RelativeLayout
+    <!-- Search field (opened from the toolbar search icon) -->
+    <LinearLayout
         android:id="@+id/rytSearchbox"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/thirty_five"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/five"
-        android:layout_marginEnd="@dimen/ten"
-        android:layout_marginBottom="@dimen/five"
-        android:background="@drawable/rect_grey"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/fifty_two"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/eight"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:background="@drawable/sc_lw_search_field"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingEnd="@dimen/four"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -40,78 +47,80 @@
 
         <ImageView
             android:id="@+id/imgSearch"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/ten"
-            android:alpha="0.4"
-            android:src="@drawable/ic_search" />
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_lw_search" />
 
         <EditText
             android:id="@+id/txtSearchBox"
-            android:layout_width="match_parent"
+            style="@style/SC.Text.Medium"
+            android:layout_width="@dimen/zero"
             android:layout_height="match_parent"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginEnd="@dimen/ten"
-            android:layout_toEndOf="@id/imgSearch"
+            android:layout_marginStart="@dimen/eight"
+            android:layout_weight="1"
             android:background="@android:color/transparent"
-            android:hint="@string/lblSearch"
-            android:textAlignment="viewStart"
+            android:hint="@string/sc_lw_search_hint"
             android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="text"
             android:maxLines="1"
-            android:scrollHorizontally="true"
             android:singleLine="true"
-            android:textColor="@color/black"
-            android:textSize="@dimen/thirteen_sp" />
-    </RelativeLayout>
+            android:textAlignment="viewStart"
+            android:textColor="@color/sc_ink"
+            android:textColorHint="@color/sc_ink_secondary"
+            android:textSize="@dimen/sixteen_sp" />
 
+        <ImageView
+            android:id="@+id/imgSearchClose"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:background="@drawable/sc_lw_ghost_round"
+            android:contentDescription="@string/sc_lw_close_search"
+            android:padding="@dimen/twele"
+            android:src="@drawable/ic_sc_lw_close" />
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcycompletedtaskrcy"
-        android:layout_width="match_parent"
+        android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
-        android:layout_below="@+id/toolbarLayout"
-        android:layout_marginStart="@dimen/five"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/five"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/eight"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/ten"
+        android:scrollbars="none"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/rytSearchbox" />
 
-
     <LinearLayout
         android:id="@+id/lytNoDataFound"
-        android:layout_width="match_parent"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/toolbarLayout"
-        android:layout_gravity="center"
-        android:gravity="center"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
+        android:paddingTop="@dimen/thirty_four"
+        android:paddingBottom="@dimen/ten"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/rytSearchbox">
 
-        <ImageView
+        <include
             android:id="@+id/noDataImage"
-            android:layout_width="@dimen/two_hundred"
-            android:layout_height="@dimen/two_hundred"
-            android:layout_marginTop="@dimen/twenty_five"
-            android:src="@drawable/no_data_found" />
+            layout="@layout/lsrw_empty_podium" />
 
         <TextView
             android:id="@+id/noDataFound"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/twenty"
-            android:text=""
-            android:textSize="@dimen/fifteen_sp" />
+            android:layout_marginTop="@dimen/fourteen"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

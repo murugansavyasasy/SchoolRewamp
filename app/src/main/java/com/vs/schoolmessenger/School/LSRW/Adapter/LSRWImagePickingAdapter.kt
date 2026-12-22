@@ -33,7 +33,9 @@ import java.io.File
 class LSRWImagePickingAdapter(
     private val context: Context,
     private val items: MutableList<FileItem>,
-    private val listener: OnImageClickListener
+    private val listener: OnImageClickListener,
+    // false: the screen shows its own "add" button, so the add tile (item 0) is collapsed (LSRW New task)
+    private val showAddTile: Boolean = true
 ) : RecyclerView.Adapter<LSRWImagePickingAdapter.FileViewHolder>() {
 
     private var mediaPlayer: MediaPlayer? = null
@@ -66,6 +68,16 @@ class LSRWImagePickingAdapter(
 
     override fun onBindViewHolder(holder: FileViewHolder, pos: Int) {
         val item = items[pos]
+
+        val collapse = pos == 0 && !showAddTile
+        holder.itemView.visibility = if (collapse) View.GONE else View.VISIBLE
+        holder.itemView.layoutParams = (holder.itemView.layoutParams as ViewGroup.MarginLayoutParams).apply {
+            height = if (collapse) 0 else context.resources.getDimensionPixelSize(R.dimen.ninety)
+        }
+        if (collapse) {
+            (holder.itemView.layoutParams as ViewGroup.MarginLayoutParams).setMargins(0, 0, 0, 0)
+            return
+        }
 
         val isAudio = item.type.toString() == Constant.AUDIO
         val isVideo = item.type.toString() == Constant.VIDEO

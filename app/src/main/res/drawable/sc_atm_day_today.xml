@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): today's calendar day when it is not the selected one, 1.5dp brand ring -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@android:color/transparent" />
+    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_primary_strong" />
+</shape>

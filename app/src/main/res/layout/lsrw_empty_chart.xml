@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW report empty picture (design "Report & Analytics"): dashed L/S/R/W bars drawable + the bar letters
+     (decorative) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/sc_lw_chart_width"
+    android:layout_height="@dimen/sc_lw_chart_height"
+    android:importantForAccessibility="noHideDescendants">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/sc_lw_empty_chart" />
+
+    <TextView
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/thirty_eight"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fifty_four"
+        android:layout_marginTop="@dimen/sc_lw_chart_letter_top"
+        android:text="L"
+        android:textAlignment="center"
+        android:textColor="@color/sc_lw_listening"
+        android:textSize="@dimen/seventeen_sp" />
+
+    <TextView
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/thirty_eight"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_lw_chart_s_start"
+        android:layout_marginTop="@dimen/sc_lw_chart_letter_top"
+        android:text="S"
+        android:textAlignment="center"
+        android:textColor="@color/sc_lw_speaking"
+        android:textSize="@dimen/seventeen_sp" />
+
+    <TextView
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/thirty_eight"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_lw_chart_r_start"
+        android:layout_marginTop="@dimen/sc_lw_chart_letter_top"
+        android:text="R"
+        android:textAlignment="center"
+        android:textColor="@color/sc_lw_reading"
+        android:textSize="@dimen/seventeen_sp" />
+
+    <TextView
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/thirty_eight"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_lw_chart_w_start"
+        android:layout_marginTop="@dimen/sc_lw_chart_letter_top"
+        android:text="W"
+        android:textAlignment="center"
+        android:textColor="@color/sc_lw_writing"
+        android:textSize="@dimen/seventeen_sp" />
+</FrameLayout>

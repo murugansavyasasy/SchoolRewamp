@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roster card: Late checkbox (20dp, brand when checked) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:width="@dimen/twenty" android:height="@dimen/twenty">
+                <shape><corners android:radius="@dimen/six" /><solid android:color="@color/sc_primary_strong" /></shape>
+            </item>
+            <item android:width="@dimen/fourteen" android:height="@dimen/fourteen" android:gravity="center"
+                android:drawable="@drawable/ic_sc_check_bold_white" />
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:width="@dimen/twenty" android:height="@dimen/twenty">
+                <shape><corners android:radius="@dimen/six" /><solid android:color="@color/white" />
+                    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_ink_disabled" /></shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

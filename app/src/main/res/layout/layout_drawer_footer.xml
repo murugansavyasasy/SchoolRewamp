@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Drawer foot (design): Switch login and Log out pinned to the bottom of the drawer under a hairline.
+     Both labels bold (owner request); app:fontFamily on the view overrides the DrawerItem text appearance.
      Added inside the NavigationView of school_dashboard / child_dashboard; DrawerFooter.kt runs the
      existing menu actions (role_click / log_out) from these rows. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/lnrDrawerFooter"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -43,7 +45,9 @@
             android:text="@string/switch_login"
             android:textAlignment="viewStart"
             android:textAppearance="@style/SC.TextAppearance.DrawerItem"
-            android:textColor="@color/sc_ink" />
+            android:textColor="@color/sc_ink"
+            android:fontFamily="@font/anek_latin_bold"
+            app:fontFamily="@font/anek_latin_bold" />
     </LinearLayout>
 
     <LinearLayout
@@ -72,6 +76,7 @@
             android:textAlignment="viewStart"
             android:textAppearance="@style/SC.TextAppearance.DrawerItem"
             android:textColor="@color/sc_danger"
-            android:fontFamily="@font/anek_latin_bold" />
+            android:fontFamily="@font/anek_latin_bold"
+            app:fontFamily="@font/anek_latin_bold" />
     </LinearLayout>
 </LinearLayout>

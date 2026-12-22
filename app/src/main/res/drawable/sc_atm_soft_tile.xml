@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): radius-14 tile; its colour is set per use with android:backgroundTint
+     (report counts, holiday banner) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fourteen" />
+    <solid android:color="@color/white" />
+</shape>

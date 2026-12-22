@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New task skill tile, r22: unselected white + 1dp line; selected filled with the skill colour (backgroundTint
+     set by CreateNewTask, which drops the line) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#14091C3E">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/twenty_two" />
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_lw_line" />
+        </shape>
+    </item>
+</ripple>

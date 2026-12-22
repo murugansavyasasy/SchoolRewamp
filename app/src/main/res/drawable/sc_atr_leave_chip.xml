@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roster card: Leave applied chip (tap to show the leave details) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_primary_soft">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/eleven" />
+            <solid android:color="@color/sc_primary_soft" />
+        </shape>
+    </item>
+</ripple>

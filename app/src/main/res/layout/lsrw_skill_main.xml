@@ -1,158 +1,472 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW skills dashboard (LsrwMain), Module 8 redesign: light header, "Dashboard overview" + New task,
+     Avg. Performance card (value + square grid), Active / Completed cards, filter chips, task lists
+     (row: lsrw_task_row) and the empty state. Overview cards, chips and rows are all filled from
+     lms/api/lsrw/skills-report. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
+    <!-- Shared toolbar: MenuAds wraps the view with this id (keep it first under the root) -->
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/statusBarBackground" />
+
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/ten"
-        android:background="@color/PrimaryColor"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <include
-        android:id="@+id/toolbarLayout"
-        layout="@layout/school_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
-
-    <!-- Scrollable content -->
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
+        android:id="@+id/scrollLsrw"
+        android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
         android:fillViewport="true"
         android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="@dimen/sixteen">
+            android:paddingStart="@dimen/sc_page_gutter"
+            android:paddingTop="@dimen/eight"
+            android:paddingEnd="@dimen/sc_page_gutter"
+            android:paddingBottom="@dimen/twenty">
 
+            <!-- Dashboard overview + New task -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="@dimen/ten"
-                android:paddingEnd="@dimen/ten">
+                android:orientation="horizontal">
 
                 <TextView
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="@dimen/zero"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/twele"
                     android:layout_weight="1"
-                    android:text="@string/dashboard_overview"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:accessibilityHeading="true"
+                    android:lineHeight="@dimen/twenty_four_sp"
+                    android:text="@string/sc_lw_dashboard_overview"
+                    android:textColor="@color/sc_ink"
+                    android:textSize="@dimen/nineteen_sp" />
 
-                <TextView
+                <LinearLayout
                     android:id="@+id/newtaskbutton"
-                    style="@style/CustomTextStylePoppinsBold"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/background_radius_button"
-                    android:padding="@dimen/eight"
-                    android:text="@string/new_task"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:layout_height="@dimen/fourty_four"
+                    android:background="@drawable/sc_lw_pill_brand"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/twele"
+                    android:paddingEnd="@dimen/sixteen">
+
+                    <ImageView
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
+                        android:layout_marginEnd="@dimen/six"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_lw_plus" />
+
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/twenty_sp"
+                        android:text="@string/sc_lw_new_task"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/fifteen_sp" />
+                </LinearLayout>
             </LinearLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rcylsrwheader"
+            <!-- Overview cards: Avg. Performance (full width), then Active / Completed -->
+            <LinearLayout
+                android:id="@+id/lnrOverview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/five"
-                android:visibility="visible" />
+                android:layout_marginTop="@dimen/sixteen"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
 
+                <LinearLayout
+                    android:id="@+id/cardAvgPerformance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/ten"
+                    android:background="@drawable/sc_lw_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/sixteen">
+
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/eighteen"
+                                android:layout_height="@dimen/eighteen"
+                                android:layout_marginEnd="@dimen/eight"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_sc_lw_chart_up" />
+
+                            <TextView
+                                android:id="@+id/lblAvgTitle"
+                                style="@style/SC.Text.Bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:lineHeight="@dimen/twenty_sp"
+                                android:textColor="@color/sc_ink_secondary"
+                                android:textSize="@dimen/fourteen_sp"
+                                tools:text="Avg. Performance" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/lblAvgValue"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/six"
+                            android:fontFeatureSettings="tnum"
+                            android:letterSpacing="-0.015"
+                            android:lineHeight="@dimen/thirty_eight_sp"
+                            android:textColor="@color/sc_ink"
+                            android:textSize="@dimen/thirty_four_sp"
+                            tools:text="3/77" />
+
+                        <TextView
+                            android:id="@+id/lblAvgSubtitle"
+                            style="@style/SC.Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/two"
+                            android:lineHeight="@dimen/sc_lw_nineteen_line"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                            tools:text="Performance ratio is 3.9%" />
+                    </LinearLayout>
+
+                    <!-- One square per student submission slot (value "done/total"), built in LsrwMain -->
+                    <GridLayout
+                        android:id="@+id/grdPerformance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fourteen"
+                        android:columnCount="11"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardActiveTasks"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="@dimen/five"
+                        android:layout_weight="1"
+                        android:background="@drawable/sc_lw_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="@dimen/fourteen">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="@dimen/thirty_eight"
+                                android:layout_height="@dimen/thirty_eight"
+                                android:background="@drawable/sc_lw_r12"
+                                android:backgroundTint="@color/sc_lw_brand_bg">
+
+                                <ImageView
+                                    android:layout_width="@dimen/twenty"
+                                    android:layout_height="@dimen/twenty"
+                                    android:layout_gravity="center"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_sc_lw_clipboard" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/lblActiveValue"
+                                style="@style/SC.Text.Bold"
+                                android:layout_width="@dimen/zero"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/eight"
+                                android:layout_weight="1"
+                                android:fontFeatureSettings="tnum"
+                                android:lineHeight="@dimen/thirty_sp"
+                                android:textAlignment="viewEnd"
+                                android:textColor="@color/sc_ink"
+                                android:textSize="@dimen/twenty_six_sp"
+                                tools:text="0" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/lblActiveTitle"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/ten"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:textColor="@color/sc_ink"
+                            android:textSize="@dimen/fifteen_sp"
+                            tools:text="Active Tasks" />
+
+                        <TextView
+                            android:id="@+id/lblActiveSubtitle"
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/one"
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp"
+                            tools:text="0 tasks still pending" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardCompletedTasks"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/five"
+                        android:layout_weight="1"
+                        android:background="@drawable/sc_lw_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="@dimen/fourteen">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="@dimen/thirty_eight"
+                                android:layout_height="@dimen/thirty_eight"
+                                android:background="@drawable/sc_lw_r12"
+                                android:backgroundTint="@color/sc_lw_success_bg">
+
+                                <ImageView
+                                    android:layout_width="@dimen/twenty"
+                                    android:layout_height="@dimen/twenty"
+                                    android:layout_gravity="center"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_sc_lw_check_circle" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/lblCompletedValue"
+                                style="@style/SC.Text.Bold"
+                                android:layout_width="@dimen/zero"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/eight"
+                                android:layout_weight="1"
+                                android:fontFeatureSettings="tnum"
+                                android:lineHeight="@dimen/thirty_sp"
+                                android:textAlignment="viewEnd"
+                                android:textColor="@color/sc_ink"
+                                android:textSize="@dimen/twenty_six_sp"
+                                tools:text="11" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/lblCompletedTitle"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/ten"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:textColor="@color/sc_ink"
+                            android:textSize="@dimen/fifteen_sp"
+                            tools:text="Completed Tasks" />
+
+                        <TextView
+                            android:id="@+id/lblCompletedSubtitle"
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/one"
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp"
+                            tools:text="11 tasks completed" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Filter chips (wrap; each chip carries an 8dp end/bottom gap) -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcyFilter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/five"
-                android:visibility="visible" />
+                android:layout_marginTop="@dimen/sixteen"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
 
-            <TextView
-                android:id="@+id/header_label"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:text="@string/active_tasks"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp" />
+            <!-- Active tasks -->
+            <LinearLayout
+                android:id="@+id/lnrActiveHeader"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fourty_four"
+                android:layout_marginTop="@dimen/eight"
+                android:layout_marginBottom="@dimen/ten"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/header_label"
+                    style="@style/SC.Text.Title"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:accessibilityHeading="true"
+                    android:text="@string/sc_lw_active_tasks"
+                    android:textColor="@color/sc_ink" />
+
+                <TextView
+                    android:id="@+id/lblActiveSeeAll"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/sc_lw_ghost_r20"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/two"
+                    android:paddingEnd="@dimen/two"
+                    android:text="@string/sc_msg_see_all"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/fourteen_point_five_sp" />
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcylsrwreport"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/five"
-                android:visibility="visible" />
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/completed_label"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:text="@string/completed_tasks"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp" />
+            <!-- Completed tasks -->
+            <LinearLayout
+                android:id="@+id/lnrCompletedHeader"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fourty_four"
+                android:layout_marginTop="@dimen/eight"
+                android:layout_marginBottom="@dimen/ten"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/completed_label"
+                    style="@style/SC.Text.Title"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:accessibilityHeading="true"
+                    android:text="@string/completed_tasks"
+                    android:textColor="@color/sc_ink" />
+
+                <TextView
+                    android:id="@+id/lblCompletedSeeAll"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/sc_lw_ghost_r20"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/two"
+                    android:paddingEnd="@dimen/two"
+                    android:text="@string/sc_msg_see_all"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/fourteen_point_five_sp" />
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcylsrwcompletedreport"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/five"
-                android:visibility="visible" />
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:visibility="gone" />
 
+            <!-- Empty state: podium + message (API message when sent) -->
             <LinearLayout
                 android:id="@+id/lytNoDataFound"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:gravity="center"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
                 android:orientation="vertical"
+                android:paddingTop="@dimen/thirty_four"
+                android:paddingBottom="@dimen/ten"
                 android:visibility="gone">
 
-                <ImageView
+                <include
                     android:id="@+id/noDataImage"
-                    android:layout_width="@dimen/two_fifty"
-                    android:layout_height="@dimen/two_fifty"
-                    android:layout_marginTop="@dimen/twenty_five"
-                    android:src="@drawable/no_lsrw_message" />
+                    layout="@layout/lsrw_empty_podium" />
 
                 <TextView
                     android:id="@+id/noDataFound"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/twenty"
+                    android:layout_marginTop="@dimen/fourteen"
                     android:text="@string/no_data_found"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_ink" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <!-- Scrim under the overview info note (LsrwMain.showInfoNote) -->
+    <View
+        android:id="@+id/viewInfoScrim"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/sc_lw_scrim"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout" />
 </androidx.constraintlayout.widget.ConstraintLayout>

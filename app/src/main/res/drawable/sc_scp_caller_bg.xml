@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "incoming call" card in the save-contacts illustration -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/white" />
+    <corners android:radius="@dimen/eighteen" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_disabled_bg" />
+</shape>

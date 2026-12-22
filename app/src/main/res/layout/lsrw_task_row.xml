@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW task row (Module 8 design "Completed tasks" / dashboard list), bound by LsrwTaskRow.bind:
+     date box (created_on) or skill icon box when the date can't be read, subject + skill chip (activity_type),
+     title, description and the submitted_average progress ("1/7 Submitted"). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lnrTaskRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/ten"
+    android:background="@drawable/sc_lw_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/twele"
+    android:paddingTop="@dimen/fourteen"
+    android:paddingEnd="@dimen/fourteen"
+    android:paddingBottom="@dimen/fourteen">
+
+    <FrameLayout
+        android:layout_width="@dimen/fifty_four"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="noHideDescendants">
+
+        <!-- Date box: day / month / year of created_on -->
+        <LinearLayout
+            android:id="@+id/lnrDateBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_lw_date_box"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/eight"
+            android:paddingBottom="@dimen/seven">
+
+            <TextView
+                android:id="@+id/lblDay"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/twenty_four_sp"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="12" />
+
+            <TextView
+                android:id="@+id/lblMonth"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/fifteen_sp"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twele_sp"
+                tools:text="Nov" />
+
+            <TextView
+                android:id="@+id/lblYear"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/fourteen_sp"
+                android:textColor="@color/sc_lw_muted"
+                android:textSize="@dimen/eleven_sp"
+                tools:text="2026" />
+        </LinearLayout>
+
+        <!-- Skill icon box (no readable date) -->
+        <FrameLayout
+            android:id="@+id/frmSkillBox"
+            android:layout_width="@dimen/fifty_four"
+            android:layout_height="@dimen/fifty_four"
+            android:background="@drawable/sc_lw_r15"
+            android:backgroundTint="@color/sc_lw_speaking_bg"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imgSkillBox"
+                android:layout_width="@dimen/twenty_four"
+                android:layout_height="@dimen/twenty_four"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                tools:src="@drawable/ic_sc_lw_speaking" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fourteen"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblSubject"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/eight"
+                android:layout_weight="1"
+                android:letterSpacing="0.013"
+                android:lineHeight="@dimen/twenty_sp"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/fifteen_sp"
+                tools:text="SOCIAL SCIENCE" />
+
+            <!-- Skill chip: activity_type -->
+            <LinearLayout
+                android:id="@+id/lnrSkillChip"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/twenty_four"
+                android:background="@drawable/sc_lw_r14"
+                android:backgroundTint="@color/sc_lw_listening_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/seven"
+                android:paddingEnd="@dimen/nine">
+
+                <ImageView
+                    android:id="@+id/imgSkillChip"
+                    android:layout_width="@dimen/fourteen"
+                    android:layout_height="@dimen/fourteen"
+                    android:layout_marginEnd="@dimen/five"
+                    android:importantForAccessibility="no"
+                    tools:src="@drawable/ic_sc_lw_listening" />
+
+                <TextView
+                    android:id="@+id/lblSkillChip"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:maxLines="1"
+                    android:textColor="@color/sc_lw_listening"
+                    android:textSize="@dimen/twele_point_five_sp"
+                    tools:text="Listening" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblTaskTitle"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/four"
+            android:ellipsize="end"
+            android:lineHeight="@dimen/twenty_one_sp"
+            android:maxLines="2"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/fifteen_sp"
+            tools:text="This is tetsubg" />
+
+        <TextView
+            android:id="@+id/lblTaskDescription"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/one"
+            android:ellipsize="end"
+            android:lineHeight="@dimen/twenty_sp"
+            android:maxLines="2"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="This is siytsbzhcbsjkscjkncsk" />
+
+        <!-- submitted_average progress -->
+        <LinearLayout
+            android:id="@+id/lnrProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ten"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/lnrSegments"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/six"
+                android:layout_marginEnd="@dimen/ten"
+                android:importantForAccessibility="no"
+                android:orientation="horizontal" />
+
+            <TextView
+                android:id="@+id/lblSubmitted"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                tools:text="1/7 Submitted" />
+
+            <ImageView
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
+                android:layout_marginStart="@dimen/ten"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_lw_caret_right" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

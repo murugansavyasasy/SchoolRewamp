@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): segment button inside sc_segment_track, white when selected (isSelected in code) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/sc_atm_seg_selected" android:state_selected="true" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

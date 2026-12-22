@@ -3,12 +3,18 @@ package com.vs.schoolmessenger.School.AbsenteesMarking
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.RectF
+import android.os.Build
 import android.util.AttributeSet
-import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.vs.schoolmessenger.R
 
+/**
+ * Redesign (roster card "On Duty" switch): 36x22dp track (off #CBD5E3, on #A85A00) with an 18dp white knob and a
+ * small shadow. It only draws; the card's "On Duty" row handles the tap and calls [toggle], so the switch and its
+ * label form one 44dp touch target (see AbsenteesMarkAdapter). The knob follows the layout direction (RTL).
+ */
 class ODCustomSwitch @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -16,63 +22,54 @@ class ODCustomSwitch @JvmOverloads constructor(
 ) : View(context, attrs, defStyleAttr) {
 
     private var isChecked = false
-    private var circlePaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private var backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private var switchRadius = 0f
-    private var switchWidth = 0f
+    private val density = resources.displayMetrics.density
+    private val trackWidth = 36 * density
+    private val trackHeight = 22 * density
+    private val knobRadius = 9 * density
+    private val knobInset = 2 * density
 
-    private val activeColor = ContextCompat.getColor(context, R.color.light_yellow_6)
-    private val inactiveColor = ContextCompat.getColor(context, R.color.grey_mild)
+    private val activeColor = ContextCompat.getColor(context, R.color.sc_emergency_icon)
+    private val inactiveColor = ContextCompat.getColor(context, R.color.sc_atr_switch_off)
+
+    private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = inactiveColor }
+    private val knobPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, R.color.white)
+        // design: box-shadow 0 1px 3px rgba(9,28,62,0.3)
+        setShadowLayer(1.5f * density, 0f, 1f * density, ContextCompat.getColor(context, R.color.sc_atr_knob_shadow))
+    }
+    private val trackRect = RectF()
 
     private var listener: ((Boolean) -> Unit)? = null
-    private var suppressListener = false // ✅ prevent recursion
 
     init {
-        circlePaint.color = ContextCompat.getColor(context, R.color.white)
-        backgroundPaint.color = inactiveColor
+        // shadow layers on shapes need a software layer before Android 9
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) setLayerType(LAYER_TYPE_SOFTWARE, null)
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO // the parent row speaks as the switch
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
-        val width = MeasureSpec.getSize(widthMeasureSpec)
-        val height = MeasureSpec.getSize(heightMeasureSpec)
-        val size = width.coerceAtMost(height)
-        setMeasuredDimension(size * 2, size)
-        switchRadius = size / 2f
-        switchWidth = (size * 2).toFloat()
+        setMeasuredDimension(trackWidth.toInt(), trackHeight.toInt())
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        canvas.drawRoundRect(
-            0f, 0f, switchWidth, switchRadius * 2,
-            switchRadius, switchRadius, backgroundPaint
-        )
-        val circleX = if (isChecked) switchWidth - switchRadius else switchRadius
-        canvas.drawCircle(circleX, switchRadius, switchRadius - 10, circlePaint)
+        val radius = trackHeight / 2f
+        trackRect.set(0f, 0f, trackWidth, trackHeight)
+        canvas.drawRoundRect(trackRect, radius, radius, trackPaint)
+
+        val offX = knobInset + knobRadius
+        val onX = trackWidth - knobInset - knobRadius
+        val rtl = layoutDirection == LAYOUT_DIRECTION_RTL
+        val knobX = if (isChecked != rtl) onX else offX
+        canvas.drawCircle(knobX, trackHeight / 2f, knobRadius, knobPaint)
     }
 
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.action == MotionEvent.ACTION_UP && isEnabled) {
-            toggle()
-            performClick()
-        }
-        return true
-    }
-
-    override fun performClick(): Boolean {
-        super.performClick()
-        return true
-    }
-
+    /** Sets the state without calling the listener. */
     fun setChecked(checked: Boolean) {
-        if (isChecked == checked) return // no redundant redraws
-
-        suppressListener = true
+        if (isChecked == checked) return
         isChecked = checked
-        backgroundPaint.color = if (isChecked) activeColor else inactiveColor
+        trackPaint.color = if (isChecked) activeColor else inactiveColor
         invalidate()
-        suppressListener = false
     }
 
     fun isChecked(): Boolean = isChecked
@@ -81,10 +78,10 @@ class ODCustomSwitch @JvmOverloads constructor(
         listener = l
     }
 
-    private fun toggle() {
-        isChecked = !isChecked
-        backgroundPaint.color = if (isChecked) activeColor else inactiveColor
-        invalidate()
-        if (!suppressListener) listener?.invoke(isChecked)
+    /** User toggle (from the card's On Duty row): flips the state and calls the listener. */
+    fun toggle() {
+        if (!isEnabled) return
+        setChecked(!isChecked)
+        listener?.invoke(isChecked)
     }
 }

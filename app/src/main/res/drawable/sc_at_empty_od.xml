@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7: confirm sheet, no OD students -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="110dp"
+    android:viewportWidth="150"
+    android:viewportHeight="110">
+    <path
+        android:fillColor="#FFEEF2F8"
+        android:pathData="M75,102m-46,0a46,6 0,1 1,92,0a46,6 0,1 1,-92,0" />
+    <path
+        android:fillColor="#FFA9BCDD"
+        android:pathData="M52.5,8h0.0a2.5,2.5 0,0 1,2.5,2.5v89.0a2.5,2.5 0,0 1,-2.5,2.5h-0.0a2.5,2.5 0,0 1,-2.5,-2.5v-89.0a2.5,2.5 0,0 1,2.5,-2.5z" />
+    <path
+        android:fillColor="#FFF5B83D"
+        android:pathData="M52.5,8m-5,0a5,5 0,1 1,10,0a5,5 0,1 1,-10,0" />
+    <path
+        android:fillColor="#FFFFF4D6"
+        android:pathData="M55,14L118,30L55,48Z" />
+    <path
+        android:pathData="M55,14L118,30L55,48Z"
+        android:strokeColor="#FFE7C471"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M66,31H68M75,31H77M84,31H86"
+        android:strokeColor="#FFA85A00"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FFC9D6EA"
+        android:pathData="M38,96h30a4,4 0,0 1,4,4v0a4,4 0,0 1,-4,4h-30a4,4 0,0 1,-4,-4v-0a4,4 0,0 1,4,-4z" />
+</vector>

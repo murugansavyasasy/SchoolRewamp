@@ -1,79 +1,266 @@
-<!-- res/layout/custom_alert.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign (design frame Principal-SaveContacts): popup shown on the dashboard when the school's numbers are
+     not saved in the phone's contacts. Title/message = contact_alert_title / contact_alert_content and the caller
+     name = contact_display_name (all from GlobalVariableData, API). Shared by SchoolHomeFragment,
+     ParentHomeFragment and SaveContactHelper; they look up alertTitle, alertMessage, lblSave, lblNo, btnScpClose,
+     lblScpCallerName. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/rect_white"
+    android:background="@drawable/sc_scp_popup_bg"
+    android:clickable="true"
+    android:elevation="@dimen/sixteen"
+    android:focusable="true"
     android:orientation="vertical"
-    android:padding="@dimen/twenty">
+    android:paddingStart="@dimen/twele"
+    android:paddingTop="@dimen/twele"
+    android:paddingEnd="@dimen/twele"
+    android:paddingBottom="@dimen/ten">
 
+    <!-- Illustration: an incoming call from the saved school contact, no longer flagged as spam -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sc_scp_illus_h"
+        android:background="@drawable/sc_scp_illus_bg">
+
+        <ImageView
+            android:layout_width="@dimen/sc_scp_rings_w"
+            android:layout_height="@dimen/sc_scp_rings_h"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_scp_rings"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cltScpCaller"
+            android:layout_width="@dimen/sc_scp_card_w"
+            android:layout_height="@dimen/sc_scp_card_h"
+            android:layout_marginTop="@dimen/sc_scp_card_top"
+            android:background="@drawable/sc_scp_caller_bg"
+            android:elevation="@dimen/six"
+            android:importantForAccessibility="noHideDescendants"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.64"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <FrameLayout
+                android:id="@+id/frmScpAvatar"
+                android:layout_width="@dimen/sc_scp_avatar"
+                android:layout_height="@dimen/sc_scp_avatar"
+                android:layout_marginStart="@dimen/twele"
+                android:layout_marginTop="@dimen/twele"
+                android:background="@drawable/sc_scp_avatar_bg"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- SchoolChimes bell mark (as in the design) -->
+                <ImageView
+                    android:layout_width="@dimen/sc_scp_logo"
+                    android:layout_height="@dimen/sc_scp_logo"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sc_scp_bell_mark" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="@dimen/sc_scp_tick"
+                android:layout_height="@dimen/sc_scp_tick"
+                android:layout_marginStart="@dimen/sc_scp_tick_offset"
+                android:layout_marginTop="@dimen/sc_scp_tick_offset"
+                android:background="@drawable/sc_scp_tick_bg"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:layout_width="@dimen/sc_scp_check"
+                    android:layout_height="@dimen/sc_scp_check"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sc_check_bold_white" />
+            </FrameLayout>
+
+            <!-- contact_display_name (API) = the name the contact is saved with -->
+            <TextView
+                android:id="@+id/lblScpCallerName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/twele"
+                android:layout_marginTop="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/four"
+                android:ellipsize="end"
+                android:lineHeight="@dimen/sc_scp_line_19"
+                android:maxLines="1"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/fifteen_sp"
+                app:layout_constraintEnd_toStartOf="@+id/frmScpCall"
+                app:layout_constraintStart_toEndOf="@+id/frmScpAvatar"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="School Chimes" />
+
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:ellipsize="end"
+                android:lineHeight="@dimen/sc_scp_line_16"
+                android:maxLines="1"
+                android:text="@string/sc_scp_incoming_call"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_scp_twelve_sp"
+                app:layout_constraintEnd_toEndOf="@+id/lblScpCallerName"
+                app:layout_constraintStart_toStartOf="@+id/lblScpCallerName"
+                app:layout_constraintTop_toBottomOf="@+id/lblScpCallerName" />
+
+            <FrameLayout
+                android:id="@+id/frmScpCall"
+                android:layout_width="@dimen/thirty_six"
+                android:layout_height="@dimen/thirty_six"
+                android:layout_marginTop="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/sc_scp_call_end"
+                android:background="@drawable/sc_scp_call_bg"
+                android:elevation="@dimen/four"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:layout_width="@dimen/eighteen"
+                    android:layout_height="@dimen/eighteen"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sc_phone_fill"
+                    android:tint="@color/white" />
+            </FrameLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- "Spam?" tag, struck through and faded: saved contacts are not flagged.
+             Drawn above the card (higher z, no shadow of its own). -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/sc_scp_spam_h"
+            android:layout_marginStart="@dimen/sc_scp_spam_start"
+            android:alpha="0.55"
+            android:background="@drawable/sc_scp_spam_bg"
+            android:elevation="@dimen/eight"
+            android:foreground="@drawable/sc_scp_strike"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="horizontal"
+            android:outlineProvider="none"
+            android:paddingStart="@dimen/eight"
+            android:paddingEnd="@dimen/ten"
+            android:translationY="@dimen/sc_scp_spam_lift"
+            app:layout_constraintStart_toStartOf="@+id/cltScpCaller"
+            app:layout_constraintTop_toTopOf="@+id/cltScpCaller">
+
+            <ImageView
+                android:layout_width="@dimen/sc_scp_warning"
+                android:layout_height="@dimen/sc_scp_warning"
+                android:src="@drawable/ic_sc_scp_warning" />
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/five"
+                android:maxLines="1"
+                android:text="@string/sc_scp_spam"
+                android:textColor="@color/sc_danger"
+                android:textSize="@dimen/sc_scp_spam_text" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/btnScpClose"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
+            android:layout_marginTop="@dimen/twele"
+            android:layout_marginEnd="@dimen/twele"
+            android:background="@drawable/sc_scp_close_bg"
+            android:clickable="true"
+            android:contentDescription="@string/Close"
+            android:elevation="@dimen/two"
+            android:focusable="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_x_bold"
+                android:tint="@color/sc_ink" />
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- contact_alert_title (API) -->
     <TextView
         android:id="@+id/alertTitle"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.SheetTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="@dimen/ten"
-        android:gravity="start"
-        android:text="@string/save_contacts"
-        android:textColor="@color/black"
-        android:textSize="@dimen/sixteen_sp"
-        android:visibility="visible" />
+        android:layout_marginStart="@dimen/six"
+        android:layout_marginTop="@dimen/eighteen"
+        android:layout_marginEnd="@dimen/six"
+        android:accessibilityHeading="true"
+        android:textColor="@color/sc_ink"
+        tools:text="Missing calls from your school because of false spam alerts?" />
 
+    <!-- contact_alert_content (API) -->
     <TextView
         android:id="@+id/alertMessage"
-        style="@style/CustomTextStylePoppinsRegular"
-        android:layout_width="wrap_content"
+        style="@style/SC.Text.BodySmall"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="start"
-        android:layout_marginTop="@dimen/ten"
-        android:text="@string/please_save_contact_to_avoid_spam_calls"
-        android:textColor="@color/black"
-        android:textSize="@dimen/thirteen_sp" />
+        android:layout_marginStart="@dimen/six"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginEnd="@dimen/six"
+        tools:text="Don't worry! Save our contact cards and receive all the messages from your school." />
 
-    <ImageView
-        android:layout_width="@dimen/fifty"
-        android:layout_height="@dimen/fifty"
-        android:layout_gravity="center"
+    <LinearLayout
+        android:id="@+id/lblSave"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sc_scp_btn_h"
         android:layout_marginTop="@dimen/twenty"
-        android:src="@drawable/ic_fingerprint"
-        android:visibility="gone" />
+        android:background="@drawable/sc_scp_btn_bg"
+        android:clickable="true"
+        android:elevation="@dimen/four"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/sixteen">
 
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="@dimen/five">
-
-
-        <TextView
-            android:id="@+id/lblNo"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:padding="@dimen/five"
-            android:text="@string/Cancel"
-            android:textColor="@color/PrimaryColor"
-            android:textSize="@dimen/fifteen_sp"
-            android:visibility="visible" />
+        <ImageView
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_scp_address_book" />
 
         <TextView
-            android:id="@+id/lblSave"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/thirty"
-            android:layout_marginTop="@dimen/ten"
-            android:layout_toEndOf="@+id/lblNo"
-            android:padding="@dimen/five"
+            android:layout_marginStart="@dimen/ten"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="@string/proceed_to_save_contacts"
-            android:textColor="@color/PrimaryColor"
-            android:textSize="@dimen/fifteen_sp"
-            android:visibility="visible" />
+            android:textColor="@color/white"
+            android:textSize="@dimen/seventeen_sp" />
+    </LinearLayout>
 
-
-    </RelativeLayout>
-
+    <TextView
+        android:id="@+id/lblNo"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sc_scp_cancel_h"
+        android:layout_marginTop="@dimen/four"
+        android:background="@drawable/sc_scp_text_btn_bg"
+        android:gravity="center"
+        android:text="@string/Cancel"
+        android:textAlignment="center"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/sixteen_sp" />
 
 </LinearLayout>

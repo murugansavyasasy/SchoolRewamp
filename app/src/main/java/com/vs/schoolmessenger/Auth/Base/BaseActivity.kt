@@ -61,6 +61,7 @@ import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.Auth
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.LocalHelperForLanguage
+import com.vs.schoolmessenger.Utils.matchNavBarToStatusBar
 import com.vs.schoolmessenger.Utils.OnDateSelectedListener
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.TimeSelectedListener
@@ -269,6 +270,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         enableEdgeToEdge()
 
         val mainView = findViewById<View>(mainViewId)
+        matchNavBarToStatusBar(mainView, statusBarBgView) // bottom system bar = status bar colour
         val toolbarLayout = findViewById<View?>(R.id.toolbarLayout)
         val headerView = findViewById<View?>(R.id.rytHeader)
 
@@ -402,6 +404,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         enableEdgeToEdge()
 
         val mainView = findViewById<View>(mainViewId)
+        matchNavBarToStatusBar(mainView, statusBarBgView) // bottom system bar = status bar colour
         val toolbarLayout = findViewById<View?>(R.id.toolbarLayout)
         val headerView = findViewById<View?>(R.id.rytHeader)
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -448,6 +451,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         enableEdgeToEdge()
 
         val mainView = findViewById<View>(mainViewId)
+        matchNavBarToStatusBar(mainView, statusBarBgView) // bottom system bar = status bar colour
         val toolbarLayout = findViewById<View>(R.id.toolbarLayout)
         val headerView = findViewById<View>(R.id.rytHeader)
 
@@ -493,6 +497,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         enableEdgeToEdge()
 
         val mainView = findViewById<View>(mainViewId)
+        matchNavBarToStatusBar(mainView, statusBarBgView) // bottom system bar = status bar colour
         val toolbarLayout = findViewById<View>(R.id.toolbarLayout)
         val headerView = findViewById<View>(R.id.rytHeader)
 
@@ -567,6 +572,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         enableEdgeToEdge()
 
         val mainView = findViewById<View>(mainViewId)
+        matchNavBarToStatusBar(mainView, statusBarBgView) // bottom system bar = status bar colour
         val toolbarLayout = findViewById<View>(R.id.toolbarLayout)
         val headerView = findViewById<View>(R.id.lytLogout)
 
@@ -611,6 +617,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         enableEdgeToEdge()
 
         val mainView = findViewById<View>(mainViewId)
+        matchNavBarToStatusBar(mainView, statusBarBgView) // bottom system bar = status bar colour
         val toolbarLayout = findViewById<View>(R.id.toolbarLayout)
         val headerView = findViewById<View>(R.id.rytHeader)
 

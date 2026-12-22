@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roster: Mark all as absent checkbox (22dp, red when checked) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:width="@dimen/twenty_two" android:height="@dimen/twenty_two">
+                <shape><corners android:radius="@dimen/seven" /><solid android:color="@color/sc_danger" /></shape>
+            </item>
+            <item android:width="@dimen/fifteen" android:height="@dimen/fifteen" android:gravity="center"
+                android:drawable="@drawable/ic_sc_check_bold_white" />
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:width="@dimen/twenty_two" android:height="@dimen/twenty_two">
+                <shape><corners android:radius="@dimen/seven" /><solid android:color="@color/white" />
+                    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_ink_disabled" /></shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

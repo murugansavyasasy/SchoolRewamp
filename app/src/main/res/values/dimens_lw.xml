@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="sc_lw_thirteen_point_five_sp">13.5sp</dimen>
+    <dimen name="sc_lw_nineteen_line">19sp</dimen>
+    <!-- empty podium digit positions (design viewBox 190x130) -->
+    <dimen name="sc_lw_podium_two_top">85dp</dimen>
+    <dimen name="sc_lw_podium_three_start">122dp</dimen>
+    <dimen name="sc_lw_podium_three_top">93dp</dimen>
+    <!-- report empty chart (design viewBox 320x206): bar letters under x = 54 / 112 / 170 / 228 -->
+    <dimen name="sc_lw_chart_width">320dp</dimen>
+    <dimen name="sc_lw_chart_height">206dp</dimen>
+    <dimen name="sc_lw_chart_letter_top">179dp</dimen>
+    <dimen name="sc_lw_chart_s_start">112dp</dimen>
+    <dimen name="sc_lw_chart_r_start">170dp</dimen>
+    <dimen name="sc_lw_chart_w_start">228dp</dimen>
+    <dimen name="sc_lw_month_pill_height">44dp</dimen>
+    <!-- New task skill tiles -->
+    <dimen name="sc_lw_tile_height">112dp</dimen>
+    <dimen name="sc_lw_tile_lift">-3dp</dimen>
+    <dimen name="sc_lw_letter_sp">46sp</dimen>
+    <dimen name="sc_lw_letter_line">50sp</dimen>
+</resources>

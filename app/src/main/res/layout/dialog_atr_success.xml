@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redesign (design frame Attendance-Success): shown after the attendance is submitted (status true).
+     Body = API message; chips = class-section and date; strip = counts from the roster. Used only by
+     AbsenteesStudentMark.showSuccessDialog. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_atr_dialog_bg"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/twenty_two"
+    android:paddingTop="@dimen/twenty_six"
+    android:paddingEnd="@dimen/twenty_two"
+    android:paddingBottom="@dimen/twenty">
+
+    <ImageView
+        android:layout_width="@dimen/ninety_six"
+        android:layout_height="@dimen/ninety_six"
+        android:importantForAccessibility="no"
+        android:src="@drawable/sc_at_success_stamp" />
+
+    <TextView
+        android:id="@+id/lblSuccessTitle"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        android:accessibilityHeading="true"
+        android:gravity="center"
+        android:lineHeight="@dimen/thirty_sp"
+        android:text="@string/success"
+        android:textAlignment="center"
+        android:textColor="@color/sc_ink"
+        android:textSize="@dimen/twenty_four_sp" />
+
+    <!-- message from send-absentees-sms-with-session-type -->
+    <TextView
+        android:id="@+id/lblSuccessMessage"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:gravity="center"
+        android:lineHeight="@dimen/twenty_two_sp"
+        android:textAlignment="center"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+        tools:text="Attendance marked successfully." />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        android:orientation="horizontal">
+
+        <!-- class_name-section_name from Constant.isMarkAttendanceDataSending -->
+        <TextView
+            android:id="@+id/lblSuccessClass"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/thirty"
+            android:background="@drawable/sc_atr_chip"
+            android:drawableStart="@drawable/sc_atr_ic_chalkboard_teacher"
+            android:drawablePadding="@dimen/six"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingStart="@dimen/eleven"
+            android:paddingEnd="@dimen/eleven"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="LKG-flower" />
+
+        <!-- attendance_date from Constant.isMarkAttendanceDataSending -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/thirty"
+            android:layout_marginStart="@dimen/eight"
+            android:background="@drawable/sc_atr_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/eleven"
+            android:paddingEnd="@dimen/eleven">
+
+            <ImageView
+                android:layout_width="@dimen/fifteen"
+                android:layout_height="@dimen/fifteen"
+                android:importantForAccessibility="no"
+                android:src="@drawable/sc_atm_ic_calendar_blank" />
+
+            <TextView
+                android:id="@+id/lblSuccessDate"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/six"
+                android:maxLines="1"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/thirteen_sp"
+                tools:text="Tue, Dec 15 2026" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Present / Absent / On Duty counts (same rules as the roster summary) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sixteen"
+        android:background="@drawable/sc_atr_strip"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/four"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/four"
+        android:paddingBottom="@dimen/twele">
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblSuccessPresent"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:lineHeight="@dimen/twenty_six_sp"
+                android:textColor="@color/sc_success"
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="05" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:text="@string/present"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="@dimen/one"
+            android:layout_height="match_parent"
+            android:background="@color/sc_tile_stroke" />
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblSuccessAbsent"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:lineHeight="@dimen/twenty_six_sp"
+                android:textColor="@color/sc_danger"
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="02" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:text="@string/absent"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="@dimen/one"
+            android:layout_height="match_parent"
+            android:background="@color/sc_tile_stroke" />
+
+        <LinearLayout
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblSuccessOd"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:lineHeight="@dimen/twenty_six_sp"
+                android:textColor="@color/sc_emergency_icon"
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="00" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:text="@string/on_duty"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblSuccessOk"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/fifty_four"
+        android:layout_marginTop="@dimen/eighteen"
+        android:background="@drawable/sc_atr_btn_brand16"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:text="@string/permission_ok"
+        android:textColor="@color/white"
+        android:textSize="@dimen/seventeen_sp" />
+</LinearLayout>

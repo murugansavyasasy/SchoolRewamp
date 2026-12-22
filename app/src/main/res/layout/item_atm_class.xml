@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Module 7 (AttendanceMark): one class-section row of the "Standards" list (AttendanceClassAdapter).
+     Title = "<standard name>-<section name>" from get-standards; "Mark" pill on the Mark attendance tab,
+     brand caret on the Reports tab. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/lnrAtmClassRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/ten"
+    android:background="@drawable/sc_atm_row_card_ripple"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/seventy_two"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingTop="@dimen/twele"
+    android:paddingEnd="@dimen/fourteen"
+    android:paddingBottom="@dimen/twele">
+
+    <FrameLayout
+        android:layout_width="@dimen/fourty_six"
+        android:layout_height="@dimen/fourty_six"
+        android:background="@drawable/sc_atm_tile"
+        android:importantForAccessibility="no">
+
+        <ImageView
+            android:layout_width="@dimen/twenty_six"
+            android:layout_height="@dimen/twenty_six"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_chalkboard_teacher_duo" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/lblAtmClassName"
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fourteen"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:lineHeight="@dimen/twenty_two_sp"
+        android:maxLines="2"
+        android:textColor="@color/sc_ink"
+        android:textSize="@dimen/seventeen_sp" />
+
+    <TextView
+        android:id="@+id/lblAtmMark"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/fourteen"
+        android:background="@drawable/sc_atm_pill_brand"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:minHeight="@dimen/thirty_six"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingEnd="@dimen/fourteen"
+        android:text="@string/sc_atm_mark"
+        android:textColor="@color/white"
+        android:textSize="@dimen/fourteen_sp" />
+
+    <ImageView
+        android:id="@+id/imgAtmCaret"
+        android:layout_width="@dimen/twenty"
+        android:layout_height="@dimen/twenty"
+        android:layout_marginStart="@dimen/fourteen"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sc_caret_right_bold"
+        android:visibility="gone"
+        app:tint="@color/sc_primary_strong" />
+</LinearLayout>
