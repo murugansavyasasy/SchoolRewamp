@@ -125,7 +125,7 @@
                     <LinearLayout
                         android:id="@+id/explore_linearlayout"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/fifty_two"
+                        android:layout_height="@dimen/sc_btn_h"
                         android:layout_marginTop="@dimen/eighteen"
                         android:background="@drawable/sc_msg_cta"
                         android:gravity="center"
@@ -141,7 +141,7 @@
                             android:text="@string/explore"
                             android:textAlignment="center"
                             android:textColor="@color/white"
-                            android:textSize="@dimen/sixteen_sp" />
+                            android:textSize="@dimen/sc_btn_sp" />
                     </LinearLayout>
 
                     <LinearLayout

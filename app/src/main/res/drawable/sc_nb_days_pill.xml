@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "30 days" on the period rail -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/fifteen" />
+    <solid android:color="@color/white" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_nb_pill_stroke" />
+</shape>

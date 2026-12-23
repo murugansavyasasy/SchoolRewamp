@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LSRW task detail attachment (design LSRW-Task: sheet with a folded corner). The top shows what the file is:
+     the picture itself, a voice wave, a play sign, or the file type in letters. Width is set by the adapter.
+     The fold stays on the right in every language, like the shape's larger corner. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/frmAttachTile"
+    android:layout_width="@dimen/eighty"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/ten"
+    android:background="@drawable/sc_tp_att_tile"
+    android:clickable="true"
+    android:focusable="true"
+    tools:ignore="RtlHardcoded">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/eighty"
+            android:layout_marginStart="@dimen/one"
+            android:layout_marginTop="@dimen/one"
+            android:layout_marginEnd="@dimen/one">
+
+            <!-- picture, or the plain skill tint behind the sign / letters -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgAttachPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeLwAttachPreview" />
+
+            <ImageView
+                android:id="@+id/imgAttachSign"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:visibility="gone"
+                tools:src="@drawable/ic_sc_lw_wave" />
+
+            <TextView
+                android:id="@+id/lblAttachType"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:maxLines="1"
+                android:textSize="@dimen/twenty_sp"
+                android:visibility="gone"
+                tools:text="PDF" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/lblAttachName"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ten"
+            android:layout_marginTop="@dimen/eight"
+            android:layout_marginEnd="@dimen/ten"
+            android:ellipsize="middle"
+            android:singleLine="true"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/sc_tp_small_sp"
+            tools:text="file_1786625584135.pdf" />
+
+        <TextView
+            android:id="@+id/lblAttachSize"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ten"
+            android:layout_marginTop="@dimen/two"
+            android:layout_marginEnd="@dimen/ten"
+            android:layout_marginBottom="@dimen/ten"
+            android:maxLines="1"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/twele_sp"
+            tools:text="3.72 MB" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="@dimen/twenty_two"
+        android:layout_height="@dimen/twenty_two"
+        android:layout_gravity="top|right"
+        android:background="@drawable/sc_tp_att_fold"
+        android:importantForAccessibility="no" />
+</FrameLayout>

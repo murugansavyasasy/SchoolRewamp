@@ -20,6 +20,7 @@ import com.vs.schoolmessenger.Utils.Constant.shouldResetApp
 import com.vs.schoolmessenger.Utils.LocalHelperForLanguage
 import com.vs.schoolmessenger.Utils.AppColors
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.SystemBarsMatcher
 
 class MyApp : Application(), LifecycleObserver {
 
@@ -31,6 +32,7 @@ class MyApp : Application(), LifecycleObserver {
     override fun onCreate() {
         super.onCreate()
         AppColors.init(this)
+        registerActivityLifecycleCallbacks(SystemBarsMatcher) // navigation bar = status bar colour, every screen
 
         FirebaseApp.initializeApp(this)
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)

@@ -2,8 +2,6 @@ package com.vs.schoolmessenger.School.NoticeBoard
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
-import android.app.DatePickerDialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -30,6 +28,8 @@ import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetFilePathDeta
 import com.vs.schoolmessenger.Parent.Noticeboard.Adapter.FilePathAdapter
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.NoticeBoard.Model.NoticeStaffData
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.ShimmerUtil
 import com.vs.schoolmessenger.databinding.ItemNoticeHistoryBinding
@@ -45,7 +45,7 @@ class SchoolNoticeBoardAdapter(
     private val noDataImage: ImageView?,
     private val noDataText: TextView?,
     private val isParentNoticeBoard: Boolean,
-    // School-side history (NoticeBoardReport): Module 5 history card with day headings
+    // School-side history (NoticeBoardReport): Module 5 history rows by day
     private val schoolHistory: Boolean = false
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
     private val TYPE_SHIMMER = 0
@@ -83,7 +83,7 @@ class SchoolNoticeBoardAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is NoticeHistoryHolder) {
             filteredList.getOrNull(position)?.let {
-                holder.bind(it, filteredList.getOrNull(position - 1), listener, isParentNoticeBoard)
+                holder.bind(it, filteredList.getOrNull(position - 1), listener)
             }
         } else if (holder is DataViewHolder) {
             filteredList.getOrNull(position)?.let {
@@ -295,11 +295,11 @@ class SchoolNoticeBoardAdapter(
 
         private fun showReminderPicker(context: Context) {
             val calendar = Calendar.getInstance()
-            DatePickerDialog(
+            ScDatePickerDialog(
                 context,
                 { _, y, m, d ->
                     calendar.set(y, m, d)
-                    TimePickerDialog(
+                    ScTimePickerDialog(
                         context,
                         { _, h, min ->
                             calendar.set(Calendar.HOUR_OF_DAY, h)
@@ -308,8 +308,7 @@ class SchoolNoticeBoardAdapter(
                             scheduleNotification(context, calendar.timeInMillis)
                         },
                         calendar.get(Calendar.HOUR_OF_DAY),
-                        calendar.get(Calendar.MINUTE),
-                        false
+                        calendar.get(Calendar.MINUTE)
                     ).show()
                 },
                 calendar.get(Calendar.YEAR),
@@ -337,7 +336,7 @@ class SchoolNoticeBoardAdapter(
     }
 
     companion object {
-        /** Opens the notice preview (ChildHomeWork) with the notice's own data; used by both row types. */
+        /** Opens the notice preview (ChildHomeWork) with the notice's own data (parent-side rows; the school history opens NoticeDetail). */
         fun openNoticePreview(context: Context, noticeData: NoticeStaffData, isParentNoticeBoard: Boolean) {
             val convertedList = noticeData.file_path?.map {
                 GetFilePathDetails(type = it.type, url = it.url)

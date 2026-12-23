@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.Parent.Attachment
 
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.text.Editable
 import android.text.TextWatcher
@@ -25,6 +24,7 @@ import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Attachment.DataClass.AttachmentDataReport
 import com.vs.schoolmessenger.School.Attachment.OnAttachmentReportClickListener
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.ParentAttachmentBinding
@@ -364,7 +364,7 @@ class Attachment : BaseActivity<ParentAttachmentBinding>(), View.OnClickListener
     private fun showFromDatePicker() {
         val todayCal = Calendar.getInstance()
 
-        val dialog = DatePickerDialog(
+        val dialog = ScDatePickerDialog(
             this,
             { _, year, month, dayOfMonth ->
 
@@ -407,7 +407,7 @@ class Attachment : BaseActivity<ParentAttachmentBinding>(), View.OnClickListener
     private fun showToDatePicker() {
         val todayCal = Calendar.getInstance()
 
-        val dialog = DatePickerDialog(
+        val dialog = ScDatePickerDialog(
             this,
             { _, year, month, dayOfMonth ->
 

@@ -1,11 +1,11 @@
 package com.vs.schoolmessenger.School.PTM.Adapter
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Parcelable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.R
@@ -61,37 +61,27 @@ class SectionAndStandardAdapter(
 
     inner class DataViewHolder(itemView: View, private val context: Context) :
         RecyclerView.ViewHolder(itemView) {
+        private val lnrClass: View = itemView.findViewById(R.id.lnrClass)
+        private val imgTick: ImageView = itemView.findViewById(R.id.imgTick)
         private val lblClasses: TextView = itemView.findViewById(R.id.lblClasses)
 
-        @SuppressLint("UseCompatLoadingForDrawables")
         fun bind(data: StandardSection, position: Int) {
             val itemKey = SelectedClassSection(
                 section_id = data.sectionId,
                 class_id = data.standardId
             )
-
-            if (selectedItems.contains(itemKey)) {
-                lblClasses.background = context.getDrawable(R.drawable.bg_button_blue_color)
-                lblClasses.setTextColor(context.getColor(R.color.white))
-            } else {
-                lblClasses.background = context.getDrawable(R.drawable.gray_bg_radius)
-                lblClasses.setTextColor(context.getColor(R.color.black))
-            }
-
             lblClasses.text = "${data.standardName} - ${data.sectionName}"
-
-            lblClasses.setOnClickListener {
-                if (selectedItems.contains(itemKey)) {
-                    selectedItems.remove(itemKey)
-                    lblClasses.background = context.getDrawable(R.drawable.gray_bg_radius)
-                    lblClasses.setTextColor(context.getColor(R.color.black))
-                } else {
-                    selectedItems.add(itemKey)
-                    lblClasses.background = context.getDrawable(R.drawable.bg_button_blue_color)
-                    lblClasses.setTextColor(context.getColor(R.color.white))
-                }
+            showSelected(selectedItems.contains(itemKey))
+            lnrClass.setOnClickListener {
+                if (!selectedItems.remove(itemKey)) selectedItems.add(itemKey)
+                showSelected(selectedItems.contains(itemKey))
                 onSelectionChanged(selectedItems.toList())
             }
+        }
+
+        private fun showSelected(on: Boolean) {
+            lnrClass.isSelected = on // also selects the text and tick circle inside
+            imgTick.imageAlpha = if (on) 255 else 0
         }
     }
 

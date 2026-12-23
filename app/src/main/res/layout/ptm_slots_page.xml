@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PTM slots to open (approved PTM-Slots design), shown over the create form: the checked dates and times, the slots on
+     a time rail (delete / undo), and the open button. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fifty_six"
+        android:paddingStart="@dimen/four"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/imgCloseSlots"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:src="@drawable/ic_sc_lw_close"
+            android:background="@drawable/sc_pt_ghost"
+            android:padding="@dimen/fourteen"
+            android:contentDescription="@string/Close"
+            app:tint="@color/sc_ink" />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="@dimen/zero"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/four"
+            android:layout_marginEnd="@dimen/sixteen"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/lblSlotsTitle"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:textSize="@dimen/nineteen_sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="23 Dec, 2026"
+                android:textColor="@color/sc_ink"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/lblSlotsSub"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:textSize="@dimen/thirteen_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:maxLines="2"
+                android:layout_marginTop="@dimen/one"
+                tools:text="01:27 PM to 04:27 PM, 15 mins"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_pt_line" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcySlots"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/zero"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingTop="@dimen/sixteen"
+        android:paddingBottom="@dimen/twenty"
+        android:scrollbars="none" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:background="@drawable/sc_pt_bar_top"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingTop="@dimen/twele"
+        android:paddingBottom="@dimen/twele"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/btnOpenSlots"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:gravity="center"
+            android:layout_height="@dimen/sc_btn_h"
+            android:background="@drawable/sc_pt_btn_open">
+
+            <ImageView
+                android:id="@+id/imgOpenSlots"
+                android:layout_width="@dimen/twenty_one"
+                android:layout_height="@dimen/twenty_one"
+                android:src="@drawable/ic_sc_pt_lock_open"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/lblOpenSlots"
+                style="@style/SC.Text.Bold"
+                android:text="@string/sc_pt_open_slots"
+                android:textColor="@color/sc_pt_open_text"
+                android:textSize="@dimen/sc_btn_sp"
+                android:layout_marginStart="@dimen/nine"
+                android:maxLines="1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

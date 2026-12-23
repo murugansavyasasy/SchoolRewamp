@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.Auth.Base
 
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.AppColors
 
 import android.animation.Animator
@@ -8,8 +10,6 @@ import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.DatePickerDialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -661,6 +661,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         enableEdgeToEdge()
 
         val mainView = findViewById<View>(mainViewId)
+        matchNavBarToStatusBar(mainView, statusBarBgView) // bottom system bar = status bar colour
         val toolbarLayout = findViewById<View>(R.id.toolbarLayout)
         val headerView = findViewById<View>(R.id.rytHeader)
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -995,14 +996,14 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         val hour = calendar.get(Calendar.HOUR_OF_DAY)
         val minute = calendar.get(Calendar.MINUTE)
 
-        // Create and show TimePickerDialog
-        val timePickerDialog = TimePickerDialog(
+        // Create and show ScTimePickerDialog
+        val timePickerDialog = ScTimePickerDialog(
             context, { _, selectedHour, selectedMinute ->
                 val amPm = if (selectedHour < 12) Constant.AM else Constant.PM
                 val hourIn12Format =
                     if (selectedHour == 0) 12 else if (selectedHour > 12) selectedHour - 12 else selectedHour
                 listener.onTimeSelected(hourIn12Format, selectedMinute, amPm)
-            }, hour, minute, false // Use 12-hour format
+            }, hour, minute
         )
         timePickerDialog.show()
     }
@@ -1016,7 +1017,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             context, { _, selectedYear, selectedMonth, selectedDay ->
                 val cal = Calendar.getInstance()
                 cal.set(selectedYear, selectedMonth, selectedDay)
@@ -1058,7 +1059,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val dialog = DatePickerDialog(
+        val dialog = ScDatePickerDialog(
             context, { _, y, m, d ->
 
                 Locale.setDefault(originalLocale)
@@ -1123,7 +1124,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         config.setLocale(Locale.ENGLISH)
         context.resources.updateConfiguration(config, context.resources.displayMetrics)
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             context, { _, selectedYear, selectedMonth, selectedDay ->
 
                 Locale.setDefault(originalLocale)
@@ -1237,7 +1238,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             context, { _, selectedYear, selectedMonth, selectedDay ->
                 Locale.setDefault(originalLocale)
                 context.resources.updateConfiguration(
@@ -1294,7 +1295,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             context, { _, selectedYear, selectedMonth, selectedDay ->
                 val selectedCalendar = Calendar.getInstance()
                 selectedCalendar.set(selectedYear, selectedMonth, selectedDay)

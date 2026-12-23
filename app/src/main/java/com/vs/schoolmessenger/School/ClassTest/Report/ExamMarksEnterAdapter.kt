@@ -1,6 +1,6 @@
 package com.vs.schoolmessenger.School.ClassTest.Report
 
-import android.app.DatePickerDialog
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import android.content.Context
 import android.text.Editable
 import android.text.TextWatcher
@@ -247,7 +247,7 @@ class ExamMarksEnterAdapter(
         if (test.testDate.isNotEmpty()) tvTestDate.text = test.testDate
         tvTestDate.setOnClickListener {
             val cal = Calendar.getInstance()
-            DatePickerDialog(
+            ScDatePickerDialog(
                 ctx,
                 { _, y, m, d ->
                     val s = "%02d/%02d/%04d".format(d, m + 1, y)

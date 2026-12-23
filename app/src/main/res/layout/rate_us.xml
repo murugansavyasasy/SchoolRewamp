@@ -191,14 +191,14 @@
             android:id="@+id/btnsubmit"
             style="@style/SC.Text.Bold"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fifty_six"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_marginTop="@dimen/eighteen"
             android:background="@drawable/sc_msg_cta"
             android:stateListAnimator="@null"
             android:text="@string/lblSubmit"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:textSize="@dimen/eighteen_sp"
+            android:textSize="@dimen/sc_btn_sp"
             android:visibility="gone"
             app:backgroundTint="@null" />
 
@@ -251,14 +251,14 @@
                     android:id="@+id/btnBackHome"
                     style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fifty_six"
+                    android:layout_height="@dimen/sc_btn_h"
                     android:layout_marginTop="@dimen/twenty"
                     android:background="@drawable/sc_msg_cta"
                     android:gravity="center"
                     android:text="@string/Close"
                     android:textAlignment="center"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/eighteen_sp" />
+                    android:textSize="@dimen/sc_btn_sp" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>

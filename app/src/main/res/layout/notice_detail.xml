@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notice detail (NoticeDetail, opened from the notice history), Module 5 look: laid straight on the page. The
+     day sits in a column at the left like in the history, then the notice, its files, its active period (same
+     rail as compose), who posted it and who it was sent to (rows like the school sheet).
+     Everything comes from the notice-board report API (NoticeStaffData). -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <View
+        android:id="@+id/statusBarBackground"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:background="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrNotice"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sc_page_gutter"
+            android:paddingTop="@dimen/fourteen"
+            android:paddingEnd="@dimen/sc_page_gutter"
+            android:paddingBottom="@dimen/twenty_eight">
+
+            <!-- Day | title, weekday and time -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/lnrPosted"
+                    android:layout_width="@dimen/fourty_six"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/twele"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/lblPostedDay"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:lineHeight="@dimen/twenty_eight_sp"
+                        android:textAlignment="center"
+                        android:textSize="@dimen/twenty_six_sp" />
+
+                    <TextView
+                        android:id="@+id/lblPostedMonth"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:textAlignment="center"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/lblTitle"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:lineHeight="@dimen/twenty_eight_sp"
+                        android:textSize="@dimen/twenty_two_sp" />
+
+                    <TextView
+                        android:id="@+id/lblPostedTime"
+                        style="@style/SC.Text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lblDescription"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eighteen"
+                android:autoLink="web"
+                android:lineHeight="@dimen/twenty_four_sp"
+                android:textColor="@color/sc_ink"
+                android:textColorLink="@color/sc_primary_strong"
+                android:textSize="@dimen/sixteen_sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rcyFiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/minus_four"
+                android:layout_marginTop="@dimen/fourteen"
+                android:layout_marginEnd="@dimen/minus_four"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone" />
+
+            <!-- Active period -->
+            <LinearLayout
+                android:id="@+id/lnrPeriodSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/one"
+                    android:layout_marginTop="@dimen/twenty_four"
+                    android:layout_marginBottom="@dimen/eighteen"
+                    android:background="@color/sc_nb_skel" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/fourteen"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:accessibilityHeading="true"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:text="@string/sc_nb_active_period"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblStatus"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/ten"
+                        android:background="@drawable/sc_nb_status"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:paddingStart="@dimen/ten"
+                        android:paddingTop="@dimen/four"
+                        android:paddingEnd="@dimen/ten"
+                        android:paddingBottom="@dimen/four"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/layoutPeriod"
+                    layout="@layout/layout_notice_period" />
+            </LinearLayout>
+
+            <!-- Posted by / Sent to -->
+            <LinearLayout
+                android:id="@+id/lnrPeople"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/one"
+                    android:layout_marginTop="@dimen/twenty_four"
+                    android:layout_marginBottom="@dimen/six"
+                    android:background="@color/sc_nb_skel" />
+
+                <LinearLayout
+                    android:id="@+id/lnrPostedBy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="@dimen/twele"
+                    android:paddingBottom="@dimen/twele">
+
+                    <ImageView
+                        android:layout_width="@dimen/fourty_six"
+                        android:layout_height="@dimen/fourty_six"
+                        android:background="@drawable/sc_nb_round_soft"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/eleven"
+                        android:src="@drawable/ic_sc_user_circle_duo" />
+
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fourteen"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:text="@string/sc_am_posted_by"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp" />
+
+                        <TextView
+                            android:id="@+id/lblPostedBy"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:textSize="@dimen/fifteen_sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/vwPeopleLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/one"
+                    android:layout_marginStart="@dimen/sixty"
+                    android:background="@color/sc_ss_line" />
+
+                <LinearLayout
+                    android:id="@+id/lnrSentTo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="@dimen/twele"
+                    android:paddingBottom="@dimen/twele">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/fourty_six"
+                        android:layout_height="@dimen/fourty_six"
+                        android:background="@drawable/sc_ss_logo">
+
+                        <ImageView
+                            android:id="@+id/imgSchoolLogo"
+                            android:layout_width="@dimen/thirty"
+                            android:layout_height="@dimen/thirty"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/school_sample" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fourteen"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SC.Text"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/eighteen_sp"
+                            android:text="@string/sc_tp_sent_to"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/thirteen_sp" />
+
+                        <TextView
+                            android:id="@+id/lblSchool"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:textSize="@dimen/fifteen_sp" />
+                    </LinearLayout>
+
+                    <!-- intended_for: All / Staff / Student -->
+                    <TextView
+                        android:id="@+id/lblAudience"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/twele"
+                        android:background="@drawable/sc_nb_status"
+                        android:backgroundTint="@color/sc_ss_go_bg"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:maxLines="1"
+                        android:paddingStart="@dimen/ten"
+                        android:paddingTop="@dimen/four"
+                        android:paddingEnd="@dimen/ten"
+                        android:paddingBottom="@dimen/four"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

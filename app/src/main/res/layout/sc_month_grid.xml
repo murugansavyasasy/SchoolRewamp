@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Month calendar of the date sheets (ScMonthGrid). Always six rows high, so the sheet does not jump between months. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/imgGridPrev"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:background="@drawable/sc_pt_ghost"
+            android:contentDescription="@string/sc_pt_previous_month"
+            android:padding="@dimen/twele"
+            android:src="@drawable/ic_sc_caret_left_bold" />
+
+        <LinearLayout
+            android:id="@+id/lnrGridMonth"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/fourty_four"
+            android:layout_weight="1"
+            android:background="@drawable/sc_picker_touch"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblGridMonth"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:maxLines="1"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/sixteen_sp" />
+
+            <ImageView
+                android:id="@+id/imgGridCaret"
+                android:layout_width="@dimen/fourteen"
+                android:layout_height="@dimen/fourteen"
+                android:layout_marginStart="@dimen/six"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_picker_caret" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/imgGridNext"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:background="@drawable/sc_pt_ghost"
+            android:contentDescription="@string/sc_pt_next_month"
+            android:padding="@dimen/twele"
+            android:src="@drawable/ic_sc_caret_right_bold" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrGridWeek"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/twenty_six"
+        android:layout_marginTop="@dimen/six"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/four"
+        android:paddingEnd="@dimen/four" />
+
+    <LinearLayout
+        android:id="@+id/lnrGridDays"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/sc_picker_days_h"
+        android:orientation="vertical" />
+
+    <ScrollView
+        android:id="@+id/scrGridJump"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/sc_picker_jump_page_h"
+        android:nestedScrollingEnabled="true"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/lnrGridJump"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </ScrollView>
+
+</merge>

@@ -20,6 +20,7 @@ import com.vs.schoolmessenger.Parent.Hostel.Model.ParentHostelDetails.getParentH
 
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.OnDateSelectedListener
 import com.vs.schoolmessenger.Utils.SharedPreference
@@ -455,7 +456,7 @@ class ParentHostelOutpassApply : BaseActivity<ParentHostelOutpassApplyBinding>()
                     getCurrentCal()
                 }
 
-                val picker = android.app.TimePickerDialog(
+                val picker = ScTimePickerDialog(
                     this,
                     { _, hour, minute ->
 
@@ -476,7 +477,7 @@ class ParentHostelOutpassApply : BaseActivity<ParentHostelOutpassApplyBinding>()
 
                             if (selectedCal.time.before(nowCal.time)) {
                                 Toast.makeText(this, "Past time not allowed", Toast.LENGTH_SHORT).show()
-                                return@TimePickerDialog
+                                return@ScTimePickerDialog
                             }
                         }
 
@@ -487,8 +488,7 @@ class ParentHostelOutpassApply : BaseActivity<ParentHostelOutpassApplyBinding>()
 
                     },
                     defaultCal.get(Calendar.HOUR_OF_DAY),
-                    defaultCal.get(Calendar.MINUTE),
-                    false
+                    defaultCal.get(Calendar.MINUTE)
                 )
 
                 picker.show()
@@ -515,7 +515,7 @@ class ParentHostelOutpassApply : BaseActivity<ParentHostelOutpassApplyBinding>()
                     getCurrentCal()
                 }
 
-                val picker = android.app.TimePickerDialog(
+                val picker = ScTimePickerDialog(
                     this,
                     { _, hour, minute ->
 
@@ -543,7 +543,7 @@ class ParentHostelOutpassApply : BaseActivity<ParentHostelOutpassApplyBinding>()
 
                             if (selectedCal.time.before(fromCal.time)) {
                                 Toast.makeText(this, "To time cannot be before From time", Toast.LENGTH_SHORT).show()
-                                return@TimePickerDialog
+                                return@ScTimePickerDialog
                             }
                         }
 
@@ -552,8 +552,7 @@ class ParentHostelOutpassApply : BaseActivity<ParentHostelOutpassApplyBinding>()
 
                     },
                     defaultCal.get(Calendar.HOUR_OF_DAY),
-                    defaultCal.get(Calendar.MINUTE),
-                    false
+                    defaultCal.get(Calendar.MINUTE)
                 )
 
                 picker.show()

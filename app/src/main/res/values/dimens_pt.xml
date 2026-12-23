@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PTM meetings (Module 10). -->
+<resources>
+    <dimen name="sc_pt_title_sp">20sp</dimen>
+    <dimen name="sc_pt_time_sp">17.5sp</dimen>
+    <dimen name="sc_pt_date_sp">13.5sp</dimen>
+    <dimen name="sc_pt_tab_sp">15.5sp</dimen>
+    <dimen name="sc_pt_pill_sp">14.5sp</dimen>
+    <dimen name="sc_pt_sheet_label_sp">30sp</dimen>
+    <dimen name="sc_pt_day_sp">15.5sp</dimen>
+    <dimen name="sc_pt_week_sp">12.5sp</dimen>
+    <dimen name="sc_pt_name_sp">16.5sp</dimen>
+    <dimen name="sc_pt_dial">64dp</dimen>
+    <dimen name="sc_pt_timeline_h">50dp</dimen>
+    <dimen name="sc_pt_create_h">42dp</dimen>
+    <dimen name="sc_pt_pill_h">38dp</dimen>
+    <dimen name="sc_pt_tab_h">50dp</dimen>
+    <dimen name="sc_pt_day_h">46dp</dimen>
+    <dimen name="sc_pt_day">40dp</dimen>
+    <dimen name="sc_pt_stamp_w">104dp</dimen>
+    <dimen name="sc_pt_stamp_h">42dp</dimen>
+    <dimen name="sc_pt_avatar">44dp</dimen>
+    <dimen name="sc_pt_chev">30dp</dimen>
+    <dimen name="sc_pt_minus_four">-4dp</dimen>
+    <dimen name="sc_pt_minus_two">-2dp</dimen>
+    <dimen name="sc_pt_minus_six">-6dp</dimen>
+    <dimen name="sc_pt_mini_avatar">30dp</dimen>
+    <dimen name="sc_pt_mini_avatar_overlap">-9dp</dimen>
+    <!-- create flow and slot details -->
+    <dimen name="sc_pt_label_sp">15.5sp</dimen>
+    <dimen name="sc_pt_small_sp">12.5sp</dimen>
+    <dimen name="sc_pt_field_h">54dp</dimen>
+    <dimen name="sc_pt_pick_h">58dp</dimen>
+    <dimen name="sc_pt_time_h">64dp</dimen>
+    <dimen name="sc_pt_tile_h">112dp</dimen>
+    <dimen name="sc_pt_rail_w">66dp</dimen>
+    <dimen name="sc_pt_slot_h">56dp</dimen>
+    <dimen name="sc_pt_sign_w">132dp</dimen>
+    <dimen name="sc_pt_sign_h">58dp</dimen>
+    <dimen name="sc_pt_sign_art_h">112dp</dimen>
+    <dimen name="sc_pt_sign_sp">26sp</dimen>
+</resources>

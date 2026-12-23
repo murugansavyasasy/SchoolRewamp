@@ -92,18 +92,15 @@
     <string name="sc_nb_active_period">அறிவிப்பு செயலில் இருக்கும் காலம்</string>
     <string name="sc_nb_add_attachment">இணைப்பைச் சேர்</string>
     <string name="sc_nb_add">சேர்</string>
-    <string name="sc_nb_preview_caption">அறிவிப்புப் பலகையில் இது இப்படித் தோன்றும்</string>
     <plurals name="sc_nb_days">
         <item quantity="one">%d நாள்</item>
         <item quantity="other">%d நாட்கள்</item>
     </plurals>
     <string name="sc_nb_active_for">%1$s செயலில் இருக்கும்</string>
     <string name="sc_nb_till">%1$s வரை</string>
-    <string name="sc_nb_period_range">%1$s முதல் %2$s வரை</string>
     <string name="sc_nb_next">அடுத்து</string>
     <string name="sc_nb_school_selection">பள்ளித் தேர்வு</string>
     <string name="sc_nb_choose_school">உங்கள் பள்ளியைத் தேர்வுசெய்க</string>
-    <string name="sc_nb_edit_notice">அறிவிப்பைத் திருத்து</string>
     <string name="sc_nb_select_target">இலக்கைத் தேர்வுசெய்க</string>
     <plurals name="sc_nb_n_schools">
         <item quantity="one">%d பள்ளி</item>
@@ -178,6 +175,14 @@
     <string name="sc_lw_add_file">கோப்பைச் சேர்</string>
     <string name="sc_lw_choose_target">வகுப்பு அல்லது பிரிவைத் தேர்ந்தெடு</string>
     <string name="sc_lw_open_calendar">நாட்காட்டியைத் திற</string>
+    <string name="sc_lw_student_note">மாணவரின் குறிப்பு</string>
+    <string name="sc_lw_score">மதிப்பெண்</string>
+    <string name="sc_lw_slide_to_score">மதிப்பெண் வழங்க நகர்த்தவும்</string>
+    <string name="sc_lw_scored_value">மதிப்பெண் %s</string>
+    <string name="sc_lw_voice_answer">குரல் பதில்</string>
+    <string name="sc_lw_play_voice">குரல் பதிலை இயக்கு</string>
+    <string name="sc_lw_pause_voice">குரல் பதிலை இடைநிறுத்து</string>
+    <string name="sc_lw_posted_date">பதிவிட்டது %s</string>
     <string name="sc_pick_title">இணைப்பைச் சேர்</string>
     <string name="sc_tp_choose_recipients">பெறுநர்களைத் தேர்ந்தெடு</string>
     <string name="sc_tp_attach_file">கோப்பை இணை</string>
@@ -208,4 +213,67 @@
     <string name="sc_tp_due_on">கடைசி நாள் %s</string>
     <string name="sc_tp_submitted_on">சமர்ப்பித்தது %s</string>
     <string name="sc_tp_search_students">மாணவர்களைத் தேடு</string>
+    <string name="sc_pt_tab_meetings">கூட்டங்கள்</string>
+    <string name="sc_pt_tab_booked">முன்பதிவு செய்த நேரங்கள்</string>
+    <string name="sc_pt_today_meetings">இன்றைய கூட்டங்கள்</string>
+    <string name="sc_pt_completed_meetings">முடிந்த கூட்டங்கள்</string>
+    <string name="sc_pt_mode">முறை</string>
+    <string name="sc_pt_no_slot_booked">இன்னும் எந்த நேரமும் முன்பதிவு செய்யப்படவில்லை</string>
+    <plurals name="sc_pt_today_count">
+        <item quantity="one">இன்று உங்களுக்கு %d கூட்டம் உள்ளது</item>
+        <item quantity="other">இன்று உங்களுக்கு %d கூட்டங்கள் உள்ளன</item>
+    </plurals>
+    <plurals name="sc_pt_parents_booked">
+        <item quantity="one">%d பெற்றோர் முன்பதிவு செய்தார்</item>
+        <item quantity="other">%d பெற்றோர் முன்பதிவு செய்தனர்</item>
+    </plurals>
+    <string name="sc_pt_booked_by">முன்பதிவு செய்தவர்</string>
+    <string name="sc_pt_father">தந்தை</string>
+    <string name="sc_pt_mother">தாய்</string>
+    <string name="sc_pt_parent_details">பெற்றோர் விவரங்களைக் காட்டு</string>
+    <string name="sc_pt_slot_options">நேர விருப்பங்கள்</string>
+    <string name="sc_pt_slot_cancelled">நேரம் ரத்து செய்யப்பட்டது</string>
+    <string name="sc_pt_slot_expired">நேரம் காலாவதியானது</string>
+    <string name="sc_pt_filter_by_date">தேதி வாரியாக வடிகட்டு</string>
+    <string name="sc_pt_clear_date">தேதியை அழி</string>
+    <string name="sc_pt_previous_month">முந்தைய மாதம்</string>
+    <string name="sc_pt_next_month">அடுத்த மாதம்</string>
+    <string name="sc_pt_ok">சரி</string>
+    <string name="sc_nb_status_active">இப்போது செயலில்</string>
+    <string name="sc_nb_status_scheduled">இன்னும் தொடங்கவில்லை</string>
+    <string name="sc_nb_status_ended">முடிந்தது</string>
+    <string name="sc_nb_open_attachment">இணைப்பு %1$d ஐத் திற</string>
+    <string name="sc_loading">ஏற்றப்படுகிறது</string>
+    <string name="sc_pt_choose_year">கல்வி ஆண்டைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_pt_mins">%d நிமிடங்கள்</string>
+    <string name="sc_pt_custom">தனிப்பயன்</string>
+    <string name="sc_pt_select_duration">நேர அளவைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_pt_break_after">இடைவேளை இதற்குப் பிறகு</string>
+    <string name="sc_pt_fewer_slots">குறைவான நேரங்கள்</string>
+    <string name="sc_pt_more_slots">கூடுதல் நேரங்கள்</string>
+    <string name="sc_pt_break_row">இடைவேளை, %d நிமிடங்கள்</string>
+    <string name="sc_pt_range">%1$s முதல் %2$s வரை, %3$d நிமிடங்கள்</string>
+    <string name="sc_pt_open_slots">மேலே உள்ள நேரங்களைத் திற</string>
+    <string name="sc_pt_delete_slot">நேரம் %1$s ஐ நீக்கு</string>
+    <string name="sc_pt_undo">மீட்டெடு</string>
+    <string name="sc_pt_available">கிடைக்கிறது</string>
+    <string name="sc_pt_more_dates">மேலும் %d</string>
+    <string name="sc_pt_open">திறப்பு</string>
+    <string name="sc_pt_waiting">முன்பதிவுக்குக் காத்திருக்கிறது</string>
+    <string name="sc_pt_booked_of">%2$d இல் %1$d முன்பதிவு</string>
+    <string name="sc_pt_reopen_slot">நேரத்தை மீண்டும் திற</string>
+    <string name="sc_pt_remove_date">%1$s ஐ அகற்று</string>
+    <plurals name="sc_pt_slot_count">
+        <item quantity="one">%d நேரம்</item>
+        <item quantity="other">%d நேரங்கள்</item>
+    </plurals>
+    <plurals name="sc_pt_dates_count">
+        <item quantity="one">%d தேதி</item>
+        <item quantity="other">%d தேதிகள்</item>
+    </plurals>
+    <!-- date and time pickers -->
+    <string name="sc_picker_hour">மணி</string>
+    <string name="sc_picker_minute">நிமிடம்</string>
+    <string name="sc_picker_am">AM</string>
+    <string name="sc_picker_pm">PM</string>
 </resources>

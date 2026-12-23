@@ -22,7 +22,6 @@
     <dimen name="sc_scp_twelve_sp">12sp</dimen>
     <dimen name="sc_scp_line_16">16sp</dimen>
     <dimen name="sc_scp_line_19">19sp</dimen>
-    <dimen name="sc_scp_btn_h">54dp</dimen>
     <dimen name="sc_scp_cancel_h">46dp</dimen>
     <dimen name="sc_scp_call_end">14dp</dimen>
 </resources>

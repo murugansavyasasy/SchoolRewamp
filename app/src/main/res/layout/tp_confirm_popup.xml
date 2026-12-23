@@ -189,20 +189,20 @@
                 android:id="@+id/btnTpCancel"
                 style="@style/SC.Text.Bold"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fifty_four"
+                android:layout_height="@dimen/sc_btn_h"
                 android:layout_weight="1"
                 android:background="@drawable/sc_tp_btn_outline"
                 android:gravity="center"
                 android:text="@string/Cancel"
                 android:textAlignment="center"
                 android:textColor="@color/sc_ink"
-                android:textSize="@dimen/seventeen_sp" />
+                android:textSize="@dimen/sc_btn_sp" />
 
             <TextView
                 android:id="@+id/btnTpYes"
                 style="@style/SC.Text.Bold"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fifty_four"
+                android:layout_height="@dimen/sc_btn_h"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_weight="1"
                 android:background="@drawable/sc_tp_btn_primary"
@@ -210,7 +210,7 @@
                 android:text="@string/Yes"
                 android:textAlignment="center"
                 android:textColor="@color/white"
-                android:textSize="@dimen/seventeen_sp" />
+                android:textSize="@dimen/sc_btn_sp" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

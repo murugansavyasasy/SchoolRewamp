@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.School.ClassTest.Report
 
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
@@ -20,6 +19,7 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.ExamlistModel
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.SectionModeldata
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.ExamReportListBinding
@@ -247,7 +247,7 @@ class ExamReportActivity : BaseActivity<ExamReportListBinding>() {
     private fun openDatePicker() {
         val calendar = Calendar.getInstance()
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             this,
             { _, year, month, dayOfMonth ->
 
@@ -264,10 +264,6 @@ class ExamReportActivity : BaseActivity<ExamReportListBinding>() {
             calendar.get(Calendar.YEAR),
             calendar.get(Calendar.MONTH),
             calendar.get(Calendar.DAY_OF_MONTH)
-        )
-
-        datePickerDialog.datePicker.context.resources.configuration.setLocale(
-            Locale.ENGLISH
         )
 
         datePickerDialog.show()

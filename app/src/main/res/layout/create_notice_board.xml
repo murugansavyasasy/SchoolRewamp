@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Notice board compose (CreateNoticeBoard), Module 5 redesign: step 1 of 2, the notice card (title,
-     description, active period, attachments), a live preview of the notice and the sticky footer.
+<!-- Notice board compose (CreateNoticeBoard), Module 5 redesign: step 1 of 2, laid straight on the page:
+     title, description, active period (layout_notice_period), attachments and the sticky footer.
      Every id CreateNoticeBoard reads is kept. All text shown comes from the user's input or the dates
      they pick; the toolbar title / school come from the menu name and StaffDetails. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -52,629 +52,191 @@
                 android:paddingEnd="@dimen/sc_page_gutter"
                 android:paddingBottom="@dimen/twenty">
 
-                <!-- Your notice -->
                 <LinearLayout
-                    android:id="@+id/lnrNoticeCard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/sc_nb_card"
-                    android:clipChildren="false"
-                    android:orientation="vertical"
-                    android:paddingStart="@dimen/sixteen"
-                    android:paddingTop="@dimen/four"
-                    android:paddingEnd="@dimen/sixteen"
-                    android:paddingBottom="@dimen/eighteen">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/lblEventTitle"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:text="@string/Title"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/thirteen_sp" />
 
                     <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:id="@+id/rytHistory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fourty_four"
+                        android:layout_marginEnd="@dimen/minus_ten"
+                        android:background="@drawable/sc_round_press"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/ten"
+                        android:paddingEnd="@dimen/ten">
+
+                        <ImageView
+                            android:id="@+id/imgHistory"
+                            android:layout_width="@dimen/eighteen"
+                            android:layout_height="@dimen/eighteen"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_nb_history" />
 
                         <TextView
-                            android:id="@+id/lblEventTitle"
                             style="@style/SC.Text.Semibold"
-                            android:layout_width="@dimen/zero"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:lineHeight="@dimen/eighteen_sp"
-                            android:text="@string/Title"
-                            android:textColor="@color/sc_ink_secondary"
-                            android:textSize="@dimen/thirteen_sp" />
-
-                        <LinearLayout
-                            android:id="@+id/rytHistory"
-                            android:layout_width="wrap_content"
-                            android:layout_height="@dimen/fourty_four"
-                            android:layout_marginEnd="@dimen/minus_ten"
-                            android:background="@drawable/sc_round_press"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingStart="@dimen/ten"
-                            android:paddingEnd="@dimen/ten">
-
-                            <ImageView
-                                android:id="@+id/imgHistory"
-                                android:layout_width="@dimen/eighteen"
-                                android:layout_height="@dimen/eighteen"
-                                android:importantForAccessibility="no"
-                                android:src="@drawable/ic_sc_nb_history" />
-
-                            <TextView
-                                style="@style/SC.Text.Semibold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/six"
-                                android:lineHeight="@dimen/twenty_sp"
-                                android:text="@string/sc_nb_history"
-                                android:textColor="@color/sc_primary_strong"
-                                android:textSize="@dimen/fourteen_sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <EditText
-                        android:id="@+id/txtTitle"
-                        style="@style/SC.Text.Semibold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:minHeight="@dimen/fourty_four"
-                        android:background="@drawable/sc_msg_underline_field"
-                        android:hint="@string/enter_title"
-                        android:importantForAutofill="no"
-                        android:inputType="textCapSentences"
-                        android:maxLines="1"
-                        android:paddingStart="@dimen/zero"
-                        android:paddingEnd="@dimen/zero"
-                        android:textAlignment="viewStart"
-                        android:textColorHint="@color/sc_ink_muted"
-                        android:textSize="@dimen/nineteen_sp" />
-
-                    <TextView
-                        android:id="@+id/lblTitleError"
-                        style="@style/SC.Text.Semibold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/six"
-                        android:accessibilityLiveRegion="polite"
-                        android:drawablePadding="@dimen/six"
-                        android:gravity="center_vertical"
-                        android:lineHeight="@dimen/eighteen_sp"
-                        android:text="@string/sc_nb_title_error"
-                        android:textColor="@color/sc_danger"
-                        android:textSize="@dimen/thirteen_sp"
-                        android:visibility="gone"
-                        app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle" />
-
-                    <TextView
-                        android:id="@+id/lblEventDesc"
-                        style="@style/SC.Text.Semibold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/eighteen"
-                        android:lineHeight="@dimen/eighteen_sp"
-                        android:text="@string/Description"
-                        android:textColor="@color/sc_ink_secondary"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                    <FrameLayout
-                        android:id="@+id/rytDesc"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/eight"
-                        android:background="@drawable/sc_msg_textarea">
-
-                        <EditText
-                            android:id="@+id/txtDesc"
-                            style="@style/SC.Text.Medium"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:minHeight="@dimen/one_twenty"
-                            android:background="@android:color/transparent"
-                            android:gravity="top|start"
-                            android:hint="@string/Enterdescription"
-                            android:importantForAutofill="no"
-                            android:inputType="textMultiLine|textCapSentences"
-                            android:lineHeight="@dimen/twenty_four_sp"
-                            android:paddingStart="@dimen/fourteen"
-                            android:paddingTop="@dimen/twele"
-                            android:paddingEnd="@dimen/fourteen"
-                            android:paddingBottom="@dimen/twele"
-                            android:scrollbars="vertical"
-                            android:textAlignment="viewStart"
-                            android:textColorHint="@color/sc_ink_muted"
-                            android:textSize="@dimen/sixteen_sp" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:id="@+id/lblDescError"
-                        style="@style/SC.Text.Semibold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/six"
-                        android:accessibilityLiveRegion="polite"
-                        android:drawablePadding="@dimen/six"
-                        android:gravity="center_vertical"
-                        android:lineHeight="@dimen/eighteen_sp"
-                        android:text="@string/sc_nb_desc_error"
-                        android:textColor="@color/sc_danger"
-                        android:textSize="@dimen/thirteen_sp"
-                        android:visibility="gone"
-                        app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle" />
-
-                    <TextView
-                        android:id="@+id/lblStart"
-                        style="@style/SC.Text.Semibold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/eighteen"
-                        android:lineHeight="@dimen/eighteen_sp"
-                        android:text="@string/sc_nb_active_period"
-                        android:textColor="@color/sc_ink_secondary"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                    <!-- From  ── 30 days ──  To -->
-                    <LinearLayout
-                        android:id="@+id/rytStart"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/eight"
-                        android:background="@drawable/sc_nb_period"
-                        android:baselineAligned="false"
-                        android:gravity="bottom"
-                        android:orientation="horizontal"
-                        android:paddingStart="@dimen/fourteen"
-                        android:paddingTop="@dimen/fourteen"
-                        android:paddingEnd="@dimen/fourteen"
-                        android:paddingBottom="@dimen/twele">
-
-                        <LinearLayout
-                            android:id="@+id/rytStartDate"
-                            android:layout_width="@dimen/zero"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="?attr/selectableItemBackground"
-                            android:orientation="vertical">
-
-                            <LinearLayout
-                                android:id="@+id/lnrStartCalendar"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:id="@+id/imgCalendar"
-                                    android:layout_width="@dimen/fourteen"
-                                    android:layout_height="@dimen/fourteen"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_sc_nb_calendar_blank" />
-
-                                <TextView
-                                    android:id="@+id/lblFrom"
-                                    style="@style/SC.Text.Semibold"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/five"
-                                    android:lineHeight="@dimen/sixteen_sp"
-                                    android:text="@string/from"
-                                    android:textColor="@color/sc_ink_secondary"
-                                    android:textSize="@dimen/twele_sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/lblDay"
-                                style="@style/SC.Text"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/six"
-                                android:lineHeight="@dimen/eighteen_sp"
-                                android:maxLines="1"
-                                android:textColor="@color/sc_ink_secondary"
-                                android:textSize="@dimen/thirteen_sp" />
-
-                            <TextView
-                                android:id="@+id/txtStartDate"
-                                style="@style/SC.Text.Bold"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:lineHeight="@dimen/twenty_two_sp"
-                                android:maxLines="2"
-                                android:textSize="@dimen/seventeen_sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/six"
-                            android:layout_marginEnd="@dimen/six"
-                            android:gravity="center_horizontal"
-                            android:importantForAccessibility="no"
-                            android:orientation="vertical"
-                            android:paddingBottom="@dimen/four">
-
-                            <TextView
-                                android:id="@+id/lblPeriodDays"
-                                style="@style/SC.Text.Bold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:lineHeight="@dimen/sixteen_sp"
-                                android:maxLines="1"
-                                android:textColor="@color/sc_primary_strong"
-                                android:textSize="@dimen/twele_sp" />
-
-                            <FrameLayout
-                                android:layout_width="@dimen/seventy_four"
-                                android:layout_height="@dimen/twenty_six"
-                                android:layout_marginTop="@dimen/four">
-
-                                <View
-                                    android:layout_width="match_parent"
-                                    android:layout_height="@dimen/two"
-                                    android:layout_gravity="center_vertical"
-                                    android:layout_marginStart="@dimen/four"
-                                    android:layout_marginEnd="@dimen/four"
-                                    android:background="@drawable/sc_nb_line" />
-
-                                <View
-                                    android:layout_width="@dimen/eight"
-                                    android:layout_height="@dimen/eight"
-                                    android:layout_gravity="start|center_vertical"
-                                    android:background="@drawable/sc_nb_dot_start" />
-
-                                <View
-                                    android:layout_width="@dimen/eight"
-                                    android:layout_height="@dimen/eight"
-                                    android:layout_gravity="end|center_vertical"
-                                    android:background="@drawable/sc_nb_dot_end" />
-
-                                <ImageView
-                                    android:layout_width="@dimen/twenty_six"
-                                    android:layout_height="@dimen/twenty_six"
-                                    android:layout_gravity="center"
-                                    android:background="@drawable/sc_nb_ring"
-                                    android:importantForAccessibility="no"
-                                    android:padding="@dimen/six"
-                                    android:src="@drawable/ic_sc_nb_arrows_left_right" />
-                            </FrameLayout>
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/rytEndDate"
-                            android:layout_width="@dimen/zero"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="?attr/selectableItemBackground"
-                            android:gravity="end"
-                            android:orientation="vertical">
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:id="@+id/lnrEndCalendar"
-                                    android:layout_width="@dimen/fourteen"
-                                    android:layout_height="@dimen/fourteen"
-                                    android:importantForAccessibility="no"
-                                    android:src="@drawable/ic_sc_nb_calendar_blank" />
-
-                                <TextView
-                                    android:id="@+id/lblTo"
-                                    style="@style/SC.Text.Semibold"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/five"
-                                    android:lineHeight="@dimen/sixteen_sp"
-                                    android:text="@string/to"
-                                    android:textColor="@color/sc_ink_secondary"
-                                    android:textSize="@dimen/twele_sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/lblEndDay"
-                                style="@style/SC.Text"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/six"
-                                android:lineHeight="@dimen/eighteen_sp"
-                                android:maxLines="1"
-                                android:textAlignment="viewEnd"
-                                android:textColor="@color/sc_ink_secondary"
-                                android:textSize="@dimen/thirteen_sp" />
-
-                            <TextView
-                                android:id="@+id/txtEndDate"
-                                style="@style/SC.Text.Bold"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:lineHeight="@dimen/twenty_two_sp"
-                                android:maxLines="2"
-                                android:textAlignment="viewEnd"
-                                android:textSize="@dimen/seventeen_sp" />
-                        </LinearLayout>
+                            android:lineHeight="@dimen/twenty_sp"
+                            android:text="@string/sc_nb_history"
+                            android:textColor="@color/sc_primary_strong"
+                            android:textSize="@dimen/fourteen_sp" />
                     </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/eighteen"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/lblAddPhoto"
-                            style="@style/SC.Text.Semibold"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:lineHeight="@dimen/eighteen_sp"
-                            android:text="@string/sc_nb_add_attachment"
-                            android:textColor="@color/sc_ink_secondary"
-                            android:textSize="@dimen/thirteen_sp" />
-
-                        <TextView
-                            style="@style/SC.Text.Medium"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/four"
-                            android:lineHeight="@dimen/eighteen_sp"
-                            android:text="@string/Optional"
-                            android:textColor="@color/sc_ink_muted"
-                            android:textSize="@dimen/thirteen_sp" />
-                    </LinearLayout>
-
-                    <!-- Attachments: "Add" tile + 72dp tiles (NoticeAttachmentAdapter) -->
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rcyImages"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/two"
-                        android:clipChildren="false"
-                        android:clipToPadding="false"
-                        android:orientation="horizontal"
-                        android:overScrollMode="never"
-                        android:paddingTop="@dimen/twele"
-                        android:paddingEnd="@dimen/eight" />
                 </LinearLayout>
 
-                <!-- How it will look on the notice board (bound live to the title, description, start date
-                     and first attachments). Positions follow the 390dp design frame, centred. -->
-                <FrameLayout
-                    android:id="@+id/frmNoticePreview"
+                <EditText
+                    android:id="@+id/txtTitle"
+                    style="@style/SC.Text.Semibold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="@dimen/two_sixty_two"
-                    android:layout_marginStart="@dimen/minus_sixteen"
-                    android:layout_marginTop="@dimen/ten"
-                    android:layout_marginEnd="@dimen/minus_sixteen"
-                    android:clipChildren="true"
-                    android:importantForAccessibility="noHideDescendants">
+                    android:minHeight="@dimen/fourty_four"
+                    android:background="@drawable/sc_msg_underline_field"
+                    android:hint="@string/enter_title"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1"
+                    android:paddingStart="@dimen/zero"
+                    android:paddingEnd="@dimen/zero"
+                    android:textAlignment="viewStart"
+                    android:textColorHint="@color/sc_ink_muted"
+                    android:textSize="@dimen/nineteen_sp" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/sc_dot_grid" />
+                <TextView
+                    android:id="@+id/lblTitleError"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/six"
+                    android:accessibilityLiveRegion="polite"
+                    android:drawablePadding="@dimen/six"
+                    android:gravity="center_vertical"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:text="@string/sc_nb_title_error"
+                    android:textColor="@color/sc_danger"
+                    android:textSize="@dimen/thirteen_sp"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/sc_art_dots_fade_50" />
+                <TextView
+                    android:id="@+id/lblEventDesc"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eighteen"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:text="@string/Description"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
 
-                    <FrameLayout
-                        android:layout_width="@dimen/three_ninety"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center_horizontal"
-                        android:clipChildren="false">
+                <EditText
+                    android:id="@+id/txtDesc"
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/two"
+                    android:background="@drawable/sc_msg_underline_field"
+                    android:gravity="top|start"
+                    android:hint="@string/Enterdescription"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:lineHeight="@dimen/twenty_four_sp"
+                    android:minHeight="@dimen/ninety_six"
+                    android:paddingStart="@dimen/zero"
+                    android:paddingTop="@dimen/ten"
+                    android:paddingEnd="@dimen/zero"
+                    android:paddingBottom="@dimen/ten"
+                    android:textAlignment="viewStart"
+                    android:textColorHint="@color/sc_ink_muted"
+                    android:textSize="@dimen/sixteen_sp" />
 
-                        <!-- back card -->
-                        <FrameLayout
-                            android:layout_width="@dimen/two_fourty"
-                            android:layout_height="@dimen/one_fifty"
-                            android:layout_marginStart="@dimen/seventy_seven"
-                            android:layout_marginTop="@dimen/thirty_six"
-                            android:background="@drawable/sc_nb_preview_back"
-                            android:elevation="@dimen/one"
-                            android:rotation="5">
+                <TextView
+                    android:id="@+id/lblDescError"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/six"
+                    android:accessibilityLiveRegion="polite"
+                    android:drawablePadding="@dimen/six"
+                    android:gravity="center_vertical"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:text="@string/sc_nb_desc_error"
+                    android:textColor="@color/sc_danger"
+                    android:textSize="@dimen/thirteen_sp"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle" />
 
-                            <View
-                                android:layout_width="@dimen/thirty_four"
-                                android:layout_height="@dimen/thirty_four"
-                                android:layout_marginStart="@dimen/sixteen"
-                                android:layout_marginTop="@dimen/sixteen"
-                                android:background="@drawable/sc_nb_soft_r10"
-                                android:backgroundTint="@color/sc_nb_skel_tile" />
+                <TextView
+                    android:id="@+id/lblStart"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twenty_six"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:text="@string/sc_nb_active_period"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
 
-                            <View
-                                android:layout_width="@dimen/sixty_four"
-                                android:layout_height="@dimen/ten"
-                                android:layout_marginStart="@dimen/sixty"
-                                android:layout_marginTop="@dimen/twenty_two"
-                                android:background="@drawable/sc_nb_bar"
-                                android:backgroundTint="@color/sc_nb_skel_back" />
+                <include
+                    android:id="@+id/layoutPeriod"
+                    layout="@layout/layout_notice_period"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ten" />
 
-                            <View
-                                android:layout_width="@dimen/one_seventy"
-                                android:layout_height="@dimen/ten"
-                                android:layout_marginStart="@dimen/sixteen"
-                                android:layout_marginTop="@dimen/sixty_four"
-                                android:background="@drawable/sc_nb_bar"
-                                android:backgroundTint="@color/sc_nb_skel_back" />
-
-                            <View
-                                android:layout_width="@dimen/one_twenty"
-                                android:layout_height="@dimen/ten"
-                                android:layout_marginStart="@dimen/sixteen"
-                                android:layout_marginTop="@dimen/eighty_four"
-                                android:background="@drawable/sc_nb_bar"
-                                android:backgroundTint="@color/sc_nb_skel_back" />
-                        </FrameLayout>
-
-                        <!-- front card: the notice -->
-                        <LinearLayout
-                            android:layout_width="@dimen/two_sixty_four"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/sixty_three"
-                            android:layout_marginTop="@dimen/fifty"
-                            android:background="@drawable/sc_nb_preview_front"
-                            android:elevation="@dimen/three"
-                            android:orientation="vertical"
-                            android:paddingStart="@dimen/sixteen"
-                            android:paddingTop="@dimen/sixteen"
-                            android:paddingEnd="@dimen/sixteen"
-                            android:paddingBottom="@dimen/fifteen"
-                            android:rotation="-3">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <ImageView
-                                    android:layout_width="@dimen/thirty_two"
-                                    android:layout_height="@dimen/thirty_two"
-                                    android:background="@drawable/sc_nb_soft_r10"
-                                    android:importantForAccessibility="no"
-                                    android:padding="@dimen/seven"
-                                    android:src="@drawable/ic_sc_nb_megaphone_duo" />
-
-                                <TextView
-                                    android:id="@+id/lblPreviewDate"
-                                    style="@style/SC.Text.Semibold"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/ten"
-                                    android:lineHeight="@dimen/eighteen_sp"
-                                    android:textColor="@color/sc_ink_secondary"
-                                    android:textSize="@dimen/thirteen_sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/lblPreviewTitle"
-                                style="@style/SC.Text.Bold"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/ten"
-                                android:ellipsize="end"
-                                android:lineHeight="@dimen/twenty_two_sp"
-                                android:maxLines="1"
-                                android:textSize="@dimen/sixteen_sp"
-                                android:visibility="gone" />
-
-                            <View
-                                android:id="@+id/viewPreviewTitleBar"
-                                android:layout_width="@dimen/one_fifty"
-                                android:layout_height="@dimen/twele"
-                                android:layout_marginTop="@dimen/fifteen"
-                                android:background="@drawable/sc_nb_bar"
-                                android:backgroundTint="@color/sc_nb_skel" />
-
-                            <TextView
-                                android:id="@+id/lblPreviewDesc"
-                                style="@style/SC.Text"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/four"
-                                android:ellipsize="end"
-                                android:lineHeight="@dimen/twenty_sp"
-                                android:maxLines="2"
-                                android:textColor="@color/sc_ink_secondary"
-                                android:textSize="@dimen/fourteen_sp"
-                                android:visibility="gone" />
-
-                            <LinearLayout
-                                android:id="@+id/lnrPreviewDescBars"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical">
-
-                                <View
-                                    android:layout_width="@dimen/two_hundred_six"
-                                    android:layout_height="@dimen/ten"
-                                    android:layout_marginTop="@dimen/twele"
-                                    android:background="@drawable/sc_nb_bar"
-                                    android:backgroundTint="@color/sc_nb_skel_light" />
-
-                                <View
-                                    android:layout_width="@dimen/one_twenty_eight"
-                                    android:layout_height="@dimen/ten"
-                                    android:layout_marginTop="@dimen/eight"
-                                    android:background="@drawable/sc_nb_bar"
-                                    android:backgroundTint="@color/sc_nb_skel_light" />
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/lnrPreviewFiles"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/ten"
-                                android:orientation="horizontal"
-                                android:visibility="gone">
-
-                                <com.google.android.material.imageview.ShapeableImageView
-                                    android:id="@+id/imgPreviewFile1"
-                                    android:layout_width="@dimen/thirty"
-                                    android:layout_height="@dimen/thirty"
-                                    android:importantForAccessibility="no"
-                                    android:scaleType="centerCrop"
-                                    app:shapeAppearanceOverlay="@style/SC.Shape.R8" />
-
-                                <com.google.android.material.imageview.ShapeableImageView
-                                    android:id="@+id/imgPreviewFile2"
-                                    android:layout_width="@dimen/thirty"
-                                    android:layout_height="@dimen/thirty"
-                                    android:layout_marginStart="@dimen/six"
-                                    android:importantForAccessibility="no"
-                                    android:scaleType="centerCrop"
-                                    app:shapeAppearanceOverlay="@style/SC.Shape.R8" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="@dimen/twenty_two"
-                            android:layout_height="@dimen/twenty_two"
-                            android:layout_marginStart="@dimen/one_eighty_four"
-                            android:layout_marginTop="@dimen/thirty_six"
-                            android:background="@drawable/sc_nb_pin"
-                            android:elevation="@dimen/four" />
-
-                        <ImageView
-                            android:layout_width="@dimen/fourty_eight"
-                            android:layout_height="@dimen/fourty_eight"
-                            android:layout_marginStart="@dimen/three_hundred"
-                            android:layout_marginTop="@dimen/fourteen"
-                            android:background="@drawable/sc_nb_round_white"
-                            android:elevation="@dimen/three"
-                            android:importantForAccessibility="no"
-                            android:padding="@dimen/twele"
-                            android:src="@drawable/ic_sc_nb_eye_duo" />
-
-                        <View
-                            android:layout_width="@dimen/ten"
-                            android:layout_height="@dimen/ten"
-                            android:layout_marginStart="@dimen/fourty_two"
-                            android:layout_marginTop="@dimen/one_eighty_six"
-                            android:background="@drawable/sc_nb_oval_brand_soft" />
-
-                        <View
-                            android:layout_width="@dimen/seven"
-                            android:layout_height="@dimen/seven"
-                            android:layout_marginStart="@dimen/three_thirty_six"
-                            android:layout_marginTop="@dimen/two_hundred_four"
-                            android:background="@drawable/sc_nb_oval_amber" />
-                    </FrameLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twenty_six"
+                    android:orientation="horizontal">
 
                     <TextView
-                        style="@style/SC.Text"
-                        android:layout_width="match_parent"
+                        android:id="@+id/lblAddPhoto"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/two_thirty"
-                        android:lineHeight="@dimen/twenty_sp"
-                        android:text="@string/sc_nb_preview_caption"
-                        android:textAlignment="center"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:text="@string/sc_nb_add_attachment"
                         android:textColor="@color/sc_ink_secondary"
-                        android:textSize="@dimen/fourteen_sp" />
-                </FrameLayout>
+                        android:textSize="@dimen/thirteen_sp" />
+
+                    <TextView
+                        style="@style/SC.Text.Medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/four"
+                        android:lineHeight="@dimen/eighteen_sp"
+                        android:text="@string/Optional"
+                        android:textColor="@color/sc_ink_muted"
+                        android:textSize="@dimen/thirteen_sp" />
+                </LinearLayout>
+
+                <!-- Attachments: "Add" tile + 72dp tiles (NoticeAttachmentAdapter) -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcyImages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/two"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal"
+                    android:overScrollMode="never"
+                    android:paddingTop="@dimen/twele"
+                    android:paddingEnd="@dimen/eight" />
             </LinearLayout>
         </ScrollView>
 
@@ -726,7 +288,7 @@
                 style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:minHeight="@dimen/fifty_six"
+                android:minHeight="@dimen/sc_btn_h"
                 android:background="@drawable/sc_msg_cta"
                 android:gravity="center"
                 android:maxLines="1"
@@ -736,7 +298,7 @@
                 android:text="@string/sc_nb_next"
                 android:textAlignment="center"
                 android:textColor="@color/white"
-                android:textSize="@dimen/eighteen_sp" />
+                android:textSize="@dimen/sc_btn_sp" />
         </LinearLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1214,8 +1214,6 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
 
         lifecycleScope.launch {
 
-            Constant.showLoading(this@Splash)
-
             val jsonObject = JsonObject()
 
             jsonObject.addProperty(APIKeyNames.Req_mobile_number,
@@ -1244,7 +1242,6 @@ class Splash : BaseActivity<ActivitySplashBinding>(), View.OnClickListener,
     }
 
     private fun isVersionCheck() {
-        Constant.showLoading(this@Splash)
         val isMobileNumber = SharedPreference.getMobileNumber(this)
         val jsonObject = JsonObject()
         jsonObject.addProperty(APIKeyNames.Req_device_type, Constant.isDeviceType)

@@ -70,13 +70,13 @@
                 style="@style/SC.Text.Bold"
                 android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
-                android:minHeight="@dimen/fifty_four"
+                android:minHeight="@dimen/sc_btn_h"
                 android:layout_weight="1"
                 android:background="@drawable/sc_btn_outline_18"
                 android:gravity="center"
                 android:text="@string/Cancel"
                 android:textAlignment="center"
-                android:textSize="@dimen/seventeen_sp" />
+                android:textSize="@dimen/sc_btn_sp" />
 
             <RelativeLayout
                 android:id="@+id/rlaLogout"
@@ -98,10 +98,10 @@
                     android:layout_centerHorizontal="true"
                     android:drawablePadding="@dimen/eight"
                     android:gravity="center_vertical"
-                    android:minHeight="@dimen/fifty_four"
+                    android:minHeight="@dimen/sc_btn_h"
                     android:text="@string/lblLogout"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/seventeen_sp"
+                    android:textSize="@dimen/sc_btn_sp"
                     app:drawableStartCompat="@drawable/ic_sc_sign_out_white" />
             </RelativeLayout>
         </LinearLayout>

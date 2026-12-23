@@ -1,8 +1,8 @@
 package com.vs.schoolmessenger.School.LessonPlan.LessonPlanEdit
 
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.AppColors
 
-import android.app.DatePickerDialog
 import android.content.Context
 import android.graphics.Color
 import android.icu.text.SimpleDateFormat
@@ -171,7 +171,7 @@ class LessonPlanEditAdapter(
                             val month = calendar.get(Calendar.MONTH)
                             val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-                            val datePickerDialog = DatePickerDialog(
+                            val datePickerDialog = ScDatePickerDialog(
                                 itemView.context,
                                 { _, selectedYear, selectedMonth, selectedDay ->
                                     val cal = Calendar.getInstance()

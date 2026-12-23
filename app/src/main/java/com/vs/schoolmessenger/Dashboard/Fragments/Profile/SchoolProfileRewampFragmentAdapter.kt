@@ -1,8 +1,8 @@
 package com.vs.schoolmessenger.Dashboard.Fragments.Profile
 
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.AppColors
 
-import android.app.DatePickerDialog
 import android.content.Context
 import android.graphics.Color
 import android.text.Editable
@@ -359,7 +359,7 @@ class SchoolProfileRewampFragmentAdapter(
                         if (field.is_editable) {
                             val calendar = Calendar.getInstance()
 
-                            DatePickerDialog(
+                            ScDatePickerDialog(
                                 itemView.context,
                                 { _, year, month, day ->
                                     val selectedDate = String.format(

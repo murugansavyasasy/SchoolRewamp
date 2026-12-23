@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PTM slots created (approved PTM-Success design): an "Open" door sign swings in, the API message and OK. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:paddingStart="@dimen/twenty_two"
+    android:paddingEnd="@dimen/twenty_two"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:background="@drawable/sc_pt_popup"
+        android:paddingStart="@dimen/twenty_two"
+        android:paddingEnd="@dimen/twenty_two"
+        android:paddingTop="@dimen/twenty_two"
+        android:paddingBottom="@dimen/twenty"
+        android:clipChildren="false"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sc_pt_sign_art_h"
+            android:clipChildren="false"
+            android:importantForAccessibility="noHideDescendants">
+
+            <FrameLayout
+                android:id="@+id/lnrSign"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipChildren="false">
+
+                <ImageView
+                    android:layout_width="@dimen/sc_pt_sign_w"
+                    android:layout_height="@dimen/thirty_six"
+                    android:src="@drawable/sc_pt_sign_strings"
+                    android:importantForAccessibility="no"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="@dimen/five" />
+
+                <FrameLayout
+                    android:layout_width="@dimen/sc_pt_sign_w"
+                    android:layout_height="@dimen/sc_pt_sign_h"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="@dimen/thirty_six"
+                    android:background="@drawable/sc_pt_sign">
+
+                    <TextView
+                        android:id="@+id/lblSign"
+                        style="@style/SC.Text.Bold"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="@dimen/ten"
+                        android:text="@string/sc_pt_open"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/sc_pt_sign_sp"
+                        android:maxLines="1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <LinearLayout
+                        android:id="@+id/lnrSignDots"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="@dimen/eleven"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <View
+                android:layout_width="@dimen/ten"
+                android:layout_height="@dimen/ten"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/sc_pt_sign_pin" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:textAlignment="center"
+            android:text="@string/sc_tp_success_title"
+            android:textSize="@dimen/twenty_four_sp"
+            android:layout_marginTop="@dimen/six"
+            android:textColor="@color/sc_ink"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/lblSuccessText"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:textAlignment="center"
+            android:textSize="@dimen/sc_pt_label_sp"
+            android:textColor="@color/sc_ink_secondary"
+            android:layout_marginTop="@dimen/four"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/btnSuccessOk"
+            style="@style/SC.Text.Bold"
+            android:text="@string/sc_pt_ok"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sc_btn_h"
+            android:background="@drawable/sc_pt_btn_primary"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sc_btn_sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:paddingStart="@dimen/eight"
+            android:paddingEnd="@dimen/eight"
+            android:layout_marginTop="@dimen/twenty" />
+    </LinearLayout>
+</FrameLayout>

@@ -3014,12 +3014,8 @@ class SchoolServices {
                         "GetChildAttendanceReportData Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isPtmSlotCreate.postValue(response.body())
-                        }
-                    }
+                    // null on an error code, so the screen can stop its loader and say it failed
+                    isPtmSlotCreate.postValue(if (response.code() == 200) response.body() else null)
                 }
 
                 override fun onFailure(
@@ -3305,6 +3301,8 @@ class SchoolServices {
                             val status = response.body()!!.status
                             islsrwStudentlist.postValue(response.body())
                         }
+                    } else {
+                        islsrwStudentlist.postValue(null)
                     }
                 }
 
@@ -3372,10 +3370,7 @@ class SchoolServices {
                         "isGetCountryList", response.code().toString() + " - " + response.toString()
                     )
                     if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            islsrwremarkupdate.postValue(response.body())
-                        }
+                        islsrwremarkupdate.postValue(response.body())
                     } else {
                         islsrwremarkupdate.postValue(null)
                     }

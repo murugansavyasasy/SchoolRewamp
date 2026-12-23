@@ -21,20 +21,13 @@ class SchoolListAdapter(
     private var listener: SchoolListClickListener,
     private var context: Context,
     private var isLoading: Boolean,
-    // Notice board redesign (Module 5) only: item_notice_school rows; the row toggles its checkbox and
-    // onSelectionChanged lets SchoolList update the "Selected" footer. Other menus keep the defaults.
-    private val noticeRow: Boolean = false,
-    private val onSelectionChanged: (() -> Unit)? = null,
-    // Single-school menus: "Choose a school" sheet rows (item_school_sheet), tap = pick the school.
-    private val sheetRow: Boolean = false
+    // Schools shown in the sheet (item_school_sheet): tap picks the school, or ticks it when isMultipleSchool
+    // (Notice board); onSelectionChanged then lets SchoolList update the "Selected" footer.
+    private val sheetRow: Boolean = false,
+    private val onSelectionChanged: (() -> Unit)? = null
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    private val rowLayout
-        get() = when {
-            noticeRow -> R.layout.item_notice_school
-            sheetRow -> R.layout.item_school_sheet
-            else -> R.layout.schools_list_item
-        }
+    private val rowLayout get() = if (sheetRow) R.layout.item_school_sheet else R.layout.schools_list_item
 
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
@@ -57,9 +50,11 @@ class SchoolListAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is DataViewHolder) {
-            if (noticeRow) holder.bindNotice(itemList!![position], selectedIds, onSelectionChanged)
-            else if (sheetRow) holder.bindSheet(itemList!![position], listener, position == itemCount - 1)
-            else holder.bind(itemList!![position], position, listener, isMultipleSchool, selectedIds)
+            if (sheetRow) {
+                holder.bindSheet(itemList!![position], position == itemCount - 1)
+                if (isMultipleSchool) holder.bindTick(itemList!![position], selectedIds, onSelectionChanged)
+                else holder.rlaHeader.setOnClickListener { listener.onItemClick(itemList!![position]) }
+            } else holder.bind(itemList!![position], position, listener, isMultipleSchool, selectedIds)
         } else if (holder is ShimmerViewHolder) {
             holder.startShimmer()
         }
@@ -103,7 +98,7 @@ class SchoolListAdapter(
             } else {
                 lblSchoolRegionalName.visibility = View.GONE
             }
-            lblSchoolAddress.text = data.school_address
+            lblSchoolAddress.text = data.school_address?.trim()
 
             if (data.school_logo != "") {
                 Glide.with(context)
@@ -130,7 +125,7 @@ class SchoolListAdapter(
         }
 
         /** Sheet row: logo (placeholder when the API sends none), name, address (hidden when blank), divider between rows. */
-        fun bindSheet(data: StaffDetails, listener: SchoolListClickListener, isLast: Boolean) {
+        fun bindSheet(data: StaffDetails, isLast: Boolean) {
             lblSchoolName.text = data.school_name
             lblSchoolRegionalName.visibility = View.GONE
             lblSchoolAddress.text = data.school_address?.trim()
@@ -144,36 +139,26 @@ class SchoolListAdapter(
             chMultipleSchool.visibility = View.GONE
             imgSingleSchoolArrow.visibility = View.VISIBLE
             itemView.findViewById<View>(R.id.vwSchoolDivider).visibility = if (isLast) View.GONE else View.VISIBLE
-            rlaHeader.setOnClickListener { listener.onItemClick(data) }
         }
 
-        /** Notice board row: the checkbox follows selectedIds (school_id as Int string, as bind() stores it). */
-        fun bindNotice(
+        /** Notice board: the checkbox follows selectedIds (school_id as Int string, as bind() stores it). */
+        fun bindTick(
             data: StaffDetails,
             selectedIds: MutableList<String>,
             onSelectionChanged: (() -> Unit)?
         ) {
-            lblSchoolName.text = data.school_name
-            lblSchoolRegionalName.visibility = View.GONE
-            lblSchoolAddress.text = data.school_address
-            (lblSchoolAddress.parent as? View)?.visibility =
-                if (data.school_address.isNullOrBlank()) View.GONE else View.VISIBLE
-            if (!data.school_logo.isNullOrBlank()) {
-                Glide.with(context).load(data.school_logo).error(R.drawable.school_sample).into(imgSchoolLogo)
-            } else {
-                imgSchoolLogo.setImageResource(R.drawable.school_sample)
-            }
+            chMultipleSchool.visibility = View.VISIBLE
+            imgSingleSchoolArrow.visibility = View.GONE
             val schoolId = data.school_id.toIntOrNull()?.toString() ?: data.school_id
             chMultipleSchool.setOnCheckedChangeListener(null)
             chMultipleSchool.isChecked = selectedIds.contains(schoolId)
-            rlaHeader.isActivated = chMultipleSchool.isChecked
+            chMultipleSchool.contentDescription = data.school_name
             chMultipleSchool.setOnClickListener {
                 if (chMultipleSchool.isChecked) {
                     if (!selectedIds.contains(schoolId)) selectedIds.add(schoolId)
                 } else {
                     selectedIds.remove(schoolId)
                 }
-                rlaHeader.isActivated = chMultipleSchool.isChecked
                 onSelectionChanged?.invoke()
             }
             rlaHeader.setOnClickListener { chMultipleSchool.performClick() }

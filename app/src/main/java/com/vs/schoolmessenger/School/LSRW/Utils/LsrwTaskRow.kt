@@ -1,7 +1,12 @@
 package com.vs.schoolmessenger.School.LSRW.Utils
 
+import android.graphics.Color
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
+import androidx.core.graphics.ColorUtils
+import androidx.core.text.BidiFormatter
 import android.content.Context
-import android.content.Intent
 import android.content.res.ColorStateList
 import android.view.View
 import android.widget.ImageView
@@ -10,10 +15,8 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkAdapter.ChildHomeWork
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.FilePreview
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetFilePathDetails
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.LSRW.LsrwTaskDetail
 import com.vs.schoolmessenger.School.LSRW.Model.LsrwTask
 import com.vs.schoolmessenger.Utils.Constant
 import java.time.LocalDate
@@ -40,6 +43,27 @@ object LsrwTaskRow {
         Constant.Writing -> LsrwSkillStyle(R.color.sc_lw_writing, R.color.sc_lw_writing_bg, R.drawable.ic_sc_lw_writing)
         else -> LsrwSkillStyle(R.color.sc_primary_strong, R.color.sc_lw_brand_bg, null)
     }
+
+    /** The raised letter key (same idea as the New task skill tiles): skill colour on a darker 4dp edge. */
+    fun skillKey(context: Context, color: Int): Drawable {
+        val res = context.resources
+        fun face(fill: Int) = GradientDrawable().apply {
+            cornerRadius = res.getDimension(R.dimen.fifteen)
+            setColor(fill)
+        }
+        val edge = ColorUtils.blendARGB(color, Color.BLACK, 0.28f)
+        return LayerDrawable(arrayOf(face(edge), face(color))).apply {
+            val lift = res.getDimensionPixelSize(R.dimen.four)
+            setLayerInset(0, 0, lift, 0, 0)
+            setLayerInset(1, 0, 0, 0, lift)
+        }
+    }
+
+    /** "Submitted 13 Nov 2026 10.31 AM"; the date is kept in one piece inside Arabic text. */
+    fun submittedOn(context: Context, submittedDate: String): String = context.getString(
+        R.string.sc_tp_submitted_on,
+        BidiFormatter.getInstance().unicodeWrap(Constant.convertDateAndTimeFormat(submittedDate))
+    )
 
     /** created_on is "dd-MM-yyyy hh:mm a" (e.g. "13-11-2026 10:31 AM"); only the date part is needed. */
     fun parseDate(value: String?): LocalDate? {
@@ -156,32 +180,9 @@ object LsrwTaskRow {
         }
     }
 
-    /** Opens the task (existing LSRW detail flow: ChildHomeWork with the LSRW menu type). */
-    fun openTask(context: Context, item: LsrwTask) {
-        Constant.isVideoPostedDate = item.created_on
-        val files = item.file_path?.map { GetFilePathDetails(type = it.type, url = it.url) } ?: emptyList()
-        val preview = FilePreview(
-            id = item.id,
-            title = item.title,
-            description = item.description,
-            subjectName = item.subject,
-            sentBy = "",
-            thumbnail = item.thumbnail,
-            isUnread = true,
-            isCompleted = true,
-            isMenuType = Constant.M_LSRW,
-            fileList = files,
-            submittedCount = 0,
-            totalCount = 0,
-            assignmentid = item.activity_type,
-            created_date = item.created_on,
-            category = "",
-            assignmentsubject = "",
-            isParentAssignment = false
-        )
-        val intent = Intent(context, ChildHomeWork::class.java)
-        intent.putExtra(Constant.isPreViewData, preview)
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        context.startActivity(intent)
-    }
+    /** Opens the task detail (LsrwTaskDetail) with the fields of the skills-report item. */
+    fun openTask(context: Context, item: LsrwTask) = LsrwTaskDetail.open(
+        context, item.id, item.title, item.description, item.subject,
+        item.activity_type, item.created_on, item.submission_date, item.file_path
+    )
 }

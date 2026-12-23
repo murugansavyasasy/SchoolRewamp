@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One line of a PTM dropdown. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:gravity="center_vertical"
+    android:layout_height="@dimen/fourty_eight"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingEnd="@dimen/sixteen">
+
+    <TextView
+        android:id="@+id/lblMenuItem"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="@dimen/zero"
+        android:layout_weight="1"
+        android:textSize="@dimen/sc_pt_label_sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/sc_ink"
+        android:layout_height="wrap_content" />
+
+    <ImageView
+        android:id="@+id/imgMenuTick"
+        android:layout_width="@dimen/eighteen"
+        android:layout_height="@dimen/eighteen"
+        android:src="@drawable/ic_sc_check_bold_white"
+        android:importantForAccessibility="no"
+        android:layout_marginStart="@dimen/ten"
+        app:tint="@color/sc_primary_strong" />
+</LinearLayout>

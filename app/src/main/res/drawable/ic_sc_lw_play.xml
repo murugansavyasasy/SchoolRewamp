@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- video attachment tile of the LSRW task detail (tinted with the skill colour) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp" android:height="36dp"
+    android:viewportWidth="36" android:viewportHeight="36">
+    <path android:fillColor="#FF185CC7" android:strokeColor="#FF185CC7" android:strokeWidth="3"
+        android:strokeLineJoin="round" android:pathData="M12,8L28,18L12,28Z" />
+</vector>

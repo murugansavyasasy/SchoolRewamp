@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One school in the notice history filter list; the chosen one is tinted and ticked (state_activated). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_nb_option"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/fifty_two"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/ten"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/ten">
+
+    <TextView
+        android:id="@+id/lblSchoolOption"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:lineHeight="@dimen/twenty_sp"
+        android:textSize="@dimen/fifteen_sp" />
+
+    <ImageView
+        android:id="@+id/imgSchoolOptionTick"
+        android:layout_width="@dimen/eighteen"
+        android:layout_height="@dimen/eighteen"
+        android:layout_marginStart="@dimen/twele"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sc_check_bold_brand" />
+</LinearLayout>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The gap between two slots (break), or a date heading when several dates are listed. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.vs.schoolmessenger.School.PTM.Utils.PtmSlotRail
+        android:id="@+id/vwRail"
+        android:layout_width="@dimen/sc_pt_rail_w"
+        android:layout_height="@dimen/zero"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/lblBreak"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="@dimen/zero"
+        android:minHeight="@dimen/thirty_four"
+        android:gravity="center_vertical"
+        android:textSize="@dimen/thirteen_sp"
+        android:textColor="@color/sc_ink_secondary"
+        android:paddingStart="@dimen/eighteen"
+        android:paddingEnd="@dimen/eight"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/vwRail"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="Break, 5 mins"
+        android:layout_height="wrap_content" />
+</androidx.constraintlayout.widget.ConstraintLayout>

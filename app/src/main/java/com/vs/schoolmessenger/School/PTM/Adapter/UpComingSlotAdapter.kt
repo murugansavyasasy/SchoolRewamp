@@ -1,12 +1,9 @@
 package com.vs.schoolmessenger.School.PTM.Adapter
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -15,6 +12,7 @@ import com.google.android.material.imageview.ShapeableImageView
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.PTM.DataClass.SlotDetail
 import com.vs.schoolmessenger.School.PTM.InterFace.StaffSlotClickListener
+import com.vs.schoolmessenger.School.PTM.Utils.PtmClockDial
 
 class UpComingSlotAdapter(
     private var list: List<SlotDetail>?,
@@ -56,6 +54,7 @@ class UpComingSlotAdapter(
     }
 
     inner class SlotViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val vwDial: PtmClockDial = itemView.findViewById(R.id.vwDial)
         private val lblDate: TextView = itemView.findViewById(R.id.lblDate)
         private val lblTitle: TextView = itemView.findViewById(R.id.lblTitle)
         private val lblMode: TextView = itemView.findViewById(R.id.lblMode)
@@ -64,59 +63,36 @@ class UpComingSlotAdapter(
         private val img2: ShapeableImageView = itemView.findViewById(R.id.img2)
         private val img3: ShapeableImageView = itemView.findViewById(R.id.img3)
         private val lblCount: TextView = itemView.findViewById(R.id.lblCount)
-        private val rltJoinNow: RelativeLayout = itemView.findViewById(R.id.rltJoinNow)
-        private val tvNoProfiles: TextView = itemView.findViewById(R.id.tvNoProfiles)
-        private val imgDot: View = itemView.findViewById(R.id.imgDot)
+        private val tvNoProfiles: View = itemView.findViewById(R.id.tvNoProfiles)
+        private val lnrProfiles: View = itemView.findViewById(R.id.lnrProfiles)
 
         fun bind(data: SlotDetail) {
+            // all from the slot-details-for-staff API
             lblDate.text = formatDate(data.date)
             lblTitle.text = data.event_name
-            lblMode.text = "Mode - ${data.event_mode}"
-            lblTime.text = "${data.start_time} - ${data.end_time}"
+            lblMode.text = data.event_mode
+            lblTime.text = "${data.start_time} \u2013 ${data.end_time}"
+            vwDial.setTimes(data.start_time, data.end_time)
 
-            val profiles = data.profiles.map { it }
-            img1.visibility = View.GONE
-            img2.visibility = View.GONE
-            img3.visibility = View.GONE
-            lblCount.visibility = View.GONE
-            if (data.profiles.isEmpty()) {
-                tvNoProfiles.visibility = View.VISIBLE
-            } else {
-                tvNoProfiles.visibility = View.GONE
-
-                for (i in profiles.indices.take(3)) {
-                    val imageView = when (i) {
-                        0 -> img1
-                        1 -> img2
-                        2 -> img3
-                        else -> img1
-                    }
-                    val imageUrl = profiles[i]
-                    if (!imageUrl.isNullOrBlank() && imageUrl != "null") {
-                        Glide.with(context)
-                            .load(imageUrl)
-                            .placeholder(R.drawable.user_sample)
-                            .error(R.drawable.user_sample)
-                            .into(imageView)
+            // profiles = photos of the parents who booked a slot of this meeting
+            val profiles = data.profiles
+            tvNoProfiles.visibility = if (profiles.isEmpty()) View.VISIBLE else View.GONE
+            lnrProfiles.visibility = if (profiles.isEmpty()) View.GONE else View.VISIBLE
+            listOf(img1, img2, img3).forEachIndexed { i, imageView ->
+                val url = profiles.getOrNull(i)
+                imageView.visibility = if (i < profiles.size) View.VISIBLE else View.GONE
+                if (i < profiles.size) {
+                    if (!url.isNullOrBlank() && url != "null") {
+                        Glide.with(context).load(url).placeholder(R.drawable.user_sample)
+                            .error(R.drawable.user_sample).into(imageView)
                     } else {
                         imageView.setImageResource(R.drawable.user_sample)
                     }
-                    imageView.visibility = View.VISIBLE
-                }
-
-                if (profiles.size > 3) {
-                    lblCount.visibility = View.VISIBLE
-                    lblCount.text = "+${profiles.size - 3}"
                 }
             }
-
-            rltJoinNow.setOnClickListener {
-                val url = data.join_url ?: "https://www.google.com"
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                context.startActivity(intent)
-            }
-
-            imgDot.setOnClickListener { listener.onSlotCancelReOpenClick(data, it) }
+            lblCount.text = context.resources.getQuantityString(
+                R.plurals.sc_pt_parents_booked, profiles.size, profiles.size
+            )
 
             itemView.setOnClickListener { listener.onClickListener(data) }
         }

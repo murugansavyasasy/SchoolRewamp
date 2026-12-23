@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- PTM meeting details, school side: when / how / which classes, then every slot on the same time rail as the create
+     flow. All values come from the meeting opened on the PTM list. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,7 +13,7 @@
         android:id="@+id/statusBarBackground"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -18,289 +21,235 @@
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="@dimen/zero"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground"
+        android:layout_height="wrap_content" />
 
-    <ScrollView
-        android:layout_width="match_parent"
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
-        android:layout_below="@+id/toolbarLayout"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
+        app:layout_constraintStart_toStartOf="parent">
 
-        <RelativeLayout
+        <LinearLayout
+            android:orientation="vertical"
             android:layout_width="match_parent"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingEnd="@dimen/sixteen"
+            android:paddingBottom="@dimen/twenty_four"
             android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/lblMeetingTitle"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/twenty_five"
-                android:layout_marginEnd="@dimen/twenty"
-                android:text="@string/function_meeting"
-                android:textColor="@color/black"
-                android:textSize="@dimen/sixteen_sp"></TextView>
-
-            <TextView
-                android:id="@+id/lblMeetingMode"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblMeetingTitle"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/fifteen"
-                android:text="Mode - Online"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                android:visibility="gone"></TextView>
-
             <LinearLayout
-                android:id="@+id/ltyMeetingDetails"
+                android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblMeetingMode"
-                android:layout_marginStart="@dimen/ten"
+                android:background="@drawable/sc_pt_card"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingEnd="@dimen/sixteen"
+                android:paddingTop="@dimen/eighteen"
+                android:paddingBottom="@dimen/eighteen"
                 android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/ten"
-                android:orientation="horizontal"
-                android:weightSum="2">
+                android:layout_height="wrap_content">
 
-                <RelativeLayout
+                <LinearLayout
+                    android:orientation="horizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1">
+                    android:gravity="center_vertical"
+                    android:layout_height="wrap_content">
 
-                    <ImageView
-                        android:id="@+id/imgCalender"
-                        android:layout_width="@dimen/twenty"
-                        android:layout_height="@dimen/twenty"
-                        android:layout_marginStart="@dimen/twenty"
-                        android:layout_marginTop="@dimen/ten"
-                        android:src="@drawable/calendar_black"></ImageView>
+                    <com.vs.schoolmessenger.School.PTM.Utils.PtmClockDial
+                        android:id="@+id/vwDial"
+                        android:layout_width="@dimen/sc_pt_dial"
+                        android:layout_height="@dimen/sc_pt_dial"
+                        android:importantForAccessibility="no" />
 
-                    <TextView
-                        android:id="@+id/lblMeetingDate"
-                        style="@style/CustomTextStylePoppinsMedium1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/five"
-                        android:layout_marginTop="@dimen/eight"
-                        android:layout_toEndOf="@+id/imgCalender"
-                        android:text="@string/date"
-                        android:textColor="@color/light_gray_5"
-                        android:textSize="@dimen/fourteen_sp"></TextView>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="@dimen/zero"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/fourteen"
+                        android:layout_height="wrap_content">
 
-                    <TextView
-                        android:id="@+id/lblDate"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/lblMeetingDate"
-                        android:layout_marginStart="@dimen/twenty"
-                        android:layout_marginTop="@dimen/fifteen"
-                        android:text="April 1, 2002"
-                        android:textSize="@dimen/fourteen_sp"></TextView>
+                        <TextView
+                            android:id="@+id/lblDate"
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
+                            android:textSize="@dimen/sc_pt_date_sp"
+                            android:textColor="@color/sc_ink_secondary"
+                            tools:text="28 Oct 2026"
+                            android:layout_height="wrap_content" />
 
-                    <ImageView
-                        android:id="@+id/imgSlotDuration"
-                        android:layout_width="@dimen/twenty"
-                        android:layout_height="@dimen/twenty"
-                        android:layout_below="@+id/lblDate"
-                        android:layout_marginStart="@dimen/twenty"
-                        android:layout_marginTop="@dimen/twenty_five"
-                        android:src="@drawable/alarm"></ImageView>
+                        <TextView
+                            android:id="@+id/lblTime"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="match_parent"
+                            android:textSize="@dimen/eighteen_sp"
+                            android:layout_marginTop="@dimen/two"
+                            android:fontFeatureSettings="tnum"
+                            tools:text="03:00 PM - 05:00 PM"
+                            android:textColor="@color/sc_ink"
+                            android:layout_height="wrap_content" />
 
-                    <TextView
-                        android:id="@+id/lblSlotDuration"
-                        style="@style/CustomTextStylePoppinsMedium1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/lblDate"
-                        android:layout_marginStart="@dimen/five"
-                        android:layout_marginTop="@dimen/twenty_three"
-                        android:layout_toEndOf="@+id/imgCalender"
-                        android:text="@string/slot_duration"
-                        android:textColor="@color/light_gray_5"
-                        android:textSize="@dimen/fourteen_sp"></TextView>
+                        <TextView
+                            android:id="@+id/lblHostName"
+                            style="@style/SC.Text.Bold"
+                            android:layout_height="@dimen/twenty_four"
+                            android:layout_marginTop="@dimen/seven"
+                            android:background="@drawable/sc_pt_duration_pill"
+                            android:gravity="center"
+                            android:paddingStart="@dimen/nine"
+                            android:paddingEnd="@dimen/nine"
+                            android:textColor="@color/sc_primary_strong"
+                            android:textSize="@dimen/thirteen_sp"
+                            android:maxLines="1"
+                            tools:text="10 Minutes"
+                            android:layout_width="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/lblHostName"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/imgSlotDuration"
-                        android:layout_marginStart="@dimen/twenty"
-                        android:layout_marginTop="@dimen/fifteen"
-                        android:text="10 minutes"
-                        android:textSize="@dimen/fourteen_sp"></TextView>
-                </RelativeLayout>
-
-                <RelativeLayout
+                <TextView
+                    android:id="@+id/lblMeetingTitle"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1">
+                    android:textSize="@dimen/seventeen_sp"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:lineSpacingExtra="@dimen/three"
+                    tools:text="Parent-Teacher Meeting"
+                    android:textColor="@color/sc_ink"
+                    android:layout_height="wrap_content" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/two"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:background="@drawable/sc_pt_dash_line"
+                    android:layerType="software" />
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="@dimen/ten"
+                    android:layout_height="wrap_content">
 
                     <ImageView
-                        android:id="@+id/imgTime"
-                        android:layout_width="@dimen/twenty"
-                        android:layout_height="@dimen/twenty"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginTop="@dimen/ten"
-                        android:src="@drawable/clock_circle" />
-
-                    <TextView
-                        style="@style/CustomTextStylePoppinsMedium1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/five"
-                        android:layout_marginTop="@dimen/eight"
-                        android:layout_toEndOf="@id/imgTime"
-                        android:text="@string/time"
-                        android:textColor="@color/light_gray_5"
-                        android:textSize="@dimen/fourteen_sp" />
-
-                    <TextView
-                        android:id="@+id/lblTime"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/imgTime"
-                        android:layout_marginTop="@dimen/fifteen"
-                        android:layout_marginEnd="@dimen/ten"
-                        android:text="03:00 PM to 05:00 PM"
-                        android:textSize="@dimen/fourteen_sp"></TextView>
-
-                    <ImageView
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
+                        android:src="@drawable/ic_sc_pt_users"
                         android:id="@+id/imgMode"
-                        android:layout_width="@dimen/twenty"
-                        android:layout_height="@dimen/twenty"
-                        android:layout_below="@id/lblTime"
-                        android:layout_marginTop="@dimen/twenty_seven"
-                        android:adjustViewBounds="true"
-                        android:src="@drawable/person_2_fill" />
-
-                    <TextView
-                        android:id="@+id/lblMode"
-                        style="@style/CustomTextStylePoppinsMedium1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignTop="@id/imgMode"
-                        android:layout_marginStart="@dimen/five"
-                        android:layout_marginTop="@dimen/one"
-                        android:layout_toEndOf="@id/imgMode"
-                        android:includeFontPadding="false"
-                        android:text="@string/mode_"
-                        android:textColor="@color/light_gray_5"
-                        android:textSize="@dimen/fourteen_sp" />
+                        android:importantForAccessibility="no"
+                        app:tint="@color/sc_ink_secondary" />
 
                     <TextView
                         android:id="@+id/lblModeMeeting"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/nine"
+                        android:textSize="@dimen/sc_pt_pill_sp"
+                        android:textColor="@color/sc_ink"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lnrClasses"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="@dimen/ten"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
+                        android:src="@drawable/ic_sc_pt_chair"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/sc_ink_secondary" />
+
+                    <TextView
+                        android:id="@+id/lblClasses"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/nine"
+                        android:textSize="@dimen/sc_pt_pill_sp"
+                        android:textColor="@color/sc_ink"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rytJoin"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:gravity="center"
+                    android:layout_height="@dimen/sc_btn_h"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:background="@drawable/sc_pt_btn_primary"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="@dimen/twenty_two"
+                        android:layout_height="@dimen/twenty_two"
+                        android:src="@drawable/ic_sc_video_camera_duo"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        style="@style/SC.Text.Bold"
+                        android:text="@string/join_meeting"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/sc_btn_sp"
+                        android:layout_marginStart="@dimen/nine"
+                        android:maxLines="1"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/imgMode"
-                        android:layout_marginTop="@dimen/fifteen"
-                        android:layout_marginEnd="@dimen/twenty"
-                        android:text="In Person"
-                        android:textSize="@dimen/fourteen_sp"></TextView>
-                </RelativeLayout>
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
             </LinearLayout>
 
-            <ImageView
-                android:id="@+id/imgSlotClasses"
-                android:layout_width="@dimen/twenty"
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:gravity="center_vertical"
+                android:layout_marginTop="@dimen/twenty_two"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/lblGuest"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="@dimen/zero"
+                    android:layout_weight="1"
+                    android:text="@string/meeting_slots"
+                    android:textSize="@dimen/eighteen_sp"
+                    android:textColor="@color/sc_ink"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/lblBookedCount"
+                    style="@style/SC.Text.Bold"
+                    android:textSize="@dimen/sc_pt_date_sp"
+                    android:textColor="@color/sc_pt_green"
+                    android:layout_marginStart="@dimen/ten"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <com.vs.schoolmessenger.School.PTM.Utils.PtmSlotBar
+                android:id="@+id/vwSlotBar"
+                android:layout_width="match_parent"
                 android:layout_height="@dimen/twenty"
-                android:layout_below="@+id/ltyMeetingDetails"
-                android:layout_marginStart="@dimen/thirty"
-                android:layout_marginTop="@dimen/twenty_five"
-                android:src="@drawable/list_bullet_clipboard_fill"></ImageView>
-
-            <TextView
-                android:id="@+id/lblClasses"
-                style="@style/CustomTextStylePoppinsMedium1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/ltyMeetingDetails"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginTop="@dimen/twenty_five"
-                android:layout_toEndOf="@+id/imgSlotClasses"
-                android:text="@string/classes"
-                android:textColor="@color/light_gray_5"
-                android:textSize="@dimen/fourteen_sp"></TextView>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rcyClasses"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblClasses"
-                android:layout_marginStart="@dimen/thirty_five"
                 android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/ten"></androidx.recyclerview.widget.RecyclerView>
-
-            <RelativeLayout
-                android:id="@+id/rytJoin"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/rcyClasses"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/twenty_five"
-                android:layout_marginEnd="@dimen/twenty"
-                android:background="@drawable/rect_btn_blue"
-                android:visibility="gone">
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:padding="@dimen/ten"
-                    android:text="@string/join_meeting"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/eighteen"></TextView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginEnd="@dimen/twenty"
-                    android:padding="@dimen/ten"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/thirteen"
-                    android:visibility="gone"></TextView>
-            </RelativeLayout>
-
-            <TextView
-                android:id="@+id/lblGuest"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/rytJoin"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/fifteen"
-                android:layout_marginEnd="@dimen/twenty"
-                android:text="@string/meeting_slots"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fourteen_sp"></TextView>
+                android:importantForAccessibility="no" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcySlotList"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblGuest"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/ten"
+                android:layout_marginTop="@dimen/eighteen"
                 android:nestedScrollingEnabled="false"
-                android:overScrollMode="never"></androidx.recyclerview.widget.RecyclerView>
-        </RelativeLayout>
-    </ScrollView>
+                android:overScrollMode="never"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

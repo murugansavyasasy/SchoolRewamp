@@ -568,7 +568,7 @@
         <FrameLayout
             android:id="@+id/lnrChooseRecipient"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fifty_six"
+            android:layout_height="@dimen/sc_btn_h"
             android:background="@drawable/sc_tp_btn"
             android:clickable="true"
             android:focusable="true">
@@ -584,7 +584,7 @@
                 android:text="@string/sc_tp_choose_recipients"
                 android:textAlignment="center"
                 android:textColor="@color/white"
-                android:textSize="@dimen/seventeen_sp"
+                android:textSize="@dimen/sc_btn_sp"
                 app:drawableStartCompat="@drawable/ic_sc_tp_users" />
         </FrameLayout>
     </FrameLayout>

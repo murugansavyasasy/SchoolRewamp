@@ -480,7 +480,7 @@
         <LinearLayout
             android:id="@+id/btnChooseRecipient"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fifty_six"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_marginStart="@dimen/sc_page_gutter"
             android:layout_marginTop="@dimen/twele"
             android:layout_marginEnd="@dimen/sc_page_gutter"
@@ -492,8 +492,8 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
                 android:layout_marginEnd="@dimen/eight"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_sc_lw_users" />
@@ -506,7 +506,7 @@
                 android:maxLines="1"
                 android:text="@string/sc_lw_choose_target"
                 android:textColor="@color/white"
-                android:textSize="@dimen/seventeen_sp" />
+                android:textSize="@dimen/sc_btn_sp" />
         </LinearLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

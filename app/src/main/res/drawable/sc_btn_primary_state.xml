@@ -2,7 +2,7 @@
 <!-- Reusable primary button with a disabled look (pale fill) -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false">
-        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/sc_disabled_bg" /></shape>
+        <shape><corners android:radius="@dimen/sc_btn_radius" /><solid android:color="@color/sc_disabled_bg" /></shape>
     </item>
     <item android:drawable="@drawable/sc_msg_cta" />
 </selector>

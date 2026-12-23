@@ -10,11 +10,13 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -34,11 +36,14 @@ import com.vs.schoolmessenger.School.PTM.DataClass.SlotCategory
 import com.vs.schoolmessenger.School.PTM.DataClass.SlotDetail
 import com.vs.schoolmessenger.School.PTM.InterFace.BookedSlotCancelReOpenClickListener
 import com.vs.schoolmessenger.School.PTM.InterFace.StaffSlotClickListener
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.Constant.showSendConfirmationDialog
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.PtmStaffBinding
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 
 class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClickListener,
@@ -73,9 +78,8 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
 
     override fun setupViews() {
         super.setupViews()
-        isPTMToolBarPrimarySchool(
-            mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
-        )
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
 
         userDetails = SharedPreference.getUserDetails(this)
 
@@ -101,8 +105,8 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         binding.lnrTabMeeting.isEnabled = false
         binding.layoutDatePicking.setOnClickListener(this)
         binding.imgDelete.setOnClickListener(this)
-        binding.imgBack.setOnClickListener(this)
-        binding.layoutCreateSlot.setOnClickListener(this)
+        binding.toolbarLayout.imgBack.setOnClickListener(this)
+        binding.lnrCreateMeeting.setOnClickListener(this)
         binding.lnrTabMeeting.setOnClickListener(this)
         binding.lnrTabBookedSlots.setOnClickListener(this)
 
@@ -110,11 +114,15 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel.init()
 
-        binding.lblMenuName.text = Constant.isSelectedMenuName
+        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
 
         isStaffDetails = SharedPreference.getStaffDetails(this)
         isAccessToken = isStaffDetails!!.access_token
-        binding.lblSchoolName.text = isStaffDetails!!.school_name
+        binding.toolbarLayout.lblSchoolName.apply {
+            text = isStaffDetails!!.school_name
+            visibility = View.VISIBLE
+            typeface = ResourcesCompat.getFont(this@PTM, R.font.anek_latin_semibold)
+        }
 
         loadData()
 
@@ -130,9 +138,10 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
                 }
             } else {
                 binding.tvNoData.visibility = View.VISIBLE
-                binding.imgNoData.visibility = View.VISIBLE
+                binding.lnrNoData.visibility = View.VISIBLE
                 binding.tvNoData.text =
                     response!!.message ?: getString(R.string.no_meeting_available)
+                binding.lblToday.visibility = View.GONE
                 binding.rcyToday.adapter = null
                 binding.rcyUpcoming.adapter = null
                 binding.rcyComplete.adapter = null
@@ -148,9 +157,10 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
                 isLoadBookedData(isBookedSlotData)
             } else {
                 binding.tvNoData.visibility = View.VISIBLE
-                binding.imgNoData.visibility = View.VISIBLE
+                binding.lnrNoData.visibility = View.VISIBLE
                 binding.tvNoData.text =
                     response!!.message ?: getString(R.string.no_meeting_available)
+                binding.lblToday.visibility = View.GONE
                 binding.rcyToday.adapter = null
                 binding.rcyUpcoming.adapter = null
                 binding.rcyComplete.adapter = null
@@ -183,7 +193,8 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
     private fun isLoadBookedData(isBookedSlotData: List<BookedSlotData>?) {
         if (isBookedSlotData.isNullOrEmpty()) {
             binding.tvNoData.visibility = View.VISIBLE
-            binding.imgNoData.visibility = View.VISIBLE
+            binding.lblToday.visibility = View.GONE
+            binding.lnrNoData.visibility = View.VISIBLE
             binding.tvNoData.text = getString(R.string.no_meeting_available)
             return
         }
@@ -233,7 +244,7 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         val hasData =
             isTodaySlots.isNotEmpty() || isUpcomingSlots.isNotEmpty() || isCompletedSlots.isNotEmpty()
         binding.tvNoData.visibility = if (hasData) View.GONE else View.VISIBLE
-        binding.imgNoData.visibility = if (hasData) View.GONE else View.VISIBLE
+        binding.lnrNoData.visibility = if (hasData) View.GONE else View.VISIBLE
         binding.lblSlotCount.visibility = View.VISIBLE
 
     }
@@ -380,15 +391,17 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         val hasData =
             todaySlots.isNotEmpty() || upcomingSlots.isNotEmpty() || completedSlots.isNotEmpty()
         binding.tvNoData.visibility = if (hasData) View.GONE else View.VISIBLE
-        binding.imgNoData.visibility = if (hasData) View.GONE else View.VISIBLE
+        binding.lnrNoData.visibility = if (hasData) View.GONE else View.VISIBLE
 
+        // Today card: today's meetings from the API, whatever date the filter is on
+        val todayAll = isSlotCategory.flatMap { category -> category.today.flatMap { it.details } }
         binding.lblSlotCount.visibility = View.VISIBLE
-        binding.lblSlotCount.text = if (todaySlots.isNotEmpty()) {
-            "${getString(R.string.You_have)} ${todaySlots.size} ${getString(R.string.meeting_s_today)}"
+        binding.lblSlotCount.text = if (todayAll.isNotEmpty()) {
+            resources.getQuantityString(R.plurals.sc_pt_today_count, todayAll.size, todayAll.size)
         } else {
-//            getString(R.string.you_have_0_meeting_s_today)
             getString(R.string.there_are_no_meetings_planned_for_you_today)
         }
+        binding.vwTodayTimeline.setMeetings(todayAll.map { it.start_time to it.end_time })
     }
 
     private fun isLoadDataAdapter(list: ArrayList<SlotDetail>, recyclerView: RecyclerView) {
@@ -421,19 +434,14 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         layoutCancel.visibility = View.VISIBLE
 
         layoutCancel.setOnClickListener {
-            showSendConfirmationDialog(
+            PtmPopups.confirm(
                 this,
                 getString(R.string.cancel_slot),
-                getString(R.string.Yes),
-                getString(R.string.No),
-                "",
                 getString(R.string.are_you_sure_you_want_to_cancel_this_slot)
-            ) { confirmed ->
-                if (confirmed) callCancelReopenApi(data, "Cancel")
-            }
+            ) { callCancelReopenApi(data, "Cancel") }
             popupWindow.dismiss()
         }
-        popupWindow.showAsDropDown(anchor)
+        PtmPopups.showUnder(popupWindow, anchor)
     }
 
     private fun callCancelReopenApi(data: SlotDetail, action: String) {
@@ -451,11 +459,11 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
     }
 
     private fun loadData() {
-        binding.lblToday.visibility = View.GONE
+        binding.lblToday.visibility = View.INVISIBLE // keeps the filter's row free while loading
         binding.lblUpComing.visibility = View.GONE
         binding.lblComplete.visibility = View.GONE
         binding.tvNoData.visibility = View.GONE
-        binding.imgNoData.visibility = View.GONE
+        binding.lnrNoData.visibility = View.GONE
 
         // Clear lists before loading
         todaySlots.clear()
@@ -480,25 +488,34 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         when (p0?.id) {
 
             R.id.layoutDatePicking -> {
-                Constant.showDatePickerNormal(
-                    this, preSelectedDate = isSelectedDate
-                ) { selectedDate ->
-                    isSelectedDate = toDashDate(selectedDate)
+                val dash = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
+                val current = if (isSelectedDate.isNotEmpty()) {
+                    runCatching { dash.parse(isSelectedDate) }.getOrNull()
+                        ?.let { d -> Calendar.getInstance().apply { time = d } }
+                } else null
+                val open = current ?: Calendar.getInstance()
+                ScDatePickerDialog(this, { _, year, month, day ->
+                    val picked = Calendar.getInstance().apply { set(year, month, day) }
+                    // the lists are filtered on the API's dd-MM-yyyy date (see toDashDate)
+                    isSelectedDate = dash.format(picked.time)
                     binding.imgDelete.visibility = View.VISIBLE
-                    binding.lblDatePicking.text = Constant.convertDateTimeFormat(selectedDate)
+                    binding.imgFilterCaret.visibility = View.GONE
+                    binding.lblDatePicking.text =
+                        SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(picked.time)
                     isAllSlot = false
                     if (!isBookedSlot) {
                         isLoadData(isSlotCategory)
                     } else {
                         isLoadBookedData(isBookedSlotData)
                     }
-                }
+                }, open.get(Calendar.YEAR), open.get(Calendar.MONTH), open.get(Calendar.DAY_OF_MONTH)).show()
             }
 
             R.id.imgDelete -> {
                 isSelectedDate = ""
-                binding.lblDatePicking.text = "All"
+                binding.lblDatePicking.text = getString(R.string.all)
                 binding.imgDelete.visibility = View.GONE
+                binding.imgFilterCaret.visibility = View.VISIBLE
                 isAllSlot = true
                 if (!isBookedSlot) {
                     isLoadData(isSlotCategory)
@@ -508,7 +525,7 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
             }
 
             R.id.imgBack -> onBackPressed()
-            R.id.layoutCreateSlot -> {
+            R.id.lnrCreateMeeting -> {
                 val intent = Intent(this, CreateSlots::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                 startActivity(intent)
@@ -545,53 +562,29 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         finish()
     }
 
-    private fun isTabClick(isClickedTab: LinearLayout) {
-        if (isClickedTab == binding.lnrTabMeeting) {
-            binding.txtTabMeeting.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.viewTabMeeting.setBackgroundColor(
-                ContextCompat.getColor(
-                    this, R.color.PrimaryColor
-                )
-            )
+    private fun isTabClick(isClickedTab: View) {
+        val meetings = isClickedTab == binding.lnrTabMeeting
+        styleTab(binding.imgTabMeeting, binding.txtTabMeeting, binding.viewTabMeeting, meetings,
+            R.drawable.ic_sc_pt_cal_dots_bold, R.drawable.ic_sc_pt_cal_dots)
+        styleTab(binding.imgTabBookedSlots, binding.txtTabBookedSlots, binding.viewTabBookedSlots, !meetings,
+            R.drawable.ic_sc_pt_cal_check_bold, R.drawable.ic_sc_pt_cal_check)
+        isBookedSlot = !meetings
+        if (meetings) loadData() else isBookedSlotDetails()
+    }
 
-            binding.txtTabBookedSlots.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.viewTabBookedSlots.setBackgroundColor(
-                ContextCompat.getColor(
-                    this, R.color.mild_grey6
-                )
-            )
-            isBookedSlot = false
-            loadData()
-        } else if (isClickedTab == binding.lnrTabBookedSlots) {
-            binding.txtTabBookedSlots.setTextColor(
-                ContextCompat.getColor(
-                    this,
-                    R.color.PrimaryColor
-                )
-            )
-            binding.viewTabBookedSlots.setBackgroundColor(
-                ContextCompat.getColor(
-                    this, R.color.PrimaryColor
-                )
-            )
-            binding.txtTabMeeting.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.viewTabMeeting.setBackgroundColor(
-                ContextCompat.getColor(
-                    this,
-                    R.color.mild_grey6
-                )
-            )
-            isBookedSlot = true
-            isBookedSlotDetails()
-        }
+    private fun styleTab(icon: ImageView, label: TextView, line: View, on: Boolean, iconOn: Int, iconOff: Int) {
+        icon.setImageResource(if (on) iconOn else iconOff)
+        label.setTextColor(ContextCompat.getColor(this, if (on) R.color.sc_primary_strong else R.color.sc_ink_secondary))
+        label.typeface = ResourcesCompat.getFont(this, if (on) R.font.anek_latin_bold else R.font.anek_latin_semibold)
+        line.visibility = if (on) View.VISIBLE else View.INVISIBLE
     }
 
     private fun isBookedSlotDetails() {
-        binding.lblToday.visibility = View.GONE
+        binding.lblToday.visibility = View.INVISIBLE // keeps the filter's row free while loading
         binding.lblUpComing.visibility = View.GONE
         binding.lblComplete.visibility = View.GONE
         binding.tvNoData.visibility = View.GONE
-        binding.imgNoData.visibility = View.GONE
+        binding.lnrNoData.visibility = View.GONE
 
         todaySlots.clear()
         upcomingSlots.clear()
@@ -652,29 +645,19 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
             popupWindow.dismiss()
         }
 
-        popupWindow.showAsDropDown(anchor, 0, 10)
+        PtmPopups.showUnder(popupWindow, anchor)
     }
 
 
     fun showSendConfirmationDialogCancel(isSlotReOpen: Boolean, data: BookedSlotItem) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-        if (isSlotReOpen) {
-            alertMessage.text = getString(R.string.are_you_sure_want_to_reopen_this_slot)
-        } else {
-            alertMessage.text = getString(R.string.are_you_sure_want_to_cancel_this_slot)
-        }
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
+        PtmPopups.confirm(
+            this,
+            getString(if (isSlotReOpen) R.string.sc_pt_reopen_slot else R.string.cancel_slot),
+            getString(
+                if (isSlotReOpen) R.string.are_you_sure_want_to_reopen_this_slot
+                else R.string.are_you_sure_want_to_cancel_this_slot
+            )
+        ) {
             val slotId = data.slot_id
             val slotArray = JsonArray().apply {
                 add(slotId)
@@ -690,9 +673,7 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
             } else {
                 appViewModel.isSlotCancelClose(isAccessToken!!, mainObject, this)
             }
-            alertDialog.dismiss()
             Constant.showLoading(this)
         }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
     }
 }

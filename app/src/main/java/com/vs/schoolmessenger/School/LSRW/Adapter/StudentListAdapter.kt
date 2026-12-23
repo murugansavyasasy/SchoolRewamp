@@ -1,7 +1,6 @@
 package com.vs.schoolmessenger.School.LSRW.Adapter
 
 import android.content.Context
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
@@ -9,11 +8,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.CommonScreens.ImageSliderAdapter
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkAdapter.ChildHomeWork
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.FilePreview
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetFilePathDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.LSRW.AvgPerformanceModel.AvgStudentSubmission
+import com.vs.schoolmessenger.School.LSRW.LsrwTaskDetail
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.databinding.ItemStudentlistReccleBinding
 
@@ -66,15 +63,15 @@ class StudentListAdapter(
             rytList2.visibility = if (hasFiles) View.GONE else View.GONE
             totalNumbers.visibility = View.GONE
 
-            rytList2.setOnClickListener { openChildHomeWork(item) }
-            headerrelativeLayout.setOnClickListener { openChildHomeWork(item) }
+            rytList2.setOnClickListener { openTask(item) }
+            headerrelativeLayout.setOnClickListener { openTask(item) }
 
             rcyAssignment.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
                 override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
                     val child = rv.findChildViewUnder(e.x, e.y)
                     if (child != null && e.action == MotionEvent.ACTION_UP) {
                         rv.getChildAdapterPosition(child)
-                        openChildHomeWork(item)
+                        openTask(item)
                     }
                     return false
                 }
@@ -110,35 +107,9 @@ class StudentListAdapter(
 
     override fun getItemCount(): Int = items.size
 
-    private fun openChildHomeWork(item: AvgStudentSubmission) {
-        val convertedList = item.file_path?.map {
-            GetFilePathDetails(type = it.type, url = it.url)
-        } ?: emptyList()
-
-        val isHomeWorkData = FilePreview(
-            id = item.id,
-            title = item.title,
-            description = item.description,
-            subjectName = item.subject,
-            sentBy = "",
-            thumbnail = "",
-            isUnread = true,
-            isCompleted = true,
-            isMenuType = Constant.M_LSRW,
-            fileList = convertedList,
-            submittedCount = 0,
-            totalCount = 0,
-            assignmentid = item.activity_type,
-            created_date = item.created_on,
-            category = "",
-            assignmentsubject = "",
-            isParentAssignment = false
-        )
-
-        val intent = Intent(context, ChildHomeWork::class.java)
-        intent.putExtra(Constant.isPreViewData, isHomeWorkData)
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        context.startActivity(intent)
-    }
+    // Task detail with the fields of the stats item
+    private fun openTask(item: AvgStudentSubmission) = LsrwTaskDetail.open(
+        context, item.id, item.title, item.description, item.subject,
+        item.activity_type, item.created_on, item.submission_date, item.file_path
+    )
 }
-

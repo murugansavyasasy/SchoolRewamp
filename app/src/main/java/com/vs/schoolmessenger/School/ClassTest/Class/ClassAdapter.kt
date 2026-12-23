@@ -1,6 +1,6 @@
 package com.vs.schoolmessenger.School.ClassTest.Class
 
-import android.app.DatePickerDialog
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Rect
@@ -280,7 +280,7 @@ class ClassAdapter(var context: Context,
 
             val cal = Calendar.getInstance()
 
-            val datePickerDialog = DatePickerDialog(
+            val datePickerDialog = ScDatePickerDialog(
                 ctx,
                 { _, y, m, d ->
 

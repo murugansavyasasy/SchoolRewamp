@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Admin messages (MessageFromManagement), Module 6 redesign: light header with a search field that opens over
-     the title, the school filter (multi-school staff), message cards (message_from_staff), the empty state
+<!-- Admin messages (MessageFromManagement), Module 6 redesign: light header with a search field that opens below
+     it, the school filter (multi-school staff), message cards (message_from_staff), the empty state
      (server message + "Show older messages") and the no-match state. Every id MessageFromManagement reads is kept. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -38,7 +38,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+        app:layout_constraintTop_toBottomOf="@+id/rytSearch1">
 
         <LinearLayout
             android:id="@+id/rlaMessageFFromStaff"
@@ -134,11 +134,12 @@
                     android:textSize="@dimen/fourteen_sp" />
             </LinearLayout>
 
-            <!-- Nothing new: takes the free space above "Show older messages" so the whole block is centred -->
+            <!-- Nothing new: keeps its full height (wrap_content, so the message is never cut on shorter screens) and
+                 shares the space left over with the spacer below, so the whole block is centred -->
             <LinearLayout
                 android:id="@+id/lytList"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/zero"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="bottom|center_horizontal"
                 android:orientation="vertical"
@@ -393,24 +394,23 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Search messages: opens over the header title (toolbar search icon / close) -->
+    <!-- Search messages: opens below the header (toolbar search icon / close) and pushes the page down -->
     <LinearLayout
         android:id="@+id/rytSearch1"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/fourty_four"
-        android:layout_marginStart="@dimen/fifty_six"
-        android:layout_marginEnd="@dimen/twele"
+        android:layout_height="@dimen/fourty_eight"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/eight"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
         android:background="@drawable/sc_nb_search_field"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="@dimen/twele"
         android:paddingEnd="@dimen/two"
-        android:translationZ="@dimen/twenty"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/toolbarLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/toolbarLayout">
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
 
         <ImageView
             android:id="@+id/imgSearch1"

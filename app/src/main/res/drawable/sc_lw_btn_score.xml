@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Submit Remark: grey until there is a score -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/sc_btn_radius" />
+            <solid android:color="@color/sc_lw_track" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/sc_lw_btn_brand" />
+</selector>

@@ -4,25 +4,21 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
-import androidx.core.util.Pair
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.datepicker.CalendarConstraints
-import com.google.android.material.datepicker.DateValidatorPointBackward
-import com.google.android.material.datepicker.MaterialDatePicker
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Library.Adapter.LibFineAdapter
 import com.vs.schoolmessenger.School.Library.FineAmountReportModel.LibraryFineAmountData
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.ScDateRangeDialog
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.LibraryFineReportBinding
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import java.util.TimeZone
 
 /** Fine report (book-reports/fine-amount-report) + receipt (library-payment-details). */
 class FineReportActivity : BaseActivity<LibraryFineReportBinding>() {
@@ -152,43 +148,11 @@ class FineReportActivity : BaseActivity<LibraryFineReportBinding>() {
     }
 
     private fun openDateRange() {
-        val picker = MaterialDatePicker.Builder.dateRangePicker()
-            .setTitleText(getString(R.string.lib_paid_on))
-            .setCalendarConstraints(
-                CalendarConstraints.Builder()
-                    .setValidator(DateValidatorPointBackward.now())
-                    .build()
-            )
-            .apply {
-                val f = rangeFrom
-                val t = rangeTo
-                if (f != null && t != null) setSelection(Pair(localToUtc(f), localToUtc(t)))
-            }
-            .build()
-
-        picker.addOnPositiveButtonClickListener { sel ->
-            val start = sel.first ?: return@addOnPositiveButtonClickListener
-            val end = sel.second ?: start
-            rangeFrom = utcToLocalDay(start)
-            rangeTo = utcToLocalDay(end)
+        ScDateRangeDialog(this, getString(R.string.lib_paid_on), rangeFrom, rangeTo) { from, to ->
+            rangeFrom = from
+            rangeTo = to
             render()
-        }
-        picker.show(supportFragmentManager, "lib_fine_range")
-    }
-
-    /** MaterialDatePicker works in UTC midnight millis. */
-    private fun utcToLocalDay(utcMillis: Long): Long {
-        val utc = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).apply {
-            timeZone = TimeZone.getTimeZone("UTC")
-        }.format(Date(utcMillis))
-        return LibUtils.startOfDay(LibUtils.parseDate(utc) ?: Date(utcMillis))
-    }
-
-    private fun localToUtc(localMillis: Long): Long {
-        val day = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).format(Date(localMillis))
-        return SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).apply {
-            timeZone = TimeZone.getTimeZone("UTC")
-        }.parse(day)!!.time
+        }.show()
     }
 
     private fun openReceipt(f: LibraryFineAmountData) {

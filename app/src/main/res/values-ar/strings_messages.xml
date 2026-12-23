@@ -108,7 +108,6 @@
     <string name="sc_nb_active_period">فترة عرض الإشعار</string>
     <string name="sc_nb_add_attachment">إضافة مرفق</string>
     <string name="sc_nb_add">إضافة</string>
-    <string name="sc_nb_preview_caption">هكذا سيظهر على لوحة الإشعارات</string>
     <plurals name="sc_nb_days">
         <item quantity="zero">%d يوم</item>
         <item quantity="one">%d يوم</item>
@@ -119,11 +118,9 @@
     </plurals>
     <string name="sc_nb_active_for">نشط لمدة %1$s</string>
     <string name="sc_nb_till">حتى %1$s</string>
-    <string name="sc_nb_period_range">من %1$s إلى %2$s</string>
     <string name="sc_nb_next">التالي</string>
     <string name="sc_nb_school_selection">اختيار المدرسة</string>
     <string name="sc_nb_choose_school">اختر مدرستك</string>
-    <string name="sc_nb_edit_notice">تعديل الإشعار</string>
     <string name="sc_nb_select_target">اختر الفئة المستهدفة</string>
     <plurals name="sc_nb_n_schools">
         <item quantity="zero">%d مدرسة</item>
@@ -202,6 +199,14 @@
     <string name="sc_lw_add_file">إضافة ملف</string>
     <string name="sc_lw_choose_target">اختر الصف أو الشعبة</string>
     <string name="sc_lw_open_calendar">فتح التقويم</string>
+    <string name="sc_lw_student_note">ملاحظة الطالب</string>
+    <string name="sc_lw_score">الدرجة</string>
+    <string name="sc_lw_slide_to_score">اسحب لإعطاء درجة</string>
+    <string name="sc_lw_scored_value">الدرجة %s</string>
+    <string name="sc_lw_voice_answer">إجابة صوتية</string>
+    <string name="sc_lw_play_voice">تشغيل الإجابة الصوتية</string>
+    <string name="sc_lw_pause_voice">إيقاف الإجابة الصوتية مؤقتًا</string>
+    <string name="sc_lw_posted_date">نُشر %s</string>
     <string name="sc_pick_title">إضافة مرفق</string>
     <string name="sc_tp_choose_recipients">اختر المستلمين</string>
     <string name="sc_tp_attach_file">إرفاق ملف</string>
@@ -232,4 +237,75 @@
     <string name="sc_tp_due_on">الموعد %s</string>
     <string name="sc_tp_submitted_on">سُلّم %s</string>
     <string name="sc_tp_search_students">ابحث عن الطلاب</string>
+    <string name="sc_pt_tab_meetings">الاجتماعات</string>
+    <string name="sc_pt_tab_booked">المواعيد المحجوزة</string>
+    <string name="sc_pt_today_meetings">اجتماعات اليوم</string>
+    <string name="sc_pt_completed_meetings">الاجتماعات المكتملة</string>
+    <string name="sc_pt_mode">الطريقة</string>
+    <string name="sc_pt_no_slot_booked">لم يُحجز أي موعد بعد</string>
+    <plurals name="sc_pt_today_count">
+        <item quantity="zero">لديك %d اجتماعات اليوم</item>
+        <item quantity="one">لديك اجتماع واحد اليوم</item>
+        <item quantity="two">لديك اجتماعان اليوم</item>
+        <item quantity="few">لديك %d اجتماعات اليوم</item>
+        <item quantity="many">لديك %d اجتماعًا اليوم</item>
+        <item quantity="other">لديك %d اجتماع اليوم</item>
+    </plurals>
+    <plurals name="sc_pt_parents_booked">
+        <item quantity="zero">حجز %d من أولياء الأمور</item>
+        <item quantity="one">حجز ولي أمر واحد</item>
+        <item quantity="two">حجز وليا أمر</item>
+        <item quantity="few">حجز %d من أولياء الأمور</item>
+        <item quantity="many">حجز %d من أولياء الأمور</item>
+        <item quantity="other">حجز %d من أولياء الأمور</item>
+    </plurals>
+    <string name="sc_pt_booked_by">حجزه</string>
+    <string name="sc_pt_father">الأب</string>
+    <string name="sc_pt_mother">الأم</string>
+    <string name="sc_pt_parent_details">عرض تفاصيل ولي الأمر</string>
+    <string name="sc_pt_slot_options">خيارات الموعد</string>
+    <string name="sc_pt_slot_cancelled">تم إلغاء الموعد</string>
+    <string name="sc_pt_slot_expired">انتهت صلاحية الموعد</string>
+    <string name="sc_pt_filter_by_date">تصفية حسب التاريخ</string>
+    <string name="sc_pt_clear_date">مسح التاريخ</string>
+    <string name="sc_pt_previous_month">الشهر السابق</string>
+    <string name="sc_pt_next_month">الشهر التالي</string>
+    <string name="sc_pt_ok">موافق</string>
+    <string name="sc_nb_status_active">نشط الآن</string>
+    <string name="sc_nb_status_scheduled">لم يبدأ بعد</string>
+    <string name="sc_nb_status_ended">انتهى</string>
+    <string name="sc_nb_open_attachment">فتح المرفق %1$d</string>
+    <string name="sc_loading">جارٍ التحميل</string>
+    <string name="sc_pt_choose_year">اختر السنة الدراسية</string>
+    <string name="sc_pt_mins">%d دقيقة</string>
+    <string name="sc_pt_custom">مخصص</string>
+    <string name="sc_pt_select_duration">اختر مدة الموعد</string>
+    <string name="sc_pt_break_after">استراحة بعد</string>
+    <string name="sc_pt_fewer_slots">مواعيد أقل</string>
+    <string name="sc_pt_more_slots">مواعيد أكثر</string>
+    <string name="sc_pt_break_row">استراحة، %d دقيقة</string>
+    <string name="sc_pt_range">%1$s إلى %2$s، %3$d دقيقة</string>
+    <string name="sc_pt_open_slots">فتح المواعيد أعلاه</string>
+    <string name="sc_pt_delete_slot">حذف الموعد %1$s</string>
+    <string name="sc_pt_undo">تراجع</string>
+    <string name="sc_pt_available">متاح</string>
+    <string name="sc_pt_more_dates">+%d أخرى</string>
+    <string name="sc_pt_open">مفتوح</string>
+    <string name="sc_pt_waiting">في انتظار الحجز</string>
+    <string name="sc_pt_booked_of">تم حجز %1$d من %2$d</string>
+    <string name="sc_pt_reopen_slot">إعادة فتح الموعد</string>
+    <string name="sc_pt_remove_date">إزالة %1$s</string>
+    <plurals name="sc_pt_slot_count">
+        <item quantity="one">موعد واحد (%d)</item>
+        <item quantity="other">%d مواعيد</item>
+    </plurals>
+    <plurals name="sc_pt_dates_count">
+        <item quantity="one">تاريخ واحد (%d)</item>
+        <item quantity="other">%d تواريخ</item>
+    </plurals>
+    <!-- date and time pickers -->
+    <string name="sc_picker_hour">الساعة</string>
+    <string name="sc_picker_minute">الدقيقة</string>
+    <string name="sc_picker_am">AM</string>
+    <string name="sc_picker_pm">PM</string>
 </resources>

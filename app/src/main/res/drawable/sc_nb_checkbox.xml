@@ -14,7 +14,7 @@
         <layer-list>
             <item android:width="@dimen/twenty_four" android:height="@dimen/twenty_four">
                 <shape><corners android:radius="@dimen/seven" /><solid android:color="@color/white" />
-                    <stroke android:width="@dimen/two" android:color="@color/sc_radio_ring" /></shape>
+                    <stroke android:width="@dimen/two" android:color="@color/sc_ink_disabled" /></shape>
             </item>
         </layer-list>
     </item>

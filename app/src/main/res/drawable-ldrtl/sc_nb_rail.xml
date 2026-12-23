@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notice period rail: brand at From, lighter towards To (right to left) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/two" />
+    <gradient android:angle="180" android:endColor="@color/sc_nb_rail_end" android:startColor="@color/sc_primary_strong" />
+</shape>

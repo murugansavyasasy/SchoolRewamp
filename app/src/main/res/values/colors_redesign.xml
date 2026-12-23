@@ -72,8 +72,9 @@
     <color name="sc_nb_card_edge">#BFD4F7</color>
     <color name="sc_nb_track">#C9D8EF</color>
     <color name="sc_nb_ring">#D3DFF1</color>
+    <color name="sc_nb_rail_end">#A9C5F2</color>
+    <color name="sc_nb_pill_stroke">#CFDCF1</color>
     <color name="sc_nb_skel">#E3EAF4</color>
-    <color name="sc_nb_skel_light">#EAF0F7</color>
     <color name="sc_nb_skel_back">#EEF2F7</color>
     <color name="sc_nb_skel_tile">#F1F5FB</color>
     <color name="sc_nb_pin_edge">#E2A300</color>
@@ -84,4 +85,6 @@
     <color name="sc_am_avatar_ring">#D9E5F8</color>
     <color name="sc_am_wave">#C3D5F2</color>
     <color name="sc_am_handle">#C9D3E2</color>
+    <!-- loader: page fades back behind it -->
+    <color name="sc_loader_veil">#B8FFFFFF</color>
 </resources>

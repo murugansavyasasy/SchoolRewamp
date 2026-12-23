@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- round ghost button -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/sc_pt_soft"
+    android:radius="22dp" />

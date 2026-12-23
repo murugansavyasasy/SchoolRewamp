@@ -3,7 +3,7 @@
 <ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
     <item>
         <shape android:shape="rectangle">
-            <corners android:radius="@dimen/sixteen" />
+            <corners android:radius="@dimen/sc_btn_radius" />
             <solid android:color="@color/white" />
             <stroke android:width="@dimen/one_point_five" android:color="@color/sc_msg_button_stroke" />
         </shape>

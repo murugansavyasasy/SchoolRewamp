@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="ec6a63c4-8173-4834-bd2d-7c8ecca4658d" />
+    <option name="activeSessionId" value="f43c7d7b-069e-4b41-a83a-8b602ff1eefe" />
     <option name="openSessionIds">
       <list>
         <option value="77d6eeb1-d91e-4b63-96f1-a6893f5d5ff9" />
@@ -11,7 +11,7 @@
         <option value="1b49609f-b648-40c1-9131-d703f286916c" />
         <option value="154b3f33-c5e8-4c1b-81db-f374e74de0db" />
         <option value="8e24a424-054f-41ee-b859-cf803342d3fb" />
-        <option value="ec6a63c4-8173-4834-bd2d-7c8ecca4658d" />
+        <option value="f43c7d7b-069e-4b41-a83a-8b602ff1eefe" />
       </list>
     </option>
     <option name="sessionPaths">
@@ -23,7 +23,7 @@
         <entry key="8e24a424-054f-41ee-b859-cf803342d3fb" value="/sessions/d5bad59c-ba34-4ff9-9646-bed7a76a9891" />
         <entry key="9c6a3e57-08ff-4db4-825c-cce7680b31f7" value="/sessions/dd2f2d8f-da49-4994-b35a-c398aa092c93" />
         <entry key="d4d6c3f0-4eaa-4542-b045-5a655a94485c" value="/sessions/dd2f2d8f-da49-4994-b35a-c398aa092c93" />
-        <entry key="ec6a63c4-8173-4834-bd2d-7c8ecca4658d" value="/sessions/d5bad59c-ba34-4ff9-9646-bed7a76a9891" />
+        <entry key="f43c7d7b-069e-4b41-a83a-8b602ff1eefe" value="/sessions/b634a496-107e-455e-adbf-ae5a4b53ee49" />
       </map>
     </option>
     <option name="sessionTitles">
@@ -35,7 +35,7 @@
         <entry key="8e24a424-054f-41ee-b859-cf803342d3fb" value="SchoolChimes Android re-verification and UI modern" />
         <entry key="9c6a3e57-08ff-4db4-825c-cce7680b31f7" value="MarkYourAttendance.kt punch-in time backend" />
         <entry key="d4d6c3f0-4eaa-4542-b045-5a655a94485c" value="MarkYourAttendance.kt punch-in time backend" />
-        <entry key="ec6a63c4-8173-4834-bd2d-7c8ecca4658d" value="SchoolChimes Android re-verification and UI modern" />
+        <entry key="f43c7d7b-069e-4b41-a83a-8b602ff1eefe" value="SchoolChimes Android re-verification and UI modern" />
       </map>
     </option>
   </component>

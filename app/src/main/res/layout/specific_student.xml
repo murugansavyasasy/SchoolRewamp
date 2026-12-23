@@ -100,7 +100,7 @@
             <RelativeLayout
                 android:id="@+id/rytSend"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="@dimen/sc_btn_h"
                 android:background="@drawable/sc_msg_cta"
                 android:visibility="visible">
 
@@ -118,11 +118,11 @@
                         android:layout_height="wrap_content"
                         android:text="@string/Send"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/eighteen_sp" />
+                        android:textSize="@dimen/sc_btn_sp" />
 
                     <ImageView
-                        android:layout_width="@dimen/twenty"
-                        android:layout_height="@dimen/twenty"
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
                         android:layout_marginStart="@dimen/eight"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_sc_paper_plane_tilt_bold" />

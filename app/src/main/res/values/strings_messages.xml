@@ -92,18 +92,15 @@
     <string name="sc_nb_active_period">Notice active period</string>
     <string name="sc_nb_add_attachment">Add attachment</string>
     <string name="sc_nb_add">Add</string>
-    <string name="sc_nb_preview_caption">How it will look on the notice board</string>
     <plurals name="sc_nb_days">
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
     <string name="sc_nb_active_for">Active for %1$s</string>
     <string name="sc_nb_till">Till %1$s</string>
-    <string name="sc_nb_period_range">%1$s to %2$s</string>
     <string name="sc_nb_next">Next</string>
     <string name="sc_nb_school_selection">School selection</string>
     <string name="sc_nb_choose_school">Choose your school</string>
-    <string name="sc_nb_edit_notice">Edit notice</string>
     <string name="sc_nb_select_target">Select target</string>
     <plurals name="sc_nb_n_schools">
         <item quantity="one">%d school</item>
@@ -178,6 +175,14 @@
     <string name="sc_lw_add_file">Add a file</string>
     <string name="sc_lw_choose_target">Choose standard or section</string>
     <string name="sc_lw_open_calendar">Open calendar</string>
+    <string name="sc_lw_student_note">Student’s note</string>
+    <string name="sc_lw_score">Score</string>
+    <string name="sc_lw_slide_to_score">Slide to give a score</string>
+    <string name="sc_lw_scored_value">Scored %s</string>
+    <string name="sc_lw_voice_answer">Voice answer</string>
+    <string name="sc_lw_play_voice">Play voice answer</string>
+    <string name="sc_lw_pause_voice">Pause voice answer</string>
+    <string name="sc_lw_posted_date">Posted %s</string>
     <string name="sc_pick_title">Add attachment</string>
     <string name="sc_tp_choose_recipients">Choose recipients</string>
     <string name="sc_tp_attach_file">Attach a file</string>
@@ -208,4 +213,67 @@
     <string name="sc_tp_due_on">Due %s</string>
     <string name="sc_tp_submitted_on">Submitted %s</string>
     <string name="sc_tp_search_students">Search students</string>
+    <string name="sc_pt_tab_meetings">Meetings</string>
+    <string name="sc_pt_tab_booked">Booked Slots</string>
+    <string name="sc_pt_today_meetings">Today’s Meetings</string>
+    <string name="sc_pt_completed_meetings">Completed Meetings</string>
+    <string name="sc_pt_mode">Mode</string>
+    <string name="sc_pt_no_slot_booked">No slot booked yet</string>
+    <plurals name="sc_pt_today_count">
+        <item quantity="one">You have %d meeting today</item>
+        <item quantity="other">You have %d meetings today</item>
+    </plurals>
+    <plurals name="sc_pt_parents_booked">
+        <item quantity="one">%d parent booked</item>
+        <item quantity="other">%d parents booked</item>
+    </plurals>
+    <string name="sc_pt_booked_by">Booked by</string>
+    <string name="sc_pt_father">Father</string>
+    <string name="sc_pt_mother">Mother</string>
+    <string name="sc_pt_parent_details">Show parent details</string>
+    <string name="sc_pt_slot_options">Slot options</string>
+    <string name="sc_pt_slot_cancelled">Slot cancelled</string>
+    <string name="sc_pt_slot_expired">Slot expired</string>
+    <string name="sc_pt_filter_by_date">Filter by date</string>
+    <string name="sc_pt_clear_date">Clear date</string>
+    <string name="sc_pt_previous_month">Previous month</string>
+    <string name="sc_pt_next_month">Next month</string>
+    <string name="sc_pt_ok">OK</string>
+    <string name="sc_nb_status_active">Active now</string>
+    <string name="sc_nb_status_scheduled">Not started yet</string>
+    <string name="sc_nb_status_ended">Ended</string>
+    <string name="sc_nb_open_attachment">Open attachment %1$d</string>
+    <string name="sc_loading">Loading</string>
+    <string name="sc_pt_choose_year">Choose Academic Year</string>
+    <string name="sc_pt_mins">%d mins</string>
+    <string name="sc_pt_custom">Custom</string>
+    <string name="sc_pt_select_duration">Select Slot Duration</string>
+    <string name="sc_pt_break_after">Break after</string>
+    <string name="sc_pt_fewer_slots">Fewer slots</string>
+    <string name="sc_pt_more_slots">More slots</string>
+    <string name="sc_pt_break_row">Break, %d mins</string>
+    <string name="sc_pt_range">%1$s to %2$s, %3$d mins</string>
+    <string name="sc_pt_open_slots">Open above slots</string>
+    <string name="sc_pt_delete_slot">Delete slot %1$s</string>
+    <string name="sc_pt_undo">Undo</string>
+    <string name="sc_pt_available">Available</string>
+    <string name="sc_pt_more_dates">+%d more</string>
+    <string name="sc_pt_open">Open</string>
+    <string name="sc_pt_waiting">Waiting for booking</string>
+    <string name="sc_pt_booked_of">%1$d of %2$d booked</string>
+    <string name="sc_pt_reopen_slot">Reopen Slot</string>
+    <string name="sc_pt_remove_date">Remove %1$s</string>
+    <plurals name="sc_pt_slot_count">
+        <item quantity="one">%d slot</item>
+        <item quantity="other">%d slots</item>
+    </plurals>
+    <plurals name="sc_pt_dates_count">
+        <item quantity="one">%d date</item>
+        <item quantity="other">%d dates</item>
+    </plurals>
+    <!-- date and time pickers -->
+    <string name="sc_picker_hour">Hour</string>
+    <string name="sc_picker_minute">Minute</string>
+    <string name="sc_picker_am">AM</string>
+    <string name="sc_picker_pm">PM</string>
 </resources>

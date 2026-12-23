@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.School.AttendanceReportFromStaff
 
-import android.app.DatePickerDialog
 import android.app.Dialog
 import android.content.Intent
 import android.content.res.Configuration
@@ -33,6 +32,7 @@ import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.MarkYourAttendance.Adapter.PunchHistoryAdapter
 import com.vs.schoolmessenger.School.MarkYourAttendance.DataClass.PunchTimingsData
 import com.vs.schoolmessenger.School.MarkYourAttendance.DataClass.StaffAttendanceReportData
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.AttendancereportFromStaffBinding
@@ -330,7 +330,7 @@ class AttendanceReportFromStaff : BaseActivity<AttendancereportFromStaffBinding>
 
         val calendar = Calendar.getInstance()
 
-        val datePicker = DatePickerDialog(
+        val datePicker = ScDatePickerDialog(
             this,
             { _, year, month, dayOfMonth ->
 
@@ -379,7 +379,7 @@ class AttendanceReportFromStaff : BaseActivity<AttendancereportFromStaffBinding>
         this.resources.updateConfiguration(config, this.resources.displayMetrics)
         val calendar = Calendar.getInstance()
 
-        val datePicker = DatePickerDialog(
+        val datePicker = ScDatePickerDialog(
             this,
             { _, year, month, dayOfMonth ->
 

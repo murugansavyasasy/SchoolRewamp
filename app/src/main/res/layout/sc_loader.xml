@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App-wide loader (Constant.showLoading...): only a spinner. The white veil keeps the page and the system bars
+     the same colour. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/loader_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sc_loader_veil"
+    android:elevation="@dimen/ten"
+    android:outlineProvider="none">
+
+    <ProgressBar
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="center"
+        android:contentDescription="@string/sc_loading"
+        android:indeterminateDrawable="@drawable/sc_spinner"
+        android:indeterminateDuration="900"
+        android:indeterminateOnly="true" />
+</FrameLayout>

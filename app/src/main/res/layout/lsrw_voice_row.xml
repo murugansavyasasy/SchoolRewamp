@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One voice answer on the LSRW submission page. Filled by School/LSRW/Utils/LsrwVoicePlayer. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ten"
+    android:background="@drawable/sc_lw_r15"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/twele"
+    tools:backgroundTint="@color/sc_lw_speaking_bg">
+
+    <FrameLayout
+        android:id="@+id/frmVoicePlay"
+        android:layout_width="@dimen/fourty_eight"
+        android:layout_height="@dimen/fourty_eight"
+        android:background="@drawable/sc_lw_round"
+        android:clickable="true"
+        android:contentDescription="@string/sc_lw_play_voice"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/imgVoicePlay"
+            android:layout_width="@dimen/twenty_two"
+            android:layout_height="@dimen/twenty_two"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_lw_play"
+            app:tint="@color/white" />
+
+        <ProgressBar
+            android:id="@+id/pbVoice"
+            android:layout_width="@dimen/twenty_four"
+            android:layout_height="@dimen/twenty_four"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/white"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/four"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/eight"
+            android:layout_marginEnd="@dimen/four"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="@dimen/zero"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/sc_lw_voice_answer"
+                android:textColor="@color/sc_ink"
+                android:textSize="@dimen/fifteen_sp" />
+
+            <TextView
+                android:id="@+id/lblVoiceTime"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textColor="@color/sc_ink_secondary"
+                android:textDirection="ltr"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="00:12 / 00:45" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/skVoice"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/thirty_two"
+            android:contentDescription="@string/sc_lw_voice_answer"
+            android:paddingStart="@dimen/eight"
+            android:paddingEnd="@dimen/eight" />
+    </LinearLayout>
+</LinearLayout>

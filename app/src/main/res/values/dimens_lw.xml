@@ -19,4 +19,6 @@
     <dimen name="sc_lw_tile_lift">-3dp</dimen>
     <dimen name="sc_lw_letter_sp">46sp</dimen>
     <dimen name="sc_lw_letter_line">50sp</dimen>
+    <!-- Task detail: letter on the raised skill key -->
+    <dimen name="sc_lw_key_sp">32sp</dimen>
 </resources>

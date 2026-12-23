@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One date in the confirm summary: date, slot length, a block per slot, first and last time. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:gravity="center_vertical"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:layout_width="@dimen/eighteen"
+            android:layout_height="@dimen/eighteen"
+            android:src="@drawable/ic_sc_pt_cal_check_bold"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/lblDayDate"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/zero"
+            android:layout_weight="1"
+            android:textSize="@dimen/fifteen_sp"
+            android:layout_marginStart="@dimen/seven"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="@color/sc_ink"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/lblDayMins"
+            style="@style/SC.Text.Bold"
+            android:layout_height="@dimen/twenty_six"
+            android:background="@drawable/sc_pt_mins_pill"
+            android:gravity="center"
+            android:paddingStart="@dimen/ten"
+            android:paddingEnd="@dimen/ten"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/thirteen_sp"
+            android:maxLines="1"
+            android:layout_width="wrap_content" />
+    </LinearLayout>
+
+    <com.vs.schoolmessenger.School.PTM.Utils.PtmSlotBar
+        android:id="@+id/vwDaySlots"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/twenty_six"
+        android:layout_marginTop="@dimen/twele"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:gravity="center_vertical"
+        android:layout_marginTop="@dimen/seven"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/lblDayFrom"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/zero"
+            android:layout_weight="1"
+            android:textSize="@dimen/thirteen_sp"
+            android:textColor="@color/sc_ink_secondary"
+            android:fontFeatureSettings="tnum"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/lblDayTo"
+            style="@style/SC.Text.Bold"
+            android:textSize="@dimen/thirteen_sp"
+            android:textColor="@color/sc_ink_secondary"
+            android:fontFeatureSettings="tnum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

@@ -2,14 +2,19 @@ package com.vs.schoolmessenger.School.NoticeBoard
 
 import android.content.Context
 import android.net.Uri
+import android.view.View
+import android.text.SpannableString
 import android.text.format.DateFormat
+import android.text.style.ForegroundColorSpan
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.view.doOnLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.bumptech.glide.Glide
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.FileType
+import com.vs.schoolmessenger.databinding.LayoutNoticePeriodBinding
 import com.vs.schoolmessenger.databinding.LayoutNoticeStepsBinding
 import java.io.File
 import java.text.SimpleDateFormat
@@ -19,8 +24,8 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
- * Module 5 (Notice board) redesign helpers shared by CreateNoticeBoard, SchoolList (notice path) and
- * NoticeBoardReport. Nothing here invents data: dates come from the dates the user picked (or the notice's
+ * Module 5 (Notice board) redesign helpers shared by CreateNoticeBoard, NoticeBoardReport and NoticeDetail.
+ * Nothing here invents data: dates come from the dates the user picked (or the notice's
  * visible_from / visible_to / created_on from the API), files from the picked files or the API file_path.
  */
 object NoticeBoardUi {
@@ -73,9 +78,36 @@ object NoticeBoardUi {
     /** "Tuesday" in the device language. */
     fun dayName(date: Date): String = SimpleDateFormat("EEEE", Locale.getDefault()).format(date)
 
-    /** "Dec 15" in the device language (preview card and history day headings). */
+    /** "15" in the device language's digits (date column). */
+    fun dayNumber(date: Date): String = SimpleDateFormat("d", Locale.getDefault()).format(date)
+
+    /** "Dec" in the device language (date column). */
+    fun monthName(date: Date): String = SimpleDateFormat("MMM", Locale.getDefault()).format(date)
+
+    /** From / To dates and the days between them; the rail draws itself from From to To. */
+    fun bindPeriod(period: LayoutNoticePeriodBinding, start: Date, end: Date) {
+        period.lblStartDay.text = dayName(start)
+        period.lblStartDate.text = displayDate(start)
+        period.lblEndDay.text = dayName(end)
+        period.lblEndDate.text = displayDate(end)
+        period.lblPeriodDays.text = daysText(period.root.context, daysBetween(start, end))
+        period.vwRail.doOnLayout {
+            it.pivotX = if (it.layoutDirection == View.LAYOUT_DIRECTION_RTL) it.width.toFloat() else 0f
+            it.scaleX = 0f
+            it.animate().scaleX(1f).setDuration(520).start()
+        }
+    }
+
+    /** "Dec 15" in the device language (read out for the history date column). */
     fun monthDay(date: Date): String =
         DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMd"), date).toString()
+
+    /** Adds the red " *" of a required field to its label. */
+    fun markRequired(label: TextView) {
+        val star = SpannableString(" *")
+        star.setSpan(ForegroundColorSpan(ContextCompat.getColor(label.context, R.color.sc_danger)), 0, star.length, 0)
+        label.append(star)
+    }
 
     /** Step 1 (Notice) or 2 (Schools): done = PrimaryColor, current = brand bold, next = grey. */
     fun showStep(steps: LayoutNoticeStepsBinding, current: Int) {
@@ -125,8 +157,8 @@ object NoticeBoardUi {
      */
     fun bindFileTile(thumb: ImageView, icon: ImageView, type: FileType, path: String) {
         val media = type == FileType.IMAGE || type == FileType.VIDEO
-        thumb.visibility = if (media) android.view.View.VISIBLE else android.view.View.GONE
-        icon.visibility = if (media) android.view.View.GONE else android.view.View.VISIBLE
+        thumb.visibility = if (media) View.VISIBLE else View.GONE
+        icon.visibility = if (media) View.GONE else View.VISIBLE
         if (media) {
             Glide.with(thumb).load(glideModel(path)).centerCrop()
                 .placeholder(R.drawable.sc_nb_soft_r12).error(R.drawable.sc_nb_soft_r12).into(thumb)

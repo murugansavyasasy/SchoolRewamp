@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A picked date, with remove on the form. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:gravity="center_vertical"
+    android:layout_height="@dimen/thirty_eight"
+    android:layout_marginTop="@dimen/eight"
+    android:layout_marginEnd="@dimen/eight"
+    android:background="@drawable/sc_pt_date_chip"
+    android:paddingStart="@dimen/twele"
+    android:paddingEnd="@dimen/four">
+
+    <ImageView
+        android:layout_width="@dimen/sixteen"
+        android:layout_height="@dimen/sixteen"
+        android:src="@drawable/ic_sc_pt_cal_check_bold"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/lblChipDate"
+        style="@style/SC.Text.Bold"
+        android:textSize="@dimen/sc_pt_pill_sp"
+        android:textColor="@color/sc_primary_strong"
+        android:layout_marginStart="@dimen/six"
+        android:maxLines="1"
+        tools:text="23 Dec 2026"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <ImageView
+        android:id="@+id/imgChipRemove"
+        android:layout_width="@dimen/thirty_two"
+        android:layout_height="@dimen/thirty_two"
+        android:src="@drawable/ic_sc_pt_x_fill"
+        android:background="@drawable/sc_pt_ghost"
+        android:padding="@dimen/six"
+        android:layout_marginStart="@dimen/four"
+        android:contentDescription="@string/sc_pt_clear_date" />
+</LinearLayout>

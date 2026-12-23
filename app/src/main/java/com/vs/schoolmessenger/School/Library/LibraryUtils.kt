@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import com.vs.schoolmessenger.Utils.matchNavBarToStatusBar
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Library.BookStudentsModel.StudentBookDetail
 import com.vs.schoolmessenger.School.Library.BookStudentsModel.StudentIssuedBookData
@@ -357,6 +358,7 @@ object LibUtils {
      */
     fun applyInsets(activity: AppCompatActivity, root: View, header: View) {
         activity.enableEdgeToEdge()
+        activity.matchNavBarToStatusBar(root, header) // bottom system bar = header colour
         WindowCompat.getInsetsController(activity.window, activity.window.decorView)
             .isAppearanceLightStatusBars = false
         val headerTop = header.paddingTop

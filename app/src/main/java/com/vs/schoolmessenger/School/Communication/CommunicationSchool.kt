@@ -2,6 +2,7 @@ package com.vs.schoolmessenger.School.Communication
 
 import android.widget.LinearLayout
 
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 
 import androidx.core.widget.doAfterTextChanged
@@ -11,7 +12,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.KeyguardManager
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -61,7 +61,7 @@ import com.vs.schoolmessenger.School.Communication.DataClass.VoiceSendingData
 import com.vs.schoolmessenger.School.Communication.Interface.TextHistoryClickListener
 import com.vs.schoolmessenger.School.Communication.Interface.VoiceHistoryClickListener
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.CustomDatePicker
+import com.vs.schoolmessenger.School.PTM.Utils.PtmDatesDialog
 import com.vs.schoolmessenger.Utils.CustomSwitch
 import com.vs.schoolmessenger.Utils.FileExtensionFromContentUri
 import com.vs.schoolmessenger.Utils.FileItem
@@ -390,7 +390,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
         var isTimeSelected = false
 
-        val timePicker = TimePickerDialog(
+        val timePicker = ScTimePickerDialog(
             context, { _, selectedHour, selectedMinute ->
 
 
@@ -422,7 +422,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                                 getString(R.string.sc_msg_from_time_min_gap),
                                 Toast.LENGTH_LONG
                             ).show()
-                            return@TimePickerDialog
+                            return@ScTimePickerDialog
                         }
                     }
 
@@ -463,7 +463,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                                 getString(R.string.sc_msg_end_time_min_gap),
                                 Toast.LENGTH_LONG
                             ).show()
-                            return@TimePickerDialog
+                            return@ScTimePickerDialog
                         }
                     }
 
@@ -474,7 +474,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                         formatTime12h(toHour24!!, toMinute!!)
                 }
 
-            }, hour, minute, false
+            }, hour, minute
         )
 
         // 🔒 Handle close without selection
@@ -1147,11 +1147,9 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     refreshDateStrip()
                 }
                 binding.gridViewScheduleCall.adapter = selectedDatesAdapter
-                val datePickerPopup = CustomDatePicker(
-                    context = this,
-                    preSelectedDates = selectedDates.toList(),
-                    dateAdapter = dateAdapter
-                ) { newSelectedDates ->
+                // calls can be scheduled for today and the next 6 days
+                val lastDay = Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, 6) }
+                PtmDatesDialog(this, selectedDates.toList(), lastDay) { newSelectedDates ->
                     val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
                     val tf = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
                     val pickedTimeText = binding.lblStartTime.text.toString()
@@ -1189,9 +1187,7 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
                     selectedDates.addAll(validDates)
                     selectedDatesAdapter?.submitSelectedDates(validDates)
                     refreshDateStrip()
-                }
-
-                datePickerPopup.show(window.decorView.rootView)
+                }.show()
             }
 
 

@@ -1,18 +1,41 @@
-<!-- res/layout/class_load_item.xml -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Class chip on the create-slots form (standard - section from the API). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="@dimen/five"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_margin="@dimen/four"
-    android:orientation="horizontal">
+    android:layout_height="wrap_content">
 
-    <TextView
-        android:id="@+id/lblClasses"
+    <LinearLayout
+        android:id="@+id/lnrClass"
+        android:orientation="horizontal"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/gray_bg_radius"
-        android:paddingHorizontal="@dimen/ten"
-        android:paddingVertical="@dimen/seven"
-        android:text="X - B"
-        android:textColor="@color/black"
-        android:textSize="@dimen/fourteen" />
-</LinearLayout>
+        android:gravity="center_vertical"
+        android:layout_height="@dimen/fourty_four"
+        android:background="@drawable/sc_pt_chip"
+        android:paddingStart="@dimen/seven"
+        android:paddingEnd="@dimen/sixteen">
+
+        <ImageView
+            android:id="@+id/imgTick"
+            android:layout_width="@dimen/twenty_eight"
+            android:layout_height="@dimen/twenty_eight"
+            android:src="@drawable/ic_sc_check_bold_brand"
+            android:importantForAccessibility="no"
+            android:background="@drawable/sc_pt_chip_tick"
+            android:padding="@dimen/seven" />
+
+        <TextView
+            android:id="@+id/lblClasses"
+            style="@style/SC.Text.Bold"
+            android:textSize="@dimen/fifteen_sp"
+            android:textColor="@color/sc_pt_chip_text"
+            android:layout_marginStart="@dimen/nine"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="III - A"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</FrameLayout>

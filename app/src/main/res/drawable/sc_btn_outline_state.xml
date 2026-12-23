@@ -2,11 +2,11 @@
 <!-- Secondary button (e.g. Specific student): brand outline when enabled, grey when disabled -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false">
-        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/sc_disabled_bg" /></shape>
+        <shape><corners android:radius="@dimen/sc_btn_radius" /><solid android:color="@color/sc_disabled_bg" /></shape>
     </item>
     <item>
         <ripple android:color="@color/sc_pressed_overlay">
-            <item><shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/white" />
+            <item><shape><corners android:radius="@dimen/sc_btn_radius" /><solid android:color="@color/white" />
                 <stroke android:width="@dimen/one_point_five" android:color="@color/sc_primary_strong" /></shape></item>
         </ripple>
     </item>

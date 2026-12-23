@@ -395,9 +395,13 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
     }
 
+    // The data is loaded in onResume, so the loader is shown there too: behind the see-through school sheet
+    // the dashboard is started but not resumed, and a loader shown in onStart would never be hidden.
+    private var isLoaderDue = false
+
     override fun onStart() {
         super.onStart()
-        Constant.showLoadingDisableScreen(requireActivity())
+        isLoaderDue = true
     }
 
     private fun isGetAcademicYear() {
@@ -783,6 +787,10 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
     override fun onResume() {
         super.onResume()
+        if (isLoaderDue) {
+            isLoaderDue = false
+            Constant.showLoadingDisableScreen(requireActivity())
+        }
         isDashBoardData()
         setupRecyclerView()
         // Design (dashboard): "nothing moves on its own" -> the dashboard ad banner is swipe-only,

@@ -7,6 +7,6 @@
             <stroke android:width="@dimen/three" android:color="@color/white" />
         </shape>
     </item>
-    <item android:width="@dimen/twenty" android:height="@dimen/twenty" android:gravity="center"
+    <item android:width="@dimen/sixteen" android:height="@dimen/sixteen" android:gravity="center"
         android:drawable="@drawable/ic_sc_check_bold_white" />
 </layer-list>

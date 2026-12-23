@@ -33,6 +33,7 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.matchNavBarToStatusBar
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.FileViewerAdapter
 import com.vs.schoolmessenger.Utils.SharedPreference
@@ -125,6 +126,7 @@ class FilesViewActivity : BaseActivity<HomeworkViewImageDocumentBinding>(),
         }
 
         val mainView = binding.main
+        matchNavBarToStatusBar(mainView, binding.statusBarBackground)
         val toolbarLayout = findViewById<View>(R.id.ImageLayout)
         findViewById<View>(R.id.rytHeader)
 

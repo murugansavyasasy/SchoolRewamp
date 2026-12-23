@@ -5,7 +5,6 @@ import com.vs.schoolmessenger.Utils.AppColors
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.DatePickerDialog
 import android.app.Dialog
 import android.app.NotificationManager
 import android.content.Context
@@ -57,7 +56,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
-import com.airbnb.lottie.LottieAnimationView
 import com.bumptech.glide.Glide
 import com.github.chrisbanes.photoview.PhotoView
 import com.google.gson.JsonObject
@@ -1459,7 +1457,7 @@ object Constant {
         config.setLocale(Locale.ENGLISH)
         context.resources.updateConfiguration(config, context.resources.displayMetrics)
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             context,
             { _, selectedYear, selectedMonth, selectedDay ->
 
@@ -1534,7 +1532,7 @@ object Constant {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             context,
             { _, selectedYear, selectedMonth, selectedDay ->
                 val selectedCalendar = Calendar.getInstance().apply {
@@ -2602,15 +2600,9 @@ object Constant {
             if (it.findViewById<View>(R.id.loader_root) != null) return
 
             val loaderView = LayoutInflater.from(it.context)
-                .inflate(R.layout.lottie_loader, it, false)
+                .inflate(R.layout.sc_loader, it, false)
 
             it.addView(loaderView)
-
-            val lottie = loaderView.findViewById<LottieAnimationView>(R.id.loaderAnimation)
-
-            lottie.post {
-                lottie.playAnimation()
-            }
         }
     }
 
@@ -2620,15 +2612,9 @@ object Constant {
         if (rootView.findViewById<View>(R.id.loader_root) != null) return
 
         val loaderView =
-            LayoutInflater.from(context).inflate(R.layout.lottie_loader, rootView, false)
+            LayoutInflater.from(context).inflate(R.layout.sc_loader, rootView, false)
 
         rootView.addView(loaderView)
-
-        val lottie = loaderView.findViewById<LottieAnimationView>(R.id.loaderAnimation)
-
-        lottie.post {
-            lottie.playAnimation()
-        }
     }
 
     fun showLoadingDisableScreen(context: Activity) {
@@ -2637,7 +2623,7 @@ object Constant {
         if (rootView.findViewWithTag<View>(LOADER_TAG) != null) return
 
         val loaderView = LayoutInflater.from(context)
-            .inflate(R.layout.lottie_loader, rootView, false)
+            .inflate(R.layout.sc_loader, rootView, false)
 
         loaderView.tag = LOADER_TAG
         rootView.addView(loaderView)
@@ -3006,7 +2992,7 @@ object Constant {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val datePicker = DatePickerDialog(
+        val datePicker = ScDatePickerDialog(
             context,
             { _, selectedYear, selectedMonth, selectedDay ->
 

@@ -1,54 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Options of one slot: reopen a cancelled slot, or cancel it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:background="@drawable/rect_btn_grey"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
-    android:padding="@dimen/five">
+    android:layout_width="wrap_content"
+    android:background="@drawable/sc_pt_menu"
+    android:paddingTop="@dimen/four"
+    android:paddingBottom="@dimen/four"
+    android:layout_height="wrap_content">
 
     <LinearLayout
         android:id="@+id/layout_reopen"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/ten">
+        android:layout_width="match_parent"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fourty_six"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingEnd="@dimen/twenty"
+        android:background="?attr/selectableItemBackground"
+        android:layout_height="wrap_content">
 
         <ImageView
             android:layout_width="@dimen/twenty"
             android:layout_height="@dimen/twenty"
-            android:src="@drawable/arrow_trianglehead" />
+            android:src="@drawable/ic_sc_pt_lock_open"
+            android:importantForAccessibility="no"
+            app:tint="@color/sc_pt_green" />
 
         <TextView
-            style="@style/CustomTextStylePoppinsBold1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/SC.Text.Bold"
+            android:text="@string/sc_pt_reopen_slot"
+            android:textSize="@dimen/sc_pt_label_sp"
             android:layout_marginStart="@dimen/ten"
-            android:text="@string/ReOpen"
-            android:textColor="@color/black"
-            android:textSize="@dimen/sixteen_sp" />
+            android:textColor="@color/sc_ink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/layout_cancel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/ten">
+        android:layout_width="match_parent"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fourty_six"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingEnd="@dimen/twenty"
+        android:background="?attr/selectableItemBackground"
+        android:layout_height="wrap_content">
 
         <ImageView
-            android:layout_width="@dimen/twenty_five"
-            android:layout_height="@dimen/twenty_five"
-            android:src="@drawable/close_red_color" />
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:src="@drawable/ic_sc_x_circle"
+            android:importantForAccessibility="no"
+            app:tint="@color/sc_pt_red" />
 
         <TextView
-            style="@style/CustomTextStylePoppinsBold1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/SC.Text.Bold"
+            android:text="@string/cancel_slot"
+            android:textSize="@dimen/sc_pt_label_sp"
             android:layout_marginStart="@dimen/ten"
-            android:text="@string/Cancel"
-            android:textColor="@color/black"
-            android:textSize="@dimen/sixteen_sp" />
+            android:textColor="@color/sc_ink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 </LinearLayout>

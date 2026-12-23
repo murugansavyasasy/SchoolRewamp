@@ -84,7 +84,7 @@
                 <TextView
                     android:id="@+id/btnEnableLocation"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fifty"
+                    android:layout_height="@dimen/sc_btn_h"
                     android:layout_alignParentBottom="true"
                     android:layout_marginBottom="@dimen/twenty"
                     android:background="@drawable/bg_rect_location"

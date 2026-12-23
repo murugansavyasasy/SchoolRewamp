@@ -2,8 +2,6 @@ package com.vs.schoolmessenger.Parent.Noticeboard.Adapter
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
-import android.app.DatePickerDialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -30,6 +28,8 @@ import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetFilePathDeta
 import com.vs.schoolmessenger.Parent.Noticeboard.Notice
 import com.vs.schoolmessenger.Parent.Noticeboard.NoticeBoardClickListener
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.ShimmerUtil
 import me.relex.circleindicator.CircleIndicator2
@@ -247,14 +247,14 @@ class NoticeBoardAdapter(
 
         private fun showReminderPicker(context: Context) {
             val calendar = Calendar.getInstance()
-            DatePickerDialog(
+            ScDatePickerDialog(
                 context,
                 { _, year, month, day ->
                     calendar.set(Calendar.YEAR, year)
                     calendar.set(Calendar.MONTH, month)
                     calendar.set(Calendar.DAY_OF_MONTH, day)
 
-                    TimePickerDialog(
+                    ScTimePickerDialog(
                         context,
                         { _, hour, minute ->
                             calendar.set(Calendar.HOUR_OF_DAY, hour)
@@ -263,8 +263,7 @@ class NoticeBoardAdapter(
                             scheduleNotification(context, calendar.timeInMillis)
                         },
                         calendar.get(Calendar.HOUR_OF_DAY),
-                        calendar.get(Calendar.MINUTE),
-                        false
+                        calendar.get(Calendar.MINUTE)
                     ).show()
                 },
                 calendar.get(Calendar.YEAR),

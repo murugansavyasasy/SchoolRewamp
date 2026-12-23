@@ -108,18 +108,18 @@
             android:id="@+id/btnNoticeCancel"
             style="@style/SC.Text.Bold"
             android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fifty_six"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_weight="1"
             android:background="@drawable/sc_btn_secondary"
             android:gravity="center"
             android:text="@string/Cancel"
             android:textAlignment="center"
-            android:textSize="@dimen/seventeen_sp" />
+            android:textSize="@dimen/sc_btn_sp" />
 
         <LinearLayout
             android:id="@+id/lnrNoticeYesSend"
             android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fifty_six"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_marginStart="@dimen/twele"
             android:layout_weight="1"
             android:background="@drawable/sc_msg_cta"
@@ -133,11 +133,11 @@
                 android:maxLines="1"
                 android:text="@string/sc_msg_yes_send"
                 android:textColor="@color/white"
-                android:textSize="@dimen/eighteen_sp" />
+                android:textSize="@dimen/sc_btn_sp" />
 
             <ImageView
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
                 android:layout_marginStart="@dimen/eight"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_sc_paper_plane_tilt_bold" />

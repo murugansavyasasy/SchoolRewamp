@@ -20,6 +20,7 @@ import com.vs.schoolmessenger.Parent.ExamMarks.ViewMarksAdapter.ExamMarkResultsA
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.matchNavBarToStatusBar
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.ExamMarkDetailBinding
 
@@ -46,6 +47,7 @@ class ExamMarkResults : BaseActivity<ExamMarkDetailBinding>(), View.OnClickListe
         }
 
         val mainView = binding.main
+        matchNavBarToStatusBar(mainView, binding.statusBarBackground)
         val toolbarLayout = findViewById<View>(R.id.ImageLayout)
         findViewById<View>(R.id.rytHeader)
 

@@ -232,8 +232,8 @@
 
                 <RelativeLayout
                     android:id="@+id/rytFingerPrint"
-                    android:layout_width="@dimen/fifty_six"
-                    android:layout_height="@dimen/fifty_six"
+                    android:layout_width="@dimen/sc_btn_h"
+                    android:layout_height="@dimen/sc_btn_h"
                     android:layout_marginStart="@dimen/ten"
                     android:background="@drawable/sc_fingerprint_btn"
                     android:clickable="true"

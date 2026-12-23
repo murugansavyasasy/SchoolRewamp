@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.School.Hostel.Fragement
 
-import android.app.DatePickerDialog
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
@@ -18,6 +17,7 @@ import com.vs.schoolmessenger.School.Hostel.Adapter.AttendanceHistory.Attendance
 import com.vs.schoolmessenger.School.Hostel.BottomSheet
 import com.vs.schoolmessenger.School.Hostel.Model.AttendanceHistory.getAttendanceHistoryData
 import com.vs.schoolmessenger.School.Hostel.Model.AttendanceHistory.getRoomData
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.OnDateSelectedListener
 import com.vs.schoolmessenger.Utils.SharedPreference
@@ -149,7 +149,7 @@ class AttendanceHistoryFragment : Fragment(), View.OnClickListener {
         val month = calendar.get(Calendar.MONTH)
         val day = calendar.get(Calendar.DAY_OF_MONTH)
 
-        val datePickerDialog = DatePickerDialog(
+        val datePickerDialog = ScDatePickerDialog(
             context,
             { _, selectedYear, selectedMonth, selectedDay ->
 

@@ -4,10 +4,10 @@
     <item>
         <selector>
             <item android:state_pressed="true">
-                <shape><corners android:radius="@dimen/sixteen" /><solid android:color="@color/sc_primary_strong" /></shape>
+                <shape><corners android:radius="@dimen/sc_btn_radius" /><solid android:color="@color/sc_primary_strong" /></shape>
             </item>
             <item>
-                <shape><corners android:radius="@dimen/sixteen" /><solid android:color="@color/PrimaryColor" /></shape>
+                <shape><corners android:radius="@dimen/sc_btn_radius" /><solid android:color="@color/PrimaryColor" /></shape>
             </item>
         </selector>
     </item>

@@ -1,17 +1,14 @@
 package com.vs.schoolmessenger.School.PTM.Activity
 
-import android.app.AlertDialog
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.PopupWindow
-import android.widget.TextView
 import android.widget.Toast
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonArray
@@ -20,14 +17,16 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.PTM.Adapter.ClassesLoadAdapter
 import com.vs.schoolmessenger.School.PTM.Adapter.StaffSlotStatusAdapter
 import com.vs.schoolmessenger.School.PTM.DataClass.ClassSection
 import com.vs.schoolmessenger.School.PTM.DataClass.Slot
 import com.vs.schoolmessenger.School.PTM.DataClass.SlotDetail
 import com.vs.schoolmessenger.School.PTM.InterFace.StaffSlotCancelReOpenClickListener
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
+import com.vs.schoolmessenger.School.PTM.Utils.PtmTime
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.PtmStaffSlotDetailsBinding
 import java.util.Locale
 
@@ -42,9 +41,6 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
     private var isAccessToken: String? = null
     private var isStaffDetails: StaffDetails? = null
 
-    lateinit var mAdapter: StaffSlotStatusAdapter
-    lateinit var isAdapter: ClassesLoadAdapter
-
     private var appViewModel: App? = null
 
     override fun setupViews() {
@@ -53,6 +49,7 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         isSlot = intent.getSerializableExtra("isSlot") as? ArrayList<Slot>
         val isSlotsDetails = intent.getSerializableExtra("isSlotDetails") as SlotDetail
@@ -62,18 +59,19 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
         binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
+        binding.toolbarLayout.lblSchoolName.typeface = ResourcesCompat.getFont(this, R.font.anek_latin_semibold)
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
 
         binding.lblMeetingTitle.text = isSlotsDetails.event_name
         binding.lblHostName.text =
             isSlotsDetails.meeting_duration.toString() + " " + getString(R.string.minutes)
-        binding.lblMeetingMode.text = getString(R.string.mode_2) + " - " + isSlotsDetails.event_mode
         binding.lblModeMeeting.text = isSlotsDetails.event_mode
         binding.lblDate.text = formatApiDateToDisplay(isSlotsDetails.date)
 
         if (isSlotsDetails.event_mode == "Online" || isSlotsDetails.event_mode == "Virtual") {
             binding.rytJoin.visibility = View.VISIBLE
+            binding.imgMode.setImageResource(R.drawable.ic_sc_video_camera_duo)
         } else {
             binding.rytJoin.visibility = View.GONE
         }
@@ -90,7 +88,8 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
             }
         }
 
-        binding.lblTime.text = isSlotsDetails.start_time + " - " + isSlotsDetails.end_time
+        binding.lblTime.text = "${isSlotsDetails.start_time} \u2013 ${isSlotsDetails.end_time}"
+        binding.vwDial.setTimes(isSlotsDetails.start_time, isSlotsDetails.end_time)
 
         binding.toolbarLayout.imgBack.setOnClickListener {
             onBackPressed()
@@ -175,36 +174,28 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
             } catch (e: Exception) {
             }
         }
-        try {
-            val odt = java.time.OffsetDateTime.parse(raw)
-            val zoned = odt.atZoneSameInstant(java.time.ZoneId.systemDefault())
-            val fmt =
-                java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)
-            val s = zoned.format(fmt)
-            android.util.Log.d("StaffSlotDetails", "parsed with OffsetDateTime -> $s")
-            return s
-        } catch (_: Exception) { /* ignore */
-        }
-
         android.util.Log.w("StaffSlotDetails", "Unable to parse date, returning raw -> $raw")
         return raw
     }
 
 
-    fun isLoadClasses(slotDetail: List<ClassSection>) {
-        isAdapter = ClassesLoadAdapter(slotDetail, this, Constant.isShimmerViewDisable)
-
-        binding.rcyClasses.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-
-        binding.rcyClasses.adapter = isAdapter
+    private fun isLoadClasses(classes: List<ClassSection>?) {
+        binding.lblClasses.text = classes.orEmpty().joinToString(", ") { "${it.class_name} - ${it.section_name}" }
+        binding.lnrClasses.visibility = if (classes.isNullOrEmpty()) View.GONE else View.VISIBLE
     }
 
-
-    fun isLoadDataAdapter(slotDetail: List<Slot>?) {
-        mAdapter = StaffSlotStatusAdapter(slotDetail, this, this, Constant.isShimmerViewDisable)
+    private fun isLoadDataAdapter(list: List<Slot>?) {
+        // the API sends the latest slot first; the time rail runs from the first slot to the last
+        val slots = list.orEmpty().sortedBy { PtmTime.minutes(it.from_time) ?: 0 }
         binding.rcySlotList.layoutManager = LinearLayoutManager(this)
-        binding.rcySlotList.adapter = mAdapter
+        binding.rcySlotList.adapter = StaffSlotStatusAdapter(slots, this, this)
+
+        // booked = the statuses that carry a parent
+        val booked = slots.map { it.status == "Booked" || it.status == "Upcoming" || it.status == "Completed" }
+        binding.vwSlotBar.setSlots(booked, R.color.sc_pt_green)
+        binding.vwSlotBar.visibility = if (booked.isEmpty()) View.GONE else View.VISIBLE
+        binding.lblBookedCount.visibility = binding.vwSlotBar.visibility
+        binding.lblBookedCount.text = getString(R.string.sc_pt_booked_of, booked.count { it }, booked.size)
     }
 
     override fun onClick(v: View?) {
@@ -238,12 +229,7 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
                 layout_cancel.visibility = View.GONE
             }
 
-            "Available" -> {
-                layout_reopen.visibility = View.GONE
-                layout_cancel.visibility = View.VISIBLE
-            }
-
-            "Upcoming" -> {
+            else -> {
                 layout_reopen.visibility = View.GONE
                 layout_cancel.visibility = View.VISIBLE
             }
@@ -259,29 +245,19 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
             popupWindow.dismiss()
         }
 
-        popupWindow.showAsDropDown(anchor, 0, 10)
+        PtmPopups.showUnder(popupWindow, anchor)
     }
 
 
     fun showSendConfirmationDialog(isSlotReOpen: Boolean, data: Slot) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-        if (isSlotReOpen) {
-            alertMessage.text = getString(R.string.are_you_sure_want_to_reopen_this_slot)
-        } else {
-            alertMessage.text = getString(R.string.are_you_sure_want_to_cancel_this_slot)
-        }
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
+        PtmPopups.confirm(
+            this,
+            getString(if (isSlotReOpen) R.string.sc_pt_reopen_slot else R.string.cancel_slot),
+            getString(
+                if (isSlotReOpen) R.string.are_you_sure_want_to_reopen_this_slot
+                else R.string.are_you_sure_want_to_cancel_this_slot
+            )
+        ) {
             val slotId = data.slot_id
             val slotArray = JsonArray().apply {
                 add(slotId)
@@ -298,9 +274,7 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
                 appViewModel!!.isSlotCancelClose(isAccessToken!!, mainObject, this)
             }
 
-            alertDialog.dismiss()
             Constant.showLoading(this)
         }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
     }
 }

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notice active period (Module 5): From and To above a rail, the number of days at its middle. Used by compose
+     (CreateNoticeBoard, the two dates open the picker) and NoticeDetail (read only); filled by
+     NoticeBoardUi.bindPeriod. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/rytStartDate"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twele"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/five"
+                android:gravity="center_vertical"
+                android:lineHeight="@dimen/sixteen_sp"
+                android:text="@string/from"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twele_sp"
+                app:drawableStartCompat="@drawable/ic_sc_nb_calendar_blank" />
+
+            <TextView
+                android:id="@+id/lblStartDay"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                android:id="@+id/lblStartDate"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:lineHeight="@dimen/twenty_four_sp"
+                android:textSize="@dimen/nineteen_sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rytEndDate"
+            android:layout_width="@dimen/zero"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/five"
+                android:gravity="center_vertical"
+                android:lineHeight="@dimen/sixteen_sp"
+                android:text="@string/to"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/twele_sp"
+                app:drawableStartCompat="@drawable/ic_sc_nb_calendar_blank" />
+
+            <TextView
+                android:id="@+id/lblEndDay"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:lineHeight="@dimen/eighteen_sp"
+                android:textAlignment="viewEnd"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                android:id="@+id/lblEndDate"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:lineHeight="@dimen/twenty_four_sp"
+                android:textAlignment="viewEnd"
+                android:textSize="@dimen/nineteen_sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twele"
+        android:minHeight="@dimen/thirty">
+
+        <View
+            android:id="@+id/vwRail"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/three"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:background="@drawable/sc_nb_rail" />
+
+        <View
+            android:layout_width="@dimen/eleven"
+            android:layout_height="@dimen/eleven"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/sc_nb_dot_start" />
+
+        <View
+            android:layout_width="@dimen/eleven"
+            android:layout_height="@dimen/eleven"
+            android:layout_gravity="end|center_vertical"
+            android:background="@drawable/sc_nb_dot_end" />
+
+        <TextView
+            android:id="@+id/lblPeriodDays"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/sc_nb_days_pill"
+            android:drawablePadding="@dimen/six"
+            android:gravity="center_vertical"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:maxLines="1"
+            android:minHeight="@dimen/thirty"
+            android:paddingStart="@dimen/ten"
+            android:paddingEnd="@dimen/twele"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/thirteen_sp"
+            app:drawableStartCompat="@drawable/ic_sc_nb_arrows_left_right" />
+    </FrameLayout>
+</LinearLayout>

@@ -46,12 +46,12 @@
         android:id="@+id/btnOk"
         style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/fifty_two"
+        android:layout_height="@dimen/sc_btn_h"
         android:layout_marginTop="@dimen/twenty"
         android:background="@drawable/sc_msg_cta"
         android:gravity="center"
             android:textAlignment="center"
         android:text="@string/permission_ok"
         android:textColor="@color/white"
-        android:textSize="@dimen/sixteen_sp" />
+        android:textSize="@dimen/sc_btn_sp" />
 </LinearLayout>

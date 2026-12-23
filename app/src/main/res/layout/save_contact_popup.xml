@@ -221,7 +221,7 @@
     <LinearLayout
         android:id="@+id/lblSave"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/sc_scp_btn_h"
+        android:layout_height="@dimen/sc_btn_h"
         android:layout_marginTop="@dimen/twenty"
         android:background="@drawable/sc_scp_btn_bg"
         android:clickable="true"
@@ -233,8 +233,8 @@
         android:paddingEnd="@dimen/sixteen">
 
         <ImageView
-            android:layout_width="@dimen/twenty"
-            android:layout_height="@dimen/twenty"
+            android:layout_width="@dimen/eighteen"
+            android:layout_height="@dimen/eighteen"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_sc_scp_address_book" />
 
@@ -247,7 +247,7 @@
             android:maxLines="1"
             android:text="@string/proceed_to_save_contacts"
             android:textColor="@color/white"
-            android:textSize="@dimen/seventeen_sp" />
+            android:textSize="@dimen/sc_btn_sp" />
     </LinearLayout>
 
     <TextView

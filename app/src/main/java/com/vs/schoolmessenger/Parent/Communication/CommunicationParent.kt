@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.Parent.Communication
 
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
@@ -24,6 +23,7 @@ import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.CommunicationBinding
@@ -292,7 +292,7 @@ class CommunicationParent : BaseActivity<CommunicationBinding>(), View.OnClickLi
     private fun showFromDatePicker() {
         val todayCal = Calendar.getInstance()
 
-        val dialog = DatePickerDialog(
+        val dialog = ScDatePickerDialog(
             this,
             { _, y, m, d ->
 
@@ -343,7 +343,7 @@ class CommunicationParent : BaseActivity<CommunicationBinding>(), View.OnClickLi
     private fun showToDatePicker() {
         val todayCal = Calendar.getInstance()
 
-        val dialog = DatePickerDialog(
+        val dialog = ScDatePickerDialog(
             this,
             { _, y, m, d ->
 

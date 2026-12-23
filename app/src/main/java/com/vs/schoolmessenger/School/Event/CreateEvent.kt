@@ -4,9 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.DatePickerDialog
 import android.app.Dialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -59,6 +57,8 @@ import com.vs.schoolmessenger.School.Event.Model.EventCategory
 import com.vs.schoolmessenger.School.Event.Model.EventDetails
 import com.vs.schoolmessenger.School.Event.Model.SchoolEventItem
 import com.vs.schoolmessenger.School.NoticeBoard.CreateNoticeBoard
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.AwsUploadedFiles
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.M_ASSIGNMENT
@@ -593,7 +593,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         config.setLocale(Locale.ENGLISH)
         activity.resources.updateConfiguration(config, activity.resources.displayMetrics)
 
-        val dialog = DatePickerDialog(
+        val dialog = ScDatePickerDialog(
             activity,
             { _, year, month, day ->
                 // Restore original locale after selection
@@ -648,7 +648,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
 //        val month = calendar.get(Calendar.MONTH)
 //        val day = calendar.get(Calendar.DAY_OF_MONTH)
 //
-//        val datePickerDialog = DatePickerDialog(
+//        val datePickerDialog = ScDatePickerDialog(
 //            context,
 //            { _, selectedYear, selectedMonth, selectedDay ->
 //                val selectedCalendar = Calendar.getInstance().apply {
@@ -743,7 +743,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         config.setLocale(Locale.ENGLISH)
         context.resources.updateConfiguration(config, context.resources.displayMetrics)
 
-        val timePickerDialog = TimePickerDialog(
+        val timePickerDialog = ScTimePickerDialog(
             context,
             { _, selectedHour, selectedMinute ->
 
@@ -820,7 +820,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
                             Toast.LENGTH_SHORT
                         ).show()
 
-                        return@TimePickerDialog
+                        return@ScTimePickerDialog
                     }
                 }
 
@@ -838,8 +838,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
 
             },
             currentHour,
-            currentMinute,
-            false
+            currentMinute
         )
 
         timePickerDialog.setOnCancelListener {
@@ -864,7 +863,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
 //        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
 //        val currentMinute = calendar.get(Calendar.MINUTE)
 //
-//        val timePickerDialog = TimePickerDialog(
+//        val timePickerDialog = ScTimePickerDialog(
 //            context,
 //            { _, selectedHour, selectedMinute ->
 //
@@ -929,7 +928,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
 //                            Toast.LENGTH_SHORT
 //                        ).show()
 //
-//                        return@TimePickerDialog
+//                        return@ScTimePickerDialog
 //                    }
 //                }
 //

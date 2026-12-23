@@ -3,6 +3,7 @@ package com.vs.schoolmessenger.CommonScreens.SchoolList
 import android.os.Build
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.WindowCompat
 import com.vs.schoolmessenger.Utils.MessagesSteps
@@ -21,20 +22,16 @@ import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.AdapterView
-import android.widget.RadioButton
-import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
-import androidx.core.view.updateLayoutParams
-import androidx.core.view.updatePadding
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
 import com.vs.schoolmessenger.databinding.ItemNoticeConfirmSchoolBinding
 import com.vs.schoolmessenger.databinding.SheetNoticeConfirmBinding
 import com.vs.schoolmessenger.databinding.SheetNoticeSentBinding
@@ -130,7 +127,7 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
     private val selectedSchoolIds = mutableListOf<String>()
     var isMultipleSchool = false
 
-    // Single-school menus show the "Choose a school" sheet over the dashboard instead of the full page.
+    // Single-school menus and Notice board show the schools in a sheet over the screen behind, not the full page.
     private var isSheetPicker = false
     private lateinit var mAdapter: SchoolListAdapter
     private var appViewModel: App? = null
@@ -194,24 +191,25 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         } else if (SELECTED_MENU_ID == M_NOTICEBOARD) {
             isMultipleSchool = true
             binding.lnrTab.visibility = View.GONE
-            binding.rytSend.visibility = View.VISIBLE
-            binding.sendOnlyLayout.visibility = View.VISIBLE
+            isSheetPicker = true
 
         } else {
             isMultipleSchool = true
             binding.lnrTab.visibility = View.GONE
         }
 
-        appViewModel!!.isGetAcademicList?.observe(this) { response ->
+        // observeForever: the school sheet closes as soon as a school is tapped, and that school's
+        // get-academic-year-list answer (requested in onItemClick) must still be stored for the opened module
+        appViewModel!!.isGetAcademicList?.observeForever { response ->
             response?.data?.let { academicList ->
                 val data = academicList.sortedByDescending { it.current_academic_year }
-                if (isAcademicYearList == data) return@observe
+                if (isAcademicYearList == data) return@observeForever
                 isAcademicYearList = data
                 val activeYear = data.find { it.current_academic_year == true }
                 activeYear?.id?.let { Constant.isCurrentAcademicYearId = it }
                 // Screen opened without a year list (e.g. restored after the app process was killed):
                 // fill the dropdown now that get-academic-year-list answered
-                if (isAcademicYearId == -1) {
+                if (isAcademicYearId == -1 && !isFinishing && !isDestroyed) {
                     isLoadAcademicYear(data)
                     isAcademicYearId = data.firstOrNull()?.id ?: -1
                 }
@@ -277,28 +275,15 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         isAcademicYearId = isAcademicYearList?.firstOrNull()?.id ?: -1
         if (!hasYears) isGetAcademicYear()
 
-        binding.radioGroupSendTo.setOnCheckedChangeListener { group, checkedId ->
-            for (i in 0 until group.childCount) {
-                val radioButton = group.getChildAt(i) as? RadioButton
-                radioButton?.background = null
-            }
-
-            val selectedRadioButton = group.findViewById<RadioButton>(checkedId)
-            selectedRadioButton?.setBackgroundResource(R.drawable.radio_selected_bg)
-
-        }
-
-        binding.radioGroupSendTo.check(R.id.radioAll)
-        binding.radioAll.setBackgroundResource(R.drawable.radio_selected_bg)
         isLoadData()
-        if (isNoticeBoard) setupNoticeSchools()
+        if (isNoticeBoard) setupNoticeSheet()
         if (isSheetPicker) showSchoolSheet()
     }
 
     /**
-     * "Choose a school" sheet (design: every single-school menu). The schools are the logged-in user's
-     * staff_details (validate-user response in SharedPreference), the same list the full page shows.
-     * The window is see-through (AppTheme.SchoolPicker), so the dashboard stays visible behind the scrim.
+     * "Choose a school" sheet (design: every single-school menu, and Notice board over the notice). The schools
+     * are the logged-in user's staff_details (validate-user response in SharedPreference).
+     * The window is see-through (AppTheme.SchoolPicker), so the screen behind stays visible under the scrim.
      */
     private fun showSchoolSheet() {
         binding.lnrSchoolPage.visibility = View.GONE
@@ -354,9 +339,8 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
             this,
             this,
             Constant.isShimmerViewDisable,
-            noticeRow = isNoticeBoard,
-            onSelectionChanged = { renderNoticeSelection() },
-            sheetRow = isSheetPicker
+            sheetRow = isSheetPicker,
+            onSelectionChanged = { renderNoticeSelection() }
         )
         list.adapter = mAdapter
 
@@ -429,22 +413,6 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
                         showConfirmationAlert(
                             resources.getString(R.string.selected_target_1) + selectedSchoolIds.size.toString() + " ",
                             resources.getString(R.string.are_you_sure_you_want_to_sent)
-                        )
-                    } else if (SELECTED_MENU_ID == M_NOTICEBOARD) {
-                        val selectedRadioId = binding.radioGroupSendTo.checkedRadioButtonId
-
-                        if (selectedRadioId == -1) {
-                            Toast.makeText(
-                                this,
-                                getString(R.string.please_select_a_recipient_all_staff_student),
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            return
-                        }
-
-                        showConfirmationAlert(
-                            resources.getString(R.string.selected_target_1) + selectedSchoolIds.size.toString() + " ",
-                            getString(R.string.are_you_sure_you_want_to_sent)
                         )
                     }
                 } else {
@@ -651,6 +619,8 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
 
             }
         }
+        // The sheet is done once a school is picked: Back from the module goes straight to the dashboard
+        if (isSheetPicker) finish()
     }
 
     fun isUploadFilesInServer(isFileType: String?) {
@@ -996,86 +966,47 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
     }
 
 
-    // ---------------------------------------------------------------- Module 5: Notice board school step
+    // ---------------------------------------------------------------- Module 5: Notice board school sheet
 
     private val isNoticeBoard get() = SELECTED_MENU_ID == M_NOTICEBOARD
 
-    private val noticeTargets
-        get() = listOf(
-            Triple(binding.frmTargetAll, binding.viewTargetAllCheck, R.id.radioAll),
-            Triple(binding.frmTargetStaff, binding.viewTargetStaffCheck, R.id.radioStaff),
-            Triple(binding.frmTargetStudent, binding.viewTargetStudentCheck, R.id.radioStudent)
-        )
+    /** intended_for of the send API: the "Select target" choice. */
+    private var noticeTarget = Constant.all__
 
-    /** Step 2 of 2: the notice summary, Select target tiles (they set radioGroupSendTo, which
-     *  noticeboardsendapi() reads), notice school rows and the "Selected N schools / Send" footer. */
-    private fun setupNoticeSchools() {
-        binding.toolbarLayout.lblParentToolBar.text = getString(R.string.sc_nb_school_selection)
-        binding.toolbarLayout.lblSchoolName.text = getString(R.string.sc_nb_choose_school)
-        NoticeBoardUi.showStep(binding.layoutNoticeSteps, 2)
-        binding.layoutNoticeSteps.root.visibility = View.VISIBLE
-        binding.lnrSchoolContent.updatePadding(top = 0)
-
-        // The notice typed on the compose step (CreateNoticeBoard → NoticeBoardDetails, dates "dd-MM-yyyy")
-        val notice = intent.getSerializableExtra(Constant.notice_data) as? NoticeBoardDetails
-        binding.lnrNoticeSummary.isVisible = notice != null
-        if (notice != null) {
-            binding.lblNoticeSummaryTitle.text = notice.title
-            val from = NoticeBoardUi.parseApiDate(notice.txtStartDate)
-            val to = NoticeBoardUi.parseApiDate(notice.txtEndDate)
-            binding.lblNoticeSummaryPeriod.text = if (from != null && to != null) {
-                getString(R.string.sc_nb_period_range, NoticeBoardUi.displayDate(from), NoticeBoardUi.displayDate(to))
-            } else ""
-        }
-        binding.imgNoticeSummaryEdit.setOnClickListener { finish() }
-
-        binding.sendOnlyLayout.visibility = View.GONE
-        binding.lnrNoticeTargets.visibility = View.VISIBLE
-        binding.lblNoticeSchools.visibility = View.VISIBLE
-        binding.recycleSchools.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            topMargin = resources.getDimensionPixelSize(R.dimen.three)
-        }
-        noticeTargets.forEach { (tile, _, radioId) ->
-            tile.setOnClickListener {
-                binding.radioGroupSendTo.check(radioId)
-                renderNoticeTargets()
-            }
-        }
-        renderNoticeTargets()
-
-        // Footer: "Selected / N schools" + a Send button that is disabled until a school is ticked
-        binding.lnrNoticeSelected.visibility = View.VISIBLE
-        binding.rytSend.updatePadding(bottom = resources.getDimensionPixelSize(R.dimen.twenty_four))
-        binding.rytSend.setOnClickListener(null)
-        binding.rytSend.isClickable = false
-        binding.lnrSendCta.apply {
-            isDuplicateParentStateEnabled = false
-            updateLayoutParams<RelativeLayout.LayoutParams> { width = ViewGroup.LayoutParams.WRAP_CONTENT }
-            val pad = resources.getDimensionPixelSize(R.dimen.twenty_two)
-            setPadding(pad, 0, pad, 0)
-            setBackgroundResource(R.drawable.sc_nb_cta)
-            setOnClickListener { onClick(binding.rytSend) }
-        }
-        val content = ContextCompat.getColorStateList(this, R.color.sc_nb_cta_content)
-        binding.lblSend.setTextColor(content)
-        binding.imgSendIcon.imageTintList = content
+    /** Select target (All / Staff / Student) above the schools, "Selected N schools" and Send below them. */
+    private fun setupNoticeSheet() {
+        binding.lnrSheetTargets.isVisible = true
+        binding.lnrSheetFooter.isVisible = true
+        binding.lnrTargetAll.setOnClickListener { selectNoticeTarget(Constant.all__) }
+        binding.lnrTargetStaff.setOnClickListener { selectNoticeTarget(Constant.staff) }
+        binding.lnrTargetStudent.setOnClickListener { selectNoticeTarget(Constant.student) }
+        binding.lnrSheetSend.setOnClickListener { showNoticeConfirmSheet() }
+        selectNoticeTarget(noticeTarget)
         renderNoticeSelection()
     }
 
-    private fun renderNoticeTargets() {
-        val checked = binding.radioGroupSendTo.checkedRadioButtonId
-        noticeTargets.forEach { (tile, check, radioId) ->
-            tile.isSelected = checked == radioId
-            check.isVisible = checked == radioId
+    private fun selectNoticeTarget(target: String) {
+        noticeTarget = target
+        listOf(
+            Triple(Constant.all__, binding.lnrTargetAll, binding.lblTargetAll),
+            Triple(Constant.staff, binding.lnrTargetStaff, binding.lblTargetStaff),
+            Triple(Constant.student, binding.lnrTargetStudent, binding.lblTargetStudent)
+        ).forEach { (code, segment, label) ->
+            val selected = code == target
+            segment.isSelected = selected
+            segment.elevation = if (selected) resources.getDimension(R.dimen.two) else 0f
+            label.typeface = ResourcesCompat.getFont(
+                this, if (selected) R.font.anek_latin_bold else R.font.anek_latin_semibold
+            )
         }
     }
 
+    /** Send is disabled until a school is ticked. */
     private fun renderNoticeSelection() {
-        if (!isNoticeBoard) return
         val count = selectedSchoolIds.size
-        binding.lblNoticeSelectedCount.text = if (count == 0) getString(R.string.sc_nb_no_school)
+        binding.lblSheetCount.text = if (count == 0) getString(R.string.sc_nb_no_school)
         else resources.getQuantityString(R.plurals.sc_nb_n_schools, count, count)
-        listOf(binding.lnrSendCta, binding.lblSend, binding.imgSendIcon).forEach { it.isEnabled = count > 0 }
+        listOf(binding.lnrSheetSend, binding.lblSheetSend, binding.imgSheetSend).forEach { it.isEnabled = count > 0 }
     }
 
     /** Ticked schools come from the signed-in user's schools (UserDetails.staff_details). */
@@ -1092,6 +1023,8 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
                     Glide.with(this).load(school.school_logo).error(R.drawable.school_sample).into(row.imgConfirmSchoolLogo)
                 }
             }
+        // Cancel, back or a tap outside returns to the schools
+        sheet.setOnDismissListener { binding.lnrSchoolSheet.visibility = View.VISIBLE }
         sheetBinding.btnNoticeCancel.setOnClickListener { sheet.dismiss() }
         sheetBinding.lnrNoticeYesSend.setOnClickListener {
             sheet.dismiss()
@@ -1115,8 +1048,27 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
             startActivity(Intent(this, SchoolDashboard::class.java).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
         }
         showSheet(sheet, sheetBinding.root)
+        animateSent(sheetBinding)
     }
 
+    /** The rings open outwards, then the tick lands. */
+    private fun animateSent(sheet: SheetNoticeSentBinding) {
+        listOf(sheet.vwSentRing1, sheet.vwSentRing2, sheet.vwSentRing3).forEachIndexed { i, ring ->
+            ring.alpha = 0f
+            ring.scaleX = 0.55f
+            ring.scaleY = 0.55f
+            ring.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(120L * (i + 1)).setDuration(640)
+                .setInterpolator(DecelerateInterpolator(2f)).start()
+        }
+        sheet.vwSentBadge.apply {
+            scaleX = 0f
+            scaleY = 0f
+            animate().scaleX(1f).scaleY(1f).setStartDelay(520).setDuration(420)
+                .setInterpolator(OvershootInterpolator()).start()
+        }
+    }
+
+    /** One sheet at a time: the school sheet steps aside and its scrim stays, so the dialog adds no dim. */
     private fun showSheet(sheet: BottomSheetDialog, content: View) {
         sheet.setContentView(content)
         sheet.setOnShowListener {
@@ -1125,6 +1077,8 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         }
         sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         sheet.behavior.skipCollapsed = true
+        sheet.window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        binding.lnrSchoolSheet.visibility = View.INVISIBLE
         sheet.show()
     }
 
@@ -1134,19 +1088,6 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         }
 
         Handler(Looper.getMainLooper()).postDelayed({
-            val selectedRadioId = binding.radioGroupSendTo.checkedRadioButtonId
-            var intendedFor = ""
-
-            if (selectedRadioId != -1) {
-                findViewById<RadioButton>(selectedRadioId)
-                intendedFor = when (selectedRadioId) {
-                    R.id.radioAll -> Constant.all__
-                    R.id.radioStaff -> Constant.staff
-                    R.id.radioStudent -> Constant.student
-                    else -> ""
-                }
-            }
-
             val noticeDetails =
                 intent.getSerializableExtra(Constant.notice_data) as? NoticeBoardDetails
             if (noticeDetails != null) {
@@ -1156,7 +1097,7 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
                     startDate = noticeDetails.txtStartDate,
                     endDate = noticeDetails.txtEndDate,
                     target_code = selectedSchoolIds,
-                    intended_for = intendedFor,
+                    intended_for = noticeTarget,
                     iframe = isIframe,
                     fileSize = isFileSize,
                 )
@@ -1169,10 +1110,6 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
     }
 
     fun showConfirmationAlert(isSelectTarget: String, isMessage: String) {
-        if (isNoticeBoard) {
-            showNoticeConfirmSheet()
-            return
-        }
         val isTextData = Constant.isTextSendingData
 
         val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)

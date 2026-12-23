@@ -348,10 +348,14 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- List heading. Messages moves chAllSelect into frmHeadingSelectAll for Standards / Groups. -->
+                <!-- List heading. Messages moves chAllSelect into frmHeadingSelectAll for Standards / Groups.
+                     The gap above is on the row: a child's top margin in a centred row is added after centring
+                     and pushes the text out of the row. -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twenty"
+                    android:baselineAligned="false"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -360,7 +364,6 @@
                         style="@style/SC.Text.Bold"
                         android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/twenty"
                         android:layout_weight="1"
                         android:text="@string/Group"
                         android:textAlignment="viewStart"
@@ -370,8 +373,6 @@
                         android:id="@+id/frmHeadingSelectAll"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:layout_marginEnd="@dimen/minus_eight"
                         android:visibility="gone" />
                 </LinearLayout>
 
@@ -706,7 +707,7 @@
                 android:id="@+id/btnSpecificStudent"
                 style="@style/SC.Text.Semibold"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="@dimen/sc_btn_h"
                 android:layout_marginEnd="@dimen/ten"
                 android:layout_weight="1"
                 android:background="@drawable/sc_btn_outline_state"
@@ -715,14 +716,14 @@
                 android:text="@string/specific_student"
                 android:textAllCaps="false"
                 android:textColor="@color/sc_btn_outline_text"
-                android:textSize="@dimen/sixteen_sp"
+                android:textSize="@dimen/sc_btn_sp"
                 android:visibility="gone"
                 app:backgroundTint="@null" />
 
             <RelativeLayout
                 android:id="@+id/rytSend"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="@dimen/sc_btn_h"
                 android:layout_weight="1"
                 android:background="@drawable/sc_msg_cta">
 
@@ -740,12 +741,12 @@
                         android:layout_height="wrap_content"
                         android:text="@string/Send"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/eighteen_sp" />
+                        android:textSize="@dimen/sc_btn_sp" />
 
                     <ImageView
                         android:id="@+id/imgSendIcon"
-                        android:layout_width="@dimen/twenty"
-                        android:layout_height="@dimen/twenty"
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
                         android:layout_marginStart="@dimen/eight"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_sc_paper_plane_tilt_bold" />

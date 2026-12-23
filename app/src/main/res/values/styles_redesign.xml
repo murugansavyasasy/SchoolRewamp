@@ -102,13 +102,13 @@
     <!-- Buttons (TextView-based so existing view types stay) -->
     <style name="SC.Button" parent="">
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">@dimen/fifty_six</item>
+        <item name="android:minHeight">@dimen/sc_btn_h</item>
         <item name="android:paddingTop">@dimen/eight</item>
         <item name="android:paddingBottom">@dimen/eight</item>
         <item name="android:gravity">center</item>
         <item name="android:fontFamily">@font/anek_latin_bold</item>
         <item name="fontFamily">@font/anek_latin_bold</item>
-        <item name="android:textSize">@dimen/nineteen_sp</item>
+        <item name="android:textSize">@dimen/sc_btn_sp</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:background">@drawable/sc_btn_primary</item>
         <item name="android:paddingStart">@dimen/twenty</item>
@@ -123,7 +123,7 @@
         <item name="android:textColor">@color/sc_ink</item>
         <item name="android:fontFamily">@font/anek_latin_semibold</item>
         <item name="fontFamily">@font/anek_latin_semibold</item>
-        <item name="android:textSize">@dimen/seventeen_sp</item>
+        <item name="android:textSize">@dimen/sc_btn_sp</item>
         <item name="android:background">@drawable/sc_btn_outline</item>
     </style>
 
@@ -237,5 +237,18 @@
         <item name="android:background">@drawable/sc_msg_round_ghost</item>
         <item name="android:src">@drawable/ic_sc_star_fill</item>
         <item name="tint">@color/sc_star_empty</item>
+    </style>
+    <!-- Date and time picker sheets (ScPickerSheet) -->
+    <style name="ScPickerSheet" parent="android:Theme.Material.Light.Dialog">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:backgroundDimAmount">0.56</item>
+        <item name="android:windowAnimationStyle">@style/ScPickerSheetMotion</item>
+    </style>
+    <style name="ScPickerSheetMotion" parent="">
+        <item name="android:windowEnterAnimation">@anim/sc_sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sc_sheet_out</item>
     </style>
 </resources>

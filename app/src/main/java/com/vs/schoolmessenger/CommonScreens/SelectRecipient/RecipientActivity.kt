@@ -1288,7 +1288,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         binding.lblMsgSchoolName.text = staff.school_name
         // Address, else city (either can be missing in the stored login response)
         binding.lblMsgSchoolAddress.text =
-            listOf<String?>(staff.school_address, staff.city).firstOrNull { !it.isNullOrBlank() }.orEmpty()
+            listOf<String?>(staff.school_address, staff.city).firstOrNull { !it.isNullOrBlank() }.orEmpty().trim()
         binding.lblMsgSchoolAddress.isVisible = binding.lblMsgSchoolAddress.text.isNotBlank()
         Glide.with(this).load(staff.school_logo).placeholder(R.drawable.school_sample)
             .error(R.drawable.school_sample).into(binding.imgMsgSchoolLogo)

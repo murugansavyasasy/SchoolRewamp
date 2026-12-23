@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Every main / secondary action button of the app (Continue, Send, Cancel, OK ...): change the size here -->
+    <dimen name="sc_btn_h">48dp</dimen>
+    <dimen name="sc_btn_sp">16sp</dimen>
+    <dimen name="sc_btn_radius">12dp</dimen>
+</resources>

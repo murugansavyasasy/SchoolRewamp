@@ -401,7 +401,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:minHeight="@dimen/fifty_six"
+            android:minHeight="@dimen/sc_btn_h"
             android:orientation="horizontal"
             android:paddingStart="@dimen/sixteen"
             android:paddingTop="@dimen/eight"
@@ -417,7 +417,7 @@
                 android:lineHeight="@dimen/twenty_four_sp"
                 android:textAlignment="center"
                 android:textColor="@color/white"
-                android:textSize="@dimen/eighteen_sp"
+                android:textSize="@dimen/sc_btn_sp"
                 tools:text="Confirm &amp; Submit Attendance" />
         </LinearLayout>
     </LinearLayout>

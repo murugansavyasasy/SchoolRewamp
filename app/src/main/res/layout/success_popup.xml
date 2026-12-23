@@ -44,27 +44,27 @@
             android:id="@+id/btnCancel"
             style="@style/SC.Text.Semibold"
             android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fifty_two"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_marginEnd="@dimen/ten"
             android:layout_weight="1"
             android:background="@drawable/sc_btn_secondary"
             android:gravity="center"
             android:textAlignment="center"
             android:text="@string/Cancel"
-            android:textSize="@dimen/sixteen_sp"
+            android:textSize="@dimen/sc_btn_sp"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/btnOk"
             style="@style/SC.Text.Bold"
             android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fifty_two"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_weight="1"
             android:background="@drawable/sc_msg_cta"
             android:gravity="center"
             android:textAlignment="center"
             android:text="@string/permission_ok"
             android:textColor="@color/white"
-            android:textSize="@dimen/sixteen_sp" />
+            android:textSize="@dimen/sc_btn_sp" />
     </LinearLayout>
 </LinearLayout>

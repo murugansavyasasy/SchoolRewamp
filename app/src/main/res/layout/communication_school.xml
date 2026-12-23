@@ -1218,7 +1218,7 @@
             <RelativeLayout
                 android:id="@+id/rlaSendVoice"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="@dimen/sc_btn_h"
                 android:background="@drawable/sc_msg_cta"
                 android:minWidth="@dimen/one_fifty"
                 android:paddingStart="@dimen/twenty_two"
@@ -1238,12 +1238,12 @@
                         android:layout_height="wrap_content"
                         android:text="@string/sc_msg_continue"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/eighteen_sp" />
+                        android:textSize="@dimen/sc_btn_sp" />
 
                     <ImageView
                         android:id="@+id/imgSendIcon"
-                        android:layout_width="@dimen/twenty"
-                        android:layout_height="@dimen/twenty"
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
                         android:layout_marginStart="@dimen/eight"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_sc_paper_plane_tilt_bold"
@@ -1254,7 +1254,7 @@
             <RelativeLayout
                 android:id="@+id/rlaSendText"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="@dimen/sc_btn_h"
                 android:background="@drawable/sc_msg_cta"
                 android:minWidth="@dimen/one_fifty"
                 android:paddingStart="@dimen/twenty_two"
@@ -1269,7 +1269,7 @@
                     android:layout_centerInParent="true"
                     android:text="@string/sc_msg_continue"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/eighteen_sp" />
+                    android:textSize="@dimen/sc_btn_sp" />
             </RelativeLayout>
         </LinearLayout>
     </LinearLayout>

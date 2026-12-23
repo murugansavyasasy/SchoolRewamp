@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Date heading between the slots of several dates. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lblDateHead"
+    style="@style/SC.Text.Bold"
+    android:layout_width="match_parent"
+    android:textSize="@dimen/seventeen_sp"
+    android:paddingTop="@dimen/ten"
+    android:paddingBottom="@dimen/twele"
+    tools:text="23 Dec, 2026"
+    android:textColor="@color/sc_ink"
+    android:layout_height="wrap_content" />

@@ -214,12 +214,12 @@
         android:id="@+id/lblSuccessOk"
         style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/fifty_four"
+        android:layout_height="@dimen/sc_btn_h"
         android:layout_marginTop="@dimen/eighteen"
         android:background="@drawable/sc_atr_btn_brand16"
         android:gravity="center"
         android:textAlignment="center"
         android:text="@string/permission_ok"
         android:textColor="@color/white"
-        android:textSize="@dimen/seventeen_sp" />
+        android:textSize="@dimen/sc_btn_sp" />
 </LinearLayout>

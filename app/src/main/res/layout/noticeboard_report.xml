@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Notice board history (NoticeBoardReport), Module 5 redesign: light header with a search field that opens
-     over the title, the school filter (multi-school staff), notices grouped by day (item_notice_history) and
+     below it, the school filter (multi-school staff), notices grouped by day (item_notice_history) and
      the empty / no-match states. Every id NoticeBoardReport reads is kept. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -27,24 +27,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
-    <!-- Search notices: opens over the header title (toolbar search icon / close) -->
+    <!-- Search notices: opens below the header (toolbar search icon / close) and pushes the page down -->
     <LinearLayout
         android:id="@+id/rytSearch323"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/fourty_four"
-        android:layout_marginStart="@dimen/fifty_six"
-        android:layout_marginEnd="@dimen/twele"
+        android:layout_height="@dimen/fourty_eight"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/eight"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
         android:background="@drawable/sc_nb_search_field"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="@dimen/twele"
         android:paddingEnd="@dimen/two"
-        android:translationZ="@dimen/twenty"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/toolbarLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/toolbarLayout">
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
 
         <ImageView
             android:id="@+id/imgSearch"
@@ -85,55 +84,79 @@
             app:tint="@color/sc_ink" />
     </LinearLayout>
 
-    <!-- School filter (staff with more than one school) -->
-    <LinearLayout
-        android:id="@+id/rytSpinner"
+    <!-- School filter (staff with more than one school). The pill hugs the chosen name; the spinner only gives
+         the drop-down list, at full width. -->
+    <Spinner
+        android:id="@+id/schoollistfilter"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/fifty_two"
+        android:layout_height="@dimen/fourty_four"
         android:layout_marginStart="@dimen/sc_page_gutter"
-        android:layout_marginTop="@dimen/six"
         android:layout_marginEnd="@dimen/sc_page_gutter"
-        android:background="@drawable/sc_nb_filter_row"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/sixteen"
-        android:paddingEnd="@dimen/fourteen"
-        android:visibility="gone"
+        android:background="@null"
+        android:dropDownVerticalOffset="@dimen/fifty_two"
+        android:popupBackground="@drawable/sc_nb_option_list"
+        android:visibility="invisible"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
+        app:layout_constraintTop_toTopOf="@id/rytSpinner" />
+
+    <LinearLayout
+        android:id="@+id/rytSpinner"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/fourty_four"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/ten"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:background="@drawable/sc_nb_filter_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/twele"
+        android:paddingEnd="@dimen/fourteen"
+        android:visibility="gone"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/rytSearch323">
 
         <ImageView
-            android:layout_width="@dimen/twenty_two"
-            android:layout_height="@dimen/twenty_two"
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_sc_nb_buildings_duo" />
 
-        <Spinner
-            android:id="@+id/schoollistfilter"
-            android:layout_width="@dimen/zero"
-            android:layout_height="match_parent"
-            android:layout_marginStart="@dimen/six"
+        <TextView
+            android:id="@+id/lblSchoolFilter"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/eight"
+            android:layout_marginEnd="@dimen/ten"
             android:layout_weight="1"
-            android:background="@null"
-            android:drawSelectorOnTop="true" />
+            android:ellipsize="end"
+            android:lineHeight="@dimen/twenty_sp"
+            android:maxLines="1"
+            android:text="@string/sc_nb_all_schools"
+            android:textSize="@dimen/fifteen_sp" />
 
         <ImageView
             android:id="@+id/schoollistfilterimg"
-            android:layout_width="@dimen/eighteen"
-            android:layout_height="@dimen/eighteen"
+            android:layout_width="@dimen/sixteen"
+            android:layout_height="@dimen/sixteen"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_sc_caret_down_bold"
-            app:tint="@color/sc_ink_secondary" />
+            app:tint="@color/sc_primary_strong" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcyNoticeBoard"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
+        android:layout_marginTop="@dimen/eight"
+        android:clipChildren="false"
         android:clipToPadding="false"
         android:paddingStart="@dimen/sc_page_gutter"
-        android:paddingTop="@dimen/ten"
+        android:paddingTop="@dimen/four"
         android:paddingEnd="@dimen/sc_page_gutter"
         android:paddingBottom="@dimen/twenty"
         android:scrollbars="none"

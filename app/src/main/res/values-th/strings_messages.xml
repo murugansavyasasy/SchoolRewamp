@@ -88,17 +88,14 @@
     <string name="sc_nb_active_period">ช่วงเวลาที่ประกาศแสดง</string>
     <string name="sc_nb_add_attachment">เพิ่มไฟล์แนบ</string>
     <string name="sc_nb_add">เพิ่ม</string>
-    <string name="sc_nb_preview_caption">หน้าตาบนกระดานประกาศ</string>
     <plurals name="sc_nb_days">
         <item quantity="other">%d วัน</item>
     </plurals>
     <string name="sc_nb_active_for">แสดง %1$s</string>
     <string name="sc_nb_till">ถึง %1$s</string>
-    <string name="sc_nb_period_range">%1$s ถึง %2$s</string>
     <string name="sc_nb_next">ถัดไป</string>
     <string name="sc_nb_school_selection">เลือกโรงเรียน</string>
     <string name="sc_nb_choose_school">เลือกโรงเรียนของคุณ</string>
-    <string name="sc_nb_edit_notice">แก้ไขประกาศ</string>
     <string name="sc_nb_select_target">เลือกกลุ่มเป้าหมาย</string>
     <plurals name="sc_nb_n_schools">
         <item quantity="other">%d โรงเรียน</item>
@@ -172,6 +169,14 @@
     <string name="sc_lw_add_file">เพิ่มไฟล์</string>
     <string name="sc_lw_choose_target">เลือกชั้นหรือห้อง</string>
     <string name="sc_lw_open_calendar">เปิดปฏิทิน</string>
+    <string name="sc_lw_student_note">บันทึกของนักเรียน</string>
+    <string name="sc_lw_score">คะแนน</string>
+    <string name="sc_lw_slide_to_score">เลื่อนเพื่อให้คะแนน</string>
+    <string name="sc_lw_scored_value">ได้คะแนน %s</string>
+    <string name="sc_lw_voice_answer">คำตอบเสียง</string>
+    <string name="sc_lw_play_voice">เล่นคำตอบเสียง</string>
+    <string name="sc_lw_pause_voice">หยุดคำตอบเสียงชั่วคราว</string>
+    <string name="sc_lw_posted_date">โพสต์เมื่อ %s</string>
     <string name="sc_pick_title">เพิ่มไฟล์แนบ</string>
     <string name="sc_tp_choose_recipients">เลือกผู้รับ</string>
     <string name="sc_tp_attach_file">แนบไฟล์</string>
@@ -200,4 +205,63 @@
     <string name="sc_tp_due_on">กำหนดส่ง %s</string>
     <string name="sc_tp_submitted_on">ส่งเมื่อ %s</string>
     <string name="sc_tp_search_students">ค้นหานักเรียน</string>
+    <string name="sc_pt_tab_meetings">การประชุม</string>
+    <string name="sc_pt_tab_booked">ช่วงเวลาที่จองแล้ว</string>
+    <string name="sc_pt_today_meetings">การประชุมวันนี้</string>
+    <string name="sc_pt_completed_meetings">การประชุมที่เสร็จสิ้น</string>
+    <string name="sc_pt_mode">รูปแบบ</string>
+    <string name="sc_pt_no_slot_booked">ยังไม่มีการจองช่วงเวลา</string>
+    <plurals name="sc_pt_today_count">
+        <item quantity="other">วันนี้คุณมีการประชุม %d รายการ</item>
+    </plurals>
+    <plurals name="sc_pt_parents_booked">
+        <item quantity="other">ผู้ปกครองจองแล้ว %d คน</item>
+    </plurals>
+    <string name="sc_pt_booked_by">จองโดย</string>
+    <string name="sc_pt_father">บิดา</string>
+    <string name="sc_pt_mother">มารดา</string>
+    <string name="sc_pt_parent_details">แสดงรายละเอียดผู้ปกครอง</string>
+    <string name="sc_pt_slot_options">ตัวเลือกช่วงเวลา</string>
+    <string name="sc_pt_slot_cancelled">ยกเลิกช่วงเวลาแล้ว</string>
+    <string name="sc_pt_slot_expired">ช่วงเวลาหมดอายุแล้ว</string>
+    <string name="sc_pt_filter_by_date">กรองตามวันที่</string>
+    <string name="sc_pt_clear_date">ล้างวันที่</string>
+    <string name="sc_pt_previous_month">เดือนก่อนหน้า</string>
+    <string name="sc_pt_next_month">เดือนถัดไป</string>
+    <string name="sc_pt_ok">ตกลง</string>
+    <string name="sc_nb_status_active">ใช้งานอยู่</string>
+    <string name="sc_nb_status_scheduled">ยังไม่เริ่ม</string>
+    <string name="sc_nb_status_ended">สิ้นสุดแล้ว</string>
+    <string name="sc_nb_open_attachment">เปิดไฟล์แนบ %1$d</string>
+    <string name="sc_loading">กำลังโหลด</string>
+    <string name="sc_pt_choose_year">เลือกปีการศึกษา</string>
+    <string name="sc_pt_mins">%d นาที</string>
+    <string name="sc_pt_custom">กำหนดเอง</string>
+    <string name="sc_pt_select_duration">เลือกระยะเวลาของช่วงเวลา</string>
+    <string name="sc_pt_break_after">พักหลังจาก</string>
+    <string name="sc_pt_fewer_slots">ลดจำนวนช่วงเวลา</string>
+    <string name="sc_pt_more_slots">เพิ่มจำนวนช่วงเวลา</string>
+    <string name="sc_pt_break_row">พัก %d นาที</string>
+    <string name="sc_pt_range">%1$s ถึง %2$s, %3$d นาที</string>
+    <string name="sc_pt_open_slots">เปิดช่วงเวลาด้านบน</string>
+    <string name="sc_pt_delete_slot">ลบช่วงเวลา %1$s</string>
+    <string name="sc_pt_undo">เลิกทำ</string>
+    <string name="sc_pt_available">ว่าง</string>
+    <string name="sc_pt_more_dates">อีก %d</string>
+    <string name="sc_pt_open">เปิด</string>
+    <string name="sc_pt_waiting">รอการจอง</string>
+    <string name="sc_pt_booked_of">จองแล้ว %1$d จาก %2$d</string>
+    <string name="sc_pt_reopen_slot">เปิดช่วงเวลาอีกครั้ง</string>
+    <string name="sc_pt_remove_date">ลบ %1$s</string>
+    <plurals name="sc_pt_slot_count">
+        <item quantity="other">%d ช่วงเวลา</item>
+    </plurals>
+    <plurals name="sc_pt_dates_count">
+        <item quantity="other">%d วันที่</item>
+    </plurals>
+    <!-- date and time pickers -->
+    <string name="sc_picker_hour">ชั่วโมง</string>
+    <string name="sc_picker_minute">นาที</string>
+    <string name="sc_picker_am">AM</string>
+    <string name="sc_picker_pm">PM</string>
 </resources>

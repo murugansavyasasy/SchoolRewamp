@@ -220,7 +220,7 @@
             android:id="@+id/lblClose"
             style="@style/SC.Text.Bold"
             android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fifty_four"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_weight="1"
             android:background="@drawable/sc_atr_btn_outline"
             android:gravity="center"
@@ -228,12 +228,12 @@
             android:maxLines="1"
             android:text="@string/Cancel"
             android:textColor="@color/sc_ink"
-            android:textSize="@dimen/seventeen_sp" />
+            android:textSize="@dimen/sc_btn_sp" />
 
         <LinearLayout
             android:id="@+id/lblMarkAsAbsent"
             android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fifty_four"
+            android:layout_height="@dimen/sc_btn_h"
             android:layout_marginStart="@dimen/ten"
             android:layout_weight="1"
             android:background="@drawable/sc_atr_btn_brand16"
@@ -256,7 +256,7 @@
                 android:maxLines="1"
                 android:text="@string/confirm"
                 android:textColor="@color/white"
-                android:textSize="@dimen/seventeen_sp" />
+                android:textSize="@dimen/sc_btn_sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

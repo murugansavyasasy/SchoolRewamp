@@ -1,541 +1,494 @@
 package com.vs.schoolmessenger.School.PTM.Activity
 
-import android.annotation.SuppressLint
-import android.app.AlertDialog
-import android.app.Dialog
-import android.app.TimePickerDialog
-import android.content.res.Configuration
+import android.content.Intent
 import android.util.Log
 import android.view.View
-import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.core.content.ContextCompat
+import androidx.activity.OnBackPressedCallback
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.load.engine.Engine
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.flexbox.AlignItems
 import com.google.android.flexbox.FlexDirection
 import com.google.android.flexbox.FlexWrap
 import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.android.flexbox.JustifyContent
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
-import com.vs.schoolmessenger.CommonScreens.SchoolList.AcademicYearAdapter
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.Standard
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.PTM.Adapter.CheckAvailableSlotsDate
-import com.vs.schoolmessenger.School.PTM.Adapter.CustomCalendar
 import com.vs.schoolmessenger.School.PTM.Adapter.SectionAndStandardAdapter
 import com.vs.schoolmessenger.School.PTM.Adapter.SelectedClassSection
-import com.vs.schoolmessenger.School.PTM.Adapter.SelectedDatesAdapter
 import com.vs.schoolmessenger.School.PTM.DataClass.AvailableSlotGroup
 import com.vs.schoolmessenger.School.PTM.DataClass.MeetingCreationData
 import com.vs.schoolmessenger.School.PTM.DataClass.SlotAvailability
 import com.vs.schoolmessenger.School.PTM.DataClass.StandardSection
 import com.vs.schoolmessenger.School.PTM.DataClass.ValidatedSlot
+import com.vs.schoolmessenger.School.PTM.Utils.PtmDatesDialog
+import com.vs.schoolmessenger.School.PTM.Utils.PtmDaySummary
+import com.vs.schoolmessenger.School.PTM.Utils.PtmMiniClock
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
+import com.vs.schoolmessenger.School.PTM.Utils.PtmTime
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.DateFormatterUtil
 import com.vs.schoolmessenger.Utils.SharedPreference
-import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.CreateSlotsBinding
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
-class CreateSlots : BaseActivity<CreateSlotsBinding>(),
-    View.OnClickListener {
+/** Create PTM slots: form -> check availability -> slots page (over the form) -> confirm -> success. */
+class CreateSlots : BaseActivity<CreateSlotsBinding>(), View.OnClickListener {
 
     override fun getViewBinding(): CreateSlotsBinding {
         return CreateSlotsBinding.inflate(layoutInflater)
     }
 
     private var isAccessToken: String? = null
-    private lateinit var selectedDatesAdapter: SelectedDatesAdapter
-    private var selectedSlots: List<Pair<String, SlotAvailability>> = emptyList()
     private var isStaffDetails: StaffDetails? = null
     private var appViewModel: App? = null
-    var isValidAcademicYear = false
-    var isAcademicYearId = -1
-    var isCurrentAcademicYear = true
-    var isAcademicYear: List<AcademicYear>? = null
-    private val selectedDates = ArrayList<String>()
-    var startCalendar: Calendar? = null
-    var endCalendar: Calendar? = null
-    var isSlotsCount = 1
-    var breakAfterSlots = ""
-    private var bottomSheetDialog: BottomSheetDialog? = null
-    private val itemsCategory = listOf(
-        "Select Slot Duration", "10 mins", "15 mins", "20 mins", "30 mins", "Custom"
-    )
-    private lateinit var isSlotCreateValues: MutableList<Pair<String, List<SlotAvailability>>>
-    var isSlotDuration = ""
-    var isMeetingMode = ""
-    var isBreakDuration = "0"
+    private var isAcademicYear: List<AcademicYear> = emptyList()
+    private var yearIndex = 0
+    private val selectedDates = ArrayList<String>() // dd-MM-yyyy
+    private var startCalendar: Calendar? = null
+    private var endCalendar: Calendar? = null
+    private var isSlotsCount = 1
+    private var isMeetingMode = ""
     private var isSelectedList: MutableList<SelectedClassSection> = mutableListOf()
-    var isSlotDurationCustom = false
-    var isOnlineMeeting = false
+
+    // slot lengths offered on the form; the last choice is a typed one
+    private val durations = listOf(10, 15, 20, 30)
+    private var durationIndex = -1
+    private var breakMinutes = 5
+
+    private var slotsAdapter: CheckAvailableSlotsDate? = null
+    private var slotGroups: List<AvailableSlotGroup> = emptyList()
+    private var creatingSlots = 0
+
+    // system Back closes the slots page first
+    private val slotsBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = closeSlots()
+    }
+
+    private val isCustomDuration get() = durationIndex == durations.size
+    private val isOnlineMeeting get() = isMeetingMode == "Virtual"
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
+        onBackPressedDispatcher.addCallback(this, slotsBack)
+
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
         isStaffDetails = SharedPreference.getStaffDetails(this)
-        binding.lblOnline.setOnClickListener(this)
-        binding.lblPhoneCall.setOnClickListener(this)
-        binding.rytPickFromTime.setOnClickListener(this)
-        binding.rytToTime.setOnClickListener(this)
-        binding.rytPickDurationBreak.setOnClickListener(this)
-        binding.rytPickDate.setOnClickListener(this)
-        binding.imgCountUp.setOnClickListener(this)
-        binding.imgCountDown.setOnClickListener(this)
-        binding.lblCheckAvailability.setOnClickListener(this)
-        binding.lblPerson.setOnClickListener(this)
-        binding.lblFiveMin.setOnClickListener(this)
-        binding.lblTenMin.setOnClickListener(this)
-        binding.lblTwentyMin.setOnClickListener(this)
-        binding.lblThirtyMin.setOnClickListener(this)
-
         isAccessToken = isStaffDetails!!.access_token
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
-
-        isChangeTheBackRound(binding.lblPerson)
-        isChangeTheBackRoundBreakDuration(binding.lblFiveMin)
-
-        isAcademicYear = Constant.isAcademicYearList
-        isLoadAcademicYear(isAcademicYear)
-        isValidAcademicYear = isAcademicYear?.any { it.current_academic_year } == true
-        isAcademicYearId = isAcademicYear!![0].id
-        isCurrentAcademicYear = isAcademicYear!![0].current_academic_year
-        isGetStandardSection()
-        binding.toolbarLayout.imgBack.setOnClickListener {
-            onBackPressed()
-        }
-
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        appViewModel!!.isStandardSectionList?.observe(this) { response ->
-            if (response != null) {
-                if (response.status && response.data.isNotEmpty()) {
-                    binding.rcySectionAndStandardList.visibility = View.VISIBLE
-                    loadSectionStandard(response.data)
-                } else {
-                    binding.rcySectionAndStandardList.visibility = View.GONE
-                    selectedDates.clear()
-                    selectedSlots = emptyList()
-                    isSelectedList.clear()
-                    Constant.showTopAlertPopup1(
-                        response.message
-                            ?: getString(R.string.no_standards_found_for_selected_academic_year),
-                        this,
-                        true
-                    )
-                }
-            }
+        binding.toolbarLayout.lblSchoolName.apply {
+            text = isStaffDetails!!.school_name
+            visibility = View.VISIBLE
+            typeface = ResourcesCompat.getFont(this@CreateSlots, R.font.anek_latin_semibold)
+        }
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
+
+        listOf(
+            binding.lblPerson, binding.lblPhoneCall, binding.lblOnline, binding.btnPasteLink,
+            binding.lnrAcademicYear, binding.rytPickDate, binding.rytPickFromTime, binding.rytToTime,
+            binding.rytPickDuration, binding.imgCountUp, binding.imgCountDown, binding.lblFiveMin,
+            binding.lblTenMin, binding.lblTwentyMin, binding.lblThirtyMin, binding.lblCheckAvailability,
+            binding.pageSlots.imgCloseSlots, binding.pageSlots.btnOpenSlots
+        ).forEach { it.setOnClickListener(this) }
+
+        // a red field turns normal again as soon as it is filled
+        binding.edtPurPose.doAfterTextChanged { binding.edtPurPose.isActivated = false }
+        binding.edtMobileOrLink.doAfterTextChanged { binding.rytLink.isActivated = false }
+        binding.edtSlotCustomDuration.doAfterTextChanged { binding.rytSlotCustomEdit.isActivated = false }
+
+        selectMode(binding.lblPerson)
+        selectBreak(5)
+        showSlotsCount()
+        binding.lblBreakDuration.text = "${getString(R.string.break_duration)} (${getString(R.string.minutes)})"
+        binding.switchBreak.thumbTintList = null // our own switch colours, not the theme's
+        binding.switchBreak.trackTintList = null
+        binding.switchBreak.setOnCheckedChangeListener { _, on ->
+            binding.rytNeedBreak.visibility = if (on) View.VISIBLE else View.GONE
+            if (on) binding.scrForm.post { binding.scrForm.smoothScrollTo(0, binding.scrForm.getChildAt(0).height) }
         }
 
+        observe()
 
-        appViewModel!!.isPtmSlotCreate?.observe(this) { response ->
-            Constant.hideLoading(this)
+        // years loaded on the dashboard (get-academic-year-list), current year first
+        isAcademicYear = Constant.isAcademicYearList.orEmpty()
+        if (isAcademicYear.isNotEmpty()) selectYear(0)
+    }
 
-            if (response != null) {
-                bottomSheetDialog?.dismiss()
-                if (response.status) {
-                    Constant.showTopAlertPopup(response.message, this)
-                    val mobileNumber = SharedPreference.getMobileNumber(this)
-                    val jsonObject = JsonObject().apply {
-                        addProperty(APIKeyNames.mobile_number, mobileNumber)
-                        addProperty(APIKeyNames.activity, Constant.add_points_send_ptm)
-                        addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
-                        addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
-                    }
-                    appViewModel?.isAddRewardPoints("" ?: "", jsonObject, this)
-
-                } else {
-                    Constant.showTopAlertPopup(getString(R.string.slot_creation_failed), this)
-                }
-            }
+    private fun observe() {
+        appViewModel!!.isStandardSectionList?.observe(this) { response ->
+            if (response == null) return@observe
+            val hasClasses = response.status && response.data.isNotEmpty()
+            isSelectedList.clear()
+            binding.rcySectionAndStandardList.visibility = if (hasClasses) View.VISIBLE else View.GONE
+            binding.lblNoClasses.visibility = if (hasClasses) View.GONE else View.VISIBLE
+            if (hasClasses) loadSectionStandard(response.data)
+            else binding.lblNoClasses.text = response.message
+                ?: getString(R.string.no_standards_found_for_selected_academic_year)
         }
 
         appViewModel!!.isSlotValidation?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    isShowAvailableSlot(response.data)
-                }
-            }
-        }
-
-        binding.switchBreak.setOnClickListener {
-            if (binding.switchBreak.isChecked()) {
-                isBreakDuration = "5"
-                binding.rytNeedBreak.visibility = View.VISIBLE
-            } else {
-                binding.rytNeedBreak.visibility = View.GONE
-                isBreakDuration = "0"
-            }
-        }
-        isLoadSlotDuration()
-    }
-
-    private fun loadSectionStandard(data: List<Standard>) {
-        val standardSectionList = mutableListOf<StandardSection>()
-
-        for (standard in data) {
-            for (section in standard.sections) {
-                standardSectionList.add(
-                    StandardSection(
-                        standardId = standard.id.toString(),
-                        standardName = standard.name,
-                        sectionId = section.id.toString(),
-                        sectionName = section.name
-                    )
+            Constant.hideLoading(this)
+            when {
+                response == null -> toast(getString(R.string.something_went_wrong_please_try_again_later))
+                response.status -> showSlots(response.data)
+                else -> PtmPopups.message(
+                    this, getString(R.string.no_slots_found_for_selected_date_s_and_time), response.message.orEmpty()
                 )
             }
         }
 
-        val adapter = SectionAndStandardAdapter(
-            standardSectionList,
-            this,
-            Constant.isShimmerViewDisable
-        ) { selectedList ->
-            isSelectedList = selectedList.toMutableList()
+        appViewModel!!.isPtmSlotCreate?.observe(this) { response ->
+            Constant.hideLoading(this)
+            if (response != null && response.status) {
+                addRewardPoints()
+                PtmPopups.success(this, response.message.orEmpty(), creatingSlots) {
+                    // back to the PTM list, reloaded
+                    startActivity(Intent(this, PTM::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+                    finish()
+                }
+            } else {
+                PtmPopups.message(this, getString(R.string.slot_creation_failed), response?.message.orEmpty())
+            }
         }
+    }
 
-        val flexboxLayoutManager = FlexboxLayoutManager(this).apply {
+    private fun addRewardPoints() {
+        val jsonObject = JsonObject().apply {
+            addProperty(APIKeyNames.mobile_number, SharedPreference.getMobileNumber(this@CreateSlots))
+            addProperty(APIKeyNames.activity, Constant.add_points_send_ptm)
+            addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
+            addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
+        }
+        appViewModel?.isAddRewardPoints("", jsonObject, this)
+    }
+
+    private fun toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.lblPerson, R.id.lblPhoneCall, R.id.lblOnline -> selectMode(v)
+            R.id.btnPasteLink -> binding.edtMobileOrLink.onTextContextMenuItem(android.R.id.paste)
+            R.id.lnrAcademicYear -> if (isAcademicYear.isNotEmpty()) {
+                PtmPopups.menu(v, isAcademicYear.map { it.year }, yearIndex) { if (it != yearIndex) selectYear(it) }
+            }
+
+            R.id.rytPickDate -> PtmDatesDialog(this, selectedDates) { setDates(it) }.show()
+            R.id.rytPickFromTime -> pickTime(startCalendar) { setStart(it) }
+            R.id.rytToTime -> if (startCalendar == null) {
+                toast(getString(R.string.please_select_start_time_first))
+            } else {
+                pickTime(endCalendar ?: startCalendar) { setEnd(it) }
+            }
+
+            R.id.rytPickDuration -> PtmPopups.menu(
+                v, durations.map { getString(R.string.sc_pt_mins, it) } + getString(R.string.sc_pt_custom), durationIndex
+            ) { selectDuration(it) }
+
+            R.id.imgCountUp -> {
+                isSlotsCount++
+                showSlotsCount()
+            }
+
+            R.id.imgCountDown -> if (isSlotsCount > 1) {
+                isSlotsCount--
+                showSlotsCount()
+            }
+
+            R.id.lblFiveMin -> selectBreak(5)
+            R.id.lblTenMin -> selectBreak(10)
+            R.id.lblTwentyMin -> selectBreak(20)
+            R.id.lblThirtyMin -> selectBreak(30)
+            R.id.lblCheckAvailability -> isCheckAvailableSlots()
+            R.id.imgCloseSlots -> closeSlots()
+            R.id.btnOpenSlots -> confirmSlots()
+        }
+    }
+
+    // ---------------- form ----------------
+
+    private fun selectMode(tile: View) {
+        val ticks = listOf(
+            Triple(binding.lblPerson, binding.txtlblPerson, binding.ticklblPerson),
+            Triple(binding.lblPhoneCall, binding.txtlblPhoneCall, binding.ticklblPhoneCall),
+            Triple(binding.lblOnline, binding.txtlblOnline, binding.ticklblOnline)
+        )
+        for ((box, label, tick) in ticks) {
+            val on = box === tile
+            box.isSelected = on
+            tick.visibility = if (on) View.VISIBLE else View.GONE
+            label.typeface =
+                ResourcesCompat.getFont(this, if (on) R.font.anek_latin_bold else R.font.anek_latin_semibold)
+        }
+        // values the slot API expects in meeting_mode
+        isMeetingMode = when (tile.id) {
+            R.id.lblOnline -> "Virtual"
+            R.id.lblPhoneCall -> "Phone Call"
+            else -> "In Person"
+        }
+        binding.lnrLink.visibility = if (isOnlineMeeting) View.VISIBLE else View.GONE
+    }
+
+    private fun selectYear(index: Int) {
+        yearIndex = index
+        binding.lblAcademicYear.text = isAcademicYear[index].year
+        isSelectedList.clear()
+        binding.rcySectionAndStandardList.adapter = null
+        binding.lblNoClasses.visibility = View.GONE
+        // academic_year_id = the picked year's id from the year list
+        appViewModel!!.isGetStandardSection(isAccessToken!!, isAcademicYear[index].id, this)
+    }
+
+    private fun loadSectionStandard(data: List<Standard>) {
+        val sections = data.flatMap { standard ->
+            standard.sections.map { section ->
+                StandardSection(
+                    standardId = standard.id.toString(),
+                    standardName = standard.name,
+                    sectionId = section.id.toString(),
+                    sectionName = section.name
+                )
+            }
+        }.toMutableList()
+        binding.rcySectionAndStandardList.layoutManager = FlexboxLayoutManager(this).apply {
             flexDirection = FlexDirection.ROW
             flexWrap = FlexWrap.WRAP
             justifyContent = JustifyContent.FLEX_START
             alignItems = AlignItems.FLEX_START
         }
-
-        binding.rcySectionAndStandardList.layoutManager = flexboxLayoutManager
-        binding.rcySectionAndStandardList.adapter = adapter
-
+        binding.rcySectionAndStandardList.adapter =
+            SectionAndStandardAdapter(sections, this, Constant.isShimmerViewDisable) { selectedList ->
+                isSelectedList = selectedList.toMutableList()
+                binding.rytClasses.isActivated = false
+            }
     }
 
-
-    private fun isLoadAcademicYear(isAcademicYear: List<AcademicYear>?) {
-        val adapter = AcademicYearAdapter(this, isAcademicYear)
-        binding.isSpinner.adapter = adapter
-        binding.isSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>, view: View?, position: Int, id: Long
-            ) {
-                adapter.selectedPosition = position
-                val selectedOption = isAcademicYear!![position]
-                isAcademicYearId = selectedOption.id
-                isCurrentAcademicYear = selectedOption.current_academic_year
-                Log.d(
-                    "DropdownMenu",
-                    "Clicked Standard Year: ID = ${selectedOption.id}, Year = ${selectedOption.year}, Current = ${selectedOption.current_academic_year}"
-                )
-                isSelectedList.clear()
-                isGetStandardSection()
+    private fun setDates(dates: List<String>) {
+        val today = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).format(Calendar.getInstance().time)
+        val now = Calendar.getInstance()
+        selectedDates.clear()
+        for (date in dates) {
+            // today only while the chosen times are still ahead
+            val rejected = when {
+                date != today -> null
+                startCalendar?.before(now) == true -> R.string.cannot_select_today_because_from_time_is_already_past
+                endCalendar?.before(now) == true -> R.string.cannot_select_today_because_to_time_is_already_past
+                else -> null
             }
+            if (rejected == null) selectedDates.add(date) else toast(getString(rejected))
+        }
+        showDates()
+    }
 
-            override fun onNothingSelected(parent: AdapterView<*>) {}
+    private fun showDates() {
+        binding.flxDates.visibility = if (selectedDates.isEmpty()) View.GONE else View.VISIBLE
+        if (selectedDates.isNotEmpty()) binding.rytPickDate.isActivated = false
+        PtmDatesDialog.fillChips(this, binding.flxDates, selectedDates) { date ->
+            selectedDates.remove(date)
+            showDates()
         }
     }
 
-
-    private fun isGetStandardSection() {
-        appViewModel!!.isGetStandardSection(isAccessToken!!, isAcademicYearId, this)
+    private fun pickTime(current: Calendar?, onPicked: (Calendar) -> Unit) {
+        val shown = current ?: Calendar.getInstance()
+        ScTimePickerDialog(this, { _, hour, minute ->
+            onPicked(Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, hour)
+                set(Calendar.MINUTE, minute)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            })
+        }, shown.get(Calendar.HOUR_OF_DAY), shown.get(Calendar.MINUTE)).show()
     }
 
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.imgBack -> {
-                onBackPressed()
-            }
+    private fun setStart(time: Calendar) {
+        val now = Calendar.getInstance().apply {
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val today = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).format(now.time)
+        if (today in selectedDates && time.before(now)) {
+            toast(getString(R.string.cannot_select_past_time_when_today_is_selected))
+            return
+        }
+        startCalendar = time
+        endCalendar = null // the end is picked again after a new start
+        showTimes()
+    }
 
-            R.id.lblPerson -> {
-                isChangeTheBackRound(binding.lblPerson)
-            }
+    private fun setEnd(time: Calendar) {
+        val start = startCalendar ?: return
+        val error = when {
+            time.timeInMillis == start.timeInMillis -> R.string.start_time_and_end_time_cannot_be_the_same
+            time.before(start) -> R.string.end_time_cannot_be_before_start_time
+            else -> null
+        }
+        if (error != null) toast(getString(error))
+        endCalendar = if (error == null) time else null
+        showTimes()
+    }
 
-            R.id.lblOnline -> {
-                isChangeTheBackRound(binding.lblOnline)
-            }
+    private fun timeText(time: Calendar?): String =
+        time?.let { SimpleDateFormat("hh:mm a", Locale.ENGLISH).format(it.time) }.orEmpty()
 
-            R.id.lblPhoneCall -> {
-                isChangeTheBackRound(binding.lblPhoneCall)
-            }
+    private fun showTimes() {
+        showTime(startCalendar, binding.rytPickFromTime, binding.clkFrom, binding.capFrom, binding.lblFromTime)
+        showTime(endCalendar, binding.rytToTime, binding.clkTo, binding.capTo, binding.lblToTime)
+    }
 
-            R.id.rytPickDate -> {
-                showCalendarDialog()
-            }
+    private fun showTime(time: Calendar?, field: View, clock: PtmMiniClock, caption: TextView, value: TextView) {
+        val text = timeText(time)
+        clock.setTime(text)
+        value.text = text
+        value.visibility = if (time == null) View.GONE else View.VISIBLE
+        captionStyle(caption, time != null)
+        if (time != null) field.isActivated = false
+    }
 
-            R.id.lblFiveMin -> {
-                isChangeTheBackRoundBreakDuration(binding.lblFiveMin)
-            }
+    /** The caption is the field's own text until it has a value, then a small label over it. */
+    private fun captionStyle(caption: TextView, small: Boolean) {
+        caption.setTextSize(
+            android.util.TypedValue.COMPLEX_UNIT_PX,
+            resources.getDimension(if (small) R.dimen.sc_pt_small_sp else R.dimen.sc_pt_label_sp)
+        )
+        caption.setTextColor(getColor(if (small) R.color.sc_ink_secondary else R.color.sc_ink))
+    }
 
-            R.id.lblTenMin -> {
-                isChangeTheBackRoundBreakDuration(binding.lblTenMin)
-            }
+    private fun selectDuration(index: Int) {
+        durationIndex = index
+        binding.capDuration.visibility = View.VISIBLE
+        binding.lblDuration.text =
+            if (isCustomDuration) getString(R.string.sc_pt_custom) else getString(R.string.sc_pt_mins, durations[index])
+        binding.rytPickDuration.isActivated = false
+        binding.rytSlotCustomEdit.visibility = if (isCustomDuration) View.VISIBLE else View.GONE
+        if (isCustomDuration) binding.edtSlotCustomDuration.requestFocus()
+    }
 
-            R.id.lblTwentyMin -> {
-                isChangeTheBackRoundBreakDuration(binding.lblTwentyMin)
-            }
+    private fun showSlotsCount() {
+        binding.lblSlotsCount.text =
+            resources.getQuantityString(R.plurals.sc_pt_slot_count, isSlotsCount, isSlotsCount)
+        binding.imgCountDown.alpha = if (isSlotsCount > 1) 1f else 0.35f
+    }
 
-            R.id.lblThirtyMin -> {
-                isChangeTheBackRoundBreakDuration(binding.lblThirtyMin)
-            }
-
-            R.id.imgCountUp -> {
-                isSlotsCount++
-                binding.lblSlotsCount.text = isSlotsCount.toString()
-            }
-
-            R.id.imgCountDown -> {
-                if (isSlotsCount > 1) {
-                    isSlotsCount--
-                }
-                binding.lblSlotsCount.text = isSlotsCount.toString()
-            }
-
-
-            R.id.rytPickDurationBreak -> {
-                isLoadSlotDuration()
-            }
-
-            R.id.rytPickFromTime -> {
-                val calendar = Calendar.getInstance()
-
-                val originalLocale = Locale.getDefault()
-                Locale.setDefault(Locale.ENGLISH)
-
-                val config = Configuration(this.resources.configuration)
-                config.setLocale(Locale.ENGLISH)
-                this.resources.updateConfiguration(config, this.resources.displayMetrics)
-                TimePickerDialog(
-                    this,
-                    { _, hour, minute ->
-                        val now = Calendar.getInstance()
-                        val chosenTime = Calendar.getInstance().apply {
-                            set(Calendar.HOUR_OF_DAY, hour)
-                            set(Calendar.MINUTE, minute)
-                            set(Calendar.SECOND, 0)
-                            set(Calendar.MILLISECOND, 0)
-                        }
-
-                        Locale.setDefault(originalLocale)
-                        this.resources.updateConfiguration(
-                            Configuration(this.resources.configuration).apply {
-                                setLocale(originalLocale)
-                            },
-                            this.resources.displayMetrics
-                        )
-                        // Format today and compare properly
-                        val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-                        val todayStr = sdf.format(now.time)
-
-                        // Normalize selectedDates format to dd-MM-yyyy
-                        val normalizedSelectedDates = selectedDates.map {
-                            try {
-                                // Try to parse any format like dd-MMM-yyyy or yyyy-MM-dd
-                                val parsed =
-                                    SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).parse(it)
-                                sdf.format(parsed!!)
-                            } catch (e: Exception) {
-                                it
-                            }
-                        }
-
-                        // Case: multiple dates including today
-                        if (normalizedSelectedDates.contains(todayStr)) {
-                            val nowTime = Calendar.getInstance().apply {
-                                set(Calendar.SECOND, 0)
-                                set(Calendar.MILLISECOND, 0)
-                            }
-                            if (chosenTime.before(nowTime)) {
-                                Toast.makeText(
-                                    this,
-                                    getString(R.string.cannot_select_past_time_when_today_is_selected),
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                                return@TimePickerDialog
-                            }
-                        }
-                        // Save and display
-                        startCalendar = chosenTime
-                        binding.lblFromTime.text =
-                            SimpleDateFormat(
-                                "hh:mm a",
-                                Locale.ENGLISH
-                            ).format(startCalendar!!.time)
-
-                        // Reset end time
-                        binding.lblToTime.text = "End with"
-                        endCalendar = null
-                    },
-                    calendar.get(Calendar.HOUR_OF_DAY),
-                    calendar.get(Calendar.MINUTE),
-                    false
-                ).show()
-            }
-
-            R.id.rytToTime -> {
-                if (startCalendar == null) {
-                    Toast.makeText(
-                        this,
-                        getString(R.string.please_select_start_time_first), Toast.LENGTH_SHORT
-                    )
-                        .show()
-                    return
-                }
-
-                val calendar = Calendar.getInstance()
-
-                val originalLocale = Locale.getDefault()
-                Locale.setDefault(Locale.ENGLISH)
-
-                val config = Configuration(this.resources.configuration)
-                config.setLocale(Locale.ENGLISH)
-                this.resources.updateConfiguration(config, this.resources.displayMetrics)
-                TimePickerDialog(
-                    this,
-                    { _, hour, minute ->
-                        endCalendar = Calendar.getInstance().apply {
-                            set(Calendar.HOUR_OF_DAY, hour)
-                            set(Calendar.MINUTE, minute)
-                            set(Calendar.SECOND, 0)
-                            set(Calendar.MILLISECOND, 0)
-                        }
-
-                        Locale.setDefault(originalLocale)
-                        this.resources.updateConfiguration(
-                            Configuration(this.resources.configuration).apply {
-                                setLocale(originalLocale)
-                            },
-                            this.resources.displayMetrics
-                        )
-
-
-                        when {
-                            endCalendar!!.before(startCalendar) -> {
-                                Toast.makeText(
-                                    this,
-                                    getString(R.string.end_time_cannot_be_before_start_time),
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                                binding.lblToTime.text = "End with"
-                                endCalendar = null
-                            }
-
-                            endCalendar!!.timeInMillis == startCalendar!!.timeInMillis -> {
-                                Toast.makeText(
-                                    this,
-                                    getString(R.string.start_time_and_end_time_cannot_be_the_same),
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                                binding.lblToTime.text = "End with"
-                                endCalendar = null
-                            }
-
-                            else -> {
-                                binding.lblToTime.text = SimpleDateFormat(
-                                    "hh:mm a",
-                                    Locale.ENGLISH
-                                ).format(endCalendar!!.time)
-                            }
-                        }
-                    },
-                    calendar.get(Calendar.HOUR_OF_DAY),
-                    calendar.get(Calendar.MINUTE),
-                    false
-                ).show()
-            }
-
-            R.id.lblCheckAvailability -> {
-                isCheckAvailableSlots()
-            }
+    private fun selectBreak(minutes: Int) {
+        breakMinutes = minutes
+        listOf(
+            binding.lblFiveMin to 5, binding.lblTenMin to 10, binding.lblTwentyMin to 20, binding.lblThirtyMin to 30
+        ).forEach { (chip, value) ->
+            chip.text = value.toString()
+            chip.isSelected = value == minutes
         }
     }
 
-    fun isCheckAvailableSlots() {
-        val meetingData = validateMeetingInputs()
-        if (meetingData != null) {
-            val jsonArray = JsonArray()
-
-            for (i in meetingData.selectedDates.indices) {
-                val jsonObject = JsonObject()
-                jsonObject.addProperty("date", DateFormatterUtil.normalizeToApiFormat(meetingData.selectedDates[i]))
-                jsonObject.addProperty("event_name", meetingData.purpose)
-                jsonObject.addProperty("from_time", formatTimeWithAMPM(meetingData.fromTime))
-                jsonObject.addProperty("to_time", formatTimeWithAMPM(meetingData.toTime))
-                jsonObject.addProperty("duration", meetingData.slotDuration)
-                jsonObject.addProperty("event_link", meetingData.meetingLink)
-                jsonObject.addProperty("break_time", meetingData.break_time)
-                jsonObject.addProperty("meeting_mode", meetingData.meetingMode)
-
-                // Prepare class-section JSON
-                val isStdSecJsonArray = JsonArray()
-                for (section in meetingData.selectedSections) {
-                    val isStdSecJsonArrayObj = JsonObject()
-                    isStdSecJsonArrayObj.addProperty("section_id", section.section_id)
-                    isStdSecJsonArrayObj.addProperty("class_id", section.class_id)
-                    isStdSecJsonArray.add(isStdSecJsonArrayObj)
-                }
-
-                // Break duration in minutes
-                val breakMinutes =
-                    if (!meetingData.break_time.isNullOrEmpty() && meetingData.break_time != "0") {
-                        meetingData.break_time.toInt()
-                    } else 0
-
-                if (binding.switchBreak.isChecked()) {
-                    breakAfterSlots = binding.lblSlotsCount.text.toString()
-                } else {
-                    breakAfterSlots = "0"
-                }
-                // Debug logs (helpful during testing)
-                Log.d(
-                    "SlotCalc",
-                    "from=${formatTimeWithAMPM(meetingData.fromTime)} to=${
-                        formatTimeWithAMPM(meetingData.toTime)
-                    } " +
-                            "slotDuration=${meetingData.slotDuration} breakMinutes=$breakMinutes breakAfterSlots=$breakAfterSlots"
-                )
-
-                // Generate time slots
-                val slotsTiming = splitIntoSlots(
-                    startTime = formatTimeWithAMPM(meetingData.fromTime),
-                    endTime = formatTimeWithAMPM(meetingData.toTime),
-                    slotDurationMinutes = meetingData.slotDuration.toInt(),
-                    breakMinutes = breakMinutes,
-                    breakAfterSlots = breakAfterSlots.toInt()
-                )
-
-                // Build slots JSON array
-                val isSlotsDateJsonArray = JsonArray()
-                for (slot in slotsTiming) {
-                    val slotObj = JsonObject()
-                    slotObj.addProperty("from_time", slot.fromTime)
-                    slotObj.addProperty("to_time", slot.toTime)
-                    isSlotsDateJsonArray.add(slotObj)
-                }
-
-                jsonObject.add("slots", isSlotsDateJsonArray)
-                jsonObject.add("std_sec_details", isStdSecJsonArray)
-                jsonArray.add(jsonObject)
-            }
-
-            Log.d("jsonArray", jsonArray.toString())
-            appViewModel!!.isSlotValidationForStaff(isAccessToken!!, jsonArray, this)
+    /** Marks every missing field red, names the first one, and scrolls to it. Null = something is missing. */
+    private fun validateMeetingInputs(): MeetingCreationData? {
+        val purpose = binding.edtPurPose.text.toString().trim()
+        val link = binding.edtMobileOrLink.text.toString().trim()
+        val minutes = when {
+            durationIndex < 0 -> 0
+            isCustomDuration -> binding.edtSlotCustomDuration.text.toString().trim().toIntOrNull() ?: 0
+            else -> durations[durationIndex]
         }
+        val customError = if (binding.edtSlotCustomDuration.text.isNullOrBlank()) R.string.enter_the_slot_duration
+        else R.string.minutes_should_greater_then_zero
+        val checks = listOf(
+            Triple(binding.edtPurPose, purpose.isEmpty(), R.string.enter_the_purpose_of_meeting),
+            Triple(binding.rytLink, isOnlineMeeting && link.isEmpty(), R.string.paste_the_meeting_link),
+            Triple(binding.rytClasses, isSelectedList.isEmpty(), R.string.select_section_and_standard),
+            Triple(binding.rytPickDate, selectedDates.isEmpty(), R.string.kindly_select_the_date),
+            Triple(binding.rytPickFromTime, startCalendar == null, R.string.kindly_select_the_start_time),
+            Triple(binding.rytToTime, endCalendar == null, R.string.kindly_select_the_end_time),
+            Triple(binding.rytPickDuration, durationIndex < 0, R.string.kindly_select_the_slot_duration),
+            Triple(binding.rytSlotCustomEdit, isCustomDuration && minutes == 0, customError)
+        )
+        checks.forEach { (field, missing, _) -> field.isActivated = missing }
+        checks.firstOrNull { it.second }?.let { (field, _, message) ->
+            toast(getString(message))
+            val at = android.graphics.Rect()
+            field.getDrawingRect(at)
+            binding.scrForm.offsetDescendantRectToMyCoords(field, at)
+            binding.scrForm.smoothScrollTo(0, (at.top - resources.getDimensionPixelSize(R.dimen.sixty)).coerceAtLeast(0))
+            return null
+        }
+        return MeetingCreationData(
+            purpose = purpose,
+            meetingMode = isMeetingMode,
+            meetingLink = if (isOnlineMeeting) link else "",
+            selectedSections = isSelectedList,
+            selectedDates = selectedDates,
+            fromTime = timeText(startCalendar),
+            toTime = timeText(endCalendar),
+            slotDuration = minutes.toString(),
+            slotsCount = isSlotsCount.toString(),
+            break_time = if (binding.switchBreak.isChecked) breakMinutes.toString() else "0"
+        )
+    }
+
+    private fun sectionsJson(meetingData: MeetingCreationData) = JsonArray().apply {
+        for (section in meetingData.selectedSections) add(JsonObject().apply {
+            addProperty("section_id", section.section_id)
+            addProperty("class_id", section.class_id)
+        })
+    }
+
+    // every value comes from the form above
+    private fun isCheckAvailableSlots() {
+        val meetingData = validateMeetingInputs() ?: return
+        val slotsTiming = splitIntoSlots(
+            startTime = meetingData.fromTime,
+            endTime = meetingData.toTime,
+            slotDurationMinutes = meetingData.slotDuration.toInt(),
+            breakMinutes = meetingData.break_time!!.toInt(),
+            breakAfterSlots = if (binding.switchBreak.isChecked) isSlotsCount else 0
+        )
+        if (slotsTiming.isEmpty()) {
+            // the slot is longer than the chosen time
+            binding.rytPickDuration.isActivated = true
+            toast(getString(R.string.no_slots_found_for_selected_date_s_and_time))
+            return
+        }
+        val jsonArray = JsonArray()
+        for (date in meetingData.selectedDates) {
+            jsonArray.add(JsonObject().apply {
+                addProperty("date", DateFormatterUtil.normalizeToApiFormat(date))
+                addProperty("event_name", meetingData.purpose)
+                addProperty("from_time", meetingData.fromTime)
+                addProperty("to_time", meetingData.toTime)
+                addProperty("duration", meetingData.slotDuration)
+                addProperty("event_link", meetingData.meetingLink)
+                addProperty("break_time", meetingData.break_time)
+                addProperty("meeting_mode", meetingData.meetingMode)
+                add("slots", JsonArray().apply {
+                    for (slot in slotsTiming) add(JsonObject().apply {
+                        addProperty("from_time", slot.fromTime)
+                        addProperty("to_time", slot.toTime)
+                    })
+                })
+                add("std_sec_details", sectionsJson(meetingData))
+            })
+        }
+        Constant.showLoading(this)
+        appViewModel!!.isSlotValidationForStaff(isAccessToken!!, jsonArray, this)
     }
 
     // --- slot generator ---
@@ -649,404 +602,100 @@ class CreateSlots : BaseActivity<CreateSlotsBinding>(),
         }
     }
 
-    fun isCreateSlots() {
+    // ---------------- slots page ----------------
+
+    /** [data] = validation response: every slot of each date, available or not. */
+    private fun showSlots(data: List<ValidatedSlot>?) {
+        val meetingData = validateMeetingInputs() ?: return
+        slotGroups = data.orEmpty().filter { !it.slots.isNullOrEmpty() }
+            .map { AvailableSlotGroup(it.date, it.slots.sortedBy { s -> PtmTime.minutes(s.slot_from) ?: 0 }.toMutableList()) }
+        if (slotGroups.isEmpty()) {
+            PtmPopups.message(this, getString(R.string.no_slots_found_for_selected_date_s_and_time), "")
+            return
+        }
+        val page = binding.pageSlots
+        page.lblSlotsTitle.text = if (slotGroups.size == 1) Constant.formatDatepostedby(slotGroups[0].date)
+        else resources.getQuantityString(R.plurals.sc_pt_dates_count, slotGroups.size, slotGroups.size)
+        page.lblSlotsSub.text = getString(
+            R.string.sc_pt_range, meetingData.fromTime, meetingData.toTime, meetingData.slotDuration.toInt()
+        )
+        slotsAdapter = CheckAvailableSlotsDate(slotGroups) { showOpenButton() }
+        page.rcySlots.layoutManager = LinearLayoutManager(this)
+        page.rcySlots.adapter = slotsAdapter
+        showOpenButton()
+
+        slotsBack.isEnabled = true
+        currentFocus?.clearFocus()
+        page.root.visibility = View.VISIBLE
+        page.root.alpha = 0f
+        page.root.translationY = resources.getDimension(R.dimen.twenty_eight)
+        page.root.animate().alpha(1f).translationY(0f).setDuration(260).start()
+    }
+
+    private fun showOpenButton() {
+        val any = slotsAdapter?.slotsToOpen().orEmpty().isNotEmpty()
+        binding.pageSlots.btnOpenSlots.isEnabled = any
+        binding.pageSlots.lblOpenSlots.isEnabled = any
+        binding.pageSlots.imgOpenSlots.setColorFilter(getColor(if (any) R.color.white else R.color.sc_pt_grey))
+    }
+
+    private fun closeSlots() {
+        slotsBack.isEnabled = false
+        val page = binding.pageSlots.root
+        page.animate().alpha(0f).translationY(resources.getDimension(R.dimen.twenty_eight)).setDuration(180)
+            .withEndAction { page.visibility = View.GONE }.start()
+    }
+
+    override fun onBackPressed() {
+        if (slotsBack.isEnabled) closeSlots() else super.onBackPressed()
+    }
+
+    private fun confirmSlots() {
+        val adapter = slotsAdapter ?: return
+        val meetingData = validateMeetingInputs() ?: return
+        val open = adapter.slotsToOpen()
+        if (open.isEmpty()) {
+            toast(getString(R.string.please_select_at_least_one_available_slot))
+            return
+        }
+        val days = slotGroups.map { group ->
+            PtmDaySummary(
+                date = Constant.formatDatepostedby(group.date),
+                minutes = meetingData.slotDuration.toInt(),
+                from = group.slots.first().slot_from,
+                to = group.slots.last().slot_to,
+                slots = adapter.openState(group.date)
+            )
+        }
+        PtmPopups.confirm(
+            this, getString(R.string.confirm_slot_creation),
+            getString(R.string.are_you_sure_you_want_to_create_slots_for_the_selected_dates), days
+        ) { isCreateSlots(meetingData, open) }
+    }
+
+    private fun isCreateSlots(meetingData: MeetingCreationData, open: List<Pair<String, SlotAvailability>>) {
         val jsonArray = JsonArray()
-        val meetingData = validateMeetingInputs()
-
-        for (i in isSlotCreateValues.indices) {
-            val date = isSlotCreateValues[i].first
-            val slotsForDate = isSlotCreateValues[i].second
-
-            val jsonObject = JsonObject().apply {
+        for ((date, slots) in open.groupBy({ it.first }, { it.second })) {
+            jsonArray.add(JsonObject().apply {
                 addProperty("date", date)
-                addProperty("event_name", meetingData!!.purpose)
-                addProperty("from_time", formatTimeWithAMPM(meetingData.fromTime))
-                addProperty("to_time", formatTimeWithAMPM(meetingData.toTime))
+                addProperty("event_name", meetingData.purpose)
+                addProperty("from_time", meetingData.fromTime)
+                addProperty("to_time", meetingData.toTime)
                 addProperty("duration", meetingData.slotDuration.toInt())
                 addProperty("event_link", meetingData.meetingLink)
-                addProperty("break_time", isBreakDuration.toInt())
+                addProperty("break_time", meetingData.break_time!!.toInt())
                 addProperty("meeting_mode", meetingData.meetingMode)
-            }
-
-            val isStdSecJsonArray = JsonArray()
-            for (section in meetingData!!.selectedSections) {
-                val isStdSecJsonObject = JsonObject()
-                isStdSecJsonObject.addProperty("section_id", section.section_id)
-                isStdSecJsonObject.addProperty("class_id", section.class_id)
-                isStdSecJsonArray.add(isStdSecJsonObject)
-            }
-            jsonObject.add("std_sec_details", isStdSecJsonArray)
-
-            val isSlotsDateJsonArray = JsonArray()
-            for (slot in slotsForDate) {
-                val isSlotsDateJsonObject = JsonObject()
-                isSlotsDateJsonObject.addProperty("from_time", formatTimeWithAMPM(slot.slot_from))
-                isSlotsDateJsonObject.addProperty("to_time", formatTimeWithAMPM(slot.slot_to))
-                isSlotsDateJsonArray.add(isSlotsDateJsonObject)
-            }
-            jsonObject.add("slots", isSlotsDateJsonArray)
-
-            jsonArray.add(jsonObject)
+                add("std_sec_details", sectionsJson(meetingData))
+                add("slots", JsonArray().apply {
+                    for (slot in slots) add(JsonObject().apply {
+                        addProperty("from_time", formatTimeWithAMPM(slot.slot_from))
+                        addProperty("to_time", formatTimeWithAMPM(slot.slot_to))
+                    })
+                })
+            })
         }
-
-        Log.d("isCreateSlots", jsonArray.toString())
+        creatingSlots = open.size
+        Constant.showLoading(this)
         appViewModel!!.isSlotCreating(isAccessToken!!, jsonArray, this)
     }
-
-
-    private fun isShowAvailableSlot(data: List<ValidatedSlot>) {
-        // 1. Keep all slots (Available + Not Available) for display
-        val allSlotsList = data.filter { it.slots.isNotEmpty() }
-
-        if (allSlotsList.isEmpty()) {
-            Constant.showSendConfirmationDialog(
-                this,
-                "Oops",
-                "Ok",
-                "Cancel",
-                "",
-                getString(R.string.no_slots_found_for_selected_date_s_and_time)
-            )
-            { confirmed ->
-                if (confirmed) {
-                    return@showSendConfirmationDialog
-                }
-            }
-        }
-
-        // ✅ Prevent reopening if already open
-        if (bottomSheetDialog != null && bottomSheetDialog!!.isShowing) {
-            return  // Exit immediately if already showing
-        }
-
-        // 2. Setup bottom sheet
-        bottomSheetDialog = BottomSheetDialog(this, R.style.BottomSheetDialogTheme)
-        val view = layoutInflater.inflate(R.layout.checkslot_create, null)
-        bottomSheetDialog!!.setContentView(view)
-
-        val rcySlotDate = view.findViewById<RecyclerView>(R.id.rcySlotDate)
-        val lblCreateSlot = view.findViewById<TextView>(R.id.lblCreateSlot)
-        val imgClose = view.findViewById<ImageView>(R.id.imgClose)
-
-        // 3. Prepare grouped data (date → slots)
-        val groupedData = allSlotsList.map { slot ->
-            AvailableSlotGroup(slot.date, slot.slots.toMutableList())
-        }
-
-        // 4. Adapter handles selection; you’ll track only available slot selections
-        val adapter = CheckAvailableSlotsDate(this, groupedData) { updatedList ->
-            selectedSlots = updatedList
-        }
-
-        rcySlotDate.layoutManager = GridLayoutManager(this, 1)
-        rcySlotDate.adapter = adapter
-
-        // 5. Handle create slot click
-        lblCreateSlot?.setOnClickListener {
-            val availableSlots = selectedSlots.filter { (_, slot) ->
-                slot.slot_availablity.equals("Available", true)
-            }
-
-            if (availableSlots.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.please_select_at_least_one_available_slot),
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
-            }
-
-            val dialogBuilder = AlertDialog.Builder(this)
-            dialogBuilder.setTitle(getString(R.string.confirm_slot_creation))
-            dialogBuilder.setMessage(getString(R.string.are_you_sure_you_want_to_create_slots_for_the_selected_dates))
-            dialogBuilder.setPositiveButton(getString(R.string.Yes)) { dialog, _ ->
-                isSlotCreateValues = availableSlots
-                    .groupBy { it.first } // date
-                    .map { (date, slots) -> date to slots.map { it.second } }
-                    .toMutableList()
-
-                Constant.showLoading(this)
-                isCreateSlots()
-                dialog.dismiss()
-            }
-            dialogBuilder.setNegativeButton(getString(R.string.No)) { dialog, _ ->
-                dialog.dismiss()
-            }
-            dialogBuilder.create().show()
-        }
-
-        // 6. Show bottom sheet full height
-        bottomSheetDialog!!.show()
-
-        val bottomSheet =
-            bottomSheetDialog!!.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
-        bottomSheet?.let { sheet ->
-            val behavior = BottomSheetBehavior.from(sheet)
-            behavior.state = BottomSheetBehavior.STATE_EXPANDED
-            behavior.isFitToContents = true
-            behavior.skipCollapsed = true
-        }
-
-        bottomSheetDialog!!.setOnDismissListener {
-            bottomSheetDialog = null
-        }
-
-        imgClose.setOnClickListener { bottomSheetDialog!!.dismiss() }
-    }
-
-    fun dismissBottomSheet() {
-        bottomSheetDialog?.dismiss()
-    }
-
-
-    private fun validateMeetingInputs(): MeetingCreationData? {
-        if (binding.edtPurPose.text.toString().isEmpty()) {
-
-            binding.edtPurPose.error = getString(R.string.enter_the_purpose_of_meeting)
-            return null
-        }
-
-        if (isMeetingMode.isEmpty()) {
-            Toast.makeText(this, getString(R.string.select_meeting_mode), Toast.LENGTH_SHORT).show()
-            return null
-        }
-
-        if (isOnlineMeeting && binding.edtMobileOrLink.text.toString().isEmpty()) {
-
-            binding.edtMobileOrLink.error = getString(R.string.paste_the_meeting_link)
-            return null
-        }
-
-        if (isSelectedList.isEmpty()) {
-            Toast.makeText(
-                this,
-                getString(R.string.select_section_and_standard),
-                Toast.LENGTH_SHORT
-            ).show()
-            return null
-        }
-
-        if (selectedDates.isEmpty()) {
-            Toast.makeText(this, getString(R.string.kindly_select_the_date), Toast.LENGTH_SHORT)
-                .show()
-            return null
-        }
-
-        if (binding.lblFromTime.text.toString() == "Start with") {
-            Toast.makeText(
-                this,
-                getString(R.string.kindly_select_the_start_time), Toast.LENGTH_SHORT
-            ).show()
-            return null
-        }
-
-        if (binding.lblToTime.text.toString() == "End with") {
-            Toast.makeText(this, getString(R.string.kindly_select_the_end_time), Toast.LENGTH_SHORT)
-                .show()
-            return null
-        }
-        if (isSlotDuration == "Select Slot Duration") {
-            Toast.makeText(
-                this,
-                getString(R.string.kindly_select_the_slot_duration), Toast.LENGTH_SHORT
-            ).show()
-            return null
-        }
-
-        if (isSlotDurationCustom && binding.edtSlotCustomDuration.text.toString().isEmpty()) {
-            binding.edtSlotCustomDuration.error = getString(R.string.enter_the_slot_duration)
-            return null
-        }
-
-        if (isSlotDurationCustom) {
-            val durationText = binding.edtSlotCustomDuration.text.toString().trim()
-            val duration = durationText.toIntOrNull() ?: 0
-            if (duration == 0) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.minutes_should_greater_then_zero),
-                    Toast.LENGTH_SHORT
-                ).show()
-                return null
-            }
-        }
-
-        if (binding.switchBreak.isChecked() && isBreakDuration.isEmpty()) {
-            Toast.makeText(this, getString(R.string.select_the_break_duration), Toast.LENGTH_SHORT)
-                .show()
-            return null
-        }
-        if (isSlotDurationCustom) {
-            isSlotDuration = binding.edtSlotCustomDuration.text.toString()
-        }
-        return MeetingCreationData(
-            purpose = binding.edtPurPose.text.toString(),
-            meetingMode = isMeetingMode,
-            meetingLink = binding.edtMobileOrLink.text.toString(),
-            selectedSections = isSelectedList,
-            selectedDates = selectedDates,
-            fromTime = binding.lblFromTime.text.toString(),
-            toTime = binding.lblToTime.text.toString(),
-            slotDuration = isSlotDuration,
-            slotsCount = binding.lblSlotsCount.text.toString(),
-            break_time = isBreakDuration
-        )
-    }
-
-    fun isLoadSlotDuration() {
-        val adapter = SpinnerLoadingAdapter(this, itemsCategory)
-        binding.spinnerSlotDuration.adapter = adapter
-
-        binding.spinnerSlotDuration.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    isSlotDuration = itemsCategory.get(position)
-
-                    if (position != 0 && itemsCategory[position] != "Custom") {
-                        val parts = itemsCategory[position].split(" ")
-                        val number = parts[0]
-                        isSlotDuration = number
-                    }
-                    if (isSlotDuration == "Custom") {
-                        binding.rytSlotCustomEdit.visibility = View.VISIBLE
-                        isSlotDurationCustom = true
-                    } else {
-                        binding.rytSlotCustomEdit.visibility = View.GONE
-                        isSlotDurationCustom = false
-                    }
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
-    }
-
-    @SuppressLint("NotifyDataSetChanged")
-    private fun showCalendarDialog() {
-        val dialog = Dialog(this)
-        dialog.setContentView(R.layout.dialog_calendar)
-        dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-
-        val calendarView = dialog.findViewById<CustomCalendar>(R.id.customCalendar)
-        val btnSave = dialog.findViewById<TextView>(R.id.btnSaveCalendar)
-
-        calendarView.setOnCancelListener {
-            dialog.dismiss()
-        }
-
-        calendarView.setSelectedDates(selectedDates)
-
-        btnSave.setOnClickListener {
-            val selected = calendarView.getSelectedDates()
-            val validDates = ArrayList<String>()
-
-            val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-            val todayStr = sdf.format(Calendar.getInstance().time)
-            val now = Calendar.getInstance()
-
-            for (dateStr in selected) {
-                val normalizedDateStr = DateFormatterUtil.normalizeToApiFormat(dateStr)
-                try {
-                    if (normalizedDateStr == todayStr) {
-                        if (startCalendar != null && startCalendar!!.before(now)) {
-                            Toast.makeText(
-                                this,
-                                getString(R.string.cannot_select_today_because_from_time_is_already_past),
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            continue
-                        }
-                        if (endCalendar != null && endCalendar!!.before(now)) {
-                            Toast.makeText(
-                                this,
-                                getString(R.string.cannot_select_today_because_to_time_is_already_past),
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            continue
-                        }
-                    }
-                    validDates.add(normalizedDateStr)
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
-            }
-
-            selectedDates.clear()
-            selectedDates.addAll(validDates)
-
-            selectedDatesAdapter = SelectedDatesAdapter(selectedDates) { date ->
-                selectedDates.remove(date)
-                selectedDatesAdapter.notifyDataSetChanged()
-                calendarView.setSelectedDates(selectedDates)
-            }
-
-            binding.rcySelectedDate.layoutManager = GridLayoutManager(this, 3)
-            binding.rcySelectedDate.adapter = selectedDatesAdapter
-
-            dialog.dismiss()
-        }
-
-        dialog.show()
-    }
-
-    @SuppressLint("UseCompatLoadingForDrawables")
-    private fun isChangeTheBackRoundBreakDuration(isSelectedTextView: TextView) {
-        binding.lblFiveMin.setBackgroundDrawable(this.getDrawable(R.drawable.gray_bg_radius))
-        binding.lblTenMin.setBackgroundDrawable(this.getDrawable(R.drawable.gray_bg_radius))
-        binding.lblTwentyMin.setBackgroundDrawable(this.getDrawable(R.drawable.gray_bg_radius))
-        binding.lblThirtyMin.setBackgroundDrawable(this.getDrawable(R.drawable.gray_bg_radius))
-        isSelectedTextView.setBackgroundDrawable(this.getDrawable(R.drawable.green_bg_radius))
-        val isBreak = isSelectedTextView.text.toString().split(" ")[0]
-        println(isBreak)
-        isBreakDuration = if (binding.switchBreak.isChecked()) {
-            isBreak
-        } else {
-            "0"
-        }
-    }
-
-    private fun isChangeTheBackRound(isSelectedTextView: TextView) {
-        binding.lblPerson.apply {
-            setBackgroundResource(R.drawable.gray_bg_radius)
-            setTextColor(ContextCompat.getColor(context, R.color.black))
-        }
-        binding.lblOnline.apply {
-            setBackgroundResource(R.drawable.gray_bg_radius)
-            setTextColor(ContextCompat.getColor(context, R.color.black))
-        }
-        binding.lblPhoneCall.apply {
-            setBackgroundResource(R.drawable.gray_bg_radius)
-            setTextColor(ContextCompat.getColor(context, R.color.black))
-        }
-
-        isSelectedTextView.apply {
-            setBackgroundResource(R.drawable.bg_button_blue_color)
-            setTextColor(ContextCompat.getColor(context, R.color.white))
-        }
-
-        isMeetingMode = when (isSelectedTextView.id) {
-            R.id.lblOnline -> "Virtual"
-            R.id.lblPerson -> "In Person"
-            R.id.lblPhoneCall -> "Phone Call"
-            else -> ""
-        }
-        if (isMeetingMode.equals("Virtual", ignoreCase = true)) {
-            binding.lblLinkOrNumber.visibility = View.VISIBLE
-            binding.edtMobileOrLink.visibility = View.VISIBLE
-            binding.lblLinkOrNumber.text = getString(R.string.paste_the_meeting_link)
-            binding.edtMobileOrLink.hint = getString(R.string.paste_the_meeting_link_here)
-            isOnlineMeeting = true
-        } else {
-            binding.lblLinkOrNumber.visibility = View.GONE
-            binding.edtMobileOrLink.visibility = View.GONE
-            isOnlineMeeting = false
-        }
-    }
 }
-

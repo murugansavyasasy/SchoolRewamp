@@ -1,6 +1,6 @@
 package com.vs.schoolmessenger.School.AbsenteesReport
 
-import android.app.TimePickerDialog
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
@@ -192,7 +192,7 @@ class CustomAbsenteesCalendarFragment : Fragment() {
         config.setLocale(Locale.ENGLISH)
         context.resources.updateConfiguration(config, context.resources.displayMetrics)
 
-        val timePicker = TimePickerDialog(
+        val timePicker = ScTimePickerDialog(
             context,
             { _, selectedHour, selectedMinute ->
 
@@ -222,7 +222,7 @@ class CustomAbsenteesCalendarFragment : Fragment() {
 
                             // ✅ Restore locale before returning
                             restoreLocale(context, originalLocale)
-                            return@TimePickerDialog
+                            return@ScTimePickerDialog
                         }
                     }
 
@@ -262,7 +262,7 @@ class CustomAbsenteesCalendarFragment : Fragment() {
 
                             // ✅ Restore locale before returning
                             restoreLocale(context, originalLocale)
-                            return@TimePickerDialog
+                            return@ScTimePickerDialog
                         }
                     }
 
@@ -279,7 +279,7 @@ class CustomAbsenteesCalendarFragment : Fragment() {
                 // Notify listener
                 listener.onTimeSelected(selectedHour, selectedMinute, isFromTime)
 
-            }, hour, minute, false
+            }, hour, minute
         )
 
         // ✅ Restore locale when dialog is cancelled

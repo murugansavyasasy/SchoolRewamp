@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- PTM meetings, school side (approved PTM-Meetings / PTM-Booked / PTM-DateFilter design).
+     Today card (count + 8 AM - 8 PM strip + Create), Meetings / Booked Slots tabs, the date filter pill on
+     the first section, then the today / upcoming / completed lists. Everything comes from the slot APIs. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,337 +14,394 @@
         android:id="@+id/statusBarBackground"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <!--    <View-->
-    <!--        android:id="@+id/statusBarBackground"-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="@dimen/ten"-->
-    <!--        android:background="@color/PrimaryColor"-->
-    <!--        app:layout_constraintEnd_toEndOf="parent"-->
-    <!--        app:layout_constraintStart_toStartOf="parent"-->
-    <!--        app:layout_constraintTop_toTopOf="parent" />-->
-
-    <RelativeLayout
+    <include
         android:id="@+id/toolbarLayout"
-        android:layout_width="match_parent"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
-        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
-        <RelativeLayout
-            android:id="@+id/cltDateSelection"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrPtm"
+        android:layout_width="@dimen/zero"
+        android:layout_height="@dimen/zero"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="@dimen/twenty_four"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bottom_right_left_radious"
-            android:paddingBottom="@dimen/twenty">
+            android:orientation="vertical"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingEnd="@dimen/sixteen">
 
-            <ImageView
-                android:id="@+id/imgBack"
-                android:layout_width="@dimen/thirty_five"
-                android:layout_height="@dimen/thirty_five"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:src="@drawable/arrow_left_white"></ImageView>
-
-            <TextView
-                android:id="@+id/lblMenuName"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_toEndOf="@+id/imgBack"
-                android:text="@string/ptm"
-                android:textColor="@color/white"
-                android:textSize="@dimen/twenty"></TextView>
-
-            <TextView
-                android:id="@+id/lblSchoolName"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblMenuName"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_toEndOf="@+id/imgBack"
-                android:text=""
-                android:textColor="@color/white"
-                android:textSize="@dimen/thirteen_sp"></TextView>
-
-            <RelativeLayout
-                android:id="@+id/layoutDatePicking"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSchoolName"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/twenty"
-                android:layout_toEndOf="@+id/imgBack"
-                android:background="@drawable/outline_whitecolor"
-                android:padding="@dimen/ten">
-
-                <TextView
-                    android:id="@+id/lblDatePicking"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingHorizontal="@dimen/fifteen"
-                    android:text="@string/all"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/thirteen_sp" />
-
-                <ImageView
-                    android:layout_width="@dimen/fourteen"
-                    android:layout_height="@dimen/fourteen"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_toEndOf="@id/lblDatePicking"
-                    android:src="@drawable/arrow_down_white" />
-            </RelativeLayout>
-
-            <ImageView
-                android:id="@+id/imgDelete"
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:layout_below="@+id/lblSchoolName"
-                android:layout_marginTop="@dimen/eight"
-                android:layout_toEndOf="@+id/imgBack"
-                android:background="@drawable/white_circle_bg"
-                android:src="@drawable/del_icon"
-                android:visibility="gone"></ImageView>
-
-            <TextView
-                android:id="@+id/lblSlotCount"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/layoutDatePicking"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_toEndOf="@+id/imgBack"
-                android:text="You have a 0 meeting's today"
-                android:textColor="@color/white"
-                android:textSize="@dimen/thirteen_sp"></TextView>
-
-            <RelativeLayout
-                android:id="@+id/layoutCreateSlot"
-                android:layout_width="@dimen/hundred_thirty"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSlotCount"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/twenty"
-                android:layout_marginEnd="@dimen/ten"
-                android:layout_toEndOf="@+id/imgBack"
-                android:background="@drawable/bg_curve"
-                android:padding="@dimen/ten">
-
-                <ImageView
-                    android:id="@+id/imgAdd"
-                    android:layout_width="@dimen/fourteen"
-                    android:layout_height="@dimen/fourteen"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/fifteen"
-                    android:src="@drawable/add_icon" />
-
-                <TextView
-                    android:id="@+id/lblCreateSlot"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_toEndOf="@id/imgAdd"
-                    android:text="Create"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/fifteen" />
-            </RelativeLayout>
-
-            <ImageView
-                android:id="@+id/imgSearch"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:layout_alignParentEnd="true"
-                android:layout_marginTop="@dimen/twenty"
-                android:layout_marginEnd="@dimen/twenty"
-                android:src="@drawable/ic_search_white_color"
-                android:visibility="gone" />
-        </RelativeLayout>
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@+id/cltDateSelection">
-
-
-            <RelativeLayout
+            <!-- Today: count of today's meetings, Create, and today's meetings on an 8 AM - 8 PM strip -->
+            <LinearLayout
+                android:id="@+id/lnrTodayCard"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ten"
+                android:background="@drawable/sc_pt_card"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingTop="@dimen/sixteen"
+                android:paddingEnd="@dimen/sixteen"
+                android:paddingBottom="@dimen/twele">
 
                 <LinearLayout
-                    android:id="@+id/lnrTabsContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/ten">
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <LinearLayout
-                        android:id="@+id/lnrTabMeeting"
+                    <FrameLayout
+                        android:layout_width="@dimen/fourty_two"
+                        android:layout_height="@dimen/fourty_two"
+                        android:background="@drawable/sc_pt_icon_box">
+
+                        <ImageView
+                            android:layout_width="@dimen/twenty_four"
+                            android:layout_height="@dimen/twenty_four"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_pt_calendar_duo" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/lblSlotCount"
+                        style="@style/SC.Text.Semibold"
                         android:layout_width="@dimen/zero"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/twele"
+                        android:layout_marginEnd="@dimen/twele"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/five">
+                        android:includeFontPadding="false"
+                        android:lineSpacingExtra="@dimen/two"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/sixteen_sp"
+                        tools:text="@string/there_are_no_meetings_planned_for_you_today" />
+
+                    <LinearLayout
+                        android:id="@+id/lnrCreateMeeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/sc_pt_create_h"
+                        android:background="@drawable/sc_pt_create"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/twele"
+                        android:paddingEnd="@dimen/sixteen">
+
+                        <ImageView
+                            android:layout_width="@dimen/eighteen"
+                            android:layout_height="@dimen/eighteen"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_pt_plus" />
+
+                        <TextView
+                            android:id="@+id/lblCreateMeeting"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/six"
+                            android:includeFontPadding="false"
+                            android:text="@string/Create"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/sc_pt_tab_sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.vs.schoolmessenger.School.PTM.Utils.PtmDayTimeline
+                    android:id="@+id/vwTodayTimeline"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/sc_pt_timeline_h"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <!-- Meetings / Booked Slots -->
+            <LinearLayout
+                android:id="@+id/lnrTabsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/sc_pt_tab_h"
+                android:layout_marginStart="@dimen/minus_sixteen"
+                android:layout_marginTop="@dimen/eighteen"
+                android:layout_marginEnd="@dimen/minus_sixteen"
+                android:background="@drawable/sc_pt_tabs_line"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingEnd="@dimen/sixteen">
+
+                <FrameLayout
+                    android:id="@+id/lnrTabMeeting"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/sc_row_press">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/imgTabMeeting"
+                            android:layout_width="@dimen/nineteen"
+                            android:layout_height="@dimen/nineteen"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_pt_cal_dots_bold" />
 
                         <TextView
                             android:id="@+id/txtTabMeeting"
-                            style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="match_parent"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="Meetings"
-                            android:textColor="@color/PrimaryColor" />
-
-                        <View
-                            android:id="@+id/viewTabMeeting"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/three"
-                            android:layout_marginHorizontal="@dimen/five"
-                            android:layout_marginTop="@dimen/six"
-                            android:background="@color/PrimaryColor"
-                            android:visibility="visible" />
+                            android:layout_marginStart="@dimen/eight"
+                            android:includeFontPadding="false"
+                            android:text="@string/sc_pt_tab_meetings"
+                            android:textColor="@color/sc_primary_strong"
+                            android:textSize="@dimen/sc_pt_tab_sp" />
                     </LinearLayout>
 
+                    <View
+                        android:id="@+id/viewTabMeeting"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/three"
+                        android:layout_gravity="bottom"
+                        android:background="@color/sc_primary_strong" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/lnrTabBookedSlots"
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/sc_row_press">
+
                     <LinearLayout
-                        android:id="@+id/lnrTabBookedSlots"
-                        android:layout_width="@dimen/zero"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:paddingVertical="@dimen/five">
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/imgTabBookedSlots"
+                            android:layout_width="@dimen/nineteen"
+                            android:layout_height="@dimen/nineteen"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_pt_cal_check" />
 
                         <TextView
                             android:id="@+id/txtTabBookedSlots"
-                            style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="match_parent"
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="Booked Slots"
-                            android:textColor="@color/mild_grey6" />
-
-                        <View
-                            android:id="@+id/viewTabBookedSlots"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/three"
-                            android:layout_marginHorizontal="@dimen/five"
-                            android:layout_marginTop="@dimen/six"
-                            android:background="@color/mild_grey6" />
+                            android:layout_marginStart="@dimen/eight"
+                            android:includeFontPadding="false"
+                            android:text="@string/sc_pt_tab_booked"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/sc_pt_tab_sp" />
                     </LinearLayout>
 
+                    <View
+                        android:id="@+id/viewTabBookedSlots"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/three"
+                        android:layout_gravity="bottom"
+                        android:background="@color/sc_primary_strong"
+                        android:visibility="invisible" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- lists; the date filter pill sits on the right of the first section title -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/lblToday"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:minHeight="@dimen/sc_pt_pill_h"
+                        android:paddingEnd="@dimen/one_twenty"
+                        android:text="@string/sc_pt_today_meetings"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/seventeen_sp"
+                        android:visibility="gone" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rcyToday"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/twele"
+                        android:layout_marginBottom="@dimen/eight"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never" />
+
+                    <TextView
+                        android:id="@+id/lblUpComing"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:minHeight="@dimen/sc_pt_pill_h"
+                        android:paddingEnd="@dimen/one_twenty"
+                        android:text="@string/upcoming_meetings"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/seventeen_sp"
+                        android:visibility="gone" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rcyUpcoming"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/twele"
+                        android:layout_marginBottom="@dimen/eight"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never" />
+
+                    <TextView
+                        android:id="@+id/lblComplete"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:minHeight="@dimen/sc_pt_pill_h"
+                        android:paddingEnd="@dimen/one_twenty"
+                        android:text="@string/sc_pt_completed_meetings"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/seventeen_sp"
+                        android:visibility="gone" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rcyComplete"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/twele"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never" />
+
+                    <!-- nothing for this tab / date: the API message, else the default text -->
+                    <LinearLayout
+                        android:id="@+id/lnrNoData"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sc_pt_pill_h"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingTop="@dimen/twenty_four"
+                        android:visibility="gone">
+
+                        <FrameLayout
+                            android:id="@+id/imgNoData"
+                            android:layout_width="@dimen/seventy_two"
+                            android:layout_height="@dimen/seventy_two"
+                            android:background="@drawable/sc_pt_icon_box">
+
+                            <ImageView
+                                android:layout_width="@dimen/thirty_six"
+                                android:layout_height="@dimen/thirty_six"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_sc_pt_calendar_duo" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/tvNoData"
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/fourteen"
+                            android:gravity="center"
+                            android:text="@string/no_meeting_found"
+                            android:textAlignment="center"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/fifteen_sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
+                <!-- date filter: All, or the picked date with a clear button -->
+                <LinearLayout
+                    android:id="@+id/layoutDatePicking"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/sc_pt_pill_h"
+                    android:layout_gravity="top|end"
+                    android:background="@drawable/sc_pt_filter_pill"
+                    android:contentDescription="@string/sc_pt_filter_by_date"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/twele"
+                    android:paddingEnd="@dimen/ten">
 
-                <TextView
-                    android:id="@+id/lblToday"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/lnrTabsContainer"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/ten"
-                    android:text="Today Meetings"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp"></TextView>
+                    <ImageView
+                        android:layout_width="@dimen/seventeen"
+                        android:layout_height="@dimen/seventeen"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_pt_funnel" />
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcyToday"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblToday"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never"></androidx.recyclerview.widget.RecyclerView>
+                    <TextView
+                        android:id="@+id/lblDatePicking"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/six"
+                        android:includeFontPadding="false"
+                        android:text="@string/all"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/sc_pt_pill_sp" />
 
-                <TextView
-                    android:id="@+id/lblUpComing"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/rcyToday"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/ten"
-                    android:textAlignment="viewStart"
-                    android:text="@string/upcoming_meetings"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp"></TextView>
+                    <ImageView
+                        android:id="@+id/imgFilterCaret"
+                        android:layout_width="@dimen/fourteen"
+                        android:layout_height="@dimen/fourteen"
+                        android:layout_marginStart="@dimen/six"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_pt_caret_down" />
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcyUpcoming"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblUpComing"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never"
-                    android:padding="@dimen/five"></androidx.recyclerview.widget.RecyclerView>
+                    <ImageView
+                        android:id="@+id/imgDelete"
+                        android:layout_width="@dimen/twenty_six"
+                        android:layout_height="@dimen/twenty_six"
+                        android:layout_marginStart="@dimen/two"
+                        android:background="@drawable/sc_pt_ghost"
+                        android:contentDescription="@string/sc_pt_clear_date"
+                        android:padding="@dimen/six"
+                        android:src="@drawable/ic_sc_x_bold"
+                        android:visibility="gone"
+                        app:tint="@color/sc_ink_secondary" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-                <TextView
-                    android:id="@+id/lblComplete"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/rcyUpcoming"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/ten"
-                    android:text="Completed Meetings"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp"></TextView>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcyComplete"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/lblComplete"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never"></androidx.recyclerview.widget.RecyclerView>
-
-                <ImageView
-                    android:id="@+id/imgNoData"
-                    android:layout_width="@dimen/two_fifty"
-                    android:layout_height="@dimen/two_fifty"
-                    android:layout_below="@+id/lnrTabsContainer"
-                    android:layout_centerHorizontal="true"
-                    android:src="@drawable/no_ptm_school_message"
-                    android:visibility="gone" />
-
-                <TextView
-                    android:id="@+id/tvNoData"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/imgNoData"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:padding="@dimen/twenty"
-                    android:text="@string/no_meeting_found"
-                    android:textSize="@dimen/sixteen_sp"
-                    android:visibility="gone" />
-            </RelativeLayout>
-        </ScrollView>
-    </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

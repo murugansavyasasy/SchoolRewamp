@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loader spinner: a blue arc turning on a soft ring. The ProgressBar drives the turn. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/sc_spinner_ring" />
+    <item>
+        <rotate
+            android:drawable="@drawable/sc_spinner_arc"
+            android:fromDegrees="0"
+            android:pivotX="50%"
+            android:pivotY="50%"
+            android:toDegrees="360" />
+    </item>
+</layer-list>

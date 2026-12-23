@@ -1,220 +1,186 @@
 package com.vs.schoolmessenger.School.PTM.Adapter
 
-import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.google.android.material.imageview.ShapeableImageView
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.PTM.DataClass.Slot
 import com.vs.schoolmessenger.School.PTM.InterFace.StaffSlotCancelReOpenClickListener
-import com.vs.schoolmessenger.Utils.ShimmerUtil
+import com.vs.schoolmessenger.School.PTM.Utils.PtmSlotRail
+import com.vs.schoolmessenger.School.PTM.Utils.PtmTime
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+/** Every slot of one meeting on the time rail (same look as the create flow), with the breaks between them. */
 class StaffSlotStatusAdapter(
-    private var itemList: List<Slot>? = null,
-    private var context: Context,
-    private var listener: StaffSlotCancelReOpenClickListener,
-    private var isLoading: Boolean
+    itemList: List<Slot>?,
+    private val context: Context,
+    private val listener: StaffSlotCancelReOpenClickListener
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    private val TYPE_SHIMMER = 0
-    private var expandedPosition = -1
-    private val TYPE_DATA = 1
 
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
+    private class Gap(val from: String, val to: String, val minutes: Int)
+
+    private val slots = itemList.orEmpty()
+    private val rows: List<Any> = slots.flatMapIndexed { i, slot ->
+        val gap = if (i > 0) PtmTime.gap(slots[i - 1].to_time, slot.from_time) else 0
+        if (gap > 0) listOf(Gap(slots[i - 1].to_time, slot.from_time, gap), slot) else listOf(slot)
     }
+    private var expanded: Slot? = null
+
+    override fun getItemCount() = rows.size
+
+    override fun getItemViewType(position: Int) =
+        if (rows[position] is Gap) R.layout.ptm_slot_break_row else R.layout.staff_slot_status_item
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val shimmerView =
-                ShimmerUtil.wrapWithShimmer(parent, R.layout.staff_slot_status_item)
-            DataViewHolder.ShimmerViewHolder(
-                shimmerView
-            )
-        } else {
-            val view =
-                LayoutInflater.from(parent.context)
-                    .inflate(R.layout.staff_slot_status_item, parent, false)
-            DataViewHolder(view, context)
-        }
+        val view = LayoutInflater.from(parent.context).inflate(viewType, parent, false)
+        return if (viewType == R.layout.staff_slot_status_item) SlotHolder(view)
+        else object : RecyclerView.ViewHolder(view) {}
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
-            val data = itemList!![position]
-            holder.bind(data, position, listener, expandedPosition)
-            holder.imgExpand.setOnClickListener {
-                val pos = holder.bindingAdapterPosition
-                if (pos == RecyclerView.NO_POSITION) return@setOnClickListener
-
-                expandedPosition = if (expandedPosition == pos) -1 else pos
-                notifyItemChanged(pos)
-
-                // collapse previous expanded item
-                if (expandedPosition != -1 && expandedPosition != pos) {
-                    notifyItemChanged(expandedPosition)
-                }
-            }
+        val row = rows[position]
+        if (row is Gap) {
+            holder.itemView.findViewById<TextView>(R.id.lblBreak).text =
+                context.getString(R.string.sc_pt_break_row, row.minutes)
+            holder.itemView.findViewById<PtmSlotRail>(R.id.vwRail)
+                .setRow(row.from, row.to, false, false, R.color.sc_pt_pill_line, 0)
+        } else if (holder is SlotHolder) {
+            holder.bind(row as Slot, position == 0, position == rows.lastIndex)
         }
     }
 
-    override fun getItemCount(): Int {
-        return if (isLoading) 20
-        else itemList?.size ?: 0
-    }
-
-    class DataViewHolder(itemView: View, private val context: Context) :
-        RecyclerView.ViewHolder(itemView) {
-        private val lblStatus: TextView = itemView.findViewById(R.id.lblStatus)
+    inner class SlotHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val rail: PtmSlotRail = itemView.findViewById(R.id.vwRail)
+        private val rytSlots: View = itemView.findViewById(R.id.rytSlots)
         private val lblTime: TextView = itemView.findViewById(R.id.lblTime)
-        private val lblDuration: TextView = itemView.findViewById(R.id.lblDuration)
+        private val lblStatus: TextView = itemView.findViewById(R.id.lblStatus)
+        private val vwDot: View = itemView.findViewById(R.id.vwDot)
+        private val imgDot: View = itemView.findViewById(R.id.imgDot)
+        private val rltBookedBy: View = itemView.findViewById(R.id.rltBookedBy)
+        private val lblAvatar: TextView = itemView.findViewById(R.id.lblAvatar)
+        private val imgUser: ShapeableImageView = itemView.findViewById(R.id.imgUser)
         private val lblBookedName: TextView = itemView.findViewById(R.id.lblBookedName)
-        private val lblWaitingBooking: TextView = itemView.findViewById(R.id.lblWaitingBooking)
-        private val rltStatus: RelativeLayout = itemView.findViewById(R.id.rltStatus)
-        private val rltBookedBy: RelativeLayout = itemView.findViewById(R.id.rltBookedBy)
-        private val imgStatus: ImageView = itemView.findViewById(R.id.imgStatus)
-        private val imgDot: ImageView = itemView.findViewById(R.id.imgDot)
-        private val rytSlots: RelativeLayout = itemView.findViewById(R.id.rytSlots)
-        private val isConParentName: ConstraintLayout = itemView.findViewById(R.id.conParentName)
-        private val txtMotherName: TextView = itemView.findViewById(R.id.txtMotherName)
-        private val txtFatherName: TextView = itemView.findViewById(R.id.txtFatherName)
-        val imgExpand: ImageView = itemView.findViewById(R.id.imgExpand)
-        private val lblStandardAndSection: TextView =
-            itemView.findViewById(R.id.lblStandardAndSection)
+        private val lblClass: TextView = itemView.findViewById(R.id.lblStandardAndSection)
+        private val imgExpand: View = itemView.findViewById(R.id.imgExpand)
+        private val imgExpandTouch: View = itemView.findViewById(R.id.imgExpandTouch)
+        private val conParentName: View = itemView.findViewById(R.id.conParentName)
+        private val lblFather: View = itemView.findViewById(R.id.lblFatherName)
+        private val txtFather: TextView = itemView.findViewById(R.id.txtFatherName)
+        private val lblMother: View = itemView.findViewById(R.id.lblMotherName)
+        private val txtMother: TextView = itemView.findViewById(R.id.txtMotherName)
 
-        @SuppressLint("UseCompatLoadingForDrawables")
-        fun bind(
-            data: Slot,
-            position: Int,
-            listener: StaffSlotCancelReOpenClickListener,
-            expandedPos: Int
-        ) {
-            lblBookedName.text = data.booked_by
-            lblStatus.text = data.status
-            lblDuration.text = "Duration - ${data.meeting_duration} Minutes"
-            lblTime.text =
-                "${data.from_time} - ${data.to_time} (${data.meeting_duration ?: ""} Minutes)"
-            lblStandardAndSection.text = "${data.my_class} - ${data.my_section}"
+        fun bind(data: Slot, first: Boolean, last: Boolean) {
+            lblTime.text = "${data.from_time} \u2013 ${data.to_time}"
 
-
-            txtMotherName.text = data.mother_name
-            txtFatherName.text = data.father_name
-
-            val isExpanded = position == expandedPos
-            isConParentName.visibility = if (isExpanded) View.VISIBLE else View.GONE
-            imgExpand.setImageResource(
-                if (isExpanded) R.drawable.ic_up_blue_round
-                else R.drawable.ic_down_blue_round
-            )
-
+            // status and can_cancel come from the slot API; the options rules are unchanged
             when (data.status) {
-                "Available" -> {
-                    rltStatus.background = context.getDrawable(R.drawable.bg_light_radious_blue)
-                    lblWaitingBooking.visibility = View.VISIBLE
-                    lblStatus.setTextColor(context.getColor(R.color.black))
-                    imgStatus.setImageDrawable(context.getDrawable(R.drawable.exclamationmark_circle))
-                    imgDot.visibility = if (data.can_cancel) View.VISIBLE else View.GONE
-                }
+                "Available" -> state(
+                    context.getString(R.string.sc_pt_waiting), R.color.sc_primary_strong,
+                    R.drawable.sc_pt_slot_blue, data.can_cancel, false
+                )
 
-                "Cancelled" -> {
-                    rltStatus.background = context.getDrawable(R.drawable.bg_light_red_radious)
-                    lblWaitingBooking.visibility = View.VISIBLE
-                    lblWaitingBooking.text = "Slot Cancelled"
-                    lblStatus.setTextColor(context.getColor(R.color.red))
-                    lblWaitingBooking.setTextColor(context.getColor(R.color.red))
-                    lblWaitingBooking.background =
-                        context.getDrawable(R.drawable.bg_light_red_radious)
-                    imgStatus.setImageDrawable(context.getDrawable(R.drawable.red_close_icon_))
-                    imgDot.visibility = if (data.can_cancel) View.VISIBLE else View.GONE
-                }
+                "Cancelled" -> state(
+                    context.getString(R.string.sc_pt_slot_cancelled), R.color.sc_pt_red,
+                    R.drawable.sc_pt_slot_red, data.can_cancel, false
+                )
 
-                "Expired" -> {
-                    rltStatus.background = context.getDrawable(R.drawable.gray_bg_raidus_2)
-                    lblWaitingBooking.visibility = View.VISIBLE
-                    lblWaitingBooking.text = "Slot Expired"
-                    lblStatus.setTextColor(context.getColor(R.color.gnt_gray))
-                    lblWaitingBooking.setTextColor(context.getColor(R.color.black))
-                    lblWaitingBooking.background = context.getDrawable(R.drawable.gray_bg_radius)
-                    imgStatus.setImageDrawable(context.getDrawable(R.drawable.expired))
-                    imgDot.visibility = View.GONE
-                }
+                "Expired" -> state(
+                    context.getString(R.string.sc_pt_slot_expired), R.color.sc_pt_grey,
+                    R.drawable.sc_pt_slot_grey, false, false
+                )
 
-                "Completed" -> {
-                    lblWaitingBooking.visibility = View.GONE
-                    rltStatus.background =
-                        context.getDrawable(R.drawable.rect_bg_light_green_radius)
-                    imgStatus.setImageDrawable(context.getDrawable(R.drawable.checkmark_circle_icon))
-                    imgDot.visibility = View.GONE
-                    lblStatus.setTextColor(context.getColor(R.color.dark_green_2))
-                    rltBookedBy.visibility = View.VISIBLE
-                    lblBookedName.visibility = View.VISIBLE
-                    lblBookedName.text = data.booked_by
-                }
+                "Completed" -> state(
+                    context.getString(R.string.completed), R.color.sc_pt_green,
+                    R.drawable.sc_pt_slot_green, false, true
+                )
 
-                "Booked" -> {
-                    lblWaitingBooking.visibility = View.GONE
-                    rltStatus.background =
-                        context.getDrawable(R.drawable.rect_bg_light_green_radius)
-                    lblBookedName.visibility = View.VISIBLE
-                    rltBookedBy.visibility = View.VISIBLE
-                    lblStatus.setTextColor(context.getColor(R.color.dark_green_2))
-                    imgStatus.setImageDrawable(context.getDrawable(R.drawable.checkmark_circle_icon))
-                    imgDot.visibility = if (data.can_cancel) View.VISIBLE else View.GONE
-                }
+                "Booked" -> state(
+                    context.getString(R.string.booked), R.color.sc_pt_green,
+                    R.drawable.sc_pt_slot_green, data.can_cancel, true
+                )
 
-                "Upcoming" -> {
-                    lblWaitingBooking.visibility = View.GONE
-                    rltStatus.background =
-                        context.getDrawable(R.drawable.rect_bg_light_green_radius)
-                    lblStatus.text = "Booked"
-                    lblStatus.setTextColor(context.getColor(R.color.dark_green_2))
-                    imgStatus.setImageDrawable(context.getDrawable(R.drawable.checkmark_circle_icon))
-                    lblBookedName.visibility = View.VISIBLE
-                    rltBookedBy.visibility = View.VISIBLE
-                    lblBookedName.text = data.booked_by
-                    imgDot.visibility = if (data.can_cancel) View.VISIBLE else View.GONE
-                    imgDot.visibility = shouldShowImgDot(data.date, data.to_time)
-                }
+                "Upcoming" -> state(
+                    context.getString(R.string.booked), R.color.sc_pt_green,
+                    R.drawable.sc_pt_slot_green, notOver(data.date, data.to_time), true
+                )
+
+                else -> state(data.status, R.color.sc_pt_grey, R.drawable.sc_pt_slot_grey, false, false)
             }
+            rail.setRow(data.from_time, data.to_time, first, last, R.color.sc_pt_pill_line, dotOf(data.status))
             imgDot.setOnClickListener {
-                listener.onStaffSlotCancelReOpenClickListener(data, it, adapterPosition)
+                listener.onStaffSlotCancelReOpenClickListener(data, it, bindingAdapterPosition)
             }
+            bindParent(data)
         }
 
-        fun shouldShowImgDot(slotDate: String, toTime: String): Int {
-            return try {
-                val normalizedDate = slotDate.replace("-", "/").trim()
-                val normalizedTime = toTime.trim().uppercase(Locale.ENGLISH)
-
-                val dateTimeFormat = SimpleDateFormat("dd/MM/yyyy hh:mm a", Locale.ENGLISH)
-                val slotEndDateTime = dateTimeFormat.parse("$normalizedDate $normalizedTime")
-
-                val now = Calendar.getInstance().time
-
-                if (slotEndDateTime != null && now.before(slotEndDateTime)) {
-                    View.VISIBLE
-                } else {
-                    View.GONE
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                View.GONE
-            }
+        private fun dotOf(status: String?) = when (status) {
+            "Available" -> R.color.sc_primary_strong
+            "Cancelled" -> R.color.sc_pt_red
+            "Completed", "Booked", "Upcoming" -> R.color.sc_pt_green
+            else -> R.color.sc_pt_dial_major
         }
 
-        class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-            fun startShimmer() {
-                ShimmerUtil.startShimmer(itemView)
+        private fun state(text: String?, colour: Int, card: Int, options: Boolean, booked: Boolean) {
+            val c = ContextCompat.getColor(context, colour)
+            lblStatus.text = text
+            lblStatus.setTextColor(c)
+            ViewCompat.setBackgroundTintList(vwDot, ColorStateList.valueOf(c))
+            rytSlots.setBackgroundResource(card)
+            imgDot.visibility = if (options) View.VISIBLE else View.GONE
+            rltBookedBy.visibility = if (booked) View.VISIBLE else View.GONE
+        }
+
+        private fun bindParent(data: Slot) {
+            lblBookedName.text = data.booked_by.orEmpty()
+            lblAvatar.text = data.booked_by?.trim()?.firstOrNull()?.uppercase().orEmpty()
+            lblClass.text = listOfNotNull(data.my_class, data.my_section)
+                .filter { it.isNotBlank() }.joinToString(" - ")
+            val url: String? = data.profile_url
+            if (!url.isNullOrBlank() && url != "null") {
+                imgUser.visibility = View.VISIBLE
+                Glide.with(context).load(url).into(imgUser)
+            } else {
+                Glide.with(context).clear(imgUser)
+                imgUser.visibility = View.GONE
+            }
+
+            val hasFather = !data.father_name.isNullOrBlank()
+            val hasMother = !data.mother_name.isNullOrBlank()
+            txtFather.text = data.father_name.orEmpty()
+            txtMother.text = data.mother_name.orEmpty()
+            lblFather.visibility = if (hasFather) View.VISIBLE else View.GONE
+            txtFather.visibility = lblFather.visibility
+            lblMother.visibility = if (hasMother) View.VISIBLE else View.GONE
+            txtMother.visibility = lblMother.visibility
+            val open = expanded === data
+            conParentName.visibility = if (open && (hasFather || hasMother)) View.VISIBLE else View.GONE
+            imgExpand.rotation = if (open) 180f else 0f
+            imgExpandTouch.visibility = if (hasFather || hasMother) View.VISIBLE else View.INVISIBLE
+            imgExpandTouch.setOnClickListener {
+                val previous = expanded?.let { rows.indexOf(it) } ?: -1
+                expanded = if (open) null else data
+                if (previous >= 0) notifyItemChanged(previous)
+                if (previous != bindingAdapterPosition) notifyItemChanged(bindingAdapterPosition)
             }
         }
+    }
+
+    /** A booked slot can be cancelled until its end time (dates come as dd/MM/yyyy or dd-MM-yyyy). */
+    private fun notOver(slotDate: String, toTime: String): Boolean = try {
+        val end = SimpleDateFormat("dd/MM/yyyy hh:mm a", Locale.ENGLISH)
+            .parse("${slotDate.replace("-", "/").trim()} ${toTime.trim().uppercase(Locale.ENGLISH)}")
+        end != null && Calendar.getInstance().time.before(end)
+    } catch (e: Exception) {
+        false
     }
 }
-

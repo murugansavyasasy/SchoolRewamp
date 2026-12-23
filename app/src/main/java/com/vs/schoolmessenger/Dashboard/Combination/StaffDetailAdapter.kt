@@ -55,7 +55,8 @@ class StaffDetailAdapter(
         holder.binding.lblSchoolName.text = item.school_name
         holder.binding.lblRole.text = item.role
         holder.binding.lblStaffName.text = item.name
-        holder.binding.lblSchoolAddress.text = item.school_address
+        // API address can end with a line break: trim so the card has no empty last line
+        holder.binding.lblSchoolAddress.text = item.school_address?.trim()
 
         if (item.school_name_regional.equals("")) {
             holder.binding.lblSchoolRegionalName.visibility = View.GONE

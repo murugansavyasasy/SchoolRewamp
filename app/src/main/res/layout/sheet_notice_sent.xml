@@ -26,133 +26,42 @@
         android:importantForAccessibility="noHideDescendants">
 
         <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/sc_dot_grid" />
+            android:id="@+id/vwSentRing3"
+            android:layout_width="@dimen/one_fifty_two"
+            android:layout_height="@dimen/one_fifty_two"
+            android:layout_gravity="center"
+            android:background="@drawable/sc_nb_sent_ring3" />
 
         <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/sc_art_dots_fade_50" />
-
-        <FrameLayout
-            android:layout_width="@dimen/one_seventy"
-            android:layout_height="@dimen/one_hundred_four"
-            android:layout_marginStart="@dimen/eighty_four"
-            android:layout_marginTop="@dimen/twenty_two"
-            android:background="@drawable/sc_nb_preview_back"
-            android:elevation="@dimen/one"
-            android:rotation="6">
-
-            <View
-                android:layout_width="@dimen/thirty_four"
-                android:layout_height="@dimen/thirty_four"
-                android:layout_marginStart="@dimen/sixteen"
-                android:layout_marginTop="@dimen/sixteen"
-                android:background="@drawable/sc_nb_soft_r10"
-                android:backgroundTint="@color/sc_nb_skel_tile" />
-
-            <View
-                android:layout_width="@dimen/sixty_four"
-                android:layout_height="@dimen/ten"
-                android:layout_marginStart="@dimen/sixty"
-                android:layout_marginTop="@dimen/twenty_two"
-                android:background="@drawable/sc_nb_bar"
-                android:backgroundTint="@color/sc_nb_skel_back" />
-
-            <View
-                android:layout_width="@dimen/hundred"
-                android:layout_height="@dimen/ten"
-                android:layout_marginStart="@dimen/sixteen"
-                android:layout_marginTop="@dimen/sixty_four"
-                android:background="@drawable/sc_nb_bar"
-                android:backgroundTint="@color/sc_nb_skel_back" />
-
-            <View
-                android:layout_width="@dimen/fifty"
-                android:layout_height="@dimen/ten"
-                android:layout_marginStart="@dimen/sixteen"
-                android:layout_marginTop="@dimen/eighty_four"
-                android:background="@drawable/sc_nb_bar"
-                android:backgroundTint="@color/sc_nb_skel_back" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/one_eighty"
-            android:layout_height="@dimen/one_hundred_four"
-            android:layout_marginStart="@dimen/seventy"
-            android:layout_marginTop="@dimen/thirty"
-            android:background="@drawable/sc_nb_preview_front"
-            android:elevation="@dimen/three"
-            android:orientation="vertical"
-            android:padding="@dimen/fourteen"
-            android:rotation="-4">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="@dimen/twenty_eight"
-                    android:layout_height="@dimen/twenty_eight"
-                    android:background="@drawable/sc_nb_soft_r10"
-                    android:padding="@dimen/six"
-                    android:src="@drawable/ic_sc_nb_megaphone_duo" />
-
-                <View
-                    android:layout_width="@dimen/fifty_six"
-                    android:layout_height="@dimen/eight"
-                    android:layout_marginStart="@dimen/eight"
-                    android:background="@drawable/sc_nb_bar"
-                    android:backgroundTint="@color/sc_nb_skel" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="@dimen/one_fourty"
-                android:layout_height="@dimen/nine"
-                android:layout_marginTop="@dimen/fourteen"
-                android:background="@drawable/sc_nb_bar"
-                android:backgroundTint="@color/sc_nb_skel" />
-
-            <View
-                android:layout_width="@dimen/ninety_six"
-                android:layout_height="@dimen/nine"
-                android:layout_marginTop="@dimen/eight"
-                android:background="@drawable/sc_nb_bar"
-                android:backgroundTint="@color/sc_nb_skel_light" />
-        </LinearLayout>
+            android:id="@+id/vwSentRing2"
+            android:layout_width="114dp"
+            android:layout_height="114dp"
+            android:layout_gravity="center"
+            android:background="@drawable/sc_nb_sent_ring2" />
 
         <View
-            android:layout_width="@dimen/twenty_two"
-            android:layout_height="@dimen/twenty_two"
-            android:layout_marginStart="@dimen/one_forty_nine"
-            android:layout_marginTop="@dimen/eighteen"
-            android:background="@drawable/sc_nb_pin"
-            android:elevation="@dimen/four" />
+            android:id="@+id/vwSentRing1"
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            android:layout_gravity="center"
+            android:background="@drawable/sc_nb_sent_ring1" />
+
+        <ImageView
+            android:layout_width="@dimen/fifty_six"
+            android:layout_height="@dimen/fifty_six"
+            android:layout_gravity="center"
+            android:background="@drawable/sc_nb_sent_core"
+            android:padding="13dp"
+            android:src="@drawable/ic_sc_nb_megaphone_duo" />
 
         <View
-            android:layout_width="@dimen/fourty_four"
-            android:layout_height="@dimen/fourty_four"
-            android:layout_marginStart="@dimen/two_twenty_two"
-            android:layout_marginTop="@dimen/ninety_eight"
+            android:id="@+id/vwSentBadge"
+            android:layout_width="@dimen/thirty_six"
+            android:layout_height="@dimen/thirty_six"
+            android:layout_marginStart="178dp"
+            android:layout_marginTop="@dimen/eighty_eight"
             android:background="@drawable/sc_nb_success_badge"
-            android:elevation="@dimen/four" />
-
-        <View
-            android:layout_width="@dimen/nine"
-            android:layout_height="@dimen/nine"
-            android:layout_marginStart="@dimen/fourty_four"
-            android:layout_marginTop="@dimen/one_twelve"
-            android:background="@drawable/sc_nb_oval_brand_soft" />
-
-        <View
-            android:layout_width="@dimen/seven"
-            android:layout_height="@dimen/seven"
-            android:layout_marginStart="@dimen/two_sixty_eight"
-            android:layout_marginTop="@dimen/thirty_four"
-            android:background="@drawable/sc_nb_oval_amber" />
+            android:elevation="@dimen/three" />
     </FrameLayout>
 
     <TextView
@@ -181,12 +90,12 @@
         android:id="@+id/btnNoticeSentOk"
         style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/fifty_six"
+        android:layout_height="@dimen/sc_btn_h"
         android:layout_marginTop="@dimen/twenty_two"
         android:background="@drawable/sc_msg_cta"
         android:gravity="center"
         android:text="@string/permission_ok"
         android:textAlignment="center"
         android:textColor="@color/white"
-        android:textSize="@dimen/eighteen_sp" />
+        android:textSize="@dimen/sc_btn_sp" />
 </LinearLayout>

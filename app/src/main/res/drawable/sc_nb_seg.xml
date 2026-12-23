@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- School sheet "Select target" segment: white when selected -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/white" /></shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

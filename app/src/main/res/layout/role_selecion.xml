@@ -118,7 +118,7 @@
                 style="@style/SC.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:minHeight="@dimen/fifty_two"
+                android:minHeight="@dimen/sc_btn_h"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="@dimen/eleven"
                 android:elevation="@dimen/seven"

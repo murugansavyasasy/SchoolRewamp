@@ -6,23 +6,32 @@ import com.vs.schoolmessenger.School.NoticeBoard.Model.NoticeStaffData
 import com.vs.schoolmessenger.databinding.ItemNoticeHistoryBinding
 
 /**
- * Notice board history card (Module 5 design), used by SchoolNoticeBoardAdapter when schoolHistory = true.
- * Day heading, time, title, description and files all come from NoticeStaffData (notice-board report API):
+ * Notice board history row (Module 5 design), used by SchoolNoticeBoardAdapter when schoolHistory = true.
+ * Day, time, title, description and files all come from NoticeStaffData (notice-board report API):
  * created_on is "dd-MM-yyyy hh:mm a".
  */
 class NoticeHistoryHolder(private val b: ItemNoticeHistoryBinding) : RecyclerView.ViewHolder(b.root) {
 
+    /** Read by NoticeStickyDay, which shows the date once per day and keeps it in view. */
+    var dayKey = ""
+        private set
+    val dateColumn get() = b.lnrNoticeDay
+    val dateTop get() = b.lnrDayRow.top + b.lnrNoticeDay.top
+
     fun bind(
         item: NoticeStaffData,
         previous: NoticeStaffData?,
-        listener: NoticeBoardClickListener,
-        isParentNoticeBoard: Boolean
+        listener: NoticeBoardClickListener
     ) {
-        val dayKey = item.created_on.orEmpty().substringBefore(' ')
+        dayKey = item.created_on.orEmpty().substringBefore(' ')
         val day = NoticeBoardUi.parseCreatedOn(item.created_on)
-        val firstOfDay = previous == null || previous.created_on.orEmpty().substringBefore(' ') != dayKey
-        b.lblNoticeDay.visibility = if (firstOfDay && day != null) View.VISIBLE else View.GONE
-        b.lblNoticeDay.text = day?.let { NoticeBoardUi.monthDay(it) }.orEmpty()
+        b.lblNoticeDay.text = day?.let { NoticeBoardUi.dayNumber(it) }.orEmpty()
+        b.lblNoticeDay.contentDescription = day?.let { NoticeBoardUi.monthDay(it) }
+        b.lblNoticeMonth.text = day?.let { NoticeBoardUi.monthName(it) }.orEmpty()
+
+        val sameDay = previous != null && previous.created_on.orEmpty().substringBefore(' ') == dayKey
+        b.vwDayLine.visibility = if (previous != null && !sameDay) View.VISIBLE else View.GONE
+        b.vwNoticeLine.visibility = if (sameDay) View.VISIBLE else View.GONE
 
         b.lblNoticeTitle.text = item.title
         b.lblNoticeTime.text = item.created_on.orEmpty().substringAfter(' ', "").trim()
@@ -47,8 +56,6 @@ class NoticeHistoryHolder(private val b: ItemNoticeHistoryBinding) : RecyclerVie
         b.lblFileMore.visibility = if (more > 0) View.VISIBLE else View.GONE
         b.lblFileMore.text = if (more > 0) "+$more" else ""
 
-        b.cardNotice.setOnClickListener {
-            SchoolNoticeBoardAdapter.openNoticePreview(b.root.context, item, isParentNoticeBoard)
-        }
+        b.cardNotice.setOnClickListener { NoticeDetail.open(b.root.context, item) }
     }
 }

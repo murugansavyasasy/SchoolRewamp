@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the two strings the "Open" sign hangs on -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="132dp"
+    android:height="36dp"
+    android:viewportWidth="132"
+    android:viewportHeight="36">
+    <path android:pathData="M66,1L20,35M66,1L112,35" android:strokeColor="#8C99AE" android:strokeLineCap="round" android:strokeWidth="1.8" />
+</vector>

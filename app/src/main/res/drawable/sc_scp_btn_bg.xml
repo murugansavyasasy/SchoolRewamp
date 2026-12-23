@@ -4,7 +4,7 @@
     <item>
         <shape>
             <solid android:color="@color/sc_primary_strong" />
-            <corners android:radius="@dimen/fourteen" />
+            <corners android:radius="@dimen/sc_btn_radius" />
         </shape>
     </item>
 </ripple>

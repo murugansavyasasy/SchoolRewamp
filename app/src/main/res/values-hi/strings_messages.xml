@@ -92,18 +92,15 @@
     <string name="sc_nb_active_period">सूचना की सक्रिय अवधि</string>
     <string name="sc_nb_add_attachment">अटैचमेंट जोड़ें</string>
     <string name="sc_nb_add">जोड़ें</string>
-    <string name="sc_nb_preview_caption">सूचना पट्ट पर यह ऐसा दिखेगा</string>
     <plurals name="sc_nb_days">
         <item quantity="one">%d दिन</item>
         <item quantity="other">%d दिन</item>
     </plurals>
     <string name="sc_nb_active_for">%1$s के लिए सक्रिय</string>
     <string name="sc_nb_till">%1$s तक</string>
-    <string name="sc_nb_period_range">%1$s से %2$s तक</string>
     <string name="sc_nb_next">आगे</string>
     <string name="sc_nb_school_selection">विद्यालय चयन</string>
     <string name="sc_nb_choose_school">अपना विद्यालय चुनें</string>
-    <string name="sc_nb_edit_notice">सूचना संपादित करें</string>
     <string name="sc_nb_select_target">लक्ष्य चुनें</string>
     <plurals name="sc_nb_n_schools">
         <item quantity="one">%d विद्यालय</item>
@@ -178,6 +175,14 @@
     <string name="sc_lw_add_file">फ़ाइल जोड़ें</string>
     <string name="sc_lw_choose_target">कक्षा या सेक्शन चुनें</string>
     <string name="sc_lw_open_calendar">कैलेंडर खोलें</string>
+    <string name="sc_lw_student_note">छात्र का नोट</string>
+    <string name="sc_lw_score">स्कोर</string>
+    <string name="sc_lw_slide_to_score">स्कोर देने के लिए स्लाइड करें</string>
+    <string name="sc_lw_scored_value">स्कोर %s</string>
+    <string name="sc_lw_voice_answer">आवाज़ में उत्तर</string>
+    <string name="sc_lw_play_voice">आवाज़ वाला उत्तर चलाएँ</string>
+    <string name="sc_lw_pause_voice">आवाज़ वाला उत्तर रोकें</string>
+    <string name="sc_lw_posted_date">पोस्ट किया %s</string>
     <string name="sc_pick_title">अटैचमेंट जोड़ें</string>
     <string name="sc_tp_choose_recipients">प्राप्तकर्ता चुनें</string>
     <string name="sc_tp_attach_file">फ़ाइल संलग्न करें</string>
@@ -208,4 +213,67 @@
     <string name="sc_tp_due_on">अंतिम तिथि %s</string>
     <string name="sc_tp_submitted_on">जमा किया %s</string>
     <string name="sc_tp_search_students">छात्र खोजें</string>
+    <string name="sc_pt_tab_meetings">बैठकें</string>
+    <string name="sc_pt_tab_booked">बुक किए गए स्लॉट</string>
+    <string name="sc_pt_today_meetings">आज की बैठकें</string>
+    <string name="sc_pt_completed_meetings">पूरी हुई बैठकें</string>
+    <string name="sc_pt_mode">तरीका</string>
+    <string name="sc_pt_no_slot_booked">अभी तक कोई स्लॉट बुक नहीं हुआ</string>
+    <plurals name="sc_pt_today_count">
+        <item quantity="one">आज आपकी %d बैठक है</item>
+        <item quantity="other">आज आपकी %d बैठकें हैं</item>
+    </plurals>
+    <plurals name="sc_pt_parents_booked">
+        <item quantity="one">%d अभिभावक ने बुक किया</item>
+        <item quantity="other">%d अभिभावकों ने बुक किया</item>
+    </plurals>
+    <string name="sc_pt_booked_by">बुक करने वाले</string>
+    <string name="sc_pt_father">पिता</string>
+    <string name="sc_pt_mother">माता</string>
+    <string name="sc_pt_parent_details">अभिभावक का विवरण देखें</string>
+    <string name="sc_pt_slot_options">स्लॉट विकल्प</string>
+    <string name="sc_pt_slot_cancelled">स्लॉट रद्द किया गया</string>
+    <string name="sc_pt_slot_expired">स्लॉट की समय-सीमा समाप्त</string>
+    <string name="sc_pt_filter_by_date">तारीख से फ़िल्टर करें</string>
+    <string name="sc_pt_clear_date">तारीख हटाएं</string>
+    <string name="sc_pt_previous_month">पिछला महीना</string>
+    <string name="sc_pt_next_month">अगला महीना</string>
+    <string name="sc_pt_ok">ठीक है</string>
+    <string name="sc_nb_status_active">अभी सक्रिय</string>
+    <string name="sc_nb_status_scheduled">अभी शुरू नहीं हुआ</string>
+    <string name="sc_nb_status_ended">समाप्त</string>
+    <string name="sc_nb_open_attachment">अटैचमेंट %1$d खोलें</string>
+    <string name="sc_loading">लोड हो रहा है</string>
+    <string name="sc_pt_choose_year">शैक्षणिक वर्ष चुनें</string>
+    <string name="sc_pt_mins">%d मिनट</string>
+    <string name="sc_pt_custom">अपनी अवधि</string>
+    <string name="sc_pt_select_duration">स्लॉट की अवधि चुनें</string>
+    <string name="sc_pt_break_after">इतने स्लॉट के बाद ब्रेक</string>
+    <string name="sc_pt_fewer_slots">कम स्लॉट</string>
+    <string name="sc_pt_more_slots">ज़्यादा स्लॉट</string>
+    <string name="sc_pt_break_row">ब्रेक, %d मिनट</string>
+    <string name="sc_pt_range">%1$s से %2$s, %3$d मिनट</string>
+    <string name="sc_pt_open_slots">ऊपर के स्लॉट खोलें</string>
+    <string name="sc_pt_delete_slot">स्लॉट %1$s हटाएँ</string>
+    <string name="sc_pt_undo">वापस लाएँ</string>
+    <string name="sc_pt_available">उपलब्ध</string>
+    <string name="sc_pt_more_dates">+%d और</string>
+    <string name="sc_pt_open">खुला</string>
+    <string name="sc_pt_waiting">बुकिंग का इंतज़ार</string>
+    <string name="sc_pt_booked_of">%2$d में से %1$d बुक</string>
+    <string name="sc_pt_reopen_slot">स्लॉट फिर से खोलें</string>
+    <string name="sc_pt_remove_date">%1$s हटाएँ</string>
+    <plurals name="sc_pt_slot_count">
+        <item quantity="one">%d स्लॉट</item>
+        <item quantity="other">%d स्लॉट</item>
+    </plurals>
+    <plurals name="sc_pt_dates_count">
+        <item quantity="one">%d तारीख</item>
+        <item quantity="other">%d तारीखें</item>
+    </plurals>
+    <!-- date and time pickers -->
+    <string name="sc_picker_hour">घंटा</string>
+    <string name="sc_picker_minute">मिनट</string>
+    <string name="sc_picker_am">AM</string>
+    <string name="sc_picker_pm">PM</string>
 </resources>

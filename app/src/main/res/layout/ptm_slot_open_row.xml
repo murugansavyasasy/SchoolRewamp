@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One slot to open: time + availability with delete, or the removed state with undo. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.vs.schoolmessenger.School.PTM.Utils.PtmSlotRail
+        android:id="@+id/vwRail"
+        android:layout_width="@dimen/sc_pt_rail_w"
+        android:layout_height="@dimen/zero"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <FrameLayout
+        android:layout_width="@dimen/zero"
+        android:layout_marginTop="@dimen/two"
+        android:layout_marginBottom="@dimen/two"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/vwRail"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/lnrKept"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:gravity="center_vertical"
+            android:layout_height="match_parent"
+            android:minHeight="@dimen/sc_pt_slot_h"
+            android:paddingStart="@dimen/eighteen"
+            android:paddingEnd="@dimen/four">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="@dimen/zero"
+                android:layout_weight="1"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/lblTiming"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:textSize="@dimen/sc_pt_label_sp"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1"
+                    tools:text="01:27 PM - 01:42 PM"
+                    android:textColor="@color/sc_ink"
+                    android:layout_height="wrap_content" />
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="@dimen/two"
+                    android:layout_height="wrap_content">
+
+                    <View
+                        android:id="@+id/vwDot"
+                        android:layout_width="@dimen/seven"
+                        android:layout_height="@dimen/seven"
+                        android:background="@drawable/sc_pt_dot" />
+
+                    <TextView
+                        android:id="@+id/lblSlotStatus"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="@dimen/zero"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/six"
+                        android:textSize="@dimen/thirteen_sp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        tools:text="Available"
+                        android:textColor="@color/sc_ink"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imgRemove"
+                android:layout_width="@dimen/fourty_four"
+                android:layout_height="@dimen/fourty_four"
+                android:src="@drawable/ic_sc_pt_trash"
+                android:importantForAccessibility="no"
+                android:background="@drawable/sc_pt_ghost"
+                android:padding="@dimen/twele" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lnrGone"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:gravity="center_vertical"
+            android:layout_height="match_parent"
+            android:minHeight="@dimen/sc_pt_slot_h"
+            android:background="@drawable/sc_pt_slot_gone"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingEnd="@dimen/four"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/lblGone"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="@dimen/zero"
+                android:layout_weight="1"
+                android:textSize="@dimen/sc_pt_pill_sp"
+                android:textColor="@color/sc_pt_grey"
+                android:maxLines="1"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/btnUndo"
+                style="@style/SC.Text.Bold"
+                android:layout_height="@dimen/fourty_four"
+                android:background="@drawable/sc_pt_ghost"
+                android:text="@string/sc_pt_undo"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/fifteen_sp"
+                android:paddingStart="@dimen/fourteen"
+                android:paddingEnd="@dimen/fourteen"
+                android:layout_width="wrap_content" />
+        </LinearLayout>
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

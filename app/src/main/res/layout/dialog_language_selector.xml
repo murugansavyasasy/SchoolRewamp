@@ -426,13 +426,13 @@
         android:id="@+id/btnConfirm"
         style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/fifty_six"
+        android:layout_height="@dimen/sc_btn_h"
         android:layout_marginTop="@dimen/twenty"
         android:background="@drawable/sc_btn_primary_state"
         android:gravity="center"
         android:text="@string/lblConfirm"
         android:textAlignment="center"
         android:textColor="@color/sc_btn_primary_text"
-        android:textSize="@dimen/eighteen_sp" />
+        android:textSize="@dimen/sc_btn_sp" />
 </LinearLayout>
 </androidx.core.widget.NestedScrollView>

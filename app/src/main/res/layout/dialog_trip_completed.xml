@@ -35,7 +35,7 @@
     <Button
         android:id="@+id/btnDone"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/fifty"
+        android:layout_height="@dimen/sc_btn_h"
         android:layout_marginTop="@dimen/twenty_four"
         android:text="Done"
         android:textAllCaps="false"

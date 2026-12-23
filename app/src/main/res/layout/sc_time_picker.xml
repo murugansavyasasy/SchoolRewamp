@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Time sheet body (ScTimePickerDialog). The digits read left to right in every language. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblClockHour"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/sc_picker_box_w"
+            android:layout_height="@dimen/sc_picker_box_h"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textAlignment="center"
+            android:textSize="@dimen/sc_picker_time_sp" />
+
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/twenty"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:text=":"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/sc_picker_time_sp" />
+
+        <TextView
+            android:id="@+id/lblClockMinute"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/sc_picker_box_w"
+            android:layout_height="@dimen/sc_picker_box_h"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textAlignment="center"
+            android:textSize="@dimen/sc_picker_time_sp" />
+
+        <LinearLayout
+            android:layout_width="@dimen/sc_picker_ampm_w"
+            android:layout_height="@dimen/sc_picker_box_h"
+            android:layout_marginStart="@dimen/twele"
+            android:background="@drawable/sc_picker_box"
+            android:orientation="vertical"
+            android:padding="@dimen/three">
+
+            <TextView
+                android:id="@+id/lblClockAm"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/sc_picker_am"
+                android:textAlignment="center"
+                android:textSize="@dimen/sc_picker_ampm_sp" />
+
+            <TextView
+                android:id="@+id/lblClockPm"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/sc_picker_pm"
+                android:textAlignment="center"
+                android:textSize="@dimen/sc_picker_ampm_sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <com.vs.schoolmessenger.Utils.ScClockFace
+        android:id="@+id/clkFace"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twenty"
+        android:layout_marginBottom="@dimen/four" />
+
+</LinearLayout>
+

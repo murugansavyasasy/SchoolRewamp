@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sent sheet: circle behind the megaphone -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/sc_ss_go_bg" />
+    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_nb_card_edge" />
+</shape>
