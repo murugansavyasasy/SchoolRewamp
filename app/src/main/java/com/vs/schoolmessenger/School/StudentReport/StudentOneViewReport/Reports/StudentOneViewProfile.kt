@@ -1,7 +1,12 @@
 package com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Reports
 
+import android.graphics.Typeface
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.LayoutInflater
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
@@ -14,6 +19,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Pr
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileSection
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileSectionMapper
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.ItemOneViewHiddenSectionChipBinding
 import com.vs.schoolmessenger.databinding.StudentOneViewProfileBinding
@@ -53,6 +59,7 @@ class StudentOneViewProfile : BaseActivity<StudentOneViewProfileBinding>() {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -75,9 +82,8 @@ class StudentOneViewProfile : BaseActivity<StudentOneViewProfileBinding>() {
         binding.rcyProfileSections.layoutManager = LinearLayoutManager(this)
         binding.rcyProfileSections.adapter = sectionAdapter
 
-        binding.switchShowEmpty.isChecked = false
-        binding.switchShowEmpty.setOnCheckedChangeListener { _, isChecked ->
-            showEmptyFields = isChecked
+        binding.switchShowEmpty.setOnClickListener {
+            showEmptyFields = binding.switchShowEmpty.isChecked()
             renderSections()
         }
 
@@ -108,7 +114,7 @@ class StudentOneViewProfile : BaseActivity<StudentOneViewProfileBinding>() {
             .filterNot { it.isNullOrBlank() }.joinToString(" ")
         val classSection = listOf(profile.class_name, profile.section_name)
             .filterNot { it.isNullOrBlank() }.joinToString(" – ")
-        setSubtitle(listOf(name, classSection).filter { it.isNotBlank() }.joinToString(" · "))
+        setSubtitle(listOf(name, classSection).filter { it.isNotBlank() }.joinToString(", "))
 
         allSections = OneViewProfileSectionMapper.build(this, profile)
         binding.lytNoData.visibility = View.GONE
@@ -119,7 +125,15 @@ class StudentOneViewProfile : BaseActivity<StudentOneViewProfileBinding>() {
     private fun renderSections() {
         val total = allSections.sumOf { it.fields.size }
         val filled = allSections.sumOf { it.filledFields.size }
-        binding.lblFilledCount.text = getString(R.string.one_view_fields_filled, filled, total)
+        val filledText = SpannableString(getString(R.string.one_view_fields_filled, filled, total))
+        val count = String.format("%d", filled)
+        val start = filledText.indexOf(count)
+        if (start >= 0) {
+            filledText.setSpan(StyleSpan(Typeface.BOLD), start, start + count.length, 0)
+            filledText.setSpan(ForegroundColorSpan(ContextCompat.getColor(this, R.color.one_view_text)), start, start + count.length, 0)
+        }
+        binding.lblFilledCount.text = filledText
+        binding.ticksFilled.setCounts(filled, total)
 
         if (showEmptyFields) {
             // Every section with all its rows; a section with no rows at all (e.g. no siblings) is skipped.
@@ -154,6 +168,6 @@ class StudentOneViewProfile : BaseActivity<StudentOneViewProfileBinding>() {
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_profile, getString(R.string.one_view_profile), message)
+        OneViewEmptyState.show(binding.emptyState, R.drawable.art_sr_no_standards, message)
     }
 }

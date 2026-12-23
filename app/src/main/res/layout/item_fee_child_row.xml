@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="@dimen/four"
-    android:paddingBottom="@dimen/four">
-
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
     <TextView
         android:id="@+id/lblChildTitle"
+        style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_bold"
-        android:textColor="@color/fee_text_dark"
-        android:textSize="@dimen/fourteen_sp" />
-
+        android:textColor="@color/one_view_text"
+        android:textSize="14.5sp" />
     <TextView
         android:id="@+id/lblChildSubtitle"
+        style="@style/SC.Text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/fee_text_grey"
-        android:textSize="@dimen/twele_sp" />
+        android:textColor="@color/one_view_text_secondary"
+        android:textSize="13.5sp"
+        android:layout_marginTop="3dp" />
 </LinearLayout>

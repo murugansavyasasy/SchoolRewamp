@@ -1,154 +1,208 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
-
     <TextView
-        android:layout_width="wrap_content"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginBottom="@dimen/eight"
-        android:fontFamily="@font/poppins_medium"
         android:text="@string/fee_summary"
-        android:textColor="@color/fee_text_grey"
-        android:textSize="@dimen/sixteen_sp" />
-
+        android:textColor="@color/one_view_text"
+        android:textSize="16sp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp" />
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_fee_card_single"
+        android:background="@drawable/bg_one_view_card"
         android:orientation="vertical"
-        android:padding="@dimen/ten">
-
+        android:padding="16dp">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
-
             <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/five"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_fee_inner"
+                android:background="@drawable/bg_one_view_stat_tile"
                 android:orientation="vertical"
-                android:padding="@dimen/twele">
-
-                <TextView
-                    android:layout_width="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="11dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/fee_total"
-                    android:textColor="@color/fee_text_grey"
-                    android:textSize="@dimen/twele_sp" />
-
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_sr_dot_ink" />
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fee_total"
+                        android:textColor="@color/one_view_text_secondary"
+                        android:textSize="13.5sp"
+                        android:layout_marginStart="7dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
                 <TextView
                     android:id="@+id/lblTotalFee"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_bold"
-                    android:textColor="@color/fee_text_dark"
-                    android:textSize="@dimen/sixteen_sp" />
+                    android:textColor="@color/one_view_text"
+                    android:textSize="17sp"
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
-
             <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_fee_inner"
+                android:background="@drawable/bg_one_view_stat_tile"
                 android:orientation="vertical"
-                android:padding="@dimen/twele">
-
-                <TextView
-                    android:layout_width="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="11dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/fee_pending"
-                    android:textColor="@color/fee_text_grey"
-                    android:textSize="@dimen/twele_sp" />
-
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_one_view_dot_orange" />
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fee_pending"
+                        android:textColor="@color/one_view_text_secondary"
+                        android:textSize="13.5sp"
+                        android:layout_marginStart="7dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
                 <TextView
                     android:id="@+id/lblPendingFee"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_bold"
-                    android:textColor="@color/red"
-                    android:textSize="@dimen/sixteen_sp" />
+                    android:textColor="@color/one_view_text"
+                    android:textSize="17sp"
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
         </LinearLayout>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
+            android:layout_marginTop="10dp"
+            android:baselineAligned="false"
             android:orientation="horizontal">
-
             <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/five"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_fee_inner"
+                android:background="@drawable/bg_one_view_stat_tile"
                 android:orientation="vertical"
-                android:padding="@dimen/twele">
-
-                <TextView
-                    android:layout_width="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="11dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/fee_paid"
-                    android:textColor="@color/fee_text_grey"
-                    android:textSize="@dimen/twele_sp" />
-
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_one_view_dot_blue" />
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fee_paid"
+                        android:textColor="@color/one_view_text_secondary"
+                        android:textSize="13.5sp"
+                        android:layout_marginStart="7dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
                 <TextView
                     android:id="@+id/lblPaidFee"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_bold"
-                    android:textColor="@color/fee_green"
-                    android:textSize="@dimen/sixteen_sp" />
+                    android:textColor="@color/one_view_text"
+                    android:textSize="17sp"
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
-
             <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_fee_inner"
+                android:background="@drawable/bg_one_view_stat_tile"
                 android:orientation="vertical"
-                android:padding="@dimen/twele">
-
-                <TextView
-                    android:layout_width="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="11dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/fee_discount"
-                    android:textColor="@color/fee_text_grey"
-                    android:textSize="@dimen/twele_sp" />
-
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_one_view_dot_green" />
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fee_discount"
+                        android:textColor="@color/one_view_text_secondary"
+                        android:textSize="13.5sp"
+                        android:layout_marginStart="7dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
                 <TextView
                     android:id="@+id/lblDiscountFee"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_bold"
-                    android:textColor="@color/fee_blue"
-                    android:textSize="@dimen/sixteen_sp" />
+                    android:textColor="@color/one_view_text"
+                    android:textSize="17sp"
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
         </LinearLayout>
-
         <ProgressBar
             android:id="@+id/proPaid"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/six"
-            android:layout_marginTop="@dimen/twele"
+            android:layout_height="10dp"
+            android:layout_marginTop="16dp"
             android:max="100"
-            android:progressDrawable="@drawable/fee_progress_bar" />
-
+            android:progressDrawable="@drawable/sr_fee_progress" />
         <TextView
             android:id="@+id/lblPaidProgress"
-            android:layout_width="wrap_content"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/six"
-            android:textColor="@color/fee_text_grey"
-            android:textSize="@dimen/twele_sp" />
+            android:textColor="@color/one_view_text_secondary"
+            android:textSize="14sp"
+            android:layout_marginTop="9dp" />
     </LinearLayout>
 </LinearLayout>

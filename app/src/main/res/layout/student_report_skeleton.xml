@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Student card while the list is loading -->
+<com.facebook.shimmer.ShimmerFrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="14dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_one_view_card"
+        android:orientation="vertical"
+        android:padding="16dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="bottom"
+            android:orientation="horizontal">
+            <View
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:background="@drawable/bg_sr_photo_tile"
+                android:backgroundTint="@color/one_view_track" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <View
+                    android:layout_width="140dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_sr_bone" />
+                <View
+                    android:layout_width="90dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_sr_bone"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="114dp"
+            android:background="@drawable/bg_sr_bone"
+            android:layout_marginTop="16dp" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_sr_bone"
+            android:layout_marginTop="14dp" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_sr_bone"
+            android:layout_marginTop="10dp" />
+    </LinearLayout>
+</com.facebook.shimmer.ShimmerFrameLayout>

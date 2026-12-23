@@ -34,7 +34,7 @@ class OneViewDiscountAdapter(
             binding.lblDiscountType.text = item.discount_type.orEmpty()
             val meta = listOf(
                 item.fee_name, item.fee_group_type_name, OneViewDateUtil.format(item.created_date)
-            ).filterNot { it.isNullOrBlank() }.joinToString(" · ")
+            ).filterNot { it.isNullOrBlank() }.joinToString(", ")
             binding.lblDiscountMeta.text = meta
             binding.lblDiscountMeta.visibility = if (meta.isBlank()) View.GONE else View.VISIBLE
             val amount = item.discount_amount?.trim().orEmpty()

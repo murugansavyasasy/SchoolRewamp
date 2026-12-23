@@ -19,6 +19,8 @@
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
@@ -71,12 +73,12 @@
                 android:padding="@dimen/sixteen">
 
                 <TextView
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/one_view_wb_this_year"
                     android:textColor="@color/one_view_text"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:textSize="@dimen/sixteen_sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -90,7 +92,7 @@
                         android:layout_width="@dimen/zero"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_one_view_bar_blue" />
+                        android:background="@drawable/bg_one_view_bar_green" />
 
                     <View
                         android:id="@+id/viewNegativeBar"
@@ -108,26 +110,26 @@
 
                     <TextView
                         android:id="@+id/lblPositiveCount"
-                        style="@style/CustomTextStylePoppinsRegular"
+                        style="@style/SC.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:drawablePadding="@dimen/six"
                         android:gravity="center_vertical"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/thirteen_sp"
-                        app:drawableStartCompat="@drawable/bg_one_view_dot_blue"
+                        android:textSize="@dimen/fourteen_sp"
+                        app:drawableStartCompat="@drawable/bg_one_view_dot_green"
                         tools:text="2 positive" />
 
                     <TextView
                         android:id="@+id/lblNegativeCount"
-                        style="@style/CustomTextStylePoppinsRegular"
+                        style="@style/SC.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
                         android:drawablePadding="@dimen/six"
                         android:gravity="center_vertical"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/thirteen_sp"
+                        android:textSize="@dimen/fourteen_sp"
                         app:drawableStartCompat="@drawable/bg_one_view_dot_orange"
                         tools:text="2 negative" />
                 </RelativeLayout>
@@ -149,19 +151,19 @@
                         android:padding="@dimen/twele">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
+                            style="@style/SC.Text.Semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:drawablePadding="@dimen/six"
                             android:gravity="center_vertical"
                             android:text="@string/one_view_positive_behaviour"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="@dimen/twele_sp"
-                            app:drawableStartCompat="@drawable/bg_one_view_dot_blue" />
+                            android:textSize="@dimen/thirteen_sp"
+                            app:drawableStartCompat="@drawable/bg_one_view_dot_green" />
 
                         <TextView
                             android:id="@+id/lblPositiveBehaviour"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/four"
@@ -180,19 +182,19 @@
                         android:padding="@dimen/twele">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
+                            style="@style/SC.Text.Semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:drawablePadding="@dimen/six"
                             android:gravity="center_vertical"
                             android:text="@string/one_view_accomplishments"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="@dimen/twele_sp"
-                            app:drawableStartCompat="@drawable/bg_one_view_dot_blue" />
+                            android:textSize="@dimen/thirteen_sp"
+                            app:drawableStartCompat="@drawable/bg_one_view_dot_green" />
 
                         <TextView
                             android:id="@+id/lblAccomplishments"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/four"
@@ -219,19 +221,19 @@
                         android:padding="@dimen/twele">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
+                            style="@style/SC.Text.Semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:drawablePadding="@dimen/six"
                             android:gravity="center_vertical"
                             android:text="@string/one_view_negative_incidents"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="@dimen/twele_sp"
+                            android:textSize="@dimen/thirteen_sp"
                             app:drawableStartCompat="@drawable/bg_one_view_dot_orange" />
 
                         <TextView
                             android:id="@+id/lblNegativeIncidents"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/four"
@@ -250,19 +252,19 @@
                         android:padding="@dimen/twele">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
+                            style="@style/SC.Text.Semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:drawablePadding="@dimen/six"
                             android:gravity="center_vertical"
                             android:text="@string/one_view_indisciplinary"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="@dimen/twele_sp"
+                            android:textSize="@dimen/thirteen_sp"
                             app:drawableStartCompat="@drawable/bg_one_view_dot_orange" />
 
                         <TextView
                             android:id="@+id/lblIndisciplinary"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/four"
@@ -283,95 +285,95 @@
                 <LinearLayout
                     android:id="@+id/chipAll"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/fourty_four"
+                    android:layout_height="40dp"
                     android:background="@drawable/bg_one_view_term_chip_selected"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="@dimen/sixteen"
-                    android:paddingEnd="@dimen/sixteen">
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp">
 
                     <TextView
                         android:id="@+id/lblChipAll"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/one_view_wb_all"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/fourteen_sp" />
+                        android:textSize="@dimen/fifteen_sp" />
 
                     <TextView
                         android:id="@+id/lblChipAllCount"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/eight"
                         android:alpha="0.75"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/thirteen_sp"
+                        android:textSize="@dimen/fourteen_sp"
                         tools:text="4" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/chipPositive"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/fourty_four"
+                    android:layout_height="40dp"
                     android:layout_marginStart="@dimen/eight"
                     android:background="@drawable/bg_one_view_term_chip"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="@dimen/sixteen"
-                    android:paddingEnd="@dimen/sixteen">
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp">
 
                     <TextView
                         android:id="@+id/lblChipPositive"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/one_view_wb_positive"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/fourteen_sp" />
+                        android:textSize="@dimen/fifteen_sp" />
 
                     <TextView
                         android:id="@+id/lblChipPositiveCount"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/eight"
                         android:alpha="0.75"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/thirteen_sp"
+                        android:textSize="@dimen/fourteen_sp"
                         tools:text="2" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/chipNegative"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/fourty_four"
+                    android:layout_height="40dp"
                     android:layout_marginStart="@dimen/eight"
                     android:background="@drawable/bg_one_view_term_chip"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="@dimen/sixteen"
-                    android:paddingEnd="@dimen/sixteen">
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp">
 
                     <TextView
                         android:id="@+id/lblChipNegative"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/one_view_wb_negative"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/fourteen_sp" />
+                        android:textSize="@dimen/fifteen_sp" />
 
                     <TextView
                         android:id="@+id/lblChipNegativeCount"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/eight"
                         android:alpha="0.75"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/thirteen_sp"
+                        android:textSize="@dimen/fourteen_sp"
                         tools:text="2" />
                 </LinearLayout>
             </LinearLayout>
@@ -405,11 +407,12 @@
     <!-- Error / no data -->
     <LinearLayout
         android:id="@+id/lytNoData"
+        android:background="@color/white"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="@dimen/twenty_four"
+        android:padding="12dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

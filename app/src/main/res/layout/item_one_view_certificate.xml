@@ -40,21 +40,21 @@
 
             <TextView
                 android:id="@+id/lblCertificateName"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/one_view_text"
-                android:textSize="@dimen/fourteen_sp"
+                android:textSize="@dimen/fifteen_sp"
                 tools:text="Bonafide" />
 
             <TextView
                 android:id="@+id/lblIssuedOn"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/two"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="@dimen/twele_sp"
+                android:textSize="@dimen/thirteen_sp"
                 tools:text="Issued 1 Aug 2026" />
         </LinearLayout>
 
@@ -71,13 +71,13 @@
 
         <TextView
             android:id="@+id/lblNoFile"
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingEnd="@dimen/eight"
             android:text="@string/one_view_cert_no_file"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

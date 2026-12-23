@@ -14,32 +14,32 @@
 
         <TextView
             android:id="@+id/lblTermName"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
             android:layout_weight="1"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="Term 1" />
 
         <TextView
             android:id="@+id/lblTermPresent"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="96.88%" />
 
         <TextView
             android:id="@+id/lblTermAbsent"
-            style="@style/CustomTextStylePoppinsMedium"
+            style="@style/SC.Text.Semibold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/eight"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:text="Absent 3.13%" />
     </LinearLayout>
 

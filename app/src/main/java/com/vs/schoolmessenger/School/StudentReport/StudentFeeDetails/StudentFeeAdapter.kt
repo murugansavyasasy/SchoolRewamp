@@ -115,10 +115,10 @@ class StudentFeeAdapter(
             // card shape by position inside section
             root.setBackgroundResource(
                 when (d.position) {
-                    CardPosition.SINGLE -> R.drawable.bg_fee_card_single
-                    CardPosition.FIRST -> R.drawable.bg_fee_card_top
-                    CardPosition.MIDDLE -> R.drawable.bg_fee_card_middle
-                    CardPosition.LAST -> R.drawable.bg_fee_card_bottom
+                    CardPosition.SINGLE -> R.drawable.bg_one_view_card
+                    CardPosition.FIRST -> R.drawable.bg_sr_fee_top
+                    CardPosition.MIDDLE -> R.drawable.bg_sr_fee_middle
+                    CardPosition.LAST -> R.drawable.bg_sr_fee_bottom
                 }
             )
             divider.visibility =
@@ -133,16 +133,16 @@ class StudentFeeAdapter(
             // status badge + amount colour
             // label, text colour, badge background - one place to change per status
             val (label, color, background) = when (d.status) {
-                FeeStatus.PAID -> Triple(R.string.fee_status_paid, R.color.fee_green, R.drawable.bg_fee_badge_paid)
-                FeeStatus.PARTIAL -> Triple(R.string.fee_status_partial, R.color.fee_blue, R.drawable.bg_fee_badge_partial)
-                FeeStatus.PENDING -> Triple(R.string.fee_status_pending, R.color.fee_orange, R.drawable.bg_fee_badge_pending)
+                FeeStatus.PAID -> Triple(R.string.fee_status_paid, R.color.one_view_approved_text, R.drawable.bg_one_view_status_approved)
+                FeeStatus.PARTIAL -> Triple(R.string.fee_status_partial, R.color.sc_primary_strong, R.drawable.bg_one_view_grade_pill)
+                FeeStatus.PENDING -> Triple(R.string.fee_status_pending, R.color.one_view_pending_text, R.drawable.bg_sr_badge_pending)
             }
             status.text = ctx.getString(label)
             status.setTextColor(ContextCompat.getColor(ctx, color))
             status.setBackgroundResource(background)
             // badge is hidden for carryover fees (showStatus = false); pending amount colour still follows the status
             status.visibility = if (d.showStatus) View.VISIBLE else View.GONE
-            pending.setTextColor(ContextCompat.getColor(ctx, if (d.status == FeeStatus.PAID) R.color.fee_green else R.color.fee_orange))
+            pending.setTextColor(ContextCompat.getColor(ctx, if (d.status == FeeStatus.PAID) R.color.one_view_approved_text else R.color.one_view_pending_text))
 
             // expand / collapse
             val expandable = d.children.isNotEmpty()
@@ -158,10 +158,10 @@ class StudentFeeAdapter(
                     childContainer.addView(row)
                 }
                 childContainer.visibility = View.VISIBLE
-                arrow.rotation = 0f      // pointing up
+                arrow.rotation = 180f    // pointing up
             } else {
                 childContainer.visibility = View.GONE
-                arrow.rotation = 180f    // pointing down
+                arrow.rotation = 0f      // pointing down
             }
 
             header.setOnClickListener {

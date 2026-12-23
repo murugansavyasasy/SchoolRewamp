@@ -36,7 +36,7 @@ class OneViewSiblingAdapter(
                 .joinToString(" – ")
             binding.lblSiblingDetails.text = listOf(name, classSection)
                 .filter { it.isNotBlank() }
-                .joinToString(" · ")
+                .joinToString(", ")
         }
     }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty fee breakdown: card with a pale rupee sign on the end side -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_one_view_card" />
+    <item
+        android:width="104dp"
+        android:height="104dp"
+        android:drawable="@drawable/sr_rupee_mark"
+        android:end="10dp"
+        android:gravity="end|center_vertical" />
+</layer-list>

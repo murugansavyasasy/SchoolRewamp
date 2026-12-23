@@ -1,6 +1,5 @@
 package com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.Fee
 
-import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -44,36 +43,34 @@ class OneViewOnlinePaymentAdapter(
             binding.lblOnlineAmount.text = item.receipt_amount.orDash()
 
             row(binding.rowOnlineReceiptNo, context.getString(R.string.one_view_fee_receipt_no),
-                item.receipt_no.orDash(), mono = true)
+                item.receipt_no.orDash())
             row(binding.rowOnlinePaidOn, context.getString(R.string.one_view_fee_paid_on),
-                OneViewDateUtil.format(item.receipt_date).ifBlank { "—" }, mono = false)
+                OneViewDateUtil.format(item.receipt_date).ifBlank { "—" })
             row(binding.rowOnlineOrderId, context.getString(R.string.one_view_fee_order_id),
-                item.order_id.orDash(), mono = true)
+                item.order_id.orDash())
 
             val txn = item.transaction_id?.trim().orEmpty()
             if (txn.isNotEmpty()) {
-                row(binding.rowOnlineTxnId, context.getString(R.string.one_view_fee_txn_id), txn, mono = true)
+                row(binding.rowOnlineTxnId, context.getString(R.string.one_view_fee_txn_id), txn)
             } else {
                 row(binding.rowOnlineTxnId, context.getString(R.string.one_view_fee_txn_id),
-                    context.getString(R.string.one_view_fee_not_sent), mono = false)
+                    context.getString(R.string.one_view_fee_not_sent))
                 binding.rowOnlineTxnId.lblRowValue.setTextColor(
                     ContextCompat.getColor(context, R.color.one_view_text_muted)
                 )
                 binding.rowOnlineTxnId.lblRowValue.typeface =
-                    ResourcesCompat.getFont(context, R.font.inter_regular)
+                    ResourcesCompat.getFont(context, R.font.anek_latin_medium)
                 binding.rowOnlineTxnId.lblRowValue.textSize = 13f
             }
         }
 
-        // Reference numbers use a monospace face (design); other values the bold app font.
-        private fun row(row: ItemOneViewLabelValueRowBinding, label: String, value: String, mono: Boolean) {
+        private fun row(row: ItemOneViewLabelValueRowBinding, label: String, value: String) {
             val context = row.root.context
             row.lblRowLabel.text = label
             row.lblRowValue.text = value
             row.lblRowValue.setTextColor(ContextCompat.getColor(context, R.color.one_view_text))
             row.lblRowValue.textSize = 14f
-            row.lblRowValue.typeface = if (mono) Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-            else ResourcesCompat.getFont(context, R.font.inter_bold)
+            row.lblRowValue.typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
         }
 
         private fun String?.orDash(): String = if (this.isNullOrBlank()) "—" else this.trim()

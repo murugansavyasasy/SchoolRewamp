@@ -3,5 +3,5 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="@color/one_view_empty_icon_bg" />
-    <corners android:radius="@dimen/fourteen" />
+    <corners android:radius="@dimen/fifteen" />
 </shape>

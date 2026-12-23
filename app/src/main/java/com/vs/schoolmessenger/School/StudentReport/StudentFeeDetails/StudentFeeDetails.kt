@@ -11,6 +11,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.Model.FeeDe
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.ModelConvert.FeeUiMapper
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.StudentFeeDetailsBinding
 
 
@@ -36,6 +37,7 @@ class StudentFeeDetails : BaseActivity<StudentFeeDetailsBinding>(), View.OnClick
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -45,7 +47,6 @@ class StudentFeeDetails : BaseActivity<StudentFeeDetailsBinding>(), View.OnClick
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
         binding.toolbarLayout.lblParentToolBar.visibility = View.VISIBLE
         binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-        binding.rytSearchBar.visibility = View.GONE
 
         studentId = intent.getIntExtra("student_id", 0)
         academicYearId = intent.getIntExtra("acadamic_year_id", 0)
@@ -53,7 +54,7 @@ class StudentFeeDetails : BaseActivity<StudentFeeDetailsBinding>(), View.OnClick
         class_name = intent.getStringExtra("student_class") ?: ""
         section_name = intent.getStringExtra("student_section") ?: ""
         binding.toolbarLayout.lblParentToolBar.text = name
-        binding.toolbarLayout.lblSchoolName.text = "${class_name}-${section_name}"
+        binding.toolbarLayout.lblSchoolName.text = listOf(class_name, section_name).filter { it.isNotBlank() }.joinToString("-")
 
         binding.rcyStudentFeeDetails.layoutManager = LinearLayoutManager(this)
 

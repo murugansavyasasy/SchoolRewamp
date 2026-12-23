@@ -1468,14 +1468,14 @@
     <string name="fee_transport_fees">Transport fees</string>
     <string name="fee_hostel_fees">Hostel fees</string>
     <string name="fee_carryover_fees">Carryover fees</string>
-    <string name="fee_section_title">%1$s · Pending %2$s</string>
+    <string name="fee_section_title">%1$s, Pending %2$s</string>
     <string name="fee_transport">Transport</string>
-    <string name="fee_room_bed">Room %1$s · Bed %2$s</string>
-    <string name="fee_details_1">Fee %1$s · Paid %2$s · Discount %3$s</string>
-    <string name="fee_breakdown_details">Fee %1$s · Paid %2$s · Pending %3$s</string>
-    <string name="fee_payment_title">Payment %1$d · %2$s</string>
-    <string name="fee_amount_with_mode">%1$s · %2$s</string>
-    <string name="fee_name_group">%1$s · %2$s</string>
+    <string name="fee_room_bed">Room %1$s, Bed %2$s</string>
+    <string name="fee_details_1">Fee %1$s, Paid %2$s, Discount %3$s</string>
+    <string name="fee_breakdown_details">Fee %1$s, Paid %2$s, Pending %3$s</string>
+    <string name="fee_payment_title">Payment %1$d, %2$s</string>
+    <string name="fee_amount_with_mode">%1$s, %2$s</string>
+    <string name="fee_name_group">%1$s, %2$s</string>
     <string name="fee_no_value">-</string>
     <string name="fee_status_paid">Paid</string>
     <string name="fee_status_partial">Partially paid</string>
@@ -1521,13 +1521,13 @@
     <string name="one_view_total_school_fee">Total school fee</string>
     <string name="one_view_paid">Paid</string>
     <string name="one_view_pending">Pending</string>
-    <string name="one_view_discount_percent">Discount · %1$s%%</string>
+    <string name="one_view_discount_percent">Discount, %1$s%%</string>
     <string name="one_view_amount_paid">%1$s paid</string>
     <string name="one_view_amount_pending">%1$s pending</string>
     <string name="one_view_latest_exam">Latest exam</string>
-    <string name="one_view_marks_scored">marks scored · %1$s</string>
+    <string name="one_view_marks_scored">%1$s, marks scored</string>
     <string name="one_view_issued">issued</string>
-    <string name="one_view_issued_list">issued · %1$s</string>
+    <string name="one_view_issued_list">issued, %1$s</string>
     <string name="one_view_positive_count">%1$d positive</string>
     <string name="one_view_negative_count">%1$d negative</string>
     <string name="one_view_positive_behaviour">Positive behaviour</string>
@@ -1543,7 +1543,7 @@
     <string name="one_view_hostel_student">Hostel student</string>
     <string name="one_view_student_type">%1$s student</string>
     <string name="one_view_blood_group">Blood group %1$s</string>
-    <string name="one_view_class_admission">%1$s · Adm. no. %2$s</string>
+    <string name="one_view_class_admission">%1$s, Adm. no. %2$s</string>
     <string name="one_view_change_year">Change academic year</string>
     <string name="one_view_current_year">Current year</string>
     <string name="one_view_current_year_with_year">%1$s(Current year)</string>
@@ -1649,7 +1649,7 @@
     <string name="one_view_att_n_requests">%1$s requests</string>
     <string name="one_view_att_one_day">1 day</string>
     <string name="one_view_att_n_days">%1$s days</string>
-    <string name="one_view_att_days_applied">%1$s · Applied %2$s</string>
+    <string name="one_view_att_days_applied">%1$s, Applied %2$s</string>
     <string name="one_view_att_no_leave">No leave requests</string>
 
     <!-- Student One View Report: Transport -->
@@ -1689,13 +1689,13 @@
     <!-- Student One View Report: Exam -->
     <string name="one_view_exam_tab_overview">Overview</string>
     <string name="one_view_exam_tab_subjects">Subjects</string>
-    <string name="one_view_exam_latest">Latest exam · %1$s</string>
+    <string name="one_view_exam_latest">Latest exam, %1$s</string>
     <string name="one_view_exam_pass">Pass</string>
     <string name="one_view_exam_fail">Fail</string>
     <string name="one_view_exam_rank_of">Rank %1$s of %2$s</string>
     <string name="one_view_exam_class_average_line">Class average %1$s%%</string>
     <string name="one_view_exam_average_score">Average score</string>
-    <string name="one_view_exam_average_note">across %1$s exams · %2$s passed</string>
+    <string name="one_view_exam_average_note">across %1$s exams, %2$s passed</string>
     <string name="one_view_exam_best_rank">Best rank</string>
     <string name="one_view_exam_x_of_y">%1$s of %2$s</string>
     <string name="one_view_exam_in_exam">in %1$s</string>
@@ -1717,7 +1717,7 @@
     <string name="one_view_exam_highest">Highest</string>
     <string name="one_view_exam_exams">Exams</string>
     <string name="one_view_exam_terms">Terms</string>
-    <string name="one_view_exam_card_line">%1$s / %2$s marks · Class avg %3$s%% · Highest %4$s%%</string>
+    <string name="one_view_exam_card_line">%1$s / %2$s marks, Class avg %3$s%%, Highest %4$s%%</string>
     <string name="one_view_exam_strongest">Strongest subjects</string>
     <string name="one_view_exam_needs_attention">Needs attention</string>
     <string name="one_view_exam_no_declining">No subject is declining.</string>
@@ -1726,8 +1726,8 @@
     <string name="one_view_exam_subject_analysis">Subject analysis</string>
     <string name="one_view_exam_steady_pts">Steady %1$s pts</string>
     <string name="one_view_exam_pts">%1$s pts</string>
-    <string name="one_view_exam_best_lowest">Best %1$s%% in %2$s · Lowest %3$s%% in %4$s</string>
-    <string name="one_view_exam_latest_meta">Latest %1$s (%2$s%%) · %3$s pts vs class</string>
+    <string name="one_view_exam_best_lowest">Best %1$s%% in %2$s, Lowest %3$s%% in %4$s</string>
+    <string name="one_view_exam_latest_meta">Latest %1$s (%2$s%%), %3$s pts vs class</string>
     <string name="one_view_exam_failed_in">Failed in %1$s</string>
     <string name="one_view_exam_marks_total">%1$s / %2$s marks</string>
     <string name="one_view_exam_rank">Rank</string>
@@ -1741,7 +1741,7 @@
     <string name="one_view_exam_grade">Grade</string>
     <string name="one_view_exam_result">Result</string>
     <string name="one_view_exam_total">Total</string>
-    <string name="one_view_exam_class_note">Class avg %1$s · Highest %2$s</string>
+    <string name="one_view_exam_class_note">Class avg %1$s, Highest %2$s</string>
     <string name="one_view_exam_no_term">No term</string>
     <string name="one_view_exam_no_exams">No exam marks yet</string>
 
@@ -1756,7 +1756,7 @@
     <string name="one_view_fee_amount">Fee amount</string>
     <string name="one_view_fee_one_payment">1 payment</string>
     <string name="one_view_fee_n_payments">%1$s payments</string>
-    <string name="one_view_fee_payment_meta">Given %1$s · Discount %2$s · Balance %3$s</string>
+    <string name="one_view_fee_payment_meta">Given %1$s, Discount %2$s, Balance %3$s</string>
     <string name="one_view_fee_show_all">Show all %1$s payments</string>
     <string name="one_view_fee_show_less">Show less</string>
     <string name="one_view_fee_discounts">Discounts</string>
@@ -1784,7 +1784,7 @@
     <string name="one_view_empty_fee">No fee details yet.</string>
     <string name="one_view_empty_family">No family details added yet.</string>
     <string name="one_view_fee_received">Received</string>
-    <string name="one_view_fee_count_total">%1$s · %2$s</string>
+    <string name="one_view_fee_count_total">%1$s (%2$s)</string>
     <string name="one_view_incidents">Incidents</string>
 
     <!-- ===== Library module ===== -->
@@ -1954,14 +1954,14 @@
     <string name="one_view_fee_collected">Collected over time</string>
     <string name="one_view_fee_payable">Payable %1$s</string>
     <string name="one_view_fee_due">%1$s due</string>
-    <string name="one_view_fee_collected_note">%1$s · latest %2$s on %3$s</string>
+    <string name="one_view_fee_collected_note">%1$s, latest %2$s on %3$s</string>
     <string name="one_view_fee_no_payments_yet">No payments yet.</string>
     <string name="one_view_fee_position">%1$s of %2$s</string>
     <string name="one_view_fee_one_fee">1 fee</string>
     <string name="one_view_fee_of">of %1$s</string>
     <string name="one_view_fee_nothing_pending">Nothing pending</string>
-    <string name="one_view_fee_cleared">Paid &amp; discount · %1$s%%</string>
-    <string name="one_view_fee_left">Pending · %1$s%%</string>
+    <string name="one_view_fee_cleared">Paid &amp; discount, %1$s%%</string>
+    <string name="one_view_fee_left">Pending, %1$s%%</string>
     <string name="one_view_fee_payment_history">Payment history</string>
     <string name="one_view_fee_carried_over">Carried over from last year</string>
     <string name="one_view_fee_n_carried">%1$s carried over</string>

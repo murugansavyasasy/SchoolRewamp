@@ -41,32 +41,32 @@
 
             <TextView
                 android:id="@+id/lblEntryType"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/one_view_text"
-                android:textSize="@dimen/fourteen_sp"
+                android:textSize="@dimen/fifteen_sp"
                 tools:text="Good Behaviour" />
 
             <TextView
                 android:id="@+id/lblEntryReport"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/three"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="@dimen/twele_sp"
+                android:textSize="@dimen/thirteen_sp"
                 tools:text="Positive Behaviour" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/lblEntryDate"
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/twele"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="@dimen/thirteen_sp"
+            android:textSize="@dimen/fourteen_sp"
             tools:text="20 Oct 2026" />
     </LinearLayout>
 </LinearLayout>

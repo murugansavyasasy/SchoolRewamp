@@ -1,12 +1,10 @@
 package com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.Profile
 
 import android.annotation.SuppressLint
-import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Profile.OneViewProfileField
@@ -67,24 +65,18 @@ class OneViewProfileSectionAdapter(
         private fun bindField(row: ItemOneViewProfileFieldBinding, field: OneViewProfileField) {
             val context = row.root.context
             row.lblFieldLabel.text = field.label
+            // The label may take up to half of the row, the value wraps in the rest
+            row.lblFieldLabel.maxWidth = context.resources.displayMetrics.widthPixels * 2 / 5
 
             if (!field.hasValue) {
                 row.lblFieldValue.text = context.getString(R.string.one_view_empty_value)
                 row.lblFieldValue.setTextColor(ContextCompat.getColor(context, R.color.one_view_text_muted))
-                row.lblFieldValue.typeface = Typeface.DEFAULT
                 row.imgFieldCall.visibility = View.GONE
                 return
             }
 
             row.lblFieldValue.text = field.value
             row.lblFieldValue.setTextColor(ContextCompat.getColor(context, R.color.one_view_text))
-
-            // Numbers (mono / phone) use a monospace face, like the design.
-            row.lblFieldValue.typeface = if (field.type == OneViewProfileFieldType.TEXT) {
-                ResourcesCompat.getFont(context, R.font.inter_bold)
-            } else {
-                Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-            }
 
             if (field.type == OneViewProfileFieldType.PHONE) {
                 row.imgFieldCall.visibility = View.VISIBLE

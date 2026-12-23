@@ -24,11 +24,11 @@
 
     <TextView
         android:id="@+id/lblResultPill"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.Bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/four"
         android:textColor="@color/one_view_approved_text"
-        android:textSize="@dimen/twele_sp"
+        android:textSize="@dimen/thirteen_sp"
         tools:text="Pass" />
 </LinearLayout>

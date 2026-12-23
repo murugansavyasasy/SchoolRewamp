@@ -1,181 +1,128 @@
 package com.vs.schoolmessenger.School.StudentReport
 
-import android.content.Context
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.Priority
-import com.vs.schoolmessenger.CommonScreens.FilesViewActivity
-import com.vs.schoolmessenger.Dashboard.Combination.PrioritySelection
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.ShimmerUtil
+import com.vs.schoolmessenger.databinding.StudentReportItemBinding
 
+/** Student cards; placeholder cards while [isLoading]. */
 class StudentReportAdapter(
-    private var itemList: List<StudentReportData>? = emptyList(),
-    private var listener: StudentReportClickListener,
-    private var context: Context,
+    private var itemList: List<StudentReportData>,
+    private val listener: StudentReportClickListener,
     private var isLoading: Boolean
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    private val TYPE_SHIMMER = 0
-    private val TYPE_DATA = 1
-
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
+    private companion object {
+        const val TYPE_SHIMMER = 0
+        const val TYPE_DATA = 1
+        const val SHIMMER_CARDS = 4
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, R.layout.student_report_item)
-            ShimmerViewHolder(
-                shimmerView
-            )
+    override fun getItemViewType(position: Int): Int = if (isLoading) TYPE_SHIMMER else TYPE_DATA
 
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val inflater = LayoutInflater.from(parent.context)
+        return if (viewType == TYPE_SHIMMER) {
+            ShimmerViewHolder(inflater.inflate(R.layout.student_report_skeleton, parent, false))
         } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.student_report_item, parent, false)
-            DataViewHolder(view, context)
+            DataViewHolder(StudentReportItemBinding.inflate(inflater, parent, false))
         }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
-            itemList?.get(position)?.let { data ->
-                holder.bind(data, listener)
-            }
-        }
+        if (holder is DataViewHolder) holder.bind(itemList[position], listener)
     }
 
-    override fun getItemCount(): Int {
-        return if (isLoading) 20
-        else itemList?.size ?: 0
-    }
+    override fun getItemCount(): Int = if (isLoading) SHIMMER_CARDS else itemList.size
 
-    class DataViewHolder(itemView: View, private val context: Context) :
-        RecyclerView.ViewHolder(itemView) {
-        private val lblAdmissionNumber: TextView = itemView.findViewById(R.id.lblAdmisionNumber)
-        private val lblGender: TextView = itemView.findViewById(R.id.lblGender)
-        private val lblDOB: TextView = itemView.findViewById(R.id.lblDOB)
-        private val lblRollNo: TextView = itemView.findViewById(R.id.lblRollNo)
-        private val lblStudentName: TextView = itemView.findViewById(R.id.lblStudentName)
-        private val lblFatherName: TextView = itemView.findViewById(R.id.lblFatherName)
-        private val lblTeacherName: TextView = itemView.findViewById(R.id.lblTeacherName)
-        private val lblStandardAndSection: TextView =
-            itemView.findViewById(R.id.lblStandardAndSection)
-        private val profileImage: ImageView = itemView.findViewById(R.id.imgStudent)
-        private val cameraicon: ImageView = itemView.findViewById(R.id.imgStudentIcon)
-        private val lnrPhoneNumber: LinearLayout = itemView.findViewById(R.id.lnrMobileNumber)
-        private val lnrSms: LinearLayout = itemView.findViewById(R.id.lnrSMS)
-        private val lnrMail: LinearLayout = itemView.findViewById(R.id.lnrEmail)
-        private val rlaEntireCard: RelativeLayout = itemView.findViewById(R.id.rlaEntireCard)
-        private val lnrStudentFeeDetails: LinearLayout = itemView.findViewById(R.id.lnrStudentFeeDetails)
-        private val lnrOneViewReport: LinearLayout = itemView.findViewById(R.id.lnrOneViewReport)
-        private val lnrUpdateProfile: LinearLayout = itemView.findViewById(R.id.lnrUpdateProfile)
-
-        fun bind(data: StudentReportData, listener: StudentReportClickListener) {
-            lblAdmissionNumber.text = data.admission_no
-            lblGender.text = data.gender
-            lblDOB.text = Constant.convertDateTimeFormat(data.dob)
-            lblRollNo.text = data.roll_no
-            lblStudentName.text = data.name
-            lblFatherName.text = data.father_name
-            lblTeacherName.text = data.class_teacher
-            lblStandardAndSection.text = data.class_name + "-" + data.section_name
-            if (data.primary_mobile != "") {
-                lnrPhoneNumber.visibility = View.VISIBLE
-                lnrSms.visibility = View.VISIBLE
-
-            } else {
-                lnrPhoneNumber.visibility = View.GONE
-                lnrSms.visibility = View.GONE
-            }
-            if (data.email != "") {
-                lnrMail.visibility = View.VISIBLE
-            } else {
-                lnrMail.visibility = View.GONE
-            }
-
-
-            val canEditProfile = data.is_profile_edit == true
-            cameraicon.visibility = if (canEditProfile) View.VISIBLE else View.GONE
-            lnrUpdateProfile.visibility = if (canEditProfile) View.VISIBLE else View.GONE
-
-            Glide.with(context)
-                .load(data.profile)
-                .placeholder(R.drawable.image_placeholder)
-                .dontAnimate()
-                .priority(Priority.HIGH)
-                .error(R.drawable.default_profile)
-                .into(profileImage)
-
-
-            lnrMail.setOnClickListener {
-                listener.onMailClick(data)
-            }
-
-            lnrStudentFeeDetails.setOnClickListener {
-                listener.onClickStudentFee(data)
-            }
-
-            lnrOneViewReport.setOnClickListener {
-                listener.onClickStudentOneViewReport(data)
-            }
-
-            lnrSms.setOnClickListener {
-                listener.onMessageClick(data)
-            }
-
-            lnrPhoneNumber.setOnClickListener {
-                listener.onPhoneClick(data)
-            }
-
-
-            cameraicon.setOnClickListener(null)
-            lnrUpdateProfile.setOnClickListener(null)
-
-            if (canEditProfile) {
-                cameraicon.visibility = View.VISIBLE
-                lnrUpdateProfile.visibility = View.VISIBLE
-
-                cameraicon.isClickable = true
-                cameraicon.isFocusable = true
-
-                lnrUpdateProfile.isClickable = true
-                lnrUpdateProfile.isFocusable = true
-
-                cameraicon.setOnClickListener {
-                    listener.onCamerClick(data)
-                }
-
-                lnrUpdateProfile.setOnClickListener {
-                    listener.onCamerClick(data)
-                }
-            } else {
-                cameraicon.visibility = View.GONE
-                lnrUpdateProfile.visibility = View.GONE
-            }
-        }
-
+    fun showLoading() {
+        isLoading = true
+        itemList = emptyList()
+        notifyDataSetChanged()
     }
 
     fun updateData(newList: List<StudentReportData>) {
+        isLoading = false
         itemList = newList
         notifyDataSetChanged()
     }
 
+    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
-    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun startShimmer() {
-            ShimmerUtil.startShimmer(itemView)
+    class DataViewHolder(private val binding: StudentReportItemBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            // android:clipToOutline works in XML only from Android 12
+            binding.lytCard.clipToOutline = true
+            binding.lytPhoto.clipToOutline = true
+        }
+
+        fun bind(data: StudentReportData, listener: StudentReportClickListener) {
+            // The API may send null for any of these
+            val name = clean(data.name)
+            binding.lblStudentName.text = name
+            binding.lblInitial.text = name.firstOrNull()?.uppercase().orEmpty()
+            val classSection = listOf(clean(data.class_name), clean(data.section_name))
+                .filter { it.isNotEmpty() }.joinToString("-")
+            binding.lblStandardAndSection.text = classSection
+            binding.lytClassChip.visibility = visibleIf(classSection.isNotEmpty())
+
+            setValue(binding.lblAdmisionNumber, clean(data.admission_no))
+            setValue(binding.lblGender, clean(data.gender))
+            val dob = clean(data.dob)
+            setValue(binding.lblDOB, if (dob.isEmpty()) "" else clean(Constant.convertDateTimeFormat(dob)))
+            setValue(binding.lblFatherName, clean(data.father_name))
+            setValue(binding.lblTeacherName, clean(data.class_teacher))
+            setValue(binding.lblRollNo, clean(data.roll_no))
+
+            val hasMobile = clean(data.primary_mobile).isNotEmpty()
+            val hasMail = clean(data.email).isNotEmpty()
+            val canEditProfile = data.is_profile_edit
+            binding.lnrMobileNumber.visibility = visibleIf(hasMobile)
+            binding.lnrSMS.visibility = visibleIf(hasMobile)
+            binding.lnrEmail.visibility = visibleIf(hasMail)
+            binding.lnrUpdateProfile.visibility = visibleIf(canEditProfile)
+            binding.imgStudentIcon.visibility = visibleIf(canEditProfile)
+            binding.lytActions.visibility = visibleIf(hasMobile || hasMail || canEditProfile)
+
+            // The first letter of the name stays behind the photo when there is none or it cannot load
+            Glide.with(binding.imgStudent)
+                .load(clean(data.profile).ifEmpty { null })
+                .dontAnimate()
+                .priority(Priority.HIGH)
+                .into(binding.imgStudent)
+
+            binding.lnrMobileNumber.setOnClickListener { listener.onPhoneClick(data) }
+            binding.lnrSMS.setOnClickListener { listener.onMessageClick(data) }
+            binding.lnrEmail.setOnClickListener { listener.onMailClick(data) }
+            binding.lnrUpdateProfile.setOnClickListener { listener.onCamerClick(data) }
+            binding.imgStudentIcon.setOnClickListener { listener.onCamerClick(data) }
+            binding.lnrStudentFeeDetails.setOnClickListener { listener.onClickStudentFee(data) }
+            binding.lnrOneViewReport.setOnClickListener { listener.onClickStudentOneViewReport(data) }
+        }
+
+        private fun setValue(view: TextView, value: String) {
+            val empty = value.isEmpty() || value == NO_VALUE
+            view.text = if (empty) NO_VALUE else value
+            view.setTextColor(
+                ContextCompat.getColor(view.context, if (empty) R.color.sc_ink_muted else R.color.sc_ink)
+            )
+        }
+
+        private fun visibleIf(show: Boolean): Int = if (show) View.VISIBLE else View.GONE
+
+        private fun clean(value: String?): String = value?.trim().orEmpty()
+
+        private companion object {
+            const val NO_VALUE = "--"
         }
     }
-
 }

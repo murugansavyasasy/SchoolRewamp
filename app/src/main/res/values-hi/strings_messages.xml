@@ -276,4 +276,9 @@
     <string name="sc_picker_minute">मिनट</string>
     <string name="sc_picker_am">AM</string>
     <string name="sc_picker_pm">PM</string>
+
+    <!-- Student Report (Module 11) -->
+    <string name="sc_sr_update_photo">फ़ोटो बदलें</string>
+    <string name="sc_sr_academic_year">शैक्षणिक वर्ष</string>
+    <string name="sc_sr_update_photo_ask">इस विद्यार्थी की फ़ोटो बदलें?</string>
 </resources>

@@ -1,547 +1,410 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
-
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
-
-
-    <RelativeLayout
-        android:id="@+id/rytSearchBar"
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:id="@+id/lytFilters"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-
-        android:layout_below="@+id/toolbarLayout"
-        android:layout_marginStart="@dimen/five"
-        android:layout_marginTop="@dimen/five"
-        android:layout_marginEnd="@dimen/five"
-        android:visibility="gone"
+        android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
-
-        <RelativeLayout
-
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+        <!-- Search field (opened from the toolbar search icon) -->
+        <LinearLayout
+            android:id="@+id/rytSearchBar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/thirty_five"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/ten"
-            android:layout_marginEnd="@dimen/ten"
-            android:background="@drawable/rect_grey">
-
-
+            android:layout_height="52dp"
+            android:layout_marginStart="@dimen/sc_page_gutter"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="@dimen/sc_page_gutter"
+            android:background="@drawable/sc_lw_search_field"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="4dp"
+            android:visibility="gone">
             <ImageView
-                android:id="@+id/imgSearch"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/ten"
-                android:alpha="0.34"
-                android:src="@drawable/ic_search" />
-
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_lw_search" />
             <EditText
                 android:id="@+id/txtSearchMenu"
-                android:layout_width="match_parent"
+                style="@style/SC.Text.Medium"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_toEndOf="@+id/imgSearch"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:fontFamily="@font/poppins_regular"
                 android:hint="@string/lblSearch"
                 android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="text"
                 android:maxLines="1"
-                android:textAlignment="viewStart"
-                android:scrollHorizontally="true"
                 android:singleLine="true"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp" />
-
-        </RelativeLayout>
-
-        <ImageView
-            android:id="@+id/imgDelete"
-            android:layout_width="@dimen/twenty_five"
-            android:layout_height="@dimen/twenty_five"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentEnd="true"
-            android:layout_marginEnd="@dimen/eight"
-            android:background="@drawable/white_circle_bg"
-            android:padding="@dimen/five"
-            android:src="@drawable/del_icon"
-            android:visibility="gone">
-
-        </ImageView>
-    </RelativeLayout>
-
-
-    <LinearLayout
-        android:id="@+id/lnrSort"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/rytSearchBar"
-        android:layout_marginStart="@dimen/five"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/two"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:weightSum="1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rytSearchBar">
-
-        <RelativeLayout
-            android:id="@+id/rlaSort"
+                android:textAlignment="viewStart"
+                android:textColor="@color/one_view_text"
+                android:textColorHint="@color/one_view_text_secondary"
+                android:textSize="16sp" />
+            <ImageView
+                android:id="@+id/imgDelete"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/sc_lw_ghost_round"
+                android:contentDescription="@string/sc_lw_close_search"
+                android:padding="12dp"
+                android:src="@drawable/ic_sc_lw_close" />
+        </LinearLayout>
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/five"
-            android:layout_weight="0.4"
-            android:background="@drawable/bg_white_light_radious"
-            android:padding="@dimen/ten">
-
-            <ImageView
-                android:id="@+id/imgSort"
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/ten"
-                android:src="@drawable/filter_icon">
-
-            </ImageView>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_toEndOf="@+id/imgSort"
-                android:paddingVertical="@dimen/five">
-
-                <Spinner
-                    android:id="@+id/isSpinnerSort"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:layout_toStartOf="@+id/isSpinnerSortimg"
-                    android:background="@null"
-                    android:drawSelectorOnTop="true" />
-
+            android:layout_marginStart="@dimen/sc_page_gutter"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="@dimen/sc_page_gutter"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:id="@+id/btnFilter"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:minHeight="52dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:layout_marginStart="0dp"
+                android:layout_weight="1.1"
+                android:background="@drawable/bg_sr_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="12dp">
                 <ImageView
-                    android:id="@+id/isSpinnerSortimg"
-                    android:layout_width="wrap_content"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_sr_pill_icon"
+                    android:importantForAccessibility="no"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_sr_filter" />
+                <TextView
+                    android:id="@+id/lblFilter"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="@dimen/three"
-                    android:src="@drawable/ic_drop_down"
-                    app:tint="@color/black">
-
-                </ImageView>
-
-            </RelativeLayout>
-
-            <!--            <Spinner-->
-            <!--                android:layout_marginStart="@dimen/five"-->
-            <!--                android:layout_toEndOf="@+id/imgSort"-->
-            <!--                android:id="@+id/isSpinnerSort"-->
-            <!--                android:layout_width="match_parent"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:background="@drawable/custom_spinner_background" />-->
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/rytAcademicYear"
+                    android:textColor="@color/one_view_text"
+                    android:textSize="15sp"
+                    android:layout_weight="1" />
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sr_caret_down" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/btnAcademicYear"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:minHeight="52dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_sr_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="12dp">
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_sr_pill_icon"
+                    android:importantForAccessibility="no"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_sr_calendar" />
+                <TextView
+                    android:id="@+id/lblAcademicYear"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/one_view_text"
+                    android:textSize="15sp"
+                    android:layout_weight="1" />
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sr_caret_down" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Class & Section filter -->
+        <LinearLayout
+            android:id="@+id/lytStandardSection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/lblCategory"
-            android:layout_marginStart="@dimen/five"
-            android:layout_weight="0.6"
-            android:background="@drawable/bg_white_light_radious"
-            android:gravity="center">
-
-            <Spinner
-                android:id="@+id/isSpinner"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@+id/isSpinnerimg"
-                android:background="@null"
-                android:paddingVertical="@dimen/five" />
-
-            <ImageView
-                android:id="@+id/isSpinnerimg"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/three"
-                android:src="@drawable/ic_drop_down"
-                app:tint="@color/black">
-
-            </ImageView>
-
-        </RelativeLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/tabLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/lnrSort"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:weightSum="1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/lnrSort">
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_weight="0.6"
-            android:background="@drawable/light_gray_radius"
-            android:gravity="center"
-            android:paddingVertical="@dimen/five">
-
-            <Spinner
-                android:id="@+id/isGenderCatory"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@+id/isGenderCatoryimg"
-                android:background="@null"
-                android:drawSelectorOnTop="true" />
-
-            <ImageView
-                android:id="@+id/isGenderCatoryimg"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/three"
-                android:src="@drawable/ic_drop_down"
-                app:tint="@color/black">
-
-            </ImageView>
-
-            <!--            <Spinner-->
-            <!--                android:id="@+id/isGenderCatory"-->
-            <!--                android:layout_width="match_parent"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:background="@drawable/custom_spinner_background" />-->
-        </RelativeLayout>
-
+            android:layout_marginStart="@dimen/sc_page_gutter"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="@dimen/sc_page_gutter"
+            android:orientation="horizontal"
+            android:visibility="gone">
+            <LinearLayout
+                android:id="@+id/btnStandard"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:minHeight="48dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:layout_marginStart="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_sr_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp">
+                <TextView
+                    android:id="@+id/lblStandard"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/one_view_text"
+                    android:textSize="15sp"
+                    android:layout_weight="1" />
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sr_caret_down" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/btnSection"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:minHeight="48dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_sr_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="12dp">
+                <TextView
+                    android:id="@+id/lblSection"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/one_view_text"
+                    android:textSize="15sp"
+                    android:layout_weight="1" />
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sr_caret_down" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Gender filter and sort chips -->
         <HorizontalScrollView
-            android:id="@+id/tabLayout1"
+            android:id="@+id/tabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/five"
-            android:layout_marginEnd="@dimen/fifteen"
-            android:layout_marginBottom="@dimen/five"
-            android:layout_weight="0.4"
-            android:background="@color/white"
-            android:fillViewport="true"
-            android:padding="@dimen/two"
-            android:scrollbars="none">
-
+            android:layout_marginTop="12dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="@dimen/sc_page_gutter"
+            android:paddingEnd="@dimen/sc_page_gutter"
+            android:scrollbars="none"
+            android:visibility="gone">
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:gravity="center"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
-
+                <LinearLayout
+                    android:id="@+id/btnGender"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_sr_chip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp">
+                    <TextView
+                        android:id="@+id/lblGenderFilter"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/one_view_text"
+                        android:textSize="14sp"
+                        android:maxLines="1" />
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sr_caret_down" />
+                </LinearLayout>
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@color/sc_tile_stroke" />
                 <TextView
                     android:id="@+id/tapNameAsc"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_marginEnd="@dimen/five"
-                    android:background="@drawable/light_gray_radius"
-                    android:fontFamily="@font/poppins_bold"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_sr_chip"
                     android:gravity="center"
-                    android:padding="@dimen/eight"
+                    android:maxLines="1"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
                     android:text="@string/nameasc"
-                    android:textSize="@dimen/ten_sp"></TextView>
-
+                    android:textColor="@color/one_view_text"
+                    android:textSize="14sp" />
                 <TextView
                     android:id="@+id/tapNameDsc"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_marginEnd="@dimen/five"
-                    android:background="@drawable/light_gray_radius"
-                    android:fontFamily="@font/poppins_bold"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_sr_chip"
                     android:gravity="center"
-                    android:padding="@dimen/ten"
+                    android:maxLines="1"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
                     android:text="@string/namedsc"
-                    android:textSize="@dimen/ten_sp" />
-
-
+                    android:textColor="@color/one_view_text"
+                    android:textSize="14sp" />
                 <TextView
                     android:id="@+id/tapRollAsc"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_marginEnd="@dimen/five"
-                    android:background="@drawable/light_gray_radius"
-                    android:drawableEnd="@drawable/arrow_down2"
-                    android:fontFamily="@font/poppins_bold"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_sr_chip"
                     android:gravity="center"
-                    android:padding="@dimen/ten"
+                    android:maxLines="1"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
                     android:text="@string/roll_no"
-                    android:textSize="@dimen/ten_sp" />
-
-
+                    android:textColor="@color/one_view_text"
+                    android:textSize="14sp" />
                 <TextView
                     android:id="@+id/tapRollDsc"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_marginEnd="@dimen/five"
-                    android:background="@drawable/light_gray_radius"
-                    android:drawableEnd="@drawable/arrow_up"
-                    android:fontFamily="@font/poppins_bold"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_sr_chip"
                     android:gravity="center"
-                    android:padding="@dimen/ten"
+                    android:maxLines="1"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
                     android:text="@string/roll_no"
-                    android:textSize="@dimen/ten_sp"></TextView>
-
-
+                    android:textColor="@color/one_view_text"
+                    android:textSize="14sp" />
                 <TextView
                     android:id="@+id/tapNoAsc"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_marginEnd="@dimen/five"
-                    android:background="@drawable/light_gray_radius"
-                    android:drawableEnd="@drawable/arrow_down2"
-                    android:fontFamily="@font/poppins_bold"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_sr_chip"
                     android:gravity="center"
-                    android:padding="@dimen/ten"
+                    android:maxLines="1"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
                     android:text="@string/no_asc"
-                    android:textSize="@dimen/ten_sp" />
-
-
+                    android:textColor="@color/one_view_text"
+                    android:textSize="14sp" />
                 <TextView
                     android:id="@+id/tapNoDsc"
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_marginEnd="@dimen/five"
-                    android:background="@drawable/light_gray_radius"
-                    android:drawableEnd="@drawable/arrow_up"
-                    android:fontFamily="@font/poppins_bold"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_sr_chip"
                     android:gravity="center"
-                    android:padding="@dimen/ten"
-                    android:text="@string/no_dsc"
-                    android:textSize="@dimen/ten_sp"></TextView>
-
-
+                    android:maxLines="1"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:text="@string/no_asc"
+                    android:textColor="@color/one_view_text"
+                    android:textSize="14sp" />
             </LinearLayout>
         </HorizontalScrollView>
     </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/rlaStandardPicking"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/tabLayout"
-        android:orientation="horizontal"
-        android:visibility="visible"
-        android:weightSum="1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tabLayout">
-
-        <LinearLayout
-            android:id="@+id/lnrStandardDetails"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.5"
-            android:orientation="vertical"
-            android:visibility="visible">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/fifteen"
-                android:layout_marginTop="@dimen/three"
-                android:text="@string/Standard"
-                android:textColor="@color/black"
-                android:textSize="@dimen/twele_sp"
-                android:textStyle="bold"></TextView>
-
-
-            <RelativeLayout
-                android:id="@+id/rytStandardDropDown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginEnd="@dimen/fifteen"
-                android:background="@drawable/bg_white_light_radious"
-                android:gravity="center">
-
-
-                <Spinner
-                    android:id="@+id/isSpinnerStandard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:layout_toStartOf="@+id/isSpinnerStandardimg"
-                    android:background="@null"
-                    android:drawSelectorOnTop="true"
-                    android:paddingVertical="@dimen/five" />
-
-                <ImageView
-                    android:id="@+id/isSpinnerStandardimg"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="@dimen/three"
-                    android:src="@drawable/ic_drop_down"
-                    app:tint="@color/black">
-
-                </ImageView>
-
-                <!--                <Spinner-->
-                <!--                    android:id="@+id/isSpinnerStandard"-->
-                <!--                    android:layout_width="match_parent"-->
-                <!--                    android:layout_height="wrap_content"-->
-                <!--                    android:background="@drawable/custom_spinner_background" />-->
-            </RelativeLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.5"
-            android:orientation="vertical"
-            android:visibility="visible">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/three"
-                android:text="@string/Section"
-                android:textColor="@color/black"
-                android:textSize="@dimen/twele_sp"
-                android:textStyle="bold"></TextView>
-
-
-            <RelativeLayout
-                android:id="@+id/rytSectionDropDown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginEnd="@dimen/ten"
-                android:background="@drawable/bg_white_light_radious"
-                android:gravity="center">
-
-                <Spinner
-                    android:id="@+id/isSpinnerSection"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:layout_toStartOf="@+id/isSpinnerSectionimg"
-                    android:background="@null"
-                    android:drawSelectorOnTop="true"
-                    android:paddingVertical="@dimen/five" />
-
-                <ImageView
-                    android:id="@+id/isSpinnerSectionimg"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="@dimen/three"
-                    android:src="@drawable/ic_drop_down"
-                    app:tint="@color/black">
-
-                </ImageView>
-
-
-            </RelativeLayout>
-
-
-        </LinearLayout>
-    </LinearLayout>
-
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcyStudentReport"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:layout_below="@+id/rlaStandardPicking"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="12dp"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rlaStandardPicking"></androidx.recyclerview.widget.RecyclerView>
-
+        app:layout_constraintTop_toBottomOf="@id/lytFilters"
+        tools:listitem="@layout/student_report_item" />
+    <!-- No standards / no students -->
     <LinearLayout
         android:id="@+id/lytNoDataFound"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/rcyStudentReport"
-        android:layout_centerInParent="true"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="56dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rlaStandardPicking">
-
+        app:layout_constraintTop_toBottomOf="@id/lytFilters">
         <ImageView
-            android:layout_width="@dimen/two_hundred"
-            android:layout_height="@dimen/two_hundred"
-            android:layout_marginTop="@dimen/twenty_five"
-            android:src="@drawable/no_student_report_message"></ImageView>
-
-        <TextView
-            android:id="@+id/noDataFound"
-            style="@style/CustomTextStylePoppinsBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/twenty"
-            android:text="">
-
-        </TextView>
+            android:importantForAccessibility="no"
+            android:src="@drawable/art_sr_no_standards" />
+        <TextView
+            android:id="@+id/noDataFound"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:maxWidth="310dp"
+            android:textAlignment="center"
+            android:textColor="@color/one_view_text"
+            android:textSize="18sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

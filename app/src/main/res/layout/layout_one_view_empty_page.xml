@@ -1,50 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Student One View: whole-page "no data" state — centred icon tile, title and message
-     (no card). Section-level empties use layout_one_view_empty_state instead.
-     Filled from code with OneViewEmptyState.show(...). -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<!-- Student One View: whole-page "no data" state: illustration and message, as in the design. Filled from code with OneViewEmptyState.show(...). -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/lytEmptyPage"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_horizontal"
     android:orientation="vertical">
-
-    <FrameLayout
-        android:layout_width="@dimen/seventy_two"
-        android:layout_height="@dimen/seventy_two"
-        android:background="@drawable/bg_one_view_empty_icon_large">
-
+    <ImageView
+        android:id="@+id/imgEmptyArt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:importantForAccessibility="no" />
+    <LinearLayout
+        android:id="@+id/lytEmptyMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:orientation="horizontal">
         <ImageView
             android:id="@+id/imgEmptyIcon"
-            android:layout_width="@dimen/thirty_two"
-            android:layout_height="@dimen/thirty_two"
-            android:layout_gravity="center"
+            android:layout_width="19dp"
+            android:layout_height="19dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="8dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_one_view_inbox"
-            app:tint="@color/one_view_empty_icon" />
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/lblEmptyTitle"
-        style="@style/CustomTextStylePoppinsBold"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/lblEmptyMessage"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxWidth="310dp"
+            android:textAlignment="center"
+            android:textColor="@color/one_view_text"
+            android:breakStrategy="balanced"
+            android:lineSpacingMultiplier="1.2"
+            android:textSize="18sp" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/lytEmptyMessage2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/eighteen"
-        android:gravity="center"
-        android:textColor="@color/one_view_text"
-        android:textSize="@dimen/twenty_sp"
-        tools:text="Certificates" />
-
-    <TextView
-        android:id="@+id/lblEmptyMessage"
-        style="@style/CustomTextStylePoppinsRegular"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/four"
-        android:gravity="center"
-        android:textColor="@color/one_view_text_secondary"
-        android:textSize="@dimen/fifteen_sp"
-        tools:text="No certificates found for the student." />
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+        <ImageView
+            android:id="@+id/imgEmptyIcon2"
+            android:layout_width="19dp"
+            android:layout_height="19dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="8dp"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/lblEmptyMessage2"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxWidth="340dp"
+            android:textAlignment="center"
+            android:textColor="@color/one_view_text"
+            android:breakStrategy="balanced"
+            android:lineSpacingMultiplier="1.2"
+            android:textSize="16.5sp" />
+    </LinearLayout>
 </LinearLayout>

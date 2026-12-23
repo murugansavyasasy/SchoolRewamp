@@ -1,71 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<!-- Label ..... value, as in a printed form. Label width is limited by the adapter; a long value wraps. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/one"
-        android:background="@color/one_view_divider" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
+    android:clipToPadding="false"
+    android:gravity="bottom"
+    android:minHeight="44dp"
+    android:orientation="horizontal"
+    android:paddingTop="10dp"
+    android:paddingBottom="8dp">
+    <TextView
+        android:id="@+id/lblFieldLabel"
+        style="@style/SC.Text"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:baselineAligned="false"
-        android:gravity="center_vertical"
-        android:minHeight="@dimen/fourty_eight"
-        android:orientation="horizontal"
-        android:paddingTop="@dimen/four"
-        android:paddingBottom="@dimen/four">
-
-        <!-- Label keeps ~46% of the row, value is right-aligned in the rest -->
-        <TextView
-            android:id="@+id/lblFieldLabel"
-            style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:textAlignment="viewStart"
-            android:layout_weight="46"
-            android:lineSpacingMultiplier="1.1"
-            android:textColor="@color/one_view_text_muted"
-            android:textSize="@dimen/fourteen_sp"
-            tools:text="Date of birth" />
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/sixteen"
-            android:layout_weight="54"
-            android:gravity="end|center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/lblFieldValue"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="end"
-                android:lineSpacingMultiplier="1.1"
-                android:textColor="@color/one_view_text"
-                android:textIsSelectable="true"
-                android:textSize="@dimen/fourteen_sp"
-                tools:text="2 Apr 2015" />
-
-            <ImageView
-                android:id="@+id/imgFieldCall"
-                android:layout_width="@dimen/fourty"
-                android:layout_height="@dimen/fourty"
-                android:layout_marginStart="@dimen/ten"
-                android:background="@drawable/bg_one_view_call_button"
-                android:padding="@dimen/eleven"
-                android:src="@drawable/ic_one_view_phone"
-                android:visibility="gone"
-                app:tint="@color/one_view_blue_dark"
-                tools:visibility="visible" />
-        </LinearLayout>
-    </LinearLayout>
+        android:textColor="@color/one_view_text_secondary"
+        android:textSize="15sp"
+        android:lineSpacingMultiplier="1.15" />
+    <com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewDotLeaderView
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="3dp"
+        android:layout_weight="1"
+        android:importantForAccessibility="no" />
+    <TextView
+        android:id="@+id/lblFieldValue"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/one_view_text"
+        android:textSize="15.5sp"
+        android:gravity="end"
+        android:lineSpacingMultiplier="1.15"
+        android:textAlignment="viewEnd"
+        android:textIsSelectable="true" />
+    <ImageView
+        android:id="@+id/imgFieldCall"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="-10dp"
+        android:layout_marginBottom="-8dp"
+        android:background="@drawable/bg_one_view_call_button"
+        android:padding="10.5dp"
+        android:src="@drawable/ic_sr_phone"
+        android:visibility="gone" />
 </LinearLayout>

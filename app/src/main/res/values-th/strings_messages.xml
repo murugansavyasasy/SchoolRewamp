@@ -264,4 +264,9 @@
     <string name="sc_picker_minute">นาที</string>
     <string name="sc_picker_am">AM</string>
     <string name="sc_picker_pm">PM</string>
+
+    <!-- Student Report (Module 11) -->
+    <string name="sc_sr_update_photo">เปลี่ยนรูป</string>
+    <string name="sc_sr_academic_year">ปีการศึกษา</string>
+    <string name="sc_sr_update_photo_ask">เปลี่ยนรูปของนักเรียนคนนี้หรือไม่</string>
 </resources>

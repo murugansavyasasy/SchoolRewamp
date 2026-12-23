@@ -13,7 +13,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.We
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewDateUtil
 import com.vs.schoolmessenger.databinding.ItemOneViewWellbeingEntryBinding
 
-/** Well-being rows: positive (blue medal) or negative (orange warning), type, report type, date. */
+/** Well-being rows: positive (green medal) or negative (orange warning), type, report type, date. */
 class OneViewWellbeingEntryAdapter :
     RecyclerView.Adapter<OneViewWellbeingEntryAdapter.EntryViewHolder>() {
 
@@ -46,11 +46,11 @@ class OneViewWellbeingEntryAdapter :
             binding.viewDivider.visibility = if (showDivider) View.VISIBLE else View.GONE
 
             if (entry.isPositive) {
-                binding.imgEntryIcon.setBackgroundResource(R.drawable.bg_one_view_circle_blue)
+                binding.imgEntryIcon.setBackgroundResource(R.drawable.bg_one_view_circle_green)
                 binding.imgEntryIcon.setImageResource(R.drawable.ic_one_view_certificate)
                 ImageViewCompat.setImageTintList(
                     binding.imgEntryIcon,
-                    ColorStateList.valueOf(ContextCompat.getColor(context, R.color.one_view_blue_dark))
+                    ColorStateList.valueOf(ContextCompat.getColor(context, R.color.one_view_approved_text))
                 )
             } else {
                 binding.imgEntryIcon.setBackgroundResource(R.drawable.bg_one_view_circle_orange)

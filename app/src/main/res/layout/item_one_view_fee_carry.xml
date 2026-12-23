@@ -34,23 +34,23 @@
 
         <TextView
             android:id="@+id/lblCarryName"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="School" />
 
         <TextView
             android:id="@+id/lblCarryGroup"
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/two"
             android:textAlignment="viewStart"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:text="Term &amp; Other" />
     </LinearLayout>
 
@@ -63,22 +63,22 @@
 
         <TextView
             android:id="@+id/lblCarryPaid"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/thirteen_sp"
+            android:textSize="@dimen/fourteen_sp"
             tools:text="₹0.00 paid" />
 
         <TextView
             android:id="@+id/lblCarryNotPaid"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/two"
             android:text="@string/one_view_fee_not_paid_yet"
             android:textColor="@color/one_view_pending_text"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             android:visibility="gone"
             tools:visibility="visible" />
     </LinearLayout>

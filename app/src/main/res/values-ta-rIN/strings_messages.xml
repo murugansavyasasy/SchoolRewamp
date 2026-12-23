@@ -276,4 +276,9 @@
     <string name="sc_picker_minute">நிமிடம்</string>
     <string name="sc_picker_am">AM</string>
     <string name="sc_picker_pm">PM</string>
+
+    <!-- Student Report (Module 11) -->
+    <string name="sc_sr_update_photo">படத்தை மாற்று</string>
+    <string name="sc_sr_academic_year">கல்வி ஆண்டு</string>
+    <string name="sc_sr_update_photo_ask">இந்த மாணவரின் படத்தை மாற்றவா?</string>
 </resources>

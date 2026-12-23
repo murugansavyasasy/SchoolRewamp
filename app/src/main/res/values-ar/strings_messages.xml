@@ -308,4 +308,9 @@
     <string name="sc_picker_minute">الدقيقة</string>
     <string name="sc_picker_am">AM</string>
     <string name="sc_picker_pm">PM</string>
+
+    <!-- Student Report (Module 11) -->
+    <string name="sc_sr_update_photo">تحديث الصورة</string>
+    <string name="sc_sr_academic_year">السنة الدراسية</string>
+    <string name="sc_sr_update_photo_ask">هل تريد تحديث صورة هذا الطالب؟</string>
 </resources>

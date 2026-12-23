@@ -50,6 +50,8 @@ object FeeUiMapper {
         // API amounts are shown exactly as the API sent them; only a blank value falls back to a formatted zero
         private fun fmt(raw: String?): String =
             raw?.trim()?.takeIf { it.isNotEmpty() } ?: money.format(BigDecimal.ZERO)
+        /** An amount inside a sentence: the symbol and the number stay on one line. */
+        private fun inLine(raw: String?): String = fmt(raw).replace(' ', '\u00A0')
         private fun orDash(s: String?) = s?.takeIf { it.isNotBlank() } ?: str(R.string.fee_no_value)
 
         fun build(d: FeeDetailsData): List<FeeListItem> {
@@ -163,7 +165,7 @@ object FeeUiMapper {
             val card = FeeListItem.Card(
                 title = title,
                 subtitle = subtitle?.takeIf { it.isNotBlank() },
-                details = str(R.string.fee_details_1, fmt(fee), fmt(paid), fmt(discount)),
+                details = str(R.string.fee_details_1, inLine(fee), inLine(paid), inLine(discount)),
                 pending = fmt(pending),
                 status = when {
                     pendingValue.signum() <= 0 -> FeeStatus.PAID

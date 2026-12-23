@@ -17,7 +17,7 @@
 
         <TextView
             android:id="@+id/lblLeaveReason"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
@@ -50,12 +50,12 @@
 
             <TextView
                 android:id="@+id/lblLeaveStatus"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/four"
                 android:textColor="@color/one_view_waiting_text"
-                android:textSize="@dimen/twele_sp"
+                android:textSize="@dimen/thirteen_sp"
                 tools:text="Waiting" />
         </LinearLayout>
     </LinearLayout>
@@ -85,21 +85,21 @@
 
             <TextView
                 android:id="@+id/lblLeaveDates"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/one_view_text"
-                android:textSize="@dimen/fourteen_sp"
+                android:textSize="@dimen/fifteen_sp"
                 tools:text="2 Aug 2026" />
 
             <TextView
                 android:id="@+id/lblLeaveDaysApplied"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/two"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="@dimen/twele_sp"
+                android:textSize="@dimen/thirteen_sp"
                 tools:text="1 day · Applied 1 Aug 2026" />
         </LinearLayout>
     </LinearLayout>

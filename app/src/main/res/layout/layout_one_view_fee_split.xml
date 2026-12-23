@@ -11,16 +11,16 @@
 
     <TextView
         android:id="@+id/lblFeeTitle"
-        style="@style/CustomTextStylePoppinsMedium"
+        style="@style/SC.Text.Semibold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/one_view_text_muted"
-        android:textSize="@dimen/thirteen_sp"
+        android:textSize="@dimen/fourteen_sp"
         tools:text="Transport fee" />
 
     <TextView
         android:id="@+id/lblTotalFee"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.Bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/two"
@@ -37,7 +37,7 @@
 
         <TextView
             android:id="@+id/segPaid"
-            style="@style/CustomTextStylePoppinsMedium"
+            style="@style/SC.Text.Semibold"
             android:layout_width="@dimen/zero"
             android:layout_height="match_parent"
             android:layout_weight="0"
@@ -47,13 +47,13 @@
             android:paddingStart="@dimen/eight"
             android:paddingEnd="@dimen/four"
             android:textColor="@color/white"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:layout_weight="80"
             tools:text="80%" />
 
         <TextView
             android:id="@+id/segPending"
-            style="@style/CustomTextStylePoppinsMedium"
+            style="@style/SC.Text.Semibold"
             android:layout_width="@dimen/zero"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/two"
@@ -64,7 +64,7 @@
             android:paddingStart="@dimen/eight"
             android:paddingEnd="@dimen/four"
             android:textColor="@color/white"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:layout_weight="15"
             tools:text="15%" />
 
@@ -92,7 +92,7 @@
             android:background="@drawable/bg_one_view_legend_blue" />
 
         <TextView
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
@@ -100,15 +100,15 @@
             android:layout_weight="1"
             android:text="@string/one_view_paid"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="@dimen/fourteen_sp" />
+            android:textSize="@dimen/fifteen_sp" />
 
         <TextView
             android:id="@+id/lblPaidAmount"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="₹800.00" />
     </LinearLayout>
 
@@ -126,7 +126,7 @@
             android:background="@drawable/bg_one_view_legend_orange" />
 
         <TextView
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
@@ -134,15 +134,15 @@
             android:layout_weight="1"
             android:text="@string/one_view_pending"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="@dimen/fourteen_sp" />
+            android:textSize="@dimen/fifteen_sp" />
 
         <TextView
             android:id="@+id/lblPendingAmount"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_pending_text"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="₹150.00" />
     </LinearLayout>
 
@@ -161,23 +161,23 @@
 
         <TextView
             android:id="@+id/lblDiscountLabel"
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
             android:layout_marginStart="@dimen/ten"
             android:layout_weight="1"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="Discount · 5%" />
 
         <TextView
             android:id="@+id/lblDiscountAmount"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fourteen_sp"
+            android:textSize="@dimen/fifteen_sp"
             tools:text="₹50.00" />
     </LinearLayout>
 </LinearLayout>

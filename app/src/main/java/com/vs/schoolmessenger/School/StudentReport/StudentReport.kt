@@ -10,8 +10,6 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Environment
-import android.os.Handler
-import android.os.Looper
 import android.provider.MediaStore
 import android.provider.Settings
 import android.text.Editable
@@ -22,7 +20,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.inputmethod.InputMethodManager
-import android.widget.AdapterView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -39,16 +36,12 @@ import com.vs.schoolmessenger.AWS.AwsUploadingPreSigned
 import com.vs.schoolmessenger.AWS.UploadCallback
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
-import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
-import com.vs.schoolmessenger.CommonScreens.SchoolList.AcademicYearAdapter
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.SectionList.Section
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.Standard
-import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.StandardDropDownListAdapter
-import com.vs.schoolmessenger.Dashboard.Combination.PrioritySelection
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.DailyCollection.FeeDiscount.FeeDiscount
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
 import com.vs.schoolmessenger.School.StudentReport.StudentFeeDetails.StudentFeeDetails
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.StudentOneViewReport
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
@@ -56,9 +49,8 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
-import com.vs.schoolmessenger.Utils.SectionDropDownListAdapter
 import com.vs.schoolmessenger.Utils.SharedPreference
-import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.StudentReportBinding
 import java.io.File
 import java.io.IOException
@@ -70,29 +62,20 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     StudentReportClickListener {
 
     private var appViewModel: App? = null
-    private lateinit var studentreportadapter: StudentReportAdapter
     private var isAccessToken: String? = null
-    var isSection: List<Section>? = null
-    var isValidAcademicYear = false
-    var isAcademicYear: List<AcademicYear>? = null
     private var isStaffDetails: StaffDetails? = null
-    var isAcademicYearId = -1
-    var isCurrentAcademicYear = true
-    var isSectionId = -1
-    var isGetStandard: List<Standard>? = null
-    private var isClassID: Int? = null
-    private var isSectionID: Int? = null
-    private var filterSelectedOption: String? = null
-    private var hasUserSelectedSection = false
-    private var hasUserSelectedStandard = false
-    var isAllSectionSelected = true
-    private var hasAcademicYearManuallyChanged = false
-    private lateinit var filterCaterotyType: List<String>
-    private var originalStudentList: List<StudentReportData> = listOf()
-    private var currentFilteredList: List<StudentReportData> = listOf()
-    private var currentSortType: SortType? = null
+    private lateinit var studentreportadapter: StudentReportAdapter
 
-    private lateinit var genderSpinnerAdapter: SpinnerLoadingAdapter
+    // Filters. Year and standards come from the APIs; the first ones are used to start with.
+    private var isAcademicYearId = -1
+    private var filterByClass = false                  // false = All students, true = Class & Section
+    private var standards: List<Standard> = emptyList()
+    private var selectedStandard: Standard? = null
+    private var selectedSection: Section? = null       // null = all sections of the standard
+    private var selectedGender = GenderType.ALL
+    private var selectedSort: SortType? = null
+
+    private var originalStudentList: List<StudentReportData> = emptyList()
 
     var isAwsUploadingPreSigned: AwsUploadingPreSigned? = null
 
@@ -104,8 +87,6 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     private val CAMERA_IMAGE_REQUEST = 1004
     private var cameraPermissionDeniedCount = 0
 
-    val handler = Handler(Looper.getMainLooper())
-
     override fun getViewBinding(): StudentReportBinding {
         return StudentReportBinding.inflate(layoutInflater)
     }
@@ -116,161 +97,60 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
-        filterCaterotyType = listOf(
-            resources.getString(R.string.all_student),
-            resources.getString(R.string.class_and_section)
-        )
-        val filterGenderCaterotyType = listOf(
-            getString(R.string.all),
-            getString(R.string.male),
-            getString(R.string.female),
-            getString(R.string.lblOthers),
-        )
-
-        setupFilerCatoryTypeSpinner()
+        applyScLightHeader(binding.statusBarBackground)
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
         isAwsUploadingPreSigned = AwsUploadingPreSigned()
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.rlaSort.setOnClickListener(this)
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.rytSearchBar.isVisible) {
-                binding.rytSearchBar.visibility = View.GONE
-                binding.txtSearchMenu.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
-            } else {
-                binding.rytSearchBar.visibility = View.VISIBLE
-                binding.txtSearchMenu.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
-            }
-        }
-
-        binding.imgDelete.setOnClickListener(this)
-        binding.tapNameAsc.setOnClickListener(this)
-        binding.tapNoDsc.setOnClickListener(this)
-        binding.tapRollAsc.setOnClickListener(this)
-        binding.tapRollDsc.setOnClickListener(this)
-        binding.tapNameDsc.setOnClickListener(this)
-        binding.tapNoAsc.setOnClickListener(this)
         isStaffDetails = SharedPreference.getStaffDetails(this)
         isAccessToken = isStaffDetails!!.access_token
-        Log.d("isAccessToken", isStaffDetails!!.access_token)
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblParentToolBar.visibility = View.VISIBLE
+
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
         binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
-        setupGenderCaterotyType(filterGenderCaterotyType)
-
-        isLoadAcademicYear(isAcademicYearList)
-        isValidAcademicYear =
-            isAcademicYearList?.any { it.current_academic_year == true } == true
-        isAcademicYearId = isAcademicYearList!![0].id
-        isCurrentAcademicYear = isAcademicYearList!![0].current_academic_year
-        Log.d("isAcademicYearId", isAcademicYearId.toString())
-        hasAcademicYearManuallyChanged = false
-        if (filterSelectedOption != null) {
-            isGetStandardSection()
+        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
+        binding.toolbarLayout.imgBack.setOnClickListener(this)
+        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
+            if (binding.rytSearchBar.isVisible) closeSearch() else openSearch()
         }
-        binding.rlaStandardPicking.visibility = View.VISIBLE
-
-        appViewModel!!.isStudentReportList?.observe(this) { response ->
-            Constant.hideLoading(this@StudentReport)
-            if (response != null) {
-                if (response.status) {
-                    ShowData()
-                    loadStudentReport(response.data)
-                } else {
-                    originalStudentList = emptyList()
-                    currentFilteredList = emptyList()
-                    studentreportadapter.updateData(emptyList())
-                    binding.tabLayout.visibility = View.GONE
-                    ErrorMessage(response.message)
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                    binding.rytSearchBar.visibility = View.GONE
-                }
-                val mobileNumber = SharedPreference.getMobileNumber(this)
-                val jsonObject = JsonObject().apply {
-                    addProperty(APIKeyNames.mobile_number, mobileNumber)
-                    addProperty(APIKeyNames.activity, Constant.add_points_view_student_report)
-                    addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
-                    addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
-                }
-                appViewModel?.isAddRewardPoints("" ?: "", jsonObject, this)
-
-            } else {
-                originalStudentList = emptyList()
-                currentFilteredList = emptyList()
-                binding.tabLayout.visibility = View.GONE
-                ErrorMessage(getString(R.string.Something_went_wrong_Please_try_again))
-                binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                binding.rytSearchBar.visibility = View.GONE
+        binding.imgDelete.setOnClickListener(this)
+        binding.btnFilter.setOnClickListener(this)
+        binding.btnAcademicYear.setOnClickListener(this)
+        binding.btnStandard.setOnClickListener(this)
+        binding.btnSection.setOnClickListener(this)
+        binding.btnGender.setOnClickListener(this)
+        sortChips().forEach { (chip, sort) ->
+            // Tap a chip to sort by it, tap it again to go back to the order of the API
+            chip.setOnClickListener {
+                selectedSort = if (selectedSort == sort) null else sort
+                styleSortChips()
+                render()
             }
         }
 
-        appViewModel!!.isStandardSectionList?.observe(this) { response ->
-            Constant.hideLoading(this@StudentReport)
-            if (response != null) {
-                isGetStandard = response.data
-                isGetStandard?.size?.let {
-                    if (it > 0) {
-                        binding.rlaStandardPicking.visibility = View.VISIBLE
-                        isClassID = isGetStandard!!.get(0).id
-                        isAllSectionSelected = true
-                        isLoadStandard(isGetStandard)
-                        if (isGetStandard!!.get(0).sections.size > 0) {
-                            isSection = isGetStandard!!.get(0).sections
-                        }
-                        binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-                        binding.rytSearchBar.visibility = View.GONE
-                        isGetStudentReport()
-                    } else {
-                        originalStudentList = emptyList()
-                        currentFilteredList = emptyList()
-                        binding.tabLayout.visibility = View.GONE
-                        binding.rlaStandardPicking.visibility = View.GONE
-                        ErrorMessage(response.message)
-                        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                        binding.rytSearchBar.visibility = View.GONE
-                    }
-                }
-            } else {
-                originalStudentList = emptyList()
-                currentFilteredList = emptyList()
-                binding.tabLayout.visibility = View.GONE
-                binding.rlaStandardPicking.visibility = View.GONE
-                ErrorMessage(getString(R.string.something_went_wrong_please_try_again_later))
-                binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                binding.rytSearchBar.visibility = View.GONE
-            }
-        }
+        studentreportadapter = StudentReportAdapter(emptyList(), this, false)
+        binding.rcyStudentReport.layoutManager = LinearLayoutManager(this)
+        binding.rcyStudentReport.adapter = studentreportadapter
 
-        appViewModel!!.isupdateporiflestudent?.observe(this) { response ->
-            Constant.hideLoading(this@StudentReport)
-            if (response != null && response.status) {
-                Toast.makeText(this, response.message, Toast.LENGTH_SHORT).show()
-                isGetStudentReport()
-            } else {
-                Toast.makeText(
-                    this,
-                    response?.message ?: getString(R.string.Something_went_wrong_Please_try_again),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-            pendingProfileImageUri = null
-            selectedStudentForProfileUpdate = null
-        }
+        observeResponses()
 
         binding.txtSearchMenu.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {}
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                Log.d("TextSSS", s.toString())
-                filter(s.toString())
+                // nothing to search in while a list is loading or could not be loaded
+                if (originalStudentList.isNotEmpty()) render()
             }
         })
+
+        // Academic years: get-academic-year-list, current year first
+        val firstYear = isAcademicYearList?.firstOrNull()
+        if (firstYear == null) {
+            showFilterLabels()
+            showNoList(getString(R.string.no_data_found))
+        } else {
+            isAcademicYearId = firstYear.id
+            showFilterLabels()
+            isGetStandardSection()
+        }
 
         singleImageLauncher = registerForActivityResult(
             ActivityResultContracts.PickVisualMedia()
@@ -281,191 +161,290 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
         }
     }
 
-    private fun isGetStudentReport() {
-        binding.txtSearchMenu.text.clear()
-        studentreportadapter = StudentReportAdapter(null, this, this, Constant.isShimmerViewShow)
-        binding.rcyStudentReport.layoutManager = LinearLayoutManager(this)
-        binding.rcyStudentReport.adapter = studentreportadapter
+    private fun observeResponses() {
+        appViewModel!!.isStudentReportList?.observe(this) { response ->
+            Constant.hideLoading(this@StudentReport)
+            if (response == null) {
+                showNoList(getString(R.string.Something_went_wrong_Please_try_again))
+                return@observe
+            }
+            if (response.status) loadStudentReport(response.data) else showNoList(response.message)
 
-        if (getString(R.string.all_student) == filterSelectedOption) {
-            binding.rlaStandardPicking.visibility = View.GONE
-            appViewModel!!.getStudentReportDetails(
-                isAccessToken!!, isAcademicYearId, activity = this
-            )
+            val mobileNumber = SharedPreference.getMobileNumber(this)
+            val jsonObject = JsonObject().apply {
+                addProperty(APIKeyNames.mobile_number, mobileNumber)
+                addProperty(APIKeyNames.activity, Constant.add_points_view_student_report)
+                addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
+                addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
+            }
+            appViewModel?.isAddRewardPoints("", jsonObject, this)
         }
 
-        if (getString(R.string.class_and_section) == filterSelectedOption) {
-            binding.rlaStandardPicking.visibility = View.VISIBLE
-            if (isAllSectionSelected) {
-                appViewModel!!.getStudentReportDetails(
-                    isAccessToken!!, isAcademicYearId, class_id = isClassID!!, activity = this
-                )
-            } else {
-                appViewModel!!.getStudentReportDetails(
-                    isAccessToken!!,
-                    isAcademicYearId,
-                    class_id = isClassID!!,
-                    section_id = isSectionID!!,
-                    activity = this
-                )
+        appViewModel!!.isStandardSectionList?.observe(this) { response ->
+            Constant.hideLoading(this@StudentReport)
+            standards = response?.data.orEmpty()
+            selectedStandard = standards.firstOrNull()
+            selectedSection = null
+            showFilterLabels()
+            when {
+                standards.isNotEmpty() -> isGetStudentReport()
+                response != null -> showNoList(response.message)
+                else -> showNoList(getString(R.string.something_went_wrong_please_try_again_later))
             }
         }
-        if (filterSelectedOption == null) {
-            Log.d("filterSelectedOption", "filterSelectedOption is null")
+
+        appViewModel!!.isupdateporiflestudent?.observe(this) { response ->
+            Constant.hideLoading(this@StudentReport)
+            Toast.makeText(
+                this,
+                response?.message ?: getString(R.string.Something_went_wrong_Please_try_again),
+                Toast.LENGTH_SHORT
+            ).show()
+            if (response != null && response.status) isGetStudentReport()
+            pendingProfileImageUri = null
+            selectedStudentForProfileUpdate = null
         }
     }
 
-    private fun sortList(sortType: SortType) {
-        currentSortType = sortType
-        val sortedList = when (sortType) {
-            SortType.ROLL_ASC -> currentFilteredList.sortedWith(
-                compareBy(Constant.naturalComparator) { it.roll_no }
-            )
-            SortType.ROLL_DESC -> currentFilteredList.sortedWith(
-                compareByDescending(Constant.naturalComparator) { it.roll_no }
-            )
-            SortType.NO_ASC -> currentFilteredList.sortedWith(
-                compareBy(Constant.naturalComparator) { it.admission_no }
-            )
-            SortType.NO_DESC -> currentFilteredList.sortedWith(
-                compareByDescending(Constant.naturalComparator) { it.admission_no }
-            )
-            SortType.NAME_ASC -> currentFilteredList.sortedBy { it.name?.lowercase() }
-            SortType.NAME_DESC -> currentFilteredList.sortedByDescending { it.name?.lowercase() }
-        }
-        studentreportadapter.updateData(sortedList)
-
-        if (binding.txtSearchMenu.text.isNotEmpty()) {
-            filter(binding.txtSearchMenu.text.toString())
-        } else {
-            binding.txtSearchMenu.text.clear()
-        }
-    }
-
-    private fun filterByGender(genderType: GenderType) {
-        currentFilteredList = when (genderType) {
-            GenderType.ALL -> originalStudentList
-            GenderType.MALE -> originalStudentList.filter { it.gender.equals("Male", true) }
-            GenderType.FEMALE -> originalStudentList.filter { it.gender.equals("Female", true) }
-            GenderType.OTHERS -> originalStudentList.filter { it.gender.equals("Others", true) }
-        }
-
-        if (currentFilteredList.isEmpty()) {
-            ErrorMessage(getString(R.string.no_student_found))
-        } else {
-            ShowData()
-            studentreportadapter.updateData(currentFilteredList)
-        }
-    }
-
-    private fun loadStudentReport(studentReportData: List<StudentReportData>) {
-        if (studentReportData.isNullOrEmpty()) {
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
-
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-            binding.rytSearchBar.visibility = View.GONE
-        } else {
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
-
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-            binding.rytSearchBar.visibility = View.GONE
-            originalStudentList = studentReportData
-            currentFilteredList = originalStudentList
-
-            studentreportadapter =
-                StudentReportAdapter(currentFilteredList, this, this, Constant.isShimmerViewDisable)
-            binding.rcyStudentReport.layoutManager = LinearLayoutManager(this)
-            binding.rcyStudentReport.adapter = studentreportadapter
-            genderSpinnerAdapter.selectedPosition = 0
-            genderSpinnerAdapter.notifyDataSetChanged()
-            binding.isGenderCatory.setSelection(0)
-            filterByGender(GenderType.ALL)
-        }
-    }
+    // ---------------------------------------------------------------- loading
 
     private fun isGetStandardSection() {
-        Log.d("isAcademicYearId", isAcademicYearId.toString())
         Constant.showLoading(this@StudentReport)
-        appViewModel!!.isGetStandardSection(isAccessToken!!.toString(), isAcademicYearId, this)
+        appViewModel!!.isGetStandardSection(isAccessToken!!, isAcademicYearId, this)
     }
 
-    private fun filter(text: String) {
-        val filteredList = if (text.isBlank()) {
-            currentFilteredList
-        } else {
-            val searchWords = text.trim().lowercase().split("\\s+".toRegex())
-            currentFilteredList.filter { student ->
-                val fieldsToSearch = listOf(
-                    student.name.lowercase(),
-                    student.gender.lowercase(),
-                    student.class_teacher.lowercase(),
-                    student.roll_no.lowercase(),
-                    student.admission_no.lowercase(),
-                    student.class_name.lowercase(),
-                    student.section_name.lowercase(),
-                    student.dob.lowercase(),
-                    student.father_name.lowercase(),
-                    student.admission_no.lowercase(),
-                    student.email.lowercase(),
-                    student.primary_mobile.lowercase()
-                )
-                searchWords.all { word ->
-                    fieldsToSearch.any { field -> field.contains(word) }
-                }
-            }
-        }
+    /**
+     * get-student-report: academic_year_id from the year box; class_id and section_id from
+     * get-standard-section, sent only for the Class & Section filter (section "All" = class_id only).
+     */
+    private fun isGetStudentReport() {
+        closeSearch()
+        originalStudentList = emptyList()
+        showList()
+        studentreportadapter.showLoading()
 
-        if (filteredList.isNotEmpty()) {
-            ShowData()
-            studentreportadapter.updateData(filteredList)
-        } else {
-            ErrorMessage(Constant.NO_DATA_FOUND)
+        val standard = selectedStandard
+        val section = selectedSection
+        when {
+            !filterByClass || standard == null -> appViewModel!!.getStudentReportDetails(
+                isAccessToken!!, isAcademicYearId, activity = this
+            )
+
+            section == null -> appViewModel!!.getStudentReportDetails(
+                isAccessToken!!, isAcademicYearId, class_id = standard.id, activity = this
+            )
+
+            else -> appViewModel!!.getStudentReportDetails(
+                isAccessToken!!, isAcademicYearId, class_id = standard.id, section_id = section.id, activity = this
+            )
         }
     }
 
-    private fun isLoadStandard(isStandard: List<Standard>?) {
-        val adapter = StandardDropDownListAdapter(this, isStandard)
-
-        binding.isSpinnerStandard.adapter = adapter
-        binding.isSpinnerStandard.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    val selectedOption = isStandard!![position]
-                    updateStandardAndSection(selectedOption)
-                    isSection = selectedOption.sections
-                    hasUserSelectedSection = false
-                    isLoadSection(isSection)
-                    isAllSectionSelected = true
-                    binding.isSpinnerSection.setSelection(0)
-                    Log.d(
-                        "DropdownMenu",
-                        "Clicked Standard Year: ID = ${isStandard[position].id}, Year = ${isStandard[position].name}"
-                    )
-                    if (hasUserSelectedStandard) {
-                        isGetStudentReport()
-                    } else {
-                        hasUserSelectedStandard = true
-                    }
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
+    private fun loadStudentReport(students: List<StudentReportData>?) {
+        originalStudentList = students.orEmpty()
+        if (originalStudentList.isEmpty()) {
+            showNoList(getString(R.string.no_student_found))
+            return
+        }
+        binding.tabLayout.visibility = View.VISIBLE
+        binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
+        render()
     }
 
+    // ---------------------------------------------------------------- list
 
+    /** Gender → search → sort, always from the full list of the API. */
+    private fun render() {
+        val words = binding.txtSearchMenu.text.toString().trim().lowercase()
+            .split("\\s+".toRegex()).filter { it.isNotEmpty() }
+        val students = originalStudentList
+            .filter { matchesGender(it) }
+            .filter { student -> words.isEmpty() || matchesSearch(student, words) }
+            .let { sorted(it) }
+
+        if (students.isEmpty()) {
+            showMessage(getString(R.string.no_student_found))
+        } else {
+            showList()
+            studentreportadapter.updateData(students)
+            binding.rcyStudentReport.scrollToPosition(0)
+        }
+    }
+
+    private fun matchesGender(student: StudentReportData): Boolean = when (selectedGender) {
+        GenderType.ALL -> true
+        GenderType.MALE -> student.gender.equals("Male", true)
+        GenderType.FEMALE -> student.gender.equals("Female", true)
+        GenderType.OTHERS -> student.gender.equals("Others", true)
+    }
+
+    private fun matchesSearch(student: StudentReportData, words: List<String>): Boolean {
+        val fields = listOf<String?>(
+            student.name, student.gender, student.class_teacher, student.roll_no, student.admission_no,
+            student.class_name, student.section_name, student.dob, student.father_name,
+            student.email, student.primary_mobile
+        ).map { it.orEmpty().lowercase() }
+        return words.all { word -> fields.any { it.contains(word) } }
+    }
+
+    private fun sorted(list: List<StudentReportData>): List<StudentReportData> = when (selectedSort) {
+        null -> list
+        SortType.ROLL_ASC -> list.sortedWith(compareBy(Constant.naturalComparator) { it.roll_no })
+        SortType.ROLL_DESC -> list.sortedWith(compareByDescending(Constant.naturalComparator) { it.roll_no })
+        SortType.NO_ASC -> list.sortedWith(compareBy(Constant.naturalComparator) { it.admission_no })
+        SortType.NO_DESC -> list.sortedWith(compareByDescending(Constant.naturalComparator) { it.admission_no })
+        SortType.NAME_ASC -> list.sortedBy { it.name?.lowercase() }
+        SortType.NAME_DESC -> list.sortedByDescending { it.name?.lowercase() }
+    }
+
+    private fun showList() {
+        binding.rcyStudentReport.visibility = View.VISIBLE
+        binding.lytNoDataFound.visibility = View.GONE
+    }
+
+    private fun showMessage(message: String?) {
+        binding.rcyStudentReport.visibility = View.GONE
+        binding.lytNoDataFound.visibility = View.VISIBLE
+        binding.noDataFound.text = message
+    }
+
+    /** No students to filter, sort or search: only the filter boxes and the message stay. */
+    private fun showNoList(message: String?) {
+        originalStudentList = emptyList()
+        closeSearch()
+        binding.tabLayout.visibility = View.GONE
+        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
+        showMessage(message)
+    }
+
+    // ---------------------------------------------------------------- filters
+
+    private fun showFilterLabels() {
+        binding.lblFilter.setText(if (filterByClass) R.string.class_and_section else R.string.all_student)
+        binding.lblAcademicYear.text = isAcademicYearList?.firstOrNull { it.id == isAcademicYearId }?.year.orEmpty()
+        binding.lblStandard.text = selectedStandard?.name.orEmpty()
+        binding.lblSection.text = selectedSection?.name ?: getString(R.string.all)
+        binding.lblGenderFilter.text = genderLabels()[selectedGender.ordinal]
+        binding.lytStandardSection.visibility =
+            if (filterByClass && standards.isNotEmpty()) View.VISIBLE else View.GONE
+        styleSortChips()
+    }
+
+    // Same order as GenderType
+    private fun genderLabels(): List<String> = listOf(
+        getString(R.string.all), getString(R.string.male), getString(R.string.female), getString(R.string.lblOthers)
+    )
+
+    private fun pickFilter() {
+        val options = listOf(getString(R.string.all_student), getString(R.string.class_and_section))
+        PtmPopups.menu(binding.btnFilter, options, if (filterByClass) 1 else 0) { position ->
+            if (filterByClass == (position == 1)) return@menu
+            filterByClass = position == 1
+            selectedGender = GenderType.ALL
+            isGetStandardSection()
+        }
+    }
+
+    private fun pickAcademicYear() {
+        AcademicYearSheet.show(this, isAcademicYearList.orEmpty(), isAcademicYearId) { year ->
+            isAcademicYearId = year.id
+            filterByClass = false
+            selectedGender = GenderType.ALL
+            isGetStandardSection()
+        }
+    }
+
+    private fun pickStandard() {
+        PtmPopups.menu(
+            binding.btnStandard, standards.map { it.name.orEmpty() }, standards.indexOf(selectedStandard)
+        ) { position ->
+            if (standards[position] == selectedStandard) return@menu
+            selectedStandard = standards[position]
+            selectedSection = null
+            selectedGender = GenderType.ALL
+            showFilterLabels()
+            isGetStudentReport()
+        }
+    }
+
+    private fun pickSection() {
+        val sections = selectedStandard?.sections.orEmpty()
+        val options = listOf(getString(R.string.all)) + sections.map { it.name }
+        PtmPopups.menu(binding.btnSection, options, sections.indexOf(selectedSection) + 1) { position ->
+            val picked = sections.getOrNull(position - 1)
+            if (picked == selectedSection) return@menu
+            selectedSection = picked
+            selectedGender = GenderType.ALL
+            showFilterLabels()
+            isGetStudentReport()
+        }
+    }
+
+    private fun pickGender() {
+        PtmPopups.menu(binding.btnGender, genderLabels(), selectedGender.ordinal) { position ->
+            selectedGender = GenderType.entries[position]
+            showFilterLabels()
+            render()
+        }
+    }
+
+    // ---------------------------------------------------------------- sort chips
+
+    private fun sortChips(): List<Pair<TextView, SortType>> = listOf(
+        binding.tapNameAsc to SortType.NAME_ASC,
+        binding.tapNameDsc to SortType.NAME_DESC,
+        binding.tapRollAsc to SortType.ROLL_ASC,
+        binding.tapRollDsc to SortType.ROLL_DESC,
+        binding.tapNoAsc to SortType.NO_ASC,
+        binding.tapNoDsc to SortType.NO_DESC
+    )
+
+    private fun styleSortChips() {
+        val size = resources.getDimensionPixelSize(R.dimen.fourteen)
+        sortChips().forEach { (chip, sort) ->
+            val on = sort == selectedSort
+            val color = ContextCompat.getColor(this, if (on) R.color.white else R.color.sc_ink)
+            chip.setBackgroundResource(if (on) R.drawable.bg_sr_chip_on else R.drawable.bg_sr_chip)
+            chip.setTextColor(color)
+            chip.isSelected = on
+            val arrow = when (sort) {
+                SortType.ROLL_ASC, SortType.NO_ASC -> R.drawable.ic_sr_arrow_down
+                SortType.ROLL_DESC, SortType.NO_DESC -> R.drawable.ic_sr_arrow_up
+                else -> return@forEach
+            }
+            val icon = ContextCompat.getDrawable(this, arrow)?.mutate()?.apply {
+                setBounds(0, 0, size, size)
+                setTint(color)
+            }
+            chip.compoundDrawablePadding = resources.getDimensionPixelSize(R.dimen.four)
+            chip.setCompoundDrawablesRelative(null, null, icon, null)
+        }
+    }
+
+    // ---------------------------------------------------------------- search
+
+    private fun openSearch() {
+        binding.rytSearchBar.visibility = View.VISIBLE
+        binding.txtSearchMenu.requestFocus()
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.showSoftInput(binding.txtSearchMenu, InputMethodManager.SHOW_IMPLICIT)
+    }
+
+    private fun closeSearch() {
+        binding.rytSearchBar.visibility = View.GONE
+        binding.txtSearchMenu.text.clear()
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
+    }
+
+    // ---------------------------------------------------------------- student card
 
     override fun onCamerClick(data: StudentReportData) {
         selectedStudentForProfileUpdate = data
         showBottomDialog()
     }
 
-    // Student card tap → Student One View report
+    // "Fee Report" button
     override fun onClickStudentFee(data: StudentReportData) {
         val intent = Intent(this, StudentFeeDetails::class.java)
         intent.putExtra("student_id", data.id)
@@ -629,27 +608,9 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     }
 
     private fun showUpdateProfileConfirmationDialog() {
-        val dialogView = layoutInflater.inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-
-        alertMessage.visibility = View.GONE
-        lblSelectTarget.text = "Are you sure want to update the profile picture"
-
-        okButton.setOnClickListener {
-            alertDialog.dismiss()
-            uploadProfileImageAndUpdate()
-        }
-        btnCancel.setOnClickListener {
-            pendingProfileImageUri = null
-            alertDialog.dismiss()
-        }
+        PtmPopups.confirm(
+            this, getString(R.string.sc_sr_update_photo), getString(R.string.sc_sr_update_photo_ask)
+        ) { uploadProfileImageAndUpdate() }
     }
 
     private fun uploadProfileImageAndUpdate() {
@@ -730,183 +691,15 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     }
 
 
-    fun ErrorMessage(ErrorMessage: String) {
-        binding.rcyStudentReport.visibility = View.GONE
-        binding.lytNoDataFound.visibility = View.VISIBLE
-        binding.noDataFound.text = ErrorMessage
-    }
-
-    fun ShowData() {
-        binding.rcyStudentReport.visibility = View.VISIBLE
-        binding.lytNoDataFound.visibility = View.GONE
-    }
-
-    private fun updateStandardAndSection(standard: Standard?) {
-        if (standard == null) {
-            isClassID = null
-            isSectionID = null
-            binding.tabLayout.visibility = View.GONE
-            ErrorMessage(resources.getString(R.string.no_standard_found))
-            return
-        }
-        isClassID = standard.id
-        isSection = standard.sections
-        binding.tabLayout.visibility = View.VISIBLE
-
-        val sections = standard.sections
-        if (!sections.isNullOrEmpty()) {
-            // handled by spinner selection
-        } else {
-            isSectionID = null
-            isSection = null
-            binding.tabLayout.visibility = View.GONE
-            ErrorMessage("${getString(R.string.No_Section_Found_in)} '${standard.name}'")
-            return
-        }
-    }
-
-    private fun highlightSelectedTab(selectedView: View) {
-        binding.tapNoAsc.isEnabled = true
-        binding.tapNoDsc.isEnabled = true
-        binding.tapNameAsc.isEnabled = true
-        binding.tapNameDsc.isEnabled = true
-        binding.tapRollAsc.isEnabled = true
-        binding.tapRollDsc.isEnabled = true
-
-        binding.tapNoAsc.setBackgroundResource(R.drawable.light_gray_radius)
-        binding.tapNoDsc.setBackgroundResource(R.drawable.light_gray_radius)
-        binding.tapNameAsc.setBackgroundResource(R.drawable.light_gray_radius)
-        binding.tapNameDsc.setBackgroundResource(R.drawable.light_gray_radius)
-        binding.tapRollAsc.setBackgroundResource(R.drawable.light_gray_radius)
-        binding.tapRollDsc.setBackgroundResource(R.drawable.light_gray_radius)
-
-        selectedView.setBackgroundResource(R.drawable.theme_colour_radius)
-        selectedView.isEnabled = false
-    }
-
     override fun onClick(p0: View?) {
         when (p0?.id) {
             R.id.imgBack -> onBackPressed()
-
-            R.id.imgDelete -> {
-                binding.rytSearchBar.visibility = View.GONE
-                binding.txtSearchMenu.setText("")
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearchMenu.windowToken, 0)
-            }
-
-            R.id.tapRollAsc -> {
-                highlightSelectedTab(binding.tapRollAsc)
-                currentSortType = SortType.ROLL_ASC
-                sortList(SortType.ROLL_ASC)
-            }
-
-            R.id.tapRollDsc -> {
-                highlightSelectedTab(binding.tapRollDsc)
-                currentSortType = SortType.ROLL_DESC
-                sortList(SortType.ROLL_DESC)
-            }
-
-            R.id.tapNoAsc -> {
-                highlightSelectedTab(binding.tapNoAsc)
-                currentSortType = SortType.NO_ASC
-                sortList(SortType.NO_ASC)
-            }
-
-            R.id.tapNoDsc -> {
-                highlightSelectedTab(binding.tapNoDsc)
-                currentSortType = SortType.NO_DESC
-                sortList(SortType.NO_DESC)
-            }
-
-            R.id.tapNameAsc -> {
-                highlightSelectedTab(binding.tapNameAsc)
-                currentSortType = SortType.NAME_ASC
-                sortList(SortType.NAME_ASC)
-            }
-
-            R.id.tapNameDsc -> {
-                highlightSelectedTab(binding.tapNameDsc)
-                currentSortType = SortType.NAME_DESC
-                sortList(SortType.NAME_DESC)
-            }
-        }
-    }
-
-    private fun setupFilerCatoryTypeSpinner(forceTrigger: Boolean = false) {
-        val adapter = SpinnerLoadingAdapter(this, filterCaterotyType)
-        binding.isSpinnerSort.adapter = adapter
-        adapter.selectedPosition = 0
-        filterSelectedOption = filterCaterotyType[0]
-        binding.isSpinnerSort.setSelection(0)
-        adapter.notifyDataSetChanged()
-        binding.isSpinnerSort.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                if (adapter.selectedPosition != position || forceTrigger) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    filterSelectedOption = filterCaterotyType[position]
-                    isGetStandardSection()
-                }
-            }
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-    }
-
-    private fun isLoadAcademicYear(isAcademicYear: List<AcademicYear>?) {
-        val adapter = AcademicYearAdapter(this, isAcademicYear)
-        binding.isSpinner.adapter = adapter
-
-        binding.isSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                binding.txtSearchMenu.text.clear()
-                adapter.selectedPosition = position
-                adapter.notifyDataSetChanged()
-                val selectedOption = isAcademicYear!![position]
-                Log.d("DropdownMenu", "Clicked Academic Year: ID = ${selectedOption.id}")
-                isAcademicYearId = selectedOption.id
-                if (hasAcademicYearManuallyChanged) {
-                    setupFilerCatoryTypeSpinner(forceTrigger = true)
-                } else {
-                    hasAcademicYearManuallyChanged = true
-                }
-                binding.tabLayout.visibility = View.VISIBLE
-            }
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-    }
-
-    private fun setupGenderCaterotyType(filterGenderCaterotyType: List<String>) {
-        genderSpinnerAdapter = SpinnerLoadingAdapter(this, filterGenderCaterotyType)
-        binding.isGenderCatory.adapter = genderSpinnerAdapter
-
-        binding.isGenderCatory.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                handleSpinnerSelection(position, genderSpinnerAdapter, filterGenderCaterotyType)
-            }
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-        genderSpinnerAdapter.selectedPosition = 0
-        binding.isGenderCatory.setSelection(0)
-        genderSpinnerAdapter.notifyDataSetChanged()
-        handleSpinnerSelection(0, genderSpinnerAdapter, filterGenderCaterotyType)
-    }
-
-    private fun handleSpinnerSelection(
-        position: Int, adapter: SpinnerLoadingAdapter, filterGenderCaterotyType: List<String>
-    ) {
-        if (adapter.selectedPosition != position) {
-            binding.txtSearchMenu.text.clear()
-            adapter.selectedPosition = position
-            adapter.notifyDataSetChanged()
-            filterSelectedOption = filterGenderCaterotyType[position]
-            val genderType = when (filterSelectedOption) {
-                getString(R.string.male) -> GenderType.MALE
-                getString(R.string.female) -> GenderType.FEMALE
-                getString(R.string.lblOthers) -> GenderType.OTHERS
-                else -> GenderType.ALL
-            }
-            filterByGender(genderType)
+            R.id.imgDelete -> closeSearch()
+            R.id.btnFilter -> pickFilter()
+            R.id.btnAcademicYear -> pickAcademicYear()
+            R.id.btnStandard -> pickStandard()
+            R.id.btnSection -> pickSection()
+            R.id.btnGender -> pickGender()
         }
     }
 
@@ -941,39 +734,5 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
                 ).show()
             }
         }
-    }
-
-    private fun isLoadSection(isSection: List<Section>?) {
-        val updatedSections = mutableListOf<Section>().apply {
-            add(Section(id = -1, name = resources.getString(R.string.all)))
-            if (isSection != null) addAll(isSection)
-        }
-
-        val adapter = SectionDropDownListAdapter(this, updatedSections)
-        binding.isSpinnerSection.adapter = adapter
-
-        binding.isSpinnerSection.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                adapter.selectedPosition = position
-                adapter.notifyDataSetChanged()
-                val selectedOption = updatedSections[position]
-
-                Log.d(
-                    "DropdownMenu",
-                    "Clicked Section: ID = ${selectedOption.id}, Name = ${selectedOption.name}"
-                )
-
-                if (hasUserSelectedSection) {
-                    isSectionId = selectedOption.id
-                    isSectionID = selectedOption.id
-                    isAllSectionSelected = (position == 0)
-                    isGetStudentReport()
-                } else {
-                    hasUserSelectedSection = true
-                }
-            }
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-        binding.isSpinnerSection.setSelection(0)
     }
 }

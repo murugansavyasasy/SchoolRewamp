@@ -19,6 +19,8 @@
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
@@ -80,18 +82,16 @@
                         android:orientation="vertical">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:letterSpacing="0.08"
                             android:text="@string/one_view_tr_route"
-                            android:textAllCaps="true"
-                            android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textColor="@color/one_view_text"
+                            android:textSize="@dimen/sixteen_sp" />
 
                         <TextView
                             android:id="@+id/lblRouteName"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
@@ -121,23 +121,24 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_tr_stop"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/fourteen_sp" />
+                            android:textSize="@dimen/fifteen_sp" />
 
                         <TextView
                             android:id="@+id/lblStopName"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/sixteen"
                             android:layout_weight="1"
                             android:gravity="end"
+                            android:textAlignment="viewEnd"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fourteen_sp"
+                            android:textSize="@dimen/fifteen_sp"
                             tools:text="2nd Avenue" />
                     </LinearLayout>
                 </LinearLayout>
@@ -162,23 +163,24 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_tr_fee_type"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/fourteen_sp" />
+                            android:textSize="@dimen/fifteen_sp" />
 
                         <TextView
                             android:id="@+id/lblFeeType"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/sixteen"
                             android:layout_weight="1"
                             android:gravity="end"
+                            android:textAlignment="viewEnd"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fourteen_sp"
+                            android:textSize="@dimen/fifteen_sp"
                             tools:text="Two way" />
                     </LinearLayout>
                 </LinearLayout>
@@ -205,12 +207,12 @@
                         android:paddingBottom="@dimen/six">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_tr_months"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/fourteen_sp" />
+                            android:textSize="@dimen/fifteen_sp" />
 
                         <com.google.android.flexbox.FlexboxLayout
                             android:id="@+id/flexMonths"
@@ -237,6 +239,7 @@
     <!-- Error / no data -->
     <LinearLayout
         android:id="@+id/lytNoData"
+        android:background="@color/white"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
         android:gravity="center"

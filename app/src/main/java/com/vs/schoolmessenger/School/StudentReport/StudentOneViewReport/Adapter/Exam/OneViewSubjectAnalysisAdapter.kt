@@ -63,7 +63,7 @@ class OneViewSubjectAnalysisAdapter(
             )
             val failed = item.failed_exams?.trim()?.toIntOrNull() ?: 0
             if (failed > 0) {
-                meta.append(" · ").append(context.getString(R.string.one_view_exam_failed_in, failed.toString()))
+                meta.append(", ").append(context.getString(R.string.one_view_exam_failed_in, failed.toString()))
             }
             binding.lblAnalysisMeta.text = meta
         }

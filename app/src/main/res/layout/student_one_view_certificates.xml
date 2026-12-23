@@ -19,6 +19,8 @@
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
@@ -77,7 +79,7 @@
 
                         <TextView
                             android:id="@+id/lblTotalCount"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:includeFontPadding="false"
@@ -87,12 +89,12 @@
 
                         <TextView
                             android:id="@+id/lblTotalLabel"
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/eight"
                             android:textColor="@color/one_view_text_secondary"
-                            android:textSize="@dimen/fourteen_sp"
+                            android:textSize="@dimen/fifteen_sp"
                             tools:text="certificates issued" />
                     </LinearLayout>
 
@@ -121,6 +123,7 @@
     <!-- Error / no data -->
     <LinearLayout
         android:id="@+id/lytNoData"
+        android:background="@color/white"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
         android:gravity="center"

@@ -19,6 +19,8 @@
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
@@ -58,19 +60,18 @@
 
                     <TextView
                         android:id="@+id/lblDetailPercent"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/twele"
                         android:includeFontPadding="false"
-                        android:letterSpacing="-0.03"
                         android:textColor="@color/one_view_text"
                         android:textSize="@dimen/fourty_eight_sp"
                         tools:text="98%" />
 
                     <TextView
                         android:id="@+id/lblDetailGrade"
-                        style="@style/CustomTextStylePoppinsBold"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/twele"
@@ -80,7 +81,7 @@
                         android:paddingEnd="@dimen/ten"
                         android:paddingBottom="@dimen/four"
                         android:textColor="@color/one_view_blue_dark"
-                        android:textSize="@dimen/fourteen_sp"
+                        android:textSize="@dimen/fifteen_sp"
                         tools:text="A+" />
 
                     <include
@@ -92,12 +93,12 @@
 
                 <TextView
                     android:id="@+id/lblDetailMarks"
-                    style="@style/CustomTextStylePoppinsRegular"
+                    style="@style/SC.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/twele"
                     android:textColor="@color/one_view_text_secondary"
-                    android:textSize="@dimen/fourteen_sp"
+                    android:textSize="@dimen/fifteen_sp"
                     tools:text="147 / 150 marks" />
 
                 <View
@@ -120,21 +121,21 @@
                         android:orientation="vertical">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_exam_rank"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblDetailRank"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fifteen_sp"
+                            android:textSize="@dimen/sixteen_sp"
                             tools:text="1 of 43" />
                     </LinearLayout>
 
@@ -146,21 +147,21 @@
                         android:orientation="vertical">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_exam_class_size"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblDetailClassSize"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fifteen_sp"
+                            android:textSize="@dimen/sixteen_sp"
                             tools:text="43 students" />
                     </LinearLayout>
                 </LinearLayout>
@@ -179,21 +180,21 @@
                         android:orientation="vertical">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_exam_class_average"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblDetailClassAverage"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fifteen_sp"
+                            android:textSize="@dimen/sixteen_sp"
                             tools:text="75.9%" />
                     </LinearLayout>
 
@@ -205,21 +206,21 @@
                         android:orientation="vertical">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_exam_class_highest"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblDetailClassHighest"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fifteen_sp"
+                            android:textSize="@dimen/sixteen_sp"
                             tools:text="98%" />
                     </LinearLayout>
                 </LinearLayout>
@@ -248,21 +249,21 @@
                 android:paddingBottom="@dimen/two">
 
                 <TextView
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/one_view_exam_you_vs_class"
                     android:textColor="@color/one_view_text"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:textSize="@dimen/sixteen_sp" />
 
                 <TextView
-                    style="@style/CustomTextStylePoppinsRegular"
+                    style="@style/SC.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/two"
                     android:text="@string/one_view_exam_you_vs_class_desc"
                     android:textColor="@color/one_view_text_muted"
-                    android:textSize="@dimen/thirteen_sp" />
+                    android:textSize="@dimen/fourteen_sp" />
 
                 <com.google.android.flexbox.FlexboxLayout
                     android:layout_width="match_parent"
@@ -278,14 +279,14 @@
                         android:background="@drawable/bg_one_view_segment_blue" />
 
                     <TextView
-                        style="@style/CustomTextStylePoppinsRegular"
+                        style="@style/SC.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/six"
                         android:layout_marginEnd="@dimen/sixteen"
                         android:text="@string/one_view_exam_you"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/twele_sp" />
+                        android:textSize="@dimen/thirteen_sp" />
 
                     <View
                         android:layout_width="@dimen/four"
@@ -293,14 +294,14 @@
                         android:background="@drawable/bg_one_view_legend_line_orange" />
 
                     <TextView
-                        style="@style/CustomTextStylePoppinsRegular"
+                        style="@style/SC.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/six"
                         android:layout_marginEnd="@dimen/sixteen"
                         android:text="@string/one_view_exam_class_average"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/twele_sp" />
+                        android:textSize="@dimen/thirteen_sp" />
 
                     <View
                         android:layout_width="@dimen/four"
@@ -308,13 +309,13 @@
                         android:background="@drawable/bg_one_view_legend_line_green" />
 
                     <TextView
-                        style="@style/CustomTextStylePoppinsRegular"
+                        style="@style/SC.Text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/six"
                         android:text="@string/one_view_exam_class_highest"
                         android:textColor="@color/one_view_text_secondary"
-                        android:textSize="@dimen/twele_sp" />
+                        android:textSize="@dimen/thirteen_sp" />
                 </com.google.android.flexbox.FlexboxLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -341,13 +342,13 @@
                 android:paddingBottom="@dimen/eight">
 
                 <TextView
-                    style="@style/CustomTextStylePoppinsBold"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/eight"
                     android:text="@string/one_view_exam_marks"
                     android:textColor="@color/one_view_text"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:textSize="@dimen/sixteen_sp" />
 
                 <include
                     android:id="@+id/rowMarksHeader"

@@ -1,36 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One View: round section button with its name (placed around the photo by OneViewOrbitView) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/lytSection"
-    android:layout_width="match_parent"
+    android:layout_width="80dp"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:paddingTop="@dimen/six"
-    android:paddingBottom="@dimen/six">
-
+    android:orientation="vertical">
     <ImageView
         android:id="@+id/imgSectionIcon"
-        android:layout_width="@dimen/fourty_four"
-        android:layout_height="@dimen/fourty_four"
-        android:background="@drawable/bg_one_view_icon_tile"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/bg_sr_orbit_button"
+        android:duplicateParentState="true"
+        android:elevation="3dp"
         android:importantForAccessibility="no"
-        android:padding="@dimen/eleven"
-        app:tint="@color/one_view_blue_dark"
-        tools:src="@drawable/ic_one_view_profile" />
-
+        android:padding="16dp" />
     <TextView
         android:id="@+id/lblSectionName"
-        style="@style/CustomTextStylePoppinsMedium"
+        style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/eight"
-        android:ellipsize="end"
+        android:layout_height="18dp"
+        android:layout_marginTop="6dp"
         android:gravity="center"
         android:maxLines="1"
+        android:textAlignment="center"
         android:textColor="@color/one_view_text"
-        android:textSize="@dimen/twele_sp"
-        tools:text="Attendance" />
+        android:textSize="13.5sp"
+        app:autoSizeMaxTextSize="15sp"
+        app:autoSizeMinTextSize="9sp"
+        app:autoSizeStepGranularity="0.5sp"
+        app:autoSizeTextType="uniform" />
 </LinearLayout>

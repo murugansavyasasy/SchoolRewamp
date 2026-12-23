@@ -1,38 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/one"
-        android:background="@color/one_view_divider" />
-
-    <LinearLayout
+    android:gravity="center_vertical"
+    android:minHeight="58dp"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+    <TextView
+        style="@style/SC.Text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:minHeight="@dimen/fifty_two"
-        android:orientation="vertical">
-
-        <TextView
-            style="@style/CustomTextStylePoppinsRegular"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/one_view_sibling_in_school"
-            android:textColor="@color/one_view_text_muted"
-            android:textSize="@dimen/twele_sp" />
-
-        <TextView
-            android:id="@+id/lblSiblingDetails"
-            style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/two"
-            android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fourteen_sp"
-            tools:text="Divya Kumar · Grade 4 – B" />
-    </LinearLayout>
+        android:text="@string/one_view_sibling_in_school"
+        android:textColor="@color/one_view_text_secondary"
+        android:textSize="13.5sp" />
+    <TextView
+        android:id="@+id/lblSiblingDetails"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/one_view_text"
+        android:textSize="15.5sp"
+        android:layout_marginTop="2dp" />
 </LinearLayout>

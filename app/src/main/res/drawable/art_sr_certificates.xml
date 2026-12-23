@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Student Report (Module 11): "Certificates" empty page illustration -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="176dp"
+    android:viewportWidth="220"
+    android:viewportHeight="176">
+    <path android:pathData="M18,170a92,6 0,1,0 184,0a92,6 0,1,0 -184,0z" android:fillColor="@color/sc_ink" android:fillAlpha="0.06" />
+    <path android:pathData="M110 10 L62 42 M110 10 L158 42" android:strokeColor="#8C99AE" android:strokeWidth="1.6" android:strokeLineCap="round" />
+    <path android:pathData="M106,10a4,4 0,1,0 8,0a4,4 0,1,0 -8,0z" android:fillColor="@color/white" />
+    <path android:pathData="M106,10a4,4 0,1,0 8,0a4,4 0,1,0 -8,0z" android:strokeColor="#8C99AE" android:strokeWidth="2" />
+    <path android:pathData="M56,38h108a6,6 0,0,1 6,6v76a6,6 0,0,1 -6,6h-108a6,6 0,0,1 -6,-6v-76a6,6 0,0,1 6,-6z" android:fillColor="@color/white" />
+    <path android:pathData="M56,38h108a6,6 0,0,1 6,6v76a6,6 0,0,1 -6,6h-108a6,6 0,0,1 -6,-6v-76a6,6 0,0,1 6,-6z" android:strokeColor="#C98A12" android:strokeWidth="6" />
+    <path android:pathData="M67,52L72,52M76,52L81,52M85,52L90,52M94,52L99,52M103,52L108,52M112,52L117,52M121,52L126,52M130,52L135,52M139,52L144,52M148,52L153,52M155.91,54.31L156,55L156,59.3M156,63.3L156,68.3M156,72.3L156,77.3M156,81.3L156,86.3M156,90.3L156,95.3M156,99.3L156,104.3M156,108.3L156,109L155.9,109.78L155.6,110.5L155.12,111.12L154.5,111.6L153.78,111.9L153.39,111.95M149.4,112L144.4,112M140.4,112L135.4,112M131.4,112L126.4,112M122.4,112L117.4,112M113.4,112L108.4,112M104.4,112L99.4,112M95.4,112L90.4,112M86.4,112L81.4,112M77.4,112L72.4,112M68.4,112L67,112L66.22,111.9L65.5,111.6L64.88,111.12L64.4,110.5L64.22,110.07M64,106.1L64,101.1M64,97.1L64,92.1M64,88.1L64,83.1M64,79.1L64,74.1M64,70.1L64,65.1M64,61.1L64,56.1M65.32,52.54L65.5,52.4L66.22,52.1L67,52" android:strokeColor="#D9C38F" android:strokeWidth="1.5" />
+    <path android:pathData="M142 140 l-7 26 l9 -6 l5 9 l4 -27 Z M158 140 l7 26 l-9 -6 l-5 9 l-4 -27 Z" android:fillColor="@color/sc_primary_strong" />
+    <path android:pathData="M136,138a14,14 0,1,0 28,0a14,14 0,1,0 -28,0z" android:fillColor="#F5B83D" />
+    <path android:pathData="M150,129L151.41,129.11L151.98,129.25M154.23,130.07L155.29,130.72L155.86,131.21M157.45,132.99L158.02,133.91L158.37,134.76M158.93,137.08L159,138L158.92,139.07M158.31,141.38L158.02,142.09L157.37,143.14M155.74,144.89L155.29,145.28L154.09,146.01M151.83,146.79L151.41,146.89L150,147L149.85,146.99M147.48,146.62L147.22,146.56L145.91,146.02L145.64,145.85M143.72,144.43L143.64,144.36L142.72,143.29L142.47,142.88M141.43,140.73L141.11,139.41L141.06,138.77M141.16,136.38L141.44,135.22L141.75,134.47M142.97,132.42L143.64,131.64L144.37,131.01M146.42,129.77L147.22,129.44L148.32,129.18M150,129" android:strokeColor="@color/white" android:strokeWidth="1.6" />
+    <path android:pathData="M27,70a3,3 0,1,0 6,0a3,3 0,1,0 -6,0z" android:fillColor="#F5B83D" />
+    <path android:pathData="M191.4,28a2.6,2.6 0,1,0 5.2,0a2.6,2.6 0,1,0 -5.2,0z" android:fillColor="#9DBCF2" />
+    <path android:pathData="M31.6,150a2.4,2.4 0,1,0 4.8,0a2.4,2.4 0,1,0 -4.8,0z" android:fillColor="#C8372D" />
+</vector>

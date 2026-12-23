@@ -20,6 +20,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Ce
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Certificates.OneViewCertificateYearGroup
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Certificates.OneViewCertificatesData
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewCertificatesBinding
 
@@ -54,6 +55,7 @@ class StudentOneViewCertificates : BaseActivity<StudentOneViewCertificatesBindin
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -159,6 +161,6 @@ class StudentOneViewCertificates : BaseActivity<StudentOneViewCertificatesBindin
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_certificate, getString(R.string.one_view_certificates), message)
+        OneViewEmptyState.show(binding.emptyState, R.drawable.art_sr_certificates, message)
     }
 }

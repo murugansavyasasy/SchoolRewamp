@@ -1,34 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Chip in the "Not filled in yet" card: section title + number of fields -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="@dimen/thirty_two"
-    android:layout_marginEnd="@dimen/eight"
-    android:layout_marginBottom="@dimen/eight"
+    android:layout_height="36dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="8dp"
     android:background="@drawable/bg_one_view_hidden_chip"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="@dimen/twele"
-    android:paddingEnd="@dimen/twele">
-
+    android:paddingStart="12dp"
+    android:paddingEnd="5dp">
     <TextView
         android:id="@+id/lblChipTitle"
-        style="@style/CustomTextStylePoppinsBold"
+        style="@style/SC.Text.Bold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:maxLines="1"
-        android:textColor="@color/one_view_text_secondary"
-        android:textSize="@dimen/thirteen_sp"
-        tools:text="Health" />
-
+        android:textColor="@color/one_view_text"
+        android:textSize="14sp"
+        android:maxLines="1" />
     <TextView
         android:id="@+id/lblChipCount"
-        style="@style/CustomTextStylePoppinsMedium"
+        style="@style/SC.Text.Bold"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/six"
-        android:textColor="@color/one_view_text_muted"
-        android:textSize="@dimen/thirteen_sp"
-        tools:text="8" />
+        android:layout_height="26dp"
+        android:layout_marginStart="7dp"
+        android:background="@drawable/bg_sr_count_pill"
+        android:gravity="center"
+        android:minWidth="26dp"
+        android:paddingStart="7dp"
+        android:paddingEnd="7dp"
+        android:textAlignment="center"
+        android:textColor="@color/one_view_text_secondary"
+        android:textSize="13sp" />
 </LinearLayout>

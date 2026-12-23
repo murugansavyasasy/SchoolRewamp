@@ -16,6 +16,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.At
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Attendance.OneViewLeaveStatus
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewAttendanceBinding
 import java.math.BigDecimal
@@ -58,6 +59,7 @@ class StudentOneViewAttendance : BaseActivity<StudentOneViewAttendanceBinding>()
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -164,7 +166,7 @@ class StudentOneViewAttendance : BaseActivity<StudentOneViewAttendanceBinding>()
         val data = percentageData
         if (data == null) {
             binding.cardAttendanceHero.visibility = View.GONE
-            OneViewEmptyState.show(binding.emptyAttendanceHero, R.drawable.ic_one_view_trend_up,
+            OneViewEmptyState.show(binding.emptyAttendanceHero, R.drawable.ic_sr_exam,
                 getString(R.string.one_view_attendance), getString(R.string.one_view_empty_attendance))
             return
         }
@@ -194,7 +196,7 @@ class StudentOneViewAttendance : BaseActivity<StudentOneViewAttendanceBinding>()
         val data = leaveData
         if (data == null) {
             binding.lytLeaveSection.visibility = View.GONE
-            OneViewEmptyState.show(binding.emptyLeaveSection, R.drawable.ic_one_view_calendar,
+            OneViewEmptyState.show(binding.emptyLeaveSection, R.drawable.ic_sr_attendance,
                 getString(R.string.one_view_att_leave_requests), getString(R.string.one_view_att_no_leave))
             return
         }
@@ -215,7 +217,7 @@ class StudentOneViewAttendance : BaseActivity<StudentOneViewAttendanceBinding>()
 
         binding.rcyLeaveRequests.adapter = OneViewLeaveRequestAdapter(leaves)
         binding.rcyLeaveRequests.visibility = if (leaves.isEmpty()) View.GONE else View.VISIBLE
-        OneViewEmptyState.toggle(binding.emptyLeave, leaves.isEmpty(), R.drawable.ic_one_view_calendar,
+        OneViewEmptyState.toggle(binding.emptyLeave, leaves.isEmpty(), R.drawable.ic_sr_attendance,
             getString(R.string.one_view_att_leave_requests), getString(R.string.one_view_att_no_leave))
         binding.lytLeaveSection.visibility = View.VISIBLE
     }
@@ -227,7 +229,7 @@ class StudentOneViewAttendance : BaseActivity<StudentOneViewAttendanceBinding>()
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_attendance, getString(R.string.one_view_attendance), message)
+        OneViewEmptyState.show(binding.emptyState, R.drawable.art_sr_attendance, message)
     }
 
     private fun String?.orZero(): String = if (this.isNullOrBlank()) "0" else this.trim()

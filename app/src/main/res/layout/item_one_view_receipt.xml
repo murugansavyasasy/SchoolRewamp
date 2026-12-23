@@ -40,33 +40,32 @@
 
             <TextView
                 android:id="@+id/lblReceiptNo"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
                 android:textColor="@color/one_view_text"
                 android:textSize="@dimen/fourteen_sp"
-                android:textStyle="bold"
                 tools:text="INV-003" />
 
             <TextView
                 android:id="@+id/lblReceiptDate"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/two"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="@dimen/twele_sp"
+                android:textSize="@dimen/thirteen_sp"
                 tools:text="20 Jul 2026" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/lblReceiptAmount"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/twele"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fifteen_sp"
+            android:textSize="@dimen/sixteen_sp"
             tools:text="₹500.00" />
 
         <ImageView
@@ -82,14 +81,14 @@
         <!-- invoice_path empty → "No file" instead of the eye (same as the Certificates row) -->
         <TextView
             android:id="@+id/lblNoFile"
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/twele"
             android:paddingEnd="@dimen/eight"
             android:text="@string/one_view_cert_no_file"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

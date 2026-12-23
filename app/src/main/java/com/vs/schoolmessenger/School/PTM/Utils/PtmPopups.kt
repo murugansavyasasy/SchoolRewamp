@@ -154,7 +154,12 @@ object PtmPopups {
             anchorView = anchor
             isModal = true
             width = maxOf(anchor.width, res.getDimensionPixelSize(R.dimen.two_hundred))
-            setDropDownGravity(Gravity.END)
+            // Lines up with the end of the field; a narrow field at the start edge lines up with its start,
+            // otherwise the menu would touch the screen edge
+            val at = IntArray(2).also { anchor.getLocationInWindow(it) }
+            val roomToStart = if (anchor.layoutDirection == View.LAYOUT_DIRECTION_RTL) anchor.rootView.width - at[0]
+            else at[0] + anchor.width
+            setDropDownGravity(if (roomToStart >= width) Gravity.END else Gravity.START)
             verticalOffset = res.getDimensionPixelSize(R.dimen.six)
             setBackgroundDrawable(ContextCompat.getDrawable(anchor.context, R.drawable.sc_pt_menu))
             setAdapter(object : BaseAdapter() {

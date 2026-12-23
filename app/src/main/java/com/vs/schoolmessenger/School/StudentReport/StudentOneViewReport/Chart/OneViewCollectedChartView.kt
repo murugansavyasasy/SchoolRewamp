@@ -8,7 +8,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
 import android.util.AttributeSet
 import android.view.View
 import kotlin.math.ceil
@@ -47,19 +47,19 @@ class OneViewCollectedChartView @JvmOverloads constructor(
     private val basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_switch_off); strokeWidth = dp(1f) }
     private val payPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_text_secondary); strokeWidth = dp(1f) }
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = AppColors.get(R.color.color_377df4); style = Paint.Style.STROKE; strokeWidth = dp(2f)
+        color = AppColors.get(R.color.sc_primary_strong); style = Paint.Style.STROKE; strokeWidth = dp(2f)
         strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
     }
     private val areaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.color_1a377df4); style = Paint.Style.FILL }
     private val gapPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_orange); style = Paint.Style.FILL }
-    private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.color_377df4) }
+    private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.sc_primary_strong) }
     private val dotRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
-    private val axisText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_text_muted); textSize = sp(11f) }
+    private val axisText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_text_muted); textSize = sp(11f); typeface = ResourcesCompat.getFont(context, R.font.anek_latin_medium) }
     private val payText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = AppColors.get(R.color.one_view_text_secondary); textSize = sp(11f); typeface = Typeface.DEFAULT_BOLD
+        color = AppColors.get(R.color.one_view_text_secondary); textSize = sp(11f); typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
     }
     private val gapText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = AppColors.get(R.color.one_view_pending_text); textSize = sp(12f); typeface = Typeface.DEFAULT_BOLD
+        color = AppColors.get(R.color.one_view_pending_text); textSize = sp(12f); typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
     }
 
     fun setData(value: Data?) {

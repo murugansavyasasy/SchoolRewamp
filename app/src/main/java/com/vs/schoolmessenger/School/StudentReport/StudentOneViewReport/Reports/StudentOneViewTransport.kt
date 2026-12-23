@@ -12,6 +12,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Tr
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewFeeSplitBinder
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewTransportBinding
 
@@ -47,6 +48,7 @@ class StudentOneViewTransport : BaseActivity<StudentOneViewTransportBinding>() {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -137,6 +139,6 @@ class StudentOneViewTransport : BaseActivity<StudentOneViewTransportBinding>() {
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_transport, getString(R.string.one_view_transport), message)
+        OneViewEmptyState.show(binding.emptyState, R.drawable.art_sr_transport, message)
     }
 }

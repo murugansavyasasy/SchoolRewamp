@@ -19,6 +19,8 @@
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
@@ -79,18 +81,16 @@
                         android:orientation="vertical">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:letterSpacing="0.08"
                             android:text="@string/one_view_hostel"
-                            android:textAllCaps="true"
-                            android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textColor="@color/one_view_text"
+                            android:textSize="@dimen/sixteen_sp" />
 
                         <TextView
                             android:id="@+id/lblHostelName"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
@@ -118,22 +118,21 @@
                         android:padding="@dimen/twele">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_ho_room"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblRoomNo"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/four"
-                            android:fontFamily="monospace"
                             android:textColor="@color/one_view_text"
                             android:textSize="@dimen/eighteen_sp"
-                            android:textStyle="bold"
                             tools:text="101" />
                     </LinearLayout>
 
@@ -148,22 +147,21 @@
                         android:padding="@dimen/twele">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_ho_bed"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblBedNo"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/four"
-                            android:fontFamily="monospace"
                             android:textColor="@color/one_view_text"
                             android:textSize="@dimen/eighteen_sp"
-                            android:textStyle="bold"
                             tools:text="B2" />
                     </LinearLayout>
 
@@ -177,22 +175,22 @@
                         android:padding="@dimen/twele">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_ho_floor"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/twele_sp" />
+                            android:textSize="@dimen/thirteen_sp" />
 
                         <TextView
                             android:id="@+id/lblFloorName"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/four"
                             android:lineSpacingMultiplier="1.05"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fourteen_sp"
+                            android:textSize="@dimen/fifteen_sp"
                             tools:text="First Floor" />
                     </LinearLayout>
                 </LinearLayout>
@@ -217,23 +215,24 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_ho_room_type"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/fourteen_sp" />
+                            android:textSize="@dimen/fifteen_sp" />
 
                         <TextView
                             android:id="@+id/lblRoomType"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/sixteen"
                             android:layout_weight="1"
                             android:gravity="end"
+                            android:textAlignment="viewEnd"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fourteen_sp"
+                            android:textSize="@dimen/fifteen_sp"
                             tools:text="AC Triple" />
                     </LinearLayout>
                 </LinearLayout>
@@ -258,23 +257,24 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsRegular"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/one_view_ho_mess"
                             android:textColor="@color/one_view_text_muted"
-                            android:textSize="@dimen/fourteen_sp" />
+                            android:textSize="@dimen/fifteen_sp" />
 
                         <TextView
                             android:id="@+id/lblMessType"
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text.Bold"
                             android:layout_width="@dimen/zero"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/sixteen"
                             android:layout_weight="1"
                             android:gravity="end"
+                            android:textAlignment="viewEnd"
                             android:textColor="@color/one_view_text"
-                            android:textSize="@dimen/fourteen_sp"
+                            android:textSize="@dimen/fifteen_sp"
                             tools:text="Veg" />
                     </LinearLayout>
                 </LinearLayout>
@@ -293,6 +293,7 @@
     <!-- Error / no data / no room allocated -->
     <LinearLayout
         android:id="@+id/lytNoData"
+        android:background="@color/white"
         android:layout_width="@dimen/zero"
         android:layout_height="@dimen/zero"
         android:gravity="center"

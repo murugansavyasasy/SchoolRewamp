@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fee Report: Pending badge -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/one_view_negative_bg" />
+    <corners android:radius="@dimen/nine_ninety_nine" />
+</shape>

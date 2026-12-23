@@ -148,7 +148,7 @@ object OneViewFeeCardBinder {
             else -> context.getString(R.string.one_view_fee_n_payments, payments.size.toString())
         }
         card.lblHistorySummary.text = if (carry.isEmpty()) paymentsText
-        else paymentsText + " · " + context.getString(R.string.one_view_fee_n_carried, carry.size.toString())
+        else paymentsText + ", " + context.getString(R.string.one_view_fee_n_carried, carry.size.toString())
 
         // Nothing to open → no toggle
         val canOpen = payments.isNotEmpty() || carry.isNotEmpty()

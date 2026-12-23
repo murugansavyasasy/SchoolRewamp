@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Student Report (Module 11): "Wellbeing" empty page illustration -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="176dp"
+    android:viewportWidth="240"
+    android:viewportHeight="176">
+    <path android:pathData="M19,170a101,6 0,1,0 202,0a101,6 0,1,0 -202,0z" android:fillColor="@color/sc_ink" android:fillAlpha="0.06" />
+    <path android:pathData="M100 166 h40 l-6 -14 h-28 Z" android:fillColor="#C9D5E6" />
+    <path android:pathData="M120,40h0a3,3 0,0,1 3,3v108a3,3 0,0,1 -3,3h0a3,3 0,0,1 -3,-3v-108a3,3 0,0,1 3,-3z" android:fillColor="#8C99AE" />
+    <path android:pathData="M47,50h146a3,3 0,0,1 3,3v0a3,3 0,0,1 -3,3h-146a3,3 0,0,1 -3,-3v0a3,3 0,0,1 3,-3z" android:fillColor="@color/sc_primary_strong" />
+    <path android:pathData="M113,44a7,7 0,1,0 14,0a7,7 0,1,0 -14,0z" android:fillColor="@color/sc_primary_strong" />
+    <path android:pathData="M60 56 L40 104 M60 56 L80 104" android:strokeColor="#8C99AE" android:strokeWidth="1.5" />
+    <path android:pathData="M34 104 h52 a26 12 0 0 1 -52 0 Z" android:fillColor="#E7F5EE" />
+    <path android:pathData="M34 104 h52 a26 12 0 0 1 -52 0 Z" android:strokeColor="#12805C" android:strokeWidth="1.8" />
+    <path android:pathData="M180 56 L160 104 M180 56 L200 104" android:strokeColor="#8C99AE" android:strokeWidth="1.5" />
+    <path android:pathData="M154 104 h52 a26 12 0 0 1 -52 0 Z" android:fillColor="#FDEDE3" />
+    <path android:pathData="M154 104 h52 a26 12 0 0 1 -52 0 Z" android:strokeColor="#E8702A" android:strokeWidth="1.8" />
+    <group android:translateX="0" android:translateY="4">
+        <path android:pathData="M60,66L61.32,68.7M62.64,71.39L63.95,74.09M66.36,75.28L69.33,75.7M72.3,76.12L74.3,76.4L73.59,77.09M71.44,79.18L69.29,81.27M67.14,83.36L67.1,83.4L67.6,86.3M68.11,89.26L68.61,92.21M67.12,92.42L64.46,91.03M61.8,89.64L60,88.7L59.14,89.15M56.48,90.54L53.83,91.93M51.21,93.26L51.71,90.31M52.22,87.35L52.73,84.39M51.47,82.01L49.32,79.92M47.17,77.83L45.7,76.4L46.64,76.27M49.61,75.85L52.58,75.43M55.55,75.01L55.6,75L56.9,72.35M58.21,69.65L59.53,66.96M60,66" android:strokeColor="#12805C" android:strokeWidth="1.6" android:strokeLineJoin="round" />
+    </group>
+    <path android:pathData="M174,70L174,73M174,76L174,79M174,82L174,85M174,88L174,91M174,71L177,71M180,71L183,71M186,71L189,71M188.89,72.66L187.23,75.16M186.44,77.66L188.1,80.15M189.77,82.65L190,83L187.42,83M184.42,83L181.42,83M178.42,83L175.42,83M174,83" android:strokeColor="#E8702A" android:strokeWidth="1.6" android:strokeLineJoin="round" />
+    <path android:pathData="M19,40a3,3 0,1,0 6,0a3,3 0,1,0 -6,0z" android:fillColor="#F5B83D" />
+    <path android:pathData="M217.4,140a2.6,2.6 0,1,0 5.2,0a2.6,2.6 0,1,0 -5.2,0z" android:fillColor="#9DBCF2" />
+</vector>

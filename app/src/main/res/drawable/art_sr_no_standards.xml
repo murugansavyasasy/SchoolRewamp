@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Student Report (Module 11): "Empty" empty page illustration -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="176dp"
+    android:viewportWidth="220"
+    android:viewportHeight="176">
+    <path android:pathData="M18,170a92,6 0,1,0 184,0a92,6 0,1,0 -184,0z" android:fillColor="@color/sc_ink" android:fillAlpha="0.06" />
+    <path android:pathData="M71,34h78a7,7 0,0,1 7,7v118a7,7 0,0,1 -7,7h-78a7,7 0,0,1 -7,-7v-118a7,7 0,0,1 7,-7z" android:fillColor="@color/white" />
+    <path android:pathData="M71,34h78a7,7 0,0,1 7,7v118a7,7 0,0,1 -7,7h-78a7,7 0,0,1 -7,-7v-118a7,7 0,0,1 7,-7z" android:strokeColor="#C9D5E6" android:strokeWidth="1.6" />
+    <path android:pathData="M81,46h58a5,5 0,0,1 5,5v30a5,5 0,0,1 -5,5h-58a5,5 0,0,1 -5,-5v-30a5,5 0,0,1 5,-5z" android:fillColor="#EEF4FE" />
+    <path android:pathData="M81,46h58a5,5 0,0,1 5,5v30a5,5 0,0,1 -5,5h-58a5,5 0,0,1 -5,-5v-30a5,5 0,0,1 5,-5z" android:strokeColor="#C9D5E6" android:strokeWidth="1.4" />
+    <path android:pathData="M110,46L110,86" android:strokeColor="#C9D5E6" android:strokeWidth="1.4" />
+    <path android:pathData="M81,100h58a5,5 0,0,1 5,5v42a5,5 0,0,1 -5,5h-58a5,5 0,0,1 -5,-5v-42a5,5 0,0,1 5,-5z" android:strokeColor="#E1E8F2" android:strokeWidth="1.4" />
+    <path android:pathData="M140,110a4,4 0,1,0 8,0a4,4 0,1,0 -8,0z" android:fillColor="@color/sc_primary_strong" />
+    <path android:pathData="M76,8h68a6,6 0,0,1 6,6v8a6,6 0,0,1 -6,6h-68a6,6 0,0,1 -6,-6v-8a6,6 0,0,1 6,-6z" android:fillColor="@color/white" />
+    <path android:pathData="M76,8h68a6,6 0,0,1 6,6v8a6,6 0,0,1 -6,6h-68a6,6 0,0,1 -6,-6v-8a6,6 0,0,1 6,-6z" android:strokeColor="@color/sc_primary_strong" android:strokeWidth="2" />
+    <path android:pathData="M84,18L90,18M95,18L101,18M106,18L112,18M117,18L123,18M128,18L134,18M136,18" android:strokeColor="#C9D5E6" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M31,60a3,3 0,1,0 6,0a3,3 0,1,0 -6,0z" android:fillColor="#F5B83D" />
+    <path android:pathData="M183.4,40a2.6,2.6 0,1,0 5.2,0a2.6,2.6 0,1,0 -5.2,0z" android:fillColor="#9DBCF2" />
+    <path android:pathData="M176 166 v-26 M168 148 q8 -2 8 -10 M184 152 q-8 -2 -8 -12" android:strokeColor="#3FA97C" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M168 166 h16 l-2 -12 h-12 Z" android:fillColor="#E1E8F2" />
+</vector>

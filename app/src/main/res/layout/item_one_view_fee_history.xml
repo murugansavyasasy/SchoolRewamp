@@ -17,7 +17,7 @@
 
         <TextView
             android:id="@+id/lblHistDay"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
@@ -27,14 +27,12 @@
 
         <TextView
             android:id="@+id/lblHistMonth"
-            style="@style/CustomTextStylePoppinsMedium"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
-            android:letterSpacing="0.04"
-            android:textAllCaps="true"
             android:textColor="@color/one_view_blue_dark"
-            android:textSize="@dimen/eleven_sp"
+            android:textSize="@dimen/sixteen_sp"
             tools:text="Jun" />
     </LinearLayout>
 
@@ -53,36 +51,36 @@
 
             <TextView
                 android:id="@+id/lblHistPaid"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textAlignment="viewStart"
                 android:textColor="@color/one_view_text"
-                android:textSize="@dimen/fifteen_sp"
+                android:textSize="@dimen/sixteen_sp"
                 tools:text="₹10,000.00 paid" />
 
             <TextView
                 android:id="@+id/lblHistYear"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/eight"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="@dimen/twele_sp"
+                android:textSize="@dimen/thirteen_sp"
                 tools:text="2026" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/lblHistMeta"
-            style="@style/CustomTextStylePoppinsRegular"
+            style="@style/SC.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/three"
             android:lineSpacingMultiplier="1.1"
             android:textAlignment="viewStart"
             android:textColor="@color/one_view_text_muted"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:text="Given ₹10,000.00 · Discount ₹500.00 · Balance ₹4,500.00" />
     </LinearLayout>
 </LinearLayout>

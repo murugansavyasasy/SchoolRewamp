@@ -25,6 +25,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Ex
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewExamBinder
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewExamFormat
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.ItemOneViewRankSubjectBinding
 import com.vs.schoolmessenger.databinding.ItemOneViewTrendPillBinding
@@ -66,6 +67,7 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -179,7 +181,7 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
         if (!classAverage.isNullOrBlank()) {
             parts.add(getString(R.string.one_view_exam_class_average_line, classAverage.trim()))
         }
-        binding.lblLatestLine.text = parts.joinToString(" · ")
+        binding.lblLatestLine.text = parts.joinToString(", ")
         binding.lblLatestLine.visibility = if (parts.isEmpty()) View.GONE else View.VISIBLE
     }
 
@@ -239,7 +241,7 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
         val series = chart?.series.orEmpty()
         if (labels.isEmpty() || series.isEmpty()) {
             binding.cardScoreTrend.visibility = View.GONE
-            OneViewEmptyState.show(binding.emptyScoreTrend, R.drawable.ic_one_view_trend_up,
+            OneViewEmptyState.show(binding.emptyScoreTrend, R.drawable.ic_sr_exam,
                 getString(R.string.one_view_exam_score_trend), getString(R.string.one_view_exam_no_exams))
             return
         }
@@ -247,7 +249,7 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
         binding.cardScoreTrend.visibility = View.VISIBLE
 
         // series order from the API: Student, Class average, Class highest
-        val colors = listOf(R.color.PrimaryColor, R.color.one_view_orange, R.color.one_view_green)
+        val colors = listOf(R.color.sc_primary_strong, R.color.one_view_orange, R.color.one_view_green)
         val lines = series.take(3).mapIndexed { i, s ->
             OneViewTrendChartView.Line(
                 values = labels.indices.map { idx -> OneViewExamFormat.valueOrNull(s.data?.getOrNull(idx)) },
@@ -265,7 +267,7 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
         val chart = data.charts?.exam_trend ?: return
         val name = chart.labels?.getOrNull(index).orEmpty()
         val term = data.exams?.getOrNull(index)?.term_name.orEmpty()
-        binding.lblReadName.text = if (term.isBlank()) name else "$name · $term"
+        binding.lblReadName.text = if (term.isBlank()) name else "$name, $term"
         val series = chart.series.orEmpty()
         binding.lblReadYou.text = pct(series.getOrNull(0)?.data?.getOrNull(index))
         binding.lblReadAverage.text = pct(series.getOrNull(1)?.data?.getOrNull(index))
@@ -371,7 +373,7 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
         val series = chart?.series.orEmpty()
         if (labels.isEmpty() || series.isEmpty()) {
             binding.cardSubjectsAcross.visibility = View.GONE
-            OneViewEmptyState.show(binding.emptySubjectsAcross, R.drawable.ic_one_view_bar_chart,
+            OneViewEmptyState.show(binding.emptySubjectsAcross, R.drawable.ic_sr_exam,
                 getString(R.string.one_view_exam_subjects_across), getString(R.string.one_view_exam_no_exams))
             return
         }
@@ -404,7 +406,7 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
         val visible = if (items.isEmpty()) View.GONE else View.VISIBLE
         binding.lblAnalysisHeader.visibility = visible
         binding.cardSubjectAnalysis.visibility = visible
-        OneViewEmptyState.toggle(binding.emptySubjectAnalysis, items.isEmpty(), R.drawable.ic_one_view_document,
+        OneViewEmptyState.toggle(binding.emptySubjectAnalysis, items.isEmpty(), R.drawable.ic_sr_exam,
             getString(R.string.one_view_exam_subject_analysis), getString(R.string.one_view_exam_no_exams))
     }
 
@@ -430,6 +432,6 @@ class StudentOneViewExam : BaseActivity<StudentOneViewExamBinding>() {
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_exam, getString(R.string.one_view_exam), message)
+        OneViewEmptyState.show(binding.emptyState, R.drawable.art_sr_exam, message)
     }
 }

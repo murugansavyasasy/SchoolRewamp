@@ -15,22 +15,22 @@
 
         <TextView
             android:id="@+id/lblCompareSubject"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
             android:layout_weight="1"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/thirteen_sp"
+            android:textSize="@dimen/fourteen_sp"
             tools:text="TAMIL" />
 
         <TextView
             android:id="@+id/lblCompareYou"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/one_view_text"
-            android:textSize="@dimen/fifteen_sp"
+            android:textSize="@dimen/sixteen_sp"
             tools:text="97%" />
     </LinearLayout>
 
@@ -42,11 +42,11 @@
 
     <TextView
         android:id="@+id/lblCompareNote"
-        style="@style/CustomTextStylePoppinsRegular"
+        style="@style/SC.Text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/six"
         android:textColor="@color/one_view_text_muted"
-        android:textSize="@dimen/twele_sp"
+        android:textSize="@dimen/thirteen_sp"
         tools:text="Class avg 65.7% · Highest 97%" />
 </LinearLayout>

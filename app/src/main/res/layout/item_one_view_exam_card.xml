@@ -25,7 +25,7 @@
 
             <TextView
                 android:id="@+id/lblCardName"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/one_view_text"
@@ -34,18 +34,18 @@
 
             <TextView
                 android:id="@+id/lblCardTerm"
-                style="@style/CustomTextStylePoppinsRegular"
+                style="@style/SC.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/two"
                 android:textColor="@color/one_view_text_muted"
-                android:textSize="@dimen/thirteen_sp"
+                android:textSize="@dimen/fourteen_sp"
                 tools:text="Term 1" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/lblCardPercent"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/twele"
@@ -73,7 +73,7 @@
 
         <TextView
             android:id="@+id/lblCardGrade"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/six"
@@ -84,12 +84,12 @@
             android:paddingEnd="@dimen/ten"
             android:paddingBottom="@dimen/three"
             android:textColor="@color/one_view_blue_dark"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:text="A+" />
 
         <TextView
             android:id="@+id/lblCardRank"
-            style="@style/CustomTextStylePoppinsBold"
+            style="@style/SC.Text.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/six"
@@ -100,7 +100,7 @@
             android:paddingEnd="@dimen/ten"
             android:paddingBottom="@dimen/three"
             android:textColor="@color/one_view_text_secondary"
-            android:textSize="@dimen/twele_sp"
+            android:textSize="@dimen/thirteen_sp"
             tools:text="Rank 1 of 43" />
 
         <include
@@ -113,11 +113,11 @@
 
     <TextView
         android:id="@+id/lblCardLine"
-        style="@style/CustomTextStylePoppinsRegular"
+        style="@style/SC.Text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/six"
         android:textColor="@color/one_view_text_secondary"
-        android:textSize="@dimen/thirteen_sp"
+        android:textSize="@dimen/fourteen_sp"
         tools:text="147 / 150 marks · Class avg 75.9% · Highest 98%" />
 </LinearLayout>

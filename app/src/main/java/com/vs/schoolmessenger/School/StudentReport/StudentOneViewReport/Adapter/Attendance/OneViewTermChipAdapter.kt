@@ -48,7 +48,7 @@ class OneViewTermChipAdapter(
             )
             binding.lblTermChip.setTextColor(
                 ContextCompat.getColor(
-                    context, if (selected) R.color.white else R.color.one_view_text_secondary
+                    context, if (selected) R.color.white else R.color.one_view_text
                 )
             )
             binding.lblTermChip.setOnClickListener {

@@ -17,6 +17,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.We
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Wellbeing.OneViewWellbeingReportType
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewWellbeingBinding
 
@@ -65,6 +66,7 @@ class StudentOneViewWellbeing : BaseActivity<StudentOneViewWellbeingBinding>() {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -129,15 +131,21 @@ class StudentOneViewWellbeing : BaseActivity<StudentOneViewWellbeingBinding>() {
         messages.filterNotNull().distinct().joinToString("\n")
             .ifEmpty { getString(R.string.one_view_wb_nothing) }
 
-    // Render once both answered. Error screen only when both failed.
+    // Render once both answered. 
     private fun onCallFinished() {
         pendingCalls--
         if (pendingCalls > 0) return
         Constant.hideLoading(this)
 
-        // Both APIs failed → whole page shows both API messages.
-        if (accomplishments == null && incidents == null) {
-            showError(emptyMessage(accomplishmentsMessage, incidentsMessage))
+        // Nothing in either list → whole page with both API messages.
+        if (accomplishments.isNullOrEmpty() && incidents.isNullOrEmpty()) {
+            binding.svContent.visibility = View.GONE
+            binding.lytNoData.visibility = View.VISIBLE
+            OneViewEmptyState.showTwo(
+                binding.emptyState, R.drawable.art_sr_wellbeing,
+                R.drawable.ic_sr_star, emptyMessage(accomplishmentsMessage),
+                R.drawable.ic_sr_flag, emptyMessage(incidentsMessage)
+            )
             return
         }
         binding.lytNoData.visibility = View.GONE
@@ -193,11 +201,11 @@ class StudentOneViewWellbeing : BaseActivity<StudentOneViewWellbeingBinding>() {
         // Top of the page (design): one card per list with no data, with that API's message —
         // "Incidents · No incident reports found for the student." Shown for every filter.
         OneViewEmptyState.toggle(
-            binding.emptyAccomplishments, positives.isEmpty(), R.drawable.ic_one_view_inbox,
+            binding.emptyAccomplishments, positives.isEmpty(), R.drawable.ic_sr_certificate,
             getString(R.string.one_view_accomplishments), emptyMessage(accomplishmentsMessage)
         )
         OneViewEmptyState.toggle(
-            binding.emptyIncidents, negatives.isEmpty(), R.drawable.ic_one_view_inbox,
+            binding.emptyIncidents, negatives.isEmpty(), R.drawable.ic_sr_wellbeing,
             getString(R.string.one_view_incidents), emptyMessage(incidentsMessage)
         )
 
@@ -226,7 +234,7 @@ class StudentOneViewWellbeing : BaseActivity<StudentOneViewWellbeingBinding>() {
             if (selected) R.drawable.bg_one_view_term_chip_selected else R.drawable.bg_one_view_term_chip
         )
         val color = ContextCompat.getColor(
-            this, if (selected) R.color.white else R.color.one_view_text_secondary
+            this, if (selected) R.color.white else R.color.one_view_text
         )
         label.setTextColor(color)
         count.setTextColor(color)
@@ -244,6 +252,6 @@ class StudentOneViewWellbeing : BaseActivity<StudentOneViewWellbeingBinding>() {
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_wellbeing, getString(R.string.one_view_wellbeing), message)
+        OneViewEmptyState.show(binding.emptyState, R.drawable.art_sr_wellbeing, message)
     }
 }

@@ -1466,14 +1466,14 @@
     <string name="fee_transport_fees">परिवहन शुल्क</string>
     <string name="fee_hostel_fees">छात्रावास शुल्क</string>
     <string name="fee_carryover_fees">पिछली अवधि का बकाया शुल्क</string>
-    <string name="fee_section_title">%1$s · बकाया %2$s</string>
+    <string name="fee_section_title">%1$s, बकाया %2$s</string>
     <string name="fee_transport">परिवहन</string>
-    <string name="fee_room_bed">कमरा %1$s · बिस्तर %2$s</string>
-    <string name="fee_details_1">शुल्क %1$s · भुगतान %2$s · छूट %3$s</string>
-    <string name="fee_breakdown_details">शुल्क %1$s · भुगतान %2$s · बकाया %3$s</string>
-    <string name="fee_payment_title">भुगतान %1$d · %2$s</string>
-    <string name="fee_amount_with_mode">%1$s · %2$s</string>
-    <string name="fee_name_group">%1$s · %2$s</string>
+    <string name="fee_room_bed">कमरा %1$s, बिस्तर %2$s</string>
+    <string name="fee_details_1">शुल्क %1$s, भुगतान %2$s, छूट %3$s</string>
+    <string name="fee_breakdown_details">शुल्क %1$s, भुगतान %2$s, बकाया %3$s</string>
+    <string name="fee_payment_title">भुगतान %1$d, %2$s</string>
+    <string name="fee_amount_with_mode">%1$s, %2$s</string>
+    <string name="fee_name_group">%1$s, %2$s</string>
     <string name="fee_no_value">-</string>
     <string name="fee_status_paid">भुगतान किया गया</string>
     <string name="fee_status_partial">आंशिक भुगतान</string>
@@ -1495,13 +1495,13 @@
     <string name="one_view_total_school_fee">कुल स्कूल शुल्क</string>
     <string name="one_view_paid">भुगतान किया</string>
     <string name="one_view_pending">बकाया</string>
-    <string name="one_view_discount_percent">छूट · %1$s%%</string>
+    <string name="one_view_discount_percent">छूट, %1$s%%</string>
     <string name="one_view_amount_paid">%1$s भुगतान किया</string>
     <string name="one_view_amount_pending">%1$s बकाया</string>
     <string name="one_view_latest_exam">नवीनतम परीक्षा</string>
-    <string name="one_view_marks_scored">प्राप्त अंक · %1$s</string>
+    <string name="one_view_marks_scored">%1$s, प्राप्त अंक</string>
     <string name="one_view_issued">जारी</string>
-    <string name="one_view_issued_list">जारी · %1$s</string>
+    <string name="one_view_issued_list">जारी, %1$s</string>
     <string name="one_view_positive_count">%1$d सकारात्मक</string>
     <string name="one_view_negative_count">%1$d नकारात्मक</string>
     <string name="one_view_positive_behaviour">सकारात्मक व्यवहार</string>
@@ -1517,7 +1517,7 @@
     <string name="one_view_hostel_student">छात्रावास छात्र</string>
     <string name="one_view_student_type">%1$s छात्र</string>
     <string name="one_view_blood_group">रक्त समूह %1$s</string>
-    <string name="one_view_class_admission">%1$s · प्रवेश सं. %2$s</string>
+    <string name="one_view_class_admission">%1$s, प्रवेश सं. %2$s</string>
     <string name="one_view_change_year">शैक्षणिक वर्ष बदलें</string>
     <string name="one_view_current_year">वर्तमान वर्ष</string>
     <string name="one_view_current_year_with_year">%1$s(वर्तमान वर्ष)</string>
@@ -1622,7 +1622,7 @@
     <string name="one_view_att_n_requests">%1$s अनुरोध</string>
     <string name="one_view_att_one_day">1 दिन</string>
     <string name="one_view_att_n_days">%1$s दिन</string>
-    <string name="one_view_att_days_applied">%1$s · आवेदन %2$s</string>
+    <string name="one_view_att_days_applied">%1$s, आवेदन %2$s</string>
     <string name="one_view_att_no_leave">कोई अवकाश अनुरोध नहीं</string>
 
     <!-- Student One View Report: Transport -->
@@ -1662,13 +1662,13 @@
     <!-- Student One View Report: Exam -->
     <string name="one_view_exam_tab_overview">अवलोकन</string>
     <string name="one_view_exam_tab_subjects">विषय</string>
-    <string name="one_view_exam_latest">नवीनतम परीक्षा · %1$s</string>
+    <string name="one_view_exam_latest">नवीनतम परीक्षा, %1$s</string>
     <string name="one_view_exam_pass">उत्तीर्ण</string>
     <string name="one_view_exam_fail">अनुत्तीर्ण</string>
     <string name="one_view_exam_rank_of">रैंक %2$s में से %1$s</string>
     <string name="one_view_exam_class_average_line">कक्षा औसत %1$s%%</string>
     <string name="one_view_exam_average_score">औसत अंक</string>
-    <string name="one_view_exam_average_note">%1$s परीक्षाओं में · %2$s उत्तीर्ण</string>
+    <string name="one_view_exam_average_note">%1$s परीक्षाओं में, %2$s उत्तीर्ण</string>
     <string name="one_view_exam_best_rank">सर्वश्रेष्ठ रैंक</string>
     <string name="one_view_exam_x_of_y">%2$s में से %1$s</string>
     <string name="one_view_exam_in_exam">%1$s में</string>
@@ -1690,7 +1690,7 @@
     <string name="one_view_exam_highest">सर्वाधिक</string>
     <string name="one_view_exam_exams">परीक्षाएँ</string>
     <string name="one_view_exam_terms">सत्र</string>
-    <string name="one_view_exam_card_line">%1$s / %2$s अंक · कक्षा औसत %3$s%% · सर्वाधिक %4$s%%</string>
+    <string name="one_view_exam_card_line">%1$s / %2$s अंक, कक्षा औसत %3$s%%, सर्वाधिक %4$s%%</string>
     <string name="one_view_exam_strongest">सबसे मज़बूत विषय</string>
     <string name="one_view_exam_needs_attention">ध्यान देने की ज़रूरत</string>
     <string name="one_view_exam_no_declining">कोई विषय गिरावट में नहीं है।</string>
@@ -1699,8 +1699,8 @@
     <string name="one_view_exam_subject_analysis">विषय विश्लेषण</string>
     <string name="one_view_exam_steady_pts">स्थिर %1$s अंक</string>
     <string name="one_view_exam_pts">%1$s अंक</string>
-    <string name="one_view_exam_best_lowest">सर्वश्रेष्ठ %1$s%% (%2$s) · न्यूनतम %3$s%% (%4$s)</string>
-    <string name="one_view_exam_latest_meta">नवीनतम %1$s (%2$s%%) · कक्षा से %3$s अंक</string>
+    <string name="one_view_exam_best_lowest">सर्वश्रेष्ठ %1$s%% (%2$s), न्यूनतम %3$s%% (%4$s)</string>
+    <string name="one_view_exam_latest_meta">नवीनतम %1$s (%2$s%%), कक्षा से %3$s अंक</string>
     <string name="one_view_exam_failed_in">%1$s में अनुत्तीर्ण</string>
     <string name="one_view_exam_marks_total">%1$s / %2$s अंक</string>
     <string name="one_view_exam_rank">रैंक</string>
@@ -1713,7 +1713,7 @@
     <string name="one_view_exam_grade">ग्रेड</string>
     <string name="one_view_exam_result">परिणाम</string>
     <string name="one_view_exam_total">कुल</string>
-    <string name="one_view_exam_class_note">कक्षा औसत %1$s · सर्वाधिक %2$s</string>
+    <string name="one_view_exam_class_note">कक्षा औसत %1$s, सर्वाधिक %2$s</string>
     <string name="one_view_exam_no_term">कोई सत्र नहीं</string>
     <string name="one_view_exam_no_exams">अभी तक कोई परीक्षा अंक नहीं</string>
 
@@ -1728,7 +1728,7 @@
     <string name="one_view_fee_amount">शुल्क राशि</string>
     <string name="one_view_fee_one_payment">1 भुगतान</string>
     <string name="one_view_fee_n_payments">%1$s भुगतान</string>
-    <string name="one_view_fee_payment_meta">दिया %1$s · छूट %2$s · शेष %3$s</string>
+    <string name="one_view_fee_payment_meta">दिया %1$s, छूट %2$s, शेष %3$s</string>
     <string name="one_view_fee_show_all">सभी %1$s भुगतान दिखाएँ</string>
     <string name="one_view_fee_show_less">कम दिखाएँ</string>
     <string name="one_view_fee_discounts">छूट</string>
@@ -1756,7 +1756,7 @@
     <string name="one_view_empty_fee">अभी तक कोई शुल्क विवरण नहीं है।</string>
     <string name="one_view_empty_family">अभी तक परिवार का विवरण नहीं जोड़ा गया है।</string>
     <string name="one_view_fee_received">प्राप्त</string>
-    <string name="one_view_fee_count_total">%1$s · %2$s</string>
+    <string name="one_view_fee_count_total">%1$s (%2$s)</string>
     <string name="one_view_incidents">घटनाएँ</string>
     <string name="send_voice_beyond_10_pm">क्या आप यह वॉइस संदेश रात 10 बजे के बाद भेजना चाहते हैं?</string>
     <string name="after_10_pm_note">नोट: यदि कोई वॉइस संदेश रात 10:00 बजे के बाद भेजा जाता है, तो उस समय के बाद भेजे गए संदेश के लिए स्कूल प्रबंधन ज़िम्मेदार होगा।</string>
@@ -1937,14 +1937,14 @@
     <string name="one_view_fee_collected">समय के साथ संग्रह</string>
     <string name="one_view_fee_payable">देय %1$s</string>
     <string name="one_view_fee_due">%1$s बकाया</string>
-    <string name="one_view_fee_collected_note">%1$s · नवीनतम %2$s, %3$s को</string>
+    <string name="one_view_fee_collected_note">%1$s, नवीनतम %2$s, %3$s को</string>
     <string name="one_view_fee_no_payments_yet">अभी तक कोई भुगतान नहीं।</string>
     <string name="one_view_fee_position">%2$s में से %1$s</string>
     <string name="one_view_fee_one_fee">1 शुल्क</string>
     <string name="one_view_fee_of">%1$s में से</string>
     <string name="one_view_fee_nothing_pending">कुछ भी बकाया नहीं</string>
-    <string name="one_view_fee_cleared">भुगतान और छूट · %1$s%%</string>
-    <string name="one_view_fee_left">बकाया · %1$s%%</string>
+    <string name="one_view_fee_cleared">भुगतान और छूट, %1$s%%</string>
+    <string name="one_view_fee_left">बकाया, %1$s%%</string>
     <string name="one_view_fee_payment_history">भुगतान इतिहास</string>
     <string name="one_view_fee_carried_over">पिछले वर्ष से आगे लाया गया</string>
     <string name="one_view_fee_n_carried">%1$s आगे लाया गया</string>

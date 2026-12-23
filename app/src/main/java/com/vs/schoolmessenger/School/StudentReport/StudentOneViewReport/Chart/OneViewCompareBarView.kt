@@ -29,7 +29,7 @@ class OneViewCompareBarView @JvmOverloads constructor(
         color = ContextCompat.getColor(context, R.color.one_view_blue_light)
     }
     private val youPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.PrimaryColor)
+        color = ContextCompat.getColor(context, R.color.sc_primary_strong)
     }
     private val avgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.one_view_orange)

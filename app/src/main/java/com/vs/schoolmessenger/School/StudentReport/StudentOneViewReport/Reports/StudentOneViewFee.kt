@@ -4,8 +4,8 @@ import android.content.Intent
 import android.util.Log
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
@@ -23,8 +23,10 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fe
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewOnlinePayment
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Fee.OneViewReceiptItem
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewMoneySum
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewReceiptSlipDrawable
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewOptionalParams
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.databinding.StudentOneViewFeeBinding
 import android.content.res.ColorStateList
@@ -105,6 +107,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -124,6 +127,14 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
         binding.toolbarLayout.imgBack.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
+
+        // Empty fee breakdown: taller card with the rupee mark; receipts summary: receipt paper
+        val side = resources.getDimensionPixelSize(R.dimen.sixteen)
+        val vertical = resources.getDimensionPixelSize(R.dimen.twenty_four)
+        binding.emptyFees.root.setBackgroundResource(R.drawable.bg_sr_fee_empty)
+        binding.emptyFees.root.setPadding(side, vertical, side, vertical)
+        binding.lytReceiptSlip.background = OneViewReceiptSlipDrawable(this)
+        binding.imgMessagePill.setImageDrawable(applicationInfo.loadIcon(packageManager))
 
         binding.rcyDiscounts.layoutManager = LinearLayoutManager(this)
         binding.rcyReceipts.layoutManager = LinearLayoutManager(this)
@@ -177,7 +188,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
     private fun observeResponses() {
         appViewModel!!.oneViewFeeDetails?.observe(this) { response ->
             val data = response?.takeIf { it.status }?.data?.firstOrNull()
-            if (data == null) detailsError = detailsError ?: errorText(response?.message)
+            if (data == null) detailsError = errorText(response?.message)   // first list of the tab: its message wins
             feeDetailsOk = data != null
             bindFeeDetails(data)
             onDetailsCallFinished()
@@ -193,7 +204,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
 
         appViewModel!!.oneViewReceipts?.observe(this) { response ->
             val data = response?.takeIf { it.status }?.data?.firstOrNull()
-            if (data == null) paymentsError = paymentsError ?: errorText(response?.message)
+            if (data == null) paymentsError = errorText(response?.message)   // first list of the tab: its message wins
             bindReceipts(data?.receipts.orEmpty())
             if (paymentsPending > 0) {
                 receiptsOk = data != null
@@ -240,7 +251,19 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
 
     // Both calls of a tab failed: the tab shows its empty states, plus the API message.
     private fun showTabError(message: String?) {
-        Toast.makeText(this, message ?: getString(R.string.no_data_found), Toast.LENGTH_SHORT).show()
+        val pill = binding.lytMessagePill
+        binding.lblMessagePill.text = message ?: getString(R.string.no_data_found)
+        pill.removeCallbacks(hideMessagePill)
+        pill.visibility = View.VISIBLE
+        pill.alpha = 0f
+        pill.translationY = 24 * resources.displayMetrics.density
+        pill.animate().alpha(1f).translationY(0f).setDuration(220L).withEndAction(null).start()
+        pill.postDelayed(hideMessagePill, 3500L)
+    }
+
+    private val hideMessagePill = Runnable {
+        binding.lytMessagePill.animate().alpha(0f).setDuration(200L)
+            .withEndAction { binding.lytMessagePill.visibility = View.GONE }.start()
     }
 
     // ---------------------------------------------------------------- tabs
@@ -248,6 +271,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
     private fun selectTab(details: Boolean) {
         if (isDetailsTabSelected == details) return   // same tab tapped again → nothing
         isDetailsTabSelected = details
+        binding.lytMessagePill.visibility = View.GONE
         binding.lytFeeDetails.visibility = if (details) View.VISIBLE else View.GONE
         binding.lytPayments.visibility = if (details) View.GONE else View.VISIBLE
         styleTab(binding.tabFeeDetails, details)
@@ -263,6 +287,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
             tab.background = null
             tab.elevation = 0f
         }
+        tab.typeface = ResourcesCompat.getFont(this, if (selected) R.font.anek_latin_bold else R.font.anek_latin_semibold)
         tab.setTextColor(
             ContextCompat.getColor(this, if (selected) R.color.one_view_text else R.color.one_view_text_secondary)
         )
@@ -277,7 +302,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
             binding.lytBreakdownHeader.visibility = View.GONE
             binding.scrollFeeCards.visibility = View.GONE
             binding.lytFeeDots.visibility = View.GONE
-            OneViewEmptyState.show(binding.emptyFees, R.drawable.ic_one_view_fee,
+            OneViewEmptyState.show(binding.emptyFees, R.drawable.ic_sr_fee,
                 getString(R.string.one_view_fee_breakdown), getString(R.string.one_view_fee_no_fees))
             return
         }
@@ -405,9 +430,9 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
         val container = binding.lytFeeCards
         container.removeAllViews()
         val hasFees = fees.isNotEmpty()
-        binding.lytBreakdownHeader.visibility = View.VISIBLE
+        binding.lytBreakdownHeader.visibility = if (hasFees) View.VISIBLE else View.GONE
         binding.scrollFeeCards.visibility = if (hasFees) View.VISIBLE else View.GONE
-        OneViewEmptyState.toggle(binding.emptyFees, !hasFees, R.drawable.ic_one_view_fee,
+        OneViewEmptyState.toggle(binding.emptyFees, !hasFees, R.drawable.ic_sr_fee,
             getString(R.string.one_view_fee_breakdown), getString(R.string.one_view_fee_no_fees))
 
         // 2+ fees → cards (screen − 72dp) wide so the next one peeks in; 1 fee → full width
@@ -463,7 +488,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
                 ((if (active) 18 else 6) * density).toInt(), (6 * density).toInt()
             ).apply { marginStart = (3 * density).toInt(); marginEnd = (3 * density).toInt() }
             dot.backgroundTintList = ColorStateList.valueOf(
-                ContextCompat.getColor(this, if (active) R.color.PrimaryColor else R.color.one_view_switch_off)
+                ContextCompat.getColor(this, if (active) R.color.sc_primary_strong else R.color.one_view_switch_off)
             )
         }
     }
@@ -479,7 +504,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
         binding.rcyDiscounts.adapter = OneViewDiscountAdapter(list)
         binding.rcyDiscounts.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
         binding.lytDiscountsCard.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
-        OneViewEmptyState.toggle(binding.emptyDiscounts, list.isEmpty(), R.drawable.ic_one_view_tag,
+        OneViewEmptyState.toggle(binding.emptyDiscounts, list.isEmpty(), R.drawable.ic_sr_tag,
             getString(R.string.one_view_fee_discounts), getString(R.string.one_view_fee_no_discounts))
     }
 
@@ -504,7 +529,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
             if (selected) R.drawable.bg_one_view_term_chip_selected else R.drawable.bg_one_view_term_chip
         )
         chip.setTextColor(
-            ContextCompat.getColor(this, if (selected) R.color.white else R.color.one_view_text_secondary)
+            ContextCompat.getColor(this, if (selected) R.color.white else R.color.one_view_text)
         )
     }
 
@@ -520,7 +545,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
         receiptAdapter.submit(receipts)
         binding.rcyReceipts.visibility = if (receipts.isEmpty()) View.GONE else View.VISIBLE
         binding.lytReceiptsCard.visibility = if (receipts.isEmpty()) View.GONE else View.VISIBLE
-        OneViewEmptyState.toggle(binding.emptyReceipts, receipts.isEmpty(), R.drawable.ic_one_view_receipt,
+        OneViewEmptyState.toggle(binding.emptyReceipts, receipts.isEmpty(), R.drawable.ic_sr_receipt,
             getString(R.string.one_view_fee_receipts), getString(R.string.one_view_fee_no_receipts))
     }
 
@@ -530,7 +555,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
             else getString(R.string.one_view_fee_n_payments, payments.size.toString())
         binding.rcyOnlinePayments.adapter = OneViewOnlinePaymentAdapter(payments)
         binding.rcyOnlinePayments.visibility = if (payments.isEmpty()) View.GONE else View.VISIBLE
-        OneViewEmptyState.toggle(binding.emptyOnline, payments.isEmpty(), R.drawable.ic_one_view_card,
+        OneViewEmptyState.toggle(binding.emptyOnline, payments.isEmpty(), R.drawable.ic_sr_card,
             getString(R.string.one_view_fee_online_payments), getString(R.string.one_view_fee_no_online))
     }
 
@@ -559,6 +584,6 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
     private fun showError(message: String) {
         binding.svContent.visibility = View.GONE
         binding.lytNoData.visibility = View.VISIBLE
-        OneViewEmptyState.show(binding.emptyState, R.drawable.ic_one_view_fee, getString(R.string.one_view_fee), message)
+        OneViewEmptyState.show(binding.emptyState, R.drawable.art_sr_fee_report, message)
     }
 }

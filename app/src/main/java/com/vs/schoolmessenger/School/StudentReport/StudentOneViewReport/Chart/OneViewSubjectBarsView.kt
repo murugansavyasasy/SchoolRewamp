@@ -38,23 +38,23 @@ class OneViewSubjectBarsView @JvmOverloads constructor(
     private val namePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = dp(12f)
         color = ContextCompat.getColor(context, R.color.one_view_text_secondary)
-        typeface = ResourcesCompat.getFont(context, R.font.inter_medium)
+        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_semibold)
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = dp(12f)
         color = ContextCompat.getColor(context, R.color.one_view_text)
-        typeface = ResourcesCompat.getFont(context, R.font.inter_bold)
+        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
     }
     private val axisTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = dp(11f)
         color = ContextCompat.getColor(context, R.color.one_view_text_muted)
-        typeface = ResourcesCompat.getFont(context, R.font.inter_regular)
+        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_medium)
     }
     private val olderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.one_view_bar_older)
     }
     private val latestPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.PrimaryColor)
+        color = ContextCompat.getColor(context, R.color.sc_primary_strong)
     }
     private val axisPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.one_view_switch_off); strokeWidth = dp(1f)

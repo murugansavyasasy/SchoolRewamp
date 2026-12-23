@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/lblSectionTitle"
+    style="@style/SC.Text.Bold"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/twenty"
-    android:layout_marginBottom="@dimen/eight"
-    android:fontFamily="@font/poppins_medium"
-    android:textColor="@color/black"
-    android:textSize="@dimen/sixteen_sp" />
+    android:layout_marginTop="22dp"
+    android:layout_marginBottom="10dp"
+    android:textColor="@color/one_view_text"
+    android:textSize="16sp" />

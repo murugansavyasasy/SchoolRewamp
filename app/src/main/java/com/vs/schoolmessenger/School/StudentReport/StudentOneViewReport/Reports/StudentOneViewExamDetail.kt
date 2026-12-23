@@ -14,6 +14,7 @@ import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Adapter.
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Model.Exam.OneViewExamResult
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewExamBinder
 import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewExamFormat
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.ItemOneViewMarksRowBinding
 import com.vs.schoolmessenger.databinding.StudentOneViewExamDetailBinding
 
@@ -40,6 +41,7 @@ class StudentOneViewExamDetail : BaseActivity<StudentOneViewExamDetailBinding>()
             mainViewId = R.id.main,
             statusBarBgView = binding.statusBarBackground
         )
+        applyScLightHeader(binding.statusBarBackground)
         binding.toolbarLayout.imgBack.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
@@ -59,7 +61,7 @@ class StudentOneViewExamDetail : BaseActivity<StudentOneViewExamDetailBinding>()
         val subtitle = listOf(
             exam.term_name?.takeIf { it.isNotBlank() } ?: getString(R.string.one_view_exam_no_term),
             intent.getStringExtra(EXTRA_STUDENT_NAME).orEmpty()
-        ).filter { it.isNotBlank() }.joinToString(" · ")
+        ).filter { it.isNotBlank() }.joinToString(", ")
         binding.toolbarLayout.lblSchoolName.text = subtitle
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
 
@@ -90,7 +92,7 @@ class StudentOneViewExamDetail : BaseActivity<StudentOneViewExamDetailBinding>()
         binding.rcyCompare.adapter = OneViewCompareRowAdapter(subjects)
         binding.cardYouVsClass.visibility = if (subjects.isEmpty()) View.GONE else View.VISIBLE
         // No subjects → one card in place of "You vs class" + "Marks"
-        OneViewEmptyState.toggle(binding.emptySubjects, subjects.isEmpty(), R.drawable.ic_one_view_exam,
+        OneViewEmptyState.toggle(binding.emptySubjects, subjects.isEmpty(), R.drawable.ic_sr_exam,
             getString(R.string.one_view_exam_marks), getString(R.string.one_view_exam_no_exams))
     }
 
@@ -121,7 +123,7 @@ class StudentOneViewExamDetail : BaseActivity<StudentOneViewExamDetailBinding>()
         }
         total.lblMarksResult.text = resultText
         total.lblMarksResult.setTextColor(ContextCompat.getColor(this, resultColor))
-        val bold = ResourcesCompat.getFont(this, R.font.inter_bold)
+        val bold = ResourcesCompat.getFont(this, R.font.anek_latin_bold)
         listOf(total.lblMarksSubject, total.lblMarksObtained, total.lblMarksPercent, total.lblMarksGrade,
             total.lblMarksResult).forEach { it.typeface = bold }
         total.viewMarksDivider.visibility = View.GONE
@@ -129,7 +131,7 @@ class StudentOneViewExamDetail : BaseActivity<StudentOneViewExamDetailBinding>()
 
     private fun styleHeader(row: ItemOneViewMarksRowBinding) {
         val muted = ContextCompat.getColor(this, R.color.one_view_text_muted)
-        val medium: Typeface? = ResourcesCompat.getFont(this, R.font.inter_bold)
+        val medium: Typeface? = ResourcesCompat.getFont(this, R.font.anek_latin_bold)
         row.lblMarksSubject.text = getString(R.string.one_view_exam_subject)
         row.lblMarksObtained.text = getString(R.string.one_view_exam_marks)
         row.lblMarksPercent.text = getString(R.string.one_view_exam_percent_col)

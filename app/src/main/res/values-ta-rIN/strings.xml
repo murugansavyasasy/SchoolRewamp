@@ -1466,14 +1466,14 @@
     <string name="fee_transport_fees">போக்குவரத்துக் கட்டணம்</string>
     <string name="fee_hostel_fees">விடுதிக் கட்டணம்</string>
     <string name="fee_carryover_fees">முந்தைய நிலுவைக் கட்டணங்கள்</string>
-    <string name="fee_section_title">%1$s · நிலுவை %2$s</string>
+    <string name="fee_section_title">%1$s, நிலுவை %2$s</string>
     <string name="fee_transport">போக்குவரத்து</string>
-    <string name="fee_room_bed">அறை %1$s · படுக்கை %2$s</string>
-    <string name="fee_details_1">கட்டணம் %1$s · செலுத்தியது %2$s · தள்ளுபடி %3$s</string>
-    <string name="fee_breakdown_details">கட்டணம் %1$s · செலுத்தியது %2$s · நிலுவை %3$s</string>
-    <string name="fee_payment_title">பணம் செலுத்துதல் %1$d · %2$s</string>
-    <string name="fee_amount_with_mode">%1$s · %2$s</string>
-    <string name="fee_name_group">%1$s · %2$s</string>
+    <string name="fee_room_bed">அறை %1$s, படுக்கை %2$s</string>
+    <string name="fee_details_1">கட்டணம் %1$s, செலுத்தியது %2$s, தள்ளுபடி %3$s</string>
+    <string name="fee_breakdown_details">கட்டணம் %1$s, செலுத்தியது %2$s, நிலுவை %3$s</string>
+    <string name="fee_payment_title">பணம் செலுத்துதல் %1$d, %2$s</string>
+    <string name="fee_amount_with_mode">%1$s, %2$s</string>
+    <string name="fee_name_group">%1$s, %2$s</string>
     <string name="fee_no_value">-</string>
     <string name="fee_status_paid">செலுத்தப்பட்டது</string>
     <string name="fee_status_partial">பகுதி செலுத்தப்பட்டது</string>
@@ -1495,13 +1495,13 @@
     <string name="one_view_total_school_fee">மொத்த பள்ளிக் கட்டணம்</string>
     <string name="one_view_paid">செலுத்தப்பட்டது</string>
     <string name="one_view_pending">நிலுவை</string>
-    <string name="one_view_discount_percent">தள்ளுபடி · %1$s%%</string>
+    <string name="one_view_discount_percent">தள்ளுபடி, %1$s%%</string>
     <string name="one_view_amount_paid">%1$s செலுத்தப்பட்டது</string>
     <string name="one_view_amount_pending">%1$s நிலுவை</string>
     <string name="one_view_latest_exam">சமீபத்திய தேர்வு</string>
-    <string name="one_view_marks_scored">பெற்ற மதிப்பெண்கள் · %1$s</string>
+    <string name="one_view_marks_scored">%1$s, பெற்ற மதிப்பெண்கள்</string>
     <string name="one_view_issued">வழங்கப்பட்டது</string>
-    <string name="one_view_issued_list">வழங்கப்பட்டது · %1$s</string>
+    <string name="one_view_issued_list">வழங்கப்பட்டது, %1$s</string>
     <string name="one_view_positive_count">%1$d நேர்மறை</string>
     <string name="one_view_negative_count">%1$d எதிர்மறை</string>
     <string name="one_view_positive_behaviour">நேர்மறை நடத்தை</string>
@@ -1517,7 +1517,7 @@
     <string name="one_view_hostel_student">விடுதி மாணவர்</string>
     <string name="one_view_student_type">%1$s மாணவர்</string>
     <string name="one_view_blood_group">இரத்த வகை %1$s</string>
-    <string name="one_view_class_admission">%1$s · சேர்க்கை எண் %2$s</string>
+    <string name="one_view_class_admission">%1$s, சேர்க்கை எண் %2$s</string>
     <string name="one_view_change_year">கல்வியாண்டை மாற்று</string>
     <string name="one_view_current_year">நடப்பு ஆண்டு</string>
     <string name="one_view_current_year_with_year">%1$s(நடப்பு ஆண்டு)</string>
@@ -1622,7 +1622,7 @@
     <string name="one_view_att_n_requests">%1$s கோரிக்கைகள்</string>
     <string name="one_view_att_one_day">1 நாள்</string>
     <string name="one_view_att_n_days">%1$s நாட்கள்</string>
-    <string name="one_view_att_days_applied">%1$s · விண்ணப்பித்தது %2$s</string>
+    <string name="one_view_att_days_applied">%1$s, விண்ணப்பித்தது %2$s</string>
     <string name="one_view_att_no_leave">விடுப்புக் கோரிக்கைகள் இல்லை</string>
 
     <!-- Student One View Report: Transport -->
@@ -1662,13 +1662,13 @@
     <!-- Student One View Report: Exam -->
     <string name="one_view_exam_tab_overview">கண்ணோட்டம்</string>
     <string name="one_view_exam_tab_subjects">பாடங்கள்</string>
-    <string name="one_view_exam_latest">சமீபத்திய தேர்வு · %1$s</string>
+    <string name="one_view_exam_latest">சமீபத்திய தேர்வு, %1$s</string>
     <string name="one_view_exam_pass">தேர்ச்சி</string>
     <string name="one_view_exam_fail">தோல்வி</string>
     <string name="one_view_exam_rank_of">தரவரிசை %2$s இல் %1$s</string>
     <string name="one_view_exam_class_average_line">வகுப்பு சராசரி %1$s%%</string>
     <string name="one_view_exam_average_score">சராசரி மதிப்பெண்</string>
-    <string name="one_view_exam_average_note">%1$s தேர்வுகளில் · %2$s தேர்ச்சி</string>
+    <string name="one_view_exam_average_note">%1$s தேர்வுகளில், %2$s தேர்ச்சி</string>
     <string name="one_view_exam_best_rank">சிறந்த தரவரிசை</string>
     <string name="one_view_exam_x_of_y">%2$s இல் %1$s</string>
     <string name="one_view_exam_in_exam">%1$s இல்</string>
@@ -1690,7 +1690,7 @@
     <string name="one_view_exam_highest">அதிகபட்சம்</string>
     <string name="one_view_exam_exams">தேர்வுகள்</string>
     <string name="one_view_exam_terms">பருவங்கள்</string>
-    <string name="one_view_exam_card_line">%1$s / %2$s மதிப்பெண் · வகுப்பு சராசரி %3$s%% · அதிகபட்சம் %4$s%%</string>
+    <string name="one_view_exam_card_line">%1$s / %2$s மதிப்பெண், வகுப்பு சராசரி %3$s%%, அதிகபட்சம் %4$s%%</string>
     <string name="one_view_exam_strongest">வலுவான பாடங்கள்</string>
     <string name="one_view_exam_needs_attention">கவனம் தேவை</string>
     <string name="one_view_exam_no_declining">எந்தப் பாடமும் சரிவில் இல்லை.</string>
@@ -1699,8 +1699,8 @@
     <string name="one_view_exam_subject_analysis">பாடப் பகுப்பாய்வு</string>
     <string name="one_view_exam_steady_pts">நிலையானது %1$s புள்ளிகள்</string>
     <string name="one_view_exam_pts">%1$s புள்ளிகள்</string>
-    <string name="one_view_exam_best_lowest">சிறந்தது %1$s%% (%2$s) · குறைந்தது %3$s%% (%4$s)</string>
-    <string name="one_view_exam_latest_meta">சமீபத்தியது %1$s (%2$s%%) · வகுப்புடன் %3$s புள்ளிகள்</string>
+    <string name="one_view_exam_best_lowest">சிறந்தது %1$s%% (%2$s), குறைந்தது %3$s%% (%4$s)</string>
+    <string name="one_view_exam_latest_meta">சமீபத்தியது %1$s (%2$s%%), வகுப்புடன் %3$s புள்ளிகள்</string>
     <string name="one_view_exam_failed_in">%1$s இல் தோல்வி</string>
     <string name="one_view_exam_marks_total">%1$s / %2$s மதிப்பெண்</string>
     <string name="one_view_exam_rank">தரவரிசை</string>
@@ -1713,7 +1713,7 @@
     <string name="one_view_exam_grade">தரம்</string>
     <string name="one_view_exam_result">முடிவு</string>
     <string name="one_view_exam_total">மொத்தம்</string>
-    <string name="one_view_exam_class_note">வகுப்பு சராசரி %1$s · அதிகபட்சம் %2$s</string>
+    <string name="one_view_exam_class_note">வகுப்பு சராசரி %1$s, அதிகபட்சம் %2$s</string>
     <string name="one_view_exam_no_term">பருவம் இல்லை</string>
     <string name="one_view_exam_no_exams">இன்னும் தேர்வு மதிப்பெண்கள் இல்லை</string>
 
@@ -1728,7 +1728,7 @@
     <string name="one_view_fee_amount">கட்டணத் தொகை</string>
     <string name="one_view_fee_one_payment">1 செலுத்தல்</string>
     <string name="one_view_fee_n_payments">%1$s செலுத்தல்கள்</string>
-    <string name="one_view_fee_payment_meta">கொடுத்தது %1$s · தள்ளுபடி %2$s · மீதம் %3$s</string>
+    <string name="one_view_fee_payment_meta">கொடுத்தது %1$s, தள்ளுபடி %2$s, மீதம் %3$s</string>
     <string name="one_view_fee_show_all">அனைத்து %1$s செலுத்தல்களையும் காட்டு</string>
     <string name="one_view_fee_show_less">குறைவாகக் காட்டு</string>
     <string name="one_view_fee_discounts">தள்ளுபடிகள்</string>
@@ -1756,7 +1756,7 @@
     <string name="one_view_empty_fee">இன்னும் கட்டண விவரங்கள் இல்லை.</string>
     <string name="one_view_empty_family">இன்னும் குடும்ப விவரங்கள் சேர்க்கப்படவில்லை.</string>
     <string name="one_view_fee_received">பெறப்பட்டது</string>
-    <string name="one_view_fee_count_total">%1$s · %2$s</string>
+    <string name="one_view_fee_count_total">%1$s (%2$s)</string>
     <string name="one_view_incidents">சம்பவங்கள்</string>
     <string name="send_voice_beyond_10_pm">இந்த குரல் செய்தியை இரவு 10 மணிக்குப் பிறகு அனுப்ப விரும்புகிறீர்களா?</string>
     <string name="after_10_pm_note">குறிப்பு: இரவு 10:00 மணிக்குப் பிறகு குரல் செய்தி அனுப்பப்பட்டால், அந்த நேரத்திற்குப் பிறகு அனுப்பப்பட்ட செய்திக்கு பள்ளி நிர்வாகமே பொறுப்பாகும்.</string>
@@ -1937,14 +1937,14 @@
     <string name="one_view_fee_collected">காலப்போக்கில் வசூல்</string>
     <string name="one_view_fee_payable">செலுத்த வேண்டியது %1$s</string>
     <string name="one_view_fee_due">%1$s நிலுவை</string>
-    <string name="one_view_fee_collected_note">%1$s · சமீபத்தியது %2$s, %3$s அன்று</string>
+    <string name="one_view_fee_collected_note">%1$s, சமீபத்தியது %2$s, %3$s அன்று</string>
     <string name="one_view_fee_no_payments_yet">இன்னும் கட்டணம் செலுத்தப்படவில்லை.</string>
     <string name="one_view_fee_position">%2$s இல் %1$s</string>
     <string name="one_view_fee_one_fee">1 கட்டணம்</string>
     <string name="one_view_fee_of">%1$s இல்</string>
     <string name="one_view_fee_nothing_pending">நிலுவை எதுவும் இல்லை</string>
-    <string name="one_view_fee_cleared">செலுத்தியது &amp; தள்ளுபடி · %1$s%%</string>
-    <string name="one_view_fee_left">நிலுவை · %1$s%%</string>
+    <string name="one_view_fee_cleared">செலுத்தியது &amp; தள்ளுபடி, %1$s%%</string>
+    <string name="one_view_fee_left">நிலுவை, %1$s%%</string>
     <string name="one_view_fee_payment_history">கட்டண வரலாறு</string>
     <string name="one_view_fee_carried_over">கடந்த ஆண்டிலிருந்து கொண்டுவரப்பட்டது</string>
     <string name="one_view_fee_n_carried">%1$s கொண்டுவரப்பட்டது</string>
