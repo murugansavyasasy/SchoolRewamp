@@ -54,8 +54,7 @@ fun Activity.applyScLightHeader(statusBarBg: View) {
         setTextColor(ContextCompat.getColor(context, R.color.sc_ink))
         setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.nineteen_sp))
         typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
-        maxLines = 1
-        ellipsize = android.text.TextUtils.TruncateAt.END
+        maxLines = Int.MAX_VALUE // a long title wraps, it is never cut
     }
     findViewById<TextView>(R.id.lblSchoolName)?.apply {
         setTextColor(ContextCompat.getColor(context, R.color.sc_ink_secondary))

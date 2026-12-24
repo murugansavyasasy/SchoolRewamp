@@ -31,7 +31,7 @@
     <LinearLayout
         android:id="@+id/rytSearchbox"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/fifty_two"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_marginStart="@dimen/sc_page_gutter"
         android:layout_marginTop="@dimen/eight"
         android:layout_marginEnd="@dimen/sc_page_gutter"

@@ -26,11 +26,14 @@
     <Spinner
         android:id="@+id/spinnerDropdown"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/sc_field_h"
+        android:paddingEnd="@dimen/twele"
+        android:paddingStart="@dimen/twele"
+        android:paddingBottom="@dimen/zero"
+        android:paddingTop="@dimen/zero"
         android:layout_below="@id/toolbarLayout"
         android:layout_margin="@dimen/sixteen"
         android:background="@drawable/spinner_background"
-        android:padding="@dimen/twele"
         android:spinnerMode="dropdown"
         android:visibility="gone" />
 

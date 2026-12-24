@@ -135,8 +135,6 @@
                 android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:layout_marginStart="@dimen/six"
                 android:textColor="@color/one_view_text_muted"
                 android:textSize="@dimen/fourteen_sp"

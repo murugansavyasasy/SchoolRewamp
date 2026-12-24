@@ -41,8 +41,6 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text="Saran Raj"
                 android:textColor="@color/black" />
 
@@ -52,8 +50,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/eight"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text="TAMIL"
                 android:textColor="@color/PrimaryColor" />
 
@@ -62,8 +58,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/eight"
-                android:ellipsize="end"
-                android:maxLines="2"
                 android:text="A common messages"
                 android:textColor="@color/grey"
                 android:textSize="@dimen/twele_sp" />

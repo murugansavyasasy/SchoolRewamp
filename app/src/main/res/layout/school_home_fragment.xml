@@ -92,8 +92,6 @@
                         style="@style/SC.Text.Title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@id/lblRole"
@@ -113,7 +111,6 @@
                         android:layout_marginStart="@dimen/eight"
                         android:background="@drawable/sc_role_chip"
                         android:gravity="center"
-                        android:maxLines="1"
                         android:paddingStart="@dimen/seven"
                         android:paddingEnd="@dimen/seven"
                         android:textColor="@color/sc_primary_strong"
@@ -140,9 +137,7 @@
                     style="@style/SC.Text.Semibold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
                     android:letterSpacing="0.015"
-                    android:maxLines="1"
                     android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/thirteen_sp" />
             </LinearLayout>
@@ -226,7 +221,7 @@
         <RelativeLayout
             android:id="@+id/rytsearch"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fourty_eight"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_marginStart="@dimen/sixteen"
             android:layout_marginTop="@dimen/eight"
             android:layout_marginEnd="@dimen/sixteen"

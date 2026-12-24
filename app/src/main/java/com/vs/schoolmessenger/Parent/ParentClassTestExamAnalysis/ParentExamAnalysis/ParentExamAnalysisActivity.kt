@@ -260,7 +260,7 @@ class ParentExamAnalysisActivity : BaseActivity<ParentExamAnalysisBinding>(), Vi
         val totalSlots = xPos.toInt() + 1
         val xLabels = Array(totalSlots) { "" }
         labelPositions.forEach { (idx, label) ->
-            if (idx in xLabels.indices) xLabels[idx] = truncateSubjectLabel(label)
+            if (idx in xLabels.indices) xLabels[idx] = label
         }
 
 
@@ -317,7 +317,7 @@ class ParentExamAnalysisActivity : BaseActivity<ParentExamAnalysisBinding>(), Vi
                 textColor = ContextCompat.getColor(this@ParentExamAnalysisActivity, R.color.exam_text_secondary)
                 textSize = 9f
 
-                labelRotationAngle = -25f
+                labelRotationAngle = -45f // full names, slanted so they do not overlap
             }
 
             axisLeft.apply {
@@ -452,10 +452,6 @@ class ParentExamAnalysisActivity : BaseActivity<ParentExamAnalysisBinding>(), Vi
             "${summary.worst_exam.percentage} (${summary.worst_exam.label})"
     }
 
-    private fun truncateSubjectLabel(name: String, maxChars: Int = 8): String {
-        return if (name.length > maxChars) name.take(maxChars) + "…" else name
-    }
-
     private fun renderLineChart(data: StudentAnalysisData) {
         val trend = data.trend
         if (trend.isEmpty()) return
@@ -504,12 +500,12 @@ class ParentExamAnalysisActivity : BaseActivity<ParentExamAnalysisBinding>(), Vi
                 isGranularityEnabled = true
                 setDrawGridLines(false)
                 valueFormatter = IndexAxisValueFormatter(
-                    trend.map { truncateSubjectLabel(it.exam_name, maxChars = 10) }
+                    trend.map { it.exam_name }
                 )
                 textColor = ContextCompat.getColor(this@ParentExamAnalysisActivity, R.color.exam_text_secondary)
                 textSize = 9f
 
-                labelRotationAngle = -25f
+                labelRotationAngle = -45f // full names, slanted so they do not overlap
             }
 
             axisLeft.apply {

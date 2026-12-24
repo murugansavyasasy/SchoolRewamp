@@ -5,6 +5,9 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
@@ -41,7 +44,8 @@ class OneViewTrendChartView @JvmOverloads constructor(
     private val padLeft = dp(34f)
     private val padRight = dp(10f)
     private val padTop = dp(12f)
-    private val padBottom = dp(32f)
+    private val basePadBottom = dp(32f)
+    private var padBottom = basePadBottom // grows with the longest exam name, see onMeasure
 
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.one_view_divider); strokeWidth = dp(1f)
@@ -65,9 +69,7 @@ class OneViewTrendChartView @JvmOverloads constructor(
         textSize = dp(11f); textAlign = Paint.Align.RIGHT
         typeface = ResourcesCompat.getFont(context, R.font.anek_latin_medium)
     }
-    private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textSize = dp(12f); textAlign = Paint.Align.CENTER
-    }
+    private val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = dp(12f) }
     private val labelRegular = ResourcesCompat.getFont(context, R.font.anek_latin_semibold)
     private val labelBold = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
 
@@ -85,6 +87,7 @@ class OneViewTrendChartView @JvmOverloads constructor(
             range <= 80f -> 20f
             else -> 25f
         }
+        requestLayout()
         invalidate()
     }
 
@@ -95,7 +98,14 @@ class OneViewTrendChartView @JvmOverloads constructor(
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
-        setMeasuredDimension(width, dp(200f).toInt())
+        // Exam names wrap under their point; extra lines make the chart taller, the plot keeps its size
+        labelPaint.typeface = labelBold
+        val columnWidth = labelWidth(width)
+        val extra = labels.maxOfOrNull { label ->
+            labelLayout(label, columnWidth).let { it.height - it.getLineBottom(0) }
+        } ?: 0
+        padBottom = basePadBottom + extra
+        setMeasuredDimension(width, (dp(200f) + extra).toInt())
     }
 
     private val plotWidth get() = width - padLeft - padRight
@@ -156,18 +166,23 @@ class OneViewTrendChartView @JvmOverloads constructor(
             labelPaint.color = ContextCompat.getColor(
                 context, if (isSel) R.color.one_view_text else R.color.one_view_text_muted
             )
-            val maxWidth = plotWidth / max(1, labels.size)
-            val text = ellipsize(label, maxWidth)
-            canvas.drawText(text, xAt(i), baseY + dp(8f) - labelPaint.ascent(), labelPaint)
+            val layout = labelLayout(label, labelWidth(width))
+            canvas.save()
+            canvas.translate(xAt(i) - layout.width / 2f, baseY + dp(8f))
+            layout.draw(canvas)
+            canvas.restore()
         }
     }
 
-    private fun ellipsize(text: String, maxWidth: Float): String {
-        if (labelPaint.measureText(text) <= maxWidth) return text
-        var end = text.length
-        while (end > 1 && labelPaint.measureText(text.substring(0, end) + "…") > maxWidth) end--
-        return text.substring(0, end) + "…"
-    }
+    /** Width of one exam's column, less a small gap between neighbouring names. */
+    private fun labelWidth(viewWidth: Int): Int =
+        ((viewWidth - padLeft - padRight) / max(1, labels.size) - dp(4f)).toInt().coerceAtLeast(1)
+
+    private fun labelLayout(text: String, width: Int): StaticLayout =
+        StaticLayout.Builder.obtain(text, 0, text.length, labelPaint, width)
+            .setAlignment(Layout.Alignment.ALIGN_CENTER)
+            .setIncludePad(false)
+            .build()
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {

@@ -207,7 +207,7 @@ class LsrwReportAndStatics : BaseActivity<LsrwReportstaticsBinding>(), View.OnCl
         val months = DateFormatSymbols().months.take(12)
 
         val adapter = object : ArrayAdapter<String>(
-            this, android.R.layout.simple_spinner_item, months
+            this, R.layout.sc_spinner_item, months
         ) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 // month pill text: calendar icon + month name in brand bold (design "Report & Analytics")
@@ -236,7 +236,7 @@ class LsrwReportAndStatics : BaseActivity<LsrwReportstaticsBinding>(), View.OnCl
             }
         }
 
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        adapter.setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
         binding.toolbarLayout.lblDropDownMonth.adapter = adapter
 
         val currentMonth = Calendar.getInstance().get(Calendar.MONTH)

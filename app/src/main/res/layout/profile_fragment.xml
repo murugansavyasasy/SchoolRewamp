@@ -179,9 +179,7 @@
                                             style="@style/SC.Text.Bold"
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:ellipsize="end"
                                             android:lineHeight="@dimen/twenty_four_sp"
-                                            android:maxLines="1"
                                             android:textSize="@dimen/eighteen_sp" />
 
                                         <TextView
@@ -195,7 +193,6 @@
                                             android:layout_marginTop="@dimen/six"
                                             android:background="@drawable/sc_role_chip"
                                             android:gravity="center"
-                                            android:maxLines="1"
                                             android:paddingStart="@dimen/eight"
                                             android:paddingEnd="@dimen/eight"
                                             android:textColor="@color/sc_primary_strong"
@@ -208,7 +205,8 @@
                                 <LinearLayout
                                     android:id="@+id/lnrProfileSchool"
                                     android:layout_width="match_parent"
-                                    android:layout_height="@dimen/fourty_four"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="@dimen/fourty_four"
                                     android:background="@drawable/sc_profile_id_footer"
                                     android:gravity="center_vertical"
                                     android:orientation="horizontal"
@@ -234,9 +232,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="@dimen/nine"
                                         android:layout_weight="1"
-                                        android:ellipsize="end"
                                         android:letterSpacing="0.0167"
-                                        android:maxLines="1"
                                         android:textColor="@color/sc_ink_secondary"
                                         android:textSize="@dimen/twele_sp" />
                                 </LinearLayout>

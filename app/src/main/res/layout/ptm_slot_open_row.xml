@@ -47,7 +47,6 @@
                     android:layout_width="match_parent"
                     android:textSize="@dimen/sc_pt_label_sp"
                     android:fontFeatureSettings="tnum"
-                    android:maxLines="1"
                     tools:text="01:27 PM - 01:42 PM"
                     android:textColor="@color/sc_ink"
                     android:layout_height="wrap_content" />
@@ -72,8 +71,6 @@
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/six"
                         android:textSize="@dimen/thirteen_sp"
-                        android:maxLines="1"
-                        android:ellipsize="end"
                         tools:text="Available"
                         android:textColor="@color/sc_ink"
                         android:layout_height="wrap_content" />
@@ -109,7 +106,6 @@
                 android:layout_weight="1"
                 android:textSize="@dimen/sc_pt_pill_sp"
                 android:textColor="@color/sc_pt_grey"
-                android:maxLines="1"
                 android:layout_height="wrap_content" />
 
             <TextView

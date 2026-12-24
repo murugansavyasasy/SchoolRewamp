@@ -129,11 +129,13 @@
                             android:id="@+id/lblScored"
                             style="@style/SC.Text.Bold"
                             android:layout_width="wrap_content"
-                            android:layout_height="@dimen/twenty_eight"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/twenty_eight"
+                            android:paddingTop="@dimen/four"
+                            android:paddingBottom="@dimen/four"
                             android:layout_marginTop="@dimen/six"
                             android:background="@drawable/sc_lw_r14"
                             android:gravity="center_vertical"
-                            android:maxLines="1"
                             android:paddingStart="@dimen/eleven"
                             android:paddingEnd="@dimen/eleven"
                             android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
@@ -301,7 +303,6 @@
                 style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:maxLines="1"
                 android:textSize="@dimen/sc_lw_key_sp"
                 tools:text="68%" />
         </LinearLayout>

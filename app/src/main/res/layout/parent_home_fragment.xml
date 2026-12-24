@@ -92,8 +92,6 @@
                         style="@style/SC.Text.Title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@id/viewNameEnd"
@@ -121,9 +119,7 @@
                 android:layout_marginTop="@dimen/two"
                 android:layout_toStartOf="@id/lnrNotifi"
                 android:layout_toEndOf="@id/profileImage"
-                android:ellipsize="end"
                 android:letterSpacing="0.015"
-                android:maxLines="1"
                 android:paddingStart="@dimen/ten"
                 android:textColor="@color/sc_ink_secondary"
                 android:textSize="@dimen/thirteen_sp" />
@@ -207,7 +203,7 @@
         <RelativeLayout
             android:id="@+id/rytsearch"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fourty_eight"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_marginStart="@dimen/sixteen"
             android:layout_marginTop="@dimen/eight"
             android:layout_marginEnd="@dimen/sixteen"

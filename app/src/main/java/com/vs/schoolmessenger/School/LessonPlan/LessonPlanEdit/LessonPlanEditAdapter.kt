@@ -100,9 +100,9 @@ class LessonPlanEditAdapter(
                 Constant.dropdown -> {
                     val options = data.field_data ?: listOf()
                     val adapter = ArrayAdapter(
-                        itemView.context, android.R.layout.simple_spinner_item, options
+                        itemView.context, R.layout.sc_spinner_item, options
                     )
-                    adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                    adapter.setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
                     isSpinner.adapter = adapter
 
                     val selectedIndex = options.indexOf(data.value)

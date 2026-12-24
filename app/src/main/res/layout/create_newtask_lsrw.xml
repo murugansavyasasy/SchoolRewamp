@@ -61,7 +61,8 @@
             <LinearLayout
                 android:id="@+id/listening_layout"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/sc_lw_tile_height"
+                android:layout_height="match_parent"
+                android:minHeight="@dimen/sc_lw_tile_height"
                 android:layout_weight="1"
                 android:layout_marginEnd="@dimen/eight"
                 android:background="@drawable/sc_lw_tile"
@@ -100,7 +101,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:lineHeight="@dimen/sixteen_sp"
-                        android:maxLines="1"
                         android:text="@string/listening"
                         android:textColor="@color/sc_lw_listening"
                         android:textSize="@dimen/twele_point_five_sp" />
@@ -110,7 +110,8 @@
             <LinearLayout
                 android:id="@+id/speaking_layout"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/sc_lw_tile_height"
+                android:layout_height="match_parent"
+                android:minHeight="@dimen/sc_lw_tile_height"
                 android:layout_weight="1"
                 android:layout_marginEnd="@dimen/eight"
                 android:background="@drawable/sc_lw_tile"
@@ -149,7 +150,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:lineHeight="@dimen/sixteen_sp"
-                        android:maxLines="1"
                         android:text="@string/speaking"
                         android:textColor="@color/sc_lw_speaking"
                         android:textSize="@dimen/twele_point_five_sp" />
@@ -159,7 +159,8 @@
             <LinearLayout
                 android:id="@+id/reading_layout"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/sc_lw_tile_height"
+                android:layout_height="match_parent"
+                android:minHeight="@dimen/sc_lw_tile_height"
                 android:layout_weight="1"
                 android:layout_marginEnd="@dimen/eight"
                 android:background="@drawable/sc_lw_tile"
@@ -198,7 +199,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:lineHeight="@dimen/sixteen_sp"
-                        android:maxLines="1"
                         android:text="@string/reading"
                         android:textColor="@color/sc_lw_reading"
                         android:textSize="@dimen/twele_point_five_sp" />
@@ -208,7 +208,8 @@
             <LinearLayout
                 android:id="@+id/writing_layout"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/sc_lw_tile_height"
+                android:layout_height="match_parent"
+                android:minHeight="@dimen/sc_lw_tile_height"
                 android:layout_weight="1"
                 android:background="@drawable/sc_lw_tile"
                 android:clickable="true"
@@ -246,7 +247,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:lineHeight="@dimen/sixteen_sp"
-                        android:maxLines="1"
                         android:text="@string/writing"
                         android:textColor="@color/sc_lw_writing"
                         android:textSize="@dimen/twele_point_five_sp" />
@@ -480,7 +480,8 @@
         <LinearLayout
             android:id="@+id/btnChooseRecipient"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/sc_btn_h"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/sc_btn_h"
             android:layout_marginStart="@dimen/sc_page_gutter"
             android:layout_marginTop="@dimen/twele"
             android:layout_marginEnd="@dimen/sc_page_gutter"
@@ -503,7 +504,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:lineHeight="@dimen/twenty_four_sp"
-                android:maxLines="1"
                 android:text="@string/sc_lw_choose_target"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sc_btn_sp" />

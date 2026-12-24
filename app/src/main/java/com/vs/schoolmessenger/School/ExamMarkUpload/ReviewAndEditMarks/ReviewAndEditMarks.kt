@@ -743,14 +743,65 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
         val px8 = dpToPx(8)
         val px12 = dpToPx(12)
 
-        val subjectRowHeight = dpToPx(32)
-        val activityRowHeight = dpToPx(24)
-        val rubricRowHeight = dpToPx(48)
-        val totalHeaderHeight = subjectRowHeight + activityRowHeight + rubricRowHeight
-
         val dividerColor = AppColors.get(R.color.color_bbbbbb)
 
         val subjectGroups = columns.groupBy { it.subjectId }
+
+        // Each header row is as tall as its longest name needs, so no name is cut
+        fun textHeight(value: String, width: Int, sp: Float, bold: Boolean): Int =
+            TextView(this).run {
+                text = value
+                textSize = sp
+                if (bold) setTypeface(null, Typeface.BOLD)
+                measure(
+                    View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+                )
+                measuredHeight
+            }
+
+        fun activityLabel(cols: List<MarkColumn>): String =
+            cols.firstOrNull()?.parentActivityName?.trim()
+                ?: cols.firstOrNull()?.activityName?.trim()
+                ?: ""
+
+        fun activityWidth(cols: List<MarkColumn>): Int {
+            val rubricCount = cols.count { it.isRubric }
+            return if (rubricCount > 0) {
+                (rubricCount * SUBJECT_CELL_WIDTH) + ((rubricCount - 1) * px8)
+            } else {
+                if (cols.any { it.isRemark }) REMARK_CELL_WIDTH else SUBJECT_CELL_WIDTH
+            }
+        }
+
+        var subjectRowHeight = dpToPx(32)
+        var activityRowHeight = dpToPx(24)
+        var subLabelHeight = 0
+        subjectGroups.values.forEach { subjectColumns ->
+            val activities = subjectColumns.groupBy { it.activityId }.values
+            val subjectWidth =
+                activities.sumOf { activityWidth(it) } + (activities.size - 1) * (px2 + px8)
+            subjectRowHeight = maxOf(
+                subjectRowHeight,
+                textHeight(subjectColumns.firstOrNull()?.subjectName ?: "", subjectWidth, 14f, true)
+            )
+            activities.forEach { cols ->
+                val label = activityLabel(cols)
+                activityRowHeight =
+                    maxOf(activityRowHeight, textHeight(label, activityWidth(cols), 11f, true))
+                cols.forEach { col ->
+                    val subLabel = (col.selected_name?.trim()?.takeIf { it.isNotEmpty() }
+                        ?: col.rubricName?.trim()).orEmpty()
+                    if (!subLabel.equals(label, true)) {
+                        val width = if (col.isRemark) REMARK_CELL_WIDTH else SUBJECT_CELL_WIDTH
+                        subLabelHeight = maxOf(subLabelHeight, textHeight(subLabel, width, 11f, false))
+                    }
+                }
+            }
+        }
+        // The label takes 1.2 of the row's 2.0 weight, "Max" the rest
+        val rubricRowHeight = maxOf(dpToPx(48), (subLabelHeight * 2 / 1.2f).toInt() + 1)
+        val totalHeaderHeight = subjectRowHeight + activityRowHeight + rubricRowHeight
 
         subjectGroups.forEach { (subjectId, subjectColumns) ->
 
@@ -787,24 +838,13 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
             val activityGroups = subjectColumns.groupBy { it.activityId }
 
             activityGroups.forEach { (activityId, activityCols) ->
-                val activityName = activityCols.firstOrNull()?.parentActivityName?.trim()
-                    ?: activityCols.firstOrNull()?.activityName?.trim()
-                    ?: ""
-
-                val rubricCount = activityCols.count { it.isRubric }
-                val activityWidth = if (rubricCount > 0) {
-                    (rubricCount * SUBJECT_CELL_WIDTH) + ((rubricCount - 1) * px8)
-                } else {
-                    if (activityCols.any { it.isRemark }) REMARK_CELL_WIDTH else SUBJECT_CELL_WIDTH
-                }
-
                 activitiesRow.addView(TextView(this).apply {
-                    text = activityName
+                    text = activityLabel(activityCols)
                     gravity = Gravity.CENTER
                     textSize = 11f
                     setTypeface(null, Typeface.BOLD)
                     layoutParams = LinearLayout.LayoutParams(
-                        activityWidth,
+                        activityWidth(activityCols),
                         LinearLayout.LayoutParams.MATCH_PARENT
                     )
                 })
@@ -859,7 +899,6 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                             text = if (rubricLabel.equals(parentLabel, true)) "" else rubricLabel
                             gravity = Gravity.CENTER
                             textSize = 11f
-                            maxLines = 2
                             setTextColor(Color.BLACK)
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.2f
@@ -915,7 +954,6 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                             text = if (showSub) subLabel else ""
                             gravity = Gravity.CENTER
                             textSize = 11f
-                            maxLines = 2
                             setTextColor(Color.BLACK)
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.2f
@@ -1479,10 +1517,10 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
     private fun spinnerAdapter(list: List<String>): ArrayAdapter<String> {
         return ArrayAdapter(
             this,
-            android.R.layout.simple_spinner_item,
+            R.layout.sc_spinner_item,
             list
         ).apply {
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
         }
     }
 

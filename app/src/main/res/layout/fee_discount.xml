@@ -69,7 +69,7 @@
                         <Spinner
                             android:id="@+id/isTypeSpinner"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/sc_field_h"
                             android:layout_marginTop="@dimen/five"
                             android:padding="@dimen/five"
                             android:background="@drawable/custom_spinner_background_two"
@@ -100,7 +100,7 @@
                         <Spinner
                             android:id="@+id/isDiscountType"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/sc_field_h"
                             android:layout_marginTop="@dimen/five"
                             android:padding="@dimen/five"
                             android:background="@drawable/custom_spinner_background_two"
@@ -136,7 +136,7 @@
                        <Spinner
                            android:id="@+id/isClassSpinner"
                            android:layout_width="match_parent"
-                           android:layout_height="wrap_content"
+                           android:layout_height="@dimen/sc_field_h"
                            android:layout_marginTop="@dimen/five"
                            android:padding="@dimen/five"
                            android:background="@drawable/custom_spinner_background_two"
@@ -166,7 +166,7 @@
                         <Spinner
                             android:id="@+id/isSectionSpinner"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/sc_field_h"
                             android:layout_marginTop="@dimen/five"
                             android:padding="@dimen/five"
                             android:background="@drawable/custom_spinner_background_two"

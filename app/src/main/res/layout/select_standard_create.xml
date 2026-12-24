@@ -27,7 +27,8 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fifty"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/fifty"
             android:paddingHorizontal="@dimen/ten">
 
             <ImageView
@@ -41,7 +42,7 @@
             <RelativeLayout
                 android:id="@+id/rlaSpinner"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_white_stroke">
@@ -87,8 +88,6 @@
                 android:layout_marginStart="@dimen/eight"
                 android:layout_toEndOf="@id/imgBack"
                 android:layout_toStartOf="@id/toolbarSearchIcon"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text="@string/create_class_test"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sixteen_sp" />
@@ -118,8 +117,6 @@
                 android:layout_marginStart="@dimen/ten"
                 android:text="@string/select_standard"
                 android:textColor="@color/white"
-                android:maxLines="1"
-                android:ellipsize="end"
                 android:textSize="@dimen/twenty_four_sp" />
 
 
@@ -169,8 +166,6 @@
                 android:layout_marginStart="@dimen/eight"
                 android:text="@string/view_mark_analysis"
                 android:textColor="@color/white"
-                android:maxLines="1"
-                android:ellipsize="end"
                 android:gravity="start"
                 android:textSize="@dimen/fourteen_sp" />
 
@@ -183,8 +178,6 @@
                 android:layout_marginEnd="@dimen/ten"
                 android:text="@string/view_created_test"
                 android:textColor="@color/white"
-                android:maxLines="1"
-                android:ellipsize="end"
                 android:gravity="end"
                 android:textSize="@dimen/fourteen_sp" />
 

@@ -12,7 +12,8 @@
         android:orientation="horizontal"
         android:layout_width="wrap_content"
         android:gravity="center_vertical"
-        android:layout_height="@dimen/fourty_four"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/fourty_four"
         android:background="@drawable/sc_pt_chip"
         android:paddingStart="@dimen/seven"
         android:paddingEnd="@dimen/sixteen">
@@ -32,8 +33,6 @@
             android:textSize="@dimen/fifteen_sp"
             android:textColor="@color/sc_pt_chip_text"
             android:layout_marginStart="@dimen/nine"
-            android:maxLines="1"
-            android:ellipsize="end"
             tools:text="III - A"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />

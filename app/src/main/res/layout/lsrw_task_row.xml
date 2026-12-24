@@ -112,7 +112,8 @@
             <LinearLayout
                 android:id="@+id/lnrSkillChip"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/twenty_four"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/twenty_four"
                 android:background="@drawable/sc_lw_r14"
                 android:backgroundTint="@color/sc_lw_listening_bg"
                 android:gravity="center_vertical"
@@ -134,7 +135,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:lineHeight="@dimen/eighteen_sp"
-                    android:maxLines="1"
                     android:textColor="@color/sc_lw_listening"
                     android:textSize="@dimen/twele_point_five_sp"
                     tools:text="Listening" />
@@ -147,9 +147,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/four"
-            android:ellipsize="end"
             android:lineHeight="@dimen/twenty_one_sp"
-            android:maxLines="2"
             android:textColor="@color/sc_ink"
             android:textSize="@dimen/fifteen_sp"
             tools:text="This is tetsubg" />
@@ -160,9 +158,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/one"
-            android:ellipsize="end"
             android:lineHeight="@dimen/twenty_sp"
-            android:maxLines="2"
             android:textColor="@color/sc_ink_secondary"
             android:textSize="@dimen/fourteen_sp"
             tools:text="This is siytsbzhcbsjkscjkncsk" />

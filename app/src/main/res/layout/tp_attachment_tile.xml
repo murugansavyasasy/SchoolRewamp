@@ -8,7 +8,8 @@
     <LinearLayout
         android:id="@+id/lnrAttachTile"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/sc_tp_att_h"
+        android:layout_height="match_parent"
+        android:minHeight="@dimen/sc_tp_att_h"
         android:background="@drawable/sc_tp_att_tile"
         android:clickable="true"
         android:focusable="true"
@@ -38,11 +39,10 @@
 
         <TextView
             android:id="@+id/lblAttachName"
+            android:layout_marginTop="@dimen/eight"
             style="@style/SC.Text.Semibold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="middle"
-            android:maxLines="1"
             android:textAlignment="viewStart"
             android:textColor="@color/sc_ink"
             android:textSize="@dimen/sc_tp_small_sp" />
@@ -52,7 +52,6 @@
             style="@style/SC.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="1"
             android:textAlignment="viewStart"
             android:textColor="@color/sc_ink_secondary"
             android:textSize="@dimen/twele_sp" />

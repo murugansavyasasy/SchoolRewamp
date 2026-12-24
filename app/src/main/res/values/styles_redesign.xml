@@ -202,12 +202,14 @@
     </style>
     <!-- Reusable Select / Selected pill: set its state with SelectPill.bind(view, selected) -->
     <style name="SC.Pill.Select" parent="SC.Text.Semibold">
-        <item name="android:layout_height">@dimen/thirty_six</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/thirty_six</item>
+        <item name="android:paddingTop">@dimen/four</item>
+        <item name="android:paddingBottom">@dimen/four</item>
         <item name="android:background">@drawable/sc_pill_select_bg</item>
         <item name="android:drawablePadding">@dimen/six</item>
         <item name="android:gravity">center</item>
         <item name="android:textAlignment">center</item>
-        <item name="android:maxLines">1</item>
         <item name="android:paddingStart">@dimen/fourteen</item>
         <item name="android:paddingEnd">@dimen/fourteen</item>
         <item name="android:textColor">@color/sc_pill_select_text</item>
@@ -216,12 +218,14 @@
     </style>
     <!-- Reusable toggle chip (multi-select); add the tick with ChipToggle.bind -->
     <style name="SC.Chip.Toggle" parent="SC.Text.Semibold">
-        <item name="android:layout_height">@dimen/fourty_two</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/fourty_two</item>
+        <item name="android:paddingTop">@dimen/four</item>
+        <item name="android:paddingBottom">@dimen/four</item>
         <item name="android:background">@drawable/sc_chip_toggle</item>
         <item name="android:drawablePadding">@dimen/six</item>
         <item name="android:gravity">center</item>
         <item name="android:textAlignment">center</item>
-        <item name="android:maxLines">1</item>
         <item name="android:paddingStart">@dimen/fourteen</item>
         <item name="android:paddingEnd">@dimen/fourteen</item>
         <item name="android:textColor">@color/sc_chip_toggle_text</item>

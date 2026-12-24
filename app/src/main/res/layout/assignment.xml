@@ -204,8 +204,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/ten"
                             android:layout_weight="1"
-                            android:ellipsize="end"
-                            android:maxLines="1"
                             android:textAlignment="viewStart"
                             android:textColor="@color/sc_ink"
                             android:textSize="@dimen/sc_tp_field_sp" />

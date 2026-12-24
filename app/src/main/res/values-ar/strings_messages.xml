@@ -63,6 +63,7 @@
     <string name="sc_msg_school">المدرسة</string>
     <string name="sc_msg_none_yet">لا شيء بعد</string>
     <string name="sc_msg_search_groups">ابحث في المجموعات</string>
+    <string name="sc_msg_search_staff">ابحث في الموظفين</string>
     <string name="sc_msg_group_created_on">أُنشئت المجموعة في %1$s</string>
     <string name="sc_msg_review_title">راجع وأرسل</string>
     <string name="sc_msg_review_question">هل أنت متأكد أنك تريد الإرسال؟</string>

@@ -52,7 +52,7 @@
         <RelativeLayout
             android:id="@+id/rytAcademicYearDropDown"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_alignParentEnd="true"
             android:layout_marginStart="@dimen/twenty"
             android:layout_toEndOf="@+id/lblAcademicYearPick"

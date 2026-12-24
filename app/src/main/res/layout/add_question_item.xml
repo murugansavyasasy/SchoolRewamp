@@ -496,7 +496,7 @@
                 <RelativeLayout
                     android:id="@+id/rytSpinnerHeader"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginTop="@dimen/five"
                     android:background="@drawable/rect_gray_radius"
                     android:gravity="center"

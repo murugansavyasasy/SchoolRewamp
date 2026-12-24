@@ -143,7 +143,7 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/crdSpinner"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_below="@+id/lblConcernType"
             android:layout_marginTop="@dimen/ten"
             android:layout_marginEnd="@dimen/five"
@@ -344,7 +344,7 @@
             <RelativeLayout
                 android:id="@+id/rytSearch1"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/thirty_five"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_marginTop="@dimen/fifteen"
                 android:layout_marginEnd="@dimen/ten"

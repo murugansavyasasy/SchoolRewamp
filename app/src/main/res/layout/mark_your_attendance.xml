@@ -114,7 +114,7 @@
         <RelativeLayout
             android:id="@+id/rytStaffSelection"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fifty"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_marginTop="@dimen/five"
             android:visibility="gone"
             android:layout_below="@+id/lblSelectStaff"
@@ -363,7 +363,7 @@
 
                 <RelativeLayout
                     android:layout_width="@dimen/one_fifty"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginStart="@dimen/thirty"
                     android:background="@drawable/bg_white_light_radious"
                     android:gravity="center">
@@ -395,7 +395,7 @@
 
                 <RelativeLayout
                     android:layout_width="@dimen/one_fifty"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginStart="@dimen/five"
                     android:layout_marginEnd="@dimen/thirty"
                     android:background="@drawable/bg_white_light_radious"

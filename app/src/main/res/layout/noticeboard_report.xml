@@ -31,7 +31,7 @@
     <LinearLayout
         android:id="@+id/rytSearch323"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/fourty_eight"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_marginStart="@dimen/sc_page_gutter"
         android:layout_marginTop="@dimen/eight"
         android:layout_marginEnd="@dimen/sc_page_gutter"
@@ -89,7 +89,7 @@
     <Spinner
         android:id="@+id/schoollistfilter"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/fourty_four"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_marginStart="@dimen/sc_page_gutter"
         android:layout_marginEnd="@dimen/sc_page_gutter"
         android:background="@null"
@@ -103,7 +103,8 @@
     <LinearLayout
         android:id="@+id/rytSpinner"
         android:layout_width="wrap_content"
-        android:layout_height="@dimen/fourty_four"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/sc_field_h"
         android:layout_marginStart="@dimen/sc_page_gutter"
         android:layout_marginTop="@dimen/ten"
         android:layout_marginEnd="@dimen/sc_page_gutter"
@@ -133,9 +134,7 @@
             android:layout_marginStart="@dimen/eight"
             android:layout_marginEnd="@dimen/ten"
             android:layout_weight="1"
-            android:ellipsize="end"
             android:lineHeight="@dimen/twenty_sp"
-            android:maxLines="1"
             android:text="@string/sc_nb_all_schools"
             android:textSize="@dimen/fifteen_sp" />
 

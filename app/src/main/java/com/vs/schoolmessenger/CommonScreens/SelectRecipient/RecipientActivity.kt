@@ -875,8 +875,8 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         val displayList = levelList.map {
             if (it.level == 0) "Select Level" else "Level ${it.level}"
         }
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, displayList)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = ArrayAdapter(this, R.layout.sc_spinner_item, displayList)
+        adapter.setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
         binding.isSpinnerLevel.adapter = adapter
         binding.isSpinnerLevel.onItemSelectedListener =
             object : AdapterView.OnItemSelectedListener {
@@ -1309,10 +1309,13 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         listOf(binding.tapStandards, binding.tabSectionsStudent, binding.tabGroups, binding.tapStaffs).forEach {
             it.updateLayoutParams<LinearLayout.LayoutParams> { marginStart = 0 }
         }
-        binding.layoutPassCard.root.updateLayoutParams<LinearLayout.LayoutParams> { bottomMargin = 0 }
+        // The gap under the message card stays outside the scroll area, so it never scrolls away
+        binding.layoutPassCard.root.updateLayoutParams<LinearLayout.LayoutParams> {
+            bottomMargin = resources.getDimensionPixelSize(R.dimen.ten)
+        }
+        binding.scrollRytList.getChildAt(0).updatePadding(top = 0)
         binding.chAllSelect.setTextColor(ContextCompat.getColor(this, R.color.sc_ink))
         binding.chAllSelect.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-        binding.txtSearch1.hint = getString(R.string.sc_msg_search_groups)
         binding.recyclerView.addItemDecoration(standardGridGap)
 
         // Footer: "Selected" + summary, and Review (no icon)
@@ -1335,15 +1338,15 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         renderMessagesAudience()
     }
 
-    /** Selection summary, Select-all position and the always-visible group search, after any change. */
+    /** Selection summary, Select-all position and the always-visible group / staff search, after any change. */
     private fun renderMessagesAudience() {
         if (!isMessages) return
         binding.lblMsgSelectedSummary.text = messagesTargetCount() ?: getString(R.string.sc_msg_none_yet)
         binding.lnrMsgSelected.isVisible = !binding.btnSpecificStudent.isVisible
 
-        // Select all sits on the heading row for Standards / Groups (as designed); elsewhere it stays under
+        // Select all sits on the heading row (as designed); on Section / Student it stays under
         // the standard dropdown, where it selects that standard's sections.
-        val inHeading = isSelectedType == 1 || isSelectedType == 3
+        val inHeading = isSelectedType != 2
         val target: ViewGroup = if (inHeading) binding.frmHeadingSelectAll else binding.rlaSelectAllRow
         if (binding.chAllSelect.parent !== target) {
             (binding.chAllSelect.parent as ViewGroup).removeView(binding.chAllSelect)
@@ -1351,12 +1354,23 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         }
         binding.frmHeadingSelectAll.isVisible = inHeading
 
-        // Groups: the created date is under each name, and search is always open
+        // Groups: the created date is under each name
         binding.lblCreatedOn.visibility = View.GONE
-        if (isSelectedType == 3) {
-            val hasGroups = !isGetGroupListData.isNullOrEmpty()
-            binding.rytSearch1.isVisible = hasGroups
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
+
+        // Groups and Staff: search is always open under the heading, so there is no toolbar icon.
+        // The heading stays when a search finds nothing, so the field does not jump while typing.
+        val isStaffTab = isSelectedType == 4
+        val hasSearch = when (isSelectedType) {
+            3 -> !isGetGroupListData.isNullOrEmpty()
+            4 -> !isGetStaffListData.isNullOrEmpty()
+            else -> false
+        }
+        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
+        binding.rytSearch1.isVisible = hasSearch
+        if (hasSearch) {
+            binding.grouplabel.visibility = View.VISIBLE
+            binding.txtSearch1.hint =
+                getString(if (isStaffTab) R.string.sc_msg_search_staff else R.string.sc_msg_search_groups)
         }
     }
 

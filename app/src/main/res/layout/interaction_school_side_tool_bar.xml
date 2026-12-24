@@ -185,7 +185,7 @@
             <RelativeLayout
                 android:id="@+id/rlaSpinner"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginEnd="@dimen/ten"
@@ -364,7 +364,7 @@
     <RelativeLayout
         android:id="@+id/rytSearch"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/thirty_five"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_below="@id/lnrParent"
         android:layout_margin="@dimen/ten"
         android:layout_marginStart="@dimen/five"

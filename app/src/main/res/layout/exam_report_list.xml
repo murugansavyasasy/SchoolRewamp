@@ -106,7 +106,7 @@
                     <RelativeLayout
                         android:id="@+id/rytSpinner"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="@dimen/sc_field_h"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:background="@drawable/bg_subject_card"
@@ -133,7 +133,7 @@
             <LinearLayout
                 android:id="@+id/search"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_below="@+id/rytFilterCard"
                 android:layout_margin="@dimen/ten"
                 android:layout_marginTop="@dimen/five"

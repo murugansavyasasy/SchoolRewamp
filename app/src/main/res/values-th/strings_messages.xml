@@ -63,6 +63,7 @@
     <string name="sc_msg_school">โรงเรียน</string>
     <string name="sc_msg_none_yet">ยังไม่ได้เลือก</string>
     <string name="sc_msg_search_groups">ค้นหากลุ่ม</string>
+    <string name="sc_msg_search_staff">ค้นหาพนักงาน</string>
     <string name="sc_msg_group_created_on">สร้างกลุ่มเมื่อ %1$s</string>
     <string name="sc_msg_review_title">ตรวจสอบและส่ง</string>
     <string name="sc_msg_review_question">คุณแน่ใจหรือไม่ว่าต้องการส่ง</string>

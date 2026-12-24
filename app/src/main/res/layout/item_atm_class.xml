@@ -40,9 +40,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/fourteen"
         android:layout_weight="1"
-        android:ellipsize="end"
         android:lineHeight="@dimen/twenty_two_sp"
-        android:maxLines="2"
         android:textColor="@color/sc_ink"
         android:textSize="@dimen/seventeen_sp" />
 
@@ -54,9 +52,9 @@
         android:layout_marginStart="@dimen/fourteen"
         android:background="@drawable/sc_atm_pill_brand"
         android:gravity="center"
+        android:breakStrategy="balanced"
         android:textAlignment="center"
         android:importantForAccessibility="no"
-        android:maxLines="1"
         android:minHeight="@dimen/thirty_six"
         android:paddingStart="@dimen/fourteen"
         android:paddingEnd="@dimen/fourteen"

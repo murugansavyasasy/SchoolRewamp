@@ -9,7 +9,7 @@
     <!-- TYPE CUSTOM SPINNER -->
     <RelativeLayout
         android:layout_width="@dimen/zero"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_weight="1"
         android:background="@drawable/rect_shadow_white">
 
@@ -17,6 +17,7 @@
             android:id="@+id/spnType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_toStartOf="@id/imgTypeArrow"
             android:background="@null"
             android:drawSelectorOnTop="true"
@@ -42,7 +43,7 @@
     <RelativeLayout
         android:id="@+id/lytValueSpinner"
         android:layout_width="@dimen/zero"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_weight="1"
         android:background="@drawable/rect_shadow_white">
 
@@ -50,6 +51,7 @@
             android:id="@+id/spnValue"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_toStartOf="@id/imgValueArrow"
             android:background="@null"
             android:drawSelectorOnTop="true"

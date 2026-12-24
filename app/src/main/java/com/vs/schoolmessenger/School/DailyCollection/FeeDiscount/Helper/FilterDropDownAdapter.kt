@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.text.Spannable
 import android.text.SpannableStringBuilder
-import android.text.TextUtils
 import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
 import android.view.View
@@ -22,8 +21,7 @@ data class FilterOption(val id: String, val name: String, val type: String? = nu
  * One reusable dropdown adapter for Type / Discount type / Class / Section.
  * Uses the same row layouts as StandardDropDownListAdapter.
  *
- * - Closed spinner: single line, ellipsized at the end (set in code).
- * - Open list: full text, wraps as usual.
+ * - Closed spinner and open list: full text, wraps as usual.
  * - showType = true (Discount type dropdown only) renders rows as  name (type)
  *   with the name in black and "(type)" in light_gray_7.
  */
@@ -60,10 +58,6 @@ class FilterDropDownAdapter(
         val view = LayoutInflater.from(context).inflate(R.layout.simple_spinner_item, parent, false)
         val textView = view.findViewById<TextView>(R.id.lblTextItem)
         textView.text = label(items[position])
-        // selected value: one line, "..." at the end
-        textView.maxLines = 1
-        textView.isSingleLine = true
-        textView.ellipsize = TextUtils.TruncateAt.END
         return view
     }
 

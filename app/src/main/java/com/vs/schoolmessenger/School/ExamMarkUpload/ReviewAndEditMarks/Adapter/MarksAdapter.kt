@@ -384,10 +384,9 @@ class MarksAdapter(
                 gravity = Gravity.CENTER_VERTICAL or Gravity.START
                 inputType = InputType.TYPE_CLASS_TEXT or
                         InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-                isSingleLine = true
-                maxLines = 1
-                ellipsize = android.text.TextUtils.TruncateAt.END
-                setHorizontallyScrolling(true)
+                // The whole remark shows, wrapped; the keyboard keeps its Done key
+                setHorizontallyScrolling(false)
+                maxLines = Int.MAX_VALUE
                 imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
                 setPadding(16, 8, 8, 8)
 

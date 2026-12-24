@@ -38,8 +38,6 @@
                 style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:textAlignment="viewStart"
                 android:textColor="@color/sc_ink"
                 android:textSize="@dimen/sixteen_sp" />
@@ -49,7 +47,6 @@
                 style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:maxLines="1"
                 android:textAlignment="viewStart"
                 android:textColor="@color/sc_ink_secondary"
                 android:textSize="@dimen/thirteen_sp" />
@@ -60,7 +57,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/two"
-                android:maxLines="1"
                 android:textAlignment="viewStart"
                 android:textColor="@color/sc_ink"
                 android:textSize="@dimen/thirteen_sp" />

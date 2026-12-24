@@ -50,8 +50,6 @@
             android:layout_marginEnd="@dimen/eight"
             android:layout_toStartOf="@id/lnrRadio"
             android:layout_toEndOf="@id/imgCountryLogo"
-            android:ellipsize="end"
-            android:maxLines="2"
             android:text=""
             android:textSize="@dimen/sixteen_sp" />
 

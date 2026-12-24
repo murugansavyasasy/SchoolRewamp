@@ -105,7 +105,7 @@
 
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/sc_field_h"
                     android:background="@drawable/black_stroke_bg_radius">
 
                     <Spinner
@@ -147,7 +147,7 @@
             <RelativeLayout
                 android:id="@+id/rytStandardDropDown"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_marginStart="@dimen/fifteen"
                 android:layout_marginEnd="@dimen/fifteen"
                 android:layout_weight="0.5"
@@ -183,7 +183,7 @@
             <RelativeLayout
                 android:id="@+id/rytSectionDropDown"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_marginStart="@dimen/fifteen"
                 android:layout_marginEnd="@dimen/fifteen"
                 android:layout_weight="0.5"
@@ -230,7 +230,7 @@
         <LinearLayout
             android:id="@+id/search"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_below="@+id/line1"
             android:layout_margin="@dimen/ten"
             android:layout_marginTop="@dimen/five"

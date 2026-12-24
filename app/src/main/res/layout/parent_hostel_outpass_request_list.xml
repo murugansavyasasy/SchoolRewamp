@@ -40,7 +40,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/rytSearch"
                 android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/thirty_five"
+                android:layout_height="@dimen/sc_field_h"
                 android:background="@drawable/rect_grey"
                 android:visibility="gone"
                 app:layout_constraintBottom_toTopOf="@+id/rcHostelOutpassRequest"

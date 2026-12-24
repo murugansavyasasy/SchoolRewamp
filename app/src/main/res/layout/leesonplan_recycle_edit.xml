@@ -75,7 +75,7 @@
             <Spinner
                 android:id="@+id/isSpinner"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/sc_field_h"
                 android:textAlignment="viewStart"
                 android:background="@drawable/custom_spinner_background" />
 

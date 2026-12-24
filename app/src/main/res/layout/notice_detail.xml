@@ -305,7 +305,6 @@
                         android:background="@drawable/sc_nb_status"
                         android:backgroundTint="@color/sc_ss_go_bg"
                         android:lineHeight="@dimen/eighteen_sp"
-                        android:maxLines="1"
                         android:paddingStart="@dimen/ten"
                         android:paddingTop="@dimen/four"
                         android:paddingEnd="@dimen/ten"

@@ -62,7 +62,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/lytSearch"
         android:layout_width="@dimen/zero"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_marginStart="@dimen/twenty"
         android:layout_marginTop="@dimen/five"
         android:layout_marginEnd="@dimen/twenty"

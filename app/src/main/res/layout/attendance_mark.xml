@@ -66,7 +66,8 @@
                 <LinearLayout
                     android:id="@+id/lnrTabOneName"
                     android:layout_width="@dimen/zero"
-                    android:layout_height="@dimen/fourty_four"
+                    android:layout_height="match_parent"
+                    android:minHeight="@dimen/fourty_four"
                     android:layout_weight="1"
                     android:background="@drawable/sc_atm_seg_state"
                     android:clickable="true"
@@ -91,8 +92,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/six"
                         android:duplicateParentState="true"
-                        android:ellipsize="end"
-                        android:maxLines="1"
                         android:text="@string/sc_atm_mark_attendance"
                         android:textColor="@color/sc_segment_text"
                         android:textSize="@dimen/fourteen_sp" />
@@ -101,7 +100,8 @@
                 <LinearLayout
                     android:id="@+id/lnrTabTwoName"
                     android:layout_width="@dimen/zero"
-                    android:layout_height="@dimen/fourty_four"
+                    android:layout_height="match_parent"
+                    android:minHeight="@dimen/fourty_four"
                     android:layout_marginStart="@dimen/four"
                     android:layout_weight="1"
                     android:background="@drawable/sc_atm_seg_state"
@@ -127,8 +127,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/six"
                         android:duplicateParentState="true"
-                        android:ellipsize="end"
-                        android:maxLines="1"
                         android:text="@string/Reports"
                         android:textColor="@color/sc_segment_text"
                         android:textSize="@dimen/fourteen_sp" />
@@ -237,7 +235,8 @@
                 <LinearLayout
                     android:id="@+id/rytAcademicYear"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/fourty_four"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/sc_field_h"
                     android:layout_marginStart="@dimen/twele"
                     android:background="@drawable/sc_atm_pill_outline"
                     android:clickable="true"
@@ -252,7 +251,6 @@
                         style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:maxLines="1"
                         android:textColor="@color/sc_ink"
                         android:textSize="@dimen/fifteen_sp"
                         tools:text="2026-2027" />
@@ -289,11 +287,11 @@
                     android:layout_weight="1"
                     android:background="@drawable/sc_atm_seg_state"
                     android:gravity="center"
-                    android:maxLines="2"
                     android:minHeight="@dimen/fourty_four"
                     android:paddingStart="@dimen/four"
                     android:paddingEnd="@dimen/four"
                     android:text="@string/sc_atm_full_day"
+                    android:breakStrategy="balanced"
                     android:textAlignment="center"
                     android:textColor="@color/sc_segment_text"
                     android:textSize="@dimen/fourteen_sp" />
@@ -307,11 +305,11 @@
                     android:layout_weight="1"
                     android:background="@drawable/sc_atm_seg_state"
                     android:gravity="center"
-                    android:maxLines="2"
                     android:minHeight="@dimen/fourty_four"
                     android:paddingStart="@dimen/four"
                     android:paddingEnd="@dimen/four"
                     android:text="@string/sc_atm_half_day"
+                    android:breakStrategy="balanced"
                     android:textAlignment="center"
                     android:textColor="@color/sc_segment_text"
                     android:textSize="@dimen/fourteen_sp" />
@@ -338,11 +336,11 @@
                     android:layout_weight="1"
                     android:background="@drawable/sc_atm_seg_state"
                     android:gravity="center"
-                    android:maxLines="2"
                     android:minHeight="@dimen/fourty_four"
                     android:paddingStart="@dimen/four"
                     android:paddingEnd="@dimen/four"
                     android:text="@string/sc_atm_first_half"
+                    android:breakStrategy="balanced"
                     android:textAlignment="center"
                     android:textColor="@color/sc_segment_text"
                     android:textSize="@dimen/fourteen_sp" />
@@ -356,11 +354,11 @@
                     android:layout_weight="1"
                     android:background="@drawable/sc_atm_seg_state"
                     android:gravity="center"
-                    android:maxLines="2"
                     android:minHeight="@dimen/fourty_four"
                     android:paddingStart="@dimen/four"
                     android:paddingEnd="@dimen/four"
                     android:text="@string/sc_atm_second_half"
+                    android:breakStrategy="balanced"
                     android:textAlignment="center"
                     android:textColor="@color/sc_segment_text"
                     android:textSize="@dimen/fourteen_sp" />
@@ -470,9 +468,7 @@
                         android:layout_marginStart="@dimen/fourteen"
                         android:layout_weight="1"
                         android:accessibilityHeading="true"
-                        android:ellipsize="end"
                         android:lineHeight="@dimen/twenty_two_sp"
-                        android:maxLines="2"
                         android:textColor="@color/sc_ink"
                         android:textSize="@dimen/seventeen_sp"
                         tools:text="Class-Section" />
@@ -584,7 +580,6 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:lineHeight="@dimen/twenty_six_sp"
-                                    android:maxLines="1"
                                     android:textColor="@color/sc_success"
                                     android:textSize="@dimen/twenty_two_sp"
                                     tools:text="0%" />
@@ -618,7 +613,6 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:lineHeight="@dimen/twenty_six_sp"
-                                    android:maxLines="1"
                                     android:textColor="@color/sc_danger"
                                     android:textSize="@dimen/twenty_two_sp"
                                     tools:text="0%" />
@@ -658,7 +652,6 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:lineHeight="@dimen/twenty_six_sp"
-                                    android:maxLines="1"
                                     android:textColor="@color/sc_emergency_icon"
                                     android:textSize="@dimen/twenty_two_sp"
                                     tools:text="0%" />
@@ -692,7 +685,6 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:lineHeight="@dimen/twenty_six_sp"
-                                    android:maxLines="1"
                                     android:textColor="@color/sc_primary_strong"
                                     android:textSize="@dimen/twenty_two_sp" />
 
@@ -747,7 +739,7 @@
                         android:layout_marginTop="@dimen/ten"
                         android:background="@drawable/sc_atm_search_field"
                         android:gravity="center_vertical"
-                        android:minHeight="@dimen/fourty_eight"
+                        android:minHeight="@dimen/sc_field_h"
                         android:orientation="horizontal"
                         android:paddingStart="@dimen/fourteen"
                         android:paddingEnd="@dimen/fourteen"
@@ -772,7 +764,7 @@
                             android:imeOptions="actionSearch"
                             android:importantForAutofill="no"
                             android:inputType="text"
-                            android:minHeight="@dimen/fourty_eight"
+                            android:minHeight="@dimen/sc_field_h"
                             android:singleLine="true"
                             android:textColor="@color/sc_ink"
                             android:textColorHint="@color/sc_ink_muted"

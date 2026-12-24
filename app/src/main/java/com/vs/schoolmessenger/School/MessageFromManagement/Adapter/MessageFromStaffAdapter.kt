@@ -1,7 +1,6 @@
 package com.vs.schoolmessenger.School.MessageFromManagement.Adapter
 
 import android.content.Context
-import android.text.TextUtils
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -138,19 +137,9 @@ class MessageFromStaffAdapter(
 
             lblTimeDate.text = "${Constant.isFormatDate(data.date.toString())} ${data.time}"
 
-            lblTitle.apply {
-                ellipsize = TextUtils.TruncateAt.END
-                maxLines = 2
-            }
-
-            lblDescription.apply {
-                ellipsize = TextUtils.TruncateAt.END
-                maxLines = 2
-            }
-
             imgReadStatus.visibility = if (data.is_unread) View.VISIBLE else View.GONE
 
-            // Text and attachment messages show their description (2 lines); voice messages none
+            // Text and attachment messages show their description; voice messages none
             val showDescription = (data.type == Constant.TEXT || data.type == Constant.ATTACHMENT_) &&
                     !data.description.isNullOrBlank()
             lblDescription.visibility = if (showDescription) View.VISIBLE else View.GONE

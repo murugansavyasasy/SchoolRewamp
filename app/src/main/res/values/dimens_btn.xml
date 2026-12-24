@@ -2,6 +2,8 @@
 <resources>
     <!-- Every main / secondary action button of the app (Continue, Send, Cancel, OK ...): change the size here -->
     <dimen name="sc_btn_h">48dp</dimen>
+    <!-- Every dropdown and search field: always as tall as the buttons -->
+    <dimen name="sc_field_h">@dimen/sc_btn_h</dimen>
     <dimen name="sc_btn_sp">16sp</dimen>
     <dimen name="sc_btn_radius">12dp</dimen>
 </resources>

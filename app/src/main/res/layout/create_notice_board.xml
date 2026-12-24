@@ -266,9 +266,7 @@
                     style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
                     android:lineHeight="@dimen/twenty_two_sp"
-                    android:maxLines="2"
                     android:textSize="@dimen/sixteen_sp" />
 
                 <TextView
@@ -276,9 +274,7 @@
                     style="@style/SC.Text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
                     android:lineHeight="@dimen/eighteen_sp"
-                    android:maxLines="2"
                     android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/thirteen_sp" />
             </LinearLayout>
@@ -291,11 +287,11 @@
                 android:minHeight="@dimen/sc_btn_h"
                 android:background="@drawable/sc_msg_cta"
                 android:gravity="center"
-                android:maxLines="1"
                 android:minWidth="@dimen/one_forty_eight"
                 android:paddingStart="@dimen/sixteen"
                 android:paddingEnd="@dimen/sixteen"
                 android:text="@string/sc_nb_next"
+                android:breakStrategy="balanced"
                 android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sc_btn_sp" />

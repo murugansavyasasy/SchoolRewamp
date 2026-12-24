@@ -164,8 +164,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/one_view_text"
-                            android:textSize="22sp"
-                            android:maxLines="1" />
+                            android:textSize="22sp" />
                         <TextView
                             android:id="@+id/lblAttendanceUnit"
                             style="@style/SC.Text.Semibold"
@@ -250,8 +249,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/one_view_text"
-                                android:textSize="22sp"
-                                android:maxLines="1" />
+                                android:textSize="22sp" />
                         </LinearLayout>
                         <ImageView
                             android:id="@+id/imgFeeCaret"
@@ -603,8 +601,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/one_view_text"
-                            android:textSize="22sp"
-                            android:maxLines="1" />
+                            android:textSize="22sp" />
                     </LinearLayout>
                     <ImageView
                         android:id="@+id/imgExamCaret"
@@ -673,8 +670,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/one_view_text"
-                            android:textSize="22sp"
-                            android:maxLines="1" />
+                            android:textSize="22sp" />
                         <TextView
                             android:id="@+id/lblCertificatesUnit"
                             style="@style/SC.Text.Semibold"

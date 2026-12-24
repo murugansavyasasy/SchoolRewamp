@@ -116,7 +116,8 @@
     <LinearLayout
         android:id="@+id/linearassigned_layout"
         android:layout_width="wrap_content"
-        android:layout_height="@dimen/thirty"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/thirty"
         android:layout_below="@+id/lnrSendBy"
         android:layout_marginStart="@dimen/ten"
         android:layout_marginTop="@dimen/ten"
@@ -137,9 +138,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/five"
-            android:ellipsize="end"
             android:gravity="center"
-            android:maxLines="1"
             android:text="Assigned - 03/07/2025"
             android:textColor="@color/dark_blue_1"
             android:textSize="@dimen/twele_sp" />
@@ -150,7 +149,8 @@
     <LinearLayout
         android:id="@+id/category_linear"
         android:layout_width="wrap_content"
-        android:layout_height="@dimen/thirty"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/thirty"
         android:layout_below="@+id/lnrSendBy"
         android:layout_marginStart="@dimen/ten"
         android:layout_marginTop="@dimen/ten"
@@ -173,9 +173,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/five"
-            android:ellipsize="end"
             android:gravity="center"
-            android:maxLines="1"
             android:text="GENERAL"
             android:textColor="@color/clr_grey_dark"
             android:textSize="@dimen/ten" />
@@ -196,7 +194,8 @@
         <LinearLayout
             android:id="@+id/subject_linear"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/thirty"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/thirty"
             android:background="@drawable/rect_shadow_light_green1"
             android:gravity="center"
             android:orientation="horizontal"
@@ -215,9 +214,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_marginStart="@dimen/five"
-                android:ellipsize="end"
                 android:gravity="center"
-                android:maxLines="1"
                 android:text="TAMIL"
                 android:textColor="@color/dark_blue_1"
                 android:textSize="@dimen/twele_sp"></TextView>
@@ -227,7 +224,8 @@
         <LinearLayout
             android:id="@+id/lbldeadline_linear"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/thirty"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/thirty"
             android:layout_marginStart="@dimen/five"
             android:layout_toEndOf="@+id/subject_linear"
             android:background="@drawable/rect_shadow_light_yellow1"
@@ -247,9 +245,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_marginStart="@dimen/five"
-                android:ellipsize="end"
                 android:gravity="center"
-                android:maxLines="1"
                 android:text="Deadline 04-07-2025"
                 android:textColor="@color/dark_orange"
                 android:textSize="@dimen/twele_sp"></TextView>

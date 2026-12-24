@@ -57,7 +57,7 @@
             android:id="@+id/layoutPassCard"
             layout="@layout/layout_msg_pass_card"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/eighty"
+            android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/sc_page_gutter"
             android:layout_marginTop="@dimen/two"
             android:layout_marginEnd="@dimen/sc_page_gutter"
@@ -212,7 +212,7 @@
 
                     <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/fifty_four"
+                        android:layout_height="@dimen/sc_field_h"
                         android:layout_below="@id/tvAcademicYearLabel"
                         android:layout_marginTop="@dimen/eight"
                         android:background="@drawable/sc_msg_select_row"
@@ -271,7 +271,7 @@
                             android:background="?attr/selectableItemBackgroundBorderless"
                             android:drawablePadding="@dimen/seven"
                             android:gravity="center_horizontal"
-                            android:maxLines="2"
+                            android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/entire_school"
                             android:textColor="@color/sc_recip_label"
@@ -288,7 +288,7 @@
                             android:background="?attr/selectableItemBackgroundBorderless"
                             android:drawablePadding="@dimen/seven"
                             android:gravity="center_horizontal"
-                            android:maxLines="2"
+                            android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/Standards"
                             android:textColor="@color/sc_recip_label"
@@ -305,7 +305,7 @@
                             android:background="?attr/selectableItemBackgroundBorderless"
                             android:drawablePadding="@dimen/seven"
                             android:gravity="center_horizontal"
-                            android:maxLines="2"
+                            android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/section_student"
                             android:textColor="@color/sc_recip_label"
@@ -322,7 +322,7 @@
                             android:background="?attr/selectableItemBackgroundBorderless"
                             android:drawablePadding="@dimen/seven"
                             android:gravity="center_horizontal"
-                            android:maxLines="2"
+                            android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/Groups"
                             android:textColor="@color/sc_recip_label"
@@ -339,7 +339,7 @@
                             android:background="?attr/selectableItemBackgroundBorderless"
                             android:drawablePadding="@dimen/seven"
                             android:gravity="center_horizontal"
-                            android:maxLines="2"
+                            android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/staff"
                             android:textColor="@color/sc_recip_label"
@@ -348,7 +348,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- List heading. Messages moves chAllSelect into frmHeadingSelectAll for Standards / Groups.
+                <!-- List heading. Messages moves chAllSelect into frmHeadingSelectAll, except for Section / Student.
                      The gap above is on the row: a child's top margin in a centred row is added after centring
                      and pushes the text out of the row. -->
                 <LinearLayout
@@ -376,11 +376,11 @@
                         android:visibility="gone" />
                 </LinearLayout>
 
-                <!-- Search (toolbar search button; always shown on the Messages Groups tab) -->
+                <!-- Search (toolbar search button; always shown on the Messages Groups and Staff tabs) -->
                 <RelativeLayout
                     android:id="@+id/rytSearch1"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fourty_eight"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginTop="@dimen/ten"
                     android:background="@drawable/sc_msg_textarea"
                     android:paddingStart="@dimen/fourteen"
@@ -416,7 +416,7 @@
                 <RelativeLayout
                     android:id="@+id/rytStandardDropDown"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fifty_four"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginTop="@dimen/ten"
                     android:background="@drawable/sc_msg_select_row"
                     android:paddingStart="@dimen/six"
@@ -499,7 +499,7 @@
                 <RelativeLayout
                     android:id="@+id/rytSubjectDropDown"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fifty_four"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginTop="@dimen/eight"
                     android:background="@drawable/sc_msg_select_row"
                     android:paddingStart="@dimen/six"
@@ -528,7 +528,7 @@
                 <RelativeLayout
                     android:id="@+id/rytLevelDropDown"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fifty_four"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginTop="@dimen/ten"
                     android:background="@drawable/sc_msg_select_row"
                     android:paddingStart="@dimen/six"
@@ -697,8 +697,6 @@
                     android:layout_height="wrap_content"
                     android:accessibilityLiveRegion="polite"
                     android:lineHeight="@dimen/twenty_two_sp"
-                    android:maxLines="1"
-                    android:ellipsize="end"
                     android:textAlignment="viewStart"
                     android:textSize="@dimen/seventeen_sp" />
             </LinearLayout>

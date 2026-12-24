@@ -193,8 +193,8 @@ class CertificateRequest : BaseActivity<CertificateRequestParentBinding>(), View
     }
 
     private fun loadCertificates(certificateTypes: List<String>) {
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, certificateTypes)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = ArrayAdapter(this, R.layout.sc_spinner_item, certificateTypes)
+        adapter.setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
         binding.spinnerText.adapter = adapter
 
         binding.spinnerText.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {

@@ -37,7 +37,8 @@
             <RelativeLayout
                 android:id="@+id/toolbarLayout"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fifty_six">
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/fifty_six">
 
                 <ImageView
                     android:id="@+id/imgBack"
@@ -59,8 +60,6 @@
                     android:layout_marginStart="@dimen/four"
                     android:layout_marginEnd="@dimen/sixteen"
                     android:layout_toEndOf="@id/imgBack"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:text=""
                     android:textSize="@dimen/nineteen_sp" />
             </RelativeLayout>

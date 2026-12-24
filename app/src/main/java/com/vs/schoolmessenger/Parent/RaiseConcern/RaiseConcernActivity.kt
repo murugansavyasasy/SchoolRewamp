@@ -490,8 +490,8 @@ class RaiseConcernActivity :
         val names = mutableListOf("Select concern type")
         names.addAll(concernTypeList.map { it.name })
 
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, names)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = ArrayAdapter(this, R.layout.sc_spinner_item, names)
+        adapter.setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
         binding.spinnerConcernType.adapter = adapter
 
         binding.spinnerConcernType.onItemSelectedListener =

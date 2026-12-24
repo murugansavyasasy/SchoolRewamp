@@ -508,7 +508,7 @@ class ProfileRewampFragmentAdapter(
 
                     val adapterDropdown = ArrayAdapter(
                         itemView.context,
-                        android.R.layout.simple_dropdown_item_1line,
+                        android.R.layout.simple_list_item_1,
                         options
                     )
 

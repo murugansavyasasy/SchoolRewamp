@@ -134,7 +134,8 @@
             <LinearLayout
                 android:id="@+id/lnrTpTray"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fifty_six"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/fifty_six"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:visibility="gone">
@@ -173,7 +174,6 @@
                         style="@style/SC.Text.Bold"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:maxLines="1"
                         android:textAlignment="viewStart"
                         android:textColor="@color/sc_ink"
                         android:textSize="@dimen/sc_tp_name_sp" />
@@ -183,8 +183,6 @@
                         style="@style/SC.Text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
                         android:textAlignment="viewStart"
                         android:textColor="@color/sc_ink_secondary"
                         android:textSize="@dimen/thirteen_sp" />

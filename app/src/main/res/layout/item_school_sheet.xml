@@ -82,9 +82,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/five"
-                    android:ellipsize="end"
                     android:lineHeight="@dimen/eighteen_sp"
-                    android:maxLines="3"
                     android:textAlignment="viewStart"
                     android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/thirteen_sp" />

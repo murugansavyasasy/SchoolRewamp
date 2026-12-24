@@ -60,8 +60,6 @@
             android:layout_marginTop="@dimen/ten"
             android:layout_marginEnd="@dimen/ten"
             android:layout_toEndOf="@id/imgFileType"
-            android:ellipsize="end"
-            android:singleLine="true"
             android:text="BD84A0BAB151.jpg"
             android:textColor="@android:color/black"
             android:textSize="@dimen/thirteen_sp" />

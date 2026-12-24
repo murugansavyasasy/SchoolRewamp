@@ -56,7 +56,7 @@
             android:id="@+id/layoutPassCard"
             layout="@layout/layout_msg_pass_card"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/eighty"
+            android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/sc_page_gutter"
             android:layout_marginTop="@dimen/two"
             android:layout_marginEnd="@dimen/sc_page_gutter"
@@ -77,7 +77,8 @@
             <LinearLayout
                 android:id="@+id/lnrTab"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fifty_two"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/fifty_two"
                 android:background="@drawable/sc_segment_track"
                 android:baselineAligned="false"
                 android:orientation="horizontal"
@@ -90,12 +91,11 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@drawable/sc_segment_state"
-                    android:ellipsize="end"
                     android:gravity="center"
-                    android:maxLines="1"
                     android:paddingStart="@dimen/eight"
                     android:paddingEnd="@dimen/eight"
                     android:text="@string/select_resipent"
+                    android:breakStrategy="balanced"
                     android:textAlignment="center"
                     android:textColor="@color/sc_segment_text"
                     android:textSize="@dimen/fourteen_sp" />
@@ -108,12 +108,11 @@
                     android:layout_marginStart="@dimen/four"
                     android:layout_weight="1"
                     android:background="@drawable/sc_segment_state"
-                    android:ellipsize="end"
                     android:gravity="center"
-                    android:maxLines="1"
                     android:paddingStart="@dimen/eight"
                     android:paddingEnd="@dimen/eight"
                     android:text="@string/send_to_multiple_school"
+                    android:breakStrategy="balanced"
                     android:textAlignment="center"
                     android:textColor="@color/sc_segment_text"
                     android:textSize="@dimen/fourteen_sp" />
@@ -138,7 +137,7 @@
                 <RelativeLayout
                     android:id="@+id/rytAcademicYear"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fifty_four"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginTop="@dimen/eight"
                     android:background="@drawable/sc_msg_select_row"
                     android:paddingStart="@dimen/six"
@@ -334,7 +333,8 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fifty_two"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/fifty_two"
                 android:background="@drawable/sc_nb_seg_track"
                 android:baselineAligned="false"
                 android:clipToPadding="false"
@@ -365,9 +365,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/seven"
-                        android:ellipsize="end"
                         android:lineHeight="@dimen/twenty_sp"
-                        android:maxLines="1"
                         android:text="@string/all"
                         android:textColor="@color/sc_nb_seg_content"
                         android:textSize="@dimen/fourteen_point_five_sp" />
@@ -398,9 +396,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/seven"
-                        android:ellipsize="end"
                         android:lineHeight="@dimen/twenty_sp"
-                        android:maxLines="1"
                         android:text="@string/staff"
                         android:textColor="@color/sc_nb_seg_content"
                         android:textSize="@dimen/fourteen_point_five_sp" />
@@ -431,9 +427,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/seven"
-                        android:ellipsize="end"
                         android:lineHeight="@dimen/twenty_sp"
-                        android:maxLines="1"
                         android:text="@string/student"
                         android:textColor="@color/sc_nb_seg_content"
                         android:textSize="@dimen/fourteen_point_five_sp" />
@@ -493,7 +487,8 @@
             <LinearLayout
                 android:id="@+id/lnrSheetSend"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/sc_btn_h"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/sc_btn_h"
                 android:layout_marginStart="@dimen/twele"
                 android:background="@drawable/sc_nb_cta"
                 android:gravity="center"
@@ -506,7 +501,6 @@
                     style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:maxLines="1"
                     android:text="@string/Send"
                     android:textColor="@color/sc_nb_cta_content"
                     android:textSize="@dimen/sc_btn_sp" />

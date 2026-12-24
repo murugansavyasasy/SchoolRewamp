@@ -6,7 +6,8 @@
     android:orientation="horizontal"
     android:layout_width="match_parent"
     android:gravity="center_vertical"
-    android:layout_height="@dimen/fourty_eight"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/fourty_eight"
     android:paddingStart="@dimen/sixteen"
     android:paddingEnd="@dimen/sixteen">
 
@@ -16,8 +17,6 @@
         android:layout_width="@dimen/zero"
         android:layout_weight="1"
         android:textSize="@dimen/sc_pt_label_sp"
-        android:maxLines="1"
-        android:ellipsize="end"
         android:textColor="@color/sc_ink"
         android:layout_height="wrap_content" />
 

@@ -29,9 +29,9 @@
     <!-- create flow and slot details -->
     <dimen name="sc_pt_label_sp">15.5sp</dimen>
     <dimen name="sc_pt_small_sp">12.5sp</dimen>
-    <dimen name="sc_pt_field_h">54dp</dimen>
-    <dimen name="sc_pt_pick_h">58dp</dimen>
-    <dimen name="sc_pt_time_h">64dp</dimen>
+    <dimen name="sc_pt_field_h">@dimen/sc_field_h</dimen>
+    <dimen name="sc_pt_pick_h">@dimen/sc_field_h</dimen>
+    <dimen name="sc_pt_time_h">@dimen/sc_field_h</dimen>
     <dimen name="sc_pt_tile_h">112dp</dimen>
     <dimen name="sc_pt_rail_w">66dp</dimen>
     <dimen name="sc_pt_slot_h">56dp</dimen>

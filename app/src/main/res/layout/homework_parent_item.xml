@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardRoot"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/two_fifty"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/two_fifty"
     android:background="@drawable/rect_shadow_white"
     android:padding="@dimen/ten">
 
@@ -114,8 +115,6 @@
         android:layout_marginStart="@dimen/twenty"
         android:layout_marginTop="@dimen/five"
         android:layout_marginEnd="@dimen/ten"
-        android:ellipsize="end"
-        android:maxLines="2"
         android:textAlignment="viewStart"
         android:text="Tomorrow Exam on Science Chapter 5......"
         android:textColor="@android:color/black"

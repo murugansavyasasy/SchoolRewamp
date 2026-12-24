@@ -110,7 +110,7 @@
         <RelativeLayout
             android:id="@+id/rytSearch1"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/thirty_five"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_margin="@dimen/ten"
             android:layout_marginStart="@dimen/ten"
             android:background="@drawable/rect_grey"

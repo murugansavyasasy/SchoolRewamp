@@ -31,8 +31,6 @@
                 android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/five"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text="Swathi "
                 android:textColor="@color/black"
                 android:textSize="@dimen/thirteen_sp"

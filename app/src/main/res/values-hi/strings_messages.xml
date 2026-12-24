@@ -63,6 +63,7 @@
     <string name="sc_msg_school">स्कूल</string>
     <string name="sc_msg_none_yet">अभी कोई नहीं</string>
     <string name="sc_msg_search_groups">समूह खोजें</string>
+    <string name="sc_msg_search_staff">कर्मचारी खोजें</string>
     <string name="sc_msg_group_created_on">समूह %1$s को बनाया गया</string>
     <string name="sc_msg_review_title">जाँचें और भेजें</string>
     <string name="sc_msg_review_question">क्या आप वाकई भेजना चाहते हैं?</string>

@@ -42,9 +42,7 @@
             android:textAlignment="viewStart"
             android:textColor="@color/color_111111"
             android:textSize="@dimen/fourteen_sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
+            android:textStyle="bold" />
 
         <TextView
             android:visibility="gone"

@@ -134,7 +134,6 @@
             android:drawablePadding="@dimen/six"
             android:gravity="center_vertical"
             android:lineHeight="@dimen/eighteen_sp"
-            android:maxLines="1"
             android:minHeight="@dimen/thirty"
             android:paddingStart="@dimen/ten"
             android:paddingEnd="@dimen/twele"

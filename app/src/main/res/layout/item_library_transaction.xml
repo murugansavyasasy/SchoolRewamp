@@ -70,7 +70,6 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/eight"
             android:fontFamily="@font/inter_bold"
-            android:maxLines="1"
             android:textColor="@color/lib_text"
             android:textSize="@dimen/fourteen_sp"
             tools:text="APSAR M" />
@@ -81,9 +80,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/eight"
             android:layout_weight="1"
-            android:ellipsize="end"
             android:fontFamily="@font/inter_regular"
-            android:maxLines="1"
             android:textColor="@color/lib_text_secondary"
             android:textSize="@dimen/fourteen_sp"
             tools:text="Student · SS-348 · PrKG – A6" />

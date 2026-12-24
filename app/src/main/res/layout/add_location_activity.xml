@@ -241,7 +241,7 @@
                             <RelativeLayout
                                 android:id="@+id/rytSpinnerMetres"
                                 android:layout_width="@dimen/one_twenty"
-                                android:layout_height="@dimen/fifty_five"
+                                android:layout_height="@dimen/sc_field_h"
                                 android:layout_centerVertical="true"
                                 android:layout_marginStart="@dimen/two"
                                 android:layout_marginEnd="@dimen/ten"

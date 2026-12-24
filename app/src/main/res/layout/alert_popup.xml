@@ -167,8 +167,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/three"
-            android:ellipsize="end"
-            android:maxLines="2"
             android:textAlignment="viewStart"
             android:textSize="@dimen/seventeen_sp" />
     </LinearLayout>

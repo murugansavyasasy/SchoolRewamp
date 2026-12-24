@@ -100,9 +100,7 @@
                     android:layout_below="@id/iconContainer"
                     android:layout_marginTop="@dimen/ten"
                     android:layout_marginEnd="@dimen/twenty"
-                    android:ellipsize="end"
                     android:textAlignment="viewStart"
-                    android:maxLines="4"
                     android:text="The Only Way I"
                     android:textColor="@color/black"
                     android:textSize="@dimen/thirteen_sp" />

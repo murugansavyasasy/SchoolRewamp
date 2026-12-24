@@ -86,7 +86,7 @@
         <RelativeLayout
             android:id="@+id/rytSubjectList"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_below="@+id/recyclerViewDates"
             android:layout_marginStart="@dimen/fifteen"
             android:layout_marginTop="@dimen/ten"
@@ -193,7 +193,7 @@
         <RelativeLayout
             android:id="@+id/rytsearch"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/thirty_five"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_marginStart="@dimen/ten"
             android:layout_marginTop="@dimen/ten"
             android:layout_marginEnd="@dimen/ten"

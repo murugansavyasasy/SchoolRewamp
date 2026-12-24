@@ -13,7 +13,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:maxLines="1"
         android:text="Class : II"
         android:textColor="@android:color/white"
         android:textSize="@dimen/fifteen_sp" />
@@ -24,9 +23,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/four"
-        android:ellipsize="end"
         android:gravity="center"
-        android:maxLines="1"
         android:text="Section : A"
         android:textColor="@android:color/white"
         android:textSize="@dimen/thirteen_sp" />
@@ -46,7 +43,6 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:gravity="center"
-            android:maxLines="1"
             android:text="Absent : 5 / 6"
             android:textColor="@color/PrimaryColor"
             android:textSize="@dimen/fifteen_sp" />

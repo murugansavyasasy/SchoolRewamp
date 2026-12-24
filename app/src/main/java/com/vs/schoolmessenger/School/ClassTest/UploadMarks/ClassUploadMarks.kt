@@ -504,7 +504,6 @@ class ClassUploadMarks : BaseActivity<ClassUploadReviewBinding>(), View.OnClickL
             layout.addView(TextView(this).apply {
                 text = col.activityName
                 gravity = Gravity.CENTER
-                maxLines = 3
             })
 
             layout.addView(TextView(this).apply {
@@ -828,10 +827,10 @@ class ClassUploadMarks : BaseActivity<ClassUploadReviewBinding>(), View.OnClickL
     private fun spinnerAdapter(list: List<String>): ArrayAdapter<String> {
         return ArrayAdapter(
             this,
-            android.R.layout.simple_spinner_item,
+            R.layout.sc_spinner_item,
             list
         ).apply {
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
         }
     }
 

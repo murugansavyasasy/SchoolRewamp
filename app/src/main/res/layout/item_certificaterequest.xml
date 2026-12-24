@@ -43,8 +43,6 @@
             android:layout_marginStart="@dimen/five"
             android:layout_marginTop="@dimen/ten"
             android:layout_marginBottom="@dimen/five"
-            android:ellipsize="end"
-            android:maxLines="1"
             android:text="Study Certificate"
             android:textSize="@dimen/fifteen_sp">
 
@@ -60,8 +58,6 @@
             android:layout_marginEnd="@dimen/fifteen"
             android:layout_marginBottom="@dimen/ten"
             android:layout_toStartOf="@+id/imgNext"
-            android:ellipsize="end"
-            android:maxLines="1"
             android:text="Study Certificate"
             android:textColor="@color/black"
             android:textSize="@dimen/thirteen_sp"

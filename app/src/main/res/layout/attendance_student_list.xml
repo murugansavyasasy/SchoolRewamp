@@ -52,9 +52,7 @@
                 style="@style/SC.Text.Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
                 android:lineHeight="@dimen/twenty_two_sp"
-                android:maxLines="1"
                 android:textColor="@color/sc_ink"
                 android:textSize="@dimen/sixteen_point_five_sp"
                 tools:text="Student name" />
@@ -67,7 +65,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/two"
                 android:lineHeight="@dimen/eighteen_sp"
-                android:maxLines="2"
                 android:textColor="@color/sc_ink_secondary"
                 android:textSize="@dimen/thirteen_sp"
                 tools:text="Admn No:SS-29 · Roll No:4" />
@@ -370,7 +367,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/six"
                 android:lineHeight="@dimen/eighteen_sp"
-                android:maxLines="2"
                 android:text="@string/sc_atr_auto_call"
                 android:textColor="@color/sc_danger"
                 android:textSize="@dimen/thirteen_sp" />

@@ -42,8 +42,6 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|start"
             android:layout_marginTop="@dimen/fourty"
-            android:ellipsize="end"
-            android:maxLines="2"
             android:text=""
             android:textAlignment="viewStart"
             android:textSize="@dimen/sixteen_sp" />

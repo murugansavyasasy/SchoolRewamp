@@ -25,7 +25,8 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fifty"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/fifty"
             android:paddingHorizontal="@dimen/ten">
 
             <ImageView
@@ -39,7 +40,7 @@
             <RelativeLayout
                 android:id="@+id/rlaSpinner"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_white_stroke">
@@ -83,9 +84,7 @@
                 android:layout_marginStart="@dimen/eight"
                 android:layout_toEndOf="@id/imgBack"
                 android:layout_toStartOf="@id/toolbarSearchIcon"
-                android:ellipsize="end"
                 android:textAlignment="viewStart"
-                android:maxLines="1"
                 android:text="@string/class_set_analysis"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sixteen_sp" />
@@ -213,7 +212,7 @@
                         <RelativeLayout
                             android:id="@+id/lytStandardSectionDropdown"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/fourty_four"
+                            android:layout_height="@dimen/sc_field_h"
                             android:layout_marginTop="@dimen/twele"
                             android:background="@drawable/bg_dropdown_stroke_primary"
                             android:clickable="true"

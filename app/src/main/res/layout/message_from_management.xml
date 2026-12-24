@@ -53,7 +53,7 @@
             <LinearLayout
                 android:id="@+id/rytSpinner"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fifty_two"
+                android:layout_height="@dimen/sc_field_h"
                 android:background="@drawable/sc_nb_filter_row"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -247,9 +247,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="@dimen/ten"
                                     android:layout_weight="1"
-                                    android:ellipsize="end"
                                     android:lineHeight="@dimen/eighteen_sp"
-                                    android:maxLines="1"
                                     android:textSize="@dimen/fourteen_sp" />
                             </LinearLayout>
 
@@ -398,7 +396,7 @@
     <LinearLayout
         android:id="@+id/rytSearch1"
         android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/fourty_eight"
+        android:layout_height="@dimen/sc_field_h"
         android:layout_marginStart="@dimen/sc_page_gutter"
         android:layout_marginTop="@dimen/eight"
         android:layout_marginEnd="@dimen/sc_page_gutter"

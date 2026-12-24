@@ -3,7 +3,8 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="36dp"
+    android:layout_height="wrap_content"
+    android:minHeight="36dp"
     android:layout_marginEnd="8dp"
     android:layout_marginBottom="8dp"
     android:background="@drawable/bg_one_view_hidden_chip"
@@ -17,8 +18,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/one_view_text"
-        android:textSize="14sp"
-        android:maxLines="1" />
+        android:textSize="14sp" />
     <TextView
         android:id="@+id/lblChipCount"
         style="@style/SC.Text.Bold"

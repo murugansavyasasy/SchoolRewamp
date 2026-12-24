@@ -68,8 +68,6 @@
                 android:layout_weight="1"
                 android:text="@string/create_class_test"
                 android:textColor="@color/white"
-                android:maxLines="1"
-                android:ellipsize="end"
                 android:textSize="@dimen/twenty_four_sp" />
 
 
@@ -116,8 +114,6 @@
                 android:layout_marginStart="@dimen/eight"
                 android:text="@string/view_mark_analysis"
                 android:textColor="@color/white"
-                android:maxLines="1"
-                android:ellipsize="end"
                 android:gravity="start"
                 android:textSize="@dimen/fourteen_sp" />
 
@@ -130,8 +126,6 @@
                 android:layout_marginEnd="@dimen/ten"
                 android:text="@string/view_created_test"
                 android:textColor="@color/white"
-                android:maxLines="1"
-                android:ellipsize="end"
                 android:gravity="end"
                 android:textSize="@dimen/fourteen_sp" />
 

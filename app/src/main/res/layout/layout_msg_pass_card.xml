@@ -5,7 +5,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/lnrPassCard"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/eighty"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/eighty"
     android:background="@drawable/sc_msg_pass_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
@@ -34,8 +35,6 @@
             style="@style/SC.Text.Bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
             android:textAlignment="viewStart"
             android:textSize="@dimen/seventeen_sp" />
 
@@ -44,8 +43,6 @@
             style="@style/SC.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
             android:textAlignment="viewStart"
             android:textColor="@color/sc_ink_secondary"
             android:textSize="@dimen/thirteen_sp" />

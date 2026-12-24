@@ -21,9 +21,7 @@
         android:layout_marginStart="@dimen/ten"
         android:layout_marginEnd="@dimen/ten"
         android:layout_marginBottom="@dimen/ten"
-        android:ellipsize="end"
         android:gravity="center"
-        android:maxLines="1"
         android:text="filename.ext"
         android:textColor="@android:color/black" />
 

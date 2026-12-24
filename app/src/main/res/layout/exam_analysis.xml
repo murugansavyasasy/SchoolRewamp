@@ -232,7 +232,7 @@
                     <com.github.mikephil.charting.charts.BarChart
                         android:id="@+id/barChartSubjects"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/two_sixty"
+                        android:layout_height="@dimen/three_twenty"
                         android:layout_marginTop="@dimen/ten" />
 
                     <com.google.android.flexbox.FlexboxLayout
@@ -282,7 +282,7 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/lineChartTrend"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/two_fourty"
+                        android:layout_height="@dimen/three_hundred"
                         android:layout_marginTop="@dimen/ten" />
 
                 </LinearLayout>

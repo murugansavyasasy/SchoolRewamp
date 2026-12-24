@@ -40,8 +40,6 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text="Saran Raj"
                 android:textColor="@color/black" />
 
@@ -52,8 +50,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/eight"
-                android:ellipsize="end"
-                android:maxLines="3"
                 android:text="Saraajkjkn Raj"
                 android:textColor="@color/grey" />
 
@@ -64,8 +60,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/eight"
-                android:ellipsize="end"
-                android:maxLines="3"
                 android:text="Saraajkjkn Raj"
                 android:textColor="@color/grey" />
 
@@ -76,8 +70,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/eight"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text=" I - B "
                 android:textColor="@color/black"
                 android:visibility="gone" />
@@ -87,8 +79,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/eight"
-                android:ellipsize="end"
-                android:maxLines="2"
                 android:text="Blocked on : 25-10-2025 11.07 PM"
                 android:textColor="@color/grey"
                 android:textSize="@dimen/twele_sp" />

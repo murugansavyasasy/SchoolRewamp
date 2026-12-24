@@ -96,7 +96,10 @@
                         <TextView
                             android:id="@+id/lblHostName"
                             style="@style/SC.Text.Bold"
-                            android:layout_height="@dimen/twenty_four"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/twenty_four"
+                            android:paddingTop="@dimen/four"
+                            android:paddingBottom="@dimen/four"
                             android:layout_marginTop="@dimen/seven"
                             android:background="@drawable/sc_pt_duration_pill"
                             android:gravity="center"
@@ -104,7 +107,6 @@
                             android:paddingEnd="@dimen/nine"
                             android:textColor="@color/sc_primary_strong"
                             android:textSize="@dimen/thirteen_sp"
-                            android:maxLines="1"
                             tools:text="10 Minutes"
                             android:layout_width="wrap_content" />
                     </LinearLayout>
@@ -185,7 +187,8 @@
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
                     android:gravity="center"
-                    android:layout_height="@dimen/sc_btn_h"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/sc_btn_h"
                     android:layout_marginTop="@dimen/sixteen"
                     android:background="@drawable/sc_pt_btn_primary"
                     android:visibility="gone">
@@ -203,7 +206,6 @@
                         android:textColor="@color/white"
                         android:textSize="@dimen/sc_btn_sp"
                         android:layout_marginStart="@dimen/nine"
-                        android:maxLines="1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>

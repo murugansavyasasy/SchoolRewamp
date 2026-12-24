@@ -21,7 +21,8 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/sc_tp_pop_art_h"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/sc_tp_pop_art_h"
             android:layout_marginStart="@dimen/sc_tp_minus_six"
             android:layout_marginEnd="@dimen/sc_tp_minus_six"
             android:clipChildren="false"
@@ -47,8 +48,6 @@
                     style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:textAlignment="viewStart"
                     android:textColor="@color/sc_ink"
                     android:textSize="@dimen/fifteen_sp" />
@@ -68,7 +67,8 @@
                 <LinearLayout
                     android:id="@+id/lnrTpNoteDate"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/sc_tp_badge"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/sc_tp_badge"
                     android:layout_marginTop="@dimen/nine"
                     android:background="@drawable/sc_tp_deadline_chip"
                     android:gravity="center_vertical"
@@ -87,7 +87,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/four"
-                        android:maxLines="1"
                         android:textColor="@color/sc_tp_deadline"
                         android:textSize="@dimen/sc_tp_band_sp" />
                 </LinearLayout>
@@ -127,8 +126,6 @@
                         android:maxWidth="@dimen/sc_tp_chip_text_max"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
                         android:textAlignment="viewStart"
                         android:textColor="@color/sc_ink"
                         android:textSize="@dimen/fourteen_sp" />
@@ -139,8 +136,6 @@
                         android:maxWidth="@dimen/sc_tp_chip_text_max"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
                         android:textAlignment="viewStart"
                         android:textColor="@color/sc_ink_secondary"
                         android:textSize="@dimen/sc_tp_chip_sub_sp" />

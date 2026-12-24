@@ -15,7 +15,7 @@
     <dimen name="sc_tp_success_sp">24sp</dimen>
     <dimen name="sc_tp_avatar_big_sp">30sp</dimen>
     <dimen name="sc_tp_line_desc">4dp</dimen>
-    <dimen name="sc_tp_field_h">54dp</dimen>
+    <dimen name="sc_tp_field_h">@dimen/sc_field_h</dimen>
     <dimen name="sc_tp_title_h">52dp</dimen>
     <dimen name="sc_tp_desc_h">122dp</dimen>
     <dimen name="sc_tp_date_h">74dp</dimen>

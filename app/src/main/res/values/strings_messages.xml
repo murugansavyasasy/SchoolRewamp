@@ -63,6 +63,7 @@
     <string name="sc_msg_school">School</string>
     <string name="sc_msg_none_yet">None yet</string>
     <string name="sc_msg_search_groups">Search groups</string>
+    <string name="sc_msg_search_staff">Search staff</string>
     <string name="sc_msg_group_created_on">Group created on %1$s</string>
     <string name="sc_msg_review_title">Review and send</string>
     <string name="sc_msg_review_question">Are you sure you want to send?</string>

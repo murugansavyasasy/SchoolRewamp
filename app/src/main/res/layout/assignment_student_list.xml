@@ -65,8 +65,6 @@
             style="@style/CustomTextStylePoppinsBold"
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
             android:text=""
             android:textColor="@android:color/black"
             android:textSize="@dimen/fifteen_sp"

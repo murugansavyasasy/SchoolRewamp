@@ -11,7 +11,6 @@ import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
 import android.text.Editable
-import android.text.TextUtils
 import android.text.TextWatcher
 import android.util.Log
 import android.util.TypedValue
@@ -719,12 +718,7 @@ class MessageFromManagement : BaseActivity<MessageFromManagementBinding>(),
                 rytDescription.visibility = View.GONE
                 tvDescription.visibility = View.GONE
                 tvAudioTittle.visibility = View.GONE
-                tvAudioTittle.apply {
-                    text = data.title
-                    isSingleLine = true
-                    ellipsize = TextUtils.TruncateAt.END
-                    maxLines = 1
-                }
+                tvAudioTittle.text = data.title
                 if (data.is_emergency) {
                     lblEmergency.text = getString(R.string.emergency_voice)
                     imgEmergency.visibility = View.VISIBLE

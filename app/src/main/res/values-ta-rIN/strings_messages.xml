@@ -63,6 +63,7 @@
     <string name="sc_msg_school">பள்ளி</string>
     <string name="sc_msg_none_yet">இன்னும் இல்லை</string>
     <string name="sc_msg_search_groups">குழுக்களைத் தேடுக</string>
+    <string name="sc_msg_search_staff">பணியாளர்களைத் தேடுக</string>
     <string name="sc_msg_group_created_on">குழு உருவாக்கிய நாள் %1$s</string>
     <string name="sc_msg_review_title">சரிபார்த்து அனுப்புக</string>
     <string name="sc_msg_review_question">நிச்சயமாக அனுப்ப விரும்புகிறீர்களா?</string>

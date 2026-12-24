@@ -42,7 +42,7 @@
 
                 android:id="@+id/rlaSortSearch1"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/thirty_five"
+                android:layout_height="@dimen/sc_field_h"
                 android:layout_marginStart="@dimen/ten"
                 android:layout_marginTop="@dimen/ten"
                 android:layout_marginEnd="@dimen/ten"
@@ -114,7 +114,7 @@
                 <RelativeLayout
                     android:id="@+id/lnrSpinnner"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_below="@+id/header_text"
                     android:layout_marginStart="@dimen/ten"
                     android:layout_marginTop="@dimen/ten"

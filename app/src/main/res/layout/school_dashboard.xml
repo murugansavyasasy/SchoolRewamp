@@ -192,6 +192,7 @@
             app:itemIconPadding="@dimen/fourteen"
             app:itemIconSize="@dimen/fourty"
             app:itemIconTint="@null"
+            app:itemMaxLines="3"
             app:itemShapeAppearanceOverlay="@style/SC.Shape.DrawerItem"
             app:itemShapeFillColor="@color/sc_drawer_item_fill"
             app:itemShapeInsetBottom="@dimen/two"

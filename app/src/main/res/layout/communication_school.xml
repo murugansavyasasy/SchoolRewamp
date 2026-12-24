@@ -131,7 +131,6 @@
                                     style="@style/SC.Text.Bold"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:maxLines="1"
                                     android:text="@string/sc_msg_voice_call"
                                     android:textAlignment="viewStart"
                                     android:textSize="@dimen/fifteen_sp" />
@@ -140,7 +139,6 @@
                                     style="@style/SC.Text"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:maxLines="1"
                                     android:text="@string/sc_msg_voice_call_sub"
                                     android:textAlignment="viewStart"
                                     android:textColor="@color/sc_ink_secondary"
@@ -181,7 +179,6 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_below="@id/imgTextMessage"
-                                android:maxLines="1"
                                 android:text="@string/text_message"
                                 android:textAlignment="viewStart"
                                 android:textSize="@dimen/fifteen_sp" />
@@ -192,7 +189,6 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_below="@id/lblTextMessage"
-                                android:maxLines="1"
                                 android:text="@string/sc_msg_text_sub"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/sc_ink_secondary"
@@ -248,7 +244,6 @@
                                     android:layout_marginStart="@dimen/eight"
                                     android:layout_toEndOf="@id/imgVoiceMessage"
                                     android:duplicateParentState="true"
-                                    android:maxLines="1"
                                     android:text="@string/sc_msg_instant"
                                     android:textColor="@color/sc_msg_chip_content"
                                     android:textSize="@dimen/fifteen_sp" />
@@ -284,7 +279,6 @@
                                     android:layout_marginStart="@dimen/eight"
                                     android:layout_toEndOf="@id/imgScheduleCall"
                                     android:duplicateParentState="true"
-                                    android:maxLines="1"
                                     android:text="@string/sc_msg_scheduled"
                                     android:textColor="@color/sc_msg_chip_content"
                                     android:textSize="@dimen/fifteen_sp" />
@@ -850,7 +844,6 @@
                                                 android:layout_marginStart="@dimen/eight"
                                                 android:layout_weight="1"
                                                 android:gravity="end"
-                                                android:maxLines="1"
                                                 android:text=""
                                                 android:textColor="@color/sc_ink_secondary"
                                                 android:textSize="@dimen/twele_point_five_sp" />
@@ -1197,8 +1190,6 @@
                     style="@style/SC.Text.Bold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:maxLines="1"
-                    android:ellipsize="end"
                     android:text="@string/sc_msg_voice_call"
                     android:textAlignment="viewStart"
                     android:textSize="@dimen/sixteen_sp" />
@@ -1208,8 +1199,6 @@
                     style="@style/SC.Text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:maxLines="2"
-                    android:ellipsize="end"
                     android:textAlignment="viewStart"
                     android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/thirteen_sp" />

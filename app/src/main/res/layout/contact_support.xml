@@ -113,7 +113,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
                             android:fontFeatureSettings="tnum"
-                            android:maxLines="1"
                             android:text="+918939894902"
                             android:textSize="@dimen/nineteen_sp" />
                     </LinearLayout>
@@ -162,9 +161,7 @@
                         android:layout_marginTop="@dimen/eight"
                         android:background="?attr/selectableItemBackground"
                         android:drawablePadding="@dimen/ten"
-                        android:ellipsize="end"
                         android:gravity="center_vertical"
-                        android:maxLines="1"
                         android:minHeight="@dimen/fourty_eight"
                         android:paddingStart="@dimen/sixteen"
                         android:paddingEnd="@dimen/sixteen"
@@ -189,9 +186,7 @@
                         android:layout_below="@id/viewMailDivider"
                         android:background="?attr/selectableItemBackground"
                         android:drawablePadding="@dimen/ten"
-                        android:ellipsize="end"
                         android:gravity="center_vertical"
-                        android:maxLines="1"
                         android:minHeight="@dimen/fourty_eight"
                         android:paddingStart="@dimen/sixteen"
                         android:paddingEnd="@dimen/sixteen"

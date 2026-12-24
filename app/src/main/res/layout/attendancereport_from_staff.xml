@@ -64,7 +64,7 @@
                         <LinearLayout
                             android:id="@+id/linear_layout3"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/sc_field_h"
                             android:layout_marginTop="@dimen/ten"
                             android:background="@drawable/custom_rounded_background"
                             android:orientation="horizontal"
@@ -117,7 +117,7 @@
                         <LinearLayout
                             android:id="@+id/linear_layout5"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/sc_field_h"
                             android:layout_marginTop="@dimen/ten"
                             android:background="@drawable/custom_rounded_background"
                             android:orientation="horizontal"
@@ -165,7 +165,7 @@
 
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/fifty"
+                    android:layout_height="@dimen/sc_field_h"
                     android:layout_marginTop="@dimen/five"
                     android:background="@drawable/bg_white_light_radious">
 

@@ -40,7 +40,7 @@
         <RelativeLayout
             android:id="@+id/rytSearch"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/thirty_five"
+            android:layout_height="@dimen/sc_field_h"
             android:layout_below="@+id/studendreport"
             android:layout_margin="@dimen/ten"
             android:layout_marginStart="@dimen/ten"

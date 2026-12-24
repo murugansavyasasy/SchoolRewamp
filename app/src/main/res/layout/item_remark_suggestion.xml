@@ -9,6 +9,4 @@
     android:paddingBottom="@dimen/twele"
     android:textSize="@dimen/fourteen_sp"
     android:textColor="@android:color/black"
-    android:background="?attr/selectableItemBackground"
-    android:ellipsize="none"
-    android:maxLines="6" />
+    android:background="?attr/selectableItemBackground" />

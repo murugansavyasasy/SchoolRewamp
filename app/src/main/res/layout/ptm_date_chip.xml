@@ -6,7 +6,8 @@
     android:orientation="horizontal"
     android:layout_width="wrap_content"
     android:gravity="center_vertical"
-    android:layout_height="@dimen/thirty_eight"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/thirty_eight"
     android:layout_marginTop="@dimen/eight"
     android:layout_marginEnd="@dimen/eight"
     android:background="@drawable/sc_pt_date_chip"
@@ -25,7 +26,6 @@
         android:textSize="@dimen/sc_pt_pill_sp"
         android:textColor="@color/sc_primary_strong"
         android:layout_marginStart="@dimen/six"
-        android:maxLines="1"
         tools:text="23 Dec 2026"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content" />

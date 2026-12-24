@@ -41,7 +41,6 @@
                 style="@style/CustomTextStylePoppinsBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:singleLine="true"
                 android:text="Annual Day"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sixteen_sp" />
@@ -70,11 +69,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/five"
             android:layout_marginTop="@dimen/five"
-            android:ellipsize="end"
             android:autoLink="web"
             android:linksClickable="true"
-            android:lines="3"
-            android:maxLines="3"
             android:text="Festival 10:00 AM -17/07"
             android:textColor="@color/white"
             android:textSize="@dimen/thirteen_sp" />

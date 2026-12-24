@@ -50,7 +50,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:maxLines="1"
                 android:textSize="@dimen/twenty_sp"
                 android:visibility="gone"
                 tools:text="PDF" />
@@ -64,8 +63,6 @@
             android:layout_marginStart="@dimen/ten"
             android:layout_marginTop="@dimen/eight"
             android:layout_marginEnd="@dimen/ten"
-            android:ellipsize="middle"
-            android:singleLine="true"
             android:textColor="@color/sc_ink"
             android:textSize="@dimen/sc_tp_small_sp"
             tools:text="file_1786625584135.pdf" />
@@ -79,7 +76,6 @@
             android:layout_marginTop="@dimen/two"
             android:layout_marginEnd="@dimen/ten"
             android:layout_marginBottom="@dimen/ten"
-            android:maxLines="1"
             android:textColor="@color/sc_ink_secondary"
             android:textSize="@dimen/twele_sp"
             tools:text="3.72 MB" />
