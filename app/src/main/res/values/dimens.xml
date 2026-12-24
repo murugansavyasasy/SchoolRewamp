@@ -269,4 +269,186 @@
     <dimen name="one_sixteen">116dp</dimen>
     <dimen name="two_seventy">270dp</dimen>
     <dimen name="two_ninety_six">296dp</dimen>
+
+    <!-- ===== Attendance student list ===== -->
+    <dimen name="sc_atr_fifteen_point_five_sp">15.5sp</dimen>
+    <dimen name="sc_atr_sheet_panel">236dp</dimen>
+
+    <!-- ===== Buttons and fields (whole app) ===== -->
+    <!-- Every main / secondary action button of the app (Continue, Send, Cancel, OK ...): change the size here -->
+    <dimen name="sc_btn_h">48dp</dimen>
+    <!-- Every dropdown and search field: always as tall as the buttons -->
+    <dimen name="sc_field_h">@dimen/sc_btn_h</dimen>
+    <dimen name="sc_btn_sp">16sp</dimen>
+    <dimen name="sc_btn_radius">12dp</dimen>
+
+    <!-- ===== LSRW ===== -->
+    <dimen name="sc_lw_thirteen_point_five_sp">13.5sp</dimen>
+    <dimen name="sc_lw_nineteen_line">19sp</dimen>
+    <!-- empty podium digit positions (design viewBox 190x130) -->
+    <dimen name="sc_lw_podium_two_top">85dp</dimen>
+    <dimen name="sc_lw_podium_three_start">122dp</dimen>
+    <dimen name="sc_lw_podium_three_top">93dp</dimen>
+    <!-- report empty chart (design viewBox 320x206): bar letters under x = 54 / 112 / 170 / 228 -->
+    <dimen name="sc_lw_chart_width">320dp</dimen>
+    <dimen name="sc_lw_chart_height">206dp</dimen>
+    <dimen name="sc_lw_chart_letter_top">179dp</dimen>
+    <dimen name="sc_lw_chart_s_start">112dp</dimen>
+    <dimen name="sc_lw_chart_r_start">170dp</dimen>
+    <dimen name="sc_lw_chart_w_start">228dp</dimen>
+    <dimen name="sc_lw_month_pill_height">44dp</dimen>
+    <!-- New task skill tiles -->
+    <dimen name="sc_lw_tile_height">112dp</dimen>
+    <dimen name="sc_lw_tile_lift">-3dp</dimen>
+    <dimen name="sc_lw_letter_sp">46sp</dimen>
+    <dimen name="sc_lw_letter_line">50sp</dimen>
+    <!-- Task detail: letter on the raised skill key -->
+    <dimen name="sc_lw_key_sp">32sp</dimen>
+
+    <!-- ===== File picker sheet ===== -->
+    <dimen name="sc_pick_sheet_radius">28dp</dimen>
+    <dimen name="sc_pick_icon_box">60dp</dimen>
+    <dimen name="sc_pick_icon_radius">18dp</dimen>
+    <dimen name="sc_pick_pad">12dp</dimen>
+    <dimen name="sc_pick_label_sp">13.5sp</dimen>
+
+    <!-- ===== Date and time picker ===== -->
+    <dimen name="sc_picker_max_w">460dp</dimen>
+    <dimen name="sc_picker_big_sp">28sp</dimen>
+    <dimen name="sc_picker_days_h">276dp</dimen>
+    <dimen name="sc_picker_jump_h">50dp</dimen>
+    <dimen name="sc_picker_jump_page_h">308dp</dimen>
+    <dimen name="sc_picker_clock">264dp</dimen>
+    <dimen name="sc_picker_box_w">88dp</dimen>
+    <dimen name="sc_picker_box_h">80dp</dimen>
+    <dimen name="sc_picker_time_sp">42sp</dimen>
+    <dimen name="sc_picker_ampm_w">58dp</dimen>
+    <dimen name="sc_picker_ampm_sp">15.5sp</dimen>
+
+    <!-- ===== PTM meetings ===== -->
+    <dimen name="sc_pt_title_sp">20sp</dimen>
+    <dimen name="sc_pt_time_sp">17.5sp</dimen>
+    <dimen name="sc_pt_date_sp">13.5sp</dimen>
+    <dimen name="sc_pt_tab_sp">15.5sp</dimen>
+    <dimen name="sc_pt_pill_sp">14.5sp</dimen>
+    <dimen name="sc_pt_sheet_label_sp">30sp</dimen>
+    <dimen name="sc_pt_day_sp">15.5sp</dimen>
+    <dimen name="sc_pt_week_sp">12.5sp</dimen>
+    <dimen name="sc_pt_name_sp">16.5sp</dimen>
+    <dimen name="sc_pt_dial">64dp</dimen>
+    <dimen name="sc_pt_timeline_h">50dp</dimen>
+    <dimen name="sc_pt_create_h">42dp</dimen>
+    <dimen name="sc_pt_pill_h">38dp</dimen>
+    <dimen name="sc_pt_tab_h">50dp</dimen>
+    <dimen name="sc_pt_day_h">46dp</dimen>
+    <dimen name="sc_pt_day">40dp</dimen>
+    <dimen name="sc_pt_stamp_w">104dp</dimen>
+    <dimen name="sc_pt_stamp_h">42dp</dimen>
+    <dimen name="sc_pt_avatar">44dp</dimen>
+    <dimen name="sc_pt_chev">30dp</dimen>
+    <dimen name="sc_pt_minus_four">-4dp</dimen>
+    <dimen name="sc_pt_minus_two">-2dp</dimen>
+    <dimen name="sc_pt_minus_six">-6dp</dimen>
+    <dimen name="sc_pt_mini_avatar">30dp</dimen>
+    <dimen name="sc_pt_mini_avatar_overlap">-9dp</dimen>
+    <!-- create flow and slot details -->
+    <dimen name="sc_pt_label_sp">15.5sp</dimen>
+    <dimen name="sc_pt_small_sp">12.5sp</dimen>
+    <dimen name="sc_pt_field_h">@dimen/sc_field_h</dimen>
+    <dimen name="sc_pt_pick_h">@dimen/sc_field_h</dimen>
+    <dimen name="sc_pt_time_h">@dimen/sc_field_h</dimen>
+    <dimen name="sc_pt_tile_h">112dp</dimen>
+    <dimen name="sc_pt_rail_w">66dp</dimen>
+    <dimen name="sc_pt_slot_h">56dp</dimen>
+    <dimen name="sc_pt_sign_w">132dp</dimen>
+    <dimen name="sc_pt_sign_h">58dp</dimen>
+    <dimen name="sc_pt_sign_art_h">112dp</dimen>
+    <dimen name="sc_pt_sign_sp">26sp</dimen>
+
+    <!-- ===== Shared redesign ===== -->
+    <dimen name="sc_tablet_inset">0dp</dimen>
+    <!-- 16dp page gutter plus the tablet inset -->
+    <dimen name="sc_page_gutter">16dp</dimen>
+
+    <!-- ===== Save contacts popup ===== -->
+    <dimen name="sc_scp_illus_h">156dp</dimen>
+    <dimen name="sc_scp_rings_w">188dp</dimen>
+    <dimen name="sc_scp_rings_h">170dp</dimen>
+    <dimen name="sc_scp_card_w">232dp</dimen>
+    <dimen name="sc_scp_card_h">68dp</dimen>
+    <dimen name="sc_scp_card_top">50dp</dimen>
+    <dimen name="sc_scp_avatar">44dp</dimen>
+    <dimen name="sc_scp_logo">30dp</dimen>
+    <dimen name="sc_scp_tick">23dp</dimen>
+    <dimen name="sc_scp_tick_ring">2.5dp</dimen>
+    <dimen name="sc_scp_tick_offset">38.5dp</dimen>
+    <dimen name="sc_scp_check">11dp</dimen>
+    <dimen name="sc_scp_spam_start">126dp</dimen>
+    <dimen name="sc_scp_spam_lift">-16dp</dimen>
+    <dimen name="sc_scp_spam_h">26dp</dimen>
+    <dimen name="sc_scp_spam_radius">13dp</dimen>
+    <dimen name="sc_scp_warning">13dp</dimen>
+    <dimen name="sc_scp_spam_text">12.5sp</dimen>
+    <dimen name="sc_scp_twelve_sp">12sp</dimen>
+    <dimen name="sc_scp_line_16">16sp</dimen>
+    <dimen name="sc_scp_line_19">19sp</dimen>
+    <dimen name="sc_scp_cancel_h">46dp</dimen>
+    <dimen name="sc_scp_call_end">14dp</dimen>
+
+    <!-- ===== Tasks and projects ===== -->
+    <dimen name="sc_tp_label_sp">13.5sp</dimen>
+    <dimen name="sc_tp_small_sp">12.5sp</dimen>
+    <dimen name="sc_tp_tab_sp">13.5sp</dimen>
+    <dimen name="sc_tp_field_sp">16sp</dimen>
+    <dimen name="sc_tp_title_sp">21sp</dimen>
+    <dimen name="sc_tp_desc_sp">14.5sp</dimen>
+    <dimen name="sc_tp_attach_sp">15.5sp</dimen>
+    <dimen name="sc_tp_band_sp">11.5sp</dimen>
+    <dimen name="sc_tp_name_sp">15.5sp</dimen>
+    <dimen name="sc_tp_pop_body_sp">15.5sp</dimen>
+    <dimen name="sc_tp_pop_title_sp">22sp</dimen>
+    <dimen name="sc_tp_success_sp">24sp</dimen>
+    <dimen name="sc_tp_avatar_big_sp">30sp</dimen>
+    <dimen name="sc_tp_line_desc">4dp</dimen>
+    <dimen name="sc_tp_field_h">@dimen/sc_field_h</dimen>
+    <dimen name="sc_tp_title_h">52dp</dimen>
+    <dimen name="sc_tp_desc_h">122dp</dimen>
+    <dimen name="sc_tp_date_h">74dp</dimen>
+    <dimen name="sc_tp_date_tile_w">48dp</dimen>
+    <dimen name="sc_tp_date_tile_h">54dp</dimen>
+    <dimen name="sc_tp_band_h">18dp</dimen>
+    <dimen name="sc_tp_icon_box">38dp</dimen>
+    <dimen name="sc_tp_tab_h">34dp</dimen>
+    <dimen name="sc_tp_paper_w">148dp</dimen>
+    <dimen name="sc_tp_paper_h">44dp</dimen>
+    <dimen name="sc_tp_tile_h">126dp</dimen>
+    <dimen name="sc_tp_avatar">46dp</dimen>
+    <dimen name="sc_tp_check">26dp</dimen>
+    <dimen name="sc_tp_stack">36dp</dimen>
+    <dimen name="sc_tp_pop_art_h">136dp</dimen>
+    <dimen name="sc_tp_note_w">114dp</dimen>
+    <dimen name="sc_tp_chip_w">140dp</dimen>
+    <dimen name="sc_tp_ring">112dp</dimen>
+    <dimen name="sc_tp_avatar_big">72dp</dimen>
+    <dimen name="sc_tp_slip_w">34dp</dimen>
+    <dimen name="sc_tp_slip_h">42dp</dimen>
+    <dimen name="sc_tp_badge">22dp</dimen>
+    <dimen name="sc_tp_mini_avatar">32dp</dimen>
+    <dimen name="sc_tp_minus_ten">-10dp</dimen>
+    <dimen name="sc_tp_minus_two">-2dp</dimen>
+    <dimen name="sc_tp_minus_six">-6dp</dimen>
+    <dimen name="sc_tp_minus_eight">-8dp</dimen>
+    <dimen name="sc_tp_minus_thirteen">-13dp</dimen>
+    <dimen name="sc_tp_clip_x">132dp</dimen>
+    <dimen name="sc_tp_slip_x">126dp</dimen>
+    <dimen name="sc_tp_slip_box_w">45dp</dimen>
+    <dimen name="sc_tp_slip_box_h">53dp</dimen>
+    <dimen name="sc_tp_badge_ring">28dp</dimen>
+    <dimen name="sc_tp_more_h">26dp</dimen>
+    <dimen name="sc_tp_slip_line_h">3.5dp</dimen>
+    <dimen name="sc_tp_chip_sub_sp">12sp</dimen>
+    <dimen name="sc_tp_chip_text_max">96dp</dimen>
+    <dimen name="sc_tp_minus_five">-5dp</dimen>
+    <dimen name="sc_tp_minus_sixteen">-16dp</dimen>
+    <dimen name="sc_tp_att_h">112dp</dimen>
 </resources>

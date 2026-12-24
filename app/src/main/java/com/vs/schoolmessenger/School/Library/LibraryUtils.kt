@@ -14,6 +14,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.vs.schoolmessenger.Utils.matchNavBarToStatusBar
+import androidx.core.content.res.ResourcesCompat
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Library.BookStudentsModel.StudentBookDetail
 import com.vs.schoolmessenger.School.Library.BookStudentsModel.StudentIssuedBookData
@@ -340,7 +341,7 @@ object LibUtils {
         row.tvValue.text = v ?: "—"
         if (v == null) {
             row.tvValue.setTextColor(ContextCompat.getColor(container.context, R.color.lib_text_secondary))
-            row.tvValue.typeface = android.graphics.Typeface.DEFAULT
+            row.tvValue.typeface = ResourcesCompat.getFont(container.context, R.font.app_font_regular)
         } else if (mono) {
             row.tvValue.typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
         }

@@ -46,8 +46,8 @@ class AttendanceMarkCalendar(
     private val colorSunday = ContextCompat.getColor(context, R.color.sc_danger)
     private val colorDisabled = ContextCompat.getColor(context, R.color.sc_atm_day_disabled)
     private val colorWhite = ContextCompat.getColor(context, R.color.white)
-    private val fontBold: Typeface? = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
-    private val fontMedium: Typeface? = ResourcesCompat.getFont(context, R.font.anek_latin_medium)
+    private val fontBold: Typeface? = ResourcesCompat.getFont(context, R.font.app_font_bold)
+    private val fontMedium: Typeface? = ResourcesCompat.getFont(context, R.font.app_font_medium)
     private val selectedElevation = context.resources.getDimension(R.dimen.four)
 
     /** 6 rows x 7 columns, index = row * 7 + column (column 0 = Sunday). */

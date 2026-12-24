@@ -92,7 +92,7 @@
                 android:layout_width="@dimen/thirty_six"
                 android:layout_height="@dimen/thirty_six"
                 android:background="@drawable/sc_art_r10"
-                android:backgroundTint="@color/sc_art_tint">
+                android:backgroundTint="@color/sc_primary_soft">
 
                 <ImageView
                     android:layout_width="@dimen/twenty"

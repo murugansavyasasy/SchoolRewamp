@@ -431,7 +431,7 @@
                             android:layout_marginTop="@dimen/thirty"
                             android:layout_marginEnd="@dimen/ten"
                             android:background="@drawable/rect_btn_orange"
-                            android:fontFamily="@font/poppins_bold"
+                            android:fontFamily="@font/app_font_bold"
                             android:gravity="center"
                             android:text="@string/submit"
                             android:textColor="@color/white"
@@ -989,7 +989,7 @@
     <!--                        android:layout_marginTop="@dimen/thirty"-->
     <!--                        android:layout_marginEnd="@dimen/ten"-->
     <!--                        android:background="@drawable/rect_btn_orange"-->
-    <!--                        android:fontFamily="@font/poppins_bold"-->
+    <!--                        android:fontFamily="@font/app_font_bold"-->
     <!--                        android:gravity="center"-->
     <!--                        android:text="@string/submit"-->
     <!--                        android:textColor="@color/white"-->

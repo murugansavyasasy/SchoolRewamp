@@ -996,7 +996,7 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
             segment.isSelected = selected
             segment.elevation = if (selected) resources.getDimension(R.dimen.two) else 0f
             label.typeface = ResourcesCompat.getFont(
-                this, if (selected) R.font.anek_latin_bold else R.font.anek_latin_semibold
+                this, if (selected) R.font.app_font_bold else R.font.app_font_semibold
             )
         }
     }

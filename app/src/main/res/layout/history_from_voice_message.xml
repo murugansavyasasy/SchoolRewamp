@@ -385,7 +385,7 @@
                             android:layout_marginStart="@dimen/five"
                             android:layout_marginBottom="@dimen/five"
                             android:layout_toEndOf="@+id/imgSendText"
-                            android:fontFamily="@font/poppins_medium"
+                            android:fontFamily="@font/app_font_medium"
                             android:text="@string/select"
                             android:textColor="@color/white"
                             android:textSize="@dimen/fifteen_sp"

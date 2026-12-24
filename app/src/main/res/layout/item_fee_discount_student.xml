@@ -31,7 +31,7 @@
             android:id="@+id/tvAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_bold"
+            android:fontFamily="@font/app_font_bold"
             android:textColor="@color/fee_orange"
             android:textSize="@dimen/fourteen_sp"
             app:layout_constraintBottom_toBottomOf="@id/tvStudentName"

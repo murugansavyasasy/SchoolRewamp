@@ -71,7 +71,7 @@
                             android:id="@+id/tvName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semi_bold"
+                            android:fontFamily="@font/app_font_semibold"
                             android:textColor="@color/lib_text"
                             android:textSize="@dimen/twenty_one_sp"
                             tools:text="ANTONY S SHYAM" />

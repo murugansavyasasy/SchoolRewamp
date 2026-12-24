@@ -3,7 +3,7 @@
      then every row in its section and order: Account & security (change password, fingerprint switch),
      Preferences (notifications, language), Support (FAQ and Contact us as tiles, then terms, privacy,
      about / how-to (hidden, as before)), the "Exciting Features" tile, and a profile card under the title.
-     Feedback (rate us, report a bug, log out) and the app version are hidden (not in the design, D5). Each row keeps its id and LinearLayout type; switchFingerprint stays a Switch. -->
+     Feedback (rate us, report a bug, log out) and the app version are hidden (not in the design, D5). Each row keeps its id and LinearLayout type; switchFingerprint is the shared ScSwitch. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:paddingStart="@dimen/sc_tablet_inset"
@@ -242,12 +242,13 @@
                 android:textColor="@color/sc_ink"
                 android:textSize="@dimen/sixteen_sp" />
 
-            <Switch
+            <com.vs.schoolmessenger.Utils.ScSwitch
                 android:id="@+id/switchFingerprint"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:thumbTint="@color/white"
-                android:trackTint="@color/sc_primary_stroke" />
+                android:contentDescription="@string/enable_fingerprint_login"
+                android:paddingTop="@dimen/eight"
+                android:paddingBottom="@dimen/eight" />
         </LinearLayout>
 
     </LinearLayout>

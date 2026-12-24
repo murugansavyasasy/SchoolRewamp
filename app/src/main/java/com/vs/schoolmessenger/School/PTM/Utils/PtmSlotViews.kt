@@ -87,7 +87,7 @@ class PtmSlotRail @JvmOverloads constructor(
     private val dp = resources.displayMetrics.density
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
         textSize = resources.getDimension(R.dimen.sc_pt_week_sp)
         color = ContextCompat.getColor(context, R.color.sc_ink_secondary)
         textAlign = Paint.Align.RIGHT

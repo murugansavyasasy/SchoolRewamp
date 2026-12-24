@@ -27,7 +27,7 @@
             android:layout_gravity="top|start"
             android:layout_margin="@dimen/six"
             android:background="@drawable/bg_ad_badge"
-            android:fontFamily="@font/poppins_bold"
+            android:fontFamily="@font/app_font_bold"
             android:includeFontPadding="false"
             android:paddingHorizontal="@dimen/six"
             android:paddingVertical="@dimen/two"

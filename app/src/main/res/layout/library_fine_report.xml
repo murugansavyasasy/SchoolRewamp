@@ -94,7 +94,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_bold"
+                    android:fontFamily="@font/app_font_bold"
                     android:letterSpacing="0.08"
                     android:text="@string/lib_net_collected"
                     android:textColor="@color/color_b3ffffff"
@@ -105,7 +105,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/two"
-                    android:fontFamily="@font/poppins_semi_bold"
+                    android:fontFamily="@font/app_font_semibold"
                     android:textColor="@android:color/white"
                     android:textSize="@dimen/thirty_eight_sp"
                     tools:text="₹1,110.00" />
@@ -131,7 +131,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_regular"
+                            android:fontFamily="@font/app_font_regular"
                             android:text="@string/lib_fines_charged"
                             android:textColor="@color/lib_white_80"
                             android:textSize="@dimen/fourteen_sp" />
@@ -140,7 +140,7 @@
                             android:id="@+id/tvFinesCharged"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_bold"
+                            android:fontFamily="@font/app_font_bold"
                             android:textColor="@android:color/white"
                             android:textSize="@dimen/eighteen_sp"
                             tools:text="₹1,300.00" />
@@ -155,7 +155,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_regular"
+                            android:fontFamily="@font/app_font_regular"
                             android:text="@string/lib_discounts_given"
                             android:textColor="@color/lib_white_80"
                             android:textSize="@dimen/fourteen_sp" />
@@ -164,7 +164,7 @@
                             android:id="@+id/tvDiscountsGiven"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_bold"
+                            android:fontFamily="@font/app_font_bold"
                             android:textColor="@android:color/white"
                             android:textSize="@dimen/eighteen_sp"
                             tools:text="₹190.00" />
@@ -176,7 +176,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/fourteen"
-                    android:fontFamily="@font/inter_regular"
+                    android:fontFamily="@font/app_font_regular"
                     android:textColor="@color/lib_white_80"
                     android:textSize="@dimen/fourteen_sp"
                     tools:text="2 payments" />
@@ -199,7 +199,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_regular"
+                    android:fontFamily="@font/app_font_regular"
                     android:text="@string/lib_newest_first"
                     android:textColor="@color/lib_text_secondary"
                     android:textSize="@dimen/fourteen_sp" />

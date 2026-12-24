@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Text / icon on a filled button: white, grey when disabled -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:color="@color/sc_ink_disabled" android:state_enabled="false" />
     <item android:color="@color/white" />

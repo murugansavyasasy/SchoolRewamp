@@ -59,7 +59,7 @@ class OneViewOnlinePaymentAdapter(
                     ContextCompat.getColor(context, R.color.one_view_text_muted)
                 )
                 binding.rowOnlineTxnId.lblRowValue.typeface =
-                    ResourcesCompat.getFont(context, R.font.anek_latin_medium)
+                    ResourcesCompat.getFont(context, R.font.app_font_medium)
                 binding.rowOnlineTxnId.lblRowValue.textSize = 13f
             }
         }
@@ -70,7 +70,7 @@ class OneViewOnlinePaymentAdapter(
             row.lblRowValue.text = value
             row.lblRowValue.setTextColor(ContextCompat.getColor(context, R.color.one_view_text))
             row.lblRowValue.textSize = 14f
-            row.lblRowValue.typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+            row.lblRowValue.typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
         }
 
         private fun String?.orDash(): String = if (this.isNullOrBlank()) "—" else this.trim()

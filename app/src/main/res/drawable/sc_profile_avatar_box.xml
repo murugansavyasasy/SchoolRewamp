@@ -2,5 +2,5 @@
 <!-- Settings profile card avatar box: r14, brand tint (follows each flavor) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <corners android:radius="@dimen/fourteen" />
-    <solid android:color="@color/sc_art_tint" />
+    <solid android:color="@color/sc_primary_soft" />
 </shape>

@@ -156,7 +156,7 @@ class AssignmentCreate : BaseActivity<AssignmentBinding>(), AssignmentClickListe
         )
         applyScLightHeader(binding.statusBarBackground)
         binding.toolbarLayout.lblSchoolName.typeface =
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.anek_latin_semibold)
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.app_font_semibold)
         Constant.Remaining = MAX_FILES
 
 

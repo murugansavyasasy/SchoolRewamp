@@ -121,7 +121,7 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
         binding.toolbarLayout.lblSchoolName.apply {
             text = isStaffDetails!!.school_name
             visibility = View.VISIBLE
-            typeface = ResourcesCompat.getFont(this@PTM, R.font.anek_latin_semibold)
+            typeface = ResourcesCompat.getFont(this@PTM, R.font.app_font_semibold)
         }
 
         loadData()
@@ -575,7 +575,7 @@ class PTM : BaseActivity<PtmStaffBinding>(), View.OnClickListener, StaffSlotClic
     private fun styleTab(icon: ImageView, label: TextView, line: View, on: Boolean, iconOn: Int, iconOff: Int) {
         icon.setImageResource(if (on) iconOn else iconOff)
         label.setTextColor(ContextCompat.getColor(this, if (on) R.color.sc_primary_strong else R.color.sc_ink_secondary))
-        label.typeface = ResourcesCompat.getFont(this, if (on) R.font.anek_latin_bold else R.font.anek_latin_semibold)
+        label.typeface = ResourcesCompat.getFont(this, if (on) R.font.app_font_bold else R.font.app_font_semibold)
         line.visibility = if (on) View.VISIBLE else View.INVISIBLE
     }
 

@@ -22,7 +22,7 @@
             android:id="@+id/tvLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/inter_regular"
+            android:fontFamily="@font/app_font_regular"
             android:textColor="@color/lib_text_secondary"
             android:textSize="@dimen/sixteen_sp"
             tools:text="Book ID" />
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/sixteen"
             android:layout_weight="1"
-            android:fontFamily="@font/inter_bold"
+            android:fontFamily="@font/app_font_bold"
             android:gravity="end"
             android:textColor="@color/lib_text"
             android:textSize="@dimen/sixteen_sp"

@@ -260,7 +260,7 @@
                 android:layout_width="@dimen/fourty"
                 android:layout_height="@dimen/fourty"
                 android:background="@drawable/sc_ob_r12"
-                android:backgroundTint="@color/sc_ob_tint">
+                android:backgroundTint="@color/sc_primary_soft">
 
                 <ImageView
                     android:layout_width="@dimen/twenty_four"
@@ -408,7 +408,7 @@
                 android:layout_height="@dimen/twenty_two"
                 android:layout_marginStart="@dimen/six"
                 android:background="@drawable/sc_ob_r7"
-                android:backgroundTint="@color/sc_ob_tint" />
+                android:backgroundTint="@color/sc_primary_soft" />
             <View
                 android:layout_width="@dimen/fourty_nine_point_six"
                 android:layout_height="@dimen/twenty_two"
@@ -433,7 +433,7 @@
                 android:layout_height="@dimen/twenty_two"
                 android:layout_marginStart="@dimen/six"
                 android:background="@drawable/sc_ob_r7"
-                android:backgroundTint="@color/sc_ob_tint" />
+                android:backgroundTint="@color/sc_primary_soft" />
             <View
                 android:layout_width="@dimen/hundred_five_point_two"
                 android:layout_height="@dimen/twenty_two"
@@ -458,7 +458,7 @@
                 android:layout_width="@dimen/fourty_nine_point_six"
                 android:layout_height="@dimen/twenty_two"
                 android:background="@drawable/sc_ob_r7"
-                android:backgroundTint="@color/sc_ob_tint" />
+                android:backgroundTint="@color/sc_primary_soft" />
             <View
                 android:layout_width="@dimen/hundred_five_point_two"
                 android:layout_height="@dimen/twenty_two"

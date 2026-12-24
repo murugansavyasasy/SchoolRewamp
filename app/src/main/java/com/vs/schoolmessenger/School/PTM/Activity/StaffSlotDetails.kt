@@ -59,7 +59,7 @@ class StaffSlotDetails : BaseActivity<PtmStaffSlotDetailsBinding>(),
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
         binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
         binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
-        binding.toolbarLayout.lblSchoolName.typeface = ResourcesCompat.getFont(this, R.font.anek_latin_semibold)
+        binding.toolbarLayout.lblSchoolName.typeface = ResourcesCompat.getFont(this, R.font.app_font_semibold)
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
 

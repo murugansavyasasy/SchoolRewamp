@@ -32,7 +32,7 @@ class HolidayTimelineView @JvmOverloads constructor(
     private val tickPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = 12f * resources.displayMetrics.scaledDensity
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_semibold)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_semibold)
     }
     private val rect = RectF()
 

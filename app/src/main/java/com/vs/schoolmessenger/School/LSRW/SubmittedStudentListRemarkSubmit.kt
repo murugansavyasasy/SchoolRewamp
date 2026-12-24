@@ -71,7 +71,7 @@ class SubmittedStudentListRemarkSubmit : BaseActivity<LsrwSubmissionReviewBindin
                 .mapNotNull { it?.trim()?.takeIf(String::isNotEmpty) }.joinToString(" - ")
             lblSchoolName.visibility = if (lblSchoolName.text.isEmpty()) View.GONE else View.VISIBLE
             lblSchoolName.typeface =
-                ResourcesCompat.getFont(this@SubmittedStudentListRemarkSubmit, R.font.anek_latin_semibold)
+                ResourcesCompat.getFont(this@SubmittedStudentListRemarkSubmit, R.font.app_font_semibold)
             imgSearchToolBar.visibility = View.GONE
             layoutCreateSlot.visibility = View.GONE
             rlaSpinner.visibility = View.GONE

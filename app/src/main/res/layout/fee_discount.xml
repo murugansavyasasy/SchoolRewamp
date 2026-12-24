@@ -367,7 +367,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/three"
-                                    android:fontFamily="@font/poppins_bold"
+                                    android:fontFamily="@font/app_font_bold"
                                     android:textColor="@color/fee_orange"
                                     android:textSize="@dimen/twenty_sp" />
                             </LinearLayout>
@@ -390,7 +390,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/three"
-                                    android:fontFamily="@font/poppins_bold"
+                                    android:fontFamily="@font/app_font_bold"
                                     android:textColor="@color/fee_blue"
                                     android:textSize="@dimen/twenty_sp" />
                             </LinearLayout>

@@ -160,9 +160,9 @@ class SettingsFragment : Fragment(), View.OnClickListener {
             binding.lnrEnableFingerPrint.visibility = View.GONE
         }
 
-        binding.switchFingerprint.isChecked =
-            SharedPreference.isFingerprintEnabled(requireActivity())
-        binding.switchFingerprint.setOnCheckedChangeListener { _, isChecked ->
+        binding.switchFingerprint.setChecked(SharedPreference.isFingerprintEnabled(requireActivity()))
+        binding.switchFingerprint.setOnClickListener {
+            val isChecked = binding.switchFingerprint.isChecked()
             SharedPreference.setFingerprintEnabled(requireActivity(), isChecked)
             Toast.makeText(
                 requireActivity(),

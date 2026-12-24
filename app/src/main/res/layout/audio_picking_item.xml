@@ -36,7 +36,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="@dimen/six"
                 android:layout_toEndOf="@id/imgPlayAudio"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="@font/app_font_medium"
                 android:gravity="center"
                 android:minWidth="@dimen/thirty_six"
                 android:text="0:00"
@@ -51,7 +51,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="@dimen/ten"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="@font/app_font_medium"
                 android:text="0:00"
                 android:textColor="@color/black"
                 android:textSize="@dimen/fourteen_sp" />

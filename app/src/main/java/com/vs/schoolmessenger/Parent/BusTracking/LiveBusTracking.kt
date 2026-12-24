@@ -41,6 +41,7 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
 import com.vs.schoolmessenger.Parent.BusTracking.Model.BusList.BusListData
+import androidx.core.content.res.ResourcesCompat
 import com.vs.schoolmessenger.R
 import org.maplibre.android.location.LocationComponentActivationOptions
 import org.maplibre.android.location.LocationComponentOptions
@@ -1123,10 +1124,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
             textSize = textSizePx
             isAntiAlias = true
             textAlign = android.graphics.Paint.Align.CENTER
-            typeface = android.graphics.Typeface.create(
-                android.graphics.Typeface.DEFAULT,
-                android.graphics.Typeface.BOLD
-            )
+            typeface = ResourcesCompat.getFont(this@LiveBusTracking, R.font.app_font_bold)
         }
 
         val textWidth = textPaint.measureText(stopName)

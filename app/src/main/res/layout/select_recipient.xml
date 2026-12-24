@@ -274,7 +274,7 @@
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/entire_school"
-                            android:textColor="@color/sc_recip_label"
+                            android:textColor="@color/sc_chip_toggle_text"
                             android:textSize="@dimen/twele_point_five_sp"
                             app:drawableTopCompat="@drawable/sc_recip_tile_buildings" />
 
@@ -291,7 +291,7 @@
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/Standards"
-                            android:textColor="@color/sc_recip_label"
+                            android:textColor="@color/sc_chip_toggle_text"
                             android:textSize="@dimen/twele_point_five_sp"
                             app:drawableTopCompat="@drawable/sc_recip_tile_chalkboard" />
 
@@ -308,7 +308,7 @@
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/section_student"
-                            android:textColor="@color/sc_recip_label"
+                            android:textColor="@color/sc_chip_toggle_text"
                             android:textSize="@dimen/twele_point_five_sp"
                             app:drawableTopCompat="@drawable/sc_recip_tile_student" />
 
@@ -325,7 +325,7 @@
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/Groups"
-                            android:textColor="@color/sc_recip_label"
+                            android:textColor="@color/sc_chip_toggle_text"
                             android:textSize="@dimen/twele_point_five_sp"
                             app:drawableTopCompat="@drawable/sc_recip_tile_users_three" />
 
@@ -342,7 +342,7 @@
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
                             android:text="@string/staff"
-                            android:textColor="@color/sc_recip_label"
+                            android:textColor="@color/sc_chip_toggle_text"
                             android:textSize="@dimen/twele_point_five_sp"
                             app:drawableTopCompat="@drawable/sc_recip_tile_id_badge" />
                     </LinearLayout>

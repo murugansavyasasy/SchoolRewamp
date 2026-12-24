@@ -32,7 +32,7 @@
             android:layout_width="@dimen/thirty_six"
             android:layout_height="@dimen/thirty_six"
             android:background="@drawable/sc_ob_r11"
-            android:backgroundTint="@color/sc_ob_tint">
+            android:backgroundTint="@color/sc_primary_soft">
 
             <ImageView
                 android:layout_width="@dimen/twenty"
@@ -126,7 +126,7 @@
                 android:layout_width="@dimen/fourty"
                 android:layout_height="@dimen/fourty"
                 android:background="@drawable/sc_ob_r12"
-                android:backgroundTint="@color/sc_ob_tint">
+                android:backgroundTint="@color/sc_primary_soft">
 
                 <ImageView
                     android:layout_width="@dimen/twenty_four"
@@ -180,7 +180,7 @@
                 android:layout_height="@dimen/twenty_six"
                 android:layout_marginStart="@dimen/twele"
                 android:background="@drawable/sc_ob_r13"
-                android:backgroundTint="@color/sc_ob_tint"
+                android:backgroundTint="@color/sc_primary_soft"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingHorizontal="@dimen/ten">

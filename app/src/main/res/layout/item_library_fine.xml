@@ -33,7 +33,7 @@
                 android:id="@+id/tvName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/app_font_bold"
                 android:textColor="@color/lib_text"
                 android:textSize="@dimen/seventeen_sp"
                 tools:text="APSAR M" />
@@ -42,7 +42,7 @@
                 android:id="@+id/tvMeta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_regular"
+                android:fontFamily="@font/app_font_regular"
                 android:textColor="@color/lib_text_secondary"
                 android:textSize="@dimen/thirteen_sp"
                 tools:text="Student · SS-348 · PrKG – A6" />
@@ -58,7 +58,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_regular"
+                android:fontFamily="@font/app_font_regular"
                 android:text="@string/lib_paid_on"
                 android:textColor="@color/lib_text_secondary"
                 android:textSize="@dimen/thirteen_sp" />
@@ -67,7 +67,7 @@
                 android:id="@+id/tvPaidOn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/app_font_bold"
                 android:textColor="@color/lib_text"
                 android:textSize="@dimen/fifteen_sp"
                 tools:text="10 Nov 2025" />
@@ -100,7 +100,7 @@
                 android:id="@+id/tvBookName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/app_font_bold"
                 android:textColor="@color/lib_text"
                 android:textSize="@dimen/sixteen_sp"
                 tools:text="Story book tamil" />
@@ -178,7 +178,7 @@
             android:layout_width="@dimen/zero"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="@font/inter_regular"
+            android:fontFamily="@font/app_font_regular"
             android:textColor="@color/lib_text_secondary"
             android:textSize="@dimen/fourteen_sp"
             android:visibility="gone"
@@ -189,7 +189,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
-            android:fontFamily="@font/inter_bold"
+            android:fontFamily="@font/app_font_bold"
             android:padding="@dimen/four"
             android:gravity="end"
             android:text="@string/lib_view_receipt"

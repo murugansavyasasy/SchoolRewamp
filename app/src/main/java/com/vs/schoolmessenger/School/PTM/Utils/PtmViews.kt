@@ -143,7 +143,7 @@ class PtmDayTimeline @JvmOverloads constructor(
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_semibold)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_semibold)
     }
     private val dash = DashPathEffect(floatArrayOf(4f, 4f), 0f)
     private val rect = RectF()

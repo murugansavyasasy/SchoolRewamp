@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Redesign tint: PrimaryColor at 0.09 alpha (follows the white-label flavor colour) -->
+<!-- Light brand tint: PrimaryColor at 0.09 alpha (follows each school app colour). Also used by the onboarding and sign-in art. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:alpha="0.09" android:color="@color/PrimaryColor" />
 </selector>

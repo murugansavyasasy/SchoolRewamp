@@ -459,7 +459,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/fifteen"
                     android:background="@drawable/background_radius_button"
-                    android:fontFamily="@font/poppins_bold"
+                    android:fontFamily="@font/app_font_bold"
                     android:gravity="center"
                     android:padding="@dimen/ten"
                     android:text="@string/apply_for_leave"
@@ -475,7 +475,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/fifteen"
                     android:background="@drawable/background_radius_button"
-                    android:fontFamily="@font/poppins_bold"
+                    android:fontFamily="@font/app_font_bold"
                     android:gravity="center"
                     android:padding="@dimen/ten"
                     android:text="@string/update_leave"
@@ -989,7 +989,7 @@
     <!--                android:layout_height="wrap_content"-->
     <!--                android:layout_marginTop="@dimen/fifteen"-->
     <!--                android:background="@drawable/background_radius_button"-->
-    <!--                android:fontFamily="@font/poppins_bold"-->
+    <!--                android:fontFamily="@font/app_font_bold"-->
     <!--                android:gravity="center"-->
     <!--                android:padding="@dimen/ten"-->
     <!--                android:text="@string/apply_for_leave"-->
@@ -1005,7 +1005,7 @@
     <!--                android:layout_height="wrap_content"-->
     <!--                android:layout_marginTop="@dimen/fifteen"-->
     <!--                android:background="@drawable/background_radius_button"-->
-    <!--                android:fontFamily="@font/poppins_bold"-->
+    <!--                android:fontFamily="@font/app_font_bold"-->
     <!--                android:gravity="center"-->
     <!--                android:padding="@dimen/ten"-->
     <!--                android:text="@string/update_leave"-->

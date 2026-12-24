@@ -45,7 +45,7 @@
                 android:layout_width="@dimen/zero"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/app_font_bold"
                 android:textColor="@color/lib_text"
                 android:textSize="@dimen/seventeen_sp"
                 tools:text="Issued" />
@@ -54,7 +54,7 @@
                 android:id="@+id/tvStepDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_regular"
+                android:fontFamily="@font/app_font_regular"
                 android:textColor="@color/lib_text_secondary"
                 android:textSize="@dimen/fifteen_sp"
                 tools:text="12 Jul 2025" />
@@ -65,7 +65,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/two"
-            android:fontFamily="@font/inter_medium"
+            android:fontFamily="@font/app_font_medium"
             android:gravity="center_vertical"
             android:textColor="@color/lib_overdue_text"
             android:textSize="@dimen/fourteen_sp"

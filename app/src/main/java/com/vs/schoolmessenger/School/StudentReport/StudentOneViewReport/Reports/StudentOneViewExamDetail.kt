@@ -123,7 +123,7 @@ class StudentOneViewExamDetail : BaseActivity<StudentOneViewExamDetailBinding>()
         }
         total.lblMarksResult.text = resultText
         total.lblMarksResult.setTextColor(ContextCompat.getColor(this, resultColor))
-        val bold = ResourcesCompat.getFont(this, R.font.anek_latin_bold)
+        val bold = ResourcesCompat.getFont(this, R.font.app_font_bold)
         listOf(total.lblMarksSubject, total.lblMarksObtained, total.lblMarksPercent, total.lblMarksGrade,
             total.lblMarksResult).forEach { it.typeface = bold }
         total.viewMarksDivider.visibility = View.GONE
@@ -131,7 +131,7 @@ class StudentOneViewExamDetail : BaseActivity<StudentOneViewExamDetailBinding>()
 
     private fun styleHeader(row: ItemOneViewMarksRowBinding) {
         val muted = ContextCompat.getColor(this, R.color.one_view_text_muted)
-        val medium: Typeface? = ResourcesCompat.getFont(this, R.font.anek_latin_bold)
+        val medium: Typeface? = ResourcesCompat.getFont(this, R.font.app_font_bold)
         row.lblMarksSubject.text = getString(R.string.one_view_exam_subject)
         row.lblMarksObtained.text = getString(R.string.one_view_exam_marks)
         row.lblMarksPercent.text = getString(R.string.one_view_exam_percent_col)

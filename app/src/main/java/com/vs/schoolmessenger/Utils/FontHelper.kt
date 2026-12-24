@@ -7,7 +7,7 @@ import com.vs.schoolmessenger.R
 
 object FontHelper {
     fun applyFont(view: View, context: Context) {
-        val typeface = ResourcesCompat.getFont(context, R.font.poppins_regular)
+        val typeface = ResourcesCompat.getFont(context, R.font.app_font_regular)
 
         if (view is ViewGroup) {
             for (i in 0 until view.childCount) {

@@ -73,7 +73,7 @@ class TaskDetail : BaseActivity<TpTaskDetailBinding>() {
             lblParentToolBar.text = Constant.isSelectedMenuName
             lblSchoolName.text = staff?.school_name
             lblSchoolName.visibility = View.VISIBLE
-            lblSchoolName.typeface = ResourcesCompat.getFont(this@TaskDetail, R.font.anek_latin_semibold)
+            lblSchoolName.typeface = ResourcesCompat.getFont(this@TaskDetail, R.font.app_font_semibold)
             imgSearchToolBar.visibility = View.GONE
             layoutCreateSlot.visibility = View.GONE
             rlaSpinner.visibility = View.GONE

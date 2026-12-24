@@ -2,5 +2,5 @@
 <!-- Settings profile card role chip: r7, brand tint (follows each flavor) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <corners android:radius="@dimen/seven" />
-    <solid android:color="@color/sc_art_tint" />
+    <solid android:color="@color/sc_primary_soft" />
 </shape>

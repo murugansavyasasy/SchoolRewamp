@@ -287,7 +287,7 @@ class StudentOneViewFee : BaseActivity<StudentOneViewFeeBinding>() {
             tab.background = null
             tab.elevation = 0f
         }
-        tab.typeface = ResourcesCompat.getFont(this, if (selected) R.font.anek_latin_bold else R.font.anek_latin_semibold)
+        tab.typeface = ResourcesCompat.getFont(this, if (selected) R.font.app_font_bold else R.font.app_font_semibold)
         tab.setTextColor(
             ContextCompat.getColor(this, if (selected) R.color.one_view_text else R.color.one_view_text_secondary)
         )

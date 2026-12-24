@@ -70,7 +70,7 @@ class FaqAdapter(
             // Redesign: open row is tinted (activated), its question bold; no divider under the last row
             itemView.isActivated = isExpanded
             question.typeface = ResourcesCompat.getFont(
-                context, if (isExpanded) R.font.anek_latin_bold else R.font.anek_latin_semibold
+                context, if (isExpanded) R.font.app_font_bold else R.font.app_font_semibold
             )
             itemView.findViewById<View>(R.id.viewFaqDivider).visibility =
                 if (position == itemList.size - 1) View.GONE else View.VISIBLE

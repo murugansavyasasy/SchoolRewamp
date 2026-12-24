@@ -502,7 +502,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/Send"
-                    android:textColor="@color/sc_nb_cta_content"
+                    android:textColor="@color/sc_btn_primary_text"
                     android:textSize="@dimen/sc_btn_sp" />
 
                 <ImageView
@@ -512,7 +512,7 @@
                     android:layout_marginStart="@dimen/eight"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_sc_paper_plane_tilt_bold"
-                    app:tint="@color/sc_nb_cta_content" />
+                    app:tint="@color/sc_btn_primary_text" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

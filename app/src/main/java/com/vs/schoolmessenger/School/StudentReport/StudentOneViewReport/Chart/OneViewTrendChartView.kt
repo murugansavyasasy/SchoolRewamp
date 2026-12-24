@@ -67,11 +67,11 @@ class OneViewTrendChartView @JvmOverloads constructor(
     private val axisTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.one_view_text_muted)
         textSize = dp(11f); textAlign = Paint.Align.RIGHT
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_medium)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_medium)
     }
     private val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = dp(12f) }
-    private val labelRegular = ResourcesCompat.getFont(context, R.font.anek_latin_semibold)
-    private val labelBold = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+    private val labelRegular = ResourcesCompat.getFont(context, R.font.app_font_semibold)
+    private val labelBold = ResourcesCompat.getFont(context, R.font.app_font_bold)
 
     fun setData(labels: List<String>, lines: List<Line>, selectedIndex: Int) {
         this.labels = labels

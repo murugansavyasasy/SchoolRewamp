@@ -168,7 +168,7 @@ object MessagesSteps {
             )
         )
         label.typeface = ResourcesCompat.getFont(
-            context, if (step == current) R.font.anek_latin_bold else R.font.anek_latin_medium
+            context, if (step == current) R.font.app_font_bold else R.font.app_font_medium
         ) ?: Typeface.DEFAULT
     }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE ONE PLACE FOR THE APP FONT.
+     To change the font everywhere: add the new .ttf files to res/font and change the 4 values below.
+     Everywhere else use only these names: @font/app_font_... in XML, R.font.app_font_... in Kotlin.
+     Never use a font file name (anek_latin_bold, ...) directly in a screen, style or class. -->
+<resources>
+    <item name="app_font_regular" type="font">@font/anek_latin_regular</item>
+    <item name="app_font_medium" type="font">@font/anek_latin_medium</item>
+    <item name="app_font_semibold" type="font">@font/anek_latin_semibold</item>
+    <item name="app_font_bold" type="font">@font/anek_latin_bold</item>
+</resources>

@@ -64,7 +64,7 @@ object TpSendPopups {
         container.removeAllViews()
         val size = activity.dp(sizeDp).toInt()
         val overlap = activity.dp(6f).toInt()
-        val bold = ResourcesCompat.getFont(activity, R.font.anek_latin_bold)
+        val bold = ResourcesCompat.getFont(activity, R.font.app_font_bold)
         fun circle(index: Int) = TextView(activity).apply {
             layoutParams = LinearLayout.LayoutParams(size, size).apply {
                 if (index > 0) marginStart = -overlap

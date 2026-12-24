@@ -101,7 +101,7 @@ class LsrwTaskDetail : BaseActivity<LsrwTaskDetailBinding>() {
             lblParentToolBar.text = getString(R.string.lsrw)
             lblSchoolName.text = getString(R.string.sc_lw_subtitle)
             lblSchoolName.visibility = View.VISIBLE
-            lblSchoolName.typeface = ResourcesCompat.getFont(this@LsrwTaskDetail, R.font.anek_latin_semibold)
+            lblSchoolName.typeface = ResourcesCompat.getFont(this@LsrwTaskDetail, R.font.app_font_semibold)
             imgSearchToolBar.visibility = View.GONE
             layoutCreateSlot.visibility = View.GONE
             rlaSpinner.visibility = View.GONE

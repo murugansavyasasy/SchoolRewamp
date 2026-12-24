@@ -37,7 +37,7 @@
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:layout_marginEnd="@dimen/eight"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/app_font_medium"
         android:textColor="@color/black"
         android:textSize="@dimen/fourteen_sp" />
 

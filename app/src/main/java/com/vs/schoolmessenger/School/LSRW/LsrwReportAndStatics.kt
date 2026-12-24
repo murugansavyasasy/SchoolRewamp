@@ -214,7 +214,7 @@ class LsrwReportAndStatics : BaseActivity<LsrwReportstaticsBinding>(), View.OnCl
                 val view = super.getView(position, convertView, parent) as TextView
                 view.setTextColor(ContextCompat.getColor(context, R.color.sc_primary_strong))
                 view.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.fifteen_sp))
-                view.typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+                view.typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
                 // absolute side: the spinner measures this view detached, before a relative (start) drawable resolves
                 val rtl = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
                 view.setCompoundDrawablesWithIntrinsicBounds(

@@ -1,9 +1,9 @@
 package com.vs.schoolmessenger.School.ClassTest
 
-import android.graphics.Typeface
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.vs.schoolmessenger.R
 
 object StepIndicatorHelper {
@@ -48,21 +48,21 @@ object StepIndicatorHelper {
                     stepView.text = "✓"
                     stepView.setTextColor(whiteColor)
                     labelView.setTextColor(primaryColor)
-                    labelView.setTypeface(null, Typeface.BOLD)
+                    labelView.typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
                 }
                 stepNumber == currentStep -> {
                     stepView.background = ContextCompat.getDrawable(context, R.drawable.bg_step_active)
                     stepView.text = stepNumber.toString()
                     stepView.setTextColor(primaryColor)
                     labelView.setTextColor(primaryColor)
-                    labelView.setTypeface(null, Typeface.BOLD)
+                    labelView.typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
                 }
                 else -> {
                     stepView.background = ContextCompat.getDrawable(context, R.drawable.bg_step_inactive)
                     stepView.text = stepNumber.toString()
                     stepView.setTextColor(greyColor)
                     labelView.setTextColor(greyColor)
-                    labelView.setTypeface(null, Typeface.NORMAL)
+                    labelView.typeface = ResourcesCompat.getFont(context, R.font.app_font_regular)
                 }
             }
             if (index < lineViews.size) {

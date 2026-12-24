@@ -26,7 +26,7 @@ object AcademicYearSheet {
             row.lblYear.text = year.year
             if (selected) {
                 row.root.setBackgroundResource(R.drawable.bg_sr_year_row_on)
-                row.lblYear.typeface = ResourcesCompat.getFont(activity, R.font.anek_latin_bold)
+                row.lblYear.typeface = ResourcesCompat.getFont(activity, R.font.app_font_bold)
                 row.imgYearArrow.visibility = View.GONE
                 row.imgYearCheck.visibility = View.VISIBLE
             }

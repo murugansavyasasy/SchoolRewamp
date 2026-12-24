@@ -822,7 +822,7 @@
                             android:gravity="center"
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
-                            android:textColor="@color/sc_pt_chip_text"
+                            android:textColor="@color/sc_msg_chip_content"
                             android:textSize="@dimen/fourteen_sp" />
 
                         <TextView
@@ -839,7 +839,7 @@
                             android:gravity="center"
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
-                            android:textColor="@color/sc_pt_chip_text"
+                            android:textColor="@color/sc_msg_chip_content"
                             android:textSize="@dimen/fourteen_sp" />
 
                         <TextView
@@ -856,7 +856,7 @@
                             android:gravity="center"
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
-                            android:textColor="@color/sc_pt_chip_text"
+                            android:textColor="@color/sc_msg_chip_content"
                             android:textSize="@dimen/fourteen_sp" />
 
                         <TextView
@@ -873,7 +873,7 @@
                             android:gravity="center"
                             android:breakStrategy="balanced"
                             android:textAlignment="center"
-                            android:textColor="@color/sc_pt_chip_text"
+                            android:textColor="@color/sc_msg_chip_content"
                             android:textSize="@dimen/fourteen_sp" />
                     </LinearLayout>
                 </LinearLayout>

@@ -53,13 +53,13 @@ fun Activity.applyScLightHeader(statusBarBg: View) {
     findViewById<TextView>(R.id.lblParentToolBar)?.apply {
         setTextColor(ContextCompat.getColor(context, R.color.sc_ink))
         setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.nineteen_sp))
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
         maxLines = Int.MAX_VALUE // a long title wraps, it is never cut
     }
     findViewById<TextView>(R.id.lblSchoolName)?.apply {
         setTextColor(ContextCompat.getColor(context, R.color.sc_ink_secondary))
         setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.thirteen_sp))
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_regular)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_regular)
     }
     findViewById<ImageView>(R.id.imgSearchToolBar)?.apply {
         setImageResource(R.drawable.ic_sc_search)

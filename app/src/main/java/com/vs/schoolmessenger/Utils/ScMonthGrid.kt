@@ -115,7 +115,7 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
             cal.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY + i)
             val colour = if (i == 0) R.color.sc_pt_sunday else R.color.sc_ink_secondary
             weekDays.addView(
-                label(names.format(cal.time), 12.5f, R.font.anek_latin_bold, colour),
+                label(names.format(cal.time), 12.5f, R.font.app_font_bold, colour),
                 LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
             )
         }
@@ -179,7 +179,7 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
                 }
                 val number = label(
                     d.toString(), 15.5f,
-                    if (on || isToday) R.font.anek_latin_bold else R.font.anek_latin_medium,
+                    if (on || isToday) R.font.app_font_bold else R.font.app_font_medium,
                     when {
                         on -> R.color.white
                         !open -> R.color.sc_pt_day_past
@@ -253,7 +253,7 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
                 }
                 val can = open(i)
                 val name = label(
-                    names[i], 15.5f, if (i == on) R.font.anek_latin_bold else R.font.anek_latin_medium,
+                    names[i], 15.5f, if (i == on) R.font.app_font_bold else R.font.app_font_medium,
                     if (i == on) R.color.white else if (can) R.color.sc_ink else R.color.sc_pt_day_past
                 )
                 name.setBackgroundResource(if (i == on) R.drawable.sc_picker_on else R.drawable.sc_picker_touch)

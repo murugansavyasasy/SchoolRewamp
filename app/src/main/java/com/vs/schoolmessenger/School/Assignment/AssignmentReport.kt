@@ -92,7 +92,7 @@ class AssignmentReport : BaseActivity<AssignmentReportBinding>(),
         // Tasks & Projects history: white header like the design (title bold, school name semibold).
         applyScLightHeader(binding.statusBarBackground)
         binding.toolbarLayout.lblSchoolName.typeface =
-            ResourcesCompat.getFont(this, R.font.anek_latin_semibold)
+            ResourcesCompat.getFont(this, R.font.app_font_semibold)
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()

@@ -53,8 +53,8 @@ class ScClockFace @JvmOverloads constructor(context: Context, attrs: AttributeSe
         textAlign = Paint.Align.CENTER
         textSize = 16.5f * dp // tied to the dial's size, not to the font scale
     }
-    private val semibold = ResourcesCompat.getFont(context, R.font.anek_latin_semibold)
-    private val bold = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+    private val semibold = ResourcesCompat.getFont(context, R.font.app_font_semibold)
+    private val bold = ResourcesCompat.getFont(context, R.font.app_font_bold)
     private var downX = 0f
     private var downY = 0f
     private var dragging = false

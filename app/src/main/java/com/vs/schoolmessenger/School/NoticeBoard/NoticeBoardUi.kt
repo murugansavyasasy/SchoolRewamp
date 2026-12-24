@@ -128,7 +128,7 @@ object NoticeBoardUi {
     private fun styleStepLabel(label: TextView, current: Boolean, done: Boolean) {
         val context = label.context
         label.typeface = ResourcesCompat.getFont(
-            context, if (current) R.font.anek_latin_bold else R.font.anek_latin_medium
+            context, if (current) R.font.app_font_bold else R.font.app_font_medium
         )
         label.setTextColor(
             ContextCompat.getColor(

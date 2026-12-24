@@ -73,7 +73,7 @@
                         android:id="@+id/tvBookName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_semi_bold"
+                        android:fontFamily="@font/app_font_semibold"
                         android:textColor="@color/lib_text"
                         android:textSize="@dimen/twenty_one_sp"
                         tools:text="Super man" />
@@ -161,7 +161,7 @@
                             android:id="@+id/tvBorrower"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_bold"
+                            android:fontFamily="@font/app_font_bold"
                             android:textColor="@color/lib_text"
                             android:textSize="@dimen/eighteen_sp"
                             tools:text="APSAR M" />
@@ -171,7 +171,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/two"
-                            android:fontFamily="@font/inter_regular"
+                            android:fontFamily="@font/app_font_regular"
                             android:textColor="@color/lib_text_secondary"
                             android:textSize="@dimen/fourteen_sp"
                             tools:text="Student · SS-348 · PrKG – A6" />

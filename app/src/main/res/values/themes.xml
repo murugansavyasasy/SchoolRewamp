@@ -25,9 +25,10 @@
         <!--        <item name="android:windowTranslucentStatus">false</item>-->
         <item name="android:windowTranslucentNavigation">false</item>
 
-        <!-- Redesign font app-wide (was Inter), so dialogs and older screens match the SC.* styles -->
-        <item name="android:fontFamily">@font/anek_latin_regular</item>
-        <item name="fontFamily">@font/anek_latin_regular</item> <!-- For newer APIs -->
+        <!-- App font: change it only in values/fonts.xml -->
+        <item name="android:fontFamily">@font/app_font_regular</item>
+        <item name="fontFamily">@font/app_font_regular</item> <!-- For newer APIs -->
+        <item name="textAppearanceTitleSmall">@style/AppTabTextAppearance</item>
     </style>
 
 

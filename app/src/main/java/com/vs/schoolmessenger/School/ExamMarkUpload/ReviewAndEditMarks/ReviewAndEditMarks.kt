@@ -6,7 +6,6 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.res.Resources
 import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.text.Editable
 import android.text.TextWatcher
@@ -34,6 +33,7 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
+import androidx.core.content.res.ResourcesCompat
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
@@ -752,7 +752,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
             TextView(this).run {
                 text = value
                 textSize = sp
-                if (bold) setTypeface(null, Typeface.BOLD)
+                if (bold) typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
                 measure(
                     View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
@@ -816,7 +816,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
 
             subjectContainer.addView(TextView(this).apply {
                 text = subjectColumns.firstOrNull()?.subjectName ?: ""
-                setTypeface(null, Typeface.BOLD)
+                typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
                 gravity = Gravity.CENTER
                 textSize = 14f
                 setTextColor(Color.BLACK)
@@ -842,7 +842,7 @@ class ReviewAndEditMarks : BaseActivity<ReviewAndEditMarksBinding>(), View.OnCli
                     text = activityLabel(activityCols)
                     gravity = Gravity.CENTER
                     textSize = 11f
-                    setTypeface(null, Typeface.BOLD)
+                    typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
                     layoutParams = LinearLayout.LayoutParams(
                         activityWidth(activityCols),
                         LinearLayout.LayoutParams.MATCH_PARENT

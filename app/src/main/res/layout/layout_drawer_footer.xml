@@ -46,8 +46,8 @@
             android:textAlignment="viewStart"
             android:textAppearance="@style/SC.TextAppearance.DrawerItem"
             android:textColor="@color/sc_ink"
-            android:fontFamily="@font/anek_latin_bold"
-            app:fontFamily="@font/anek_latin_bold" />
+            android:fontFamily="@font/app_font_bold"
+            app:fontFamily="@font/app_font_bold" />
     </LinearLayout>
 
     <LinearLayout
@@ -76,7 +76,7 @@
             android:textAlignment="viewStart"
             android:textAppearance="@style/SC.TextAppearance.DrawerItem"
             android:textColor="@color/sc_danger"
-            android:fontFamily="@font/anek_latin_bold"
-            app:fontFamily="@font/anek_latin_bold" />
+            android:fontFamily="@font/app_font_bold"
+            app:fontFamily="@font/app_font_bold" />
     </LinearLayout>
 </LinearLayout>

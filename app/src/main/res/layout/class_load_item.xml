@@ -31,7 +31,7 @@
             android:id="@+id/lblClasses"
             style="@style/SC.Text.Bold"
             android:textSize="@dimen/fifteen_sp"
-            android:textColor="@color/sc_pt_chip_text"
+            android:textColor="@color/sc_msg_chip_content"
             android:layout_marginStart="@dimen/nine"
             tools:text="III - A"
             android:layout_width="wrap_content"

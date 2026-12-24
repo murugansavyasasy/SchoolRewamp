@@ -100,7 +100,7 @@ class CreateSlots : BaseActivity<CreateSlotsBinding>(), View.OnClickListener {
         binding.toolbarLayout.lblSchoolName.apply {
             text = isStaffDetails!!.school_name
             visibility = View.VISIBLE
-            typeface = ResourcesCompat.getFont(this@CreateSlots, R.font.anek_latin_semibold)
+            typeface = ResourcesCompat.getFont(this@CreateSlots, R.font.app_font_semibold)
         }
         binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
 
@@ -238,7 +238,7 @@ class CreateSlots : BaseActivity<CreateSlotsBinding>(), View.OnClickListener {
             box.isSelected = on
             tick.visibility = if (on) View.VISIBLE else View.GONE
             label.typeface =
-                ResourcesCompat.getFont(this, if (on) R.font.anek_latin_bold else R.font.anek_latin_semibold)
+                ResourcesCompat.getFont(this, if (on) R.font.app_font_bold else R.font.app_font_semibold)
         }
         // values the slot API expects in meeting_mode
         isMeetingMode = when (tile.id) {

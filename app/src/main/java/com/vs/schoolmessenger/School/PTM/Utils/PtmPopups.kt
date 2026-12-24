@@ -94,7 +94,7 @@ object PtmPopups {
         if (days.size > MAX_DAYS) box.addView(TextView(activity).apply {
             text = activity.resources.getString(R.string.sc_pt_more_dates, days.size - MAX_DAYS)
             setTextColor(ContextCompat.getColor(activity, R.color.sc_primary_strong))
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(activity, R.font.anek_latin_bold)
+            typeface = androidx.core.content.res.ResourcesCompat.getFont(activity, R.font.app_font_bold)
             textSize = 14f
             setPadding(0, resources.getDimensionPixelSize(R.dimen.ten), 0, 0)
         })

@@ -38,17 +38,17 @@ class OneViewSubjectBarsView @JvmOverloads constructor(
     private val namePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = dp(12f)
         color = ContextCompat.getColor(context, R.color.one_view_text_secondary)
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_semibold)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_semibold)
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = dp(12f)
         color = ContextCompat.getColor(context, R.color.one_view_text)
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
     }
     private val axisTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = dp(11f)
         color = ContextCompat.getColor(context, R.color.one_view_text_muted)
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_medium)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_medium)
     }
     private val olderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.one_view_bar_older)

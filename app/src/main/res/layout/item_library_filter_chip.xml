@@ -15,7 +15,7 @@
         android:id="@+id/tvChipLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/inter_bold"
+        android:fontFamily="@font/app_font_bold"
         android:textSize="@dimen/fifteen_sp"
         tools:text="Overdue" />
 
@@ -24,7 +24,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/eight"
-        android:fontFamily="@font/inter_medium"
+        android:fontFamily="@font/app_font_medium"
         android:textSize="@dimen/fourteen_sp"
         tools:text="1" />
 </LinearLayout>

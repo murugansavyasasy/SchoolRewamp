@@ -48,7 +48,7 @@ class OneViewOrbitView @JvmOverloads constructor(context: Context, attrs: Attrib
         gravity = Gravity.CENTER
         textAlignment = View.TEXT_ALIGNMENT_CENTER
         includeFontPadding = false
-        typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+        typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
         setTextSize(TypedValue.COMPLEX_UNIT_DIP, 42f)
         setTextColor(ContextCompat.getColor(context, R.color.sr_photo_initial))
         setBackgroundResource(R.drawable.bg_sr_photo_circle)

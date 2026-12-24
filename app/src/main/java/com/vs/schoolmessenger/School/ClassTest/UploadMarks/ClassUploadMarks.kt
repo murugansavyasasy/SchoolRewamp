@@ -38,6 +38,7 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
+import androidx.core.content.res.ResourcesCompat
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.ClassTest.UploadMarks.Adapter.ClassUploadMarksAdapter
@@ -497,7 +498,7 @@ class ClassUploadMarks : BaseActivity<ClassUploadReviewBinding>(), View.OnClickL
             }
             layout.addView(TextView(this).apply {
                 text = col.subjectName
-                setTypeface(null, Typeface.BOLD)
+                typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
                 gravity = Gravity.CENTER
             })
 

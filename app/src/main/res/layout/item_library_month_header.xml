@@ -19,7 +19,7 @@
         android:id="@+id/tvMonthCount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/inter_regular"
+        android:fontFamily="@font/app_font_regular"
         android:textColor="@color/lib_text_secondary"
         android:textSize="@dimen/thirteen_sp"
         tools:text="1 transaction" />

@@ -54,12 +54,12 @@ class OneViewCollectedChartView @JvmOverloads constructor(
     private val gapPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_orange); style = Paint.Style.FILL }
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.sc_primary_strong) }
     private val dotRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
-    private val axisText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_text_muted); textSize = sp(11f); typeface = ResourcesCompat.getFont(context, R.font.anek_latin_medium) }
+    private val axisText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.one_view_text_muted); textSize = sp(11f); typeface = ResourcesCompat.getFont(context, R.font.app_font_medium) }
     private val payText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = AppColors.get(R.color.one_view_text_secondary); textSize = sp(11f); typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+        color = AppColors.get(R.color.one_view_text_secondary); textSize = sp(11f); typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
     }
     private val gapText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = AppColors.get(R.color.one_view_pending_text); textSize = sp(12f); typeface = ResourcesCompat.getFont(context, R.font.anek_latin_bold)
+        color = AppColors.get(R.color.one_view_pending_text); textSize = sp(12f); typeface = ResourcesCompat.getFont(context, R.font.app_font_bold)
     }
 
     fun setData(value: Data?) {

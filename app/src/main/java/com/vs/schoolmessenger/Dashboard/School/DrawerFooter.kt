@@ -68,7 +68,7 @@ private fun NavigationView.keepFooterClearOfNavigationBar(footer: View) {
  */
 private fun NavigationView.boldCheckedRowOnOpen() {
     val drawer = parent as? DrawerLayout ?: return
-    val bold = ResourcesCompat.getFont(context, R.font.anek_latin_bold) ?: return
+    val bold = ResourcesCompat.getFont(context, R.font.app_font_bold) ?: return
     fun refresh() {
         for (i in 0 until menu.size()) {
             val item = menu.getItem(i)
