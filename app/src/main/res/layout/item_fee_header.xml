@@ -1,54 +1,56 @@
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fee pending: one fee category or class; its fees or sections (item_fee_footer) are added in code -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/eight"
+    android:background="@drawable/sc_divider_top"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/sixteen"
+    android:paddingBottom="@dimen/sixteen">
 
-    app:cardBackgroundColor="@color/AthensGray"
-    app:cardCornerRadius="@dimen/ten">
+    <com.vs.schoolmessenger.School.FeePendingReport.FeePendingShareView
+        android:id="@+id/viewShare"
+        android:layout_width="@dimen/fifty_five"
+        android:layout_height="@dimen/sixty_six"
+        android:layout_marginEnd="@dimen/sixteen" />
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten">
+        android:layout_gravity="center_vertical"
+        android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/linear_layout"
+        <com.google.android.flexbox.FlexboxLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            app:alignItems="baseline"
+            app:flexWrap="wrap"
+            app:justifyContent="space_between">
 
             <TextView
-                android:textAlignment="viewStart"
-                android:id="@+id/total_label"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Current Year - Term 1 - School"
-                android:textSize="@dimen/fifteen_sp" />
-
-            <TextView
-                android:id="@+id/total_value"
-                style="@style/CustomTextStylePoppinsBold"
+                android:id="@+id/lblGroupName"
+                style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="200000"
-                android:textSize="@dimen/fifteen_sp" />
-        </LinearLayout>
+                android:layout_marginEnd="@dimen/twele"
+                android:textSize="@dimen/seventeen_sp"
+                tools:text="Previous Year Carryover" />
 
+            <TextView
+                android:id="@+id/lblGroupTotal"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/seventeen_sp"
+                tools:text="₹78,24,105.13" />
+        </com.google.android.flexbox.FlexboxLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/feefootersummary"
+        <LinearLayout
+            android:id="@+id/lnrGroupRows"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/linear_layout"
-            android:layout_margin="@dimen/ten"
-            android:layout_marginTop="@dimen/ten"></androidx.recyclerview.widget.RecyclerView>
-    </RelativeLayout>
-
-
-</androidx.cardview.widget.CardView>
-
+            android:orientation="vertical" />
+    </LinearLayout>
+</LinearLayout>

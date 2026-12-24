@@ -245,9 +245,6 @@
     <string name="select_from_history">Select from history</string>
     <string name="emergency_call">Emergency Call</string>
     <string name="on_enabling_this_call_will_be_dialed_on_priority_you_can_record_up_to_30_secs_only">On enabling, this call will be dialed on priority. You can record up to 30 secs only</string>
-    <string name="DC_category">CATEGORY</string>
-    <string name="DailyCollection_class">CLASS</string>
-    <string name="mode">MODE</string>
     <string name="network_speed">Network Speed</string>
     <string name="download_speed">Download Speed: --</string>
     <string name="upload_speed">Upload Speed: --</string>
@@ -401,7 +398,6 @@
     <string name="starts_on">Starts on</string>
     <string name="upcoming_events">Upcoming Events</string>
     <string name="ongoing_events">Ongoing Events</string>
-    <string name="total_collection_today">TOTAL COLLECTION</string>
     <string name="payment_history">Payment history</string>
     <string name="OK_2">OK</string>
     <string name="sun">Sun</string>
@@ -419,8 +415,8 @@
     <string name="payment">Payment</string>
     <string name="receipt">Receipt</string>
     <string name="category_wise">Categorywise</string>
-    <string name="class_wise">CLASS WISE</string>
-    <string name="total_pending">TOTAL PENDING</string>
+    <string name="class_wise">Class wise</string>
+    <string name="total_pending">Total pending</string>
     <string name="pick_your_file_type">Pick your file type</string>
     <string name="gallery">Gallery</string>
     <string name="camera">Camera</string>
@@ -618,7 +614,7 @@
     <string name="are_you_sure_you_want_to_delete_this_event">Are you sure you want to delete this event?</string>
     <string name="update_event">Update Event</string>
     <string name="are_you_sure_want_to_update_this_event">Are you sure want to update this event?</string>
-    <string name="no_fee_pending_data_available">No pending fee records available.</string>
+    <string name="no_fee_pending_data_available">No pending reports available.</string>
     <string name="update_homework">Update</string>
     <string name="are_you_sure_want_to_update_this_homework">Are you sure you want to update this Homework?</string>
     <string name="no_matching_data_found">No matching data found</string>
@@ -2402,4 +2398,20 @@
     <string name="sc_art_staff_role">Principal</string>
     <string name="sc_art_verification_code">Verification code</string>
     <string name="sc_art_new_password">New password</string>
+
+    <!-- ===== Fee pending ===== -->
+    <string name="sc_fp_percent">%1$s%%</string>
+    <string name="sc_fp_below_one_percent">&lt;1%</string>
+    <string name="sc_fp_share_cd">%1$s of the total pending</string>
+
+    <!-- ===== Fee collections ===== -->
+    <string name="sc_fc_total">Total collected</string>
+    <string name="sc_fc_no_data">No collection data for the selected date.</string>
+    <string name="sc_fc_help_category">Pick other dates to see the fees collected under each fee category.</string>
+    <string name="sc_fc_help_class">Pick other dates to see the fees collected from each class.</string>
+    <string name="sc_fc_help_mode">Pick other dates to see the fees collected by each payment mode.</string>
+    <string name="sc_fc_change_dates">Change dates</string>
+    <string name="sc_fc_last_7_days">Last 7 days</string>
+    <string name="sc_fc_this_month">This month</string>
+    <string name="sc_fc_show">Show collections</string>
 </resources>

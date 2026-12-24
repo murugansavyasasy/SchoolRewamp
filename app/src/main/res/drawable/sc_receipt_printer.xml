@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Receipt printer: light top on a slightly darker base -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape><corners android:radius="@dimen/seventeen" /><solid android:color="@color/sc_timeline_card_stroke" /></shape>
+    </item>
+    <item android:bottom="@dimen/twenty">
+        <shape>
+            <corners android:topLeftRadius="@dimen/seventeen" android:topRightRadius="@dimen/seventeen" />
+            <solid android:color="@color/sc_ss_row_pressed" />
+        </shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/seventeen" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/color_cbd6e6" /></shape>
+    </item>
+</layer-list>

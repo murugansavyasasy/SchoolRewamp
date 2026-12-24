@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -19,8 +20,13 @@ import java.util.Locale
 /**
  * The month calendar inside every date sheet: month arrows, Sunday-first days and a quick jump (tap the month name,
  * then pick a year and a month). The sheet decides what is picked, asked through [isPicked] and [isBand].
+ * [isPeriodLook]: for a sheet about a period, with a brand coloured band that starts and ends inside the picked days.
  */
-class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(context) {
+class ScMonthGrid(
+    context: Context,
+    private val locale: Locale,
+    private val isPeriodLook: Boolean = false
+) : LinearLayout(context) {
 
     /** First and last day that can be picked; null = open. */
     var first: Calendar? = null
@@ -65,6 +71,15 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
             render()
         }
         buildWeekDays()
+        if (isPeriodLook) applyPeriodLook()
+    }
+
+    private fun applyPeriodLook() {
+        caret.visibility = View.GONE
+        listOf(prev, next).forEach { arrow ->
+            arrow.setBackgroundResource(R.drawable.sc_atm_round_soft)
+            (arrow as ImageView).setColorFilter(color(R.color.sc_primary_strong))
+        }
     }
 
     /** Shows the month of [day]. */
@@ -109,11 +124,11 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
     }
 
     private fun buildWeekDays() {
-        val names = SimpleDateFormat("EEEEE", locale)
+        val names = SimpleDateFormat(if (isPeriodLook) "EEE" else "EEEEE", locale)
         val cal = Calendar.getInstance()
         for (i in 0 until 7) {
             cal.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY + i)
-            val colour = if (i == 0) R.color.sc_pt_sunday else R.color.sc_ink_secondary
+            val colour = if (i == 0 && !isPeriodLook) R.color.sc_pt_sunday else R.color.sc_ink_secondary
             weekDays.addView(
                 label(names.format(cal.time), 12.5f, R.font.app_font_bold, colour),
                 LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
@@ -164,6 +179,8 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
             val cells = LinearLayout(context).apply { setPadding(edge, 0, edge, 0) }
             var bandFrom = -1
             var bandTo = -1
+            var isStartInRow = false
+            var isEndInRow = false
             for (c in 0 until 7) {
                 val cell = FrameLayout(context)
                 cells.addView(cell, LayoutParams(0, rowH, 1f))
@@ -173,18 +190,24 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
                 val open = first?.after(day) != true && last?.before(day) != true
                 val on = isPicked(day)
                 val isToday = day.timeInMillis == today.timeInMillis
-                if (isBand(day)) {
-                    if (bandFrom < 0) bandFrom = c
+                val inBand = isBand(day)
+                if (inBand) {
+                    if (bandFrom < 0) {
+                        bandFrom = c
+                        isStartInRow = on
+                    }
                     bandTo = c
+                    isEndInRow = on
                 }
+                val isInsidePeriod = isPeriodLook && inBand && !on
                 val number = label(
                     d.toString(), 15.5f,
-                    if (on || isToday) R.font.app_font_bold else R.font.app_font_medium,
+                    if (on || isToday || isInsidePeriod) R.font.app_font_bold else R.font.app_font_medium,
                     when {
                         on -> R.color.white
                         !open -> R.color.sc_pt_day_past
-                        isToday -> R.color.sc_primary_strong
-                        c == 0 -> R.color.sc_pt_sunday
+                        isToday || isInsidePeriod -> R.color.sc_primary_strong
+                        c == 0 && !isPeriodLook -> R.color.sc_pt_sunday
                         else -> R.color.sc_ink
                     }
                 )
@@ -199,7 +222,12 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
                     render()
                 }
             }
-            if (bandFrom >= 0) row.addView(band(bandFrom, bandTo, edge))
+            if (bandFrom >= 0 && isPeriodLook) {
+                row.addView(
+                    periodBand(bandFrom, bandTo, isStartInRow, isEndInRow, edge),
+                    FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, size, Gravity.CENTER_VERTICAL)
+                )
+            } else if (bandFrom >= 0) row.addView(band(bandFrom, bandTo, edge))
             row.addView(cells, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowH))
             days.addView(row, LayoutParams(LayoutParams.MATCH_PARENT, rowH))
         }
@@ -214,6 +242,19 @@ class ScMonthGrid(context: Context, private val locale: Locale) : LinearLayout(c
             LayoutParams(0, LayoutParams.MATCH_PARENT, (to - from + 1).toFloat())
         )
         if (to < 6) addView(View(context), LayoutParams(0, 1, (6 - to).toFloat()))
+    }
+
+    /** The band of a period: from the middle of its first day to the middle of its last, or the whole row between. */
+    private fun periodBand(from: Int, to: Int, isStart: Boolean, isEnd: Boolean, edge: Int) = LinearLayout(context).apply {
+        val before = from + if (isStart) 0.5f else 0f
+        val after = 6 - to + if (isEnd) 0.5f else 0f
+        setPadding(if (before == 0f) 0 else edge, 0, if (after == 0f) 0 else edge, 0)
+        addView(View(context), LayoutParams(0, 1, before))
+        addView(
+            View(context).apply { setBackgroundResource(R.drawable.sc_pt_week_band) },
+            LayoutParams(0, LayoutParams.MATCH_PARENT, 7 - before - after)
+        )
+        addView(View(context), LayoutParams(0, 1, after))
     }
 
     private fun renderYears() {

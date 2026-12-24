@@ -1293,10 +1293,7 @@ class SchoolServices {
                         "isGetCountryList", response.code().toString() + " - " + response.toString()
                     )
                     if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isGetDailyCollectionReport.postValue(response.body())
-                        }
+                        isGetDailyCollectionReport.postValue(response.body())
                     } else {
                         isGetDailyCollectionReport.postValue(null)
                     }
@@ -1359,10 +1356,7 @@ class SchoolServices {
                         "isGetCountryList", response.code().toString() + " - " + response.toString()
                     )
                     if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isDetailedPendingReport.postValue(response.body())
-                        }
+                        isDetailedPendingReport.postValue(response.body())
                     } else {
                         isDetailedPendingReport.postValue(null)
                     }
@@ -1395,10 +1389,7 @@ class SchoolServices {
                         "isGetCountryList", response.code().toString() + " - " + response.toString()
                     )
                     if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isDetailedWisePendingReport.postValue(response.body())
-                        }
+                        isDetailedWisePendingReport.postValue(response.body())
                     } else {
                         isDetailedWisePendingReport.postValue(null)
                     }

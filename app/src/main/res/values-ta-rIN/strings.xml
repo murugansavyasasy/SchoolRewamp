@@ -243,9 +243,6 @@
     <string name="select_from_history">வரலாற்றிலிருந்து தேர்வு செய்யவும்</string>
     <string name="emergency_call">அவசரக் கால்</string>
     <string name="on_enabling_this_call_will_be_dialed_on_priority_you_can_record_up_to_30_secs_only">இதை இயக்கியவுடன், இந்தக் கால் முன்னுரிமையுடன் இயக்கப்படும். நீங்கள் 30 நொடிகள் மட்டும் பதிவுசெய்ய முடியும்</string>
-    <string name="DC_category">வகை</string>
-    <string name="DailyCollection_class">வகுப்பு</string>
-    <string name="mode">முறை</string>
     <string name="network_speed">பிணைய வேகம்</string>
     <string name="download_speed">பதிவிறக்கம் வேகம்: --</string>
     <string name="upload_speed">பதிவேற்ற வேகம்: --</string>
@@ -399,7 +396,6 @@
     <string name="starts_on">தொடங்கும் தேதி</string>
     <string name="upcoming_events">வரவிருக்கும் நிகழ்வுகள்</string>
     <string name="ongoing_events">நடந்து கொண்டிருக்கும் நிகழ்வுகள்</string>
-    <string name="total_collection_today">இன்றைய மொத்த வசூல்</string>
     <string name="payment_history">கட்டணம் செலுத்திய வரலாறு</string>
     <string name="OK_2">சரி</string>
     <string name="sun">ஞா</string>
@@ -2369,4 +2365,20 @@
     <string name="sc_art_staff_role">முதல்வர்</string>
     <string name="sc_art_verification_code">சரிபார்ப்புக் குறியீடு</string>
     <string name="sc_art_new_password">புதிய கடவுச்சொல்</string>
+
+    <!-- ===== Fee pending ===== -->
+    <string name="sc_fp_percent">%1$s%%</string>
+    <string name="sc_fp_below_one_percent">&lt;1%</string>
+    <string name="sc_fp_share_cd">மொத்த நிலுவையில் %1$s</string>
+
+    <!-- ===== Fee collections ===== -->
+    <string name="sc_fc_total">மொத்த வசூல்</string>
+    <string name="sc_fc_no_data">தேர்ந்தெடுத்த தேதிக்கு வசூல் தரவு இல்லை.</string>
+    <string name="sc_fc_help_category">ஒவ்வொரு கட்டண வகையிலும் வசூலான கட்டணத்தைப் பார்க்க வேறு தேதிகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_fc_help_class">ஒவ்வொரு வகுப்பிலும் வசூலான கட்டணத்தைப் பார்க்க வேறு தேதிகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_fc_help_mode">ஒவ்வொரு கட்டண முறையிலும் வசூலான கட்டணத்தைப் பார்க்க வேறு தேதிகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_fc_change_dates">தேதிகளை மாற்று</string>
+    <string name="sc_fc_last_7_days">கடந்த 7 நாட்கள்</string>
+    <string name="sc_fc_this_month">இந்த மாதம்</string>
+    <string name="sc_fc_show">வசூலைக் காட்டு</string>
 </resources>

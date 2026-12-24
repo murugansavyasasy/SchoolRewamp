@@ -20,10 +20,13 @@ import java.util.Locale
  * Bottom sheet shared by every date and time picker: a small and a big heading, the picker itself, Cancel / OK.
  * Many screens switch to English while a picker is open, so the language is read from the app's settings.
  * Cancel, Back and a tap outside all end in the cancel listener, as with Android's own pickers.
+ * A sheet with its own look passes a [layoutId] with the same view ids.
  */
-abstract class ScPickerSheet(context: Context) : Dialog(localized(context), R.style.ScPickerSheet) {
+abstract class ScPickerSheet(
+    context: Context,
+    layoutId: Int = R.layout.sc_picker_sheet
+) : Dialog(localized(context), R.style.ScPickerSheet) {
 
-    /** The app's language with western digits, as the rest of the app shows dates. */
     protected val locale: Locale = localeOf(context)
 
     protected val lblTop: TextView
@@ -31,7 +34,7 @@ abstract class ScPickerSheet(context: Context) : Dialog(localized(context), R.st
     protected val chips: FlexboxLayout
 
     init {
-        setContentView(R.layout.sc_picker_sheet)
+        setContentView(layoutId)
         lblTop = findViewById(R.id.lblPickerTop)
         lblBig = findViewById(R.id.lblPickerBig)
         chips = findViewById(R.id.flxPickerChips)
@@ -67,12 +70,16 @@ abstract class ScPickerSheet(context: Context) : Dialog(localized(context), R.st
     }
 
     companion object {
-        private fun localeOf(context: Context): Locale =
-            Locale.forLanguageTag("${SharedPreference.getLanguage(context) ?: "en"}-u-nu-latn")
+        /** The app's language with western digits, as the rest of the app shows dates. */
+        fun localeOf(context: Context): Locale =
+            Locale.forLanguageTag("${languageOf(context)}-u-nu-latn")
+
+        private fun languageOf(context: Context): String = SharedPreference.getLanguage(context) ?: "en"
 
         private fun localized(context: Context): Context =
             ContextThemeWrapper(context, R.style.ScPickerSheet).apply {
-                applyOverrideConfiguration(Configuration().apply { setLocale(localeOf(context)) })
+                // without the digits setting: Android 7 finds no translated texts for a language tag that has it
+                applyOverrideConfiguration(Configuration().apply { setLocale(Locale.forLanguageTag(languageOf(context))) })
             }
 
         /** Start of the day [millis] falls on. */

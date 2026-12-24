@@ -2,101 +2,72 @@ package com.vs.schoolmessenger.School.FeePendingReport
 
 import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.recyclerview.widget.LinearLayoutManager
+import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.FeePendingReport.FeePendingReportModel.FeePendingCollectionDisplayItem
-import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.School.FeePendingReport.FeePendingReportModel.FeePendingData
+import com.vs.schoolmessenger.School.FeePendingReport.FeePendingReportModel.FeePendingItem
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewMoneySum
+import com.vs.schoolmessenger.databinding.ItemFeeFooterBinding
+import com.vs.schoolmessenger.databinding.ItemFeeHeaderBinding
+import java.math.BigDecimal
 
-
+/** One row per fee category (a jar) or class (a drawer), with its fees or sections below the total. */
 class FeePendingReportAdapter(
-    private var itemList: List<FeePendingCollectionDisplayItem>,
-    private val context: Context
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    private val groups: List<FeePendingItem>,
+    private val isClassWise: Boolean
+) : RecyclerView.Adapter<FeePendingReportAdapter.GroupViewHolder>() {
 
-    companion object {
-        private const val TYPE_HEADER = 1
+    private val shares = sharesOf(groups)
+
+    class GroupViewHolder(val binding: ItemFeeHeaderBinding) : RecyclerView.ViewHolder(binding.root)
+
+    /** Percent of all groups together; null when the amounts can't be read safely, so no wrong share is shown. */
+    private fun sharesOf(groups: List<FeePendingItem>): List<BigDecimal>? {
+        val amounts = OneViewMoneySum.values(groups.map { it.total }) ?: return null
+        if (amounts.any { it.signum() < 0 }) return null
+        val total = amounts.fold(BigDecimal.ZERO, BigDecimal::add)
+        return amounts.map { OneViewMoneySum.percent(it, total) }
     }
 
-    override fun getItemViewType(position: Int): Int {
-        return when (itemList[position]) {
-            is FeePendingCollectionDisplayItem.Header -> TYPE_HEADER
-            else -> throw IllegalArgumentException(Constant.Unknown_view_type)
-        }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GroupViewHolder {
+        val binding = ItemFeeHeaderBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        // With a very large font the amounts need the full width
+        if (parent.resources.configuration.fontScale > LARGE_FONT) binding.root.orientation = LinearLayout.VERTICAL
+        return GroupViewHolder(binding)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return when (viewType) {
-            TYPE_HEADER -> {
-                val view = LayoutInflater.from(parent.context)
-                    .inflate(R.layout.item_fee_header, parent, false)
-                HeaderViewHolder(view)
-            }
+    override fun getItemCount() = groups.size
 
-            else -> throw IllegalArgumentException(Constant.Unknown_view_type)
-        }
+    override fun onBindViewHolder(holder: GroupViewHolder, position: Int) {
+        val group = groups[position]
+        val binding = holder.binding
+        binding.lblGroupName.text = nameOf(binding.root.context, group.category)
+        binding.lblGroupTotal.text = group.total.orEmpty()
+        binding.viewShare.show(isClassWise, position, shares?.get(position)?.toFloat())
+        binding.lnrGroupRows.removeAllViews()
+        rowsOf(group).forEach { addRow(binding.lnrGroupRows, it) }
     }
 
-
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        val item = itemList[position]
-        if
-                (holder is HeaderViewHolder && item is FeePendingCollectionDisplayItem.Header) {
-            holder.bind(item)
-        }
+    /** A single fee with the same name as its category ("Transport" in "Transport") would only repeat the line above. */
+    private fun rowsOf(group: FeePendingItem): List<FeePendingData> {
+        val rows = group.pending_data.orEmpty()
+        val only = rows.singleOrNull()
+        return if (only != null && only.type_name == group.category && only.amount == group.total) emptyList() else rows
     }
 
-    override fun getItemCount(): Int = itemList.size
-
-    fun clearData() {
-        itemList = emptyList()
-        notifyDataSetChanged()
+    private fun addRow(rows: ViewGroup, data: FeePendingData) {
+        val row = ItemFeeFooterBinding.inflate(LayoutInflater.from(rows.context), rows, true)
+        val name = nameOf(rows.context, data.type_name)
+        row.lblFeeName.text = if (isClassWise) rows.context.getString(R.string.section, name) else name
+        row.lblFeeAmount.text = data.amount.orEmpty()
     }
 
+    private fun nameOf(context: Context, name: String?): String =
+        if (name.isNullOrBlank()) context.getString(R.string.Unknown) else name.trim()
 
-    inner class HeaderViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val totalLabel: TextView = itemView.findViewById(R.id.total_label)
-        private val totalValue: TextView = itemView.findViewById(R.id.total_value)
-
-        private val recyclerView: RecyclerView = itemView.findViewById(R.id.feefootersummary)
-
-
-        fun bind(item: FeePendingCollectionDisplayItem.Header) {
-            totalLabel.text = item.category
-            totalValue.text = item.total
-
-            recyclerView.layoutManager = LinearLayoutManager(context)
-            recyclerView.adapter = FeeOnlyAdapter(item.feeList)
-
-        }
-    }
-
-    inner class FeeOnlyAdapter(private val fees: List<FeePendingCollectionDisplayItem.Fee>) :
-        RecyclerView.Adapter<FeeOnlyAdapter.FeeViewHolder>() {
-
-        inner class FeeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-            private val feeType: TextView = itemView.findViewById(R.id.fee_type)
-            private val feeAmount: TextView = itemView.findViewById(R.id.fee_amount)
-
-            fun bind(item: FeePendingCollectionDisplayItem.Fee) {
-                feeType.text = item.typeName
-                feeAmount.text = item.amount
-            }
-        }
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FeeViewHolder {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_fee_footer, parent, false)
-            return FeeViewHolder(view)
-        }
-
-        override fun onBindViewHolder(holder: FeeViewHolder, position: Int) {
-            holder.bind(fees[position])
-        }
-
-        override fun getItemCount(): Int = fees.size
+    private companion object {
+        const val LARGE_FONT = 1.5f
     }
 }

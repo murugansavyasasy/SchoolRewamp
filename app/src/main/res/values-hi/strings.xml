@@ -243,9 +243,6 @@
     <string name="select_from_history">इतिहास से चुनें</string>
     <string name="emergency_call">आपातकालीन कॉल</string>
     <string name="on_enabling_this_call_will_be_dialed_on_priority_you_can_record_up_to_30_secs_only">इसे सक्षम करने पर, इस कॉल को प्राथमिकता के आधार पर डायल किया जाएगा। आप केवल 30 सेकंड तक रिकॉर्ड कर सकते हैं</string>
-    <string name="DC_category">श्रेणी</string>
-    <string name="DailyCollection_class">कक्षा</string>
-    <string name="mode">मोड</string>
     <string name="network_speed">नेटवर्क गति</string>
     <string name="download_speed">डाउनलोड गति: --</string>
     <string name="upload_speed">अपलोड गति: --</string>
@@ -399,7 +396,6 @@
     <string name="starts_on">से शुरू</string>
     <string name="upcoming_events">आगामी कार्यक्रम</string>
     <string name="ongoing_events">चालू कार्यक्रम</string>
-    <string name="total_collection_today">आज की कुल संग्रह राशि</string>
     <string name="payment_history">भुगतान इतिहास</string>
     <string name="OK_2">ठीक</string>
     <string name="sun">रवि</string>
@@ -2369,4 +2365,20 @@
     <string name="sc_art_staff_role">प्रधानाचार्य</string>
     <string name="sc_art_verification_code">सत्यापन कोड</string>
     <string name="sc_art_new_password">नया पासवर्ड</string>
+
+    <!-- ===== Fee pending ===== -->
+    <string name="sc_fp_percent">%1$s%%</string>
+    <string name="sc_fp_below_one_percent">&lt;1%</string>
+    <string name="sc_fp_share_cd">कुल लंबित का %1$s</string>
+
+    <!-- ===== Fee collections ===== -->
+    <string name="sc_fc_total">कुल संग्रह</string>
+    <string name="sc_fc_no_data">चुनी गई तारीख के लिए कोई संग्रह डेटा नहीं है।</string>
+    <string name="sc_fc_help_category">हर शुल्क श्रेणी में जमा हुई फीस देखने के लिए दूसरी तारीखें चुनें।</string>
+    <string name="sc_fc_help_class">हर कक्षा से जमा हुई फीस देखने के लिए दूसरी तारीखें चुनें।</string>
+    <string name="sc_fc_help_mode">हर भुगतान तरीके से जमा हुई फीस देखने के लिए दूसरी तारीखें चुनें।</string>
+    <string name="sc_fc_change_dates">तारीखें बदलें</string>
+    <string name="sc_fc_last_7_days">पिछले 7 दिन</string>
+    <string name="sc_fc_this_month">इस महीने</string>
+    <string name="sc_fc_show">संग्रह दिखाएँ</string>
 </resources>

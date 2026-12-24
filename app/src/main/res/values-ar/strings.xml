@@ -243,9 +243,6 @@
     <string name="select_from_history">اختار من التاريخ</string>
     <string name="emergency_call">اتصال طارئ</string>
     <string name="on_enabling_this_call_will_be_dialed_on_priority_you_can_record_up_to_30_secs_only">بتمكين هذا الخيار، سيتم الاتصال بالطلب في الأولوية. يمكنك التسجيل لمدة 30 ثانية فقط</string>
-    <string name="DC_category">الفئة</string>
-    <string name="DailyCollection_class">الفصل الدراسي</string>
-    <string name="mode">الوضع</string>
     <string name="network_speed">سرعة الشبكة</string>
     <string name="download_speed">سرعة التنزيل: --</string>
     <string name="upload_speed">سرعة التحميل: --</string>
@@ -399,7 +396,6 @@
     <string name="starts_on">يبدأ في</string>
     <string name="upcoming_events">الفعاليات القادمة</string>
     <string name="ongoing_events">الفعاليات الجارية</string>
-    <string name="total_collection_today">إجمالي التحصيل اليوم</string>
     <string name="payment_history">سجل المدفوعات</string>
     <string name="OK_2">موافق</string>
     <string name="sun">الأحد</string>
@@ -2433,4 +2429,20 @@
     <string name="sc_art_staff_role">مدير المدرسة</string>
     <string name="sc_art_verification_code">رمز التحقق</string>
     <string name="sc_art_new_password">كلمة مرور جديدة</string>
+
+    <!-- ===== Fee pending ===== -->
+    <string name="sc_fp_percent">%1$s%%</string>
+    <string name="sc_fp_below_one_percent">&lt;1%</string>
+    <string name="sc_fp_share_cd">%1$s من إجمالي الرسوم المعلّقة</string>
+
+    <!-- ===== Fee collections ===== -->
+    <string name="sc_fc_total">إجمالي المبالغ المحصّلة</string>
+    <string name="sc_fc_no_data">لا توجد بيانات تحصيل للتاريخ المحدد.</string>
+    <string name="sc_fc_help_category">اختر تواريخ أخرى لعرض الرسوم المحصّلة لكل فئة رسوم.</string>
+    <string name="sc_fc_help_class">اختر تواريخ أخرى لعرض الرسوم المحصّلة من كل صف.</string>
+    <string name="sc_fc_help_mode">اختر تواريخ أخرى لعرض الرسوم المحصّلة حسب كل طريقة دفع.</string>
+    <string name="sc_fc_change_dates">تغيير التواريخ</string>
+    <string name="sc_fc_last_7_days">آخر 7 أيام</string>
+    <string name="sc_fc_this_month">هذا الشهر</string>
+    <string name="sc_fc_show">عرض المبالغ المحصّلة</string>
 </resources>

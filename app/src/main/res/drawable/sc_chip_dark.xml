@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable single choice chip: dark when selected, outline otherwise. 44dp high inside a 48dp touch area. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item android:top="@dimen/two" android:bottom="@dimen/two">
+        <selector>
+            <item android:state_selected="true">
+                <shape><corners android:radius="@dimen/twenty_two" /><solid android:color="@color/sc_ink" /></shape>
+            </item>
+            <item>
+                <shape><corners android:radius="@dimen/twenty_two" /><solid android:color="@color/white" />
+                    <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" /></shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

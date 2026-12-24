@@ -1033,4 +1033,10 @@
     <color name="sc_tp_row_line">#EDF2F9</color>
     <color name="sc_tp_pending_bg">#FFF4D6</color>
     <color name="sc_tp_pending">#A85A00</color>
+
+    <!-- ===== Fee pending: jars and drawers ===== -->
+    <color name="sc_art_glass">#F6F9FE</color>
+    <color name="sc_art_line">#B9C8DE</color>
+    <color name="sc_art_drawer_back">#D7E1EF</color>
+    <color name="sc_art_coin_edge">#C98A12</color>
 </resources>

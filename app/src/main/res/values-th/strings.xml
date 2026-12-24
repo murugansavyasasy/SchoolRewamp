@@ -243,9 +243,6 @@
     <string name="select_from_history">เลือกจากประวัติ</string>
     <string name="emergency_call">โทรฉุกเฉิน</string>
     <string name="on_enabling_this_call_will_be_dialed_on_priority_you_can_record_up_to_30_secs_only">เมื่อเปิดใช้งานแล้ว โทรนี้จะถูกโทรด้วยความสำคัญ คุณสามารถบันทึกได้สูงสุด 30 วินาที</string>
-    <string name="DC_category">หมวดหมู่</string>
-    <string name="DailyCollection_class">ชั้นเรียน</string>
-    <string name="mode">โหมด</string>
     <string name="network_speed">ความเร็วเครือข่าย</string>
     <string name="download_speed">ความเร็วในการดาวน์โหลด: --</string>
     <string name="upload_speed">ความเร็วในการอัปโหลด: --</string>
@@ -399,7 +396,6 @@
     <string name="starts_on">เริ่มวันที่</string>
     <string name="upcoming_events">กิจกรรมที่จะมาถึง</string>
     <string name="ongoing_events">กิจกรรมที่กำลังดำเนินอยู่</string>
-    <string name="total_collection_today">ยอดรวมที่เก็บได้วันนี้</string>
     <string name="payment_history">ประวัติการชำระเงิน</string>
     <string name="OK_2">ตกลง</string>
     <string name="sun">อา</string>
@@ -2349,4 +2345,20 @@
     <string name="sc_art_staff_role">ผู้อำนวยการ</string>
     <string name="sc_art_verification_code">รหัสยืนยัน</string>
     <string name="sc_art_new_password">รหัสผ่านใหม่</string>
+
+    <!-- ===== Fee pending ===== -->
+    <string name="sc_fp_percent">%1$s%%</string>
+    <string name="sc_fp_below_one_percent">&lt;1%</string>
+    <string name="sc_fp_share_cd">%1$s ของยอดค้างชำระทั้งหมด</string>
+
+    <!-- ===== Fee collections ===== -->
+    <string name="sc_fc_total">ยอดเก็บทั้งหมด</string>
+    <string name="sc_fc_no_data">ไม่มีข้อมูลการเก็บเงินสำหรับวันที่ที่เลือก</string>
+    <string name="sc_fc_help_category">เลือกวันที่อื่นเพื่อดูค่าธรรมเนียมที่เก็บได้ในแต่ละหมวดหมู่</string>
+    <string name="sc_fc_help_class">เลือกวันที่อื่นเพื่อดูค่าธรรมเนียมที่เก็บได้จากแต่ละชั้นเรียน</string>
+    <string name="sc_fc_help_mode">เลือกวันที่อื่นเพื่อดูค่าธรรมเนียมที่เก็บได้ตามวิธีชำระเงินแต่ละแบบ</string>
+    <string name="sc_fc_change_dates">เปลี่ยนวันที่</string>
+    <string name="sc_fc_last_7_days">7 วันที่ผ่านมา</string>
+    <string name="sc_fc_this_month">เดือนนี้</string>
+    <string name="sc_fc_show">แสดงยอดเก็บ</string>
 </resources>

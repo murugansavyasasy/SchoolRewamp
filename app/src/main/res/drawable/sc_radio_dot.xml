@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable radio: brand ring with a brand dot when selected, grey ring otherwise -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item android:width="@dimen/twenty" android:height="@dimen/twenty">
+                <shape android:shape="oval"><stroke android:width="@dimen/two" android:color="@color/sc_primary_strong" /></shape></item>
+            <item android:width="@dimen/ten" android:height="@dimen/ten" android:gravity="center">
+                <shape android:shape="oval"><solid android:color="@color/sc_primary_strong" /></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:width="@dimen/twenty" android:height="@dimen/twenty">
+                <shape android:shape="oval"><stroke android:width="@dimen/two" android:color="@color/sc_radio_ring" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

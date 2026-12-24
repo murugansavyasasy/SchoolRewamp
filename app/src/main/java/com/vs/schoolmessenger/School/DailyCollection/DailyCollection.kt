@@ -1,298 +1,181 @@
 package com.vs.schoolmessenger.School.DailyCollection
 
-import android.graphics.Color
-import android.view.View
+import android.view.View.MeasureSpec
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.flexbox.FlexboxLayout
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.DailyCollection.DailyCollectionModel.DailyCollectionDisplayItem
-import com.vs.schoolmessenger.School.DailyCollection.DailyCollectionModel.DailyData
+import com.vs.schoolmessenger.School.DailyCollection.DailyCollectionModel.DailyCollectionReportResponse
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.OnDateSelectedListener
+import com.vs.schoolmessenger.Utils.LatestRequest
+import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.DailyCollectionBinding
-import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Locale
 
+/** Fees collected between two dates, by fee category, class or payment mode. */
+class DailyCollection : BaseActivity<DailyCollectionBinding>() {
 
-class DailyCollection : BaseActivity<DailyCollectionBinding>(),
-    View.OnClickListener, OnDateSelectedListener {
-
-    private var isAccessToken: String? = null
-    private var appViewModel: App? = null
-    private var selectedDateTarget: Int = 0
-    private var selectedType: String = Constant.one
-    private var to_Date: String? = null
-    private var from_Date: String? = null
-    private var mAdapter: DcfAdapter? = null
-    private var isStaffDetails: StaffDetails? = null
-    private var fromDateMillis: Long = 0L
-    private var toDateMillis: Long = 0L
-    private var country_id: String? = null
-    val dateFormat = SimpleDateFormat(Constant.ddMMyyyy, Locale.ENGLISH)
-
-
-    override fun getViewBinding(): DailyCollectionBinding {
-        return DailyCollectionBinding.inflate(layoutInflater)
+    /** [apiType] is the "type" of the daily-collection API. */
+    private enum class GroupBy(val apiType: String, val helpText: Int) {
+        CATEGORY(Constant.one, R.string.sc_fc_help_category),
+        CLASS(Constant.two, R.string.sc_fc_help_class),
+        MODE(Constant.three, R.string.sc_fc_help_mode)
     }
+
+    private data class ReportRequest(val groupBy: GroupBy, val dates: FeeCollectionDates)
+
+    private lateinit var locale: Locale
+    private lateinit var receipt: FeeCollectionReceipt
+    private var appViewModel: App? = null
+    private var accessToken = ""
+    private var countryId = ""
+
+    private var groupBy = GroupBy.CATEGORY
+    private var dates = FeeCollectionDates.today()
+    private val latestRequest = LatestRequest<ReportRequest> { requestReport(it) }
+
+    override fun getViewBinding(): DailyCollectionBinding = DailyCollectionBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        locale = ScPickerSheet.localeOf(this)
+        receipt = FeeCollectionReceipt(binding)
 
-        country_id = SharedPreference.getCountryId(this)?.toString()
-
+        val staff = SharedPreference.getStaffDetails(this)
+        accessToken = staff?.access_token.orEmpty()
+        countryId = SharedPreference.getCountryId(this).toString()
         binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
-        binding.className.setOnClickListener(this)
-        binding.modeName.setOnClickListener(this)
-        binding.categoryName.setOnClickListener(this)
-        binding.linearLayout3.setOnClickListener(this)
-        binding.linearLayout5.setOnClickListener(this)
-
-        isStaffDetails = SharedPreference.getStaffDetails(this)
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.toolbarLayout.lblSchoolName.text = staff?.school_name.orEmpty()
+        binding.toolbarLayout.lblSchoolName.typeface = ResourcesCompat.getFont(this, R.font.app_font_semibold)
 
-        // ✨ Set today as default From and To date
-        val calendar = Calendar.getInstance()
-        val currentDate = dateFormat.format(calendar.time)
-
-        to_Date = currentDate
-        from_Date = currentDate
-
-        binding.fromDate2.text = Constant.convertToReadableDate1(currentDate)
-        binding.fromDate3.text = Constant.convertToReadableDate1(currentDate)
-
-        // Convert to millis
-        val parsedDate = dateFormat.parse(currentDate)
-        val currentMillis = parsedDate?.time ?: calendar.timeInMillis
-
-        fromDateMillis = currentMillis
-        toDateMillis = currentMillis
-
-        appViewModel = ViewModelProvider(this).get(App::class.java)
+        appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel?.init()
+        appViewModel?.isGetDailyCollectionReport?.observe(this) { onReportLoaded(it) }
 
-        val staffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = staffDetails?.access_token
+        chips().forEach { (chip, group) -> chip.setOnClickListener { showGroups(group) } }
+        binding.lnrFrom.setOnClickListener { pickDates(isTo = false) }
+        binding.lnrTo.setOnClickListener { pickDates(isTo = true) }
+        binding.lblChangeDates.setOnClickListener { pickDates(isTo = false) }
+        binding.lblTryAgain.setOnClickListener { loadReport() }
+        loadReport()
+    }
 
-        isGetDailyCollection()
+    // ---- Filter ----
 
-        appViewModel?.isGetDailyCollectionReport?.observe(this) { response ->
-            Constant.hideLoading(this@DailyCollection)
+    private fun chips() = mapOf(
+        binding.lblCategory to GroupBy.CATEGORY,
+        binding.lblClass to GroupBy.CLASS,
+        binding.lblMode to GroupBy.MODE
+    )
 
-            if (response == null) {
-                showErrorUI(getString(R.string.Something_went_wrong_Please_try_again))
-                return@observe
-            }
-            val mobileNumber = SharedPreference.getMobileNumber(this)
-            val jsonObject = JsonObject().apply {
-                addProperty(APIKeyNames.mobile_number, mobileNumber)
-                addProperty(APIKeyNames.activity, Constant.add_points_view_collections)
-                addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
-                addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
-            }
-            appViewModel?.isAddRewardPoints("" ?: "", jsonObject, this)
+    private fun showGroups(group: GroupBy) {
+        if (groupBy == group) return
+        groupBy = group
+        loadReport()
+    }
 
+    private fun pickDates(isTo: Boolean) {
+        FeeCollectionDatesSheet(this, dates, isTo) {
+            dates = it
+            loadReport()
+        }.show()
+    }
 
-            if (response.status) {
-                isLoadDailyCollectionData(response.data)
-                binding.relativeLayout6.visibility = View.GONE
-            } else {
-                showErrorUI(response.message ?: getString(R.string.no_data_available))
-                binding.relativeLayout6.visibility = View.GONE
-            }
+    private fun showFilter() {
+        chips().forEach { (chip, group) -> chip.isSelected = group == groupBy }
+        showDay(dates.from, binding.lblFromDate, binding.lblFromDay)
+        showDay(dates.to, binding.lblToDate, binding.lblToDay)
+        val count = dates.dayCount
+        binding.lblDayCount.text =
+            if (count == 1) getString(R.string.one_view_att_one_day)
+            else getString(R.string.one_view_att_n_days, count.toString())
+        keepDayCountReadable()
+    }
+
+    private fun showDay(day: Long, lblDate: TextView, lblDay: TextView) {
+        lblDate.text = FeeCollectionDates.text(day, FeeCollectionDates.FULL, locale)
+        lblDay.text = FeeCollectionDates.text(day, FeeCollectionDates.WEEKDAY, locale)
+    }
+
+    /** The line between the dates never gets shorter than its text; on a small screen the To date moves below. */
+    private fun keepDayCountReadable() {
+        val unlimited = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+        binding.lblDayCount.measure(unlimited, unlimited)
+        binding.lnrDays.updateLayoutParams<FlexboxLayout.LayoutParams> {
+            minWidth = binding.lblDayCount.measuredWidth + 2 * resources.getDimensionPixelSize(R.dimen.sixteen)
         }
     }
 
-    private fun showErrorUI(message: String) {
-        binding.nomessage.visibility = View.VISIBLE
-        binding.txtNoData.text = message
-        binding.txtNoData.visibility = View.VISIBLE
-        binding.totalsummary1.visibility = View.GONE
-        binding.relativeLayout5.visibility = View.GONE
+    // ---- Report ----
+
+    private fun loadReport() {
+        showFilter()
+        binding.frmReport.isVisible = false
+        binding.lnrEmpty.isVisible = false
+        Constant.showLoading(this)
+        latestRequest.ask(ReportRequest(groupBy, dates))
     }
 
-
-    private fun isLoadDailyCollectionData(data: List<DailyData>?) {
-        val flatList = mutableListOf<DailyCollectionDisplayItem>()
-
-        if (data.isNullOrEmpty()) {
-            binding.nomessage.visibility = View.VISIBLE
-            binding.txtNoData.visibility = View.VISIBLE
-            binding.totalsummary1.visibility = View.GONE
-            binding.relativeLayout5.visibility = View.GONE
-            return
-        }
-
-        data.forEach { collectionData ->
-            collectionData.collections.forEach { item ->
-
-                if (!item.category.isNullOrEmpty()) {
-
-                    val feeList = item.fee_data?.map { fee ->
-                        DailyCollectionDisplayItem.Fee(
-                            fee.type_name ?: getString(R.string.Unknown),
-                            fee.amount ?: "0"
-                        )
-                    } ?: emptyList()
-
-                    flatList.add(
-                        DailyCollectionDisplayItem.Header(
-                            item.category ?: getString(R.string.Unknown),
-                            item.total ?: Constant.zero,
-                            feeList
-                        )
-                    )
-                }
-            }
-        }
-
-        if (flatList.isEmpty()) {
-            binding.nomessage.visibility = View.VISIBLE
-            binding.txtNoData.visibility = View.VISIBLE
-            binding.totalsummary1.visibility = View.GONE
-            binding.relativeLayout5.visibility = View.GONE
-        } else {
-            binding.nomessage.visibility = View.GONE
-            binding.txtNoData.visibility = View.GONE
-            binding.totalsummary1.visibility = View.VISIBLE
-            binding.relativeLayout5.visibility = View.VISIBLE
-
-            mAdapter = DcfAdapter(flatList, this)
-            binding.totalsummary1.layoutManager = LinearLayoutManager(this)
-            binding.totalsummary1.adapter = mAdapter
-
-            val totalCollectionSum = data[0].total_collection
-            binding.totalCollection.text = totalCollectionSum.toString()
-        }
-    }
-
-
-    private fun isGetDailyCollection() {
-        if (from_Date.isNullOrEmpty() || to_Date.isNullOrEmpty()) return
-
-        binding.totalsummary1.visibility = View.GONE
-        binding.nomessage.visibility = View.GONE
-        binding.txtNoData.visibility = View.GONE
-        binding.relativeLayout5.visibility = View.GONE
-
-        mAdapter?.clearData()
-        mAdapter = DcfAdapter(emptyList(), this)
-        binding.totalsummary1.layoutManager = LinearLayoutManager(this)
-        binding.totalsummary1.adapter = mAdapter
-
-        Constant.showLoading(this@DailyCollection)
-
-
-
+    private fun requestReport(request: ReportRequest) {
         appViewModel?.isGetDailyCollectionReport(
-            isAccessToken ?: "",
-            selectedType,
-            from_Date ?: "",
-            to_Date ?: "",
-            country_id ?: "",
+            accessToken,
+            request.groupBy.apiType,
+            FeeCollectionDates.apiText(request.dates.from),
+            FeeCollectionDates.apiText(request.dates.to),
+            countryId,
             this
         )
     }
 
-
-    override fun onClick(v: View?) {
-        when (v?.id) {
-
-            R.id.class_name -> {
-                if (selectedType == Constant.two) return
-                selectedType = Constant.two
-                binding.className.setBackgroundResource(R.drawable.bg_primary)
-                binding.className.setTextColor(Color.WHITE)
-                binding.modeName.setBackgroundResource(R.drawable.gray_bg_radius)
-                binding.categoryName.setBackgroundResource(R.drawable.gray_bg_radius)
-                binding.modeName.setTextColor(Color.BLACK)
-                binding.categoryName.setTextColor(Color.BLACK)
-
-                isGetDailyCollection()
+    private fun onReportLoaded(response: DailyCollectionReportResponse?) {
+        if (response != null) addRewardPoints()
+        if (!latestRequest.isAnswered()) return
+        Constant.hideLoading(this)
+        val report = if (response?.status == true) response.data.orEmpty() else emptyList()
+        val groups = report.flatMap { it.collections.orEmpty() }
+        when {
+            response == null -> showEmpty(getString(R.string.Something_went_wrong_Please_try_again), canRetry = true)
+            groups.isNotEmpty() -> {
+                binding.frmReport.isVisible = true
+                receipt.show(report.first().total_collection.orEmpty(), groups, dates.shortText(locale))
             }
-
-            R.id.mode_name -> {
-                if (selectedType == Constant.three) return
-                selectedType = Constant.three
-                binding.modeName.setBackgroundResource(R.drawable.bg_primary)
-                binding.modeName.setTextColor(Color.WHITE)
-                binding.className.setBackgroundResource(R.drawable.gray_bg_radius)
-                binding.categoryName.setBackgroundResource(R.drawable.gray_bg_radius)
-                binding.className.setTextColor(Color.BLACK)
-                binding.categoryName.setTextColor(Color.BLACK)
-
-                isGetDailyCollection()
-            }
-
-            R.id.category_name -> {
-                if (selectedType == Constant.one) return
-                selectedType = Constant.one
-                binding.categoryName.setBackgroundResource(R.drawable.bg_primary)
-                binding.categoryName.setTextColor(Color.WHITE)
-                binding.className.setBackgroundResource(R.drawable.gray_bg_radius)
-                binding.modeName.setBackgroundResource(R.drawable.gray_bg_radius)
-                binding.modeName.setTextColor(Color.BLACK)
-                binding.className.setTextColor(Color.BLACK)
-                isGetDailyCollection()
-            }
-
-            // FROM DATE
-            R.id.linear_layout3 -> {
-                selectedDateTarget = R.id.linear_layout3
-                dailycollectionshowDatePickerDialog(
-                    this,
-                    this,
-                    isFromDate = true,
-                    fromDateMillis = fromDateMillis,
-                    preSelectedDate = from_Date
-                )
-            }
-
-            // TO DATE
-            R.id.linear_layout5 -> {
-                selectedDateTarget = R.id.linear_layout5
-                dailycollectionshowDatePickerDialog(
-                    this,
-                    this,
-                    isFromDate = false,
-                    fromDateMillis = fromDateMillis,
-                    preSelectedDate = to_Date
-                )
-            }
+            response.status || response.message.isNullOrBlank() ->
+                showEmpty(getString(R.string.sc_fc_no_data), canRetry = false)
+            else -> showEmpty(response.message, canRetry = false)
         }
     }
 
-    override fun onDateSelected(date: String) {
-        when (selectedDateTarget) {
+    private fun showEmpty(message: String, canRetry: Boolean) {
+        binding.lblEmptyDates.text = dates.shortText(locale)
+        binding.lblEmpty.text = message
+        binding.lblEmptyHelp.setText(groupBy.helpText)
+        binding.lblEmptyHelp.isVisible = !canRetry
+        binding.lblChangeDates.isVisible = !canRetry
+        binding.lblTryAgain.isVisible = canRetry
+        binding.lnrEmpty.isVisible = true
+        binding.lnrEmptyReceipt.print()
+    }
 
-            // FROM DATE
-            R.id.linear_layout3 -> {
-                binding.fromDate2.text = Constant.convertToReadableDate1(date)
-                from_Date = date
-
-                val parsed = dateFormat.parse(date)
-                fromDateMillis = parsed?.time ?: 0L
-            }
-
-            // TO DATE
-            R.id.linear_layout5 -> {
-                binding.fromDate3.text = Constant.convertToReadableDate1(date)
-                to_Date = date
-            }
+    private fun addRewardPoints() {
+        val points = JsonObject().apply {
+            addProperty(APIKeyNames.mobile_number, SharedPreference.getMobileNumber(this@DailyCollection))
+            addProperty(APIKeyNames.activity, Constant.add_points_view_collections)
+            addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
+            addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
         }
-
-        isGetDailyCollection()
+        appViewModel?.isAddRewardPoints("", points, this)
     }
 }

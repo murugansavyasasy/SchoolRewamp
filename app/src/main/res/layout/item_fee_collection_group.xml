@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fee collections receipt: one category, class or payment mode; its lines (item_fee_footer) are added in code -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/four"
+        android:layout_marginTop="@dimen/fourteen"
+        android:background="@drawable/sc_dash_line"
+        android:layerType="software" />
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        app:alignItems="baseline"
+        app:flexWrap="wrap"
+        app:justifyContent="space_between">
+
+        <TextView
+            android:id="@+id/lblGroupName"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twele"
+            android:textSize="@dimen/seventeen_sp"
+            tools:text="Term 1" />
+
+        <TextView
+            android:id="@+id/lblGroupTotal"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/seventeen_sp"
+            tools:text="₹10,789.00" />
+    </com.google.android.flexbox.FlexboxLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrGroupRows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+</LinearLayout>
