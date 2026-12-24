@@ -285,7 +285,6 @@
     <string name="click_proceed_to_continue">اضغط للمتابعة</string>
     <string name="proceed">متابعة</string>
     <string name="login_as_parent">تسجيل الدخول كولي أمر</string>
-    <string name="choose_academic_year">اختر السنة الدراسية:</string>
     <string name="add_location">إضافة موقع</string>
     <string name="lblchoose_academic_year">اختر السنة الدراسية:</string>
     <string name="entire_school">المدرسة بالكامل</string>
@@ -831,11 +830,7 @@
     <string name="chapters_completed">"الفصول المكتملة "</string>
     <string name="please_select_a_start_date_first">يرجى اختيار تاريخ البدء أولاً</string>
     <string name="please_select_correct_option">يرجى اختيار الخيار الصحيح</string>
-    <string name="Total_student">إجمالي الطلاب</string>
-    <string name="Unspecified">غير محدد</string>
     <string name="Staffs">الموظفون</string>
-    <string name="male_">ذكر</string>
-    <string name="female_">أنثى</string>
     <string name="from_last_year">من العام الماضي</string>
     <string name="No_Section_Found_in">لم يتم العثور على قسم في </string>
     <string name="edit_your_assignment">تعديل الواجب</string>
@@ -2445,4 +2440,9 @@
     <string name="sc_fc_last_7_days">آخر 7 أيام</string>
     <string name="sc_fc_this_month">هذا الشهر</string>
     <string name="sc_fc_show">عرض المبالغ المحصّلة</string>
+
+    <!-- ===== School strength ===== -->
+    <string name="sc_strength_overview">نظرة عامة على الصفوف والأقسام</string>
+    <string name="sc_strength_hide_details">إخفاء التفاصيل</string>
+    <string name="sc_strength_half" formatted="false">50%</string>
 </resources>

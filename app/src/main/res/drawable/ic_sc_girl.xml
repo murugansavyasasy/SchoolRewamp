@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Girl, from the School strength design; tint it where used -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M8,0.7a2.5,2.5 0 1,1 0,5a2.5,2.5 0 1,1 0,-5Z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M6.6,6.3h2.8l2.6,6h-8Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="@color/white"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M6.8,12a0.9,0.9 0 0,1 0.9,0.9v1.6a0.9,0.9 0 0,1 -1.8,0v-1.6a0.9,0.9 0 0,1 0.9,-0.9Z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M9.2,12a0.9,0.9 0 0,1 0.9,0.9v1.6a0.9,0.9 0 0,1 -1.8,0v-1.6a0.9,0.9 0 0,1 0.9,-0.9Z" />
+</vector>

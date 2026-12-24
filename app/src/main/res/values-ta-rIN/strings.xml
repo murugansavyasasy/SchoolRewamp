@@ -285,7 +285,6 @@
     <string name="click_proceed_to_continue">தொடர்வதற்குப் பின்தொடர்க</string>
     <string name="proceed">தொடர்க</string>
     <string name="login_as_parent">அபிவிருத்தி பிள்ளையாக உள்நுழைக</string>
-    <string name="choose_academic_year">கல்வி ஆண்டு தேர்வு செய்யவும்:</string>
     <string name="add_location">இடம் சேர்க்கவும்</string>
     <string name="lblchoose_academic_year">கல்வி ஆண்டு தேர்வு செய்யவும்:</string>
     <string name="entire_school">முழு பள்ளி</string>
@@ -787,7 +786,7 @@
     <string name="please_save_contact_to_avoid_spam_calls">ஸ்பேம் அழைப்புகளை தவிர்க்க தொடர்பை சேமிக்கவும்</string>
     <string name="save_contacts">தொடர்புகளை சேமிக்கவா?</string>
     <string name="proceed_to_save_contacts">தொடர்புகளை சேமிக்க தொடரவும்</string>
-    <string name="summary_statics">சுருக்க الاحصائيات</string>
+    <string name="summary_statics">சுருக்கப் புள்ளிவிவரங்கள்</string>
     <string name="school_strength_visualization">பள்ளி வலிமை காட்சி</string>
     <string name="join_now">இப்போது சேரவும்</string>
     <string name="you_have_been_blocked_by_the_staff">நீங்கள் பணியாளரால் தடுக்கப்பட்டுள்ளீர்கள்</string>
@@ -831,11 +830,7 @@
     <string name="chapters_completed">"முடிக்கப்பட்ட அத்தியாயங்கள் "</string>
     <string name="please_select_a_start_date_first">முதலில் தொடக்க தேதியைத் தேர்வு செய்யவும்</string>
     <string name="please_select_correct_option">சரியான விருப்பத்தைத் தேர்வு செய்யவும்</string>
-    <string name="Total_student">மொத்த மாணவர்</string>
-    <string name="Unspecified">குறிப்பிடப்படாத</string>
     <string name="Staffs">பணியாளர்கள்</string>
-    <string name="male_">ஆண்</string>
-    <string name="female_">பெண்</string>
     <string name="from_last_year">கடந்த ஆண்டு முதல்</string>
     <string name="No_Section_Found_in">பிரிவு எதுவும் இல்லை </string>
     <string name="edit_your_assignment">உங்கள் பணி திருத்தவும்</string>
@@ -2381,4 +2376,9 @@
     <string name="sc_fc_last_7_days">கடந்த 7 நாட்கள்</string>
     <string name="sc_fc_this_month">இந்த மாதம்</string>
     <string name="sc_fc_show">வசூலைக் காட்டு</string>
+
+    <!-- ===== School strength ===== -->
+    <string name="sc_strength_overview">வகுப்பு மற்றும் பிரிவு கண்ணோட்டம்</string>
+    <string name="sc_strength_hide_details">விவரங்களை மறை</string>
+    <string name="sc_strength_half" formatted="false">50%</string>
 </resources>

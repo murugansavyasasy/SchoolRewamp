@@ -90,7 +90,7 @@ private fun NavigationView.boldCheckedRowOnOpen() {
 }
 
 // TypefaceSpan(Typeface) needs API 28; this does the same on minSdk 24
-private class FontSpan(private val typeface: Typeface) : MetricAffectingSpan() {
+class FontSpan(private val typeface: Typeface) : MetricAffectingSpan() {
     override fun updateDrawState(paint: TextPaint) {
         paint.typeface = typeface
     }

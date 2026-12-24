@@ -285,7 +285,6 @@
     <string name="click_proceed_to_continue">คลิกดำเนินการต่อ</string>
     <string name="proceed">ดำเนินการ</string>
     <string name="login_as_parent">เข้าสู่ระบบในฐานะพ่อแม่</string>
-    <string name="choose_academic_year">เลือกปีการศึกษา :</string>
     <string name="add_location">เพิ่มสถานที่</string>
     <string name="lblchoose_academic_year">เลือกปีการศึกษา:</string>
     <string name="entire_school">โรงเรียนทั้งหมด</string>
@@ -831,11 +830,7 @@
     <string name="chapters_completed">"บทเรียนที่เสร็จสิ้น "</string>
     <string name="please_select_a_start_date_first">กรุณาเลือกวันเริ่มต้นก่อน</string>
     <string name="please_select_correct_option">กรุณาเลือกตัวเลือกที่ถูกต้อง</string>
-    <string name="Total_student">จำนวนนักเรียนทั้งหมด</string>
-    <string name="Unspecified">ไม่ระบุ</string>
     <string name="Staffs">เจ้าหน้าที่</string>
-    <string name="male_">ชาย</string>
-    <string name="female_">หญิง</string>
     <string name="from_last_year">จากปีที่แล้ว</string>
     <string name="No_Section_Found_in">ไม่พบหมวดหมู่ใน </string>
     <string name="edit_your_assignment">แก้ไขงานของคุณ</string>
@@ -2361,4 +2356,9 @@
     <string name="sc_fc_last_7_days">7 วันที่ผ่านมา</string>
     <string name="sc_fc_this_month">เดือนนี้</string>
     <string name="sc_fc_show">แสดงยอดเก็บ</string>
+
+    <!-- ===== School strength ===== -->
+    <string name="sc_strength_overview">ภาพรวมชั้นเรียนและห้อง</string>
+    <string name="sc_strength_hide_details">ซ่อนรายละเอียด</string>
+    <string name="sc_strength_half" formatted="false">50%</string>
 </resources>

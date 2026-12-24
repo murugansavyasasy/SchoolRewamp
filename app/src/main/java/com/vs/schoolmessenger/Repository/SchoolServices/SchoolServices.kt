@@ -1320,10 +1320,7 @@ class SchoolServices {
                         "isGetCountryList", response.code().toString() + " - " + response.toString()
                     )
                     if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isGetSchoolStrengthReport.postValue(response.body())
-                        }
+                        isGetSchoolStrengthReport.postValue(response.body())
                     } else {
                         isGetSchoolStrengthReport.postValue(null)
                     }

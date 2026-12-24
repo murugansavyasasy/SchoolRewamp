@@ -12,7 +12,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.Dashboard.Settings.Faq.Model.FaqItem
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.SchoolStrength.Adapter.SchoolStrengthAdapter.ShimmerViewHolder
 import com.vs.schoolmessenger.Utils.ShimmerUtil
 
 class FaqAdapter(
@@ -50,6 +49,10 @@ class FaqAdapter(
 
     override fun getItemCount(): Int {
         return if (isLoading) 20 else itemList.size
+    }
+
+    private class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        fun startShimmer() = ShimmerUtil.startShimmer(itemView)
     }
 
     inner class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

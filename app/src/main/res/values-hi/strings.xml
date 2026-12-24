@@ -285,7 +285,6 @@
     <string name="click_proceed_to_continue">जारी रखने के लिए क्लिक करें</string>
     <string name="proceed">जारी रखें</string>
     <string name="login_as_parent">अभिभावक के रूप में लॉगिन करें</string>
-    <string name="choose_academic_year">अकादमिक वर्ष चुनें:</string>
     <string name="add_location">स्थान जोड़ें</string>
     <string name="lblchoose_academic_year">अकादमिक वर्ष चुनें:</string>
     <string name="entire_school">पूरा विद्यालय</string>
@@ -831,11 +830,7 @@
     <string name="chapters_completed">"पूरे किए गए अध्याय "</string>
     <string name="please_select_a_start_date_first">कृपया पहले प्रारंभ तिथि चुनें</string>
     <string name="please_select_correct_option">कृपया सही विकल्प चुनें</string>
-    <string name="Total_student">कुल छात्र</string>
-    <string name="Unspecified">निर्दिष्ट नहीं</string>
     <string name="Staffs">स्टाफ</string>
-    <string name="male_">पुरुष</string>
-    <string name="female_">महिला</string>
     <string name="from_last_year">पिछले वर्ष से</string>
     <string name="No_Section_Found_in">इसमें कोई अनुभाग नहीं मिला </string>
     <string name="edit_your_assignment">अपना असाइनमेंट संपादित करें</string>
@@ -2381,4 +2376,9 @@
     <string name="sc_fc_last_7_days">पिछले 7 दिन</string>
     <string name="sc_fc_this_month">इस महीने</string>
     <string name="sc_fc_show">संग्रह दिखाएँ</string>
+
+    <!-- ===== School strength ===== -->
+    <string name="sc_strength_overview">कक्षा और अनुभाग का अवलोकन</string>
+    <string name="sc_strength_hide_details">विवरण छिपाएँ</string>
+    <string name="sc_strength_half" formatted="false">50%</string>
 </resources>

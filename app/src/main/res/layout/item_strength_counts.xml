@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- School strength: boys, girls and not specified of a standard or a section -->
+<com.google.android.flexbox.FlexboxLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:flexWrap="wrap">
+
+    <TextView
+        android:id="@+id/lblBoys"
+        style="@style/SC.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginEnd="@dimen/eighteen"
+        android:drawablePadding="@dimen/five"
+        android:gravity="center_vertical"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        app:drawableStartCompat="@drawable/ic_sc_boy"
+        tools:text="Boys 5" />
+
+    <TextView
+        android:id="@+id/lblGirls"
+        style="@style/SC.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginEnd="@dimen/eighteen"
+        android:drawablePadding="@dimen/five"
+        android:gravity="center_vertical"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        app:drawableStartCompat="@drawable/ic_sc_girl"
+        tools:text="Boys 5" />
+
+    <TextView
+        android:id="@+id/lblNotSpecified"
+        style="@style/SC.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginEnd="@dimen/eighteen"
+        android:drawablePadding="@dimen/five"
+        android:gravity="center_vertical"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        app:drawableStartCompat="@drawable/ic_sc_not_specified"
+        tools:text="Boys 5" />
+</com.google.android.flexbox.FlexboxLayout>

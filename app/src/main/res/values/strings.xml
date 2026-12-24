@@ -117,7 +117,7 @@
     <string name="specific_student">Specific Student</string>
     <string name="admission_no">Admission No</string>
     <string name="role_no">Role No</string>
-    <string name="view_details">View Details</string>
+    <string name="view_details">View details</string>
     <string name="edit">Edit</string>
     <string name="subject">Subject</string>
     <string name="send_by">Send By</string>
@@ -287,7 +287,6 @@
     <string name="click_proceed_to_continue">Tap Proceed to continue </string>
     <string name="proceed">Proceed</string>
     <string name="login_as_parent">Login as Parent</string>
-    <string name="choose_academic_year">Choose academic year :</string>
     <string name="add_location">Add location</string>
     <string name="lblchoose_academic_year">Choose Academic Year:</string>
     <string name="entire_school">Entire School</string>
@@ -789,8 +788,8 @@
     <string name="please_save_contact_to_avoid_spam_calls">Please save contact to avoid spam calls</string>
     <string name="save_contacts">Save Contacts?</string>
     <string name="proceed_to_save_contacts">Proceed to save contacts</string>
-    <string name="summary_statics">SUMMARY STATICS</string>
-    <string name="school_strength_visualization">SCHOOL STRENGTH VISUALIZATION</string>
+    <string name="summary_statics">Summary statistics</string>
+    <string name="school_strength_visualization">School strength visualization</string>
     <string name="join_now">Join Now</string>
     <string name="you_have_been_blocked_by_the_staff">You have been blocked by the staff</string>
     <string name="explore">Explore</string>
@@ -833,11 +832,7 @@
     <string name="chapters_completed">"Chapters Completed "</string>
     <string name="please_select_a_start_date_first">Please select a start date first</string>
     <string name="please_select_correct_option">Please select correct option</string>
-    <string name="Total_student">Total student</string>
-    <string name="Unspecified">Unspecified</string>
     <string name="Staffs">Staffs</string>
-    <string name="male_">male</string>
-    <string name="female_">female</string>
     <string name="from_last_year">from last year</string>
     <string name="No_Section_Found_in">No Section Found in </string>
     <string name="edit_your_assignment">Edit your assignment</string>
@@ -2414,4 +2409,9 @@
     <string name="sc_fc_last_7_days">Last 7 days</string>
     <string name="sc_fc_this_month">This month</string>
     <string name="sc_fc_show">Show collections</string>
+
+    <!-- ===== School strength ===== -->
+    <string name="sc_strength_overview">Standard section overview</string>
+    <string name="sc_strength_hide_details">Hide details</string>
+    <string name="sc_strength_half" formatted="false">50%</string>
 </resources>

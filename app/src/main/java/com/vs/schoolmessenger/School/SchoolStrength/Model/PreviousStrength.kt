@@ -1,14 +1,8 @@
 package com.vs.schoolmessenger.School.SchoolStrength.Model
 
+/** Last year's strength; [message] is sent instead when there is no last year to compare with. */
 data class PreviousStrength(
-    val aca_year: String,
-    val total_staff_strength: String,
-    val total_male_staffs_strength: String,
-    val total_female_staffs_strength: String,
-    val total_other_staffs_strength: String,
-    val total_student_strength: String,
-    val total_boys_strength: String,
-    val total_girls_strength: String,
-    val total_others_strength: String,
-    val message: String
+    val total_staff_strength: String?,
+    val total_student_strength: String?,
+    val message: String?
 )

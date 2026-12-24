@@ -42,7 +42,6 @@
     <color name="very_dark_blue_10">#19243a</color>
     <color name="light_red_2">#FF4444</color>
     <color name="green_3">#00AA7F</color>
-    <color name="green_56">#0f4d0f</color>
     <color name="light_green_2">#8ED16B</color>
     <color name="light_green_1">#c2eecd</color>
     <color name="light_yellow_1">#fff0b2</color>
@@ -88,9 +87,7 @@
     <color name="colorPrimary">#0e4275</color>
     <color name="colorPrimaryRadiant">#ebeffb</color>
     <color name="lightblue_primary">#cde7ff</color>
-    <color name="pinkcolorcustom">#ff93c1</color>
     <color name="color_blue_primary">#679df1</color>
-    <color name="custom_orange_color">#e26b26</color>
     <color name="colorPrimaryDark">#0e4275</color>
     <color name="primary">#8ec5d6</color>
     <color name="primary_light">#A6DADF</color>
@@ -1039,4 +1036,11 @@
     <color name="sc_art_line">#B9C8DE</color>
     <color name="sc_art_drawer_back">#D7E1EF</color>
     <color name="sc_art_coin_edge">#C98A12</color>
+
+    <!-- ===== School strength: chart parts next to the school's own colour ===== -->
+    <color name="sc_strength_staff">#17876A</color>
+    <color name="sc_strength_staff_text">#0F6E55</color>
+    <color name="sc_strength_female">#D6457A</color>
+    <color name="sc_strength_female_text">#B8336A</color>
+    <color name="sc_strength_other">#A3AFC2</color>
 </resources>
