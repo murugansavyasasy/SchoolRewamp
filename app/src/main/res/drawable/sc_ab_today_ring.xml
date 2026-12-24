@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Absenteeism report calendar: ring around today -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/twele" />
+    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_primary_strong" />
+</shape>

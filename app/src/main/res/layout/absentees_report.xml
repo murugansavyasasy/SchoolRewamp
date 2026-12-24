@@ -1,237 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/AthensGray">
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrReport"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
 
-        <include
-            android:id="@+id/toolbarLayout"
-            layout="@layout/school_side_tool_bar"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/thirty_four">
 
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@id/toolbarLayout"
-            android:fillViewport="true"
-            android:overScrollMode="never">
-
-            <LinearLayout
+            <com.vs.schoolmessenger.School.AbsenteesReport.AbsenteesCustomCalender
+                android:id="@+id/calendarView"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ten"
                 android:orientation="vertical"
-                android:paddingBottom="@dimen/sixteen">
-
-                <FrameLayout
-                    android:id="@+id/calenderlayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/ten"
-                    android:paddingStart="@dimen/ten"
-                    android:paddingEnd="@dimen/ten" />
-
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/sc_page_gutter">
 
                 <LinearLayout
-                    android:id="@+id/linear_layoutcontainer"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/zero"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/twele"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_calendar_card"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/imgCalendarPrevious"
+                        android:layout_width="@dimen/fourty_two"
+                        android:layout_height="@dimen/fourty_two"
+                        android:background="@drawable/sc_nb_round_white"
+                        android:foreground="@drawable/sc_msg_round_ghost"
+                        android:padding="@dimen/twele"
+                        android:src="@drawable/ic_sc_caret_left_bold"
+                        app:tint="@color/sc_primary_strong"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:id="@+id/lblCalendarTitle"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/twele"
+                        android:layout_marginEnd="@dimen/twele"
+                        android:layout_weight="1"
+                        android:accessibilityHeading="true"
+                        android:accessibilityLiveRegion="polite"
+                        android:textSize="@dimen/twenty_two_sp"
+                        tools:targetApi="28"
+                        tools:text="December 2026" />
+
+                    <ImageView
+                        android:id="@+id/imgCalendarNext"
+                        android:layout_width="@dimen/fourty_two"
+                        android:layout_height="@dimen/fourty_two"
+                        android:background="@drawable/sc_nb_round_white"
+                        android:foreground="@drawable/sc_msg_round_ghost"
+                        android:padding="@dimen/twele"
+                        android:src="@drawable/ic_sc_caret_right_bold"
+                        app:tint="@color/sc_primary_strong"
+                        tools:ignore="ContentDescription" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lnrCalendarWeekdays"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:gravity="center_vertical"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:minHeight="@dimen/thirty"
+                    android:orientation="horizontal" />
+
+                <!-- Day rows are added by AbsenteesCustomCalender -->
+                <LinearLayout
+                    android:id="@+id/lnrCalendarDays"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:orientation="vertical" />
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/two"
+                    app:alignItems="center"
+                    app:flexWrap="wrap"
+                    app:justifyContent="space_between">
+
+                    <com.google.android.flexbox.FlexboxLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants"
+                        app:alignItems="center"
+                        app:flexWrap="wrap">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/fourteen"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="@dimen/six"
+                                android:layout_height="@dimen/six"
+                                android:background="@drawable/sc_pt_dot"
+                                android:backgroundTint="@color/sc_danger" />
+
+                            <TextView
+                                style="@style/SC.Text.Medium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/six"
+                                android:text="@string/sc_ab_recorded"
+                                android:textColor="@color/sc_ink_secondary"
+                                android:textSize="@dimen/thirteen_sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="@dimen/twele"
+                                android:layout_height="@dimen/twele"
+                                android:background="@drawable/sc_ab_today_key" />
+
+                            <TextView
+                                style="@style/SC.Text.Medium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/six"
+                                android:text="@string/sc_today"
+                                android:textColor="@color/sc_ink_secondary"
+                                android:textSize="@dimen/thirteen_sp" />
+                        </LinearLayout>
+                    </com.google.android.flexbox.FlexboxLayout>
+
+                    <LinearLayout
+                        android:id="@+id/lnrCalendarFold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/fourty_eight"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/lblCalendarFold"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/sc_primary_strong"
+                            android:textSize="@dimen/fourteen_sp"
+                            tools:text="Show week" />
+
+                        <ImageView
+                            android:id="@+id/imgCalendarFold"
+                            android:layout_width="@dimen/sixteen"
+                            android:layout_height="@dimen/sixteen"
+                            android:layout_marginStart="@dimen/four"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_caret_down_bold"
+                            app:tint="@color/sc_primary_strong" />
+                    </LinearLayout>
+                </com.google.android.flexbox.FlexboxLayout>
+            </com.vs.schoolmessenger.School.AbsenteesReport.AbsenteesCustomCalender>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/six"
+                android:background="@color/sr_panel_stroke" />
+
+            <com.google.android.flexbox.FlexboxLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty"
+                android:accessibilityLiveRegion="polite"
+                android:minHeight="@dimen/thirty_six"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                app:alignItems="center"
+                app:flexWrap="wrap"
+                app:justifyContent="space_between">
+
+                <TextView
+                    android:id="@+id/lblSelectedDate"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/eight"
+                    android:accessibilityHeading="true"
+                    android:textSize="@dimen/twenty_four_sp"
+                    tools:targetApi="28"
+                    tools:text="Wed Dec 09, 2026" />
+
+                <TextView
+                    android:id="@+id/lblTotalAbsent"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sc_dash_cta"
+                    android:backgroundTint="@color/sc_danger_soft"
+                    android:gravity="center"
+                    android:minHeight="@dimen/thirty_six"
+                    android:paddingStart="@dimen/fourteen"
+                    android:paddingTop="@dimen/four"
+                    android:paddingEnd="@dimen/fourteen"
+                    android:paddingBottom="@dimen/four"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/fifteen_sp"
+                    android:visibility="gone"
+                    tools:text="Total Absent : 2"
+                    tools:visibility="visible" />
+            </com.google.android.flexbox.FlexboxLayout>
+
+            <LinearLayout
+                android:id="@+id/lnrDayReport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcySections"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twenty_two"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:orientation="horizontal"
+                    android:overScrollMode="never"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="1"
+                    tools:listitem="@layout/absentees_detail_list" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingBottom="@dimen/twele"
-                    android:visibility="gone">
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingEnd="@dimen/sc_page_gutter">
+
+                    <TextView
+                        android:id="@+id/lblClassSection"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/thirty"
+                        android:accessibilityHeading="true"
+                        android:textSize="@dimen/nineteen_sp"
+                        tools:targetApi="28"
+                        tools:text="LKG - flower" />
+
+                    <com.vs.schoolmessenger.School.AbsenteesReport.AbsenteesSeatsView
+                        android:id="@+id/seatsView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/twele" />
+
+                    <com.google.android.flexbox.FlexboxLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/ten"
+                        app:alignItems="center"
+                        app:flexWrap="wrap"
+                        app:justifyContent="space_between">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/twele"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="@dimen/ten"
+                                android:layout_height="@dimen/ten"
+                                android:background="@drawable/sc_chime_active"
+                                android:backgroundTint="@color/sc_danger" />
+
+                            <TextView
+                                android:id="@+id/lblAbsentees"
+                                style="@style/SC.Text.Bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/eight"
+                                android:textColor="@color/sc_danger"
+                                android:textSize="@dimen/fifteen_sp"
+                                tools:text="Absentees : 2" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/lnrTotalStudents"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="@dimen/ten"
+                                android:layout_height="@dimen/ten"
+                                android:background="@drawable/sc_chime_active"
+                                android:backgroundTint="@color/sc_star_empty" />
+
+                            <TextView
+                                android:id="@+id/lblTotalStudents"
+                                style="@style/SC.Text.Semibold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/eight"
+                                android:textColor="@color/sc_ink_secondary"
+                                android:textSize="@dimen/fifteen_sp"
+                                tools:text="Total Students : 7" />
+                        </LinearLayout>
+                    </com.google.android.flexbox.FlexboxLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/thirty_four"
+                        android:gravity="bottom"
                         android:orientation="horizontal"
-                        android:weightSum="2">
+                        android:paddingBottom="@dimen/ten">
+
+                        <ImageView
+                            android:layout_width="@dimen/twenty_six"
+                            android:layout_height="@dimen/twenty_six"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_student_duo" />
 
                         <TextView
-                            android:id="@+id/selectedDateText"
-                            android:layout_width="wrap_content"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/eight"
+                            android:layout_marginStart="@dimen/ten"
+                            android:layout_marginEnd="@dimen/twele"
                             android:layout_weight="1"
-                            android:gravity="start"
-                            android:text="September 03, 2025"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/twenty_sp"
-                            android:textStyle="bold" />
+                            android:accessibilityHeading="true"
+                            android:text="@string/absent_students_list"
+                            android:textSize="@dimen/nineteen_sp"
+                            tools:targetApi="28" />
 
-
+                        <!-- As wide as the status tiles below; a long translation gets smaller, never cut -->
                         <TextView
-                            android:id="@+id/totalabsentesscount"
-                            style="@style/CustomTextStylePoppinsMedium"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginStart="@dimen/eight"
-                            android:layout_weight="1"
-                            android:background="@drawable/rect_gray_radius"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="@dimen/fourty_four"
+                            android:layout_height="@dimen/twenty_four"
                             android:gravity="center"
-                            android:padding="@dimen/five"
-                            android:text="Total absent - 10"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/fifteen_sp" />
+                            android:importantForAccessibility="no"
+                            android:text="@string/fn"
+                            android:textAlignment="center"
+                            android:textColor="@color/sc_ink_secondary"
+                            app:autoSizeMaxTextSize="@dimen/thirteen_sp"
+                            app:autoSizeMinTextSize="@dimen/six"
+                            app:autoSizeTextType="uniform" />
 
-
+                        <TextView
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="@dimen/fourty_four"
+                            android:layout_height="@dimen/twenty_four"
+                            android:layout_marginStart="@dimen/twele"
+                            android:gravity="center"
+                            android:importantForAccessibility="no"
+                            android:text="@string/an"
+                            android:textAlignment="center"
+                            android:textColor="@color/sc_ink_secondary"
+                            app:autoSizeMaxTextSize="@dimen/thirteen_sp"
+                            app:autoSizeMinTextSize="@dimen/six"
+                            app:autoSizeTextType="uniform" />
                     </LinearLayout>
 
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rcyStudents"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="2"
+                        tools:listitem="@layout/absentees_student_footerlist" />
 
                     <TextView
-                        android:id="@+id/absenteesbystandard"
-                        style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/lblStudentsMessage"
+                        style="@style/SC.Text.BodySmall"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="@dimen/eight"
-                        android:layout_marginTop="@dimen/five"
-                        android:gravity="center"
-                        android:padding="@dimen/five"
-                        android:text="Absentees by standard"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/fifteen_sp"
+                        android:accessibilityLiveRegion="polite"
+                        android:paddingTop="@dimen/sixteen"
+                        android:paddingBottom="@dimen/sixteen"
+                        android:textAlignment="center"
                         android:visibility="gone" />
-
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rlaabsenteesreport2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="@dimen/eight"
-                        android:nestedScrollingEnabled="true"
-                        android:overScrollMode="never"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-
-                    <TextView
-                        android:id="@+id/class_detailname"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="@dimen/twenty_seven"
-                        android:layout_marginStart="@dimen/eight"
-                        android:text="Class : II . Section A"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/sixteen_sp" />
-
-
-                    <TextView
-                        android:id="@+id/absenteecount"
-                        style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/eight"
-                        android:layout_marginTop="@dimen/ten"
-                        android:text="Absentees : 5"
-                        android:textColor="@color/red"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                    <ProgressBar
-                        android:id="@+id/progressAbsent"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/eight"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginTop="@dimen/eight"
-                        android:layout_marginEnd="@dimen/ten"
-                        android:max="100"
-                        android:progress="80"
-                        android:layoutDirection="locale"
-                        android:mirrorForRtl="true"
-                        android:progressDrawable="@drawable/absentees_custom_progress" />
-
-
-                    <TextView
-                        android:id="@+id/totalstudentscount"
-                        style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:layout_marginTop="@dimen/ten"
-                        android:layout_marginEnd="@dimen/ten"
-                        android:text="Total Students : 5"
-                        android:textColor="@color/light_gray"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                    <TextView
-                        android:id="@+id/absentListTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/eight"
-                        android:layout_marginTop="@dimen/ten"
-                        android:text="@string/absent_students_list"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/twenty_sp"
-                        android:textStyle="bold" />
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/absentStudentsRecyclerView"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/zero"
-                        android:layout_marginTop="@dimen/eight"
-                        android:layout_weight="1"
-                        android:nestedScrollingEnabled="true"
-                        android:overScrollMode="never"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-
                 </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lnrEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/thirty_six"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/twenty_eight"
+                android:paddingEnd="@dimen/twenty_eight"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/sixty_four"
+                    android:layout_height="@dimen/sixty_four"
+                    android:background="@drawable/sc_atm_round_soft"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/seventeen"
+                    android:src="@drawable/ic_sc_calendar_blank_duo" />
+
+                <TextView
+                    android:id="@+id/lblEmptyTitle"
+                    style="@style/SC.Text.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:accessibilityLiveRegion="polite"
+                    android:breakStrategy="balanced"
+                    android:textAlignment="center" />
+
+                <TextView
+                    android:id="@+id/lblEmptyHint"
+                    style="@style/SC.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/four"
+                    android:breakStrategy="balanced"
+                    android:maxWidth="@dimen/two_sixty"
+                    android:text="@string/sc_ab_no_records_hint"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp" />
 
                 <LinearLayout
-                    android:id="@+id/lytNoDataFound"
+                    android:id="@+id/lnrEmptyAction"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:visibility="gone">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eighteen"
+                    android:background="@drawable/sc_nb_soft_r12"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:minHeight="@dimen/sc_btn_h"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/fourteen"
+                    android:paddingEnd="@dimen/eighteen">
 
                     <ImageView
-                        android:id="@+id/noDataImage"
-                        android:layout_width="@dimen/two_hundred"
-                        android:layout_height="@dimen/two_hundred"
-                        android:layout_marginTop="@dimen/twenty_five"
-                        android:src="@drawable/no_mark_attendance_2">
-
-                    </ImageView>
+                        android:id="@+id/imgEmptyAction"
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
+                        android:layout_marginEnd="@dimen/eight"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_pt_cal_check_bold" />
 
                     <TextView
-                        android:id="@+id/noDataFound"
-                        style="@style/CustomTextStylePoppinsBold"
+                        android:id="@+id/lblEmptyAction"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:text="@string/no_data_found"
-                        android:textSize="@dimen/fifteen_sp">
-
-                    </TextView>
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/fifteen_sp"
+                        tools:text="Go to Wed Dec 09, 2026" />
                 </LinearLayout>
-
             </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
-    </RelativeLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

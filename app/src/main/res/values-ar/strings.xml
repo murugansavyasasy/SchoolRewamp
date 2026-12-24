@@ -950,7 +950,7 @@
     <string name="preferences">التفضيلات</string>
     <string name="settings">الإعدادات</string>
     <string name="logout">تسجيل الخروج</string>
-    <string name="absent_students_list">👨‍🎓 قائمة الطلاب الغائبين</string>
+    <string name="absent_students_list">قائمة الطلاب الغائبين</string>
     <string name="task_details">تفاصيل المهمة :</string>
     <string name="chapter">الفصل</string>
     <string name="mark">العلامة</string>
@@ -2334,6 +2334,18 @@
     <string name="sc_sr_update_photo">تحديث الصورة</string>
     <string name="sc_sr_academic_year">السنة الدراسية</string>
     <string name="sc_sr_update_photo_ask">هل تريد تحديث صورة هذا الطالب؟</string>
+    <!-- Absenteeism report -->
+    <string name="sc_ab_show_week">عرض الأسبوع</string>
+    <string name="sc_ab_show_month">عرض الشهر</string>
+    <string name="sc_ab_previous_week">الأسبوع السابق</string>
+    <string name="sc_ab_next_week">الأسبوع التالي</string>
+    <string name="sc_ab_recorded">غياب مسجّل</string>
+    <string name="sc_ab_day_recorded_cd">%1$s، غياب مسجّل</string>
+    <string name="sc_ab_total_absent">إجمالي الغياب : %1$s</string>
+    <string name="sc_ab_seats_cd">%1$s: غاب %2$d من أصل %3$d طالبًا</string>
+    <string name="sc_ab_no_records">لا توجد سجلات غياب لهذا اليوم</string>
+    <string name="sc_ab_no_records_hint">الأيام ذات النقطة الحمراء لها سجلات. اختر أحدها من التقويم.</string>
+    <string name="sc_ab_go_to">الانتقال إلى %1$s</string>
 
     <!-- ===== Onboarding pictures ===== (sample names, codes, dates and times stay the same in every language) -->
     <string name="sc_ob_messages">الرسائل</string>

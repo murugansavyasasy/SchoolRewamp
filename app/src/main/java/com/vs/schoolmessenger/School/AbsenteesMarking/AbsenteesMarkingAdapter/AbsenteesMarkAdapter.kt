@@ -127,7 +127,7 @@ class AbsenteesMarkAdapter(
 
             // name and initials (no photo in the API)
             lblName.text = name
-            lblInitials.text = initialsOf(name)
+            lblInitials.text = Constant.getFirstLetters(name)
 
             // "Admn No:<admission_no> · Roll No:<roll_no>" (each part only when sent)
             val admission = data.admission_no.orEmpty()
@@ -260,17 +260,6 @@ class AbsenteesMarkAdapter(
                 info.isChecked = checked
             }
         }
-    }
-
-    /** Initials from the name: first letters of the first two words, else its first two letters. */
-    private fun initialsOf(name: String): String {
-        val words = name.trim().split("\\s+".toRegex()).filter { it.isNotEmpty() }
-        val initials = if (words.size >= 2) {
-            "${words[0].first()}${words[1].first()}"
-        } else {
-            words.firstOrNull()?.take(2).orEmpty()
-        }
-        return initials.uppercase()
     }
 
     fun setAllAbsent(enable: Boolean, isCurrentAttendanceType: String) {

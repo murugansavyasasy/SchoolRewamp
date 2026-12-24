@@ -950,7 +950,7 @@
     <string name="preferences">पसंद</string>
     <string name="settings">सेटिंग्स</string>
     <string name="logout">लॉग आउट</string>
-    <string name="absent_students_list">👨‍🎓 अनुपस्थित छात्रों की सूची</string>
+    <string name="absent_students_list">अनुपस्थित छात्रों की सूची</string>
     <string name="task_details">कार्य विवरण :</string>
     <string name="chapter">अध्याय</string>
     <string name="mark">अंक</string>
@@ -2270,6 +2270,18 @@
     <string name="sc_sr_update_photo">फ़ोटो बदलें</string>
     <string name="sc_sr_academic_year">शैक्षणिक वर्ष</string>
     <string name="sc_sr_update_photo_ask">इस विद्यार्थी की फ़ोटो बदलें?</string>
+    <!-- Absenteeism report -->
+    <string name="sc_ab_show_week">सप्ताह दिखाएँ</string>
+    <string name="sc_ab_show_month">महीना दिखाएँ</string>
+    <string name="sc_ab_previous_week">पिछला सप्ताह</string>
+    <string name="sc_ab_next_week">अगला सप्ताह</string>
+    <string name="sc_ab_recorded">अनुपस्थिति दर्ज</string>
+    <string name="sc_ab_day_recorded_cd">%1$s, अनुपस्थिति दर्ज है</string>
+    <string name="sc_ab_total_absent">कुल अनुपस्थित : %1$s</string>
+    <string name="sc_ab_seats_cd">%1$s: %3$d में से %2$d छात्र अनुपस्थित</string>
+    <string name="sc_ab_no_records">इस दिन का कोई अनुपस्थिति रिकॉर्ड नहीं है</string>
+    <string name="sc_ab_no_records_hint">लाल बिंदु वाले दिनों का रिकॉर्ड है। कैलेंडर में कोई एक चुनें।</string>
+    <string name="sc_ab_go_to">%1$s पर जाएँ</string>
 
     <!-- ===== Onboarding pictures ===== (sample names, codes, dates and times stay the same in every language) -->
     <string name="sc_ob_messages">संदेश</string>

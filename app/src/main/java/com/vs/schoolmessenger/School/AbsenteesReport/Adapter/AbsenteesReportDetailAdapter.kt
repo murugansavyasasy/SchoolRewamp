@@ -1,124 +1,106 @@
 package com.vs.schoolmessenger.School.AbsenteesReport.Adapter
 
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
-import android.widget.ProgressBar
-import android.widget.TextView
-import androidx.core.content.ContextCompat
+import androidx.core.view.children
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.AbsenteesReport.Listener.OnAbsenteeClickListener
 import com.vs.schoolmessenger.School.AbsenteesReport.Model.ClassWise
 import com.vs.schoolmessenger.School.AbsenteesReport.Model.SectionWise
+import com.vs.schoolmessenger.Utils.AppColors
+import com.vs.schoolmessenger.databinding.AbsenteesDetailListBinding
 
-
+/** Sections with absentees on one day. One section fills the row; more become cards to swipe, the picked one ringed. */
 class AbsenteesReportDetailAdapter(
-    private val items: List<Pair<ClassWise, SectionWise>>,
-    private val selectedDate: String,
-    private val listener: OnAbsenteeClickListener
-) : RecyclerView.Adapter<AbsenteesReportDetailAdapter.AbsenteeViewHolder>() {
+    private val sections: List<Pair<ClassWise, SectionWise>>,
+    private val onSectionPicked: (ClassWise, SectionWise) -> Unit
+) : RecyclerView.Adapter<AbsenteesReportDetailAdapter.SectionViewHolder>() {
 
-    private var selectedPosition: Int = if (items.isNotEmpty()) 0 else RecyclerView.NO_POSITION
+    private var selectedPosition = 0
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AbsenteeViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.absentees_detail_list, parent, false)
-        return AbsenteeViewHolder(view)
+    class SectionViewHolder(val binding: AbsenteesDetailListBinding) : RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SectionViewHolder {
+        val binding = AbsenteesDetailListBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        // With a very large font three equal columns would break the words
+        val isLargeFont = parent.resources.configuration.fontScale > LARGE_FONT
+        if (sections.size > 1 || isLargeFont) styleAsCard(binding, parent)
+        return SectionViewHolder(binding)
     }
 
-    override fun getItemCount(): Int = items.size
+    /** A card is as wide as its text, so a class name is not broken in the middle of a word. */
+    private fun styleAsCard(binding: AbsenteesDetailListBinding, parent: ViewGroup) {
+        val card = binding.root
+        val resources = card.resources
+        val padding = resources.getDimensionPixelSize(R.dimen.sixteen)
+        // The window width: the list itself has no width yet when the first card is made
+        val room = resources.displayMetrics.widthPixels - parent.paddingStart - parent.paddingEnd
+        card.setBackgroundResource(R.drawable.sc_option_card)
+        card.setPadding(padding, padding, padding, padding)
+        card.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            width = ViewGroup.LayoutParams.WRAP_CONTENT
+            marginEnd = resources.getDimensionPixelSize(R.dimen.ten)
+        }
+        card.minimumWidth = (room * CARD_MIN_SHARE).toInt().coerceAtMost(resources.getDimensionPixelSize(R.dimen.three_hundred))
+        binding.lnrSectionColumns.children.filterIsInstance<LinearLayout>().forEach { column ->
+            column.updateLayoutParams { width = ViewGroup.LayoutParams.WRAP_CONTENT }
+            // A reused card measures its new text only when the labels themselves wrap their content
+            column.children.forEach { it.updateLayoutParams { width = ViewGroup.LayoutParams.WRAP_CONTENT } }
+        }
+        listOf(binding.lblSectionClass, binding.lblSectionName).forEach { it.maxWidth = room / 2 }
+    }
 
-    inner class AbsenteeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val tvClassName = itemView.findViewById<TextView>(R.id.classvalue)
-        private val tvSectionName = itemView.findViewById<TextView>(R.id.sectionvalue)
-        private val tvAbsentCount = itemView.findViewById<TextView>(R.id.absentvalue)
-        private val progressBar = itemView.findViewById<ProgressBar>(R.id.progressAbsent)
-        private val root = itemView.findViewById<LinearLayout>(R.id.root)
+    override fun getItemCount() = sections.size
 
-        fun bind(
-            classWise: ClassWise,
-            sectionWise: SectionWise,
-            selectedDate: String,
-            listener: OnAbsenteeClickListener,
-            isSelected: Boolean
-        ) {
-            tvClassName.text = "Class : ${classWise.class_name}"
-            tvSectionName.text = "Section : ${sectionWise.section_name}"
-            val absent = sectionWise.total_absentees.toIntOrNull() ?: 0
-            val total = sectionWise.student_counts.toIntOrNull() ?: 1
-            tvAbsentCount.text = "Absent : $absent / $total"
-            progressBar.max = total
-            progressBar.progress = absent
+    override fun onBindViewHolder(holder: SectionViewHolder, position: Int) = with(holder.binding) {
+        val (classWise, section) = sections[position]
+        lblSectionClass.text = classWise.class_name.orEmpty()
+        lblSectionName.text = section.section_name.orEmpty()
 
-            if (isSelected) {
-                root.background =
-                    ContextCompat.getDrawable(itemView.context, R.drawable.bg_card_container)
-                tvClassName.setTextColor(ContextCompat.getColor(tvClassName.context, R.color.white))
-                tvSectionName.setTextColor(
-                    ContextCompat.getColor(
-                        tvSectionName.context,
-                        R.color.white
-                    )
-                )
-                tvAbsentCount.setTextColor(
-                    ContextCompat.getColor(
-                        tvAbsentCount.context,
-                        R.color.PrimaryColor
-                    )
-                )
-                progressBar.visibility = View.VISIBLE
-            } else {
-                root.background = ContextCompat.getDrawable(
-                    itemView.context,
-                    R.drawable.bg_card_containe_unselectedr
-                )
-                tvClassName.setTextColor(ContextCompat.getColor(tvClassName.context, R.color.black))
-                tvSectionName.setTextColor(
-                    ContextCompat.getColor(
-                        tvSectionName.context,
-                        R.color.black
-                    )
-                )
-                tvAbsentCount.setTextColor(
-                    ContextCompat.getColor(
-                        tvAbsentCount.context,
-                        R.color.black
-                    )
-                )
-                progressBar.visibility = View.INVISIBLE
-            }
+        val absent = section.absentCount
+        val total = section.studentCount
+        val counts = if (total == null) "$absent" else "$absent / $total"
+        lblSectionAbsent.text = SpannableString(counts).apply {
+            setSpan(
+                ForegroundColorSpan(AppColors.get(R.color.sc_danger)), 0, "$absent".length,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+        }
+        lnrSectionShare.isInvisible = total == null
+        if (total != null) {
+            setShare(viewShareAbsent, absent)
+            setShare(viewSharePresent, total - absent)
+        }
 
-            itemView.setOnClickListener {
-                if (bindingAdapterPosition == selectedPosition) return@setOnClickListener
-                val previousPosition = selectedPosition
-                selectedPosition = bindingAdapterPosition
-                notifyItemChanged(previousPosition)
-                notifyItemChanged(selectedPosition)
-                listener.onAbsenteeClicked(
-                    selectedDate,
-                    classWise.class_id,
-                    sectionWise.section_id,
-                    classWise.class_name,
-                    sectionWise.section_name,
-                    sectionWise.student_counts,
-                    absent.toString(),
-                    classWise.total_absentees,
-                    total.toString()
-                )
-            }
+        root.isActivated = position == selectedPosition
+        root.isSelected = position == selectedPosition
+        root.setOnClickListener {
+            val picked = holder.bindingAdapterPosition
+            if (picked == RecyclerView.NO_POSITION) return@setOnClickListener
+            val previous = selectedPosition
+            selectedPosition = picked
+            notifyItemChanged(previous)
+            notifyItemChanged(picked)
+            onSectionPicked(classWise, section)
         }
     }
 
-    override fun onBindViewHolder(holder: AbsenteeViewHolder, position: Int) {
-        val (classWise, sectionWise) = items[position]
-        holder.bind(
-            classWise,
-            sectionWise,
-            selectedDate,
-            listener,
-            position == selectedPosition
-        )
+    private fun setShare(view: View, count: Int) {
+        view.isVisible = count > 0
+        view.updateLayoutParams<LinearLayout.LayoutParams> { weight = count.toFloat() }
+    }
+
+    private companion object {
+        /** Smallest part of the row one card takes. */
+        const val CARD_MIN_SHARE = 0.7f
+        const val LARGE_FONT = 1.5f
     }
 }

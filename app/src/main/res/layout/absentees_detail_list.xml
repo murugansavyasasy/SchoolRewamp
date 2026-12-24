@@ -1,61 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One class section with absentees: class, section, absent / total and the share bar -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root"
-    android:layout_width="@dimen/one_fifty"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/eight"
-    android:background="@drawable/bg_card_container"
-    android:gravity="center_horizontal"
+    android:foreground="?attr/selectableItemBackground"
     android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/classvalue"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Class : II"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/fifteen_sp" />
-
-    <TextView
-        android:id="@+id/sectionvalue"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/four"
-        android:gravity="center"
-        android:text="Section : A"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/thirteen_sp" />
-
     <LinearLayout
+        android:id="@+id/lnrSectionColumns"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/twele"
-        android:background="@drawable/bg_inner_box"
-        android:orientation="vertical"
-        android:padding="@dimen/ten">
+        android:baselineAligned="false"
+        android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/absentvalue"
-            style="@style/CustomTextStylePoppinsMedium"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:gravity="center"
-            android:text="Absent : 5 / 6"
-            android:textColor="@color/PrimaryColor"
-            android:textSize="@dimen/fifteen_sp" />
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <ProgressBar
-            android:id="@+id/progressAbsent"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/eight"
-            android:layout_marginTop="@dimen/eight"
-            android:max="100"
-            android:progress="80"
-            android:progressDrawable="@drawable/progress_custom"
-            android:visibility="invisible" />
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/class_"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                android:id="@+id/lblSectionClass"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:textSize="@dimen/twenty_one_sp"
+                tools:text="LKG" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/fourteen"
+            android:background="@color/sr_panel_stroke" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sc_ob_section"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                android:id="@+id/lblSectionName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:textSize="@dimen/twenty_one_sp"
+                tools:text="flower" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/fourteen"
+            android:background="@color/sr_panel_stroke" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/absent"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                android:id="@+id/lblSectionAbsent"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:textDirection="ltr"
+                android:textSize="@dimen/twenty_one_sp"
+                tools:text="2 / 7" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrSectionShare"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/six"
+        android:layout_marginTop="@dimen/fourteen"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/viewShareAbsent"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/sc_chime_active"
+            android:backgroundTint="@color/sc_danger" />
+
+        <View
+            android:id="@+id/viewSharePresent"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/three"
+            android:background="@drawable/sc_chime_active"
+            android:backgroundTint="@color/sc_tile_stroke" />
     </LinearLayout>
 </LinearLayout>

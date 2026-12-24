@@ -950,7 +950,7 @@
     <string name="preferences">การตั้งค่า</string>
     <string name="settings">การตั้งค่า</string>
     <string name="logout">ออกจากระบบ</string>
-    <string name="absent_students_list">👨‍🎓 รายชื่อนักเรียนที่ขาดเรียน</string>
+    <string name="absent_students_list">รายชื่อนักเรียนที่ขาดเรียน</string>
     <string name="task_details">รายละเอียดงาน :</string>
     <string name="chapter">บท</string>
     <string name="mark">คะแนน</string>
@@ -2250,6 +2250,18 @@
     <string name="sc_sr_update_photo">เปลี่ยนรูป</string>
     <string name="sc_sr_academic_year">ปีการศึกษา</string>
     <string name="sc_sr_update_photo_ask">เปลี่ยนรูปของนักเรียนคนนี้หรือไม่</string>
+    <!-- Absenteeism report -->
+    <string name="sc_ab_show_week">แสดงสัปดาห์</string>
+    <string name="sc_ab_show_month">แสดงเดือน</string>
+    <string name="sc_ab_previous_week">สัปดาห์ก่อนหน้า</string>
+    <string name="sc_ab_next_week">สัปดาห์ถัดไป</string>
+    <string name="sc_ab_recorded">มีบันทึกการขาดเรียน</string>
+    <string name="sc_ab_day_recorded_cd">%1$s มีบันทึกการขาดเรียน</string>
+    <string name="sc_ab_total_absent">ขาดเรียนทั้งหมด : %1$s</string>
+    <string name="sc_ab_seats_cd">%1$s: ขาดเรียน %2$d จาก %3$d คน</string>
+    <string name="sc_ab_no_records">ไม่มีบันทึกการขาดเรียนในวันนี้</string>
+    <string name="sc_ab_no_records_hint">วันที่มีจุดสีแดงมีบันทึก เลือกหนึ่งวันในปฏิทิน</string>
+    <string name="sc_ab_go_to">ไปที่ %1$s</string>
 
     <!-- ===== Onboarding pictures ===== (sample names, codes, dates and times stay the same in every language) -->
     <string name="sc_ob_messages">ข้อความ</string>

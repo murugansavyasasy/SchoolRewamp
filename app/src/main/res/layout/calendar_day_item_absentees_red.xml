@@ -1,26 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:gravity="center"
-    android:orientation="vertical">
+<!-- One day of AbsenteesCustomCalender: number, today ring / selected tile, red dot when absentees are recorded -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/fifty"
+    android:layout_weight="1"
+    android:clipChildren="false">
 
     <TextView
-        android:id="@+id/dateBox"
-        android:layout_width="@dimen/thirty_five"
-        android:layout_height="@dimen/thirty_five"
+        android:id="@+id/lblDay"
+        style="@style/SC.Text.Medium"
+        android:layout_width="@dimen/fourty_two"
+        android:layout_height="@dimen/fourty_two"
+        android:layout_gravity="center"
         android:gravity="center"
-        android:text=" "
-        android:textColor="@color/black"
-        android:textSize="@dimen/twele_sp" />
+        android:importantForAccessibility="no"
+        android:paddingBottom="@dimen/two"
+        android:textAlignment="center"
+        android:textSize="@dimen/seventeen_sp"
+        tools:text="9" />
 
     <View
-        android:id="@+id/dot_indicator"
-        android:layout_width="@dimen/four"
-        android:layout_height="@dimen/four"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="@dimen/two"
-        android:background="@drawable/dot_shape"
+        android:id="@+id/viewDayDot"
+        android:layout_width="@dimen/five"
+        android:layout_height="@dimen/five"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="@dimen/nine"
+        android:background="@drawable/sc_pt_dot"
+        android:elevation="@dimen/five"
+        android:outlineProvider="none"
         android:visibility="gone" />
-
-</LinearLayout>
+</FrameLayout>

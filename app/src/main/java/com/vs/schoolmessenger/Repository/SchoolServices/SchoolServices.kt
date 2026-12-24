@@ -2084,10 +2084,7 @@ class SchoolServices {
                         response.code().toString() + " - " + response.toString()
                     )
                     if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getabsenteescountbydate.postValue(response.body())
-                        }
+                        getabsenteescountbydate.postValue(response.body())
                     } else {
                         getabsenteescountbydate.postValue(null)
                     }
@@ -2131,10 +2128,7 @@ class SchoolServices {
                         response.code().toString() + " - " + response.toString()
                     )
                     if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getabsenteesstudentbydate.postValue(response.body())
-                        }
+                        getabsenteesstudentbydate.postValue(response.body())
                     } else {
                         getabsenteesstudentbydate.postValue(null)
                     }

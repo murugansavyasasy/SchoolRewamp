@@ -1,376 +1,277 @@
 package com.vs.schoolmessenger.School.AbsenteesReport
 
-import android.graphics.Color
-import android.text.Spannable
 import android.text.SpannableString
+import android.text.Spanned
 import android.text.style.ForegroundColorSpan
-import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.AbsenteesReport.Adapter.AbsenteesReportDetailAdapter
 import com.vs.schoolmessenger.School.AbsenteesReport.Adapter.AbsenteesStudentListDetailAdapter
-import com.vs.schoolmessenger.School.AbsenteesReport.Listener.AbsenteesCalendarListener
-import com.vs.schoolmessenger.School.AbsenteesReport.Listener.AbsenteesClickListener
-import com.vs.schoolmessenger.School.AbsenteesReport.Listener.AbsenteesStudentDetailClickListener
-import com.vs.schoolmessenger.School.AbsenteesReport.Listener.OnAbsenteeClickListener
 import com.vs.schoolmessenger.School.AbsenteesReport.Model.AbsenteeData
+import com.vs.schoolmessenger.School.AbsenteesReport.Model.AbsenteeStudentsResponse
+import com.vs.schoolmessenger.School.AbsenteesReport.Model.AbsenteesResponse
 import com.vs.schoolmessenger.School.AbsenteesReport.Model.ClassWise
 import com.vs.schoolmessenger.School.AbsenteesReport.Model.SectionWise
 import com.vs.schoolmessenger.School.AbsenteesReport.Model.Student
+import com.vs.schoolmessenger.Utils.AppColors
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.AbsenteesReportBinding
-import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
-import java.util.Date
+import java.time.format.DateTimeParseException
+import java.time.temporal.ChronoUnit
 import java.util.Locale
+import kotlin.math.abs
 
+/** Absenteeism report: pick a day in the calendar, then a class section, to see who was absent. */
+class AbsenteesReport : BaseActivity<AbsenteesReportBinding>() {
 
-class AbsenteesReport : BaseActivity<AbsenteesReportBinding>(), View.OnClickListener,
-    AbsenteesClickListener, AbsenteesStudentDetailClickListener,
-    AbsenteesCalendarListener {
-    private var isAccessToken: String? = null
+    /** One get-absentees-students-by-date request: the day as the API sent it, and the picked section. */
+    private data class SectionRequest(val absentOn: String, val classId: String, val sectionId: String)
+
     private var appViewModel: App? = null
-    private var isStaffDetails: StaffDetails? = null
-    private var absenteeList: List<AbsenteeData> = emptyList()
-    private var studentAdapter: AbsenteesStudentListDetailAdapter? = null
-    private var errorMessage: String? = ""
-    private var currentMonth: Int = YearMonth.now().monthValue
-    private var currentYear: Int = YearMonth.now().year
+    private var accessToken = ""
 
-    override fun getViewBinding(): AbsenteesReportBinding {
-        return AbsenteesReportBinding.inflate(layoutInflater)
-    }
+    private val records = mutableMapOf<LocalDate, AbsenteeData>()
+    private val monthMessages = mutableMapOf<YearMonth, String>() // loaded months; the API message when one has no data
+    private val monthsToLoad = ArrayDeque<YearMonth>()
+    private var loadingMonth: YearMonth? = null
+    private var isDefaultDayPicked = false
+
+    private var shownSection: SectionRequest? = null
+    private var loadingSection: SectionRequest? = null
+
+    private val dayFormat by lazy { DateTimeFormatter.ofPattern("EEE MMM dd, yyyy", Locale.getDefault()) }
+
+    override fun getViewBinding(): AbsenteesReportBinding = AbsenteesReportBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+
+        val staff = SharedPreference.getStaffDetails(this)
+        accessToken = staff?.access_token.orEmpty()
         binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails?.school_name ?: ""
-        isAccessToken = isStaffDetails?.access_token
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.toolbarLayout.lblSchoolName.text = staff?.school_name.orEmpty()
+
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel?.init()
+        appViewModel?.getabsenteescountbydate?.observe(this) { onMonthLoaded(it) }
+        appViewModel?.getabsenteesstudentbydate?.observe(this) { onStudentsLoaded(it) }
 
-        val calendarFragment = CustomAbsenteesCalendarFragment.newInstance(
-            minDate = "2020-01-01",
-            maxDate = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).format(Date()),
-            selectedDate = null,
-            tag = "absentees_calendar"
-        )
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.calenderlayout, calendarFragment, "CustomCalendarFragment")
-            .commit()
-        // Remove initial fetch here; let the fragment's initial onMonthChanged handle it
-        appViewModel?.getabsenteescountbydate?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response == null) {
-                showErrorUI(getString(R.string.Something_went_wrong_Please_try_again))
-                return@observe
-            }
-            if (response.status) {
-                absenteeList = response.data ?: emptyList()
-                updateCalendarWithAbsentDates()
-                setDefaultDateForMonth()
-            } else {
-                showErrorUI(response.message ?: getString(R.string.no_data_available))
-            }
-        }
-        appViewModel?.getabsenteesstudentbydate?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response == null) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.something_went_wrong_please_try_again_later),
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@observe
-            }
-            val mobileNumber = SharedPreference.getMobileNumber(this)
-            val jsonObject = JsonObject().apply {
-                addProperty(APIKeyNames.mobile_number, mobileNumber)
-                addProperty(APIKeyNames.activity, Constant.add_points_abesntees_report)
-                addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
-                addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
-            }
-            appViewModel?.isAddRewardPoints("" ?: "", jsonObject, this)
-            if (response.status) {
-                val studentList = response.data ?: emptyList()
-                bindStudentList(studentList)
-            } else {
-                errorMessage = response.message
-                Toast.makeText(
-                    this,
-                    response.message ?: getString(R.string.no_student_found),
-                    Toast.LENGTH_SHORT
-                )
-                    .show()
-                bindStudentList(emptyList())
-            }
-        }
+        binding.calendarView.setup(FIRST_DAY, onDayPicked = ::onDayPicked, onMonthsShown = ::loadMonths)
+        showDay()
     }
 
-    private fun fetchAbsenteeData(
-        month: Int = YearMonth.now().monthValue,
-        year: Int = YearMonth.now().year
-    ) {
+    // ---- Months ----
+
+    private fun loadMonths(months: Set<YearMonth>) {
+        monthsToLoad += months.filter {
+            it <= YearMonth.now() && it !in monthMessages && it != loadingMonth && it !in monthsToLoad
+        }
+        loadNextMonth()
+    }
+
+    /** One month at a time: the answer does not say which month it belongs to. */
+    private fun loadNextMonth() {
+        if (loadingMonth != null) return
+        val month = monthsToLoad.removeFirstOrNull()
+        loadingMonth = month
+        if (month == null) {
+            Constant.hideLoading(this)
+            return
+        }
         Constant.showLoading(this)
-        appViewModel?.getabsenteescountbydate(
-            isAccessToken ?: "",
-            month,
-            year,
-            this
-        )
+        appViewModel?.getabsenteescountbydate(accessToken, month.monthValue, month.year, this)
     }
 
-    private fun updateCalendarWithAbsentDates() {
-        val fragment =
-            supportFragmentManager.findFragmentByTag("CustomCalendarFragment") as? CustomAbsenteesCalendarFragment
-        fragment?.let {
-            val absentDates = absenteeList.mapNotNull { data ->
-                try {
-                    LocalDate.parse(
-                        data.absent_date_only,
-                        DateTimeFormatter.ofPattern("dd-MM-yyyy")
-                    )
-                } catch (e: Exception) {
-                    null
-                }
-            }
-            it.setAbsentDates(absentDates)
+    private fun onMonthLoaded(response: AbsenteesResponse?) {
+        val month = loadingMonth
+        loadingMonth = null
+        if (month != null && response != null) monthMessages[month] = if (response.status) "" else response.message.orEmpty()
+        if (response?.status == true) {
+            response.data.orEmpty().forEach { day -> dateOf(day)?.let { records[it] = day } }
         }
-    }
+        binding.calendarView.setRecordDays(records.keys.toSet())
 
-    private fun setDefaultDateForMonth() {
-        val now = YearMonth.now()
-        val isCurrentMonth = currentMonth == now.monthValue && currentYear == now.year
-        if (isCurrentMonth && absenteeList.isNotEmpty()) {
-            // For current month only, default to today if available, else earliest
-            val today = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH).format(Date())
-            if (absenteeList.any { it.absent_date_only == today }) {
-                filterByDate(today)
-            } else {
-                val earliestDate =
-                    absenteeList.minByOrNull { it.absent_date_only }?.absent_date_only
-                earliestDate?.let { filterByDate(it) }
-            }
-        } else {
-            // For non-current months (or empty data), hide UI until date is selected
-            showNoDataUI()
+        val selectedMonth = YearMonth.from(binding.calendarView.selectedDate)
+        when {
+            month == selectedMonth && !isDefaultDayPicked && response != null -> pickDefaultDay()
+            month == selectedMonth -> showDay()
+            response == null -> showToast(getString(R.string.Something_went_wrong_Please_try_again))
+            binding.lnrEmpty.isVisible -> showDay() // this month may have a day to go to
         }
+        loadNextMonth()
     }
 
-    private fun showNoDataUI() {
-        binding.linearLayoutcontainer.visibility = View.GONE
-        binding.rlaabsenteesreport2.visibility = View.GONE
-        binding.lytNoDataFound.visibility = View.VISIBLE
-        binding.selectedDateText.visibility = View.GONE
-        binding.absentListTitle.visibility = View.GONE
-        binding.absentStudentsRecyclerView.visibility = View.GONE
-        // Optionally set a generic no-data message if needed
-        // binding.noDataFound.text = getString(R.string.no_data_available)
-    }
-
-    private fun filterByDate(date: String) {
-        val filtered = absenteeList.find { it.absent_date_only == date }
-        if (filtered != null) {
-            binding.selectedDateText.text = formatDateDisplay(date)
-            binding.selectedDateText.visibility = View.VISIBLE
-            binding.linearLayoutcontainer.visibility = View.VISIBLE
-            binding.rlaabsenteesreport2.visibility = View.VISIBLE
-            binding.lytNoDataFound.visibility = View.GONE
-            binding.absentListTitle.visibility = View.VISIBLE
-            binding.absentStudentsRecyclerView.visibility = View.VISIBLE
-
-            val text = "Total Absent : ${filtered.total_absentees}"
-            val span = SpannableString(text)
-            span.setSpan(
-                ForegroundColorSpan(Color.RED),
-                text.indexOf(filtered.total_absentees),
-                text.length,
-                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
-            binding.totalabsentesscount.text = span
-            binding.absenteesbystandard.text =
-                "${"Absentees by standard"} : ${filtered.class_wise[0].total_absentees}"
-            loadClassWiseRecycler(filtered.class_wise, date)
-        } else {
-            showNoDataUI()
-        }
-    }
-
-    private fun loadClassWiseRecycler(classWiseList: List<ClassWise>, selectedDate: String) {
-        binding.linearLayoutcontainer.visibility = View.VISIBLE
-        binding.rlaabsenteesreport2.visibility = View.VISIBLE
-        binding.lytNoDataFound.visibility = View.GONE
-        binding.selectedDateText.visibility = View.VISIBLE
-        binding.linearLayoutcontainer.visibility = View.VISIBLE
-        binding.absentListTitle.visibility = View.VISIBLE
-        binding.absentStudentsRecyclerView.visibility = View.VISIBLE
-        binding.rlaabsenteesreport2.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        val flatList = mutableListOf<Pair<ClassWise, SectionWise>>()
-        classWiseList.forEach { classWise ->
-            classWise.section_wise.forEach { section ->
-                flatList.add(classWise to section)
-            }
-        }
-        val adapter = AbsenteesReportDetailAdapter(
-            flatList,
-            selectedDate,
-            object : OnAbsenteeClickListener {
-                override fun onAbsenteeClicked(
-                    absentOn: String,
-                    classId: String,
-                    sectionId: String,
-                    classname: String,
-                    sectionname: String,
-                    student_counts: String,
-                    absent: String,
-                    totalabsenteesclasswise: String,
-                    total: String
-                ) {
-                    showStudentShimmer()
-                    binding.absenteesbystandard.text =
-                        "${"Absentees by standard"} : $totalabsenteesclasswise"
-                    // Update basic info
-                    binding.absenteecount.text = "${getString(R.string.Absentees)} : $absent"
-                    binding.totalstudentscount.text =
-                        "${getString(R.string.total_students)} : $student_counts"
-                    binding.classDetailname.text = "$classname - $sectionname"
-                    // Safely parse to Int
-                    val totalCount = total.toIntOrNull() ?: 0
-                    val absentCount = absent.toIntOrNull() ?: 0
-                    binding.progressAbsent.max = if (totalCount > 0) totalCount else 1
-                    binding.progressAbsent.progress = absentCount.coerceAtMost(totalCount)
-                    Constant.showLoading(this@AbsenteesReport)
-                    appViewModel?.getabsenteesstudentbydate(
-                        isAccessToken ?: "",
-                        absentOn,
-                        classId,
-                        sectionId,
-                        this@AbsenteesReport
-                    )
-                }
-            }
-        )
-        binding.rlaabsenteesreport2.adapter = adapter
-        if (flatList.isNotEmpty()) {
-            val (classWise, sectionWise) = flatList[0]
-            val absent = sectionWise.total_absentees.toIntOrNull() ?: 0
-            val total = sectionWise.student_counts.toIntOrNull() ?: 1
-            val sectiontotal = sectionWise.student_counts.toIntOrNull() ?: 1
-            classWise.total_absentees.toIntOrNull() ?: 1
-            // Set initial UI values for the first item
-            binding.absenteecount.text = "${getString(R.string.Absentees)} : $absent"
-            binding.totalstudentscount.text =
-                "${getString(R.string.total_students)} : $sectiontotal"
-            binding.classDetailname.text = "${classWise.class_name} - ${sectionWise.section_name}"
-            binding.progressAbsent.max = total
-            binding.progressAbsent.progress = absent
-            showStudentShimmer()
-            appViewModel?.getabsenteesstudentbydate(
-                isAccessToken ?: "", selectedDate, classWise.class_id, sectionWise.section_id, this
-            )
-        }
-    }
-
-    private fun bindStudentList(studentList: List<Student>) {
-        if (studentAdapter == null) {
-            studentAdapter = AbsenteesStudentListDetailAdapter(
-                studentList, this, this, false
-            )
-            binding.absentStudentsRecyclerView.layoutManager =
-                LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-            binding.absentStudentsRecyclerView.adapter = studentAdapter
-        } else {
-            studentAdapter?.updateData(studentList)
-        }
-    }
-
-    private fun showStudentShimmer() {
-        studentAdapter = AbsenteesStudentListDetailAdapter(
-            listOf(), this, this, true
-        )
-        binding.absentStudentsRecyclerView.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        binding.absentStudentsRecyclerView.adapter = studentAdapter
-    }
-
-    private fun formatDateDisplay(date: String): String {
-        val input = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-        val output = SimpleDateFormat("EEE MMM dd, yyyy", Locale.ENGLISH)
+    private fun dateOf(day: AbsenteeData): LocalDate? {
+        if (sectionsOf(day).isEmpty()) return null
         return try {
-            output.format(input.parse(date)!!)
-        } catch (e: Exception) {
-            date
+            LocalDate.parse(day.absent_date_only.orEmpty().trim(), API_DATE)
+        } catch (_: DateTimeParseException) {
+            null // a day without a readable date can't be placed in the calendar
         }
     }
 
-    private fun showErrorUI(message: String) {
-        binding.linearLayoutcontainer.visibility = View.GONE
-        binding.rlaabsenteesreport2.visibility = View.GONE
-        binding.lytNoDataFound.visibility = View.VISIBLE
-        binding.noDataFound.text = message
-        binding.selectedDateText.visibility = View.GONE
-        binding.linearLayoutcontainer.visibility = View.GONE
-        binding.absentListTitle.visibility = View.GONE
-        binding.absentStudentsRecyclerView.visibility = View.GONE
+    /** Today when it has absentees, else the first day of this month that has. */
+    private fun pickDefaultDay() {
+        isDefaultDayPicked = true
+        val today = binding.calendarView.selectedDate
+        val firstRecord = records.keys.filter { YearMonth.from(it) == YearMonth.from(today) }.minOrNull()
+        if (today in records || firstRecord == null) showDay() else binding.calendarView.select(firstRecord)
     }
 
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.imgBack -> onBackPressed()
+    // ---- Day ----
+
+    private fun onDayPicked(date: LocalDate) {
+        isDefaultDayPicked = true
+        loadMonths(setOf(YearMonth.from(date))) // again when it failed before
+        showDay()
+    }
+
+    private fun sectionsOf(day: AbsenteeData?): List<Pair<ClassWise, SectionWise>> =
+        day?.class_wise.orEmpty().flatMap { classWise -> classWise.section_wise.orEmpty().map { classWise to it } }
+
+    private fun showDay() {
+        val date = binding.calendarView.selectedDate
+        val record = records[date]
+        binding.lblSelectedDate.text = date.format(dayFormat)
+        binding.lblTotalAbsent.isVisible = record != null
+        binding.lnrDayReport.isVisible = record != null
+        binding.lnrEmpty.isVisible = false
+        shownSection = null
+        if (record != null) showRecord(record) else showNoRecord(date)
+    }
+
+    private fun showRecord(record: AbsenteeData) {
+        val total = record.total_absentees.orEmpty()
+        val text = getString(R.string.sc_ab_total_absent, total)
+        binding.lblTotalAbsent.text = SpannableString(text).apply {
+            val start = text.lastIndexOf(total)
+            setSpan(
+                ForegroundColorSpan(AppColors.get(R.color.sc_danger)), start, start + total.length,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+        }
+        val sections = sectionsOf(record)
+        binding.rcySections.adapter = AbsenteesReportDetailAdapter(sections) { classWise, section ->
+            showSection(record, classWise, section)
+        }
+        sections.firstOrNull()?.let { (classWise, section) -> showSection(record, classWise, section) }
+    }
+
+    private fun showNoRecord(date: LocalDate) {
+        val month = YearMonth.from(date)
+        if (month == loadingMonth || month in monthsToLoad) return
+        val message = monthMessages[month]
+        val nearest = records.keys.minByOrNull { abs(ChronoUnit.DAYS.between(it, date)) }
+        binding.lblEmptyHint.isVisible = records.keys.any { YearMonth.from(it) == month }
+        if (message != null) {
+            showEmpty(message.ifBlank { getString(R.string.sc_ab_no_records) }, nearest)
+            return
+        }
+        showEmpty(getString(R.string.Something_went_wrong_Please_try_again), nearest = null) {
+            loadMonths(setOf(month))
+            showDay()
         }
     }
 
-    override fun onDateSelected(data: AbsenteeData) {
-        filterByDate(data.absent_date_only)
-    }
-
-    override fun onFooterItemClicked(position: Int, data: Student) {
-// Toast.makeText(this, "Clicked: ${data.student_name}", Toast.LENGTH_SHORT).show()
-        Log.d("Profile Clicked", "Profile Clicked response checked")
-    }
-
-    override fun onSearchResultEmpty(isEmpty: Boolean) {
-        if (isEmpty) {
-            Toast.makeText(this, getString(R.string.no_student_found), Toast.LENGTH_SHORT).show()
+    /** The button goes to the [nearest] day with absentees, or runs [onRetry] after a failed request. */
+    private fun showEmpty(title: String, nearest: LocalDate?, onRetry: (() -> Unit)? = null) {
+        binding.lnrEmpty.isVisible = true
+        binding.lblEmptyTitle.text = title
+        binding.lnrEmptyAction.isVisible = nearest != null || onRetry != null
+        binding.imgEmptyAction.isVisible = nearest != null
+        binding.lblEmptyAction.text =
+            if (nearest != null) getString(R.string.sc_ab_go_to, nearest.format(dayFormat))
+            else getString(R.string.sc_try_again)
+        binding.lnrEmptyAction.setOnClickListener {
+            if (nearest != null) binding.calendarView.select(nearest) else onRetry?.invoke()
         }
     }
 
-    override fun onDateSelected(date: String, tag: String) {
-        try {
-            val input = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
-            val output = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-            val formattedDate = output.format(input.parse(date)!!)
-            filterByDate(formattedDate)
-        } catch (e: Exception) {
-            filterByDate(date)
+    // ---- Section and its students ----
+
+    private fun showSection(record: AbsenteeData, classWise: ClassWise, section: SectionWise) {
+        val name = listOf(classWise.class_name, section.section_name).filterNot { it.isNullOrBlank() }.joinToString(" - ")
+        val absent = section.absentCount
+        val total = section.studentCount
+        binding.lblClassSection.text = name
+        binding.lblAbsentees.text = "${getString(R.string.Absentees)} : $absent"
+        binding.lnrTotalStudents.isVisible = total != null
+        binding.lblTotalStudents.text = "${getString(R.string.total_students)} : ${total ?: ""}"
+        binding.seatsView.setSeats(total ?: 0, absent)
+        binding.seatsView.contentDescription = getString(R.string.sc_ab_seats_cd, name, absent, total ?: 0)
+
+        shownSection = SectionRequest(
+            record.absent_date_only.orEmpty(), classWise.class_id.orEmpty(), section.section_id.orEmpty()
+        )
+        showStudents(emptyList(), isLoading = true)
+        loadStudents()
+    }
+
+    /** One request at a time; a section picked meanwhile is loaded when the running request ends. */
+    private fun loadStudents() {
+        val request = shownSection ?: return
+        if (loadingSection != null) return
+        loadingSection = request
+        appViewModel?.getabsenteesstudentbydate(
+            accessToken, request.absentOn, request.classId, request.sectionId, this
+        )
+    }
+
+    private fun onStudentsLoaded(response: AbsenteeStudentsResponse?) {
+        val answered = loadingSection
+        loadingSection = null
+        if (response != null) addRewardPoints()
+        if (answered != shownSection) {
+            loadStudents()
+            return
+        }
+        val students = if (response?.status == true) response.data.orEmpty() else emptyList()
+        showStudents(students, isLoading = false)
+        binding.lblStudentsMessage.isVisible = students.isEmpty()
+        binding.lblStudentsMessage.text = when {
+            response == null -> getString(R.string.Something_went_wrong_Please_try_again)
+            response.message.isNullOrBlank() || response.status -> getString(R.string.no_student_found)
+            else -> response.message
         }
     }
 
-    override fun onMonthChanged(month: Int, year: Int) {
-        currentMonth = month
-        currentYear = year
-        // Immediately hide previous data UI on month change
-        showNoDataUI()
-        // Then fetch new data for the selected month/year
-        fetchAbsenteeData(month, year)
+    private fun showStudents(students: List<Student>, isLoading: Boolean) {
+        binding.lblStudentsMessage.visibility = View.GONE
+        binding.rcyStudents.adapter = AbsenteesStudentListDetailAdapter(students, null, this, isLoading)
+        binding.seatsView.setInitials(students.map { Constant.getFirstLetters(it.student_name.orEmpty()) })
+    }
+
+    private fun addRewardPoints() {
+        val points = JsonObject().apply {
+            addProperty(APIKeyNames.mobile_number, SharedPreference.getMobileNumber(this@AbsenteesReport))
+            addProperty(APIKeyNames.activity, Constant.add_points_abesntees_report)
+            addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
+            addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
+        }
+        appViewModel?.isAddRewardPoints("", points, this)
+    }
+
+    private fun showToast(message: String) = Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+
+    private companion object {
+        /** The report starts here (same limit as before the redesign). */
+        val FIRST_DAY: LocalDate = LocalDate.of(2020, 1, 1)
+        val API_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH)
     }
 }

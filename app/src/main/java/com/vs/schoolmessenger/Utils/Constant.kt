@@ -1304,6 +1304,13 @@ object Constant {
     }
 
 
+    /** First letters of the first two words ("Sathish G" -> SG), else the first two letters ("Murugan" -> MU). */
+    fun getFirstLetters(name: String): String {
+        val words = name.trim().split("\\s+".toRegex()).filter { it.isNotEmpty() }
+        val letters = if (words.size >= 2) "${words[0].first()}${words[1].first()}" else words.firstOrNull()?.take(2).orEmpty()
+        return letters.uppercase()
+    }
+
     fun getInitials(fullName: String): String {
         val prefixes = setOf("dr", "mr", "ms", "mrs", "miss")
 

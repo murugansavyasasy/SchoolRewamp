@@ -950,7 +950,7 @@
     <string name="preferences">விருப்பங்கள்</string>
     <string name="settings">அமைப்புகள்</string>
     <string name="logout">வெளியேறு</string>
-    <string name="absent_students_list">👨‍🎓 अनुपस्थित மாணவர்களின் பட்டியல்</string>
+    <string name="absent_students_list">வராத மாணவர்களின் பட்டியல்</string>
     <string name="task_details">பணி விவரங்கள் :</string>
     <string name="chapter">அத்தியாயம்</string>
     <string name="mark">மதிப்பெண்</string>
@@ -2270,6 +2270,18 @@
     <string name="sc_sr_update_photo">படத்தை மாற்று</string>
     <string name="sc_sr_academic_year">கல்வி ஆண்டு</string>
     <string name="sc_sr_update_photo_ask">இந்த மாணவரின் படத்தை மாற்றவா?</string>
+    <!-- Absenteeism report -->
+    <string name="sc_ab_show_week">வாரத்தைக் காட்டு</string>
+    <string name="sc_ab_show_month">மாதத்தைக் காட்டு</string>
+    <string name="sc_ab_previous_week">முந்தைய வாரம்</string>
+    <string name="sc_ab_next_week">அடுத்த வாரம்</string>
+    <string name="sc_ab_recorded">வராதோர் பதிவு</string>
+    <string name="sc_ab_day_recorded_cd">%1$s, வராதோர் பதிவு உள்ளது</string>
+    <string name="sc_ab_total_absent">மொத்தம் வராதவர்கள் : %1$s</string>
+    <string name="sc_ab_seats_cd">%1$s: %3$d மாணவர்களில் %2$d பேர் வரவில்லை</string>
+    <string name="sc_ab_no_records">இந்த நாளுக்கு வராதோர் பதிவுகள் இல்லை</string>
+    <string name="sc_ab_no_records_hint">சிவப்புப் புள்ளி உள்ள நாட்களில் பதிவுகள் உள்ளன. நாட்காட்டியில் ஒன்றைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_ab_go_to">%1$s க்குச் செல்</string>
 
     <!-- ===== Onboarding pictures ===== (sample names, codes, dates and times stay the same in every language) -->
     <string name="sc_ob_messages">செய்திகள்</string>
