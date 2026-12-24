@@ -2445,4 +2445,18 @@
     <string name="sc_strength_overview">نظرة عامة على الصفوف والأقسام</string>
     <string name="sc_strength_hide_details">إخفاء التفاصيل</string>
     <string name="sc_strength_half" formatted="false">50%</string>
+
+    <!-- ===== Staff attendance report ===== -->
+    <string name="sc_sar_tap_from">اضغط على يوم أدناه لتحديد تاريخ البدء.</string>
+    <string name="sc_sar_tap_to">اضغط على يوم أدناه لتحديد تاريخ الانتهاء.</string>
+    <string name="sc_sar_older">أقدم</string>
+    <string name="sc_sar_all_staff">عرض جميع الموظفين</string>
+    <string name="sc_sar_everyone">كل الموظفين</string>
+    <string name="sc_sar_summary">الملخص العام</string>
+    <string name="sc_sar_not_marked">غير مسجل</string>
+    <string name="sc_sar_check_in">الحضور</string>
+    <string name="sc_sar_check_out">الانصراف</string>
+    <string name="sc_sar_hours">%1$s ساعة</string>
+    <string name="sc_sar_help_one_day">جرّب نطاق تواريخ أوسع أو موظفًا آخر.</string>
+    <string name="sc_sar_help_range">جرّب نطاق تواريخ آخر أو موظفًا آخر.</string>
 </resources>

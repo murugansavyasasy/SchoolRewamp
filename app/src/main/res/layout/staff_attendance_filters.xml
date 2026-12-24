@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From and to date with the ribbon of days, then the staff member -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/eight">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingEnd="@dimen/sc_page_gutter">
+
+        <LinearLayout
+            android:id="@+id/lnrFrom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/sixteen"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:minHeight="@dimen/fifty_two"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/four"
+            android:paddingBottom="@dimen/four">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="@dimen/ten"
+                    android:layout_height="@dimen/ten"
+                    android:background="@drawable/sc_filter_dot" />
+
+                <TextView
+                android:id="@+id/lblFrom"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/eight"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="From Date *" />
+            </LinearLayout>
+
+            <TextView
+            android:id="@+id/lblFromDate"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/eighteen"
+            android:layout_marginTop="@dimen/three"
+            android:textColor="@color/sc_chip_toggle_text"
+            android:textSize="@dimen/nineteen_sp"
+            tools:text="Dec 14, 2026" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lnrTo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:minHeight="@dimen/fifty_two"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/four"
+            android:paddingBottom="@dimen/four">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="@dimen/ten"
+                    android:layout_height="@dimen/ten"
+                    android:background="@drawable/sc_filter_dot" />
+
+                <TextView
+                android:id="@+id/lblTo"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/eight"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="To Date *" />
+            </LinearLayout>
+
+            <TextView
+            android:id="@+id/lblToDate"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/eighteen"
+            android:layout_marginTop="@dimen/three"
+            android:textColor="@color/sc_chip_toggle_text"
+            android:textSize="@dimen/nineteen_sp"
+            tools:text="Dec 15, 2026" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblTapDay"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/ten"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="@string/sc_sar_tap_from" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcyDays"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eight"
+        android:clipToPadding="false"
+        android:overScrollMode="never" />
+
+    <TextView
+        android:id="@+id/lblSelectStaff"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/twenty"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+        tools:text="Select Staff *" />
+
+    <LinearLayout
+        android:id="@+id/lnrStaff"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/eight"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:background="@drawable/sc_btn_outline"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/sc_field_h"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/ten"
+        android:paddingTop="@dimen/six"
+        android:paddingEnd="@dimen/fourteen"
+        android:paddingBottom="@dimen/six">
+
+        <include
+            android:id="@+id/avatar"
+            layout="@layout/item_staff_avatar" />
+
+        <TextView
+            android:id="@+id/lblStaff"
+            style="@style/SC.Text.Bold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginEnd="@dimen/twele"
+            android:layout_weight="1"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/sixteen_point_five_sp"
+            tools:text="@string/sc_sar_all_staff" />
+
+        <ImageView
+            android:layout_width="@dimen/sixteen"
+            android:layout_height="@dimen/sixteen"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sr_caret_down" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/twenty_two"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

@@ -2361,4 +2361,18 @@
     <string name="sc_strength_overview">ภาพรวมชั้นเรียนและห้อง</string>
     <string name="sc_strength_hide_details">ซ่อนรายละเอียด</string>
     <string name="sc_strength_half" formatted="false">50%</string>
+
+    <!-- ===== Staff attendance report ===== -->
+    <string name="sc_sar_tap_from">แตะวันด้านล่างเพื่อตั้งวันที่เริ่มต้น</string>
+    <string name="sc_sar_tap_to">แตะวันด้านล่างเพื่อตั้งวันที่สิ้นสุด</string>
+    <string name="sc_sar_older">ก่อนหน้า</string>
+    <string name="sc_sar_all_staff">ดูเจ้าหน้าที่ทั้งหมด</string>
+    <string name="sc_sar_everyone">เจ้าหน้าที่ทุกคน</string>
+    <string name="sc_sar_summary">สรุปภาพรวม</string>
+    <string name="sc_sar_not_marked">ยังไม่บันทึก</string>
+    <string name="sc_sar_check_in">เช็กอิน</string>
+    <string name="sc_sar_check_out">เช็กเอาต์</string>
+    <string name="sc_sar_hours">%1$s ชม.</string>
+    <string name="sc_sar_help_one_day">ลองเลือกช่วงวันที่กว้างขึ้นหรือเจ้าหน้าที่คนอื่น</string>
+    <string name="sc_sar_help_range">ลองเลือกช่วงวันที่อื่นหรือเจ้าหน้าที่คนอื่น</string>
 </resources>

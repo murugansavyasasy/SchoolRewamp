@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Day of a date ribbon: selected = filled, activated (today) = outlined -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape>
+            <corners android:radius="@dimen/twenty" />
+            <solid android:color="@color/sc_primary_strong" />
+        </shape>
+    </item>
+    <item android:state_activated="true">
+        <shape>
+            <corners android:radius="@dimen/twenty" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_primary_strong" />
+        </shape>
+    </item>
+</selector>

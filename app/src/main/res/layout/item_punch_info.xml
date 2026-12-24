@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One detail of the staff member in the punch history -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/thirteen"
+        android:paddingBottom="@dimen/thirteen">
+
+        <ImageView
+            android:id="@+id/imgInfo"
+            android:layout_width="@dimen/thirty_four"
+            android:layout_height="@dimen/thirty_four"
+            android:background="@drawable/sc_msg_round_soft"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/eight"
+            app:tint="@color/sc_primary_strong" />
+
+        <TextView
+            android:id="@+id/lblInfo"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginTop="@dimen/eight"
+            android:layout_weight="2"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="Institution" />
+
+        <TextView
+            android:id="@+id/lblInfoValue"
+            style="@style/SC.Text.Bold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_marginTop="@dimen/seven"
+            android:layout_weight="3"
+            android:textAlignment="viewEnd"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/fifteen_sp"
+            tools:text="SAVYASASY APP TESTING SCHOOL" />
+    </LinearLayout>
+</LinearLayout>

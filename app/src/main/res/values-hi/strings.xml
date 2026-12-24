@@ -2381,4 +2381,18 @@
     <string name="sc_strength_overview">कक्षा और अनुभाग का अवलोकन</string>
     <string name="sc_strength_hide_details">विवरण छिपाएँ</string>
     <string name="sc_strength_half" formatted="false">50%</string>
+
+    <!-- ===== Staff attendance report ===== -->
+    <string name="sc_sar_tap_from">आरंभ तिथि चुनने के लिए नीचे किसी दिन पर टैप करें।</string>
+    <string name="sc_sar_tap_to">समाप्ति तिथि चुनने के लिए नीचे किसी दिन पर टैप करें।</string>
+    <string name="sc_sar_older">पुराने</string>
+    <string name="sc_sar_all_staff">सभी स्टाफ देखें</string>
+    <string name="sc_sar_everyone">पूरा स्टाफ</string>
+    <string name="sc_sar_summary">कुल सारांश</string>
+    <string name="sc_sar_not_marked">दर्ज नहीं</string>
+    <string name="sc_sar_check_in">चेक-इन</string>
+    <string name="sc_sar_check_out">चेक-आउट</string>
+    <string name="sc_sar_hours">%1$s घंटे</string>
+    <string name="sc_sar_help_one_day">तारीखों की सीमा बढ़ाएँ या कोई दूसरा स्टाफ चुनें।</string>
+    <string name="sc_sar_help_range">दूसरी तारीखें या कोई दूसरा स्टाफ चुनें।</string>
 </resources>

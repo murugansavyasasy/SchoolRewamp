@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Session and status; the colours are set where it is used -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/four"
+    android:layout_marginBottom="@dimen/four"
+    android:minHeight="@dimen/twenty_six"
+    android:orientation="horizontal"
+    tools:background="@drawable/sc_nb_soft_r12">
+
+    <TextView
+        android:id="@+id/lblSession"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:paddingStart="@dimen/eight"
+        android:paddingEnd="@dimen/eight"
+        android:textColor="@color/white"
+        android:textSize="@dimen/twele_point_five_sp"
+        tools:text="SH" />
+
+    <TextView
+        android:id="@+id/lblStatus"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:paddingStart="@dimen/nine"
+        android:paddingTop="@dimen/four"
+        android:paddingEnd="@dimen/nine"
+        android:paddingBottom="@dimen/four"
+        android:textColor="@color/sc_ink"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="Present" />
+</LinearLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everyone's attendance over the chosen days -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingTop="@dimen/twenty_two"
+    android:paddingEnd="@dimen/sc_page_gutter">
+
+    <TextView
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/sc_sar_summary"
+        android:textColor="@color/sc_ink"
+        android:textSize="@dimen/seventeen_sp" />
+
+    <com.vs.schoolmessenger.School.SchoolStrength.StrengthBarView
+        android:id="@+id/barSummary"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/ten"
+        android:layout_marginTop="@dimen/twele"
+        android:layout_marginBottom="@dimen/six"
+        android:importantForAccessibility="no" />
+
+    <include
+        android:id="@+id/counts"
+        layout="@layout/item_attendance_counts" />
+</LinearLayout>

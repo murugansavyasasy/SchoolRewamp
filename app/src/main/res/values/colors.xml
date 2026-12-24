@@ -1043,4 +1043,7 @@
     <color name="sc_strength_female">#D6457A</color>
     <color name="sc_strength_female_text">#B8336A</color>
     <color name="sc_strength_other">#A3AFC2</color>
+
+    <!-- ===== Staff attendance report ===== -->
+    <color name="sc_fingerprint">#C3D1E6</color>
 </resources>

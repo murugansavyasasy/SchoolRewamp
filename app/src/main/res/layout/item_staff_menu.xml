@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One choice of the staff dropdown -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/fifty_six"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/eight"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/twele"
+    android:paddingBottom="@dimen/eight">
+
+    <include
+        android:id="@+id/avatar"
+        layout="@layout/item_staff_avatar" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/twele"
+        android:layout_marginEnd="@dimen/twele"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblStaffName"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+            tools:text="Sathish" />
+
+        <TextView
+            android:id="@+id/lblStaffAbout"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="Principal" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imgStaffTick"
+        android:layout_width="@dimen/eighteen"
+        android:layout_height="@dimen/eighteen"
+        android:contentDescription="@string/selected"
+        android:src="@drawable/ic_sc_check_bold_brand" />
+</LinearLayout>

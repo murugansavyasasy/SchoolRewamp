@@ -1996,10 +1996,7 @@ class SchoolServices {
                     response.code().toString() + " - " + response.toString()
                 )
                 if (response.code() == 200) {
-                    if (response.body() != null) {
-                        val status = response.body()!!.status
-                        isStaffWiseAttendanceReportListData.postValue(response.body())
-                    }
+                    isStaffWiseAttendanceReportListData.postValue(response.body())
                 } else {
                     isStaffWiseAttendanceReportListData.postValue(null)
                 }

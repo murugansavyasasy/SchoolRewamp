@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Present, absent and not marked -->
+<com.google.android.flexbox.FlexboxLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:flexWrap="wrap">
+
+    <TextView
+        android:id="@+id/lblPresent"
+        style="@style/SC.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:layout_marginTop="@dimen/four"
+        android:drawablePadding="@dimen/six"
+        android:gravity="center_vertical"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="Present 1"
+        app:drawableStartCompat="@drawable/sc_legend_dot" />
+
+    <TextView
+        android:id="@+id/lblAbsent"
+        style="@style/SC.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:layout_marginTop="@dimen/four"
+        android:drawablePadding="@dimen/six"
+        android:gravity="center_vertical"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="Absent 3"
+        app:drawableStartCompat="@drawable/sc_legend_dot" />
+
+    <TextView
+        android:id="@+id/lblNotMarked"
+        style="@style/SC.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:drawablePadding="@dimen/six"
+        android:gravity="center_vertical"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="Not marked 0"
+        app:drawableStartCompat="@drawable/sc_legend_dot" />
+</com.google.android.flexbox.FlexboxLayout>

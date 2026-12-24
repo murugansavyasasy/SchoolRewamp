@@ -2381,4 +2381,18 @@
     <string name="sc_strength_overview">வகுப்பு மற்றும் பிரிவு கண்ணோட்டம்</string>
     <string name="sc_strength_hide_details">விவரங்களை மறை</string>
     <string name="sc_strength_half" formatted="false">50%</string>
+
+    <!-- ===== Staff attendance report ===== -->
+    <string name="sc_sar_tap_from">தொடக்க தேதியை அமைக்க கீழே ஒரு நாளைத் தட்டவும்.</string>
+    <string name="sc_sar_tap_to">முடிவு தேதியை அமைக்க கீழே ஒரு நாளைத் தட்டவும்.</string>
+    <string name="sc_sar_older">முந்தைய</string>
+    <string name="sc_sar_all_staff">அனைத்து பணியாளர்களையும் காண்க</string>
+    <string name="sc_sar_everyone">பணியாளர்கள் அனைவரும்</string>
+    <string name="sc_sar_summary">ஒட்டுமொத்த சுருக்கம்</string>
+    <string name="sc_sar_not_marked">பதிவு செய்யப்படவில்லை</string>
+    <string name="sc_sar_check_in">உள்நுழைவு</string>
+    <string name="sc_sar_check_out">வெளியேற்றம்</string>
+    <string name="sc_sar_hours">%1$s மணி</string>
+    <string name="sc_sar_help_one_day">அதிக நாட்களை அல்லது வேறு பணியாளரைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_sar_help_range">வேறு தேதிகளை அல்லது வேறு பணியாளரைத் தேர்ந்தெடுக்கவும்.</string>
 </resources>

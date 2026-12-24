@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One staff member on one day -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_dash_row_press"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingEnd="@dimen/sc_page_gutter">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingBottom="@dimen/sixteen">
+
+        <TextView
+            android:id="@+id/lblInitials"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:background="@drawable/sc_msg_round_soft"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textAlignment="center"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/sixteen_sp"
+            tools:text="SA" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.google.android.flexbox.FlexboxLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:alignItems="center"
+                app:flexWrap="wrap"
+                app:justifyContent="space_between">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/twele"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/lblStaffName"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/sc_ink"
+                        android:textSize="@dimen/sixteen_point_five_sp"
+                        tools:text="Sathish" />
+
+                    <TextView
+                        android:id="@+id/lblStaffRole"
+                        style="@style/SC.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/two"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                        tools:text="Principal" />
+                </LinearLayout>
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/lnrStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:flexWrap="wrap" />
+            </com.google.android.flexbox.FlexboxLayout>
+
+            <com.google.android.flexbox.FlexboxLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                app:flexWrap="wrap">
+
+                <TextView
+                android:id="@+id/lblCheckIn"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="Check-in 12:43 PM" />
+
+                <TextView
+                android:id="@+id/lblCheckOut"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="Check-out 12:43 PM" />
+
+                <TextView
+                android:id="@+id/lblDuration"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="Duration 0" />
+            </com.google.android.flexbox.FlexboxLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

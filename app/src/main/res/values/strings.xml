@@ -2414,4 +2414,18 @@
     <string name="sc_strength_overview">Standard section overview</string>
     <string name="sc_strength_hide_details">Hide details</string>
     <string name="sc_strength_half" formatted="false">50%</string>
+
+    <!-- ===== Staff attendance report ===== -->
+    <string name="sc_sar_tap_from">Tap a day below to set the From Date.</string>
+    <string name="sc_sar_tap_to">Tap a day below to set the To Date.</string>
+    <string name="sc_sar_older">Older</string>
+    <string name="sc_sar_all_staff">View All Staff</string>
+    <string name="sc_sar_everyone">Everyone on the staff</string>
+    <string name="sc_sar_summary">Overall summary</string>
+    <string name="sc_sar_not_marked">Not marked</string>
+    <string name="sc_sar_check_in">Check-in</string>
+    <string name="sc_sar_check_out">Check-out</string>
+    <string name="sc_sar_hours">%1$s hrs</string>
+    <string name="sc_sar_help_one_day">Try a wider date range or another staff member.</string>
+    <string name="sc_sar_help_range">Try another date range or another staff member.</string>
 </resources>

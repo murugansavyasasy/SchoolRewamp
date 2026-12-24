@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the date ribbon -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="@dimen/fourty_eight"
+    android:paddingTop="@dimen/two"
+    android:paddingBottom="@dimen/two">
+
+    <LinearLayout
+        android:id="@+id/lnrDay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginStart="@dimen/four"
+        android:layout_marginEnd="@dimen/four"
+        android:background="@drawable/sc_ribbon_day"
+        android:gravity="center"
+        android:importantForAccessibility="noHideDescendants"
+        android:minWidth="@dimen/fourty"
+        android:minHeight="@dimen/sixty_two"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/four"
+        android:paddingTop="@dimen/six"
+        android:paddingEnd="@dimen/four"
+        android:paddingBottom="@dimen/six">
+
+        <TextView
+            android:id="@+id/lblWeekday"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/sc_ink_muted"
+            android:textSize="@dimen/eleven_point_five_sp"
+            tools:text="Tue" />
+
+        <TextView
+            android:id="@+id/lblDay"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/four"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/seventeen_sp"
+            tools:text="15" />
+
+        <ImageView
+            android:id="@+id/imgOlder"
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:layout_marginTop="@dimen/four"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sr_calendar"
+            android:visibility="gone"
+            app:tint="@color/sc_primary_strong" />
+    </LinearLayout>
+</FrameLayout>
