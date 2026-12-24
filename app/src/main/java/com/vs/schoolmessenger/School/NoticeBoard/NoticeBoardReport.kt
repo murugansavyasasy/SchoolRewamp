@@ -36,6 +36,7 @@ import com.vs.schoolmessenger.School.NoticeBoard.Model.NoticeStaffData
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.NoticeboardReportBinding
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
@@ -247,7 +248,7 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
         schoolNames.add(getString(R.string.sc_nb_all_schools))
         schoolNames.addAll(staffList.map { it.school_name })
 
-        val adapter = NoticeSchoolFilterAdapter(this, schoolNames)
+        val adapter = SpinnerLoadingAdapter(this, schoolNames)
         binding.schoollistfilter.adapter = adapter
         binding.schoollistfilter.setSelection(0)
 

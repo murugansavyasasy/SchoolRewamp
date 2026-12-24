@@ -114,25 +114,27 @@
         <RelativeLayout
             android:id="@+id/rytStaffSelection"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/sc_field_h"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/five"
             android:visibility="gone"
             android:layout_below="@+id/lblSelectStaff"
-            android:background="@drawable/bg_white_light_radious">
+            android:background="@drawable/sc_msg_select_row"
+            android:paddingStart="@dimen/six"
+            android:paddingEnd="@dimen/fourteen">
 
             <Spinner
                 android:id="@+id/spinnerStaffList"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/sc_field_h"
                 android:background="@null"/>
 
             <ImageView
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/ten"
-                android:src="@drawable/ic_drop_down"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:src="@drawable/ic_sr_caret_down"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"/>
         </RelativeLayout>
 
         <RelativeLayout
@@ -363,15 +365,18 @@
 
                 <RelativeLayout
                     android:layout_width="@dimen/one_fifty"
-                    android:layout_height="@dimen/sc_field_h"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/thirty"
-                    android:background="@drawable/bg_white_light_radious"
-                    android:gravity="center">
+                    android:background="@drawable/sc_msg_select_row"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/six"
+                    android:paddingEnd="@dimen/fourteen">
 
                     <Spinner
                         android:id="@+id/spinnerYears"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minHeight="@dimen/sc_field_h"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
                         android:layout_marginStart="@dimen/three"
@@ -381,13 +386,11 @@
 
                     <ImageView
                         android:id="@+id/spinnerYearsimg"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
-                        android:layout_marginEnd="@dimen/three"
-                        android:src="@drawable/ic_drop_down"
-                        app:tint="@color/black">
+                        android:src="@drawable/ic_sr_caret_down">
 
                     </ImageView>
 
@@ -395,16 +398,19 @@
 
                 <RelativeLayout
                     android:layout_width="@dimen/one_fifty"
-                    android:layout_height="@dimen/sc_field_h"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/five"
                     android:layout_marginEnd="@dimen/thirty"
-                    android:background="@drawable/bg_white_light_radious"
-                    android:gravity="center">
+                    android:background="@drawable/sc_msg_select_row"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/six"
+                    android:paddingEnd="@dimen/fourteen">
 
                     <Spinner
                         android:id="@+id/spinnerMonths"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minHeight="@dimen/sc_field_h"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
                         android:layout_marginStart="@dimen/three"
@@ -414,13 +420,11 @@
 
                     <ImageView
                         android:id="@+id/spinnerMonthsimg"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
-                        android:layout_marginEnd="@dimen/three"
-                        android:src="@drawable/ic_drop_down"
-                        app:tint="@color/black">
+                        android:src="@drawable/ic_sr_caret_down">
 
                     </ImageView>
 

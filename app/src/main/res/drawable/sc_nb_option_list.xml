@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- History school filter list: white, rounded, 6dp inside -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="@dimen/eighteen" />
-    <solid android:color="@color/white" />
-    <stroke android:width="@dimen/one" android:color="@color/sc_tile_stroke" />
-    <padding android:bottom="@dimen/six" android:left="@dimen/six" android:right="@dimen/six" android:top="@dimen/six" />
-</shape>

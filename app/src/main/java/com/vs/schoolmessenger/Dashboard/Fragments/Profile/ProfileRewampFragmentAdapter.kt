@@ -9,7 +9,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -26,6 +25,7 @@ import com.vs.schoolmessenger.Dashboard.Fragments.Model.ProfileField
 import com.vs.schoolmessenger.Dashboard.Fragments.Model.ProfileItem
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.Listener.DocumentClickListener
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Utils.ScOptionAdapter
 import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import java.util.Calendar
@@ -506,11 +506,7 @@ class ProfileRewampFragmentAdapter(
 
                     val options = field.options.orEmpty()
 
-                    val adapterDropdown = ArrayAdapter(
-                        itemView.context,
-                        android.R.layout.simple_list_item_1,
-                        options
-                    )
+                    val adapterDropdown = ScOptionAdapter(itemView.context, options) { field.value }
 
                     dropdownvalue.setAdapter(adapterDropdown)
                     dropdownvalue.setText(field.value.orEmpty(), false)

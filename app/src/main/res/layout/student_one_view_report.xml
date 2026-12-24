@@ -45,8 +45,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@null"
-            android:dropDownVerticalOffset="@dimen/fourty"
-            android:popupBackground="@color/white"
             android:spinnerMode="dropdown" />
         <ImageView
             android:layout_width="@dimen/sixteen"

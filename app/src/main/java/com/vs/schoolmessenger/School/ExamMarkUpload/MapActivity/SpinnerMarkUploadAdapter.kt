@@ -1,63 +1,32 @@
 package com.vs.schoolmessenger.School.ExamMarkUpload.MapActivity
 
 import android.content.Context
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
+import android.widget.CheckedTextView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Utils.ScSpinnerAdapter
 
-class SpinnerMarkUploadAdapter(
-    private val context: Context,
-    private val items: List<String>
-) : BaseAdapter() {
+/** Columns read from the marks image. The first row is the title of the menu and can not be chosen. */
+class SpinnerMarkUploadAdapter(private val context: Context, private val items: List<String>) :
+    ScSpinnerAdapter<String>(context, items, label = { it }) {
 
-    var selectedPosition: Int = -1
-    override fun getCount(): Int = items.size
-    override fun getItem(position: Int): Any = items[position]
-    override fun getItemId(position: Int): Long = position.toLong()
-
-    // view shown on toolbar (selected view)
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val view = LayoutInflater.from(context).inflate(R.layout.simple_spinner_item, parent, false)
-        val textView = view.findViewById<TextView>(R.id.lblTextItem)
-        // show hint if no selection
-        if (selectedPosition == -1) {
-            textView.text = context.getString(R.string.please_select_a_value)
-        } else {
-            textView.text = items[selectedPosition]
-        }
-        return view
-    }
-
-    override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val view =
-            LayoutInflater.from(context).inflate(R.layout.item_spinner_with_tick_new, parent, false)
-        val textView = view.findViewById<TextView>(R.id.textViewItem)
-        val viewDiv = view.findViewById<View>(R.id.viewDiv)
-
-        textView.text = items[position]
-
-        viewDiv.visibility = View.GONE
-
-        // Tick on selected item using drawableEnd
-        if (position == selectedPosition) {
-            textView.setCompoundDrawablesWithIntrinsicBounds(
-                0, 0, R.drawable.ic_check_mark_new, 0
-            )
-        } else {
-            textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
+    // The field shows the chosen column, or a hint while nothing is chosen
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View =
+        super.getView(position, convertView, parent).also {
+            it.findViewById<TextView>(R.id.lblTextItem).text =
+                items.getOrNull(selectedPosition) ?: context.getString(R.string.please_select_a_value)
         }
 
-        // Text color customization
-        when (position) {
-            0 -> textView.setTextColor(context.getColor(R.color.dark_bg_orange_2))
-            else -> textView.setTextColor(context.getColor(R.color.black))
+    // Rows are not reused, because the title looks different
+    override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup?): View =
+        super.getDropDownView(position, null, parent).also {
+            if (position != 0) return@also
+            val title = it as CheckedTextView
+            title.background = null
+            title.setCompoundDrawablesRelative(null, null, null, null)
+            title.setTextColor(ContextCompat.getColor(context, R.color.dark_bg_orange_2))
         }
-
-        return view
-    }
 }
-
-

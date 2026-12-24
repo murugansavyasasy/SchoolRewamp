@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Open dropdown row: same look as android's simple_spinner_dropdown_item, but long text wraps instead of ending in dots -->
+<!-- Text row of every dropdown menu; long text wraps -->
 <CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/text1"
-    style="?android:attr/spinnerDropDownItemStyle"
+    style="@style/SC.Text.Semibold"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/sc_dropdown_row"
     android:gravity="center_vertical"
-    android:minHeight="?android:attr/listPreferredItemHeightSmall"
+    android:minHeight="@dimen/fourty_eight"
+    android:paddingStart="@dimen/eighteen"
     android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/fifty_four"
     android:paddingBottom="@dimen/eight"
-    android:textAlignment="inherit" />
+    android:textColor="@color/sc_ink"
+    android:textSize="@dimen/sc_atr_fifteen_point_five_sp" />

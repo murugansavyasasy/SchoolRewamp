@@ -224,16 +224,6 @@ class LsrwReportAndStatics : BaseActivity<LsrwReportstaticsBinding>(), View.OnCl
                 view.setPadding(0, 0, 0, 0)
                 return view
             }
-
-            override fun getDropDownView(
-                position: Int, convertView: View?, parent: ViewGroup
-            ): View {
-                val view = super.getDropDownView(position, convertView, parent) as TextView
-                view.setTextColor(ContextCompat.getColor(context, android.R.color.black))
-                view.textSize = 16f
-                view.setPadding(24, 20, 24, 20)
-                return view
-            }
         }
 
         adapter.setDropDownViewResource(R.layout.sc_spinner_dropdown_item)

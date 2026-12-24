@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arrow at the end of a Spinner that has no arrow of its own -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/twenty"
+        android:height="@dimen/twenty"
+        android:drawable="@drawable/ic_sr_caret_down"
+        android:end="@dimen/fourteen"
+        android:gravity="end|center_vertical" />
+</layer-list>

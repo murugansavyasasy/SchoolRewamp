@@ -398,12 +398,13 @@ class MarksAdapter(
 
                 val adapter = NoFilterArrayAdapter(
                     context,
-                    R.layout.item_remark_suggestion,
+                    R.layout.sc_spinner_dropdown_item,
                     initialSuggestions
                 )
                 autoAdapter = adapter
                 setAdapter(adapter)
                 threshold = 1
+                setDropDownBackgroundResource(R.drawable.sc_dropdown_menu)
 
                 setDropDownWidth(
                     calculateDropdownWidth(context, initialSuggestions, textSizeSp = 14f)

@@ -5,12 +5,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/sc_dropdown_row"
     android:gravity="center_vertical"
     android:minHeight="@dimen/fifty_six"
     android:orientation="horizontal"
-    android:paddingStart="@dimen/eight"
+    android:paddingStart="@dimen/fourteen"
     android:paddingTop="@dimen/eight"
-    android:paddingEnd="@dimen/twele"
+    android:paddingEnd="@dimen/fifty_four"
     android:paddingBottom="@dimen/eight">
 
     <include
@@ -21,7 +22,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/twele"
-        android:layout_marginEnd="@dimen/twele"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -44,11 +44,4 @@
             android:textSize="@dimen/thirteen_sp"
             tools:text="Principal" />
     </LinearLayout>
-
-    <ImageView
-        android:id="@+id/imgStaffTick"
-        android:layout_width="@dimen/eighteen"
-        android:layout_height="@dimen/eighteen"
-        android:contentDescription="@string/selected"
-        android:src="@drawable/ic_sc_check_bold_brand" />
 </LinearLayout>

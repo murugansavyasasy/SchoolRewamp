@@ -114,18 +114,21 @@
                 <RelativeLayout
                     android:id="@+id/lnrSpinnner"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/sc_field_h"
+                    android:layout_height="wrap_content"
                     android:layout_below="@+id/header_text"
                     android:layout_marginStart="@dimen/ten"
                     android:layout_marginTop="@dimen/ten"
                     android:layout_marginEnd="@dimen/ten"
-                    android:background="@drawable/bg_white_light_radious">
+                    android:background="@drawable/sc_msg_select_row">
 
                     <Spinner
                         android:id="@+id/spinner_text"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/fourty"
-                        android:layout_centerVertical="true"></Spinner>
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/sc_field_h"
+                        android:layout_centerVertical="true"
+                        android:paddingStart="@dimen/six"
+                        android:paddingEnd="@dimen/thirty_six"></Spinner>
                 </RelativeLayout>
 
                 <TextView

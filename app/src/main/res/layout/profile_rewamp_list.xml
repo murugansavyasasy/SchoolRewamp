@@ -242,7 +242,7 @@
                     android:focusable="false"
                     android:inputType="none"
                     android:padding="@dimen/zero"
-                    android:popupBackground="@android:color/white"
+                    android:popupBackground="@drawable/sc_dropdown_menu"
                     android:textColor="@color/sc_ink"
                     android:textSize="@dimen/sixteen_sp" />
 

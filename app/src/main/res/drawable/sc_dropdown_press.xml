@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Touch feedback of a dropdown row. The room beside it is a layer inset, because a list adds
+     the padding of an <inset> selector to its rows and the menu then opens too short. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item
+                android:left="@dimen/six"
+                android:right="@dimen/six">
+                <shape>
+                    <corners android:radius="@dimen/twele" />
+                    <solid android:color="@color/sc_pressed_overlay" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

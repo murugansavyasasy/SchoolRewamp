@@ -49,6 +49,7 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.StudentReportBinding
@@ -337,8 +338,8 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
 
     private fun pickFilter() {
         val options = listOf(getString(R.string.all_student), getString(R.string.class_and_section))
-        PtmPopups.menu(binding.btnFilter, options, if (filterByClass) 1 else 0) { position ->
-            if (filterByClass == (position == 1)) return@menu
+        ScDropdown.show(binding.btnFilter, options, if (filterByClass) 1 else 0) { position ->
+            if (filterByClass == (position == 1)) return@show
             filterByClass = position == 1
             selectedGender = GenderType.ALL
             isGetStandardSection()
@@ -346,8 +347,11 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     }
 
     private fun pickAcademicYear() {
-        AcademicYearSheet.show(this, isAcademicYearList.orEmpty(), isAcademicYearId) { year ->
-            isAcademicYearId = year.id
+        val years = isAcademicYearList.orEmpty()
+        val chosen = years.indexOfFirst { it.id == isAcademicYearId }
+        ScDropdown.show(binding.btnAcademicYear, years.map { it.year }, chosen) { position ->
+            if (position == chosen) return@show
+            isAcademicYearId = years[position].id
             filterByClass = false
             selectedGender = GenderType.ALL
             isGetStandardSection()
@@ -355,10 +359,10 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     }
 
     private fun pickStandard() {
-        PtmPopups.menu(
+        ScDropdown.show(
             binding.btnStandard, standards.map { it.name.orEmpty() }, standards.indexOf(selectedStandard)
         ) { position ->
-            if (standards[position] == selectedStandard) return@menu
+            if (standards[position] == selectedStandard) return@show
             selectedStandard = standards[position]
             selectedSection = null
             selectedGender = GenderType.ALL
@@ -370,9 +374,9 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     private fun pickSection() {
         val sections = selectedStandard?.sections.orEmpty()
         val options = listOf(getString(R.string.all)) + sections.map { it.name }
-        PtmPopups.menu(binding.btnSection, options, sections.indexOf(selectedSection) + 1) { position ->
+        ScDropdown.show(binding.btnSection, options, sections.indexOf(selectedSection) + 1) { position ->
             val picked = sections.getOrNull(position - 1)
-            if (picked == selectedSection) return@menu
+            if (picked == selectedSection) return@show
             selectedSection = picked
             selectedGender = GenderType.ALL
             showFilterLabels()
@@ -381,7 +385,7 @@ class StudentReport : BaseActivity<StudentReportBinding>(), View.OnClickListener
     }
 
     private fun pickGender() {
-        PtmPopups.menu(binding.btnGender, genderLabels(), selectedGender.ordinal) { position ->
+        ScDropdown.show(binding.btnGender, genderLabels(), selectedGender.ordinal) { position ->
             selectedGender = GenderType.entries[position]
             showFilterLabels()
             render()

@@ -140,26 +140,25 @@
                     android:textColor="@color/black"
                     android:textSize="@dimen/thirteen_sp" />
 
-        <androidx.cardview.widget.CardView
+        <FrameLayout
             android:id="@+id/crdSpinner"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/sc_field_h"
+            android:layout_height="wrap_content"
             android:layout_below="@+id/lblConcernType"
             android:layout_marginTop="@dimen/ten"
             android:layout_marginEnd="@dimen/five"
-            android:backgroundTint="@android:color/white"
-            app:cardCornerRadius="@dimen/five">
+            android:background="@drawable/sc_msg_select_row">
 
                     <Spinner
                         android:textAlignment="viewStart"
                         android:id="@+id/spinnerConcernType"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:paddingStart="@dimen/ten"
-                        android:paddingEnd="@dimen/ten"
-                        android:padding="@dimen/eight"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/sc_field_h"
+                        android:paddingStart="@dimen/six"
+                        android:paddingEnd="@dimen/thirty_six"
                         android:spinnerMode="dropdown" />
-        </androidx.cardview.widget.CardView>
+        </FrameLayout>
 
                 <TextView
                     android:id="@+id/lblRaisedTo"

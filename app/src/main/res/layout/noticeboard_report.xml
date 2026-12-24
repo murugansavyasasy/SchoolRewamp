@@ -93,8 +93,6 @@
         android:layout_marginStart="@dimen/sc_page_gutter"
         android:layout_marginEnd="@dimen/sc_page_gutter"
         android:background="@null"
-        android:dropDownVerticalOffset="@dimen/fifty_two"
-        android:popupBackground="@drawable/sc_nb_option_list"
         android:visibility="invisible"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

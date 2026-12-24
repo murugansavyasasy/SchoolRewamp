@@ -126,7 +126,6 @@
                     android:background="@android:color/transparent"
                     android:entries="@array/months"
                     android:padding="@dimen/four"
-                    android:popupBackground="@android:color/white"
                     android:spinnerMode="dropdown" />
 
                 <ImageView

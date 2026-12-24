@@ -86,18 +86,21 @@
         <RelativeLayout
             android:id="@+id/rytSubjectList"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/sc_field_h"
+            android:layout_height="wrap_content"
             android:layout_below="@+id/recyclerViewDates"
             android:layout_marginStart="@dimen/fifteen"
             android:layout_marginTop="@dimen/ten"
             android:layout_marginEnd="@dimen/fifteen"
-            android:background="@drawable/bg_white_light_radious"
-            android:gravity="center">
+            android:background="@drawable/sc_msg_select_row"
+            android:gravity="center"
+            android:paddingStart="@dimen/six"
+            android:paddingEnd="@dimen/fourteen">
 
             <Spinner
                 android:id="@+id/spinnerType"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/sc_field_h"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
                 android:layout_toStartOf="@+id/spinnerTypeimg"
@@ -107,12 +110,11 @@
 
             <ImageView
                 android:id="@+id/spinnerTypeimg"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="@dimen/twenty"
+                android:layout_height="@dimen/twenty"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/three"
-                android:src="@drawable/ic_drop_down"></ImageView>
+                android:src="@drawable/ic_sr_caret_down"></ImageView>
 
 
         </RelativeLayout>

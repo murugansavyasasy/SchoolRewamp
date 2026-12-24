@@ -40,6 +40,7 @@ import com.vs.schoolmessenger.School.PTM.Utils.PtmTime
 import com.vs.schoolmessenger.Utils.ScTimePickerDialog
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.DateFormatterUtil
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
@@ -190,7 +191,7 @@ class CreateSlots : BaseActivity<CreateSlotsBinding>(), View.OnClickListener {
             R.id.lblPerson, R.id.lblPhoneCall, R.id.lblOnline -> selectMode(v)
             R.id.btnPasteLink -> binding.edtMobileOrLink.onTextContextMenuItem(android.R.id.paste)
             R.id.lnrAcademicYear -> if (isAcademicYear.isNotEmpty()) {
-                PtmPopups.menu(v, isAcademicYear.map { it.year }, yearIndex) { if (it != yearIndex) selectYear(it) }
+                ScDropdown.show(v, isAcademicYear.map { it.year }, yearIndex) { if (it != yearIndex) selectYear(it) }
             }
 
             R.id.rytPickDate -> PtmDatesDialog(this, selectedDates) { setDates(it) }.show()
@@ -201,7 +202,7 @@ class CreateSlots : BaseActivity<CreateSlotsBinding>(), View.OnClickListener {
                 pickTime(endCalendar ?: startCalendar) { setEnd(it) }
             }
 
-            R.id.rytPickDuration -> PtmPopups.menu(
+            R.id.rytPickDuration -> ScDropdown.show(
                 v, durations.map { getString(R.string.sc_pt_mins, it) } + getString(R.string.sc_pt_custom), durationIndex
             ) { selectDuration(it) }
 

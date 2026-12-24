@@ -496,16 +496,19 @@
                 <RelativeLayout
                     android:id="@+id/rytSpinnerHeader"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/sc_field_h"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/rect_gray_radius"
+                    android:background="@drawable/sc_msg_select_row"
                     android:gravity="center"
-                    android:visibility="gone">
+                    android:visibility="gone"
+                    android:paddingStart="@dimen/six"
+                    android:paddingEnd="@dimen/fourteen">
 
                     <Spinner
                         android:id="@+id/spinnerCorrectAnswer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minHeight="@dimen/sc_field_h"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
                         android:layout_toStartOf="@+id/spinnerCorrectAnswerimg"
@@ -515,13 +518,11 @@
 
                     <ImageView
                         android:id="@+id/spinnerCorrectAnswerimg"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/twenty"
+                        android:layout_height="@dimen/twenty"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
-                        android:layout_marginEnd="@dimen/three"
-                        android:src="@drawable/ic_drop_down"
-                        app:tint="@color/black">
+                        android:src="@drawable/ic_sr_caret_down">
 
                     </ImageView>
 

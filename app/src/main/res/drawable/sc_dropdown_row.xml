@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Row of a dropdown menu; the list checks a text row and activates any other row.
+     Rows have 54dp padding at the end, so the text never runs under the tick. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/sc_dropdown_chosen" android:state_checked="true" />
+    <item android:drawable="@drawable/sc_dropdown_chosen" android:state_activated="true" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

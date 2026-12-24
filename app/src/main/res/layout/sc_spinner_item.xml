@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Closed dropdown row: same look as android's simple_spinner_item, but long text wraps instead of ending in dots -->
+<!-- Text in a closed dropdown field; long text wraps -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/text1"
-    style="?android:attr/spinnerItemStyle"
+    style="@style/SC.Text.Semibold"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:textAlignment="inherit" />
+    android:paddingStart="@dimen/five"
+    android:paddingEnd="@dimen/five"
+    android:textColor="@color/sc_ink"
+    android:textSize="@dimen/fifteen_sp" />

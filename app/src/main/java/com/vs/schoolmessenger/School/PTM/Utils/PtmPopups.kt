@@ -13,11 +13,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.animation.DecelerateInterpolator
-import android.widget.BaseAdapter
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
-import androidx.appcompat.widget.ListPopupWindow
 import androidx.core.content.ContextCompat
 import com.vs.schoolmessenger.R
 
@@ -145,46 +143,5 @@ object PtmPopups {
         popup.contentView.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
         popup.width = popup.contentView.measuredWidth
         popup.showAsDropDown(anchor, 0, 0, Gravity.END)
-    }
-
-    /** Dropdown under [anchor] with a tick on the current choice. */
-    fun menu(anchor: View, items: List<String>, selected: Int, onPick: (Int) -> Unit) {
-        val res = anchor.resources
-        ListPopupWindow(anchor.context).apply {
-            anchorView = anchor
-            isModal = true
-            width = maxOf(anchor.width, res.getDimensionPixelSize(R.dimen.two_hundred))
-            // Lines up with the end of the field; a narrow field at the start edge lines up with its start,
-            // otherwise the menu would touch the screen edge
-            val at = IntArray(2).also { anchor.getLocationInWindow(it) }
-            val roomToStart = if (anchor.layoutDirection == View.LAYOUT_DIRECTION_RTL) anchor.rootView.width - at[0]
-            else at[0] + anchor.width
-            setDropDownGravity(if (roomToStart >= width) Gravity.END else Gravity.START)
-            verticalOffset = res.getDimensionPixelSize(R.dimen.six)
-            setBackgroundDrawable(ContextCompat.getDrawable(anchor.context, R.drawable.sc_pt_menu))
-            setAdapter(object : BaseAdapter() {
-                override fun getCount() = items.size
-                override fun getItem(position: Int) = items[position]
-                override fun getItemId(position: Int) = position.toLong()
-                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-                    val row = convertView ?: LayoutInflater.from(parent.context)
-                        .inflate(R.layout.ptm_menu_item, parent, false)
-                    val on = position == selected
-                    row.findViewById<TextView>(R.id.lblMenuItem).apply {
-                        text = items[position]
-                        setTextColor(
-                            ContextCompat.getColor(context, if (on) R.color.sc_primary_strong else R.color.sc_ink)
-                        )
-                    }
-                    row.findViewById<View>(R.id.imgMenuTick).visibility = if (on) View.VISIBLE else View.INVISIBLE
-                    return row
-                }
-            })
-            setOnItemClickListener { _, _, position, _ ->
-                dismiss()
-                onPick(position)
-            }
-            show()
-        }
     }
 }

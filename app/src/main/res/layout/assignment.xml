@@ -223,7 +223,6 @@
                         android:alpha="0"
                         android:background="@null"
                         android:contentDescription="@string/Catogory"
-                        android:dropDownVerticalOffset="@dimen/sc_tp_field_h"
                         android:spinnerMode="dropdown" />
                 </FrameLayout>
 

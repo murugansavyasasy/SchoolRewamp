@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chosen row of a dropdown menu: soft school colour and a tick at the end -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:drawable="@drawable/sc_nb_soft_r12"
+        android:left="@dimen/six"
+        android:right="@dimen/six" />
+    <item
+        android:drawable="@drawable/ic_sc_check_bold_brand"
+        android:end="@dimen/eighteen"
+        android:gravity="end|center_vertical" />
+</layer-list>

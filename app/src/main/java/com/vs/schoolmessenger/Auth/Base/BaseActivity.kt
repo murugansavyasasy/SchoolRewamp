@@ -9,7 +9,6 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -20,18 +19,15 @@ import android.graphics.Color
 import android.graphics.PorterDuff
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ListView
 import android.widget.PopupWindow
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -49,7 +45,6 @@ import androidx.viewbinding.ViewBinding
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Splash.Splash
 import com.vs.schoolmessenger.CommonScreens.Ads.MenuAds
-import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
 import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.ParentHomeFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.ParentProfileRewampFragment
@@ -770,55 +765,6 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
 
         }
 
-    }
-
-    fun showAcademicDropdown(
-        anchor: View,
-        activity: Activity,
-        academicYearList: List<AcademicYear>?,
-        onAcademicYearSelected: (AcademicYear) -> Unit
-    ) {
-        if (activity.isFinishing || activity.isDestroyed) {
-            Log.e("DropdownMenu", "Activity is not valid for showing the popup.")
-            return
-        }
-
-        if (academicYearList.isNullOrEmpty()) {
-            Log.e("DropdownMenu", "Academic year list is empty or null.")
-            return
-        }
-
-        val inflater = LayoutInflater.from(anchor.context)
-        val dropdownView = inflater.inflate(R.layout.dropdown_menu, null)
-        val popupWindow = PopupWindow(
-            dropdownView,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        dimBehind(popupWindow)
-
-        val yearNames = academicYearList.map { it.year }
-        val listView: ListView = dropdownView.findViewById(R.id.dropdownListView)
-        val adapter = ArrayAdapter(anchor.context, android.R.layout.simple_list_item_1, yearNames)
-        listView.adapter = adapter
-
-        listView.setOnItemClickListener { _, _, position, _ ->
-            val selectedYear = academicYearList[position]
-            onAcademicYearSelected(selectedYear)
-
-            Log.d(
-                "DropdownMenu",
-                "Selected Academic Year:\nID = ${selectedYear.id},\nYear = ${selectedYear.year},\nCurrent = ${selectedYear.current_academic_year}"
-            )
-            popupWindow.dismiss()
-        }
-
-        popupWindow.showAsDropDown(anchor)
-
-        popupWindow.setOnDismissListener {
-            clearDim()
-        }
     }
 
     fun dimBehind(popupWindow: PopupWindow) {

@@ -11,6 +11,12 @@
         <item name="android:navigationBarColor">@color/white</item>
 
         <item name="editTextStyle">@style/AppEditTextStyle</item>
+        <!-- One dropdown look for the whole app: Utils/ScSpinner.kt and Utils/ScDropdown.kt -->
+        <item name="viewInflaterClass">com.vs.schoolmessenger.Utils.ScViewInflater</item>
+        <item name="spinnerStyle">@style/SC.Spinner</item>
+        <item name="dropDownListViewStyle">@style/SC.DropdownList</item>
+        <item name="popupMenuStyle">@style/SC.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/SC.PopupMenu</item>
 
 
         <!-- Required to disable forced gray contrast in Android 10+ -->

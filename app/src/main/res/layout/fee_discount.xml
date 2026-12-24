@@ -63,17 +63,17 @@
                         android:textSize="@dimen/twele_sp" />
 
                     <LinearLayout
-                        android:background="@drawable/bg_fee_inner"
+                        android:background="@drawable/sc_msg_select_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
                         <Spinner
                             android:id="@+id/isTypeSpinner"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/sc_field_h"
-                            android:layout_marginTop="@dimen/five"
-                            android:padding="@dimen/five"
-                            android:background="@drawable/custom_spinner_background_two"
-                            android:spinnerMode="dropdown" />
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/sc_field_h"
+                            android:spinnerMode="dropdown"
+                            android:paddingStart="@dimen/six"
+                            android:paddingEnd="@dimen/thirty_six" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -94,17 +94,17 @@
                         android:textSize="@dimen/twele_sp" />
 
                     <LinearLayout
-                        android:background="@drawable/bg_fee_inner"
+                        android:background="@drawable/sc_msg_select_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
                         <Spinner
                             android:id="@+id/isDiscountType"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/sc_field_h"
-                            android:layout_marginTop="@dimen/five"
-                            android:padding="@dimen/five"
-                            android:background="@drawable/custom_spinner_background_two"
-                            android:spinnerMode="dropdown" />
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/sc_field_h"
+                            android:spinnerMode="dropdown"
+                            android:paddingStart="@dimen/six"
+                            android:paddingEnd="@dimen/thirty_six" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -130,17 +130,17 @@
                         android:textSize="@dimen/twele_sp" />
 
                    <LinearLayout
-                       android:background="@drawable/bg_fee_inner"
+                       android:background="@drawable/sc_msg_select_row"
                        android:layout_width="match_parent"
                        android:layout_height="wrap_content">
                        <Spinner
                            android:id="@+id/isClassSpinner"
                            android:layout_width="match_parent"
-                           android:layout_height="@dimen/sc_field_h"
-                           android:layout_marginTop="@dimen/five"
-                           android:padding="@dimen/five"
-                           android:background="@drawable/custom_spinner_background_two"
-                           android:spinnerMode="dropdown" />
+                           android:layout_height="wrap_content"
+                           android:minHeight="@dimen/sc_field_h"
+                           android:spinnerMode="dropdown"
+                           android:paddingStart="@dimen/six"
+                           android:paddingEnd="@dimen/thirty_six" />
                    </LinearLayout>
                 </LinearLayout>
 
@@ -160,17 +160,17 @@
                         android:textSize="@dimen/twele_sp" />
 
                     <LinearLayout
-                        android:background="@drawable/bg_fee_inner"
+                        android:background="@drawable/sc_msg_select_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
                         <Spinner
                             android:id="@+id/isSectionSpinner"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/sc_field_h"
-                            android:layout_marginTop="@dimen/five"
-                            android:padding="@dimen/five"
-                            android:background="@drawable/custom_spinner_background_two"
-                            android:spinnerMode="dropdown" />
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/sc_field_h"
+                            android:spinnerMode="dropdown"
+                            android:paddingStart="@dimen/six"
+                            android:paddingEnd="@dimen/thirty_six" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

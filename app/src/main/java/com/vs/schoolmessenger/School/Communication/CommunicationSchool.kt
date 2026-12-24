@@ -67,6 +67,7 @@ import com.vs.schoolmessenger.Utils.FileExtensionFromContentUri
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.KeyboardUtils
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.TimeSelectedListener
 import com.vs.schoolmessenger.databinding.CommunicationSchoolBinding
@@ -1232,15 +1233,12 @@ class CommunicationSchool : BaseActivity<CommunicationSchoolBinding>(), View.OnC
 
             R.id.rlaAcademicYear -> {
                 KeyboardUtils.hideKeyboard(this)
-                showAcademicDropdown(
-                    binding.rlaAcademicYear, this, isAcademicYear
-                ) { selectedYear ->
-                    binding.lblAcademicYear.text = selectedYear.year
-                    Log.d(
-                        "DropdownMenu",
-                        "Clicked Academic Year: ID = ${selectedYear.id}, Year = ${selectedYear.year}, Current = ${selectedYear.current_academic_year}"
-                    )
-                    isAcademicYearId = selectedYear.id
+                val years = isAcademicYear.orEmpty()
+                val chosen = years.indexOfFirst { it.id == isAcademicYearId }
+                if (years.isEmpty()) return
+                ScDropdown.show(binding.rlaAcademicYear, years.map { it.year }, chosen) { position ->
+                    binding.lblAcademicYear.text = years[position].year
+                    isAcademicYearId = years[position].id
                 }
             }
 

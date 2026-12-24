@@ -9,12 +9,10 @@ import android.text.SpannableStringBuilder
 import android.text.TextWatcher
 import android.text.style.AbsoluteSizeSpan
 import android.text.style.ForegroundColorSpan
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
@@ -33,6 +31,7 @@ import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingModel.Mark
 import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingModel.StudentAttendanceReportData
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.isAcademicYearList
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
@@ -76,7 +75,6 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(), View.OnClickListen
     private var callApi = false
 
     private lateinit var classAdapter: AttendanceClassAdapter
-    private var yearPopup: PopupWindow? = null
 
     // Selected date label, e.g. "Tue, Dec 15 2026" (device locale)
     private val dateLabelFormatter = DateTimeFormatter.ofPattern("EEE, MMM d yyyy", Locale.getDefault())
@@ -431,42 +429,10 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(), View.OnClickListen
     private fun showAcademicYearDropdown() {
         val years = isAcademicYear.orEmpty()
         if (years.isEmpty()) return
-        val content = layoutInflater.inflate(R.layout.sc_atm_year_dropdown, null)
-        val options = content.findViewById<LinearLayout>(R.id.lnrAtmYearOptions)
-        val popup = PopupWindow(
-            content,
-            resources.getDimensionPixelSize(R.dimen.one_eighty_four),
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        years.forEach { year ->
-            val row = layoutInflater.inflate(R.layout.item_atm_year_option, options, false)
-            val picked = year.id == isAcademicYearId
-            row.findViewById<TextView>(R.id.lblAtmYear).apply {
-                text = year.year
-                // design: picked year in brand, others in ink
-                setTextColor(
-                    ContextCompat.getColor(
-                        this@AttendanceMark,
-                        if (picked) R.color.sc_primary_strong else R.color.sc_ink
-                    )
-                )
-            }
-            row.findViewById<ImageView>(R.id.imgAtmYearCheck).visibility =
-                if (picked) View.VISIBLE else View.INVISIBLE
-            row.isSelected = picked
-            row.setOnClickListener {
-                popup.dismiss()
-                if (year.id != isAcademicYearId) selectAcademicYear(year, reload = true)
-            }
-            options.addView(row)
+        val chosen = years.indexOfFirst { it.id == isAcademicYearId }
+        ScDropdown.show(binding.rytAcademicYear, years.map { it.year }, chosen) { position ->
+            if (position != chosen) selectAcademicYear(years[position], reload = true)
         }
-        // white card, radius 16, #DDE6F3 ring (design); the elevation draws its shadow
-        popup.setBackgroundDrawable(ContextCompat.getDrawable(this, R.drawable.sc_atm_dropdown_bg))
-        popup.elevation = resources.getDimension(R.dimen.twele)
-        popup.setOnDismissListener { yearPopup = null }
-        yearPopup = popup
-        popup.showAsDropDown(binding.rytAcademicYear, 0, resources.getDimensionPixelSize(R.dimen.eight), Gravity.END)
     }
 
     private fun selectAcademicYear(year: AcademicYear, reload: Boolean) {
@@ -474,11 +440,6 @@ class AttendanceMark : BaseActivity<AttendanceMarkBinding>(), View.OnClickListen
         binding.lblAcademicYear.text = year.year
         binding.rytAcademicYear.contentDescription = getString(R.string.sc_atm_academic_year_cd, year.year)
         if (reload) isGetStandardSection()
-    }
-
-    override fun onDestroy() {
-        yearPopup?.dismiss()
-        super.onDestroy()
     }
 
     private fun isSaveMarkAttendanceDetails() {

@@ -10,9 +10,9 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.SchoolStrength.Model.SchoolStrengthResponse
-import com.vs.schoolmessenger.School.StudentReport.AcademicYearSheet
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.LatestRequest
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.SchoolStrengthBinding
@@ -57,8 +57,10 @@ class SchoolStrength : BaseActivity<SchoolStrengthBinding>() {
 
     private fun pickAcademicYear() {
         val years = Constant.isAcademicYearList.orEmpty()
-        AcademicYearSheet.show(this, years, academicYear?.id ?: return) { year ->
-            academicYear = year
+        val chosen = years.indexOfFirst { it.id == academicYear?.id }
+        ScDropdown.show(binding.lnrAcademicYear, years.map { it.year }, chosen) { position ->
+            if (position == chosen) return@show
+            academicYear = years[position]
             loadReport()
         }
     }
