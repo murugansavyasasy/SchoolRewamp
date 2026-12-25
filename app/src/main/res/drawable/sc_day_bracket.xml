@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Line over the two halves of a day; its lower side falls outside the view -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="@dimen/sc_tp_minus_eight">
+        <shape>
+            <corners android:radius="@dimen/six" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_bracket" />
+        </shape>
+    </item>
+</layer-list>

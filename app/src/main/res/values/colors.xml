@@ -1056,4 +1056,11 @@
     <color name="sc_art_wood">#D79B4B</color>
     <color name="sc_art_wood_dark">#C58A3D</color>
     <color name="sc_art_wood_light">#EDBB73</color>
+
+    <!-- ===== Punch attendance: the drawn map and the line over the two halves of a day ===== -->
+    <color name="sc_map_ground">#F2F5FA</color>
+    <color name="sc_map_park">#E2F1E8</color>
+    <color name="sc_map_water">#DFEBFA</color>
+    <color name="sc_map_road_edge">#E0E7F1</color>
+    <color name="sc_bracket">#C6D3E6</color>
 </resources>

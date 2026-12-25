@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One tab of the punch attendance page: icon, name and what it shows now -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:background="@drawable/sc_tab_tile"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/sixty_two"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/ten"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/ten"
+    android:paddingBottom="@dimen/eight">
+
+    <ImageView
+        android:id="@+id/imgTab"
+        android:layout_width="@dimen/thirty_four"
+        android:layout_height="@dimen/thirty_four"
+        android:background="@drawable/sc_tab_icon"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/seven"
+        tools:src="@drawable/ic_sc_fingerprint_bold" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/nine"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblTab"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+            tools:text="@string/punch" />
+
+        <TextView
+            android:id="@+id/lblTabStatus"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/three"
+            android:textSize="@dimen/twele_point_five_sp"
+            tools:text="@string/sc_pa_outside" />
+    </LinearLayout>
+</LinearLayout>

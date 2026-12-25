@@ -170,25 +170,16 @@
     <string name="search">بحث</string>
     <string name="today">اليوم</string>
     <string name="mark_attendance_instruction">اضغط على <b>"نقر"</b> لتسجيل الحضور لهذا اليوم. ستظهر رسالة تأكيد بمجرد تسجيل الحضور بنجاح.</string>
-    <string name="outside_of_the_location">ملاحظة: أنت خارج حدود المعهد. لا يمكنك تسجيل الحضور. \n\nيرجى المحاولة مرة أخرى عندما تكون داخل المنطقة المحددة.</string>
     <string name="mark_attendance">تسجيل الحضور</string>
-    <string name="fetching_location">يتم الحصول على الموقع..!</string>
     <string name="allow_location_access_to_mark_your_attendance">السماح بالوصول إلى الموقع لتسجيل الحضور!</string>
-    <string name="to_enhance_your_experience_and_provide_accurate_location_based_features_please_enable_gps">لتحسين تجربتك وتوفير ميزات تعتمد على الموقع بدقة، يرجى تمكين GPS.</string>
     <string name="enable_location">تمكين الموقع</string>
     <string name="punch">نقر</string>
     <string name="fingerprint">بصمة الإصبع</string>
     <string name="location_add_instructions_attendance">إعدادات الموقع الدقيقة ضرورية لضمان أن الحضور يتم تسجيله فقط عندما يكون المستخدمون داخل المنطقة المحددة للمعهد. يرجى التحقق من الموقع قبل الإرسال.</string>
-    <string name="pin_your_location_name">حدد اسم موقعك *</string>
     <string name="enter_location_name">اسم الموقع *</string>
-    <string name="your_address">عنوانك *</string>
-    <string name="current_latitude_and_longitude_is">خط العرض والطول الحالي هو :</string>
-    <string name="pick_your_location">اختار مكانك</string>
-    <string name="get_your_location">الحصول على الموقع *</string>
     <string name="tap_to_view_your_existing_punch_locations">اضغط لعرض تاريخ الأماكن</string>
     <string name="important">مهم</string>
     <string name="distance">المسافة *</string>
-    <string name="drop_your_location">أسقط موقعك</string>
     <string name="meter_s">متر (م)</string>
     <string name="confirmation">تأكيد</string>
     <string name="selected_target_1">الهدف المحدد :</string>
@@ -251,7 +242,6 @@
     <string name="go_offline">الذهاب إلى الوضع غير المتصل</string>
     <string name="edit_location_enter_location_name">أدخل اسم الموقع</string>
     <string name="enter_distance">أدخل المسافة</string>
-    <string name="please_update_your_details">يرجى تحديث تفاصيلك</string>
     <string name="subject_name">اسم الموضوع</string>
     <string name="what_is_the_school_admission_process">ما هي عملية القبول في المدرسة؟</string>
     <string name="the_admission_process_includes_submitting_documents_and_an_entrance_exam">تشمل عملية القبول تقديم المستندات واختبار القبول</string>
@@ -438,9 +428,6 @@
     <string name="in_progress_text">قيد التنفيذ</string>
     <string name="your_locations">مواقعك</string>
     <string name="use_fingerprint_or_mobile_number_to_login">استخدم البصمة أو رقم الجوال لتسجيل الدخول</string>
-    <string name="fd_full_day">FD: يوم كامل</string>
-    <string name="fh_first_half_morning_session">FH: النصف الأول (الفترة الصباحية)</string>
-    <string name="sh_second_half_afternoon_session">SH: النصف الثاني (الفترة المسائية)</string>
     <string name="no_internet_connection">لا يوجد اتصال بالإنترنت...</string>
     <string name="reminder">تذكير</string>
     <string name="set_a_otp">تعيين OTP</string>
@@ -2478,4 +2465,31 @@
     <string name="sc_leave_search_staff_hint">ابحث بالموظف أو الإجازة أو السبب</string>
     <string name="sc_leave_tray_label">طلبات إجازة الموظفين</string>
     <string name="sc_leave_staff_none_help">ستظهر هنا طلبات إجازة موظفيك لتوافق عليها.</string>
+
+    <!-- ===== Punch attendance ===== -->
+    <string name="sc_pa_inside">داخل النطاق</string>
+    <string name="sc_pa_outside">خارج النطاق</string>
+    <string name="sc_pa_location_off">الموقع متوقف</string>
+    <string name="sc_pa_no_boundary">لم يُحدد نطاق</string>
+    <string name="sc_pa_not_checked">لم يتم التحقق</string>
+    <string name="sc_pa_boundary">نطاق المؤسسة</string>
+    <string name="sc_pa_you_inside">أنت داخل نطاق المؤسسة</string>
+    <string name="sc_pa_you_outside">أنت خارج نطاق المؤسسة</string>
+    <string name="sc_pa_outside_help">لا يمكنك تسجيل حضورك. يرجى المحاولة مرة أخرى عندما تكون داخل المنطقة المحددة.</string>
+    <string name="sc_pa_first_half">النصف الأول</string>
+    <string name="sc_pa_second_half">النصف الثاني</string>
+    <string name="sc_pa_morning">الفترة الصباحية</string>
+    <string name="sc_pa_afternoon">فترة ما بعد الظهر</string>
+    <string name="sc_pa_none_in">لا يوجد حضور في %1$s</string>
+    <string name="sc_pa_pick_month">اختر شهرًا آخر أعلاه.</string>
+    <string name="sc_pa_finding">جارٍ تحديد موقعك</string>
+    <string name="sc_pa_year">السنة</string>
+    <string name="sc_pa_month">الشهر</string>
+    <string name="sc_pa_open_map">فتح في خرائط Google</string>
+    <string name="sc_pa_choose_distance">اختر المسافة</string>
+    <string name="sc_pa_edit_location">تعديل الموقع</string>
+    <string name="sc_pa_within">ضمن %1$s متر</string>
+    <string name="sc_pa_fd">FD</string>
+    <string name="sc_pa_fh">FH</string>
+    <string name="sc_pa_sh">SH</string>
 </resources>

@@ -132,13 +132,13 @@ class AttendanceReportFromStaffAdapter(
             binding.lblStaffRole.isVisible = detail.title.isNotBlank()
             showValue(binding.lblCheckIn, R.string.sc_sar_check_in, detail.in_time)
             showValue(binding.lblCheckOut, R.string.sc_sar_check_out, detail.out_time)
-            showValue(binding.lblDuration, R.string.Duration, durationOf(detail.working_hours))
+            showValue(binding.lblDuration, R.string.Duration, AttendanceStatus.hoursOf(context, detail.working_hours))
 
             val sessions = detail.attendance_type.orEmpty()
             binding.lnrStatus.removeAllViews()
             sessions.forEach { (session, status) -> addStatus(session, status, sessions.size) }
             // only someone who was present has punches to show
-            val isPresent = sessions.values.any { it.equals(PRESENT, ignoreCase = true) }
+            val isPresent = sessions.values.any(AttendanceStatus::isPresent)
             binding.root.setOnClickListener(if (isPresent) { _ -> onPresentStaff(detail) } else null)
             binding.root.isClickable = isPresent
         }
@@ -148,20 +148,9 @@ class AttendanceReportFromStaffAdapter(
             view.text = style.withBold("${context.getString(label)} ", value.orEmpty())
         }
 
-        private fun durationOf(hours: String?): String? {
-            val isPlainNumber = (hours?.trim()?.toDoubleOrNull() ?: 0.0) > 0
-            return if (isPlainNumber) context.getString(R.string.sc_sar_hours, hours) else hours
-        }
-
         private fun addStatus(session: String, status: String, sessionCount: Int) {
             val tag = ItemAttendanceStatusBinding.inflate(LayoutInflater.from(context), binding.lnrStatus, true)
-            val color = colorOf(
-                context, when {
-                    status.equals(PRESENT, ignoreCase = true) -> R.color.sc_success
-                    status.equals(ABSENT, ignoreCase = true) -> R.color.sc_danger
-                    else -> R.color.sc_ink_secondary
-                }
-            )
+            val color = colorOf(context, AttendanceStatus.colorOf(status))
             tag.lblSession.text = session
             tag.lblSession.setBackgroundColor(color)
             tag.lblStatus.text = status
@@ -184,9 +173,5 @@ class AttendanceReportFromStaffAdapter(
         const val TYPE_DAY = 1
         const val TYPE_STAFF = 2
         const val SOFT_ALPHA = 24
-
-        // attendance_type values of the API
-        const val PRESENT = "Present"
-        const val ABSENT = "Absent"
     }
 }

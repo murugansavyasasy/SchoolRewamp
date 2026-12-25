@@ -172,25 +172,16 @@
     <string name="search">Search</string>
     <string name="today">Today</string>
     <string name="mark_attendance_instruction">Tap the <b>\"Punch\"</b> button to mark your attendance. A confirmation message will appear once it recorded.</string>
-    <string name="outside_of_the_location">Note : You are outside the institute\'s boundary and cannot mark your Attendance.Please try again when you are within the designated area..</string>
     <string name="mark_attendance">Mark Attendance</string>
-    <string name="fetching_location">Fetching Location.!!</string>
     <string name="allow_location_access_to_mark_your_attendance">Enable location access to mark Attendance.</string>
-    <string name="to_enhance_your_experience_and_provide_accurate_location_based_features_please_enable_gps">To enhance your experience and enable accurate location-based features, please turn on GPS..</string>
     <string name="enable_location">Enable Location</string>
     <string name="punch">Punch</string>
     <string name="fingerprint">Fingerprint</string>
-    <string name="location_add_instructions_attendance">Accurate location settings are required to ensure that attendance is marked only within the institute premises.Please verify your location before submitting. Once saved, this location will be used to confirm your proximity whenever you mark attendance. Make sure the location is correct, as it directly affects the attendance functionality..</string>
-    <string name="pin_your_location_name"> Please pin your current location on the map and give it a name. *</string>
+    <string name="location_add_instructions_attendance">Accurate location settings are required to ensure that attendance is marked only within the institute premises. Please verify your location before submitting. Once saved, this location will be used to confirm your proximity whenever you mark attendance. Make sure the location is correct, as it directly affects the attendance functionality.</string>
     <string name="enter_location_name">Location name *</string>
-    <string name="your_address">Your Address *</string>
-    <string name="current_latitude_and_longitude_is">Current latitude and longitude is :</string>
-    <string name="pick_your_location">Select  your Location</string>
-    <string name="get_your_location">Get location *</string>
     <string name="tap_to_view_your_existing_punch_locations">View your pinned Locations history.</string>
     <string name="important">Important</string>
     <string name="distance">Distance *</string>
-    <string name="drop_your_location">Drop a Location</string>
     <string name="meter_s">Meter(s)</string>
     <string name="confirmation">Confirmation</string>
     <string name="selected_target_1">Selected target :</string>
@@ -253,7 +244,6 @@
     <string name="go_offline">Go Offline</string>
     <string name="edit_location_enter_location_name">Enter location name</string>
     <string name="enter_distance">Enter distance</string>
-    <string name="please_update_your_details">Please Update your details</string>
     <string name="subject_name">Subject Name</string>
     <string name="what_is_the_school_admission_process">What is the school admission process?</string>
     <string name="the_admission_process_includes_submitting_documents_and_an_entrance_exam">The admission process includes submitting documents and an entrance exam.</string>
@@ -440,9 +430,6 @@
     <string name="in_progress_text">In Progress</string>
     <string name="your_locations">Your Locations</string>
     <string name="use_fingerprint_or_mobile_number_to_login">Use Fingerprint or Mobile Number to login</string>
-    <string name="fd_full_day">FD: Full Day</string>
-    <string name="fh_first_half_morning_session">FH: First Half (morning session)</string>
-    <string name="sh_second_half_afternoon_session">SH: Second Half (afternoon session)</string>
     <string name="no_internet_connection">No internet connection...</string>
     <string name="reminder">Reminder</string>
     <string name="set_a_otp">Enter a OTP</string>
@@ -2447,4 +2434,31 @@
     <string name="sc_leave_search_staff_hint">Search by staff, leave or reason</string>
     <string name="sc_leave_tray_label">Staff leave requests</string>
     <string name="sc_leave_staff_none_help">Leave requests from your staff will appear here for you to approve.</string>
+
+    <!-- ===== Punch attendance ===== -->
+    <string name="sc_pa_inside">Inside boundary</string>
+    <string name="sc_pa_outside">Outside boundary</string>
+    <string name="sc_pa_location_off">Location is off</string>
+    <string name="sc_pa_no_boundary">No boundary set</string>
+    <string name="sc_pa_not_checked">Not checked</string>
+    <string name="sc_pa_boundary">Institute boundary</string>
+    <string name="sc_pa_you_inside">You are inside the institute’s boundary</string>
+    <string name="sc_pa_you_outside">You are outside the institute’s boundary</string>
+    <string name="sc_pa_outside_help">You cannot mark your attendance. Please try again when you are within the designated area.</string>
+    <string name="sc_pa_first_half">First Half</string>
+    <string name="sc_pa_second_half">Second Half</string>
+    <string name="sc_pa_morning">morning session</string>
+    <string name="sc_pa_afternoon">afternoon session</string>
+    <string name="sc_pa_none_in">No attendance in %1$s</string>
+    <string name="sc_pa_pick_month">Pick another month above.</string>
+    <string name="sc_pa_finding">Finding your location</string>
+    <string name="sc_pa_year">Year</string>
+    <string name="sc_pa_month">Month</string>
+    <string name="sc_pa_open_map">Open in Google Maps</string>
+    <string name="sc_pa_choose_distance">Choose a distance</string>
+    <string name="sc_pa_edit_location">Edit location</string>
+    <string name="sc_pa_within">Within %1$s meters</string>
+    <string name="sc_pa_fd">FD</string>
+    <string name="sc_pa_fh">FH</string>
+    <string name="sc_pa_sh">SH</string>
 </resources>

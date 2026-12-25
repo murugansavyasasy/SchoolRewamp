@@ -170,25 +170,16 @@
     <string name="search">खोजें</string>
     <string name="today">आज</string>
     <string name="mark_attendance_instruction"><b>“पंच”</b> बटन पर टैप करें ताकि आपकी उपस्थिति दर्ज हो सके। उपस्थिति सफलतापूर्वक दर्ज होने पर एक पुष्टिकरण संदेश प्रदर्शित होगा।</string>
-    <string name="outside_of_the_location">नोट: आप संस्थान की सीमा से बाहर हैं। आप उपस्थिति दर्ज नहीं कर सकते।\n\n कृपया निर्दिष्ट क्षेत्र के भीतर आने के बाद पुनः प्रयास करें।</string>
     <string name="mark_attendance">उपस्थिति दर्ज करें</string>
-    <string name="fetching_location">स्थान प्राप्त किया जा रहा है..!!</string>
     <string name="allow_location_access_to_mark_your_attendance">अपनी उपस्थिति दर्ज करने के लिए स्थान अनुमति दें!</string>
-    <string name="to_enhance_your_experience_and_provide_accurate_location_based_features_please_enable_gps">अपने अनुभव को बेहतर बनाने और सटीक स्थान-आधारित सुविधाएं देने के लिए कृपया GPS चालू करें।</string>
     <string name="enable_location">स्थान चालू करें</string>
     <string name="punch">पंच</string>
     <string name="fingerprint">फिंगरप्रिंट</string>
     <string name="location_add_instructions_attendance">सुनिश्चित करें कि आप संस्थान के निर्दिष्ट क्षेत्र के भीतर हैं। एक बार सहेजे जाने पर यह स्थान उपस्थिति के लिए उपयोग किया जाएगा।</string>
-    <string name="pin_your_location_name">अपने स्थान का नाम पिन करें *</string>
     <string name="enter_location_name">स्थान का नाम दर्ज करें *</string>
-    <string name="your_address">आपका पता *</string>
-    <string name="current_latitude_and_longitude_is">वर्तमान अक्षांश और देशांतर है :</string>
-    <string name="pick_your_location">अपना स्थान चुनें</string>
-    <string name="get_your_location">स्थान प्राप्त करें *</string>
     <string name="tap_to_view_your_existing_punch_locations">स्थान इतिहास देखने के लिए टैप करें।</string>
     <string name="important">महत्वपूर्ण</string>
     <string name="distance">दूरी *</string>
-    <string name="drop_your_location">अपना स्थान ड्रॉप करें</string>
     <string name="meter_s">मीटर (s)</string>
     <string name="confirmation">पुष्टिकरण</string>
     <string name="selected_target_1">चयनित लक्ष्य :</string>
@@ -251,7 +242,6 @@
     <string name="go_offline">ऑफलाइन जाएं</string>
     <string name="edit_location_enter_location_name">स्थान का नाम दर्ज करें</string>
     <string name="enter_distance">दूरी दर्ज करें</string>
-    <string name="please_update_your_details">कृपया अपने विवरण अपडेट करें</string>
     <string name="subject_name">विषय का नाम</string>
     <string name="what_is_the_school_admission_process">पाठशाला प्रवेश प्रक्रिया क्या है?</string>
     <string name="the_admission_process_includes_submitting_documents_and_an_entrance_exam">प्रवेश प्रक्रिया में दस्तावेज़ जमा करना और एक प्रवेश परीक्षा शामिल है।</string>
@@ -438,9 +428,6 @@
     <string name="in_progress_text">प्रगति पर</string>
     <string name="your_locations">आपके स्थान</string>
     <string name="use_fingerprint_or_mobile_number_to_login">लॉगिन करने के लिए फिंगरप्रिंट या मोबाइल नंबर का उपयोग करें</string>
-    <string name="fd_full_day">FD: पूरा दिन</string>
-    <string name="fh_first_half_morning_session">FH: पहला आधा (सुबह सत्र)</string>
-    <string name="sh_second_half_afternoon_session">SH: दूसरा आधा (दोपहर सत्र)</string>
     <string name="no_internet_connection">कोई इंटरनेट कनेक्शन नहीं...</string>
     <string name="reminder">अनुस्मारक</string>
     <string name="set_a_otp">OTP सेट करें</string>
@@ -2414,4 +2401,31 @@
     <string name="sc_leave_search_staff_hint">स्टाफ़, छुट्टी या कारण से खोजें</string>
     <string name="sc_leave_tray_label">स्टाफ़ छुट्टी अनुरोध</string>
     <string name="sc_leave_staff_none_help">आपके स्टाफ़ के छुट्टी अनुरोध स्वीकृति के लिए यहां दिखेंगे।</string>
+
+    <!-- ===== Punch attendance ===== -->
+    <string name="sc_pa_inside">सीमा के अंदर</string>
+    <string name="sc_pa_outside">सीमा के बाहर</string>
+    <string name="sc_pa_location_off">लोकेशन बंद है</string>
+    <string name="sc_pa_no_boundary">सीमा तय नहीं है</string>
+    <string name="sc_pa_not_checked">जांच नहीं हुई</string>
+    <string name="sc_pa_boundary">संस्थान की सीमा</string>
+    <string name="sc_pa_you_inside">आप संस्थान की सीमा के अंदर हैं</string>
+    <string name="sc_pa_you_outside">आप संस्थान की सीमा के बाहर हैं</string>
+    <string name="sc_pa_outside_help">आप अपनी उपस्थिति दर्ज नहीं कर सकते। निर्धारित क्षेत्र के अंदर आने पर फिर से प्रयास करें।</string>
+    <string name="sc_pa_first_half">पहला आधा दिन</string>
+    <string name="sc_pa_second_half">दूसरा आधा दिन</string>
+    <string name="sc_pa_morning">सुबह का सत्र</string>
+    <string name="sc_pa_afternoon">दोपहर का सत्र</string>
+    <string name="sc_pa_none_in">%1$s में कोई उपस्थिति नहीं</string>
+    <string name="sc_pa_pick_month">ऊपर से कोई दूसरा महीना चुनें।</string>
+    <string name="sc_pa_finding">आपकी लोकेशन खोजी जा रही है</string>
+    <string name="sc_pa_year">वर्ष</string>
+    <string name="sc_pa_month">महीना</string>
+    <string name="sc_pa_open_map">Google Maps में खोलें</string>
+    <string name="sc_pa_choose_distance">दूरी चुनें</string>
+    <string name="sc_pa_edit_location">लोकेशन बदलें</string>
+    <string name="sc_pa_within">%1$s मीटर के अंदर</string>
+    <string name="sc_pa_fd">FD</string>
+    <string name="sc_pa_fh">FH</string>
+    <string name="sc_pa_sh">SH</string>
 </resources>

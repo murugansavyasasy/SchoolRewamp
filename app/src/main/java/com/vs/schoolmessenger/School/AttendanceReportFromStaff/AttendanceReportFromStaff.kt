@@ -109,16 +109,10 @@ class AttendanceReportFromStaff : BaseActivity<AttendancereportFromStaffBinding>
         val detail = punchOwner ?: return
         punchOwner = null
         Constant.hideLoading(this)
-        val punches = response?.takeIf { it.status }?.data.orEmpty().flatMap { it.timings }
         val owner = PunchOwner(
             schoolName, detail.name.orEmpty(), detail.title, Constant.convertDateTimeFormat(detail.date.orEmpty())
         )
-        val message = when {
-            response == null -> getString(R.string.Something_went_wrong_Please_try_again)
-            response.message.isNullOrBlank() || response.status -> getString(R.string.Punch_History_found)
-            else -> response.message
-        }
-        PunchHistorySheet.show(this, owner, punches, message)
+        PunchHistorySheet.show(this, owner, response)
     }
 
     /** Puts one ready view into the list. */

@@ -170,25 +170,16 @@
     <string name="search">தேடு</string>
     <string name="today">இன்று</string>
     <string name="mark_attendance_instruction">உங்கள் வருகையை பதிவு செய்ய <b>"பஞ்ச்"</b> பொத்தானை தட்டவும். உங்கள் வருகை வெற்றிகரமாக பதிவுசெய்யப்பட்ட பின் ஒரு உறுதிப்படுத்தல் செய்திகள் தோன்றும்.</string>
-    <string name="outside_of_the_location">குறிப்பு : நீங்கள் பள்ளியின் எல்லைக்கு வெளியே உள்ளீர்கள். உங்கள் வருகையை பதிவு செய்ய முடியாது. \n\nகுறிப்பிட்ட பகுதியின் உள்ளே இருக்கும் போது மீண்டும் முயற்சி செய்யவும்.</string>
     <string name="mark_attendance">வருகையை பதிவு செய்யவும்</string>
-    <string name="fetching_location">இடத்தை பெறுகிறது..!</string>
     <string name="allow_location_access_to_mark_your_attendance">உங்கள் வருகையை பதிவு செய்ய இட அனுமதியை அனுமதிக்கவும்!</string>
-    <string name="to_enhance_your_experience_and_provide_accurate_location_based_features_please_enable_gps">உங்கள் அனுபவத்தை மேம்படுத்த மற்றும் சரியான இட-அடிப்படையிலான அம்சங்களை வழங்க, தயவுசெய்து GPS-ஐ இயக்கவும்.</string>
     <string name="enable_location">இடத்தை இயக்கவும்</string>
     <string name="punch">பஞ்ச்</string>
     <string name="fingerprint">உடல் அறிகுறி</string>
     <string name="location_add_instructions_attendance">உயர்ந்த இட அமைப்புகள் மாணவர்கள் குறிப்பிட்ட பகுதியில் உள்ளபோது மட்டுமே வருகையை பதிவு செய்ய உதவுகிறது. தயவுசெய்து இந்த இடத்தை சரிபார்க்கவும்.</string>
-    <string name="pin_your_location_name">உங்கள் இட பெயரை பின்வரிசைப்படுத்தவும் *</string>
     <string name="enter_location_name">இடத்தின் பெயர் *</string>
-    <string name="your_address">உங்கள் முகவரி *</string>
-    <string name="current_latitude_and_longitude_is">தற்போதைய அகலத்தோ மற்றும் நாட்டின் நிலையான மண்டலம் :</string>
-    <string name="pick_your_location">உங்கள் இடத்தை தேர்ந்தெடுக்கவும்</string>
-    <string name="get_your_location">உங்கள் இடத்தை பெற *</string>
     <string name="tap_to_view_your_existing_punch_locations">உங்கள் உள்ளிடப்பட்ட இடங்களின் வரலாற்றைப் பார்க்க தொடுங்கள்.</string>
     <string name="important">முக்கியம்</string>
     <string name="distance">தூரம் *</string>
-    <string name="drop_your_location">உங்கள் இடத்தை தவறவிடவும்</string>
     <string name="meter_s">மீட்டர்(கள்)</string>
     <string name="confirmation">உறுதிப்பத்திரம்</string>
     <string name="selected_target_1">தேர்ந்தெடுக்கப்பட்ட இலக்கு :</string>
@@ -251,7 +242,6 @@
     <string name="go_offline">ஆஃப்லைனாக செல்லவும்</string>
     <string name="edit_location_enter_location_name">இடம் பெயரை உள்ளிடவும்</string>
     <string name="enter_distance">தூரம் உள்ளிடவும்</string>
-    <string name="please_update_your_details">தயவுசெய்து உங்கள் விவரங்களைப் புதுப்பிக்கவும்</string>
     <string name="subject_name">பொருள் பெயர்</string>
     <string name="what_is_the_school_admission_process">பள்ளி சேர்க்கை செயல்முறை என்ன?</string>
     <string name="the_admission_process_includes_submitting_documents_and_an_entrance_exam">சேர்க்கை செயல்முறை, ஆவணங்களைச் சமர்ப்பிப்பதும், ஒரு நுழைவுத்தேர்வு நிகழ்த்துவதும் அடங்குகிறது.</string>
@@ -438,9 +428,6 @@
     <string name="in_progress_text">நடைபெறுகிறது</string>
     <string name="your_locations">உங்கள் இடங்கள்</string>
     <string name="use_fingerprint_or_mobile_number_to_login">உள்நுழைய கைரேகை அல்லது மொபைல் எண்ணை பயன்படுத்தவும்</string>
-    <string name="fd_full_day">FD: முழு நாள்</string>
-    <string name="fh_first_half_morning_session">FH: முதல் பாதி (காலை அமர்வு)</string>
-    <string name="sh_second_half_afternoon_session">SH: இரண்டாம் பாதி (மதிய அமர்வு)</string>
     <string name="no_internet_connection">இணைய இணைப்பு இல்லை...</string>
     <string name="reminder">நினைவூட்டல்</string>
     <string name="set_a_otp">OTP அமைக்கவும்</string>
@@ -2414,4 +2401,31 @@
     <string name="sc_leave_search_staff_hint">ஊழியர், விடுப்பு அல்லது காரணம் மூலம் தேடுங்கள்</string>
     <string name="sc_leave_tray_label">ஊழியர் விடுப்பு கோரிக்கைகள்</string>
     <string name="sc_leave_staff_none_help">உங்கள் ஊழியர்களின் விடுப்பு கோரிக்கைகள் நீங்கள் அங்கீகரிக்க இங்கே தோன்றும்.</string>
+
+    <!-- ===== Punch attendance ===== -->
+    <string name="sc_pa_inside">எல்லைக்குள்</string>
+    <string name="sc_pa_outside">எல்லைக்கு வெளியே</string>
+    <string name="sc_pa_location_off">இருப்பிடம் முடக்கப்பட்டுள்ளது</string>
+    <string name="sc_pa_no_boundary">எல்லை அமைக்கப்படவில்லை</string>
+    <string name="sc_pa_not_checked">சரிபார்க்கப்படவில்லை</string>
+    <string name="sc_pa_boundary">நிறுவன எல்லை</string>
+    <string name="sc_pa_you_inside">நீங்கள் நிறுவன எல்லைக்குள் இருக்கிறீர்கள்</string>
+    <string name="sc_pa_you_outside">நீங்கள் நிறுவன எல்லைக்கு வெளியே இருக்கிறீர்கள்</string>
+    <string name="sc_pa_outside_help">உங்கள் வருகையை பதிவு செய்ய முடியாது. குறிப்பிட்ட பகுதிக்குள் இருக்கும்போது மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="sc_pa_first_half">முதல் பாதி</string>
+    <string name="sc_pa_second_half">இரண்டாம் பாதி</string>
+    <string name="sc_pa_morning">காலை அமர்வு</string>
+    <string name="sc_pa_afternoon">பிற்பகல் அமர்வு</string>
+    <string name="sc_pa_none_in">%1$s மாதத்தில் வருகை இல்லை</string>
+    <string name="sc_pa_pick_month">மேலே வேறு மாதத்தைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_pa_finding">உங்கள் இருப்பிடம் கண்டறியப்படுகிறது</string>
+    <string name="sc_pa_year">ஆண்டு</string>
+    <string name="sc_pa_month">மாதம்</string>
+    <string name="sc_pa_open_map">Google Maps-ல் திறக்கவும்</string>
+    <string name="sc_pa_choose_distance">தூரத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_pa_edit_location">இடத்தைத் திருத்து</string>
+    <string name="sc_pa_within">%1$s மீட்டருக்குள்</string>
+    <string name="sc_pa_fd">FD</string>
+    <string name="sc_pa_fh">FH</string>
+    <string name="sc_pa_sh">SH</string>
 </resources>

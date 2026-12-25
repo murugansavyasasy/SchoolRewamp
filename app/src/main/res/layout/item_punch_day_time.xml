@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Check-in, check-out or duration of a day -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:paddingEnd="@dimen/eight">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/imgTime"
+            android:layout_width="@dimen/fifteen"
+            android:layout_height="@dimen/fifteen"
+            android:importantForAccessibility="no"
+            app:tint="@color/sc_ink_secondary"
+            tools:src="@drawable/ic_sc_sign_in_bold" />
+
+        <TextView
+            android:id="@+id/lblTimeLabel"
+            style="@style/SC.Text.Bold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/six"
+            android:layout_weight="1"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/twele_point_five_sp"
+            tools:text="@string/sc_sar_check_in" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblTime"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/seven"
+        android:textSize="@dimen/seventeen_sp"
+        tools:text="12:43 PM" />
+</LinearLayout>

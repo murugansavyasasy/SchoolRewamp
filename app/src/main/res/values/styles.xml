@@ -626,6 +626,34 @@
         <item name="android:textColorHint">@color/sc_ink_secondary</item>
     </style>
 
+    <!-- Half of a day: in the legend, and as a coloured code next to the status -->
+    <style name="SC.DayHalf" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/sc_art_r4</item>
+        <item name="android:backgroundTint">@color/sc_map_ground</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/twele</item>
+        <item name="android:paddingTop">@dimen/eleven</item>
+        <item name="android:paddingEnd">@dimen/eight</item>
+        <item name="android:paddingBottom">@dimen/eleven</item>
+    </style>
+
+    <style name="SC.DayHalfCode" parent="SC.Text.Bold">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/sc_lw_r3</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">@dimen/twenty_four</item>
+        <item name="android:minHeight">@dimen/twenty_four</item>
+        <item name="android:paddingStart">@dimen/seven</item>
+        <item name="android:paddingEnd">@dimen/seven</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/twele_sp</item>
+    </style>
+
     <!-- Buttons (TextView-based so existing view types stay) -->
     <style name="SC.Button" parent="">
         <item name="android:layout_height">wrap_content</item>

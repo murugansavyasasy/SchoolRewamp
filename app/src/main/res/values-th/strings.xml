@@ -170,25 +170,16 @@
     <string name="search">ค้นหา</string>
     <string name="today">วันนี้</string>
     <string name="mark_attendance_instruction">แตะปุ่ม <b>"Punch"</b> เพื่อบันทึกการเข้าร่วมของคุณ ข้อความยืนยันจะปรากฏเมื่อการลงเวลาสำเร็จ</string>
-    <string name="outside_of_the_location">หมายเหตุ: คุณอยู่นอกเขตของสถาบัน ไม่สามารถบันทึกเวลาได้\n\nกรุณาลองใหม่เมื่อคุณอยู่ในพื้นที่ที่กำหนด</string>
     <string name="mark_attendance">บันทึกการเข้าเรียน</string>
-    <string name="fetching_location">กำลังดึงตำแหน่ง..!!</string>
     <string name="allow_location_access_to_mark_your_attendance">อนุญาตการเข้าถึงตำแหน่งเพื่อบันทึกเวลาเข้าเรียน!</string>
-    <string name="to_enhance_your_experience_and_provide_accurate_location_based_features_please_enable_gps">เพื่อปรับปรุงประสบการณ์ของคุณและให้บริการที่แม่นยำ โปรดเปิดใช้งาน GPS</string>
     <string name="enable_location">เปิดใช้งานตำแหน่ง</string>
     <string name="punch">Punch</string>
     <string name="fingerprint">ลายนิ้วมือ</string>
     <string name="location_add_instructions_attendance">การตั้งค่าตำแหน่งที่แม่นยำมีความสำคัญเพื่อให้แน่ใจว่าการเข้าเรียนจะถูกบันทึกเฉพาะในพื้นที่ที่กำหนด กรุณาตรวจสอบตำแหน่งก่อนบันทึก</string>
-    <string name="pin_your_location_name">ปักชื่อสถานที่ของคุณ *</string>
     <string name="enter_location_name">กรอกชื่อสถานที่ *</string>
-    <string name="your_address">ที่อยู่ของคุณ *</string>
-    <string name="current_latitude_and_longitude_is">พิกัดละติจูดและลองจิจูดปัจจุบันคือ :</string>
-    <string name="pick_your_location">เลือกตำแหน่งของคุณ</string>
-    <string name="get_your_location">รับตำแหน่ง *</string>
     <string name="tap_to_view_your_existing_punch_locations">แตะเพื่อดูประวัติตำแหน่งที่บันทึกไว้</string>
     <string name="important">สำคัญ</string>
     <string name="distance">ระยะทาง *</string>
-    <string name="drop_your_location">วางตำแหน่งของคุณ</string>
     <string name="meter_s">เมตร (s)</string>
     <string name="confirmation">การยืนยัน</string>
     <string name="selected_target_1">เป้าหมายที่เลือก :</string>
@@ -251,7 +242,6 @@
     <string name="go_offline">ไปออฟไลน์</string>
     <string name="edit_location_enter_location_name">กรอกชื่อสถานที่</string>
     <string name="enter_distance">กรอกระยะทาง</string>
-    <string name="please_update_your_details">กรุณาอัปเดตข้อมูลของคุณ</string>
     <string name="subject_name">ชื่อวิชา</string>
     <string name="what_is_the_school_admission_process">กระบวนการเข้าเรียนที่โรงเรียนคืออะไร?</string>
     <string name="the_admission_process_includes_submitting_documents_and_an_entrance_exam">กระบวนการสมัครรวมถึงการส่งเอกสารและการสอบเข้าที่โรงเรียน</string>
@@ -438,9 +428,6 @@
     <string name="in_progress_text">กำลังดำเนินการ</string>
     <string name="your_locations">ตำแหน่งของคุณ</string>
     <string name="use_fingerprint_or_mobile_number_to_login">ใช้ลายนิ้วมือหรือหมายเลขโทรศัพท์มือถือเพื่อเข้าสู่ระบบ</string>
-    <string name="fd_full_day">FD: เต็มวัน</string>
-    <string name="fh_first_half_morning_session">FH: ครึ่งแรก (ช่วงเช้า)</string>
-    <string name="sh_second_half_afternoon_session">SH: ครึ่งหลัง (ช่วงบ่าย)</string>
     <string name="no_internet_connection">ไม่มีการเชื่อมต่ออินเทอร์เน็ต...</string>
     <string name="reminder">การแจ้งเตือน</string>
     <string name="set_a_otp">ตั้งรหัส OTP</string>
@@ -2394,4 +2381,31 @@
     <string name="sc_leave_search_staff_hint">ค้นหาตามบุคลากร การลา หรือเหตุผล</string>
     <string name="sc_leave_tray_label">คำขอลาของบุคลากร</string>
     <string name="sc_leave_staff_none_help">คำขอลาของบุคลากรจะแสดงที่นี่เพื่อให้คุณอนุมัติ</string>
+
+    <!-- ===== Punch attendance ===== -->
+    <string name="sc_pa_inside">อยู่ในขอบเขต</string>
+    <string name="sc_pa_outside">อยู่นอกขอบเขต</string>
+    <string name="sc_pa_location_off">ตำแหน่งปิดอยู่</string>
+    <string name="sc_pa_no_boundary">ยังไม่ได้กำหนดขอบเขต</string>
+    <string name="sc_pa_not_checked">ยังไม่ได้ตรวจสอบ</string>
+    <string name="sc_pa_boundary">ขอบเขตสถาบัน</string>
+    <string name="sc_pa_you_inside">คุณอยู่ในขอบเขตของสถาบัน</string>
+    <string name="sc_pa_you_outside">คุณอยู่นอกขอบเขตของสถาบัน</string>
+    <string name="sc_pa_outside_help">คุณไม่สามารถลงเวลาได้ โปรดลองอีกครั้งเมื่ออยู่ในพื้นที่ที่กำหนด</string>
+    <string name="sc_pa_first_half">ครึ่งวันแรก</string>
+    <string name="sc_pa_second_half">ครึ่งวันหลัง</string>
+    <string name="sc_pa_morning">ช่วงเช้า</string>
+    <string name="sc_pa_afternoon">ช่วงบ่าย</string>
+    <string name="sc_pa_none_in">ไม่มีการลงเวลาใน %1$s</string>
+    <string name="sc_pa_pick_month">เลือกเดือนอื่นด้านบน</string>
+    <string name="sc_pa_finding">กำลังค้นหาตำแหน่งของคุณ</string>
+    <string name="sc_pa_year">ปี</string>
+    <string name="sc_pa_month">เดือน</string>
+    <string name="sc_pa_open_map">เปิดใน Google Maps</string>
+    <string name="sc_pa_choose_distance">เลือกระยะทาง</string>
+    <string name="sc_pa_edit_location">แก้ไขตำแหน่ง</string>
+    <string name="sc_pa_within">ภายใน %1$s เมตร</string>
+    <string name="sc_pa_fd">FD</string>
+    <string name="sc_pa_fh">FH</string>
+    <string name="sc_pa_sh">SH</string>
 </resources>

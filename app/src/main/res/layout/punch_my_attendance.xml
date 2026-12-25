@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My Attendance tab: year and month, what the session codes mean, and the days of the month -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingTop="@dimen/sixteen"
+    android:paddingEnd="@dimen/sc_page_gutter">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/lnrYear"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/ten"
+            android:layout_weight="1"
+            android:background="@drawable/sc_outline_field"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/sc_field_h"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingEnd="@dimen/twele">
+
+            <TextView
+                android:id="@+id/lblYear"
+                style="@style/SC.Text.Bold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="@dimen/sixteen_point_five_sp"
+                tools:text="2026" />
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:layout_marginStart="@dimen/eight"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_caret_down_bold"
+                app:tint="@color/sc_ink_secondary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lnrMonth"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:background="@drawable/sc_outline_field"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/sc_field_h"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingEnd="@dimen/twele">
+
+            <TextView
+                android:id="@+id/lblMonth"
+                style="@style/SC.Text.Bold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="@dimen/sixteen_point_five_sp"
+                tools:text="December" />
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:layout_marginStart="@dimen/eight"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_caret_down_bold"
+                app:tint="@color/sc_ink_secondary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eighteen">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/eight"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="@dimen/four"
+            android:background="@drawable/sc_day_bracket" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:background="@color/white"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/ten"
+            android:paddingTop="@dimen/two"
+            android:paddingEnd="@dimen/ten"
+            android:paddingBottom="@dimen/four">
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sc_pa_fd"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/thirteen_sp" />
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/six"
+                android:text="@string/full_day"
+                android:textSize="@dimen/thirteen_sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrHalves"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:background="@drawable/sc_ob_r12"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            style="@style/SC.DayHalf"
+            android:layout_marginEnd="@dimen/four">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sc_pa_fh"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/thirteen_sp" />
+
+                <TextView
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/six"
+                    android:layout_weight="1"
+                    android:text="@string/sc_pa_first_half"
+                    android:textSize="@dimen/fourteen_sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/five"
+                android:text="@string/sc_pa_morning"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/SC.DayHalf">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sc_pa_sh"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/thirteen_sp" />
+
+                <TextView
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/six"
+                    android:layout_weight="1"
+                    android:text="@string/sc_pa_second_half"
+                    android:textSize="@dimen/fourteen_sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/five"
+                android:text="@string/sc_pa_afternoon"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrDays"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twenty_two"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/one"
+            android:background="@color/sc_nav_hairline" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcyDays"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:orientation="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_punch_day" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lnrEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/fourty"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="@dimen/sixty_four"
+            android:layout_height="@dimen/sixty_four"
+            android:background="@drawable/sc_msg_round_soft"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/seventeen"
+            android:src="@drawable/ic_sc_calendar_x_duo" />
+
+        <TextView
+            android:id="@+id/lblEmpty"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:accessibilityLiveRegion="polite"
+            android:textAlignment="center"
+            android:textSize="@dimen/seventeen_sp"
+            tools:text="No attendance in December 2026" />
+
+        <TextView
+            android:id="@+id/lblEmptyHelp"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/seven"
+            android:lineSpacingExtra="@dimen/three"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="@string/sc_pa_pick_month" />
+
+        <TextView
+            android:id="@+id/lblTryAgain"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:background="@drawable/sc_pill_soft"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:paddingStart="@dimen/twenty_four"
+            android:paddingEnd="@dimen/twenty_four"
+            android:text="@string/sc_try_again"
+            android:textAlignment="center"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fifteen_sp" />
+    </LinearLayout>
+</LinearLayout>

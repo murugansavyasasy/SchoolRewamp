@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Punch attendance: the streets behind the school boundary. A drawing, not a real place. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp"
+    android:height="320dp"
+    android:viewportWidth="390"
+    android:viewportHeight="320">
+    <path android:pathData="M0,0H390V320H0z" android:fillColor="@color/sc_map_ground" />
+    <path android:pathData="M-10,330L-10,238C40,226 86,250 104,282C116,304 110,322 104,330z" android:fillColor="@color/sc_map_park" />
+    <path android:pathData="M262,-10C276,22 316,34 352,30C372,28 390,20 400,12L400,-10z" android:fillColor="@color/sc_map_water" />
+    <path android:pathData="M-10,118L400,150" android:strokeColor="@color/white" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M-10,292L400,262" android:strokeColor="@color/white" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M58,-10L36,330" android:strokeColor="@color/white" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M318,-10L352,330" android:strokeColor="@color/white" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M-10,210L120,196" android:strokeColor="@color/white" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M262,214L400,224" android:strokeColor="@color/white" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M-20,262C120,222 262,158 412,96" android:strokeColor="@color/sc_map_road_edge" android:strokeWidth="24" android:strokeLineCap="round" />
+    <path android:pathData="M-20,262C120,222 262,158 412,96" android:strokeColor="@color/white" android:strokeWidth="18" android:strokeLineCap="round" />
+    <path android:pathData="M150,-12C170,96 212,214 252,334" android:strokeColor="@color/sc_map_road_edge" android:strokeWidth="18" android:strokeLineCap="round" />
+    <path android:pathData="M150,-12C170,96 212,214 252,334" android:strokeColor="@color/white" android:strokeWidth="13" android:strokeLineCap="round" />
+</vector>

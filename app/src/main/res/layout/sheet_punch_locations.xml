@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved punch locations -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_sheet_top"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/ten"
+    android:paddingBottom="@dimen/twenty">
+
+    <View
+        android:layout_width="@dimen/fourty"
+        android:layout_height="@dimen/four"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/sc_sheet_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/six"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/four"
+        android:paddingEnd="@dimen/sixteen">
+
+        <ImageView
+            android:id="@+id/imgSheetBack"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/back"
+            android:scaleType="center"
+            android:src="@drawable/ic_sc_arrow_left_bold" />
+
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/four"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/your_locations"
+            android:textSize="@dimen/twenty_sp" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblDone"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sixteen"
+                android:layout_marginTop="@dimen/eight"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:layout_marginBottom="@dimen/eight"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/sc_ob_r12"
+                android:backgroundTint="@color/sc_success_soft"
+                android:padding="@dimen/twele"
+                android:textColor="@color/sc_success"
+                android:textSize="@dimen/fourteen_point_five_sp"
+                android:visibility="gone"
+                tools:text="Location updated"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/lnrLocations"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/lnrEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/twenty_four">
+
+                <ImageView
+                    android:layout_width="@dimen/sixty_four"
+                    android:layout_height="@dimen/sixty_four"
+                    android:background="@drawable/sc_msg_round_soft"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/seventeen"
+                    android:src="@drawable/ic_sc_map_pin_area_duo" />
+
+                <TextView
+                    android:id="@+id/lblEmpty"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/seventeen_sp"
+                    tools:text="No locations found" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
