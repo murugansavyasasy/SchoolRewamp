@@ -2395,4 +2395,20 @@
     <string name="sc_sar_hours">%1$s घंटे</string>
     <string name="sc_sar_help_one_day">तारीखों की सीमा बढ़ाएँ या कोई दूसरा स्टाफ चुनें।</string>
     <string name="sc_sar_help_range">दूसरी तारीखें या कोई दूसरा स्टाफ चुनें।</string>
+
+    <!-- ===== Approve student leave ===== -->
+    <string name="sc_leave_search_hint">छात्र, छुट्टी या कारण से खोजें</string>
+    <string name="sc_leave_one_day">%1$s दिन का आवेदन</string>
+    <string name="sc_leave_days">%1$s दिनों का आवेदन</string>
+    <string name="sc_leave_dates">%1$s – %2$s</string>
+    <string name="sc_leave_more_days">+%1$s</string>
+    <string name="sc_leave_none">कोई छुट्टी आवेदन नहीं है।</string>
+    <string name="sc_leave_none_approved">कोई स्वीकृत छुट्टी आवेदन नहीं है।</string>
+    <string name="sc_leave_none_rejected">कोई अस्वीकृत छुट्टी आवेदन नहीं है।</string>
+    <string name="sc_leave_none_waiting">कोई छुट्टी आवेदन प्रतीक्षा में नहीं है।</string>
+    <string name="sc_leave_no_match">“%1$s” से मेल खाता कोई छुट्टी आवेदन नहीं है।</string>
+    <string name="sc_leave_yes_approve">हां, स्वीकृत करें</string>
+    <string name="sc_leave_yes_reject">हां, अस्वीकृत करें</string>
+    <string name="sc_leave_approved">छुट्टी अनुरोध स्वीकृत हुआ।</string>
+    <string name="sc_leave_rejected">छुट्टी अनुरोध अस्वीकृत हुआ।</string>
 </resources>

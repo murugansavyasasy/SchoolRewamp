@@ -2375,4 +2375,20 @@
     <string name="sc_sar_hours">%1$s ชม.</string>
     <string name="sc_sar_help_one_day">ลองเลือกช่วงวันที่กว้างขึ้นหรือเจ้าหน้าที่คนอื่น</string>
     <string name="sc_sar_help_range">ลองเลือกช่วงวันที่อื่นหรือเจ้าหน้าที่คนอื่น</string>
+
+    <!-- ===== Approve student leave ===== -->
+    <string name="sc_leave_search_hint">ค้นหาจากนักเรียน การลา หรือเหตุผล</string>
+    <string name="sc_leave_one_day">คำขอลา %1$s วัน</string>
+    <string name="sc_leave_days">คำขอลา %1$s วัน</string>
+    <string name="sc_leave_dates">%1$s – %2$s</string>
+    <string name="sc_leave_more_days">+%1$s</string>
+    <string name="sc_leave_none">ไม่มีคำขอลา</string>
+    <string name="sc_leave_none_approved">ไม่มีคำขอลาที่อนุมัติแล้ว</string>
+    <string name="sc_leave_none_rejected">ไม่มีคำขอลาที่ถูกปฏิเสธ</string>
+    <string name="sc_leave_none_waiting">ไม่มีคำขอลาที่รออนุมัติ</string>
+    <string name="sc_leave_no_match">ไม่มีคำขอลาที่ตรงกับ “%1$s”</string>
+    <string name="sc_leave_yes_approve">ใช่ อนุมัติ</string>
+    <string name="sc_leave_yes_reject">ใช่ ปฏิเสธ</string>
+    <string name="sc_leave_approved">อนุมัติคำขอลาแล้ว</string>
+    <string name="sc_leave_rejected">ปฏิเสธคำขอลาแล้ว</string>
 </resources>

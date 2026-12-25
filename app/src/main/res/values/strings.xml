@@ -2428,4 +2428,20 @@
     <string name="sc_sar_hours">%1$s hrs</string>
     <string name="sc_sar_help_one_day">Try a wider date range or another staff member.</string>
     <string name="sc_sar_help_range">Try another date range or another staff member.</string>
+
+    <!-- ===== Approve student leave ===== -->
+    <string name="sc_leave_search_hint">Search by student, leave or reason</string>
+    <string name="sc_leave_one_day">%1$s day application</string>
+    <string name="sc_leave_days">%1$s days application</string>
+    <string name="sc_leave_dates">%1$s – %2$s</string>
+    <string name="sc_leave_more_days">+%1$s</string>
+    <string name="sc_leave_none">No leave applications.</string>
+    <string name="sc_leave_none_approved">No approved leave applications.</string>
+    <string name="sc_leave_none_rejected">No rejected leave applications.</string>
+    <string name="sc_leave_none_waiting">No waiting leave applications.</string>
+    <string name="sc_leave_no_match">No leave applications match “%1$s”.</string>
+    <string name="sc_leave_yes_approve">Yes, approve</string>
+    <string name="sc_leave_yes_reject">Yes, reject</string>
+    <string name="sc_leave_approved">Leave request approved.</string>
+    <string name="sc_leave_rejected">Leave request rejected.</string>
 </resources>

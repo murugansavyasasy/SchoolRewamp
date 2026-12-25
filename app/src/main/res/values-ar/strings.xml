@@ -2459,4 +2459,20 @@
     <string name="sc_sar_hours">%1$s ساعة</string>
     <string name="sc_sar_help_one_day">جرّب نطاق تواريخ أوسع أو موظفًا آخر.</string>
     <string name="sc_sar_help_range">جرّب نطاق تواريخ آخر أو موظفًا آخر.</string>
+
+    <!-- ===== Approve student leave ===== -->
+    <string name="sc_leave_search_hint">ابحث بالطالب أو الإجازة أو السبب</string>
+    <string name="sc_leave_one_day">طلب إجازة لمدة %1$s يوم</string>
+    <string name="sc_leave_days">طلب إجازة لمدة %1$s أيام</string>
+    <string name="sc_leave_dates">%1$s – %2$s</string>
+    <string name="sc_leave_more_days">+%1$s</string>
+    <string name="sc_leave_none">لا توجد طلبات إجازة.</string>
+    <string name="sc_leave_none_approved">لا توجد طلبات إجازة موافق عليها.</string>
+    <string name="sc_leave_none_rejected">لا توجد طلبات إجازة مرفوضة.</string>
+    <string name="sc_leave_none_waiting">لا توجد طلبات إجازة قيد الانتظار.</string>
+    <string name="sc_leave_no_match">لا توجد طلبات إجازة تطابق «%1$s».</string>
+    <string name="sc_leave_yes_approve">نعم، وافق</string>
+    <string name="sc_leave_yes_reject">نعم، ارفض</string>
+    <string name="sc_leave_approved">تمت الموافقة على طلب الإجازة.</string>
+    <string name="sc_leave_rejected">تم رفض طلب الإجازة.</string>
 </resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One tab of the leave page (all, approved, rejected, waiting) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:background="@drawable/sc_atm_soft_tile"
+    android:gravity="center_horizontal"
+    android:minHeight="@dimen/sixty"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/four"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/four"
+    android:paddingBottom="@dimen/five">
+
+    <ImageView
+        android:id="@+id/imgTab"
+        android:layout_width="@dimen/twenty"
+        android:layout_height="@dimen/twenty"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ic_sc_stack_bold" />
+
+    <TextView
+        android:id="@+id/lblTab"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/three"
+        android:textAlignment="center"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="@string/all" />
+
+    <View
+        android:id="@+id/viewTabBar"
+        android:layout_width="@dimen/thirty_four"
+        android:layout_height="@dimen/three"
+        android:layout_marginTop="@dimen/four"
+        android:background="@drawable/sc_ob_r2" />
+</LinearLayout>

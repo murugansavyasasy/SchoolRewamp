@@ -51,15 +51,6 @@ open class ScSpinnerAdapter<T>(
         row.isChecked = position == selectedPosition
         return row
     }
-
-    /** The same rows for a menu that is not opened by a Spinner. */
-    fun asMenu(): BaseAdapter = object : BaseAdapter() {
-        override fun getCount() = this@ScSpinnerAdapter.count
-        override fun getItem(position: Int) = this@ScSpinnerAdapter.getItem(position)
-        override fun getItemId(position: Int) = position.toLong()
-        override fun getView(position: Int, convertView: View?, parent: ViewGroup?) =
-            this@ScSpinnerAdapter.getDropDownView(position, convertView, parent)
-    }
 }
 
 /** Choices under a text field (AutoCompleteTextView); [current] is the text that gets the tick. */

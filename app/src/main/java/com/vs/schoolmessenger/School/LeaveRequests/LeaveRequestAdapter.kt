@@ -1,192 +1,66 @@
 package com.vs.schoolmessenger.School.LeaveRequests
 
-import com.vs.schoolmessenger.Utils.AppColors
-
-import android.annotation.SuppressLint
-import android.content.Context
-import android.graphics.Color
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.LeaveRequests.Listener.SchoolLRClickListener
 import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveData
-import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.ShimmerUtil
+import com.vs.schoolmessenger.databinding.ItemLeaveMonthBinding
+import com.vs.schoolmessenger.databinding.LeaveRequestListItemBinding
 
+/** Months and their leave applications; [onDecide] gets the application and true for approve. */
 class LeaveRequestAdapter(
-    private var itemList: List<LeaveData>?,
-    private var listener: SchoolLRClickListener,
-    private var context: Context,
-    private var isLoading: Boolean
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    private val onDecide: (LeaveData, Boolean) -> Unit
+) : ListAdapter<LeaveRow, RecyclerView.ViewHolder>(SameRow) {
 
-    private val TYPE_SHIMMER = 0
-    private val TYPE_DATA = 1
-
-    private var fullList: List<LeaveData> = itemList ?: listOf()
-    private var filteredList: List<LeaveData> = itemList ?: listOf()
-
-    init {
-        fullList = itemList ?: listOf()
-        filteredList = fullList
-    }
-
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
-    }
-
+    override fun getItemViewType(position: Int) = if (getItem(position) is LeaveRow.Month) MONTH else APPLICATION
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, R.layout.leave_request_list_item)
-            ShimmerViewHolder(shimmerView)
-        } else {
-            val view =
-                LayoutInflater.from(parent.context)
-                    .inflate(R.layout.leave_request_list_item, parent, false)
-            DataViewHolder(view, context, listener)
-        }
-
-
+        val inflater = LayoutInflater.from(parent.context)
+        return if (viewType == MONTH) MonthHolder(ItemLeaveMonthBinding.inflate(inflater, parent, false))
+        else ApplicationHolder(LeaveRequestListItemBinding.inflate(inflater, parent, false))
     }
-
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
-            holder.bind(filteredList[position], position)
-
-        } else if (holder is ShimmerViewHolder) {
-            holder.startShimmer()
+        when (val row = getItem(position)) {
+            is LeaveRow.Month -> (holder as MonthHolder).binding.lblMonth.text = row.name
+            is LeaveRow.Application -> (holder as ApplicationHolder).bind(row)
         }
     }
 
-    override fun getItemCount(): Int {
-        return if (isLoading) 20
-        else filteredList?.size ?: 0
+    private class MonthHolder(val binding: ItemLeaveMonthBinding) : RecyclerView.ViewHolder(binding.root)
+
+    private inner class ApplicationHolder(private val binding: LeaveRequestListItemBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(row: LeaveRow.Application) {
+            val leave = row.leave
+            val tab = LeaveTab.of(row.status)
+            val reason = leave.reason.orEmpty().trim()
+            binding.application.show(leave, LeaveDayLook.of(tab))
+            binding.application.pill.showStatus(row.status, tab)
+            binding.type.showType(leave)
+            binding.lytReason.isVisible = reason.isNotEmpty()
+            binding.lblReason.text = reason
+            binding.lytTypeReason.isVisible = reason.isNotEmpty() || binding.type.root.isVisible
+            binding.lytDecide.isVisible = tab == LeaveTab.WAITING
+            binding.btnReject.setOnClickListener { onDecide(leave, false) }
+            binding.btnApprove.setOnClickListener { onDecide(leave, true) }
+        }
     }
 
+    private object SameRow : DiffUtil.ItemCallback<LeaveRow>() {
+        override fun areItemsTheSame(oldItem: LeaveRow, newItem: LeaveRow) =
+            if (oldItem is LeaveRow.Application && newItem is LeaveRow.Application) oldItem.leave.id == newItem.leave.id
+            else oldItem == newItem
 
-    fun updateData(newList: List<LeaveData>) {
-        this.fullList = newList
-        notifyDataSetChanged()
+        override fun areContentsTheSame(oldItem: LeaveRow, newItem: LeaveRow) = oldItem == newItem
     }
 
-
-    class DataViewHolder(
-        itemView: View, private val context: Context, private val listener: SchoolLRClickListener
-    ) :
-        RecyclerView.ViewHolder(itemView) {
-
-        private val textName: TextView = itemView.findViewById(R.id.textName)
-        private val textDate: TextView = itemView.findViewById(R.id.textDate)
-        private val textReason: TextView = itemView.findViewById(R.id.textReason)
-        private val textNoOfDays: TextView = itemView.findViewById(R.id.textNoOfDays)
-        private val btnCancel: TextView = itemView.findViewById(R.id.btnCancel)
-        private val btnApprove: TextView = itemView.findViewById(R.id.btnApprove)
-        private val btnStatus: TextView = itemView.findViewById(R.id.btnStatus)
-        private val lnrButtons: LinearLayout = itemView.findViewById(R.id.lnrButtons)
-        private val textLeaveType: TextView = itemView.findViewById(R.id.textLeaveType)
-
-
-        @SuppressLint("UseCompatLoadingForDrawables")
-        fun bind(data: LeaveData, position: Int) {
-            textName.text = data.student_name
-            textDate.text = "${Constant.convertDateTimeFormat(data.leave_from ?: "")} - ${
-                Constant.convertDateTimeFormat(data.leave_to ?: "")
-            }"
-            textNoOfDays.text =
-                "${data.no_of_days} ${
-                    if (data.no_of_days == Constant.one) context.getString(R.string.Day) else context.getString(
-                        R.string.days
-                    )
-                } ${context.getString(R.string.Application)}"
-            textReason.text = data.reason
-
-            if (data.status == Constant.rejected) {
-                lnrButtons.visibility = View.GONE
-                btnStatus.text = context.getString(R.string.rejected)
-                btnStatus.visibility = View.VISIBLE
-                applyTintedBackground(btnStatus, R.drawable.bg_leave_approved, R.color.light_red_1)
-                btnStatus.setTextColor(AppColors.get(R.color.color_d32f2f))
-
-
-            } else if (data.status == Constant.approved) {
-                lnrButtons.visibility = View.GONE
-                btnStatus.text = context.getString(R.string.approved)
-                btnStatus.visibility = View.VISIBLE
-                applyTintedBackground(
-                    btnStatus,
-                    R.drawable.bg_leave_approved,
-                    R.color.light_green_1
-                )
-                btnStatus.setTextColor(AppColors.get(R.color.dark_green_9))
-
-            } else if (data.status == Constant.waiting_for_approval) {
-                btnStatus.visibility = View.GONE
-                lnrButtons.visibility = View.VISIBLE
-                applyTintedBackground(
-                    btnApprove,
-                    R.drawable.bg_leave_approved,
-                    R.color.light_green_2
-                )
-
-                btnCancel.text = context.getString(R.string.reject)
-                btnApprove.text = context.getString(R.string.approve)
-
-            }
-            if (data.leave_type == "") {
-                textLeaveType.visibility = View.GONE
-            } else {
-                textLeaveType.visibility = View.VISIBLE
-                textLeaveType.text = data.leave_type
-            }
-
-            btnApprove.setOnClickListener {
-                if (data.status.equals(Constant.waiting_for_approval)) {
-                    listener.onApproveClicked(data, position, true) { isApproved ->
-                        if (isApproved) {
-                            data.status = Constant.approved
-                            listener.onUpdateStatus(data)
-                        }
-                    }
-                }
-            }
-
-
-            btnCancel.setOnClickListener {
-                if (data.status.equals(Constant.waiting_for_approval)) {
-
-                    listener.onApproveClicked(data, position, false) { isApproved ->
-                        if (isApproved) {
-                            data.status = Constant.rejected
-                            listener.onUpdateStatus(data)
-                        }
-                    }
-                }
-            }
-
-        }
-
-        fun applyTintedBackground(view: View, drawableRes: Int, colorRes: Int) {
-            val context = view.context
-            val bgDrawable = ContextCompat.getDrawable(context, drawableRes)
-            bgDrawable?.setTint(ContextCompat.getColor(context, colorRes))
-            view.background = bgDrawable
-        }
-
-
-    }
-
-    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun startShimmer() {
-            ShimmerUtil.startShimmer(itemView)
-        }
+    private companion object {
+        const val MONTH = 0
+        const val APPLICATION = 1
     }
 }
-
-

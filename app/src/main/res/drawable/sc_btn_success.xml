@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Positive button (Approve) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/color_33ffffff">
+    <item><shape><corners android:radius="@dimen/sc_btn_radius" /><solid android:color="@color/sc_success" /></shape></item>
+</ripple>

@@ -1046,4 +1046,9 @@
 
     <!-- ===== Staff attendance report ===== -->
     <color name="sc_fingerprint">#C3D1E6</color>
+
+    <!-- ===== Approve student leave ===== -->
+    <color name="sc_danger_stroke">#F0C3BE</color>
+    <color name="sc_leave_sick">@color/sc_strength_female_text</color>
+    <color name="sc_leave_sick_bg">#FCEAF1</color>
 </resources>

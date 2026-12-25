@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Badge on a day: green when approved (activated), red when rejected, with a white ring -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/sc_success" />
+            <stroke android:width="@dimen/two" android:color="@color/white" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/sc_danger" />
+            <stroke android:width="@dimen/two" android:color="@color/white" />
+        </shape>
+    </item>
+</selector>

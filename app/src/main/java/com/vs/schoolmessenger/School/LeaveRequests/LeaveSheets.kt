@@ -1,0 +1,85 @@
+package com.vs.schoolmessenger.School.LeaveRequests
+
+import android.app.Activity
+import android.app.Dialog
+import android.view.View
+import android.view.animation.OvershootInterpolator
+import androidx.core.view.isVisible
+import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveData
+import com.vs.schoolmessenger.Utils.ScPickerSheet
+import com.vs.schoolmessenger.Utils.showAsScSheet
+import com.vs.schoolmessenger.databinding.ItemLeaveDayDoneBinding
+import com.vs.schoolmessenger.databinding.SheetLeaveConfirmBinding
+import com.vs.schoolmessenger.databinding.SheetLeaveDoneBinding
+
+/** Bottom sheets of a decision: the question before it is sent, and the result. */
+object LeaveSheets {
+
+    private const val MAX_DONE_DAYS = 6 // one row on a small phone
+    private const val POP_MILLIS = 380L
+    private const val FIRST_POP_MILLIS = 120L
+    private const val NEXT_POP_MILLIS = 70L
+    private const val POP_FROM = 0.6f
+
+    fun confirm(activity: Activity, leave: LeaveData, isApprove: Boolean, onYes: () -> Unit) {
+        val dialog = Dialog(activity, R.style.ScPickerSheet)
+        val sheet = SheetLeaveConfirmBinding.inflate(activity.layoutInflater)
+        sheet.imgDecision.setImageResource(
+            if (isApprove) R.drawable.ic_sc_check_circle_duo else R.drawable.ic_sc_x_circle_duo
+        )
+        sheet.imgDecision.softenWith(if (isApprove) LeaveTab.APPROVED.soft else LeaveTab.REJECTED.soft)
+        sheet.lblQuestion.setText(
+            if (isApprove) R.string.Are_you_sure_you_want_to_approve_this_request
+            else R.string.Are_you_sure_you_want_to_reject_this_request
+        )
+        sheet.application.show(leave, LeaveDayLook.CONFIRM)
+        sheet.application.pill.showType(leave)
+        sheet.btnYes.setText(if (isApprove) R.string.sc_leave_yes_approve else R.string.sc_leave_yes_reject)
+        sheet.btnYes.setBackgroundResource(if (isApprove) R.drawable.sc_btn_success else R.drawable.sc_btn_danger)
+        sheet.btnCancel.setOnClickListener { dialog.dismiss() }
+        sheet.btnYes.setOnClickListener {
+            if (dialog.isShowing) { // a second tap must not send it twice
+                dialog.dismiss()
+                onYes()
+            }
+        }
+        dialog.showAsScSheet(activity, sheet.root)
+    }
+
+    /** [message] is the answer of the API. */
+    fun done(activity: Activity, leave: LeaveData, isApprove: Boolean, message: String) {
+        val dialog = Dialog(activity, R.style.ScPickerSheet)
+        val sheet = SheetLeaveDoneBinding.inflate(activity.layoutInflater)
+        sheet.lblDoneMessage.text = message.ifBlank {
+            activity.getString(if (isApprove) R.string.sc_leave_approved else R.string.sc_leave_rejected)
+        }
+        sheet.btnOk.setOnClickListener { dialog.dismiss() }
+
+        val look = if (isApprove) LeaveDayLook.APPROVED else LeaveDayLook.REJECTED
+        val days = LeaveDays.between(
+            leave.leave_from.orEmpty(), leave.leave_to.orEmpty(), MAX_DONE_DAYS, ScPickerSheet.localeOf(activity)
+        )
+        val tiles: List<LeaveDay?> = if (days.hidden > 0) days.shown + null else days.shown
+        tiles.forEachIndexed { index, day ->
+            val tile = ItemLeaveDayDoneBinding.inflate(activity.layoutInflater, sheet.lytDoneDays, true)
+            tile.day.show(day, days.hidden, look)
+            tile.viewStrike.isVisible = !isApprove
+            tile.imgDone.isActivated = isApprove
+            tile.imgDone.setImageResource(if (isApprove) R.drawable.ic_sc_check_bold else R.drawable.ic_sc_x_bold)
+            tile.root.popIn(index)
+        }
+        dialog.showAsScSheet(activity, sheet.root)
+    }
+
+    private fun View.popIn(index: Int) {
+        alpha = 0f
+        scaleX = POP_FROM
+        scaleY = POP_FROM
+        animate().alpha(1f).scaleX(1f).scaleY(1f)
+            .setStartDelay(FIRST_POP_MILLIS + index * NEXT_POP_MILLIS)
+            .setDuration(POP_MILLIS)
+            .setInterpolator(OvershootInterpolator())
+            .start()
+    }
+}

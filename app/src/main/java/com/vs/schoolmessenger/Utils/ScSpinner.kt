@@ -1,37 +1,38 @@
 package com.vs.schoolmessenger.Utils
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
 import android.view.MotionEvent
-import android.view.View
 import androidx.annotation.Keep
 import androidx.appcompat.widget.AppCompatSpinner
 import com.google.android.material.theme.MaterialComponentsViewInflater
 
-/** A Spinner whose menu lines up with the box around it. The look of the menu is the SC.Spinner style. */
+/**
+ * A Spinner that opens the shared [ScDropdown] under the box around it. The menu of Android itself
+ * ignores the navigation bar, so a long list slides up over its own field.
+ */
 class ScSpinner(context: Context, attrs: AttributeSet?) : AppCompatSpinner(context, attrs) {
 
     override fun performClick(): Boolean {
-        placeMenu()
-        return super.performClick()
+        val choices = adapter ?: return false
+        if (choices.count > 0) {
+            ScDropdown.show(dropdownField(), DropdownRows(choices), selectedItemPosition) { setSelection(it) }
+        }
+        return true
     }
 
-    // a long press or a drag opens the menu without a click
-    @SuppressLint("ClickableViewAccessibility")
+    // only a tap opens the menu: a Spinner also opens the menu of Android on a long press or a drag
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.actionMasked == MotionEvent.ACTION_DOWN) placeMenu()
-        return super.onTouchEvent(event)
-    }
-
-    private fun placeMenu() {
-        val place = DropdownPlace(this, dropdownField(), count)
-        dropDownWidth = place.width
-        // the Spinner adds its own padding to the offset, mirrored in right-to-left
-        dropDownHorizontalOffset = if (layoutDirection == View.LAYOUT_DIRECTION_RTL)
-            width - paddingRight - place.width - place.left
-        else place.left - paddingLeft
-        dropDownVerticalOffset = place.verticalOffset
+        if (!isEnabled) return true
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> isPressed = true
+            MotionEvent.ACTION_CANCEL -> isPressed = false
+            MotionEvent.ACTION_UP -> {
+                isPressed = false
+                if (event.x.toInt() in 0..width && event.y.toInt() in 0..height) performClick()
+            }
+        }
+        return true
     }
 }
 

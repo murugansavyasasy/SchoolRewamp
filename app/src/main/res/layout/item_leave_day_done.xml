@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A day on the success sheet: the day with a tick, or crossed out when the leave was rejected -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginEnd="@dimen/two">
+
+        <include
+            android:id="@+id/day"
+            layout="@layout/item_leave_day" />
+
+        <View
+            android:id="@+id/viewStrike"
+            android:layout_width="@dimen/twenty_six"
+            android:layout_height="@dimen/one_point_five"
+            android:layout_gravity="center"
+            android:background="@color/sc_ink_secondary"
+            android:rotation="-24" />
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/imgDone"
+        android:layout_width="@dimen/eighteen"
+        android:layout_height="@dimen/eighteen"
+        android:layout_gravity="top|end"
+        android:background="@drawable/sc_leave_done_badge"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/five"
+        app:tint="@color/white"
+        tools:src="@drawable/ic_sc_check_bold" />
+</FrameLayout>

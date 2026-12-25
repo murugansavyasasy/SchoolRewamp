@@ -1,155 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One leave application with its status, or with Reject and Approve while it waits -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/four"
-    android:layout_marginVertical="@dimen/ten"
-    android:background="@drawable/card_outline_border"
-    android:padding="@dimen/ten">
+    android:layout_marginBottom="@dimen/twele"
+    android:background="@drawable/sc_pt_card"
+    android:elevation="@dimen/two"
+    android:orientation="vertical"
+    android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+    android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+    android:padding="@dimen/fourteen"
+    tools:targetApi="p">
 
-    <RelativeLayout
+    <include
+        android:id="@+id/application"
+        layout="@layout/leave_application" />
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:id="@+id/lytTypeReason"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eight"
+        app:alignItems="flex_start"
+        app:dividerDrawable="@drawable/sc_gap_8"
+        app:flexWrap="wrap"
+        app:showDivider="middle">
 
-
-        <RelativeLayout
-            android:id="@+id/rytCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_marginBottom="@dimen/eight"
-            android:layout_toStartOf="@+id/lnrButtons"
-            android:elevation="@dimen/two">
-
-            <LinearLayout
-                android:id="@+id/lnrDetails"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginEnd="@dimen/thirteen"
-                android:orientation="vertical">
-
-
-                <!-- Header Row -->
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <TextView
-                        android:id="@+id/textName"
-                        style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginTop="@dimen/six"
-                        android:text=""
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/thirteen_sp" />
-
-                    <TextView
-                        android:id="@+id/btnStatus"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:background="@drawable/bg_leave_approved"
-                        android:paddingHorizontal="@dimen/twenty_five"
-                        android:paddingVertical="@dimen/six"
-                        android:text="Approve"
-                        android:textAlignment="center"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/twele"
-                        android:visibility="gone" />
-                </RelativeLayout>
-
-
-                <TextView
-                    android:id="@+id/textNoOfDays"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginTop="@dimen/six"
-                    android:text="3 Days Application"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/light_gray"
-                    android:textSize="@dimen/thirteen_sp" />
-                <!-- Date & Leave Info -->
-                <TextView
-                    android:id="@+id/textDate"
-                    style="@style/CustomTextStylePoppinsBold1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textAlignment="viewStart"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginTop="@dimen/five"
-                    android:text="15 - 22 Jun 2023 "
-                    android:textSize="@dimen/seventeen" />
-
-
-                <TextView
-                    android:id="@+id/textLeaveType"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/one"
-                    android:text="Casual"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/amber_yellow"
-                    android:textSize="@dimen/fourteen_sp" />
-
-
-                <TextView
-                    android:id="@+id/textReason"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/one"
-                    android:layout_marginBottom="@dimen/ten"
-                    android:text="Reason: Fever"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-        </RelativeLayout>
+        <include
+            android:id="@+id/type"
+            layout="@layout/item_leave_pill" />
 
         <LinearLayout
-            android:id="@+id/lnrButtons"
+            android:id="@+id/lytReason"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerInParent="true"
-            android:layout_marginEnd="@dimen/five"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/five">
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/six"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_chat_text" />
 
             <TextView
-                android:id="@+id/btnCancel"
-                android:layout_width="@dimen/eighty"
+                android:id="@+id/lblReason"
+                style="@style/SC.Text"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/ten"
-                android:background="@drawable/bg_leave_rejected"
-                android:paddingHorizontal="@dimen/twele"
-                android:paddingVertical="@dimen/six"
+                android:lineSpacingExtra="@dimen/two"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Fever" />
+        </LinearLayout>
+    </com.google.android.flexbox.FlexboxLayout>
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:id="@+id/lytDecide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        app:dividerDrawable="@drawable/sc_gap_8"
+        app:flexWrap="wrap"
+        app:showDivider="middle">
+
+        <LinearLayout
+            android:id="@+id/btnReject"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_btn_danger_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:orientation="horizontal"
+            android:padding="@dimen/eight"
+            app:layout_flexGrow="1">
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/six"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_x_bold"
+                app:tint="@color/sc_danger" />
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="@string/reject"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="@dimen/twele_sp" />
-
-            <TextView
-                android:id="@+id/btnApprove"
-                android:layout_width="@dimen/eighty"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_leave_approved"
-                android:paddingHorizontal="@dimen/twele"
-                android:paddingVertical="@dimen/six"
-                android:text="@string/approve"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="@dimen/twele_sp" />
+                android:textColor="@color/sc_danger"
+                android:textSize="@dimen/sc_btn_sp" />
         </LinearLayout>
 
-    </RelativeLayout>
+        <LinearLayout
+            android:id="@+id/btnApprove"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_btn_success"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:orientation="horizontal"
+            android:padding="@dimen/eight"
+            app:layout_flexGrow="1.46">
 
-    <!-- Buttons -->
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/six"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_check_bold"
+                app:tint="@color/white" />
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/approve"
+                android:textColor="@color/white"
+                android:textSize="@dimen/sc_btn_sp" />
+        </LinearLayout>
+    </com.google.android.flexbox.FlexboxLayout>
 </LinearLayout>

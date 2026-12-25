@@ -2395,4 +2395,20 @@
     <string name="sc_sar_hours">%1$s மணி</string>
     <string name="sc_sar_help_one_day">அதிக நாட்களை அல்லது வேறு பணியாளரைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="sc_sar_help_range">வேறு தேதிகளை அல்லது வேறு பணியாளரைத் தேர்ந்தெடுக்கவும்.</string>
+
+    <!-- ===== Approve student leave ===== -->
+    <string name="sc_leave_search_hint">மாணவர், விடுப்பு அல்லது காரணம் மூலம் தேடுக</string>
+    <string name="sc_leave_one_day">%1$s நாள் விண்ணப்பம்</string>
+    <string name="sc_leave_days">%1$s நாட்கள் விண்ணப்பம்</string>
+    <string name="sc_leave_dates">%1$s – %2$s</string>
+    <string name="sc_leave_more_days">+%1$s</string>
+    <string name="sc_leave_none">விடுப்பு விண்ணப்பங்கள் இல்லை.</string>
+    <string name="sc_leave_none_approved">அங்கீகரிக்கப்பட்ட விடுப்பு விண்ணப்பங்கள் இல்லை.</string>
+    <string name="sc_leave_none_rejected">நிராகரிக்கப்பட்ட விடுப்பு விண்ணப்பங்கள் இல்லை.</string>
+    <string name="sc_leave_none_waiting">காத்திருக்கும் விடுப்பு விண்ணப்பங்கள் இல்லை.</string>
+    <string name="sc_leave_no_match">“%1$s” உடன் பொருந்தும் விடுப்பு விண்ணப்பங்கள் இல்லை.</string>
+    <string name="sc_leave_yes_approve">ஆம், அங்கீகரி</string>
+    <string name="sc_leave_yes_reject">ஆம், நிராகரி</string>
+    <string name="sc_leave_approved">விடுப்பு கோரிக்கை அங்கீகரிக்கப்பட்டது.</string>
+    <string name="sc_leave_rejected">விடுப்பு கோரிக்கை நிராகரிக்கப்பட்டது.</string>
 </resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Who asks for leave and for which days; used by the card and the confirmation -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblInitials"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty_two"
+            android:layout_height="@dimen/fourty_two"
+            android:background="@drawable/sc_ob_oval"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textAlignment="center"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="SG" />
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            app:alignItems="center"
+            app:dividerDrawable="@drawable/sc_gap_8"
+            app:flexWrap="wrap"
+            app:justifyContent="space_between"
+            app:showDivider="middle">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lblStudentName"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/sixteen_sp"
+                    tools:text="Sathish G" />
+
+                <TextView
+                    android:id="@+id/lblNoOfDays"
+                    style="@style/SC.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp"
+                    tools:text="7 days application" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/pill"
+                layout="@layout/item_leave_pill" />
+        </com.google.android.flexbox.FlexboxLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblDates"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sixteen"
+        android:layout_marginBottom="@dimen/ten"
+        android:textSize="@dimen/seventeen_sp"
+        tools:text="12 Nov 2026 – 18 Nov 2026" />
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:id="@+id/lytDays"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="noHideDescendants"
+        app:flexWrap="wrap" />
+</LinearLayout>

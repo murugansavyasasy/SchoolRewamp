@@ -395,13 +395,14 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
     }
 
-    // The data is loaded in onResume, so the loader is shown there too: behind the see-through school sheet
-    // the dashboard is started but not resumed, and a loader shown in onStart would never be hidden.
-    private var isLoaderDue = false
+    // The see-through school sheet only pauses the dashboard, so closing it must not load the data again.
+    // The data is due only after onStart; it is loaded in onResume, because behind the sheet the dashboard
+    // can be started but not resumed, and a loader shown in onStart would never be hidden.
+    private var isDataDue = false
 
     override fun onStart() {
         super.onStart()
-        isLoaderDue = true
+        isDataDue = true
     }
 
     private fun isGetAcademicYear() {
@@ -787,10 +788,15 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
     override fun onResume() {
         super.onResume()
-        if (isLoaderDue) {
-            isLoaderDue = false
-            Constant.showLoadingDisableScreen(requireActivity())
+        if (!isDataDue) {
+            // onPause closed the tour and the What's New showcase: bring them back on the loaded menus
+            if (isDashBoardCountData != null) {
+                if (isTourPending()) startTourIfNeeded() else showWhatsNewShowcaseIfNeeded()
+            }
+            return
         }
+        isDataDue = false
+        Constant.showLoadingDisableScreen(requireActivity())
         isDashBoardData()
         setupRecyclerView()
         // Design (dashboard): "nothing moves on its own" -> the dashboard ad banner is swipe-only,
@@ -805,7 +811,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         // not closed by the user -> not saved, shown again next time
         stopWatchingPopups()
         whatsNewShowcase?.remove()
-        // The home reloads its menus in onResume (targets are replaced): close the tour, start it again then
+        // The menus can be loaded again in onResume (targets are replaced): close the tour, start it again then
         dashboardTour?.dismiss()
         dashboardTour = null
         isTourStarted = false
