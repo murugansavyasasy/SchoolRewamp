@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty exercise book and pencil: no homework on the chosen day (HomeworkReport) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="176dp"
+    android:viewportWidth="300"
+    android:viewportHeight="176">
+    <path android:fillAlpha="0.07" android:fillColor="@color/sc_ink" android:pathData="M22,166a128,8 0 1,0 256,0a128,8 0 1,0 -256,0Z" />
+    <path android:fillColor="@color/sc_hw_cover" android:pathData="M18,30Q75,18 150,30L150,152Q75,142 18,152ZM282,30Q225,18 150,30L150,152Q225,142 282,152Z" />
+    <path android:fillColor="@color/white" android:strokeColor="@color/sc_nb_ring" android:strokeWidth="1.2" android:pathData="M24,26Q75,14 150,26L150,146Q75,136 24,146ZM276,26Q225,14 150,26L150,146Q225,136 276,146Z" />
+    <path android:strokeColor="@color/sc_danger_stroke" android:strokeWidth="1.4" android:pathData="M44,30V140" />
+    <path android:strokeColor="@color/sc_msg_pass_stroke" android:strokeWidth="1.2" android:pathData="M34,52L140,54M160,54L266,52M34,69L140,71M160,71L266,69M34,86L140,88M160,88L266,86M34,103L140,105M160,105L266,103M34,120L140,122M160,122L266,120M34,137L140,139M160,139L266,137" />
+    <path android:fillAlpha="0.05" android:fillColor="@color/sc_ink" android:pathData="M146,25H154V147H146Z" />
+    <path android:fillColor="@color/PrimaryColor" android:pathData="M196,20V58L203,51L210,58V20Z" />
+    <group android:pivotX="220" android:pivotY="118" android:rotation="-24">
+        <path android:fillColor="@color/sc_nb_amber" android:pathData="M164,113H252V123H164Z" />
+        <path android:fillColor="@color/sc_amber_mid" android:pathData="M164,113H250V116.4H164Z" />
+        <path android:fillColor="@color/sc_hw_eraser" android:pathData="M254,113H263.5a2.5,2.5 0 0 1 2.5,2.5V120.5a2.5,2.5 0 0 1 -2.5,2.5H254Z" />
+        <path android:fillColor="@color/sc_art_line" android:pathData="M250,113H255V123H250Z" />
+        <path android:fillColor="@color/sc_hw_stitch" android:pathData="M164,113L152,118L164,123Z" />
+        <path android:fillColor="@color/sc_ink" android:pathData="M156,116.4L152,118L156,119.6Z" />
+    </group>
+</vector>

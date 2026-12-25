@@ -20,12 +20,10 @@ import android.provider.OpenableColumns
 import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.LinearLayout
-import android.widget.PopupWindow
+import android.widget.EditText
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -35,6 +33,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.gson.JsonArray
@@ -54,6 +54,7 @@ import com.vs.schoolmessenger.Repository.RestClient
 import com.vs.schoolmessenger.School.Assignment.AssignmentCreate
 import com.vs.schoolmessenger.School.Homework.HomeWorkReportModel.HomeWorkReportData
 import com.vs.schoolmessenger.School.LSRW.CreateNewTask
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
 import com.vs.schoolmessenger.Utils.AwsUploadedFiles
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.M_ASSIGNMENT
@@ -64,13 +65,18 @@ import com.vs.schoolmessenger.Utils.Constant.SELECTED_MENU_ID
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.ProgressDialogHelper
+import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.HomeWorkBinding
 import com.vs.schoolmessenger.util.VimeoVideoUpload
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import kotlin.math.ceil
@@ -115,7 +121,6 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
     val isVideoSelectedArrayList = mutableListOf<FileItem>()
     var isTotalSelectedItem = 0
     var isAwsUploadingPreSigned: AwsUploadingPreSigned? = null
-    var isHomeWorkId = ""
 
     private fun updateRemainingCount() {
         val usedSlots = Constant.selectedFiles.size - 1
@@ -127,10 +132,9 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
     override fun setupViews() {
         super.setupViews()
 
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
         Constant.Remaining = MAX_FILES
 
         appViewModel = ViewModelProvider(this)[App::class.java]
@@ -139,6 +143,12 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
         binding.toolbarLayout.imgBack.setOnClickListener(this)
         binding.rytHistory.setOnClickListener(this)
         binding.btnChooseRecipient.setOnClickListener(this)
+        binding.lnrAttach.setOnClickListener { showBottomDialog() }
+        binding.lytToday.stackOnLargeText()
+        binding.lblToday.text =
+            LocalDate.now().format(DateTimeFormatter.ofPattern("dd MMM yyyy", ScPickerSheet.localeOf(this)))
+        binding.edtTitle.doAfterTextChanged { showError(binding.edtTitle, binding.lblTitleError, false) }
+        binding.edtDescription.doAfterTextChanged { showError(binding.edtDescription, binding.lblDescError, false) }
         isStaffDetails = SharedPreference.getStaffDetails(this)
         isAccessToken = isStaffDetails!!.access_token
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
@@ -160,7 +170,7 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
                 if (uris.isEmpty()) return@registerForActivityResult
 
                 if (uris.size > Constant.isFilesAllow) {
-                    Toast.makeText(this, "Maximum 10 images allowed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.max_10_files_allowed), Toast.LENGTH_SHORT).show()
                 }
 
                 val limitedUris = uris.take(Constant.isFilesAllow)
@@ -176,7 +186,7 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
                 if (uris.isEmpty()) return@registerForActivityResult
 
                 if (uris.size > Constant.isVideoAllow) {
-                    Toast.makeText(this, "Only 2 videos allowed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.only_2_videos_are_allowed), Toast.LENGTH_SHORT).show()
                     return@registerForActivityResult
                 }
 
@@ -184,18 +194,17 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
             }
 
 
-        binding.btnChooseRecipient.text = getString(R.string.TOSTANDARDORSECTION)
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this)
-        binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-        binding.rcyImages.adapter = mAdapter
-
+        showAttachments()
 
         appViewModel!!.isEditHomeWork?.observe(this) { response ->
             Constant.hideLoading(this@HomeWorkCreate)
-            if (response != null) {
-                Log.d("Response", response.status.toString())
-                Constant.showTopAlertPopup(response.message, this)
+            if (response?.status == true) {
+                HomeworkPopups.done(this, response.message)
+            } else {
+                PtmPopups.message(
+                    this, getString(R.string.fail),
+                    response?.message ?: getString(R.string.something_went_wrong_please_try_again_later)
+                )
             }
         }
     }
@@ -207,7 +216,7 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
         if (uris.size > Constant.isFileLimit) {
             Toast.makeText(
                 this,
-                "You can select only $Constant.isFileLimit files",
+                getString(R.string.max_10_files_allowed),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -274,7 +283,7 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
                     if (videoCount >= 2) {
                         Toast.makeText(
                             this,
-                            "Only 2 videos are allowed",
+                            getString(R.string.only_2_videos_are_allowed),
                             Toast.LENGTH_SHORT
                         ).show()
                         return@forEach
@@ -356,6 +365,21 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
                     ).show()
                 }
             }
+        } else if (requestCode == RECORD_AUDIO_PERMISSION_REQUEST_CODE) {
+            onMicrophoneAnswer(grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED)
+        }
+    }
+
+    private fun onMicrophoneAnswer(isGranted: Boolean) {
+        if (isGranted) {
+            startVoiceRecording()
+            return
+        }
+        audioPermissionDeniedCount++
+        if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.RECORD_AUDIO)) {
+            Toast.makeText(this, getString(R.string.microphone_permission_is_required), Toast.LENGTH_SHORT).show()
+        } else {
+            showAudioPermissionSettingsDialog()
         }
     }
 
@@ -389,24 +413,8 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
                 onBackPressed()
             }
 
-            R.id.btnChooseRecipient -> {
-                if (binding.btnChooseRecipient.text.toString() == getString(R.string.update_homework)) {
-                    val title = binding.edtTitle.text.toString().trim()
-                    val description = binding.edtDescription.text.toString().trim()
-                    if (title.isEmpty()) {
-                        binding.edtTitle.error = getString(R.string.This_field_required)
-                        binding.edtTitle.requestFocus()
-                        return
-                    }
-                    if (description.isEmpty()) {
-                        binding.edtDescription.error = getString(R.string.This_field_required)
-                        binding.edtDescription.requestFocus()
-                        return
-                    }
-                    showSendConfirmationDialog(true)
-                } else {
-                    isRedirectToSectionStudents()
-                }
+            R.id.btnChooseRecipient -> if (isFilled()) {
+                if (homeworkData != null) askToUpdate() else isRedirectToSectionStudents()
             }
 
             R.id.rytHistory -> startActivity(Intent(this, HomeworkReport::class.java))
@@ -420,21 +428,28 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
         }
     }
 
+    /** Marks what is still empty and goes to the first of them. */
+    private fun isFilled(): Boolean {
+        val isTitleEmpty = binding.edtTitle.text.isNullOrBlank()
+        val isDescriptionEmpty = binding.edtDescription.text.isNullOrBlank()
+        showError(binding.edtTitle, binding.lblTitleError, isTitleEmpty)
+        showError(binding.edtDescription, binding.lblDescError, isDescriptionEmpty)
+        if (isTitleEmpty) {
+            binding.edtTitle.requestFocus()
+        } else if (isDescriptionEmpty) {
+            binding.edtDescription.requestFocus()
+        }
+        return !isTitleEmpty && !isDescriptionEmpty
+    }
+
+    private fun showError(field: EditText, message: TextView, isShown: Boolean) {
+        field.isActivated = isShown
+        message.isVisible = isShown
+    }
+
     private fun isRedirectToSectionStudents() {
         val title = binding.edtTitle.text.toString().trim()
         val description = binding.edtDescription.text.toString().trim()
-        if (title.isEmpty()) {
-            binding.edtTitle.error = getString(R.string.This_field_required)
-            binding.edtTitle.requestFocus()
-            return
-        }
-        if (description.isEmpty()) {
-            binding.edtDescription.error = getString(R.string.This_field_required)
-            binding.edtDescription.requestFocus()
-            return
-        }
-
-
         val sectionDetails = SectionDetails(title, description)
         val intent = Intent(this, RecipientActivity::class.java)
         intent.putExtra(Constant.section_data, sectionDetails)
@@ -1376,67 +1391,11 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
         appViewModel?.isHomeWorkUpdate(isAccessToken!!, jsonObject, this)
     }
 
-    fun showSendConfirmationDialog(isHomeWorkUpdate: Boolean) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-        if (isHomeWorkUpdate) {
-            alertMessage.text = getString(R.string.are_you_sure_want_to_update_this_homework)
-        } else {
-            alertMessage.text = getString(R.string.are_you_sure_want_to_delete)
-        }
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
-            alertDialog.dismiss()
-            if (isHomeWorkUpdate) {
-                ProgressDialogHelper.show(this)
-//                ProgressDialogHelper.updateProgress(10)
-                if (Constant.selectedFiles.size != 1) {
-                    isUploadFilesInServer(Constant.file_)
-                } else {
-                    isUpdateHomeWork()
-                }
-
-            } else {
-                val jsonObject = JsonObject()
-                jsonObject.addProperty(APIKeyNames.id, isHomeWorkId)
-                appViewModel?.isHomeWorkDelete(isAccessToken!!, jsonObject, this)
-            }
-        }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
-    }
-
-    fun showEditDeletePopup(data: HomeWorkReportData, anchor: View) {
-        val popupView = LayoutInflater.from(this).inflate(R.layout.popup_edit_delete, null)
-        val popupWindow = PopupWindow(
-            popupView,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        popupWindow.elevation = 10f
-
-        val layoutEdit = popupView.findViewById<LinearLayout>(R.id.layout_edit)
-        val layoutDelete = popupView.findViewById<LinearLayout>(R.id.layout_delete)
-
-        layoutEdit.setOnClickListener {
-            isEditProcess(data)
-            popupWindow.dismiss()
-        }
-
-        layoutDelete.setOnClickListener {
-            showSendConfirmationDialog(false)
-            popupWindow.dismiss()
-        }
-        popupWindow.showAsDropDown(anchor, 0, 10)
+    private fun askToUpdate() = PtmPopups.confirm(
+        this, getString(R.string.confirmation), getString(R.string.are_you_sure_want_to_update_this_homework)
+    ) {
+        ProgressDialogHelper.show(this)
+        if (Constant.selectedFiles.size != 1) isUploadFilesInServer(Constant.file_) else isUpdateHomeWork()
     }
 
     fun isEditProcess(data: HomeWorkReportData?) {
@@ -1465,8 +1424,12 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
             }
             Constant.selectedFiles.addAll(mappedList)
         }
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this)
+        showAttachments()
+    }
+
+    /** The first of selectedFiles is the old "add" tile: the upload counts on it, the Add button took its place. */
+    private fun showAttachments() {
+        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this, showAddTile = false)
         binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
         binding.rcyImages.adapter = mAdapter
     }
@@ -1474,8 +1437,9 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
     override fun onResume() {
         super.onResume()
         if (Constant.isClickEdit) {
-            binding.rytHistory.visibility = View.GONE
-            binding.btnChooseRecipient.text = getString(R.string.update_homework)
+            binding.lytToday.isVisible = false
+            binding.lblChooseRecipient.setText(R.string.update_homework)
+            binding.lblChooseRecipient.setCompoundDrawablesRelative(null, null, null, null)
             Constant.isClickEdit = false
             homeworkData = intent.getParcelableExtra<HomeWorkReportData>(Constant.homework_data)
             isEditProcess(homeworkData)

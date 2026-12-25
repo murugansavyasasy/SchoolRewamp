@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One homework of the history: a page on the brown spine of the exercise book (HomeWorkReportAdapter) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardHomework"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/twele"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/eighteen"
+    app:cardElevation="@dimen/zero"
+    app:rippleColor="@color/sc_pressed_overlay"
+    app:strokeColor="@color/sc_tile_stroke"
+    app:strokeWidth="@dimen/one">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_hw_page"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/thirty"
+        android:paddingTop="@dimen/four"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/fourteen">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/ten"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblSubject"
+                style="@style/SC.Text.Bold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawablePadding="@dimen/eight"
+                android:gravity="center_vertical"
+                android:paddingTop="@dimen/twele"
+                android:paddingBottom="@dimen/eight"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/fourteen_sp"
+                app:drawableStartCompat="@drawable/ic_sc_book_open_small_duo"
+                tools:text="TAMIL" />
+
+            <ImageView
+                android:id="@+id/imgOptions"
+                android:layout_width="@dimen/fourty_eight"
+                android:layout_height="@dimen/fourty_eight"
+                android:layout_marginEnd="@dimen/minus_twele"
+                android:background="@drawable/sc_msg_round_ghost"
+                android:contentDescription="@string/sc_nb_more_options"
+                android:padding="@dimen/thirteen"
+                android:src="@drawable/ic_sc_tp_more"
+                android:visibility="gone"
+                app:tint="@color/sc_ink_secondary"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblTitle"
+            style="@style/SC.Text.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Learn the poem" />
+
+        <TextView
+            android:id="@+id/lblDescription"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/four"
+            android:lineSpacingExtra="@dimen/four"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fifteen_sp"
+            tools:text="Page 12, first two verses." />
+
+        <TextView
+            android:id="@+id/lblAttachments"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ten"
+            android:background="@drawable/sc_nb_soft_r10"
+            android:drawablePadding="@dimen/six"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/ten"
+            android:paddingTop="@dimen/six"
+            android:paddingEnd="@dimen/twele"
+            android:paddingBottom="@dimen/six"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/thirteen_sp"
+            app:drawableStartCompat="@drawable/ic_sc_lw_paperclip"
+            app:drawableTint="@color/sc_primary_strong"
+            tools:text="2 attachments" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/twele"
+            android:background="@color/sc_divider" />
+
+        <TextView
+            android:id="@+id/lblSentBy"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ten"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="Admin" />
+
+        <TextView
+            android:id="@+id/lblCreatedOn"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="15 Dec 2026 10:30 AM" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

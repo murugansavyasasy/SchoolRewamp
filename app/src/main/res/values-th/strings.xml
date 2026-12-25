@@ -2408,4 +2408,16 @@
     <string name="sc_pa_fd">FD</string>
     <string name="sc_pa_fh">FH</string>
     <string name="sc_pa_sh">SH</string>
+
+    <!-- ===== Homework ===== -->
+    <string name="sc_hw_send_to">ส่งการบ้านถึง</string>
+    <string name="sc_hw_no_section">ยังไม่ได้เลือกห้อง</string>
+    <string name="sc_hw_add">เพิ่ม</string>
+    <string name="sc_hw_other_year">เลือกปีการศึกษาอื่นด้านบน</string>
+    <string name="sc_hw_day_help">การบ้านของ %1$s ในวันนี้จะแสดงที่นี่</string>
+    <string name="sc_hw_search_hint">ค้นหาการบ้าน</string>
+    <plurals name="sc_hw_n_attachments">
+        <item quantity="one">ไฟล์แนบ %d ไฟล์</item>
+        <item quantity="other">ไฟล์แนบ %d ไฟล์</item>
+    </plurals>
 </resources>

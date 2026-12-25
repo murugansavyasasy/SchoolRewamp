@@ -68,8 +68,12 @@ import com.vs.schoolmessenger.Repository.ApiCallRequest
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Assignment.DataClass.AssignmentSendingData
 import com.vs.schoolmessenger.School.Event.Model.EventDetails
+import com.vs.schoolmessenger.School.Homework.HomeworkPick
+import com.vs.schoolmessenger.School.Homework.HomeworkPopups
+import com.vs.schoolmessenger.School.Homework.HomeworkTarget
 import com.vs.schoolmessenger.School.Homework.SectionDetails
 import com.vs.schoolmessenger.School.LSRW.Model.LsrwnewTaskSendingData
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
 import com.vs.schoolmessenger.School.QuizExam.Model.AddQuestion.QuizRequestBody
 import com.vs.schoolmessenger.School.QuizExam.Model.CreateQuiz.SaveCreateExamQuizDetails
 import com.vs.schoolmessenger.School.QuizExam.Model.QuizCheckLevel.GetCheckLevelData
@@ -153,6 +157,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     private var currentVideoPath: String? = null
     private var totalFilesToUpload = 0
     private var isStaffSearchTab = false
+    private var homework: HomeworkTarget? = null // only for Homework, it has its own page here
 
 
     override fun setupViews() {
@@ -193,6 +198,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         } else {
             binding.toolbarLayout.lblSchoolName.visibility = View.GONE
         }
+        if (SELECTED_MENU_ID == M_HOMEWORK) setupHomework()
 
         isGetAcademicYear()
 
@@ -231,6 +237,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
         appViewModel!!.isGetAcademicList?.observe(this) { response ->
             Constant.hideLoading(this@RecipientActivity)
+            homework?.let {
+                it.showYears(response?.data)
+                return@observe
+            }
             response?.data?.let { academicList ->
                 val reorderedList = academicList.sortedByDescending { it.current_academic_year }
                 if (isAcademicYear == reorderedList) return@observe
@@ -285,6 +295,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         }
 
         appViewModel!!.isGetSubjectList?.observe(this) { response ->
+            homework?.let {
+                it.showSubjects(response)
+                return@observe
+            }
             //Constant.hideLoading(this@RecipientActivity)
             if (response != null) {
                 if (response.status) {
@@ -318,6 +332,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
         appViewModel!!.isStandardSectionList?.observe(this) { response ->
             Constant.hideLoading(this@RecipientActivity)
+            homework?.let {
+                it.showStandards(response)
+                return@observe
+            }
 
             if (response != null) {
                 if (response.status) {
@@ -550,25 +568,21 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
         appViewModel!!.isSendHomeWork?.observe(this) { response ->
             Constant.hideLoading(this@RecipientActivity)
-            if (response != null) {
-                Constant.showTopAlertPopup(response.message, this)
-
-                if (response.status) {
-                    val mobileNumber = SharedPreference.getMobileNumber(this)
-                    val jsonObject = JsonObject().apply {
-                        addProperty(APIKeyNames.mobile_number, mobileNumber)
-                        addProperty(APIKeyNames.activity, Constant.add_points_send_homework)
-                        addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
-                        addProperty(APIKeyNames.menu_id, SELECTED_MENU_ID)
-                    }
-                    appViewModel?.isAddRewardPoints(isAccessToken ?: "", jsonObject, this)
-                } else {
-                    Constant.errorAlert(
-                        this,
-                        this.getString(R.string.Oops),
-                        response.message
-                    )
+            if (response?.status == true) {
+                HomeworkPopups.done(this, response.message)
+                val mobileNumber = SharedPreference.getMobileNumber(this)
+                val jsonObject = JsonObject().apply {
+                    addProperty(APIKeyNames.mobile_number, mobileNumber)
+                    addProperty(APIKeyNames.activity, Constant.add_points_send_homework)
+                    addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
+                    addProperty(APIKeyNames.menu_id, SELECTED_MENU_ID)
                 }
+                appViewModel?.isAddRewardPoints(isAccessToken ?: "", jsonObject, this)
+            } else {
+                PtmPopups.message(
+                    this, getString(R.string.Oops),
+                    response?.message ?: getString(R.string.something_went_wrong_please_try_again_later)
+                )
             }
         }
 
@@ -754,7 +768,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         Log.d("Tap Visibility Check", "Tap Debug Check")
         if (isUserDetails!!.staff_role == Constant.isStaffRole) {
             when (SELECTED_MENU_ID) {
-                M_HOMEWORK, Constant.M_QUIZ_EXAM -> {
+                Constant.M_QUIZ_EXAM -> {
                     binding.nomessage.visibility = View.GONE
                     binding.nomessageEntire.visibility = View.GONE
                     binding.tabLayout.visibility = View.GONE
@@ -793,7 +807,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         } else {
             Log.d("SELECTED_SCHOOL_MENU", SELECTED_MENU_ID.toString())
             when (SELECTED_MENU_ID) {
-                M_HOMEWORK, Constant.M_QUIZ_EXAM -> {
+                Constant.M_QUIZ_EXAM -> {
                     binding.nomessage.visibility = View.GONE
                     binding.nomessageEntire.visibility = View.GONE
                     binding.tabLayout.visibility = View.GONE
@@ -1098,6 +1112,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             }
 
             R.id.rytSend -> {
+                homework?.let {
+                    it.pick?.let(::confirmHomework)
+                    return
+                }
                 var isTypeOfName = ""
 
                 Log.d("isSelectedType++", isSelectedType.toString())
@@ -1161,7 +1179,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                             resources.getString(R.string.are_you_sure_you_want_to_sent)
                     }
 
-                    if (Constant.M_QUIZ_EXAM == SELECTED_MENU_ID || M_HOMEWORK == SELECTED_MENU_ID || M_LSRW == SELECTED_MENU_ID) {
+                    if (Constant.M_QUIZ_EXAM == SELECTED_MENU_ID || M_LSRW == SELECTED_MENU_ID) {
                         if (isSubjectId == null) {
                             Constant.showValidationAlertPopup(
                                 getString(R.string.alert),
@@ -1263,6 +1281,36 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         }
     }
 
+
+    /** Homework has its own page here; the calls and the sending stay the ones of this screen. */
+    private fun setupHomework() {
+        binding.toolbarLayout.lblSchoolName.setText(R.string.sc_hw_send_to)
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        homework = HomeworkTarget(
+            screen = binding,
+            loadYears = ::isGetAcademicYear,
+            loadStandards = { yearId ->
+                isAcademicYearId = yearId
+                isGetStandardSection()
+            },
+            loadSubjects = ::isGetSubjectList
+        )
+    }
+
+    /** Takes over what was picked for the request, and asks before it is sent. */
+    private fun confirmHomework(pick: HomeworkPick) {
+        isTargetType = Constant.isSection
+        selectedIds = pick.sections.map { it.id.toString() }.toMutableList()
+        isSubjectId = pick.subject.id
+        isAcademicYearId = pick.year.id
+        val question =
+            if (pick.year.current_academic_year) getString(R.string.sc_msg_review_question)
+            else listOf(
+                getString(R.string.NOTE_message_addressed), pick.year.year,
+                getString(R.string.which_communication_academic)
+            ).joinToString(" ")
+        HomeworkPopups.confirm(this, pick, question, ::sendAfterConfirm)
+    }
 
     /** Redesign, Messages only: step 2 of 3 and the message being sent, with Edit back to the compose step. */
     private fun setupMessagesChrome() {
@@ -2159,7 +2207,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         renderMessagesAudience()
         val idString = isSectionSelectedIds.joinToString(",") { it.id.toString() }
         Log.d("idString", idString.toString())
-        if (SELECTED_MENU_ID == M_HOMEWORK || SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_LSRW || SELECTED_MENU_ID == Constant.M_QUIZ_EXAM) {
+        if (SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_LSRW || SELECTED_MENU_ID == Constant.M_QUIZ_EXAM) {
             isGetSubjectList(idString)
         }
         binding.chAllSelect.isChecked = isSectionSelectedIds.size == isSection?.size
@@ -2181,7 +2229,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         renderMessagesAudience()
         val idString = isSectionSelectedIds.joinToString(",") { it.id.toString() }
         Log.d("idString", idString.toString())
-        if (SELECTED_MENU_ID == M_HOMEWORK || SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_LSRW || SELECTED_MENU_ID == Constant.M_QUIZ_EXAM) {
+        if (SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_LSRW || SELECTED_MENU_ID == Constant.M_QUIZ_EXAM) {
 
             if (idString != "") {
                 isGetSubjectList(idString)

@@ -105,7 +105,7 @@
     <string name="Uploadimagepdf">Upload Image/Pdf</string>
     <string name="Meetinglink">Meeting link</string>
     <string name="Reports">Reports</string>
-    <string name="TOSTANDARDORSECTION">TO STANDARD OR SECTION</string>
+    <string name="TOSTANDARDORSECTION">To standard or section</string>
     <string name="HoliDay">Holidays</string>
     <string name="send_to_multiple_school">Send to Multiple Schools</string>
     <string name="select_resipent">Select Recipient</string>
@@ -2461,4 +2461,16 @@
     <string name="sc_pa_fd">FD</string>
     <string name="sc_pa_fh">FH</string>
     <string name="sc_pa_sh">SH</string>
+
+    <!-- ===== Homework ===== -->
+    <string name="sc_hw_send_to">Send the homework to</string>
+    <string name="sc_hw_no_section">No section</string>
+    <string name="sc_hw_add">Add</string>
+    <string name="sc_hw_other_year">Pick another academic year above.</string>
+    <string name="sc_hw_day_help">Homework for %1$s on this day shows here.</string>
+    <string name="sc_hw_search_hint">Search homework</string>
+    <plurals name="sc_hw_n_attachments">
+        <item quantity="one">%d attachment</item>
+        <item quantity="other">%d attachments</item>
+    </plurals>
 </resources>

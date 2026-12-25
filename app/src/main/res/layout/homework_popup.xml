@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Send it?" and "It is sent" of a homework (HomeworkPopups) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/twenty_eight"
+    android:paddingEnd="@dimen/twenty_eight"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_tp_popup"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/twenty"
+        android:paddingTop="@dimen/twenty_four"
+        android:paddingEnd="@dimen/twenty"
+        android:paddingBottom="@dimen/twenty">
+
+        <FrameLayout
+            android:layout_width="@dimen/ninety_eight"
+            android:layout_height="@dimen/seventy_two"
+            android:importantForAccessibility="noHideDescendants">
+
+            <ImageView
+                android:layout_width="@dimen/ninety_two"
+                android:layout_height="@dimen/seventy"
+                android:layout_gravity="bottom|start"
+                android:src="@drawable/art_hw_notebook" />
+
+            <ImageView
+                android:id="@+id/imgSent"
+                android:layout_width="@dimen/twenty_eight"
+                android:layout_height="@dimen/twenty_eight"
+                android:layout_gravity="top|end"
+                android:background="@drawable/sc_tp_badge"
+                android:padding="@dimen/seven"
+                android:src="@drawable/ic_sc_tp_check"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/lblPopupTitle"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fourteen"
+            android:textAlignment="center"
+            android:textSize="@dimen/twenty_two_sp"
+            tools:text="@string/confirmation" />
+
+        <TextView
+            android:id="@+id/lblPopupText"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/six"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+            tools:text="Selected target: 1 section" />
+
+        <LinearLayout
+            android:id="@+id/lytTarget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/lblPopupSections"
+                style="@style/SC.Text.HomeworkChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twele"
+                app:drawableStartCompat="@drawable/ic_sc_tp_users"
+                app:drawableTint="@color/sc_primary_strong"
+                tools:text="LKG – flower" />
+
+            <TextView
+                android:id="@+id/lblPopupSubject"
+                style="@style/SC.Text.HomeworkChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eight"
+                app:drawableStartCompat="@drawable/ic_sc_book_open_small_duo"
+                tools:text="TAMIL" />
+
+            <TextView
+                android:id="@+id/lblPopupQuestion"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sixteen"
+                android:textAlignment="center"
+                tools:text="@string/sc_msg_review_question" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/twenty"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnPopupCancel"
+                style="@style/SC.Button.Outline"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/twele"
+                android:layout_weight="1"
+                android:text="@string/Cancel" />
+
+            <TextView
+                android:id="@+id/btnPopupYes"
+                style="@style/SC.Button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/sc_msg_cta"
+                android:text="@string/Yes" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

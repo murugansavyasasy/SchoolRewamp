@@ -2492,4 +2492,20 @@
     <string name="sc_pa_fd">FD</string>
     <string name="sc_pa_fh">FH</string>
     <string name="sc_pa_sh">SH</string>
+
+    <!-- ===== Homework ===== -->
+    <string name="sc_hw_send_to">إرسال الواجب إلى</string>
+    <string name="sc_hw_no_section">لا توجد شعبة</string>
+    <string name="sc_hw_add">إضافة</string>
+    <string name="sc_hw_other_year">اختر عامًا دراسيًا آخر أعلاه.</string>
+    <string name="sc_hw_day_help">تظهر هنا واجبات %1$s لهذا اليوم.</string>
+    <string name="sc_hw_search_hint">ابحث في الواجبات</string>
+    <plurals name="sc_hw_n_attachments">
+        <item quantity="zero">%d مرفقات</item>
+        <item quantity="one">مرفق واحد (%d)</item>
+        <item quantity="two">مرفقان (%d)</item>
+        <item quantity="few">%d مرفقات</item>
+        <item quantity="many">%d مرفقًا</item>
+        <item quantity="other">%d مرفق</item>
+    </plurals>
 </resources>

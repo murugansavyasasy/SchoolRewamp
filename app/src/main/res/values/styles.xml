@@ -825,4 +825,54 @@
     <style name="SC.PopupMenu" parent="Widget.Material3.PopupMenu">
         <item name="android:popupBackground">@drawable/sc_dropdown_menu</item>
     </style>
+
+    <!-- ===== Homework ===== -->
+    <!-- Name above a field -->
+    <style name="SC.Text.FieldLabel">
+        <item name="android:fontFamily">@font/app_font_semibold</item>
+        <item name="fontFamily">@font/app_font_semibold</item>
+        <item name="android:textColor">@color/sc_ink_secondary</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
+    </style>
+
+    <!-- What is wrong, under a field -->
+    <style name="SC.Text.FieldError">
+        <item name="android:fontFamily">@font/app_font_semibold</item>
+        <item name="fontFamily">@font/app_font_semibold</item>
+        <item name="android:textColor">@color/sc_danger</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
+        <item name="android:layout_marginTop">@dimen/six</item>
+        <item name="android:drawablePadding">@dimen/six</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+    </style>
+
+    <!-- A field that opens a ScDropdown -->
+    <style name="SC.Text.DropdownField">
+        <item name="android:fontFamily">@font/app_font_bold</item>
+        <item name="fontFamily">@font/app_font_bold</item>
+        <item name="android:background">@drawable/sc_msg_select_row</item>
+        <item name="android:drawablePadding">@dimen/ten</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/sc_field_h</item>
+        <item name="android:paddingStart">@dimen/sixteen</item>
+        <item name="android:paddingEnd">@dimen/fourteen</item>
+        <item name="android:paddingTop">@dimen/eight</item>
+        <item name="android:paddingBottom">@dimen/eight</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="SC.Text.HomeworkChip">
+        <item name="android:fontFamily">@font/app_font_bold</item>
+        <item name="fontFamily">@font/app_font_bold</item>
+        <item name="android:background">@drawable/sc_nb_soft_r16</item>
+        <item name="android:drawablePadding">@dimen/six</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">@dimen/thirteen_sp</item>
+        <item name="android:paddingStart">@dimen/ten</item>
+        <item name="android:paddingEnd">@dimen/twele</item>
+        <item name="android:paddingTop">@dimen/six</item>
+        <item name="android:paddingBottom">@dimen/six</item>
+    </style>
 </resources>

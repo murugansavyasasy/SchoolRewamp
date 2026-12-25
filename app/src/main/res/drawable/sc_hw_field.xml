@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Homework title and description. activated = value missing, focused = typing -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_danger" /></shape>
+    </item>
+    <item android:state_focused="true">
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/two" android:color="@color/PrimaryColor" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/fourteen" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_field_stroke" /></shape>
+    </item>
+</selector>

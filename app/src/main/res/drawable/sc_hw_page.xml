@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A page of the exercise book: brown spine at the start side -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="@dimen/fourteen" android:gravity="start|fill_vertical">
+        <shape><solid android:color="@color/sc_hw_cover" /></shape>
+    </item>
+    <item android:width="@dimen/ten" android:gravity="start|fill_vertical">
+        <shape><solid android:color="@color/sc_hw_spine" /></shape>
+    </item>
+</layer-list>

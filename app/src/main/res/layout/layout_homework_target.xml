@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Send the homework to": year, standard, sections and subject, written on the notebook below (HomeworkTarget) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty">
+
+        <LinearLayout
+            android:id="@+id/lytYear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                style="@style/SC.Text.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/twele"
+                android:layout_weight="1"
+                android:text="@string/sc_pt_choose_year"
+                android:textColor="@color/sc_ink_secondary" />
+
+            <TextView
+                android:id="@+id/lblYear"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sc_pill_white"
+                android:drawablePadding="@dimen/eight"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/fourty_eight"
+                android:paddingStart="@dimen/fourteen"
+                android:paddingEnd="@dimen/twele"
+                app:drawableEndCompat="@drawable/ic_sc_tp_caret_down"
+                app:drawableStartCompat="@drawable/sc_atm_ic_calendar_blank"
+                tools:text="2026-2027" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lytChoices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                style="@style/SC.Text.FieldLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sixteen"
+                android:text="@string/sc_atm_standards" />
+
+            <TextView
+                android:id="@+id/lblStandard"
+                style="@style/SC.Text.DropdownField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eight"
+                app:drawableEndCompat="@drawable/ic_sc_tp_caret_down"
+                tools:text="LKG" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SC.Text.FieldLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/sections" />
+
+                <CheckBox
+                    android:id="@+id/chkAll"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/sc_checkbox"
+                    android:minHeight="@dimen/fourty_eight"
+                    android:paddingStart="@dimen/ten"
+                    android:paddingEnd="@dimen/zero"
+                    android:text="@string/Selectall"
+                    android:textSize="@dimen/fifteen_sp"
+                    app:buttonTint="@null" />
+            </LinearLayout>
+
+            <!-- one item_homework_section for each section of the standard -->
+            <LinearLayout
+                android:id="@+id/lytSections"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sc_msg_list_card"
+                android:elevation="@dimen/two"
+                android:orientation="vertical"
+                android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+                android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+                android:paddingTop="@dimen/four"
+                android:paddingBottom="@dimen/four"
+                tools:targetApi="p" />
+
+            <TextView
+                android:id="@+id/lblNoSections"
+                style="@style/SC.Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/no_section_found"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/lytSubject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eighteen"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/SC.Text.FieldLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sc_ob_subject" />
+
+                <TextView
+                    android:id="@+id/lblSubject"
+                    style="@style/SC.Text.DropdownField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eight"
+                    app:drawableEndCompat="@drawable/ic_sc_tp_caret_down"
+                    app:drawableStartCompat="@drawable/ic_sc_book_open_small_duo"
+                    tools:text="TAMIL" />
+
+                <!-- what the subject API says when it sends no subject -->
+                <TextView
+                    android:id="@+id/lblSubjectMessage"
+                    style="@style/SC.Text.FieldError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle" />
+            </LinearLayout>
+
+            <com.vs.schoolmessenger.School.Homework.HomeworkNotebookView
+                android:id="@+id/vwNotebook"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty_four"
+                android:importantForAccessibility="noHideDescendants">
+
+                <TextView
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/six"
+                    android:text="@string/sc_ob_homework"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/fourteen_sp" />
+
+                <include
+                    android:id="@+id/rowStandard"
+                    layout="@layout/item_homework_label" />
+
+                <include
+                    android:id="@+id/rowSection"
+                    layout="@layout/item_homework_label" />
+
+                <include
+                    android:id="@+id/rowSubject"
+                    layout="@layout/item_homework_label" />
+            </com.vs.schoolmessenger.School.Homework.HomeworkNotebookView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lytEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fifty_six"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/seventy_two"
+                android:layout_height="@dimen/seventy_two"
+                android:background="@drawable/sc_msg_round_soft"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/eighteen"
+                android:src="@drawable/ic_sc_chalkboard_teacher_duo" />
+
+            <TextView
+                android:id="@+id/lblEmpty"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fourteen"
+                android:accessibilityLiveRegion="polite"
+                android:textAlignment="center"
+                android:textSize="@dimen/eighteen_sp" />
+
+            <TextView
+                android:id="@+id/lblOtherYear"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:text="@string/sc_hw_other_year"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp" />
+
+            <TextView
+                android:id="@+id/lblTryAgain"
+                style="@style/SC.Button"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="@dimen/sixteen"
+                android:background="@drawable/sc_pill_soft"
+                android:text="@string/sc_try_again"
+                android:textColor="@color/sc_primary_strong"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

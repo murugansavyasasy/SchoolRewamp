@@ -1,0 +1,28 @@
+package com.vs.schoolmessenger.School.Homework
+
+import android.content.Context
+import android.view.Gravity
+import android.widget.LinearLayout
+import androidx.core.view.children
+import androidx.core.view.updateLayoutParams
+import com.vs.schoolmessenger.R
+
+private const val LARGE_TEXT = 1.3f
+
+val Context.isLargeText get() = resources.configuration.fontScale > LARGE_TEXT
+
+/** With a large font there is no room side by side: the parts of this row go below each other. */
+fun LinearLayout.stackOnLargeText() {
+    if (!context.isLargeText) return
+    orientation = LinearLayout.VERTICAL
+    gravity = Gravity.START
+    children.forEachIndexed { index, part ->
+        part.updateLayoutParams<LinearLayout.LayoutParams> {
+            if (weight > 0f) width = LinearLayout.LayoutParams.MATCH_PARENT
+            weight = 0f
+            marginStart = 0
+            marginEnd = 0
+            if (index > 0) topMargin = resources.getDimensionPixelSize(R.dimen.six)
+        }
+    }
+}

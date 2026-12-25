@@ -2428,4 +2428,16 @@
     <string name="sc_pa_fd">FD</string>
     <string name="sc_pa_fh">FH</string>
     <string name="sc_pa_sh">SH</string>
+
+    <!-- ===== Homework ===== -->
+    <string name="sc_hw_send_to">गृहकार्य इन्हें भेजें</string>
+    <string name="sc_hw_no_section">कोई सेक्शन नहीं</string>
+    <string name="sc_hw_add">जोड़ें</string>
+    <string name="sc_hw_other_year">ऊपर कोई दूसरा शैक्षणिक वर्ष चुनें।</string>
+    <string name="sc_hw_day_help">इस दिन का %1$s का गृहकार्य यहाँ दिखेगा।</string>
+    <string name="sc_hw_search_hint">गृहकार्य खोजें</string>
+    <plurals name="sc_hw_n_attachments">
+        <item quantity="one">%d संलग्नक</item>
+        <item quantity="other">%d संलग्नक</item>
+    </plurals>
 </resources>

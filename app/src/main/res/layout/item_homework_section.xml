@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One section to send the homework to, with its standard (HomeworkTarget) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingEnd="@dimen/sixteen">
+
+    <CheckBox
+        android:id="@+id/chkSection"
+        style="@style/SC.Text.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:background="@null"
+        android:button="@drawable/sc_checkbox"
+        android:clickable="false"
+        android:focusable="false"
+        android:minHeight="@dimen/fifty_two"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/twele"
+        app:buttonTint="@null"
+        tools:text="flower" />
+
+    <TextView
+        android:id="@+id/lblSectionStandard"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingTop="@dimen/eight"
+        android:paddingBottom="@dimen/eight"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/sc_ink_muted"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="LKG" />
+</LinearLayout>

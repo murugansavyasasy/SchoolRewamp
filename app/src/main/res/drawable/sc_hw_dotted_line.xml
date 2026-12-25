@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dotted writing line on the label of the notebook -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="line">
+    <stroke
+        android:width="@dimen/one_point_five"
+        android:color="@color/sc_art_silhouette"
+        android:dashWidth="@dimen/one_point_five"
+        android:dashGap="@dimen/two" />
+</shape>

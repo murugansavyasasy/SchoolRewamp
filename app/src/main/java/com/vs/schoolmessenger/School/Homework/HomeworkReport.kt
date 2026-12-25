@@ -1,489 +1,272 @@
 package com.vs.schoolmessenger.School.Homework
 
-import android.app.AlertDialog
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.LinearLayout
-import android.widget.PopupWindow
-import android.widget.TextView
+import android.view.inputmethod.InputMethodManager
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.JsonObject
-import com.vs.schoolmessenger.AWS.AwsUploadingPreSigned
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
-import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
-import com.vs.schoolmessenger.CommonScreens.SchoolList.AcademicYearAdapter
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.SectionList.Section
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.Standard
-import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.StandardDropDownListAdapter
+import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.StandardResponse
+import com.vs.schoolmessenger.Parent.Homework.HomeWorkAdapter.ChildHomeWork
+import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.FilePreview
+import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetFilePathDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Homework.HomeWorkReportModel.FilePath
+import com.vs.schoolmessenger.School.Homework.HomeWorkReportModel.HomeWorkReportApiResponse
 import com.vs.schoolmessenger.School.Homework.HomeWorkReportModel.HomeWorkReportData
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.DateFormatterUtil
-import com.vs.schoolmessenger.Utils.FileItem
+import com.vs.schoolmessenger.Utils.LatestRequest
 import com.vs.schoolmessenger.Utils.OnDateSelectedListener
-import com.vs.schoolmessenger.Utils.SectionDropDownListAdapter
+import com.vs.schoolmessenger.Utils.ScDropdown
+import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.HomeworkReportBinding
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
 import java.util.Locale
 
-class HomeworkReport : BaseActivity<HomeworkReportBinding>(), HomeWorkReportClickListener,
-    OnDateSelectedListener, View.OnClickListener {
+/** Homework history: what one section got on one day, with edit and delete where the API allows it. */
+class HomeworkReport : BaseActivity<HomeworkReportBinding>(), OnDateSelectedListener {
 
-    override fun getViewBinding(): HomeworkReportBinding {
-        return HomeworkReportBinding.inflate(layoutInflater)
-    }
+    override fun getViewBinding(): HomeworkReportBinding = HomeworkReportBinding.inflate(layoutInflater)
 
-    var isFirstLoad = false
-    var isAcademicYear: List<AcademicYear>? = null
+    private data class Page(val sectionId: Int, val date: String)
+
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    var isValidAcademicYear = false
-    var isAcademicYearId = -1
-    var isCurrentAcademicYear = true
-    private var isStaffDetails: StaffDetails? = null
-    var isSection: List<Section>? = null
-    var isGetStandard: List<Standard>? = null
-    private var isHomeWorkReportDataData: List<HomeWorkReportData>? = null
-    var mHomeWorkReportAdapter: HomeWorkReportAdapter? = null
-    private var fullHomeworkList: List<HomeWorkReportData> = listOf()
-    var isSectionId = -1
-    var isSelectedDate = ""
-    val isVideoSelectedArrayList = mutableListOf<FileItem>()
-    var isTotalSelectedItem = 0
-    var isAwsUploadingPreSigned: AwsUploadingPreSigned? = null
-    var isHomeWorkId = ""
-    var isHomeWorkPosition = 0
+    private var accessToken = ""
 
+    private var day = LocalDate.now()
+    private var standards = emptyList<Standard>()
+    private var standard: Standard? = null
+    private var section: Section? = null
+    private var homeworks = emptyList<HomeWorkReportData>()
+
+    private val homeworkAdapter = HomeWorkReportAdapter(::openHomework, ::openOptions)
+    private val homeworkRequest = LatestRequest<Page> { page ->
+        Constant.showLoading(this)
+        // the academic year of the dashboard, as in the rest of the history
+        appViewModel?.isGetHomeWorkReport(
+            accessToken, page.sectionId, Constant.isCurrentAcademicYearId, page.date, this
+        )
+    }
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
-        )
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
 
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
+        val staff = SharedPreference.getStaffDetails(this)
+        accessToken = staff?.access_token.orEmpty()
+        setupHeader(staff?.school_name.orEmpty())
 
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-
-            Constant.hideKeyboardIfOpen(this)
-            if (binding.search.visibility == View.VISIBLE) {
-                binding.search.visibility = View.GONE
-                binding.edtSearch.text.clear()
-
-            } else {
-                binding.search.visibility = View.VISIBLE
-                binding.edtSearch.text.clear()
+        binding.lytDate.setOnClickListener { showDatePickerDialogSelectedDate(this, day.format(API_DATE), this) }
+        binding.lblStandard.setOnClickListener {
+            ScDropdown.show(it, standards.map(Standard::name), standards.indexOf(standard)) { i ->
+                chooseStandard(standards[i])
             }
         }
-
-        binding.rytStartDate.setOnClickListener(this)
-        binding.rytStart.setOnClickListener(this)
-        binding.rytStartDate.setOnClickListener(this)
-        binding.imgCalendar.setOnClickListener(this)
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
-        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
-        binding.toolbarLayout.layoutCreateSlot.visibility = View.GONE
-        binding.toolbarLayout.layoutCreateSlot.setOnClickListener {
-            val intent = Intent(this, HomeWorkCreate::class.java)
-            startActivity(intent)
-        }
-
-        binding.toolbarLayout.imgBack.setOnClickListener {
-            onBackPressedDispatcher.onBackPressed()
-        }
-
-        isSelectedDate = Constant.getCurrentDate()
-        binding.txtStartDate.text = Constant.convertToReadableDate(isSelectedDate)
-        binding.lblDay.text = getDayLabel(isSelectedDate)
-
-
-
-        isAcademicYear = Constant.isAcademicYearList
-        isLoadAcademicYear(isAcademicYear)
-        isValidAcademicYear = isAcademicYear?.any { it.current_academic_year } == true
-        isAcademicYearId = isAcademicYear!![0].id
-        isCurrentAcademicYear = isAcademicYear!![0].current_academic_year
-        isAcademicYearId = Constant.isCurrentAcademicYearId
-        isGetStandardSection()
-
-
-        appViewModel!!.isDeleteHomeWork?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    Constant.hideLoading(this@HomeworkReport)
-                    mHomeWorkReportAdapter!!.removeItemAt(isHomeWorkPosition)
-                    fetchHomeWorkReportData()
-                } else {
-                    Constant.showDataValidation(
-                        resources.getString(R.string.fail), response.message, this
-                    )
-                }
+        binding.lblSection.setOnClickListener {
+            val sections = standard?.sections.orEmpty()
+            ScDropdown.show(it, sections.map(Section::name), sections.indexOf(section)) { i ->
+                section = sections[i]
+                loadHomework()
             }
         }
+        binding.lblTryAgain.setOnClickListener { if (standards.isEmpty()) loadStandards() else loadHomework() }
+        binding.rcyHomeWorkReport.adapter = homeworkAdapter
+        binding.lytClass.stackOnLargeText()
+        showDay()
 
-
-        appViewModel!!.isStandardSectionList?.observe(this) { response ->
-            if (response != null) {
-                isGetStandard = response.data
-                isGetStandard?.size?.let {
-                    if (it > 0) {
-                        binding.rytStandardDropDown.visibility = View.VISIBLE
-                        binding.rytSectionDropDown.visibility = View.VISIBLE
-                        if (isGetStandard!!.get(0).sections.isNotEmpty()) {
-                            isSectionId = isGetStandard!![0].sections[0].id
-                            isLoadStandard(isGetStandard)
-                            isSection = isGetStandard!!.get(0).sections
-                            binding.noDataFound.visibility = View.GONE
-                            binding.lytNoDataFound.visibility = View.GONE
-                            binding.line1.visibility = View.VISIBLE
-                            binding.line2.visibility = View.VISIBLE
-                        } else {
-                            isSectionId = -1
-                            isLoadStandard(isGetStandard)
-                            isSection = emptyList()
-                            binding.rytSectionDropDown.visibility = View.GONE
-                            binding.rcyHomeWorkReport.visibility = View.GONE
-                            binding.noDataFound.visibility = View.VISIBLE
-                            binding.lytNoDataFound.visibility = View.VISIBLE
-                            binding.noDataFound.text = getString(R.string.no_section_found)
-                            binding.line1.visibility = View.GONE
-                            binding.line2.visibility = View.GONE
-                        }
-                    } else {
-                        binding.rytStandardDropDown.visibility = View.GONE
-                        binding.rytSectionDropDown.visibility = View.GONE
-                        binding.rcyHomeWorkReport.visibility = View.GONE
-                        binding.lytNoDataFound.visibility = View.VISIBLE
-                        binding.noDataFound.visibility = View.VISIBLE
-                        binding.noDataFound.text = response.message
-                        binding.line1.visibility = View.GONE
-                        binding.line2.visibility = View.GONE
-                    }
-                }
-            }
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isStandardSectionList?.observe(this, ::onStandards)
+            it.isGetHomeWorkReport?.observe(this, ::onHomework)
+            it.isDeleteHomeWork?.observe(this) { answer -> onDeleted(answer?.status == true, answer?.message) }
         }
-
-
-        appViewModel!!.isGetHomeWorkReport?.observe(this) { response ->
-            if (response != null) {
-                isFirstLoad = true
-                if (response.status) {
-                    binding.rcyHomeWorkReport.visibility = View.VISIBLE
-                    binding.lytNoDataFound.visibility = View.GONE
-                    binding.line1.visibility = View.VISIBLE
-                    binding.line2.visibility = View.VISIBLE
-                    val isHomeWorkReport = response.data
-                    isHomeWorkReportDataData = isHomeWorkReport
-                    fullHomeworkList = isHomeWorkReport
-                    loadHomeWorkReportData(isHomeWorkReportDataData!!)
-                } else {
-                    binding.search.visibility = View.GONE
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                    binding.line1.visibility = View.GONE
-                    binding.line2.visibility = View.GONE
-                    binding.noDataFound.visibility = View.VISIBLE
-                    binding.rcyHomeWorkReport.visibility = View.GONE
-                    binding.lytNoDataFound.visibility = View.VISIBLE
-                    binding.noDataFound.text = response.message
-                }
-            }
-        }
-
-        binding.edtSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val query = s.toString().trim().lowercase(Locale.ROOT)
-                filterHomeWorkReport(query)
-            }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        loadStandards()
     }
 
-
-    private fun isLoadAcademicYear(isAcademicYear: List<AcademicYear>?) {
-        val adapter = AcademicYearAdapter(this, isAcademicYear)
-        binding.isSpinner.adapter = adapter
-        binding.isSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>, view: View?, position: Int, id: Long
-            ) {
-                adapter.selectedPosition = position
-                if (isFirstLoad) {
-                    val selectedOption = isAcademicYear!![position]
-                    isAcademicYearId = selectedOption.id
-                    isCurrentAcademicYear = selectedOption.current_academic_year
-                    Log.d(
-                        "DropdownMenu",
-                        "Clicked Standard Year: ID = ${selectedOption.id}, Year = ${selectedOption.year}, Current = ${selectedOption.current_academic_year}"
-                    )
-
-                    isGetStandardSection()
-                }
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
+    private fun setupHeader(schoolName: String) = with(binding.toolbarLayout) {
+        lblParentToolBar.text = Constant.isSelectedMenuName
+        lblSchoolName.isVisible = true
+        lblSchoolName.text = schoolName
+        imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        imgSearchToolBar.contentDescription = getString(R.string.sc_search)
+        imgSearchToolBar.setOnClickListener { if (binding.lytSearch.isVisible) closeSearch() else openSearch() }
+        binding.imgCloseSearch.setOnClickListener { closeSearch() }
+        binding.edtSearch.doAfterTextChanged { if (homeworks.isNotEmpty()) showHomework() }
     }
 
-    private fun isLoadStandard(isStandard: List<Standard>?) {
-        val adapter = StandardDropDownListAdapter(this, isStandard)
-        binding.isSpinnerStandard.adapter = adapter
-        binding.isSpinnerStandard.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    isStandard!![position]
-                    Log.d(
-                        "DropdownMenu",
-                        "Clicked Standard Year: ID = ${isStandard[position].id}, Year = ${isStandard[position].name}"
-                    )
-                    if (isStandard[position].sections.isNotEmpty()) {
-                        binding.rytSectionDropDown.visibility = View.VISIBLE
-                        isSectionId = isStandard[position].id
-                        isSection = isStandard[position].sections
-                        isLoadSection(isSection)
-                    } else {
-                        binding.rytSectionDropDown.visibility = View.GONE
-                        binding.search.visibility = View.GONE
-                        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                        binding.line1.visibility = View.GONE
-                        binding.line2.visibility = View.GONE
-                        binding.noDataFound.visibility = View.VISIBLE
-                        binding.rcyHomeWorkReport.visibility = View.GONE
-                        binding.lytNoDataFound.visibility = View.VISIBLE
-                        binding.noDataFound.text = getString(R.string.no_section_found)
-                    }
-
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
+    private fun openSearch() {
+        binding.lytSearch.isVisible = true
+        binding.edtSearch.requestFocus()
+        keyboard()?.showSoftInput(binding.edtSearch, InputMethodManager.SHOW_IMPLICIT)
     }
 
-    private fun isLoadSection(isSection: List<Section>?) {
-        val adapter = SectionDropDownListAdapter(this, isSection)
-        binding.isSpinnerSection.adapter = adapter
-        binding.isSpinnerSection.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-                    val selectedOption = isSection!![position]
-                    Log.d(
-                        "DropdownMenu",
-                        "Clicked Standard Year: ID = ${isSection[position].id}, Year = ${isSection[position].name}"
-                    )
-                    isSectionId = selectedOption.id
-                    fetchHomeWorkReportData()
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
+    private fun closeSearch() {
+        binding.lytSearch.isVisible = false
+        binding.edtSearch.text.clear()
+        keyboard()?.hideSoftInputFromWindow(binding.edtSearch.windowToken, 0)
     }
 
-    private fun filterHomeWorkReport(query: String) {
-        val lowerQuery = query.lowercase(Locale.getDefault())
+    private fun keyboard() = getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager
 
-        val filteredList = if (query.isEmpty()) {
-            fullHomeworkList
-        } else {
-            fullHomeworkList.filter {
-                it.title.lowercase(Locale.getDefault())
-                    .contains(lowerQuery) || it.description.lowercase(Locale.getDefault())
-                    .contains(lowerQuery) || it.subject_name.lowercase(Locale.getDefault())
-                    .contains(lowerQuery)
-            }
-        }
-
-        mHomeWorkReportAdapter = HomeWorkReportAdapter(this, filteredList, this, false)
-        binding.rcyHomeWorkReport.layoutManager =
-            GridLayoutManager(this, 2, RecyclerView.VERTICAL, false)
-        binding.rcyHomeWorkReport.setHasFixedSize(true)
-        binding.rcyHomeWorkReport.adapter = mHomeWorkReportAdapter
-
-        if (filteredList.isEmpty()) {
-            binding.rcyHomeWorkReport.visibility = View.GONE
-            binding.lytNoDataFound.visibility = View.VISIBLE
-            binding.noDataFound.visibility = View.VISIBLE
-            binding.noDataFound.text = getString(R.string.no_matching_homework_found)
-        } else {
-            binding.rcyHomeWorkReport.visibility = View.VISIBLE
-            binding.lytNoDataFound.visibility = View.GONE
-        }
-    }
-
-    private fun fetchHomeWorkReportData() {
-        binding.rcyHomeWorkReport.visibility = View.VISIBLE
-        mHomeWorkReportAdapter =
-            HomeWorkReportAdapter(this, emptyList(), this, Constant.isShimmerViewShow)
-        binding.rcyHomeWorkReport.layoutManager =
-            GridLayoutManager(this, 2, RecyclerView.VERTICAL, false)
-        binding.rcyHomeWorkReport.setHasFixedSize(true)
-        binding.rcyHomeWorkReport.isNestedScrollingEnabled = false
-        binding.rcyHomeWorkReport.adapter = mHomeWorkReportAdapter
-
-        val apiSafeDate = DateFormatterUtil.normalizeToApiFormat(isSelectedDate)
-
-        appViewModel?.isGetHomeWorkReport(
-            isAccessToken!!, isSectionId, isAcademicYearId, apiSafeDate, this
-        )
-    }
-
-    private fun loadHomeWorkReportData(isHomeWorkReportDataDetails: List<HomeWorkReportData>) {
-        if (isHomeWorkReportDataDetails.isNullOrEmpty()) {
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-            binding.search.visibility = View.GONE
-
-        } else {
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-            binding.search.visibility = View.GONE
-
-
-            binding.rcyHomeWorkReport.visibility = View.VISIBLE
-            mHomeWorkReportAdapter = HomeWorkReportAdapter(
-                this, isHomeWorkReportDataDetails, this, Constant.isShimmerViewDisable
-            )
-            binding.rcyHomeWorkReport.layoutManager =
-                GridLayoutManager(this, 2, RecyclerView.VERTICAL, false)
-            binding.rcyHomeWorkReport.setHasFixedSize(true)
-            binding.rcyHomeWorkReport.isNestedScrollingEnabled = false
-            binding.rcyHomeWorkReport.adapter = mHomeWorkReportAdapter
-        }
-    }
-
-    private fun isGetStandardSection() {
-        appViewModel!!.isGetStandardSection(isAccessToken!!.toString(), isAcademicYearId, this)
-    }
-
+    /** [date] is dd-MM-yyyy, from the date picker. */
     override fun onDateSelected(date: String) {
-        isSelectedDate = date
-        binding.txtStartDate.text = Constant.convertToReadableDate1(date)
-        val labelDay = getDayLabel(date)
-        binding.lblDay.text = labelDay
-        fetchHomeWorkReportData()
+        day = LocalDate.parse(date, API_DATE)
+        showDay()
+        loadHomework()
     }
 
-
-    fun getDayLabel(dateStr: String): String {
-        // Match the input format: "03-11-2025"
-        val formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
-        val selectedDate = LocalDate.parse(dateStr, formatter)
+    private fun showDay() {
         val today = LocalDate.now()
-
-        return when {
-            selectedDate.isEqual(today) -> getString(R.string.today)
-            selectedDate.isEqual(today.plusDays(1)) -> getString(R.string.tomorrow)
-            selectedDate.isEqual(today.minusDays(1)) -> getString(R.string.yesterday)
-            else -> selectedDate.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
+        val locale = ScPickerSheet.localeOf(this)
+        binding.lblDate.text = day.format(DateTimeFormatter.ofPattern("dd MMM yyyy", locale))
+        binding.lblDay.text = when (day) {
+            today -> getString(R.string.today)
+            today.minusDays(1) -> getString(R.string.yesterday)
+            else -> day.format(DateTimeFormatter.ofPattern("EEEE", locale))
         }
     }
 
-
-    override fun onClickListener(data: HomeWorkReportData, anchorView: View, isPosition: Int) {
-        isHomeWorkId = data.id
-        isHomeWorkPosition = isPosition
-        showEditDeletePopup(data, anchorView)
+    private fun loadStandards() {
+        Constant.showLoading(this)
+        appViewModel?.isGetStandardSection(accessToken, Constant.isCurrentAcademicYearId, this)
     }
 
-    fun showEditDeletePopup(data: HomeWorkReportData, anchor: View) {
-        val popupView = LayoutInflater.from(this).inflate(R.layout.popup_edit_delete, null)
-        val popupWindow = PopupWindow(
-            popupView,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
+    private fun onStandards(response: StandardResponse?) {
+        Constant.hideLoading(this)
+        standards = response?.takeIf { it.status }?.data.orEmpty()
+        binding.lytClass.isVisible = standards.isNotEmpty()
+        val first = standards.firstOrNull()
+        if (first == null) showEmpty(response?.message) else chooseStandard(first)
+    }
+
+    private fun chooseStandard(chosen: Standard) {
+        standard = chosen
+        section = chosen.sections.firstOrNull()
+        loadHomework()
+    }
+
+    private fun loadHomework() {
+        binding.lblStandard.text = standard?.name
+        binding.lblSection.text = section?.name
+        binding.lytSection.isVisible = section != null
+        val chosen = section
+        if (chosen != null) {
+            homeworkRequest.ask(Page(chosen.id, day.format(API_DATE)))
+        } else if (standard != null) {
+            showHomework(emptyList(), getString(R.string.no_section_found))
+        }
+    }
+
+    private fun onHomework(response: HomeWorkReportApiResponse?) {
+        Constant.hideLoading(this)
+        if (!homeworkRequest.isAnswered() || section == null) return
+        // Gson leaves a list that the API did not send as null
+        showHomework((response?.data as List<HomeWorkReportData>?).orEmpty(), response?.message)
+    }
+
+    /** A newly loaded day; [message] is what the API says about an empty one, null when it gave no answer. */
+    private fun showHomework(loaded: List<HomeWorkReportData>, message: String?) {
+        homeworks = loaded
+        closeSearch()
+        binding.toolbarLayout.imgSearchToolBar.isVisible = loaded.isNotEmpty()
+        if (loaded.isEmpty()) {
+            homeworkAdapter.show(emptyList())
+            showEmpty(message)
+        } else {
+            showHomework()
+        }
+    }
+
+    /** The loaded homework that fits the search. */
+    private fun showHomework() {
+        val search = binding.edtSearch.text.toString().trim()
+        val found = homeworks.filter { homework ->
+            listOf<String?>(homework.title, homework.description, homework.subject_name)
+                .any { it.orEmpty().contains(search, ignoreCase = true) }
+        }
+        homeworkAdapter.show(found)
+        binding.lytEmpty.isVisible = false
+        if (found.isEmpty()) showEmpty(getString(R.string.no_matching_homework_found))
+    }
+
+    private fun showEmpty(message: String?) {
+        binding.lytEmpty.isVisible = true
+        binding.lblEmpty.text = message ?: getString(R.string.something_went_wrong_please_try_again_later)
+        binding.lblTryAgain.isVisible = message == null
+        val className = listOfNotNull(standard?.name, section?.name).joinToString(" – ")
+        binding.lblEmptyHelp.isVisible = message != null && homeworks.isEmpty() && section != null
+        binding.lblEmptyHelp.text = getString(R.string.sc_hw_day_help, className)
+    }
+
+    private fun openHomework(homework: HomeWorkReportData) {
+        Constant.isVideoPostedDate = homework.created_on
+        val preview = FilePreview(
+            id = homework.id,
+            title = homework.title,
+            description = homework.description,
+            subjectName = homework.subject_name,
+            sentBy = homework.sent_by,
+            thumbnail = "",
+            created_date = homework.created_on,
+            isUnread = true,
+            isCompleted = true,
+            isMenuType = Constant.M_HOMEWORK,
+            fileList = (homework.file_path as List<FilePath>?).orEmpty().map { GetFilePathDetails(type = it.type, url = it.url) }
         )
-        popupWindow.elevation = 10f
-
-        val layoutEdit = popupView.findViewById<LinearLayout>(R.id.layout_edit)
-        val layoutDelete = popupView.findViewById<LinearLayout>(R.id.layout_delete)
-
-        if (data.can_edit){
-            layoutEdit.visibility= View.VISIBLE
-        }else{
-            layoutEdit.visibility= View.GONE
-        }
-
-        if (data.can_delete){
-            layoutDelete.visibility= View.VISIBLE
-        }else{
-            layoutDelete.visibility= View.GONE
-        }
-
-        layoutEdit.setOnClickListener {
-            Constant.isClickEdit = true
-            val intent = Intent(this, HomeWorkCreate::class.java)
-            intent.putExtra(Constant.homework_data, data)
-            startActivity(intent)
-            popupWindow.dismiss()
-        }
-
-        layoutDelete.setOnClickListener {
-            showSendConfirmationDialog(false)
-            popupWindow.dismiss()
-        }
-        popupWindow.showAsDropDown(anchor, 0, 10)
+        startActivity(
+            Intent(this, ChildHomeWork::class.java)
+                .putExtra(Constant.isPreViewData, preview)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        )
     }
 
-    fun showSendConfirmationDialog(isHomeWorkUpdate: Boolean) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-
-        alertMessage.text = getString(R.string.are_you_sure_want_to_delete)
-
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
-            alertDialog.dismiss()
-            val jsonObject = JsonObject()
-            jsonObject.addProperty(APIKeyNames.id, isHomeWorkId)
-            appViewModel?.isHomeWorkDelete(isAccessToken!!, jsonObject, this)
-
+    private fun openOptions(homework: HomeWorkReportData, button: View) {
+        val options = buildList {
+            if (homework.can_edit) add(R.string.edit to { editHomework(homework) })
+            if (homework.can_delete) add(R.string.delete to { askToDelete(homework) })
         }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
+        ScDropdown.show(button, options.map { getString(it.first) }, selected = -1) { options[it].second() }
     }
 
+    private fun editHomework(homework: HomeWorkReportData) {
+        Constant.isClickEdit = true
+        startActivity(Intent(this, HomeWorkCreate::class.java).putExtra(Constant.homework_data, homework))
+    }
 
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.rytStart, R.id.rlaStartDate, R.id.rytStartDate, R.id.imgCalendar -> {
-                showDatePickerDialogSelectedDate(this, isSelectedDate, this)
-            }
+    private fun askToDelete(homework: HomeWorkReportData) = PtmPopups.confirm(
+        this, getString(R.string.confirmation), getString(R.string.are_you_sure_want_to_delete)
+    ) {
+        Constant.showLoading(this)
+        val request = JsonObject().apply { addProperty(APIKeyNames.id, homework.id) }
+        appViewModel?.isHomeWorkDelete(accessToken, request, this)
+    }
+
+    private fun onDeleted(isDone: Boolean, message: String?) {
+        Constant.hideLoading(this)
+        if (isDone) {
+            loadHomework()
+        } else {
+            PtmPopups.message(
+                this, getString(R.string.fail),
+                message ?: getString(R.string.something_went_wrong_please_try_again_later)
+            )
         }
+    }
+
+    private companion object {
+        val API_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH)
     }
 }

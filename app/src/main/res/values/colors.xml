@@ -1063,4 +1063,12 @@
     <color name="sc_map_water">#DFEBFA</color>
     <color name="sc_map_road_edge">#E0E7F1</color>
     <color name="sc_bracket">#C6D3E6</color>
+
+    <!-- ===== Homework: the brown exercise book ===== -->
+    <color name="sc_hw_cover">#E2C59C</color>
+    <color name="sc_hw_spine">#C9A272</color>
+    <color name="sc_hw_spine_edge">#B98F5E</color>
+    <color name="sc_hw_stitch">#F1DEC2</color>
+    <color name="sc_hw_page_edge">#D9C3A0</color>
+    <color name="sc_hw_eraser">#F29BA6</color>
 </resources>
