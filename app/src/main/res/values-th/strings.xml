@@ -1076,13 +1076,11 @@
     <string name="app_version_8_1">เวอร์ชันแอป 8.12</string>
     <string name="end">สิ้นสุด</string>
     <string name="reason_for_leave">เหตุผลในการลา</string>
-    <string name="current_leave_request">คำขอลาปัจจุบัน</string>
     <string name="contact_information">ข้อมูลติดต่อ</string>
     <string name="phone">โทรศัพท์</string>
     <string name="email">อีเมล</string>
     <string name="address">ที่อยู่</string>
     <string name="staff_leave_request">คำขอลาของเจ้าหน้าที่</string>
-    <string name="see_more_details"><u>ดูรายละเอียดเพิ่มเติม</u> >></string>
     <string name="occupied_rooms">ห้องที่ถูกใช้งาน</string>
     <string name="beds_occupied">เตียงที่ถูกใช้งาน</string>
     <string name="pending_issues">ปัญหาที่รอดำเนินการ</string>
@@ -2391,4 +2389,9 @@
     <string name="sc_leave_yes_reject">ใช่ ปฏิเสธ</string>
     <string name="sc_leave_approved">อนุมัติคำขอลาแล้ว</string>
     <string name="sc_leave_rejected">ปฏิเสธคำขอลาแล้ว</string>
+
+    <!-- ===== Approve staff leave ===== -->
+    <string name="sc_leave_search_staff_hint">ค้นหาตามบุคลากร การลา หรือเหตุผล</string>
+    <string name="sc_leave_tray_label">คำขอลาของบุคลากร</string>
+    <string name="sc_leave_staff_none_help">คำขอลาของบุคลากรจะแสดงที่นี่เพื่อให้คุณอนุมัติ</string>
 </resources>

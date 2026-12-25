@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nobody asked for leave: an empty letter tray and the message of the API -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/ninety">
+
+        <com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.LeaveTrayView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/lblNone"
+            style="@style/SC.Text.SheetTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/twenty_two"
+            android:accessibilityLiveRegion="polite"
+            android:paddingStart="@dimen/sc_page_gutter"
+            android:paddingEnd="@dimen/sc_page_gutter"
+            android:textAlignment="center"
+            tools:text="No leave requests found." />
+
+        <TextView
+            style="@style/SC.Text.BodySmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/sc_page_gutter"
+            android:layout_marginTop="@dimen/six"
+            android:layout_marginEnd="@dimen/sc_page_gutter"
+            android:maxWidth="@dimen/two_seventy"
+            android:text="@string/sc_leave_staff_none_help"
+            android:textAlignment="center" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

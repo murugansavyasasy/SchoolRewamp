@@ -1,218 +1,167 @@
 package com.vs.schoolmessenger.School.ApproveStaffLeaveRequest
 
-import android.view.View
-import android.widget.Toast
+import android.content.Context
+import android.content.Intent
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.Gson
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Adapter.PreviewStaffLeaveRequest.StaffLeaveHistory
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRequestHistory.StaffLeaveData
+import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRequestHistory.asApplication
+import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRequestHistory.getStaffLeaveRequestHistory
+import com.vs.schoolmessenger.School.LeaveRequests.LeaveApplication
+import com.vs.schoolmessenger.School.LeaveRequests.LeaveSheets
 import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveApproveRequest
+import com.vs.schoolmessenger.School.LeaveRequests.show
+import com.vs.schoolmessenger.School.LeaveRequests.showDates
+import com.vs.schoolmessenger.School.LeaveRequests.showStatus
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.databinding.ItemStaffContactBinding
+import com.vs.schoolmessenger.databinding.ItemStaffLeaveHistoryBinding
 import com.vs.schoolmessenger.databinding.PreviewStaffLeaveRequestBinding
 
-class PreviewStaffLeaveRequest : BaseActivity<PreviewStaffLeaveRequestBinding>(),
-    View.OnClickListener {
+/** One staff leave request to approve or reject, how to reach the staff member, and all their requests. */
+class PreviewStaffLeaveRequest : BaseActivity<PreviewStaffLeaveRequestBinding>() {
 
-    override fun getViewBinding(): PreviewStaffLeaveRequestBinding {
-        return PreviewStaffLeaveRequestBinding.inflate(layoutInflater)
-    }
-
-    lateinit var mAdapter: StaffLeaveHistory
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isStaffDetails: StaffDetails? = null
-    private var isRoleName = ""
-    private var isStaffName = ""
-    lateinit var request: LeaveApproveRequest
+    private var accessToken = ""
+    private var history: List<StaffLeaveData> = emptyList()
+    private var isApproving = false
 
+    override fun getViewBinding() = PreviewStaffLeaveRequestBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        val staff = SharedPreference.getStaffDetails(this)
+        accessToken = staff?.access_token.orEmpty()
+        setupHeader(staff?.school_name.orEmpty())
 
-        appViewModel = ViewModelProvider(this).get(App::class.java)
-        appViewModel?.init()
-
-
-        isRoleName = Constant.isStaffLeaveHistoryData?.role ?: ""
-
-        if (Constant.isStaffLeaveHistoryData?.created_by_own==true){
-            binding.constStatus.visibility= View.GONE
-            isStaffName = "${Constant.isStaffLeaveHistoryData?.staff_name ?: ""} (${getString(R.string.you)}) "
-
+        val request = Gson().fromJson(intent.getStringExtra(EXTRA_REQUEST), StaffLeaveData::class.java)
+        if (request == null) {
+            finish()
+            return
         }
-        else{
-            isStaffName = Constant.isStaffLeaveHistoryData?.staff_name ?: ""
+        showRequest(request.asApplication())
+        showContact(request)
 
-            binding.constStatus.visibility= View.VISIBLE
+        val app = ViewModelProvider(this)[App::class.java]
+        appViewModel = app
+        app.init()
+        app.getStaffleaverequesthistory?.observe(this) { onHistoryLoaded(it) }
+        app.isstaffleaverequestapprove?.observe(this) {
+            onDecisionAnswered(request.asApplication(), it?.status == true, it?.message)
         }
-
-        binding.btnCancel.setOnClickListener {
-            isApproveReject(false)
-        }
-        binding.btnApprove.setOnClickListener {
-            isApproveReject(true)
-        }
-
-        if (Constant.isStaffLeaveHistoryData?.status == Constant.waiting_for_approval){
-           binding.rlaCurrentLeaveRequest.visibility= View.VISIBLE
-        }
-        else{
-            binding.rlaCurrentLeaveRequest.visibility= View.GONE
-        }
-
-
-        binding.lblLeaveType.text= Constant.isStaffLeaveHistoryData?.leave_type ?: ""
-        binding.lblDays.text= Constant.isStaffLeaveHistoryData?.no_of_days ?: ""
-        binding.lblStartDate.text= Constant.convertDateTimeFormatDateMonth(Constant.isStaffLeaveHistoryData?.from_date ?: "")
-        binding.lblEndDate.text= Constant.convertDateTimeFormatDateMonth(Constant.isStaffLeaveHistoryData?.to_date ?: "")
-        binding.Reason.text= Constant.convertDateTimeFormatDateMonth(Constant.isStaffLeaveHistoryData?.reason ?: "")
-        binding.lbltxtDays.text=
-            if ((Constant.isStaffLeaveHistoryData?.no_of_days ?: "") == Constant.one) getString(R.string.Day) else getString(
-                R.string.days
-            )
-
-        binding.toolbarLayout.lblStaffInitial.text = Constant.getInitials(Constant.isStaffLeaveHistoryData?.staff_name ?: "")
-        binding.toolbarLayout.lblName.text = isStaffName
-        binding.toolbarLayout.lblSubject.text = isRoleName
-
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
-
-        appViewModel!!.isstaffleaverequestapprove?.observe(this) { response ->
-            Constant.hideLoading(this@PreviewStaffLeaveRequest)
-
-            if (response != null && response.status) {
-                binding.rlaCurrentLeaveRequest.visibility = View.GONE
-                Constant.showDataValidationNoDashboardRedirect(
-                    getString(R.string.success),
-                    response.message,
-                    this
-                )
-
-            } else {
-                binding.rlaCurrentLeaveRequest.visibility = View.VISIBLE
-                Constant.showDataValidation(
-                    getString(R.string.fail),
-                    response?.message ?: getString(R.string.Something_went_wrong_Please_try_again),
-                    this
-                )
-            }
-        }
-        isGetLeaveRequestList()
-
-        binding.lblPhoneNumber.text = Constant.isStaffLeaveHistoryData?.mobile_no ?: ""
-        binding.lblEmail.text = Constant.isStaffLeaveHistoryData?.email ?: ""
-        binding.lblAddress.text = Constant.isStaffLeaveHistoryData?.address ?: ""
-
-        binding.rlaEntireCall.setOnClickListener {
-            if (Constant.isStaffLeaveHistoryData?.mobile_no.isNullOrEmpty() || Constant.isStaffLeaveHistoryData?.mobile_no.toString() == "--") {
-                Toast.makeText(this, "Invaild Mobile Number", Toast.LENGTH_SHORT).show()
-            } else {
-                Constant.redirectToDialPad(
-                    this,
-                    Constant.isStaffLeaveHistoryData?.mobile_no.toString()
-                )
-
-            }
-        }
-
-        binding.rlaEntireMail.setOnClickListener {
-            if (Constant.isStaffLeaveHistoryData?.email.isNullOrEmpty() || Constant.isStaffLeaveHistoryData?.email.toString() == "--") {
-                Toast.makeText(this, "Invaild Mail", Toast.LENGTH_SHORT).show()
-            } else {
-                Constant.redirectToMail(
-                    this,
-                    Constant.isStaffLeaveHistoryData?.email.toString(),
-                    "",
-                    ""
-                )
-            }
-        }
-
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-
-        appViewModel?.getStaffleaverequesthistory?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response != null) {
-                if (response?.status == true && !response.data.isNullOrEmpty()) {
-                    binding.rcyStaffLeaveHistory.visibility = View.VISIBLE
-                    binding.nomessage.visibility = View.GONE
-                    binding.txtNoData.visibility = View.GONE
-                    val staff_leaveList: List<StaffLeaveData> =
-                        response.data?.flatMap { it.details } ?: emptyList()
-                    isloadleaverequestData(staff_leaveList)
-
-                } else {
-                    binding.rcyStaffLeaveHistory.visibility = View.GONE
-                    binding.nomessage.visibility = View.VISIBLE
-                    binding.txtNoData.visibility = View.VISIBLE
-                    binding.txtNoData.text = response?.message ?: getString(R.string.no_data_found)
-                }
-            }
-        }
-
-    }
-
-    fun isApproveReject(isButtonClick: Boolean) {
-        var isMessage = ""
-        if (isButtonClick) {
-            request =
-                LeaveApproveRequest(Constant.isStaffLeaveHistoryData?.id ?: "", is_approve = true)
-            isMessage = getString(R.string.Are_you_sure_you_want_to_approve_this_request)
-        } else {
-            request =
-                LeaveApproveRequest(Constant.isStaffLeaveHistoryData?.id ?: "", is_approve = false)
-            isMessage = getString(R.string.Are_you_sure_you_want_to_reject_this_request)
-        }
-        Constant.showSendConfirmationDialog(
-            this,
-            getString(R.string.confirmation),
-            getString(R.string.permission_ok),
-            getString(R.string.Cancel),
-            "",
-            isMessage
-        ) { confirmed ->
-            if (confirmed) {
-                Constant.showLoading(this)
-                appViewModel?.isStaffleaverequestapprove(isAccessToken!!, request, this)
-            }
-        }
-    }
-
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.imgBack -> onBackPressed()
-
-        }
-    }
-
-    private fun isloadleaverequestData(newData: List<StaffLeaveData>?) {
-        mAdapter = StaffLeaveHistory(newData, this, Constant.isShimmerViewDisable)
-        binding.rcyStaffLeaveHistory.adapter = mAdapter
-    }
-
-    private fun isGetLeaveRequestList() {
         Constant.showLoading(this)
-        mAdapter = StaffLeaveHistory(null, this, Constant.isShimmerViewShow)
-        binding.rcyStaffLeaveHistory.layoutManager = LinearLayoutManager(this)
-        binding.rcyStaffLeaveHistory.isNestedScrollingEnabled = false
-        binding.rcyStaffLeaveHistory.adapter = mAdapter
-        appViewModel!!.getStaffleaverequest(
-            isAccessToken!!, Constant.isStaffLeaveHistoryData?.staff_id ?: "", this
-        )
+        app.getStaffleaverequest(accessToken, request.staff_id.orEmpty(), this)
     }
 
+    private fun setupHeader(schoolName: String) = with(binding.toolbarLayout) {
+        imgBack.setOnClickListener { onBackPressed() }
+        lblParentToolBar.text = Constant.isSelectedMenuName
+        lblSchoolName.isVisible = true
+        lblSchoolName.text = schoolName
+        lblSchoolName.typeface = ResourcesCompat.getFont(this@PreviewStaffLeaveRequest, R.font.app_font_semibold)
+    }
 
-    override fun onBackPressed() {
-        super.onBackPressed()
+    private fun showRequest(request: LeaveApplication) = binding.request.show(request, ::askToDecide)
+
+    private fun showContact(request: StaffLeaveData) {
+        val phone = request.mobile_no.known()
+        val email = request.email.known()
+        val address = request.address.known()
+        binding.phone.show(R.drawable.ic_sc_phone_call, R.string.phone, phone) {
+            Constant.redirectToDialPad(this, phone)
+        }
+        binding.email.show(R.drawable.ic_sc_envelope_simple_bold, R.string.email, email) {
+            Constant.redirectToMail(this, email, "", "")
+        }
+        binding.address.show(R.drawable.ic_sc_map_pin, R.string.address, address)
+        val hasContact = listOf(phone, email, address).any { it.isNotEmpty() }
+        binding.lblContact.isVisible = hasContact
+        binding.lytContact.isVisible = hasContact
+    }
+
+    /** The API sends "--" for a contact it does not have. */
+    private fun String?.known(): String = orEmpty().trim().takeIf { it != NOT_KNOWN }.orEmpty()
+
+    private fun ItemStaffContactBinding.show(icon: Int, label: Int, value: String, onClick: (() -> Unit)? = null) {
+        root.isVisible = value.isNotEmpty()
+        imgContact.setImageResource(icon)
+        lblContactLabel.setText(label)
+        lblContactValue.text = value
+        imgOpen.isVisible = onClick != null
+        if (onClick != null) root.setOnClickListener { onClick() }
+    }
+
+    private fun onHistoryLoaded(response: getStaffLeaveRequestHistory?) {
+        Constant.hideLoading(this)
+        history = response?.takeIf { it.status }?.data.orEmpty().flatMap { it.details.orEmpty() }
+        showHistory()
+        binding.lblNoHistory.isVisible = history.isEmpty()
+        binding.lblNoHistory.text = when {
+            response == null -> getString(R.string.Something_went_wrong_Please_try_again)
+            else -> response.message.orEmpty().ifBlank { getString(R.string.sc_leave_none) }
+        }
+    }
+
+    private fun showHistory() {
+        binding.lytHistory.removeAllViews()
+        history.forEach { request ->
+            val leave = request.asApplication()
+            ItemStaffLeaveHistoryBinding.inflate(layoutInflater, binding.lytHistory, true).apply {
+                lblType.isVisible = leave.type.isNotEmpty()
+                lblType.text = leave.type
+                pill.showStatus(leave)
+                lblDates.showDates(leave)
+                lblDaysApplied.text = daysApplied(leave.days, request.applied_on.orEmpty())
+                lblDaysApplied.isVisible = lblDaysApplied.text.isNotEmpty()
+            }
+        }
+    }
+
+    /** "3 days, Applied 25 Nov 2025", without the part the API did not send. */
+    private fun daysApplied(days: String, appliedOn: String): String {
+        val daysText = when (days) {
+            "" -> ""
+            Constant.one -> getString(R.string.one_view_att_one_day)
+            else -> getString(R.string.one_view_att_n_days, days)
+        }
+        return if (daysText.isEmpty() || appliedOn.isBlank()) daysText
+        else getString(R.string.one_view_att_days_applied, daysText, Constant.convertDateTimeFormat(appliedOn))
+    }
+
+    private fun askToDecide(leave: LeaveApplication, isApprove: Boolean) {
+        LeaveSheets.confirm(this, leave, isApprove) {
+            Constant.showLoading(this)
+            isApproving = isApprove
+            appViewModel?.isStaffleaverequestapprove(accessToken, LeaveApproveRequest(leave.id, isApprove), this)
+        }
+    }
+
+    private fun onDecisionAnswered(request: LeaveApplication, isDone: Boolean, message: String?) {
+        Constant.hideLoading(this)
+        if (isDone) {
+            val decided = request.decided(isApproving)
+            showRequest(decided)
+            history.find { it.id == decided.id }?.status = decided.status
+            showHistory()
+        }
+        LeaveSheets.answer(this, request, isApproving, isDone, message)
+    }
+
+    companion object {
+        private const val EXTRA_REQUEST = "staff_leave_request"
+        private const val NOT_KNOWN = "--"
+
+        /** [request] as the list API sent it. */
+        fun intent(context: Context, request: StaffLeaveData): Intent =
+            Intent(context, PreviewStaffLeaveRequest::class.java).putExtra(EXTRA_REQUEST, Gson().toJson(request))
     }
 }

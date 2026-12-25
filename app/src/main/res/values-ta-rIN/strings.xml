@@ -1076,13 +1076,11 @@
     <string name="app_version_8_1">ஆப் பதிப்பு 8.12</string>
     <string name="end">முடிவு</string>
     <string name="reason_for_leave">விடுப்புக்கான காரணம்</string>
-    <string name="current_leave_request">தற்போதைய விடுப்பு கோரிக்கை</string>
     <string name="contact_information">தொடர்பு தகவல்</string>
     <string name="phone">தொலைபேசி</string>
     <string name="email">மின்னஞ்சல்</string>
     <string name="address">முகவரி</string>
     <string name="staff_leave_request">பணியாளர் விடுப்பு கோரிக்கை</string>
-    <string name="see_more_details"><u>மேலும் விவரங்களைப் பார்க்க</u> >></string>
     <string name="occupied_rooms">ஆக்கிரமிக்கப்பட்ட அறைகள்</string>
     <string name="beds_occupied">ஆக்கிரமிக்கப்பட்ட படுக்கைகள்</string>
     <string name="pending_issues">நிலுவையில் உள்ள சிக்கல்கள்</string>
@@ -2411,4 +2409,9 @@
     <string name="sc_leave_yes_reject">ஆம், நிராகரி</string>
     <string name="sc_leave_approved">விடுப்பு கோரிக்கை அங்கீகரிக்கப்பட்டது.</string>
     <string name="sc_leave_rejected">விடுப்பு கோரிக்கை நிராகரிக்கப்பட்டது.</string>
+
+    <!-- ===== Approve staff leave ===== -->
+    <string name="sc_leave_search_staff_hint">ஊழியர், விடுப்பு அல்லது காரணம் மூலம் தேடுங்கள்</string>
+    <string name="sc_leave_tray_label">ஊழியர் விடுப்பு கோரிக்கைகள்</string>
+    <string name="sc_leave_staff_none_help">உங்கள் ஊழியர்களின் விடுப்பு கோரிக்கைகள் நீங்கள் அங்கீகரிக்க இங்கே தோன்றும்.</string>
 </resources>

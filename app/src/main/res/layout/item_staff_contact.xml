@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone, email or address of a staff member; a tap calls or writes -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_row_press"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/fifty_six"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/fourteen"
+    android:paddingBottom="@dimen/eight">
+
+    <ImageView
+        android:id="@+id/imgContact"
+        android:layout_width="@dimen/fourty"
+        android:layout_height="@dimen/fourty"
+        android:background="@drawable/sc_msg_round_soft"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/eleven"
+        app:tint="@color/sc_primary_strong"
+        tools:src="@drawable/ic_sc_phone_call" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/twele"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblContactLabel"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="@string/phone" />
+
+        <TextView
+            android:id="@+id/lblContactValue"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textSize="@dimen/fifteen_sp"
+            tools:text="0000000000" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imgOpen"
+        android:layout_width="@dimen/sixteen"
+        android:layout_height="@dimen/sixteen"
+        android:layout_marginStart="@dimen/eight"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sc_caret_right_bold"
+        app:tint="@color/sc_ink_secondary" />
+</LinearLayout>

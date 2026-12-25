@@ -1078,13 +1078,11 @@
     <string name="app_version_8_1">App Version 8.12</string>
     <string name="end">END</string>
     <string name="reason_for_leave">REASON FOR LEAVE</string>
-    <string name="current_leave_request">CURRENT LEAVE REQUEST</string>
     <string name="contact_information">Contact Information</string>
     <string name="phone">Phone</string>
     <string name="email">Email</string>
     <string name="address">Address</string>
     <string name="staff_leave_request">Staff Leave Request</string>
-    <string name="see_more_details"><u>View More Details</u> >></string>
     <string name="occupied_rooms">Occupied Rooms</string>
     <string name="beds_occupied">Beds Occupied</string>
     <string name="pending_issues">Pending Issues</string>
@@ -2444,4 +2442,9 @@
     <string name="sc_leave_yes_reject">Yes, reject</string>
     <string name="sc_leave_approved">Leave request approved.</string>
     <string name="sc_leave_rejected">Leave request rejected.</string>
+
+    <!-- ===== Approve staff leave ===== -->
+    <string name="sc_leave_search_staff_hint">Search by staff, leave or reason</string>
+    <string name="sc_leave_tray_label">Staff leave requests</string>
+    <string name="sc_leave_staff_none_help">Leave requests from your staff will appear here for you to approve.</string>
 </resources>

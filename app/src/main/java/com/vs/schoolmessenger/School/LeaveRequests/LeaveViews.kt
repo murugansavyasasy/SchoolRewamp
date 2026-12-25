@@ -8,15 +8,16 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import com.google.android.flexbox.FlexboxLayout
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveData
 import com.vs.schoolmessenger.School.Library.LibUtils
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.databinding.ItemLeaveDayBinding
 import com.vs.schoolmessenger.databinding.ItemLeavePillBinding
 import com.vs.schoolmessenger.databinding.LeaveApplicationBinding
+import com.vs.schoolmessenger.databinding.LeaveRequestListItemBinding
 
 /** Colours of the day strip. */
 enum class LeaveDayLook(@ColorRes val soft: Int, @ColorRes val strong: Int) {
@@ -46,37 +47,57 @@ fun ImageView.tintWith(@ColorRes color: Int) {
 
 fun TextView.colourWith(@ColorRes color: Int) = setTextColor(ContextCompat.getColor(context, color))
 
-/** Student, number of days, dates and the day strip. The pill is filled by the caller. */
-fun LeaveApplicationBinding.show(leave: LeaveData, look: LeaveDayLook) {
+/** The whole card: the application, with Reject and Approve or its status. */
+fun LeaveRequestListItemBinding.show(
+    leave: LeaveApplication,
+    onDecide: (LeaveApplication, Boolean) -> Unit,
+    onOpen: ((LeaveApplication) -> Unit)? = null
+) {
+    application.show(leave, LeaveDayLook.of(leave.tab))
+    if (leave.canDecide) application.pill.root.isVisible = false else application.pill.showStatus(leave)
+    type.showType(leave.type)
+    lytReason.isVisible = leave.reason.isNotEmpty()
+    lblReason.text = leave.reason
+    lytTypeReason.isVisible = leave.reason.isNotEmpty() || leave.type.isNotEmpty()
+    lytDecide.isVisible = leave.canDecide
+    btnReject.setOnClickListener { onDecide(leave, false) }
+    btnApprove.setOnClickListener { onDecide(leave, true) }
+    lblDetails.isVisible = onOpen != null
+    lblDetails.setOnClickListener { onOpen?.invoke(leave) }
+    // the link brings its own room
+    root.updatePadding(bottom = root.resources.getDimensionPixelSize(if (onOpen == null) R.dimen.fourteen else R.dimen.four))
+}
+
+/** Who asks, number of days, dates and the day strip. The pill is filled by the caller. */
+fun LeaveApplicationBinding.show(leave: LeaveApplication, look: LeaveDayLook) {
     val context = root.context
-    val name = leave.student_name.orEmpty().trim()
+    val name = leave.name
     val isPink = (name.firstOrNull()?.code ?: 0) % 2 == 0 // two colours, so neighbours are easier to tell apart
     // "Sathish G" is SG, "Lakshmi" is LA
     lblInitials.text = if (name.contains(" ")) LibUtils.initials(name) else Constant.getNameInitials(name)
     lblInitials.softenWith(if (isPink) R.color.sc_leave_sick_bg else R.color.sc_primary_soft)
     lblInitials.colourWith(if (isPink) R.color.sc_leave_sick else R.color.sc_primary_strong)
-    lblStudentName.text = name
-
-    val days = leave.no_of_days.orEmpty().trim()
-    lblNoOfDays.isVisible = days.isNotEmpty()
+    lblName.text = if (leave.isOwn) "$name (${context.getString(R.string.you)})" else name
+    lblRole.isVisible = leave.role.isNotEmpty()
+    lblRole.text = leave.role
+    lblNoOfDays.isVisible = leave.days.isNotEmpty()
     lblNoOfDays.text = context.getString(
-        if (days == Constant.one) R.string.sc_leave_one_day else R.string.sc_leave_days, days
+        if (leave.days == Constant.one) R.string.sc_leave_one_day else R.string.sc_leave_days, leave.days
     )
-
-    val dates = listOf<String?>(leave.leave_from, leave.leave_to)
-        .map { Constant.convertDateTimeFormat(it.orEmpty()) }
-        .filter { it.isNotBlank() }
-    lblDates.isVisible = dates.isNotEmpty()
-    lblDates.text = if (dates.size == 2) context.getString(R.string.sc_leave_dates, dates[0], dates[1])
-    else dates.firstOrNull()
+    lblDates.showDates(leave)
     lytDays.showDays(leave, look)
 }
 
+/** "12 Nov 2026 – 18 Nov 2026"; hidden when the API sent no date. */
+fun TextView.showDates(leave: LeaveApplication) {
+    val dates = listOf(leave.from, leave.to).filter { it.isNotBlank() }.map(Constant::convertDateTimeFormat)
+    isVisible = dates.isNotEmpty()
+    text = if (dates.size == 2) context.getString(R.string.sc_leave_dates, dates[0], dates[1]) else dates.firstOrNull()
+}
+
 /** Reuses the day views that are already there, so the list keeps scrolling smoothly. */
-private fun FlexboxLayout.showDays(leave: LeaveData, look: LeaveDayLook) {
-    val days = LeaveDays.between(
-        leave.leave_from.orEmpty(), leave.leave_to.orEmpty(), MAX_DAYS, ScPickerSheet.localeOf(context)
-    )
+private fun FlexboxLayout.showDays(leave: LeaveApplication, look: LeaveDayLook) {
+    val days = LeaveDays.between(leave.from, leave.to, MAX_DAYS, ScPickerSheet.localeOf(context))
     val tiles = days.shown.size + if (days.hidden > 0) 1 else 0
     while (childCount < tiles) ItemLeaveDayBinding.inflate(LayoutInflater.from(context), this, true)
     for (index in 0 until childCount) {
@@ -107,8 +128,7 @@ fun ItemLeavePillBinding.show(text: String, @DrawableRes icon: Int?, @ColorRes s
 }
 
 /** The leave type exactly as the API names it; types without a picture of their own get a calendar. */
-fun ItemLeavePillBinding.showType(leave: LeaveData) {
-    val type = leave.leave_type.orEmpty().trim()
+fun ItemLeavePillBinding.showType(type: String) {
     when {
         type.contains("sick", ignoreCase = true) ->
             show(type, R.drawable.ic_sc_thermometer_bold, R.color.sc_leave_sick, R.color.sc_leave_sick_bg)
@@ -119,14 +139,15 @@ fun ItemLeavePillBinding.showType(leave: LeaveData) {
     }
 }
 
-/** Approved or Rejected; nothing while waiting; a status this page does not know is shown as the API sends it. */
-fun ItemLeavePillBinding.showStatus(status: String, tab: LeaveTab?) {
-    when (tab) {
+/** A status this app does not know is shown as the API sends it. */
+fun ItemLeavePillBinding.showStatus(leave: LeaveApplication) {
+    when (val tab = leave.tab) {
         LeaveTab.APPROVED ->
             show(root.context.getString(tab.label), R.drawable.ic_sc_check_bold, tab.strong, tab.soft)
         LeaveTab.REJECTED ->
             show(root.context.getString(tab.label), R.drawable.ic_sc_x_bold, tab.strong, tab.soft)
-        LeaveTab.WAITING -> root.isVisible = false
-        else -> show(status, null, R.color.sc_ink_secondary, R.color.lib_soft_box)
+        LeaveTab.WAITING ->
+            show(root.context.getString(tab.label), tab.icon, tab.strong, tab.soft)
+        else -> show(leave.status, null, R.color.sc_ink_secondary, R.color.lib_soft_box)
     }
 }

@@ -87,7 +87,6 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.AbsenteesMarking.AbsenteesMarkingModel.MarkAttendanceDataSending
 import com.vs.schoolmessenger.School.AbsenteesMarking.AttendanceMark
 import com.vs.schoolmessenger.School.AbsenteesReport.Model.ClassWise
-import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.isStaffLeaveHistoryData
 import com.vs.schoolmessenger.School.ClassTest.Class.Models.ClassTestItem
 import com.vs.schoolmessenger.School.ClassTest.Class.Models.SelectedSubject
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.SubjectModeldata
@@ -310,7 +309,6 @@ object Constant {
     var isMarkAttendanceDataSending: MarkAttendanceDataSending? = null
     var isSelectedHostelFromHostelListData: selctedHotelDetails? = null
     var isSelectedHostelRoomData: isSelectedRoomData? = null
-    var isStaffLeaveHistoryData: isStaffLeaveHistoryData? = null
     var isLeaveData: LeaveData? = null
     var isCertificateData: CertificateListData? = null
     var isMarkUploadClassSectionDetails: StandardSection? = null

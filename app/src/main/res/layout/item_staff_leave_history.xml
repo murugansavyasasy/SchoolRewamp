@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One request of a staff member: type, status, dates and when they asked -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingTop="@dimen/twele"
+    android:paddingEnd="@dimen/fourteen"
+    android:paddingBottom="@dimen/twele">
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:alignItems="center"
+        app:dividerDrawable="@drawable/sc_gap_8"
+        app:flexWrap="wrap"
+        app:justifyContent="space_between"
+        app:showDivider="middle">
+
+        <TextView
+            android:id="@+id/lblType"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/fifteen_sp"
+            tools:text="Casual Leave" />
+
+        <include
+            android:id="@+id/pill"
+            layout="@layout/item_leave_pill" />
+    </com.google.android.flexbox.FlexboxLayout>
+
+    <TextView
+        android:id="@+id/lblDates"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="12 Aug 2025 – 12 Oct 2025" />
+
+    <TextView
+        android:id="@+id/lblDaysApplied"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/two"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="3 days, Applied 25 Nov 2025" />
+</LinearLayout>

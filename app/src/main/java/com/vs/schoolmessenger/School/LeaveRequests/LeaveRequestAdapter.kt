@@ -2,17 +2,19 @@ package com.vs.schoolmessenger.School.LeaveRequests
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveData
 import com.vs.schoolmessenger.databinding.ItemLeaveMonthBinding
 import com.vs.schoolmessenger.databinding.LeaveRequestListItemBinding
 
-/** Months and their leave applications; [onDecide] gets the application and true for approve. */
+/**
+ * Months and their leave applications; [onDecide] gets the application and true for approve. Without [onOpen]
+ * the cards have no link to the details.
+ */
 class LeaveRequestAdapter(
-    private val onDecide: (LeaveData, Boolean) -> Unit
+    private val onDecide: (LeaveApplication, Boolean) -> Unit,
+    private val onOpen: ((LeaveApplication) -> Unit)?
 ) : ListAdapter<LeaveRow, RecyclerView.ViewHolder>(SameRow) {
 
     override fun getItemViewType(position: Int) = if (getItem(position) is LeaveRow.Month) MONTH else APPLICATION
@@ -26,30 +28,13 @@ class LeaveRequestAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val row = getItem(position)) {
             is LeaveRow.Month -> (holder as MonthHolder).binding.lblMonth.text = row.name
-            is LeaveRow.Application -> (holder as ApplicationHolder).bind(row)
+            is LeaveRow.Application -> (holder as ApplicationHolder).binding.show(row.leave, onDecide, onOpen)
         }
     }
 
     private class MonthHolder(val binding: ItemLeaveMonthBinding) : RecyclerView.ViewHolder(binding.root)
 
-    private inner class ApplicationHolder(private val binding: LeaveRequestListItemBinding) :
-        RecyclerView.ViewHolder(binding.root) {
-
-        fun bind(row: LeaveRow.Application) {
-            val leave = row.leave
-            val tab = LeaveTab.of(row.status)
-            val reason = leave.reason.orEmpty().trim()
-            binding.application.show(leave, LeaveDayLook.of(tab))
-            binding.application.pill.showStatus(row.status, tab)
-            binding.type.showType(leave)
-            binding.lytReason.isVisible = reason.isNotEmpty()
-            binding.lblReason.text = reason
-            binding.lytTypeReason.isVisible = reason.isNotEmpty() || binding.type.root.isVisible
-            binding.lytDecide.isVisible = tab == LeaveTab.WAITING
-            binding.btnReject.setOnClickListener { onDecide(leave, false) }
-            binding.btnApprove.setOnClickListener { onDecide(leave, true) }
-        }
-    }
+    private class ApplicationHolder(val binding: LeaveRequestListItemBinding) : RecyclerView.ViewHolder(binding.root)
 
     private object SameRow : DiffUtil.ItemCallback<LeaveRow>() {
         override fun areItemsTheSame(oldItem: LeaveRow, newItem: LeaveRow) =

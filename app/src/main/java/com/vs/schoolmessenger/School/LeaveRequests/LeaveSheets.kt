@@ -6,7 +6,7 @@ import android.view.View
 import android.view.animation.OvershootInterpolator
 import androidx.core.view.isVisible
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveData
+import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.showAsScSheet
 import com.vs.schoolmessenger.databinding.ItemLeaveDayDoneBinding
@@ -22,7 +22,7 @@ object LeaveSheets {
     private const val NEXT_POP_MILLIS = 70L
     private const val POP_FROM = 0.6f
 
-    fun confirm(activity: Activity, leave: LeaveData, isApprove: Boolean, onYes: () -> Unit) {
+    fun confirm(activity: Activity, leave: LeaveApplication, isApprove: Boolean, onYes: () -> Unit) {
         val dialog = Dialog(activity, R.style.ScPickerSheet)
         val sheet = SheetLeaveConfirmBinding.inflate(activity.layoutInflater)
         sheet.imgDecision.setImageResource(
@@ -34,7 +34,7 @@ object LeaveSheets {
             else R.string.Are_you_sure_you_want_to_reject_this_request
         )
         sheet.application.show(leave, LeaveDayLook.CONFIRM)
-        sheet.application.pill.showType(leave)
+        sheet.application.pill.showType(leave.type)
         sheet.btnYes.setText(if (isApprove) R.string.sc_leave_yes_approve else R.string.sc_leave_yes_reject)
         sheet.btnYes.setBackgroundResource(if (isApprove) R.drawable.sc_btn_success else R.drawable.sc_btn_danger)
         sheet.btnCancel.setOnClickListener { dialog.dismiss() }
@@ -47,8 +47,17 @@ object LeaveSheets {
         dialog.showAsScSheet(activity, sheet.root)
     }
 
-    /** [message] is the answer of the API. */
-    fun done(activity: Activity, leave: LeaveData, isApprove: Boolean, message: String) {
+    /** The answer of the API to a decision: the success sheet, or what went wrong. */
+    fun answer(activity: Activity, leave: LeaveApplication, isApprove: Boolean, isDone: Boolean, message: String?) {
+        if (isDone) done(activity, leave, isApprove, message.orEmpty())
+        else Constant.showDataValidation(
+            activity.getString(R.string.fail),
+            message ?: activity.getString(R.string.Something_went_wrong_Please_try_again),
+            activity
+        )
+    }
+
+    private fun done(activity: Activity, leave: LeaveApplication, isApprove: Boolean, message: String) {
         val dialog = Dialog(activity, R.style.ScPickerSheet)
         val sheet = SheetLeaveDoneBinding.inflate(activity.layoutInflater)
         sheet.lblDoneMessage.text = message.ifBlank {
@@ -57,9 +66,7 @@ object LeaveSheets {
         sheet.btnOk.setOnClickListener { dialog.dismiss() }
 
         val look = if (isApprove) LeaveDayLook.APPROVED else LeaveDayLook.REJECTED
-        val days = LeaveDays.between(
-            leave.leave_from.orEmpty(), leave.leave_to.orEmpty(), MAX_DONE_DAYS, ScPickerSheet.localeOf(activity)
-        )
+        val days = LeaveDays.between(leave.from, leave.to, MAX_DONE_DAYS, ScPickerSheet.localeOf(activity))
         val tiles: List<LeaveDay?> = if (days.hidden > 0) days.shown + null else days.shown
         tiles.forEachIndexed { index, day ->
             val tile = ItemLeaveDayDoneBinding.inflate(activity.layoutInflater, sheet.lytDoneDays, true)

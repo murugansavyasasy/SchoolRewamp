@@ -1076,13 +1076,11 @@
     <string name="app_version_8_1">إصدار التطبيق 8.12</string>
     <string name="end">نهاية</string>
     <string name="reason_for_leave">سبب الإجازة</string>
-    <string name="current_leave_request">طلب الإجازة الحالي</string>
     <string name="contact_information">معلومات الاتصال</string>
     <string name="phone">الهاتف</string>
     <string name="email">البريد الإلكتروني</string>
     <string name="address">العنوان</string>
     <string name="staff_leave_request">طلب إجازة الموظف</string>
-    <string name="see_more_details"><u>عرض المزيد من التفاصيل</u> >></string>
     <string name="occupied_rooms">الغرف المشغولة</string>
     <string name="beds_occupied">الأسرّة المشغولة</string>
     <string name="pending_issues">المشكلات المعلقة</string>
@@ -2475,4 +2473,9 @@
     <string name="sc_leave_yes_reject">نعم، ارفض</string>
     <string name="sc_leave_approved">تمت الموافقة على طلب الإجازة.</string>
     <string name="sc_leave_rejected">تم رفض طلب الإجازة.</string>
+
+    <!-- ===== Approve staff leave ===== -->
+    <string name="sc_leave_search_staff_hint">ابحث بالموظف أو الإجازة أو السبب</string>
+    <string name="sc_leave_tray_label">طلبات إجازة الموظفين</string>
+    <string name="sc_leave_staff_none_help">ستظهر هنا طلبات إجازة موظفيك لتوافق عليها.</string>
 </resources>

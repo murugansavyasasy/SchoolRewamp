@@ -1076,13 +1076,11 @@
     <string name="app_version_8_1">ऐप वर्शन 8.12</string>
     <string name="end">समाप्त</string>
     <string name="reason_for_leave">छुट्टी का कारण</string>
-    <string name="current_leave_request">वर्तमान छुट्टी अनुरोध</string>
     <string name="contact_information">संपर्क जानकारी</string>
     <string name="phone">फ़ोन</string>
     <string name="email">ईमेल</string>
     <string name="address">पता</string>
     <string name="staff_leave_request">स्टाफ छुट्टी अनुरोध</string>
-    <string name="see_more_details"><u>अधिक विवरण देखें</u> >></string>
     <string name="occupied_rooms">कब्जे वाले कमरे</string>
     <string name="beds_occupied">कब्जे वाले बेड</string>
     <string name="pending_issues">लंबित समस्याएँ</string>
@@ -2411,4 +2409,9 @@
     <string name="sc_leave_yes_reject">हां, अस्वीकृत करें</string>
     <string name="sc_leave_approved">छुट्टी अनुरोध स्वीकृत हुआ।</string>
     <string name="sc_leave_rejected">छुट्टी अनुरोध अस्वीकृत हुआ।</string>
+
+    <!-- ===== Approve staff leave ===== -->
+    <string name="sc_leave_search_staff_hint">स्टाफ़, छुट्टी या कारण से खोजें</string>
+    <string name="sc_leave_tray_label">स्टाफ़ छुट्टी अनुरोध</string>
+    <string name="sc_leave_staff_none_help">आपके स्टाफ़ के छुट्टी अनुरोध स्वीकृति के लिए यहां दिखेंगे।</string>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Approval stamp that comes down on the pad of art_leave_tray; same size, so both fit on each other. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="492dp"
+    android:height="356dp"
+    android:viewportWidth="492"
+    android:viewportHeight="356">
+    <group android:translateX="12">
+        <path android:pathData="M251.8,273L284.7,292L284.7,279L251.8,260z" android:fillColor="@color/sc_ink" />
+        <path android:pathData="M251.8,273L284.7,292L284.7,279L251.8,260z" android:fillColor="@color/white" android:fillAlpha="0.08" />
+        <path android:pathData="M329.8,266L284.7,292L284.7,279L329.8,253z" android:fillColor="@color/sc_ink" />
+        <path android:pathData="M296.8,234L329.8,253L284.7,279L251.8,260z" android:fillColor="@color/sc_ink" />
+        <path android:pathData="M296.8,234L329.8,253L284.7,279L251.8,260z" android:fillColor="@color/white" android:fillAlpha="0.18" />
+        <path android:pathData="M283.8 234.5V256.5A7 3.9 0 0 0 297.8 256.5V234.5Z" android:fillColor="@color/sc_art_wood_dark" />
+        <path android:pathData="M283.8,234.5a7,3.9 0,1 0 14,0a7,3.9 0,1 0 -14,0z" android:fillColor="@color/sc_art_wood_dark" />
+        <path android:pathData="M276.8 221.5V234.5A14 7.7 0 0 0 304.8 234.5V221.5Z" android:fillColor="@color/sc_art_wood" />
+        <path android:pathData="M276.8,221.5a14,7.7 0,1 0 28,0a14,7.7 0,1 0 -28,0z" android:fillColor="@color/sc_art_wood_light" />
+    </group>
+</vector>

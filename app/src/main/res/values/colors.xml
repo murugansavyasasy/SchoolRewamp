@@ -1051,4 +1051,9 @@
     <color name="sc_danger_stroke">#F0C3BE</color>
     <color name="sc_leave_sick">@color/sc_strength_female_text</color>
     <color name="sc_leave_sick_bg">#FCEAF1</color>
+
+    <!-- ===== Approve staff leave: stamp ===== -->
+    <color name="sc_art_wood">#D79B4B</color>
+    <color name="sc_art_wood_dark">#C58A3D</color>
+    <color name="sc_art_wood_light">#EDBB73</color>
 </resources>
