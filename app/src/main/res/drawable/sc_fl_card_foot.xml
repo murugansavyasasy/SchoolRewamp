@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lower part of a file in the history, with a line above it -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><corners android:bottomLeftRadius="@dimen/eighteen" android:bottomRightRadius="@dimen/eighteen" />
+        <solid android:color="@color/sc_divider" /></shape></item>
+    <item android:top="@dimen/one"><shape><corners android:bottomLeftRadius="@dimen/eighteen" android:bottomRightRadius="@dimen/eighteen" />
+        <solid android:color="@color/sc_page_soft" /></shape></item>
+</layer-list>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Add tile at the end of the files -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/fifteen" />
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_dash_stroke" android:dashWidth="@dimen/six" android:dashGap="@dimen/four" />
+        </shape>
+    </item>
+</ripple>

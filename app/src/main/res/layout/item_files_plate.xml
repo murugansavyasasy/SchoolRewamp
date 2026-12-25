@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One name on a door plate (FilesPopups) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text.Bold"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/four"
+    android:background="@drawable/sc_fl_plate"
+    android:gravity="center"
+    android:minHeight="@dimen/thirty"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/five"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/five"
+    android:textAlignment="center"
+    android:textSize="@dimen/thirteen_sp"
+    tools:text="LKG" />

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One standard the file can go to; the whole row is the checkbox (StandardListAdapter) -->
+<CheckBox xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/chMultipleSchool"
+    style="@style/SC.Text.Title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/sixteen"
+    android:layout_marginEnd="@dimen/sixteen"
+    android:background="@null"
+    android:button="@drawable/sc_checkbox"
+    android:minHeight="@dimen/sixty"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/zero"
+    android:paddingBottom="@dimen/eight"
+    app:buttonTint="@null"
+    tools:text="LKG" />

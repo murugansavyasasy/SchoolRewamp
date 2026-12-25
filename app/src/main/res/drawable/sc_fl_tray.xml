@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tray that holds the files. activated = no file yet -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape><corners android:radius="@dimen/eighteen" /><solid android:color="@color/sc_ss_go_bg" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_danger" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/eighteen" /><solid android:color="@color/sc_ss_go_bg" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_msg_pass_stroke" /></shape>
+    </item>
+</selector>

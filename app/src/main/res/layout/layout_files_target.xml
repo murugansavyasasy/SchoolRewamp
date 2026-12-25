@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files, under the standards: the corridor with a door for each standard, and what to do when there is none (FilesTarget) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    tools:background="@color/white">
+
+    <HorizontalScrollView
+        android:id="@+id/scrollCorridor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twenty_two"
+        android:background="@drawable/sc_fl_corridor"
+        android:fillViewport="true"
+        android:importantForAccessibility="noHideDescendants"
+        android:scrollbars="none"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <com.vs.schoolmessenger.School.Attachment.FilesCorridorView
+            android:id="@+id/vwCorridor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/lblWhoGets"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ten"
+        android:accessibilityLiveRegion="polite"
+        android:textAlignment="center"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+        android:visibility="gone"
+        tools:text="LKG gets this file."
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/lblOtherYear"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:text="@string/sc_hw_other_year"
+        android:textAlignment="center"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/lblTryAgain"
+        style="@style/SC.Button"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="@dimen/sixteen"
+        android:background="@drawable/sc_pill_soft"
+        android:text="@string/sc_try_again"
+        android:textColor="@color/sc_primary_strong"
+        android:visibility="gone" />
+</LinearLayout>

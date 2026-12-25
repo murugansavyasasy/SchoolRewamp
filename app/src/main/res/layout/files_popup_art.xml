@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The file in the popups of Files (FilesPopups) -->
+<com.vs.schoolmessenger.School.Attachment.FilesSheetLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/fifty_six"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:elevation="@dimen/two"
+    android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+    android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+    android:paddingStart="@dimen/eight"
+    android:paddingTop="@dimen/sixteen"
+    android:paddingEnd="@dimen/eight"
+    android:paddingBottom="@dimen/eight"
+    app:foldSize="@dimen/fourteen"
+    tools:targetApi="p">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imgPhoto"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/thirty"
+        android:background="@drawable/sc_nb_soft_r10"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/SC.Shape.R6" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/four"
+        android:layout_marginTop="@dimen/six"
+        android:background="@drawable/sc_nb_soft_r10" />
+
+    <View
+        android:layout_width="@dimen/twenty_six"
+        android:layout_height="@dimen/four"
+        android:layout_marginTop="@dimen/four"
+        android:background="@drawable/sc_nb_soft_r10" />
+</com.vs.schoolmessenger.School.Attachment.FilesSheetLayout>

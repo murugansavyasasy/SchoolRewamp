@@ -157,50 +157,13 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <LinearLayout
+            <include
                 android:id="@+id/lytSearch"
+                layout="@layout/layout_search_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/sixteen"
-                android:background="@drawable/sc_nb_search_field"
-                android:gravity="center_vertical"
-                android:minHeight="@dimen/sc_field_h"
-                android:orientation="horizontal"
-                android:paddingStart="@dimen/twele"
-                android:visibility="gone">
-
-                <ImageView
-                    android:layout_width="@dimen/eighteen"
-                    android:layout_height="@dimen/eighteen"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_sc_search"
-                    app:tint="@color/sc_ink_secondary" />
-
-                <EditText
-                    android:id="@+id/edtSearch"
-                    style="@style/SC.Text.Medium"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/eight"
-                    android:layout_weight="1"
-                    android:background="@android:color/transparent"
-                    android:hint="@string/sc_hw_search_hint"
-                    android:imeOptions="actionSearch"
-                    android:importantForAutofill="no"
-                    android:inputType="text"
-                    android:minHeight="@dimen/sc_field_h"
-                    android:textColorHint="@color/sc_ink_secondary" />
-
-                <ImageView
-                    android:id="@+id/imgCloseSearch"
-                    android:layout_width="@dimen/fourty_eight"
-                    android:layout_height="@dimen/fourty_eight"
-                    android:background="@drawable/sc_msg_round_ghost"
-                    android:contentDescription="@string/sc_nb_close_search"
-                    android:padding="@dimen/fifteen"
-                    android:src="@drawable/ic_sc_x_bold"
-                    app:tint="@color/sc_ink" />
-            </LinearLayout>
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcyHomeWorkReport"

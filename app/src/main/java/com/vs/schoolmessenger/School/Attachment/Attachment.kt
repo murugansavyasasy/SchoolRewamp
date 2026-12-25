@@ -1,21 +1,16 @@
 package com.vs.schoolmessenger.School.Attachment
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Color
-import android.graphics.Matrix
 import android.graphics.drawable.ColorDrawable
-import android.media.ExifInterface
 import android.media.MediaPlayer
 import android.media.MediaRecorder
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
@@ -23,11 +18,9 @@ import android.provider.OpenableColumns
 import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.webkit.MimeTypeMap
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -37,19 +30,18 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
 import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.google.gson.reflect.TypeToken
 import com.vs.schoolmessenger.AWS.AwsUploadingPreSigned
 import com.vs.schoolmessenger.AWS.UploadCallback
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
-import com.vs.schoolmessenger.CommonScreens.ImagePickingAdapter
-import com.vs.schoolmessenger.CommonScreens.OnImageClickListener
 import com.vs.schoolmessenger.CommonScreens.SchoolList.SchoolList
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.RecipientActivity
 import com.vs.schoolmessenger.R
@@ -57,6 +49,11 @@ import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Repository.RestClient
 import com.vs.schoolmessenger.School.Attachment.DataClass.AttachmentDataReport
+import com.vs.schoolmessenger.School.Attachment.DataClass.files
+import com.vs.schoolmessenger.School.Homework.clearErrorsOnTyping
+import com.vs.schoolmessenger.School.Homework.isFilled
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
 import com.vs.schoolmessenger.Utils.AwsUploadedFiles
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.M_ATTACHMENTS
@@ -65,7 +62,10 @@ import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.ProgressDialogHelper
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.AttachmentBinding
+import com.vs.schoolmessenger.databinding.FilesHistoryButtonBinding
 import com.vs.schoolmessenger.util.VimeoVideoUpload
 import java.io.File
 import java.io.FileOutputStream
@@ -74,8 +74,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View.OnClickListener,
-    VimeoVideoUpload.UploadCompletionListener {
+/** Files: title, description and the files to send. An old one is edited here too. */
+class Attachment : BaseActivity<AttachmentBinding>(), VimeoVideoUpload.UploadCompletionListener {
 
     override fun getViewBinding(): AttachmentBinding {
         return AttachmentBinding.inflate(layoutInflater)
@@ -89,6 +89,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
         private const val PICK_AUDIO_REQUEST = 1005
         private const val RECORD_AUDIO_PERMISSION_REQUEST_CODE = 201
         private const val MAX_AUDIO_DURATION_MS = 180_000   // picked audio: 3 minutes max
+        private const val SMALL_PRINTS_FROM = 3
     }
 
     // Voice recorder state
@@ -97,7 +98,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
     private var isRecording = false
     private var audioPermissionDeniedCount = 0
 
-    private var attachmentDataList: List<AttachmentDataReport>? = null
+    private var editedFile: AttachmentDataReport? = null
     private var isUserDetails: UserDetails? = null
     var isMultipleSchool = false
     private var appViewModel: App? = null
@@ -105,11 +106,15 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
     private var pickImagesLauncher: ActivityResultLauncher<PickVisualMediaRequest>? = null
     private var pickVideoLauncher: ActivityResultLauncher<PickVisualMediaRequest>? = null
     var isAccessToken = ""
-    var isAttachmentPosition = 0
     private var isStaffDetails: StaffDetails? = null
     private var cameraImageFilePath: String? = null
     private val CAMERA_PERMISSION_REQUEST_CODE = 200
-    private var mAdapter: ImagePickingAdapter? = null
+
+    /** Item 0 of Constant.selectedFiles: the upload removes the first item before it sends the files. */
+    private var placeholder: FileItem? = null
+
+    /** The files of this screen, for when another screen emptied Constant.selectedFiles. */
+    private var ownFiles = emptyList<FileItem>()
     val isVideoSelectedArrayList = mutableListOf<FileItem>()
     var isTotalSelectedItem = 0
     var isAwsUploadingPreSigned: AwsUploadingPreSigned? = null
@@ -117,31 +122,20 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-        Constant.Remaining = MAX_FILES
-        binding.btnChooseRecipient.setOnClickListener(this)
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.rytHistory.setOnClickListener(this)
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        binding.toolbarLayout.layoutCreateSlot.visibility = View.GONE
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
 
         isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener(this)
+        isUserDetails = SharedPreference.getUserDetails(this)
+        isAccessToken = isStaffDetails?.access_token.orEmpty()
+        isMultipleSchool = (isUserDetails?.staff_details?.size ?: 0) > 1
+        isAwsUploadingPreSigned = AwsUploadingPreSigned()
+        startFileList()
+        setupPage()
+
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
-        isAwsUploadingPreSigned = AwsUploadingPreSigned()
-        saveDrawableToCache(R.drawable.attachment_with_bg)?.let {
-            Constant.selectedFiles.add(
-                FileItem(
-                    it, FileType.IMAGE
-                )
-            )
-        }
-
         pickImagesLauncher =
             registerForActivityResult(
                 ActivityResultContracts.PickMultipleVisualMedia(Constant.isFilesAllow)
@@ -150,7 +144,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
                 if (uris.isEmpty()) return@registerForActivityResult
 
                 if (uris.size > Constant.isFilesAllow) {
-                    Toast.makeText(this, "Maximum 10 images allowed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.max_10_files_allowed), Toast.LENGTH_SHORT).show()
                 }
 
                 val limitedUris = uris.take(Constant.isFilesAllow)
@@ -166,31 +160,87 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
                 if (uris.isEmpty()) return@registerForActivityResult
 
                 if (uris.size > Constant.isVideoAllow) {
-                    Toast.makeText(this, "Only 2 videos allowed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.only_2_videos_are_allowed), Toast.LENGTH_SHORT).show()
                     return@registerForActivityResult
                 }
 
                 handleSelectedImages(uris, Constant.VIDEO)
             }
 
-        isUserDetails = SharedPreference.getUserDetails(this)
-
-        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        isMultipleSchool = isUserDetails!!.staff_details.size > 1
-
-
-
         appViewModel!!.isEditAttachment?.observe(this) { response ->
             Constant.hideLoading(this@Attachment)
-            if (response != null) {
-                Log.d("Response", response.status.toString())
-                Constant.showTopAlertPopup(response.message, this)
-            }
+            if (response?.status == true) FilesPopups.done(this, response.message)
+            else FilesPopups.failed(this, response?.message)
         }
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this)
-        binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-        binding.rcyImages.adapter = mAdapter
+    }
+
+    private fun setupPage() {
+        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
+        FilesHistoryButtonBinding.inflate(layoutInflater, binding.toolbarLayout.rlaStudentName, true)
+        val touchGap = resources.getDimensionPixelSize(R.dimen.four)
+        binding.toolbarLayout.rlaStudentName.updatePadding(top = touchGap, bottom = touchGap)
+        binding.toolbarLayout.rlaStudentName.setOnClickListener {
+            startActivity(Intent(this, AttachmentReport::class.java))
+        }
+        binding.fields.clearErrorsOnTyping()
+        binding.fields.edtDescription.minHeight = resources.getDimensionPixelSize(R.dimen.one_fifty)
+        NoticeBoardUi.markRequired(binding.lblFiles)
+        binding.lytFilesLabel.stackOnLargeText()
+        binding.btnAdd.setOnClickListener {
+            currentFocus?.clearFocus() // or the keyboard is back over the new files
+            showBottomDialog()
+        }
+        binding.btnNext.setOnClickListener { goNext() }
+    }
+
+    /** An empty list with only the placeholder in it. */
+    private fun startFileList() {
+        placeholder = saveDrawableToCache(R.drawable.attachment_with_bg)?.let { FileItem(it, FileType.IMAGE) }
+        Constant.selectedFiles.clear()
+        Constant.isAwsUploadedFiles.clear()
+        placeholder?.let(Constant.selectedFiles::add)
+    }
+
+    /** Draws the chosen files, with Add after them, and what the footer says about them. */
+    private fun showFiles() {
+        updateRemainingCount()
+        val files = Constant.selectedFiles.drop(1)
+        val size = resources.getDimensionPixelSize(
+            if (files.size < SMALL_PRINTS_FROM) R.dimen.hundred_eight else R.dimen.eighty_eight
+        )
+        binding.lytFiles.showPrints(files, size, onOpen = { openFile(files, it) }, onRemove = ::removeFile)
+        binding.lytFiles.addView(binding.btnAdd)
+        binding.btnAdd.updateLayoutParams {
+            width = size
+            height = size
+        }
+
+        if (files.isNotEmpty()) showFilesError(false)
+        binding.lblFileCount.text = if (files.isEmpty()) getString(R.string.sc_fl_none)
+        else resources.getQuantityString(R.plurals.sc_hw_n_attachments, files.size, files.size)
+        binding.lblNextStep.isVisible = editedFile == null || files.isEmpty()
+        binding.lblNextStep.setText(
+            when {
+                files.isEmpty() -> R.string.sc_fl_add_error
+                choosesSchool() -> R.string.sc_fl_next_school
+                else -> R.string.sc_fl_next_who
+            }
+        )
+    }
+
+    private fun openFile(files: List<FileItem>, index: Int) = NoticeBoardUi.openFile(
+        this, files, files[index], inViewer = setOf(FileType.IMAGE, FileType.VIDEO, FileType.AUDIO)
+    )
+
+    private fun removeFile(index: Int) {
+        Constant.selectedFiles.removeAt(index + 1) // after the placeholder
+        showFiles()
+    }
+
+    private fun showFilesError(isShown: Boolean) {
+        binding.lytFiles.isActivated = isShown
+        binding.lblFilesError.isVisible = isShown
     }
 
     private fun handleSelectedImages(uris: List<Uri>, fileType: String) {
@@ -200,7 +250,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
         if (uris.size > Constant.isFileLimit) {
             Toast.makeText(
                 this,
-                "You can select only $Constant.isFileLimit files",
+                getString(R.string.max_10_files_allowed),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -258,7 +308,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
                     if (videoCount >= 2) {
                         Toast.makeText(
                             this,
-                            "Only 2 videos are allowed",
+                            getString(R.string.only_2_videos_are_allowed),
                             Toast.LENGTH_SHORT
                         ).show()
                         return@forEach
@@ -274,7 +324,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
                 Log.d("SelectedFile", "URI: $uri, Type: $type")
             }
 
-            mAdapter?.notifyDataSetChanged()
+            showFiles()
 
             val addedCount = Constant.selectedFiles.size - previousCount
             val totalCount = Constant.selectedFiles.size
@@ -389,12 +439,6 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
         Constant.isAwsUploadedFiles.clear()
         Constant.Remaining = MAX_FILES
         super.onBackPressed()
-    }
-
-    override fun onImageClick(position: Int) {
-        if (position == 0) {
-            showBottomDialog()
-        }
     }
 
     private fun openAlbumSelectActivity(isFileType: String) {
@@ -554,7 +598,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
         } catch (e: Exception) {
             Toast.makeText(
                 this,
-                "Camera not available on this device",
+                getString(R.string.camera_not_available_on_this_device),
                 Toast.LENGTH_SHORT
             ).show()
             Log.e("CameraError", "Camera launch failed", e)
@@ -686,7 +730,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
                 addPickedAudio(uri)
             }
         }
-        mAdapter?.notifyDataSetChanged()
+        showFiles()
     }
 
     // ---------------------------------------------------------------- voice picker (as HomeWorkCreate)
@@ -878,7 +922,7 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
             if (file.exists() && file.length() > 0) {
                 if (Constant.selectedFiles.size < MAX_FILES + 1) {
                     Constant.selectedFiles.add(FileItem(path, FileType.AUDIO))
-                    mAdapter?.notifyDataSetChanged()
+                    showFiles()
                     updateRemainingCount()
                     Toast.makeText(this, getString(R.string.audio_recorded_and_added), Toast.LENGTH_SHORT).show()
                 } else {
@@ -959,95 +1003,31 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
         )
     }
 
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.imgBack -> onBackPressed()
+    private fun goNext() {
+        val hasFiles = Constant.selectedFiles.size > 1
+        showFilesError(!hasFiles)
+        if (!binding.fields.isFilled() || !hasFiles) return
 
-            R.id.rytHistory -> startActivity(Intent(this, AttachmentReport::class.java))
-
-            R.id.btnChooseRecipient -> {
-                Log.d("Final_selection", Constant.selectedFiles.size.toString())
-                if (binding.btnChooseRecipient.text.toString() == getString(R.string.update_attachment)) {
-                    showSendConfirmationDialog(true)
-                } else {
-                    Constant.isCommonTitle = binding.edtTitle.text.toString()
-                    Constant.isCommonDescription = binding.edtDescription.text.toString()
-                    isGoToRecipient()
-                }
+        if (editedFile != null) {
+            FilesPopups.confirmUpdate(this) {
+                ProgressDialogHelper.show(this)
+                isUploadFilesInServer(Constant.file_)
             }
-
+            return
         }
+        Constant.isCommonTitle = binding.fields.edtTitle.text.toString()
+        Constant.isCommonDescription = binding.fields.edtDescription.text.toString()
+        val next = if (choosesSchool()) SchoolList::class.java else RecipientActivity::class.java
+        startActivity(
+            Intent(this, next).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        )
     }
 
-    private fun isGoToRecipient() {
-
-        val title = binding.edtTitle.text.toString().trim()
-        val description = binding.edtDescription.text.toString().trim()
-        if (title.isEmpty()) {
-            binding.edtTitle.error = getString(R.string.This_field_required)
-            binding.edtTitle.requestFocus()
-            return
-        }
-        if (description.isEmpty()) {
-            binding.edtDescription.error = getString(R.string.This_field_required)
-            binding.edtDescription.requestFocus()
-            return
-        }
-
-        if (Constant.selectedFiles.isEmpty() || Constant.selectedFiles.size == 1) {
-            Constant.showValidationAlertPopup(
-                getString(R.string.alert),
-                getString(R.string.Pick_atlease_one_file),
-                this
-            )
-            return
-        }
-
-        val isStaffRole = isUserDetails!!.staff_role
-        if (isMultipleSchool) {
-            if (isStaffRole == Constant.isGroupHeadRole || isStaffRole == Constant.isPrincipalRole || isStaffRole == Constant.isAdminRole
-            ) {
-                val intent = Intent(this, SchoolList::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-                startActivity(intent)
-            } else {
-                val intent = Intent(this, RecipientActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-                startActivity(intent)
-            }
-        } else {
-            val intent = Intent(this, RecipientActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            startActivity(intent)
-        }
-    }
-
-
-    fun showSendConfirmationDialog(isHomeWorkUpdate: Boolean) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-        alertMessage.text = getString(R.string.are_you_sure_want_to_update_this_attachment)
-
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
-            alertDialog.dismiss()
-            ProgressDialogHelper.show(this)
-//            ProgressDialogHelper.updateProgress(10)
-            isUploadFilesInServer(Constant.file_)
-        }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
+    /** Heads and admins of more than one school choose the school first, everybody else who gets it. */
+    private fun choosesSchool(): Boolean {
+        val role = isUserDetails?.staff_role
+        return isMultipleSchool &&
+                (role == Constant.isGroupHeadRole || role == Constant.isPrincipalRole || role == Constant.isAdminRole)
     }
 
     fun isUploadFilesInServer(isFileType: String?) {
@@ -1275,46 +1255,22 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
     }
 
 
-    fun isEditProcess(data: List<AttachmentDataReport>?) {
-
-        Constant.isAwsUploadedFiles.clear()
-        Constant.selectedFiles.clear()
-        saveDrawableToCache(R.drawable.attachment_with_bg)?.let {
-            Constant.selectedFiles.add(
-                FileItem(
-                    it, FileType.IMAGE
-                )
-            )
-        }
-        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-        binding.rytAttachment.visibility = View.VISIBLE
-        binding.edtTitle.setText(data!!.get(isAttachmentPosition).title)
-        binding.edtDescription.setText(data.get(isAttachmentPosition).description)
-
-        if (data.get(isAttachmentPosition).file_path.isNotEmpty()) {
-            val mappedList = data.get(isAttachmentPosition).file_path.map { filePath ->
-                val fileType = try {
-                    FileType.valueOf(filePath.type.uppercase())
-                } catch (e: IllegalArgumentException) {
-                    FileType.OTHER
-                }
-                FileItem(path = filePath.url, type = fileType)
-            }
-            Constant.selectedFiles.addAll(mappedList)
-        }
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this)
-        binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-        binding.rcyImages.adapter = mAdapter
+    private fun showEditedFile(file: AttachmentDataReport) {
+        binding.toolbarLayout.rlaStudentName.isVisible = false
+        binding.btnNext.setText(R.string.Update)
+        binding.fields.edtTitle.setText(file.title)
+        binding.fields.edtDescription.setText(file.description)
+        startFileList()
+        Constant.selectedFiles.addAll(file.files)
     }
 
     fun isUpdateAttachment() {
         RestClient.changeApiBaseUrl(SharedPreference.getBaseUrl(this).toString())
         val jsonObject = JsonObject()
         val filePathArray = JsonArray()
-        jsonObject.addProperty(APIKeyNames.id, attachmentDataList!!.get(isAttachmentPosition).id)
-        jsonObject.addProperty(APIKeyNames.title, binding.edtTitle.text.toString())
-        jsonObject.addProperty(APIKeyNames.description, binding.edtDescription.text.toString())
+        jsonObject.addProperty(APIKeyNames.id, editedFile?.id)
+        jsonObject.addProperty(APIKeyNames.title, binding.fields.edtTitle.text.toString())
+        jsonObject.addProperty(APIKeyNames.description, binding.fields.edtDescription.text.toString())
         jsonObject.addProperty(APIKeyNames.iframe, "")
         jsonObject.addProperty(APIKeyNames.file_size, "")
         for (i in Constant.isAwsUploadedFiles.indices) {
@@ -1326,22 +1282,24 @@ class Attachment : BaseActivity<AttachmentBinding>(), OnImageClickListener, View
             filePathArray.add(isSelectedObject)
         }
         jsonObject.add(APIKeyNames.file_path, filePathArray)
-        appViewModel?.isAttachmentUpdate(isAccessToken!!, jsonObject, this)
+        appViewModel?.isAttachmentUpdate(isAccessToken, jsonObject, this)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        ownFiles = Constant.selectedFiles.toList()
     }
 
     override fun onResume() {
         super.onResume()
-        if (Constant.isClickEdit) {
-            binding.btnChooseRecipient.text = getString(R.string.update_attachment)
+        val edited = intent.getStringExtra(Constant.attachment_data)
+        if (Constant.isClickEdit && !edited.isNullOrEmpty()) {
             Constant.isClickEdit = false
-
-            val json = intent.getStringExtra(Constant.attachment_data)
-            if (!json.isNullOrEmpty()) {
-                val listType = object : TypeToken<List<AttachmentDataReport>>() {}.type
-                attachmentDataList = Gson().fromJson<List<AttachmentDataReport>>(json, listType)
-                isAttachmentPosition = intent.getIntExtra("isPosition", -1)
-                isEditProcess(attachmentDataList)
-            }
+            editedFile = Gson().fromJson(edited, AttachmentDataReport::class.java).also(::showEditedFile)
+        } else if (ownFiles.isNotEmpty() && Constant.selectedFiles.firstOrNull() != placeholder) {
+            Constant.selectedFiles.clear()
+            Constant.selectedFiles.addAll(ownFiles)
         }
+        showFiles()
     }
 }

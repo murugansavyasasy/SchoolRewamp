@@ -1,157 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files history (AttachmentReport) -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_white">
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
-        <include
-            android:id="@+id/toolbarLayout"
-            layout="@layout/school_side_tool_bar" />
+    <LinearLayout
+        android:id="@+id/lytFilters"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
 
-        <RelativeLayout
-            android:id="@+id/rytAttachmentReport"
+        <!-- only for someone who works at more than one school -->
+        <TextView
+            android:id="@+id/lblSchool"
+            style="@style/SC.Text.DropdownField"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/toolbarLayout"
-            android:visibility="visible">
+            android:layout_marginTop="@dimen/ten"
+            android:layout_marginBottom="@dimen/seven"
+            android:visibility="gone"
+            app:drawableEndCompat="@drawable/ic_sc_tp_caret_down"
+            app:drawableStartCompat="@drawable/ic_sc_nb_buildings_duo"
+            tools:text="@string/sc_nb_all_schools"
+            tools:visibility="visible" />
 
-            <RelativeLayout
-                android:id="@+id/rytSpinner"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/sc_msg_select_row"
-                android:gravity="center"
-                android:visibility="gone"
-                android:paddingStart="@dimen/six"
-                android:paddingEnd="@dimen/fourteen">
+        <include
+            android:id="@+id/lytSearch"
+            layout="@layout/layout_search_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/seven"
+            android:layout_marginBottom="@dimen/seven"
+            android:visibility="gone" />
+    </LinearLayout>
 
-                <Spinner
-                    android:id="@+id/schoollistfilter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minHeight="@dimen/sc_field_h"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/three"
-                    android:layout_toStartOf="@+id/schoollistfilterimg"
-                    android:background="@null"
-                    android:drawSelectorOnTop="true"
-                    android:paddingVertical="@dimen/five" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcyAttachment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/seven"
+        android:paddingBottom="@dimen/twenty"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lytFilters"
+        tools:listitem="@layout/item_files_history" />
 
-                <ImageView
-                    android:id="@+id/schoollistfilterimg"
-                    android:layout_width="@dimen/twenty"
-                    android:layout_height="@dimen/twenty"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:src="@drawable/ic_sr_caret_down">
-
-                </ImageView>
-            </RelativeLayout>
-
-
-            <LinearLayout
-                android:id="@+id/search"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/sc_field_h"
-                android:layout_below="@+id/rytSpinner"
-                android:layout_margin="@dimen/ten"
-                android:layout_marginTop="@dimen/five"
-                android:background="@drawable/gray_bg_radius"
-                android:gravity="center"
-                android:padding="@dimen/five"
-                android:visibility="gone">
-
-                <ImageView
-                    android:layout_width="@dimen/twenty_five"
-                    android:layout_height="@dimen/twenty_five"
-                    android:alpha="0.4"
-                    android:src="@drawable/search_icon"></ImageView>
-
-                <EditText
-                    android:id="@+id/edtSearch"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/five"
-                    android:background="@null"
-                    android:hint="@string/search"
-                    android:imeOptions="actionDone"
-                    android:maxLines="1"
-                    android:scrollHorizontally="true"
-                    android:singleLine="true"
-                    android:text=""
-                    android:textSize="@dimen/fifteen_sp">
-
-                </EditText>
-
-
-            </LinearLayout>
-
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rcyAttachment"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/search"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/five"
-                android:layout_marginEnd="@dimen/ten">
-
-            </androidx.recyclerview.widget.RecyclerView>
-
-        </RelativeLayout>
-
+    <ScrollView
+        android:id="@+id/lytEmpty"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lytFilters">
 
         <LinearLayout
-            android:id="@+id/lytList"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@+id/rytAttachmentReport"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/twenty_eight"
+            android:paddingTop="@dimen/fifty_six"
+            android:paddingEnd="@dimen/twenty_eight"
+            android:paddingBottom="@dimen/twenty">
 
             <ImageView
-                android:id="@+id/nomessage"
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:layout_centerInParent="true"
-                android:layout_gravity="center"
-                android:src="@drawable/no_files_message"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp"
-                android:visibility="gone" />
+                android:id="@+id/imgEmpty"
+                android:layout_width="@dimen/sixty_four"
+                android:layout_height="@dimen/sixty_four"
+                android:background="@drawable/sc_msg_round_soft"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/eighteen"
+                app:tint="@color/sc_primary_strong"
+                tools:src="@drawable/ic_sc_search" />
 
             <TextView
-                android:id="@+id/txtNoData"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
+                android:id="@+id/lblEmpty"
+                style="@style/SC.Text.Title"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/no_list_found"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp"
+                android:layout_marginTop="@dimen/fourteen"
+                android:accessibilityLiveRegion="polite"
+                android:textAlignment="center"
+                tools:text="No files match “abc”" />
+
+            <TextView
+                android:id="@+id/lblEmptyHelp"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:text="@string/sc_nb_no_match_hint"
+                android:textAlignment="center"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp" />
+
+            <TextView
+                android:id="@+id/lblTryAgain"
+                style="@style/SC.Button"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="@dimen/sixteen"
+                android:background="@drawable/sc_pill_soft"
+                android:text="@string/sc_try_again"
+                android:textColor="@color/sc_primary_strong"
                 android:visibility="gone" />
-
-
         </LinearLayout>
-
-    </RelativeLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

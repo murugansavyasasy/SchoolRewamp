@@ -20,7 +20,7 @@ import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Assignment.DataClass.AssignmentData
 import com.vs.schoolmessenger.School.Assignment.Model.StudentSubmission
 import com.vs.schoolmessenger.School.Assignment.Utils.TpTaskCard
-import com.vs.schoolmessenger.School.Event.ChildHomeWorkStandard.SchoolNameTarget
+import com.vs.schoolmessenger.School.Event.ChildHomeWorkStandard.receiverNames
 import com.vs.schoolmessenger.CommonScreens.CommonFileData
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
@@ -137,7 +137,7 @@ class TaskDetail : BaseActivity<TpTaskDetailBinding>() {
         appViewModel!!.getassignmentchildhomework?.observe(this) { response ->
             val data = response?.data
             if (response == null || !response.status || data.isNullOrEmpty()) return@observe
-            val names = data.flatMap { target -> target.name.orEmpty().flatMap { targetNames(it) } }
+            val names = data.receiverNames()
             binding.flxTargets.removeAllViews()
             names.forEach { name ->
                 val chip = LayoutInflater.from(this)
@@ -150,18 +150,6 @@ class TaskDetail : BaseActivity<TpTaskDetailBinding>() {
                 .joinToString(", ") { it.lowercase().replaceFirstChar(Char::titlecase) }
             binding.lnrSentTo.visibility = if (names.isEmpty()) View.GONE else View.VISIBLE
         }
-    }
-
-    // One chip per standard / institute / group / section; a student or staff target is its name.
-    private fun targetNames(target: SchoolNameTarget): List<String> = when {
-        !target.standardList.isNullOrEmpty() -> target.standardList
-        !target.institute.isNullOrEmpty() -> target.institute
-        !target.group.isNullOrEmpty() -> target.group
-        !target.sectionList.isNullOrEmpty() -> target.sectionList
-        !target.name.isNullOrBlank() -> listOf(
-            listOfNotNull(target.name, target.std, target.sec).filter { it.isNotBlank() }.joinToString(" - ")
-        )
-        else -> emptyList()
     }
 
     private fun setupSubmissions() {

@@ -25,4 +25,7 @@
         <attr name="marker_text_color" format="color" />
         <attr name="marker_text_padding" format="dimension" />
     </declare-styleable>
+    <declare-styleable name="FilesSheetLayout">
+        <attr name="foldSize" format="dimension" />
+    </declare-styleable>
 </resources>

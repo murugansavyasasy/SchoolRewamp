@@ -2930,10 +2930,8 @@ class SchoolServices {
                         "GetChildAttendanceReportData Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        val status = response.body()!!.status
-                        isAttachmentResponse.postValue(response.body())
-                    }
+                    // null on a server error, so the screen can stop loading
+                    isAttachmentResponse.postValue(response.body()?.takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -3804,12 +3802,7 @@ class SchoolServices {
                         "GetMessagesStaff Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getattachmentchildhomework.postValue(response.body())
-                        }
-                    }
+                    getattachmentchildhomework.postValue(if (response.code() == 200) response.body() else null)
                 }
 
                 override fun onFailure(

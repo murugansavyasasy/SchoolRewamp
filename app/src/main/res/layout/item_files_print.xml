@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One file as a print: the photo, or the icon and type of any other file (FilePrints.kt) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <FrameLayout
+        android:id="@+id/lytPrint"
+        android:layout_width="@dimen/hundred_eight"
+        android:layout_height="@dimen/hundred_eight"
+        android:layout_marginTop="@dimen/twele"
+        android:layout_marginEnd="@dimen/twele"
+        android:background="@drawable/sc_fl_print"
+        android:elevation="@dimen/one"
+        android:foreground="?attr/selectableItemBackground"
+        android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+        android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+        android:padding="@dimen/five"
+        tools:targetApi="p">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgFile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/SC.Shape.R10" />
+
+        <ImageView
+            android:id="@+id/imgFilePlay"
+            android:layout_width="@dimen/thirty_two"
+            android:layout_height="@dimen/thirty_two"
+            android:layout_gravity="center"
+            android:background="@drawable/sc_nb_round_white"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/nine"
+            android:src="@drawable/ic_sc_play_fill"
+            android:visibility="gone"
+            app:tint="@color/sc_primary_strong" />
+
+        <LinearLayout
+            android:id="@+id/lytFileType"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/sc_nb_soft_r10"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imgFileIcon"
+                android:layout_width="@dimen/thirty_two"
+                android:layout_height="@dimen/thirty_two"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/lblFileType"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_sp"
+                tools:text="PDF" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/btnRemove"
+        android:layout_width="@dimen/fourty_eight"
+        android:layout_height="@dimen/fourty_eight"
+        android:layout_gravity="top|end"
+        android:contentDescription="@string/sc_nb_remove_attachment"
+        android:elevation="@dimen/two"
+        android:outlineProvider="none"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="@dimen/twenty_six"
+            android:layout_height="@dimen/twenty_six"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="@dimen/four"
+            android:layout_marginEnd="@dimen/four"
+            android:background="@drawable/sc_fl_remove"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/seven"
+            android:src="@drawable/ic_sc_x_bold"
+            app:tint="@color/white" />
+    </FrameLayout>
+</FrameLayout>

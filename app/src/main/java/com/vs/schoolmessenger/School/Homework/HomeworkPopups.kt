@@ -40,9 +40,12 @@ object HomeworkPopups {
             }
         }
 
-    /** Sent or updated: [message] of the API, then back to the dashboard. */
-    fun done(activity: Activity, message: String) = show(activity) { popup, dialog ->
+    /** Sent or updated: [message] of the API, then back to the dashboard. [decorate] can change the picture. */
+    fun done(
+        activity: Activity, message: String, decorate: (HomeworkPopupBinding) -> Unit = {}
+    ) = show(activity) { popup, dialog ->
         dialog.setCancelable(false)
+        decorate(popup)
         popup.imgSent.isVisible = true
         popup.lblPopupTitle.setText(R.string.sc_tp_success_title)
         popup.lblPopupText.text = message
@@ -59,7 +62,8 @@ object HomeworkPopups {
         }
     }
 
-    private fun show(activity: Activity, fill: (HomeworkPopupBinding, Dialog) -> Unit) {
+    /** Opens the popup after [fill] has written in it. */
+    fun show(activity: Activity, fill: (HomeworkPopupBinding, Dialog) -> Unit) {
         val (dialog, view) = PtmPopups.dialog(activity, R.layout.homework_popup)
         fill(HomeworkPopupBinding.bind(view), dialog)
         val widest = activity.resources.getDimensionPixelSize(R.dimen.sc_picker_max_w)

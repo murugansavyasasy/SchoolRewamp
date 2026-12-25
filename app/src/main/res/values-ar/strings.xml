@@ -2508,4 +2508,24 @@
         <item quantity="many">%d مرفقًا</item>
         <item quantity="other">%d مرفق</item>
     </plurals>
+
+    <!-- ===== Files ===== -->
+    <string name="sc_fl_send_to">إرسال الملف إلى</string>
+    <string name="sc_fl_types">صور وPDF وفيديو والمزيد</string>
+    <string name="sc_fl_add_error">أضف ملفًا واحدًا على الأقل</string>
+    <string name="sc_fl_none">لا يوجد مرفق بعد</string>
+    <string name="sc_fl_next_school">التالي: اختر المدرسة</string>
+    <string name="sc_fl_next_who">التالي: اختر من يستلمه</string>
+    <string name="sc_fl_tick">حدد صفًا لإرسال الملف.</string>
+    <string name="sc_fl_and">%1$s و%2$s</string>
+    <string name="sc_fl_no_match">لا توجد ملفات تطابق "%1$s"</string>
+    <string name="sc_fl_search">ابحث في الملفات</string>
+    <plurals name="sc_fl_gets">
+        <item quantity="zero">يستلم هذا الملف: %1$s.</item>
+        <item quantity="one">يستلم هذا الملف: %1$s.</item>
+        <item quantity="two">يستلم هذا الملف: %1$s.</item>
+        <item quantity="few">يستلم هذا الملف: %1$s.</item>
+        <item quantity="many">يستلم هذا الملف: %1$s.</item>
+        <item quantity="other">يستلم هذا الملف: %1$s.</item>
+    </plurals>
 </resources>

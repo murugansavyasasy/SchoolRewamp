@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files: track behind Entire School, Standards, Section, Groups and Staff -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/seventeen" />
+    <solid android:color="@color/sc_ss_go_bg" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_msg_pass_stroke" />
+</shape>

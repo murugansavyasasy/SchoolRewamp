@@ -67,6 +67,8 @@ import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.ApiCallRequest
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Assignment.DataClass.AssignmentSendingData
+import com.vs.schoolmessenger.School.Attachment.FilesPopups
+import com.vs.schoolmessenger.School.Attachment.FilesTarget
 import com.vs.schoolmessenger.School.Event.Model.EventDetails
 import com.vs.schoolmessenger.School.Homework.HomeworkPick
 import com.vs.schoolmessenger.School.Homework.HomeworkPopups
@@ -158,6 +160,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     private var totalFilesToUpload = 0
     private var isStaffSearchTab = false
     private var homework: HomeworkTarget? = null // only for Homework, it has its own page here
+    private var files: FilesTarget? = null // only for Files, it changes the look of this page
 
 
     override fun setupViews() {
@@ -199,6 +202,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             binding.toolbarLayout.lblSchoolName.visibility = View.GONE
         }
         if (SELECTED_MENU_ID == M_HOMEWORK) setupHomework()
+        if (SELECTED_MENU_ID == M_ATTACHMENTS) setupFiles()
 
         isGetAcademicYear()
 
@@ -241,11 +245,13 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 it.showYears(response?.data)
                 return@observe
             }
+            if (response == null) files?.let { showEmptyList(message = null) }
             response?.data?.let { academicList ->
                 val reorderedList = academicList.sortedByDescending { it.current_academic_year }
                 if (isAcademicYear == reorderedList) return@observe
                 isAcademicYear = reorderedList
                 isLoadAcademicYear(isAcademicYear)
+                files?.showYears(reorderedList)
                 isValidAcademicYear =
                     isAcademicYear?.any { it.current_academic_year } == true
                 isSelectedAcademicYear = isAcademicYear!![0].year
@@ -291,6 +297,9 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                     binding.lblCreatedOn.visibility = View.GONE
                 }
                 isLoadGroupData(isGetGroupListData)
+            } else if (files != null) {
+                isGetGroupListData = null
+                showEmptyList(message = null)
             }
         }
 
@@ -361,26 +370,13 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                         }
 
                     } else {
-                        binding.recyclerView.visibility = View.GONE
-                        binding.txtNoData.visibility = View.VISIBLE
-                        binding.rytStandardDropDown.visibility = View.GONE
-                        binding.chAllSelect.visibility = View.GONE
-                        binding.grouplabel.visibility = View.GONE
-                        binding.bottomLayout.visibility = View.GONE
-                        binding.txtNoData.text = response.message
-                        binding.nomessage.visibility = View.VISIBLE
-
+                        showEmptyList(response.message)
                     }
                 } else {
-                    binding.recyclerView.visibility = View.GONE
-                    binding.txtNoData.visibility = View.VISIBLE
-                    binding.rytStandardDropDown.visibility = View.GONE
-                    binding.chAllSelect.visibility = View.GONE
-                    binding.grouplabel.visibility = View.GONE
-                    binding.bottomLayout.visibility = View.GONE
-                    binding.txtNoData.text = response.message
-                    binding.nomessage.visibility = View.VISIBLE
+                    showEmptyList(response.message)
                 }
+            } else if (files != null) {
+                showEmptyList(message = null)
             }
         }
 
@@ -407,6 +403,9 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                     binding.nomessage.visibility = View.VISIBLE
                 }
                 isLoadStaffData(response.data)
+            } else if (files != null) {
+                isGetStaffListData = null
+                showEmptyList(message = null)
             }
         }
 
@@ -588,25 +587,18 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
         appViewModel!!.isAttachmentSend?.observe(this) { response ->
             Constant.hideLoading(this@RecipientActivity)
-            if (response != null) {
-
-                if (response.status) {
-                    Constant.showTopAlertPopup(response.message, this)
-                    val mobileNumber = SharedPreference.getMobileNumber(this)
-                    val jsonObject = JsonObject().apply {
-                        addProperty(APIKeyNames.mobile_number, mobileNumber)
-                        addProperty(APIKeyNames.activity, Constant.add_points_send_attachment)
-                        addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
-                        addProperty(APIKeyNames.menu_id, SELECTED_MENU_ID)
-                    }
-                    appViewModel?.isAddRewardPoints(isAccessToken ?: "", jsonObject, this)
-                } else {
-                    Constant.errorAlert(
-                        this,
-                        this.getString(R.string.Oops),
-                        response.message
-                    )
+            if (response?.status == true) {
+                FilesPopups.done(this, response.message)
+                val mobileNumber = SharedPreference.getMobileNumber(this)
+                val jsonObject = JsonObject().apply {
+                    addProperty(APIKeyNames.mobile_number, mobileNumber)
+                    addProperty(APIKeyNames.activity, Constant.add_points_send_attachment)
+                    addProperty(APIKeyNames.user_type, Constant.user_type_as_staff)
+                    addProperty(APIKeyNames.menu_id, SELECTED_MENU_ID)
                 }
+                appViewModel?.isAddRewardPoints(isAccessToken ?: "", jsonObject, this)
+            } else {
+                FilesPopups.failed(this, response?.message)
             }
         }
 
@@ -680,6 +672,21 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 }
             }
         }
+    }
+
+    /** This tab has nothing to choose: [message] of the API, or null when the server gave no answer. */
+    private fun showEmptyList(message: String?) {
+        isGetStandard = null
+        binding.recyclerView.visibility = View.GONE
+        binding.txtNoData.visibility = View.VISIBLE
+        binding.rytStandardDropDown.visibility = View.GONE
+        binding.chAllSelect.visibility = View.GONE
+        binding.grouplabel.visibility = View.GONE
+        binding.bottomLayout.visibility = View.GONE
+        binding.txtNoData.text = message ?: getString(R.string.something_went_wrong_please_try_again_later)
+        binding.nomessage.visibility = View.VISIBLE
+        renderMessagesAudience()
+        files?.showEmpty(hasAnswer = message != null)
     }
 
     private fun filter(text: String) {
@@ -863,7 +870,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         useStandardGrid(false)
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         isGroupStaffAdapter = GroupStaffAdapter(
-            false, data, this@RecipientActivity, this, Constant.isShimmerViewDisable, messagesRow = isMessages
+            false, data, this@RecipientActivity, this, Constant.isShimmerViewDisable, messagesRow = hasSelectedFooter
         )
         binding.recyclerView.adapter = isGroupStaffAdapter
         renderMessagesAudience()
@@ -874,7 +881,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         isGroupStaffAdapter = GroupStaffAdapter(
             true, isGetGroupListData, this@RecipientActivity, this, Constant.isShimmerViewDisable,
-            messagesRow = isMessages
+            messagesRow = hasSelectedFooter
         )
         binding.recyclerView.adapter = isGroupStaffAdapter
         renderMessagesAudience()
@@ -934,7 +941,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             isSection, this@RecipientActivity, this, Constant.isShimmerViewDisable
         )
         binding.recyclerView.adapter = isSectionAdapter
-
+        renderMessagesAudience()
     }
 
     private fun isLoadTheStandardData(isGetStandard: List<Standard>?) {
@@ -942,7 +949,12 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         binding.recyclerView.layoutManager =
             if (isMessages) GridLayoutManager(this, 4) else LinearLayoutManager(this)
         isStandardListAdapter = StandardListAdapter(
-            isGetStandard, this, this, Constant.isShimmerViewDisable, tile = isMessages
+            isGetStandard, this, this, Constant.isShimmerViewDisable,
+            rowLayout = when {
+                isMessages -> R.layout.item_msg_standard_tile
+                files != null -> R.layout.item_files_standard
+                else -> R.layout.group_list_item
+            }
         )
         binding.recyclerView.adapter = isStandardListAdapter
         renderMessagesAudience()
@@ -963,48 +975,37 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
                 lastSelectedPosition = position
                 adapter.selectedPosition = position
-                binding.nomessage.visibility = View.GONE
-                val selectedOption = isAcademicYear!![position]
-                isSelectedAcademicYear = selectedOption.year
-                isAcademicYearId = selectedOption.id
-                isCurrentAcademicYear = selectedOption.current_academic_year
-
-                Log.d(
-                    "DropdownMenu",
-                    "Clicked Standard Year: ID = ${selectedOption.id}, Year = ${selectedOption.year}, Current = ${selectedOption.current_academic_year}"
-                )
-
-                // Reset selections
-                isSectionSelectedIds.clear()
-                isStandardSelectedIds.clear()
-                isGroupSelectedIds.clear()
-                binding.subjectlabel.visibility = View.GONE
-                binding.rytSubjectDropDown.visibility = View.GONE
-                binding.rytLevelDropDown.visibility = View.GONE
-                selectedIds.clear()
-                binding.btnSpecificStudent.isEnabled = false
-                binding.btnSpecificStudent.background =
-                    ContextCompat.getDrawable(this@RecipientActivity, R.drawable.sc_btn_outline_state)
-                binding.chAllSelect.isChecked = false
-
-                when (isSelectedType) {
-                    1, 2 -> {
-                        isGetStandardSection()
-                    }
-
-                    3 -> {
-                        isGetGroupList()
-                    }
-
-                    4 -> {
-                        isGetStaffList()
-                    }
-                }
-
+                chooseAcademicYear(isAcademicYear!![position])
                 isFirstLoad = false
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {}
+        }
+    }
+
+    /** Another year: nothing is chosen any more, and the list of the open tab is loaded again. */
+    private fun chooseAcademicYear(year: AcademicYear) {
+        isSelectedAcademicYear = year.year
+        isAcademicYearId = year.id
+        isCurrentAcademicYear = year.current_academic_year
+        binding.nomessage.visibility = View.GONE
+
+        isSectionSelectedIds.clear()
+        isStandardSelectedIds.clear()
+        isGroupSelectedIds.clear()
+        binding.subjectlabel.visibility = View.GONE
+        binding.rytSubjectDropDown.visibility = View.GONE
+        binding.rytLevelDropDown.visibility = View.GONE
+        selectedIds.clear()
+        binding.btnSpecificStudent.isEnabled = false
+        binding.btnSpecificStudent.background =
+            ContextCompat.getDrawable(this, R.drawable.sc_btn_outline_state)
+        binding.chAllSelect.isChecked = false
+
+        when (isSelectedType) {
+            1, 2 -> isGetStandardSection()
+            3 -> isGetGroupList()
+            4 -> isGetStaffList()
         }
     }
 
@@ -1312,6 +1313,14 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         HomeworkPopups.confirm(this, pick, question, ::sendAfterConfirm)
     }
 
+    private fun setupFiles() {
+        binding.toolbarLayout.lblSchoolName.setText(R.string.sc_fl_send_to)
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        files = FilesTarget(binding, loadYears = ::isGetAcademicYear, loadYear = ::chooseAcademicYear)
+        setupSelectedFooter()
+        renderMessagesAudience()
+    }
+
     /** Redesign, Messages only: step 2 of 3 and the message being sent, with Edit back to the compose step. */
     private fun setupMessagesChrome() {
         if (SELECTED_MENU_ID != M_COMMUNICATION) return
@@ -1324,6 +1333,9 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     // ---- Messages step 2 "Choose audience" and step 3 "Review and send" (Messages only) ----
 
     private val isMessages get() = SELECTED_MENU_ID == M_COMMUNICATION
+
+    /** Messages and Files show what is selected next to the send button. */
+    private val hasSelectedFooter get() = isMessages || files != null
 
     /** School card, field labels, tiles and the footer summary + Review button. */
     private fun setupMessagesAudience() {
@@ -1362,20 +1374,11 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             bottomMargin = resources.getDimensionPixelSize(R.dimen.ten)
         }
         binding.scrollRytList.getChildAt(0).updatePadding(top = 0)
-        binding.chAllSelect.setTextColor(ContextCompat.getColor(this, R.color.sc_ink))
-        binding.chAllSelect.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
         binding.recyclerView.addItemDecoration(standardGridGap)
 
         // Footer: "Selected" + summary, and Review (no icon)
-        val dp22 = resources.getDimensionPixelSize(R.dimen.twenty_two)
-        binding.lnrMsgSelected.visibility = View.VISIBLE
+        setupSelectedFooter()
         binding.imgSendIcon.visibility = View.GONE
-        binding.rytSend.updateLayoutParams<LinearLayout.LayoutParams> {
-            width = LinearLayout.LayoutParams.WRAP_CONTENT
-            weight = 0f
-        }
-        binding.rytSend.minimumWidth = resources.getDimensionPixelSize(R.dimen.one_fifty)
-        binding.rytSend.updatePadding(left = dp22, right = dp22)
         binding.bottomLayout.updatePadding(bottom = resources.getDimensionPixelSize(R.dimen.twenty_four))
 
         binding.layoutMsgReview.btnReviewCancel.setOnClickListener { setMessagesReview(false) }
@@ -1386,11 +1389,32 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         renderMessagesAudience()
     }
 
-    /** Selection summary, Select-all position and the always-visible group / staff search, after any change. */
+    private fun setupSelectedFooter() {
+        binding.chAllSelect.setTextColor(ContextCompat.getColor(this, R.color.sc_ink))
+        binding.chAllSelect.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        val dp22 = resources.getDimensionPixelSize(R.dimen.twenty_two)
+        binding.lnrMsgSelected.visibility = View.VISIBLE
+        binding.rytSend.updateLayoutParams<LinearLayout.LayoutParams> {
+            width = LinearLayout.LayoutParams.WRAP_CONTENT
+            weight = 0f
+        }
+        binding.rytSend.minimumWidth = resources.getDimensionPixelSize(R.dimen.one_fifty)
+        binding.rytSend.updatePadding(left = dp22, right = dp22)
+    }
+
+    /**
+     * Messages and Files, after any change: selection summary, Select-all position and the always-visible group /
+     * staff search.
+     */
     private fun renderMessagesAudience() {
-        if (!isMessages) return
-        binding.lblMsgSelectedSummary.text = messagesTargetCount() ?: getString(R.string.sc_msg_none_yet)
+        if (!hasSelectedFooter) return
+        val selected = messagesTargetCount()
+        binding.lblMsgSelectedSummary.text = selected ?: getString(R.string.sc_msg_none_yet)
         binding.lnrMsgSelected.isVisible = !binding.btnSpecificStudent.isVisible
+        files?.let {
+            binding.enableSend(selected != null)
+            it.show(if (isSelectedType == 1) isGetStandard.orEmpty() else emptyList(), isStandardSelectedIds)
+        }
 
         // Select all sits on the heading row (as designed); on Section / Student it stays under
         // the standard dropdown, where it selects that standard's sections.
@@ -1434,6 +1458,14 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         return if (count == 0) null else resources.getQuantityString(plural, count, count)
     }
 
+    /** Names of the selection, none for the entire school. */
+    private fun selectedNames(): List<String> = when (isSelectedType) {
+        1 -> isStandardSelectedIds.map { it.name }
+        2 -> isSectionSelectedIds.map { it.name }
+        3, 4 -> isGroupSelectedIds.map { it.name }
+        else -> emptyList()
+    }
+
     /** Messages step 3: full-screen review in place of the confirmation pop-up ([note] = academic-year note). */
     private fun showMessagesReview(note: String) {
         val review = binding.layoutMsgReview
@@ -1443,12 +1475,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         review.lblReviewToSub.text = (binding.isSpinner.selectedItem as? AcademicYear)?.year
             ?.let { getString(R.string.sc_msg_year_line, it) }.orEmpty()
         review.lblReviewCount.text = messagesTargetCount().orEmpty()
-        review.lblReviewNames.text = when (isSelectedType) {
-            1 -> isStandardSelectedIds.joinToString(", ") { it.name }
-            2 -> isSectionSelectedIds.joinToString(", ") { it.name }
-            3, 4 -> isGroupSelectedIds.joinToString(", ") { it.name }
-            else -> ""
-        }
+        review.lblReviewNames.text = selectedNames().joinToString(", ")
         review.lblReviewNames.isVisible = review.lblReviewNames.text.isNotBlank()
         review.imgReviewTarget.setImageResource(
             when (isSelectedType) {
@@ -2058,6 +2085,14 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     fun showSendConfirmationDialog(isSelectTarget: String, isMessage: String) {
         if (isMessages) {
             showMessagesReview(isMessage)
+            return
+        }
+        if (files != null) {
+            // [isMessage] carries the note about a past academic year
+            val question = if (isCurrentAcademicYear) getString(R.string.sc_msg_review_question) else isMessage
+            FilesPopups.confirmSend(
+                this, messagesTargetCount().orEmpty(), selectedNames(), question, ::sendAfterConfirm
+            )
             return
         }
         val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
@@ -2696,4 +2731,3 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         )
     }
 }
-

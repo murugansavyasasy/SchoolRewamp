@@ -2420,4 +2420,19 @@
         <item quantity="one">ไฟล์แนบ %d ไฟล์</item>
         <item quantity="other">ไฟล์แนบ %d ไฟล์</item>
     </plurals>
+
+    <!-- ===== Files ===== -->
+    <string name="sc_fl_send_to">ส่งไฟล์ถึง</string>
+    <string name="sc_fl_types">รูปภาพ, PDF, วิดีโอ และอื่น ๆ</string>
+    <string name="sc_fl_add_error">เพิ่มอย่างน้อยหนึ่งไฟล์</string>
+    <string name="sc_fl_none">ยังไม่มีไฟล์แนบ</string>
+    <string name="sc_fl_next_school">ถัดไป: เลือกโรงเรียน</string>
+    <string name="sc_fl_next_who">ถัดไป: เลือกผู้รับ</string>
+    <string name="sc_fl_tick">เลือกชั้นเรียนเพื่อส่งไฟล์</string>
+    <string name="sc_fl_and">%1$s และ %2$s</string>
+    <string name="sc_fl_no_match">ไม่พบไฟล์ที่ตรงกับ “%1$s”</string>
+    <string name="sc_fl_search">ค้นหาไฟล์</string>
+    <plurals name="sc_fl_gets">
+        <item quantity="other">%1$s จะได้รับไฟล์นี้</item>
+    </plurals>
 </resources>

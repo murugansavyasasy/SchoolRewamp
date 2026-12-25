@@ -718,7 +718,7 @@
             android:name=".School.Attachment.Attachment"
             android:configChanges="uiMode|orientation|screenSize|keyboardHidden"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".CommonScreens.FilesViewActivity"
             android:configChanges="uiMode|orientation|screenSize"
@@ -768,11 +768,14 @@
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
         <activity
+            android:name=".School.Attachment.FilesDetail"
+            android:theme="@style/AppTheme" />
+        <activity
             android:name=".School.Attachment.AttachmentReport"
             android:configChanges="uiMode|orientation|screenSize"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".School.StudentDetails.StudentDetails"

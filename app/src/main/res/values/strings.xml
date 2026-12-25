@@ -2473,4 +2473,20 @@
         <item quantity="one">%d attachment</item>
         <item quantity="other">%d attachments</item>
     </plurals>
+
+    <!-- ===== Files ===== -->
+    <string name="sc_fl_send_to">Send the file to</string>
+    <string name="sc_fl_types">Image, PDF, video and more</string>
+    <string name="sc_fl_add_error">Add at least one file</string>
+    <string name="sc_fl_none">No attachment yet</string>
+    <string name="sc_fl_next_school">Next: choose the school</string>
+    <string name="sc_fl_next_who">Next: choose who gets it</string>
+    <string name="sc_fl_tick">Tick a standard to send the file.</string>
+    <string name="sc_fl_and">%1$s and %2$s</string>
+    <string name="sc_fl_no_match">No files match “%1$s”</string>
+    <string name="sc_fl_search">Search files</string>
+    <plurals name="sc_fl_gets">
+        <item quantity="one">%1$s gets this file.</item>
+        <item quantity="other">%1$s get this file.</item>
+    </plurals>
 </resources>

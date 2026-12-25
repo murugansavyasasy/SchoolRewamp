@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
+import androidx.annotation.LayoutRes
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.ShimmerUtil
@@ -15,12 +16,11 @@ class StandardListAdapter(
     private var listener: StandardListClickListener,
     private var context: Context,
     private var isLoading: Boolean,
-    // Messages audience: each standard is a tile (item_msg_standard_tile) in a 4-column grid
-    private val tile: Boolean = false
+    // Messages: a tile (item_msg_standard_tile), Files: item_files_standard. In both the checkbox shows the name
+    @LayoutRes private val rowLayout: Int = R.layout.group_list_item
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val TYPE_SHIMMER = 0
     private val TYPE_DATA = 1
-    private val rowLayout = if (tile) R.layout.item_msg_standard_tile else R.layout.group_list_item
     private val selectedIds = mutableSetOf<Int>()
     override fun getItemViewType(position: Int): Int {
         return if (isLoading) TYPE_SHIMMER else TYPE_DATA
@@ -50,12 +50,12 @@ class StandardListAdapter(
     }
 
     inner class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val lblGroupName: TextView = itemView.findViewById(R.id.lblgroupname)
+        private val lblGroupName: TextView? = itemView.findViewById(R.id.lblgroupname)
         private val chMultipleSchool: CheckBox = itemView.findViewById(R.id.chMultipleSchool)
 
         fun bind(data: Standard, position: Int) {
-            lblGroupName.text = data.name
-            if (tile) chMultipleSchool.text = data.name // the tile shows the name itself
+            lblGroupName?.text = data.name
+            if (rowLayout != R.layout.group_list_item) chMultipleSchool.text = data.name
 
             chMultipleSchool.setOnCheckedChangeListener(null)
             chMultipleSchool.isChecked = selectedIds.contains(data.id)

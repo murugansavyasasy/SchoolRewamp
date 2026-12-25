@@ -2,7 +2,6 @@ package com.vs.schoolmessenger.School.Homework
 
 import android.view.LayoutInflater
 import android.widget.TextView
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
 import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.NameAndIds
@@ -10,6 +9,8 @@ import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.NameAndIdsRespo
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.SectionList.Section
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.Standard
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.StandardResponse
+import com.vs.schoolmessenger.CommonScreens.SelectRecipient.enableSend
+import com.vs.schoolmessenger.CommonScreens.SelectRecipient.setupSendColors
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.LatestRequest
 import com.vs.schoolmessenger.Utils.ScDropdown
@@ -64,12 +65,9 @@ class HomeworkTarget(
         page.root.isVisible = true
         // large text: the footer would take half the page, the notebook shows the same
         screen.lnrMsgSelected.isVisible = !context.isLargeText
-        screen.rytSend.setBackgroundResource(R.drawable.sc_nb_cta)
-        val sendColor = AppCompatResources.getColorStateList(context, R.color.sc_btn_primary_text)
-        screen.lblSend.setTextColor(sendColor)
-        screen.imgSendIcon.imageTintList = sendColor
+        screen.setupSendColors()
 
-        page.lblYear.setOnClickListener {
+        page.lytYear.lblYear.setOnClickListener {
             ScDropdown.show(it, years.map(AcademicYear::year), years.indexOf(year)) { i -> chooseYear(years[i]) }
         }
         page.lblStandard.setOnClickListener {
@@ -88,7 +86,7 @@ class HomeworkTarget(
         }
         page.lblTryAgain.setOnClickListener { year?.let(::chooseYear) ?: loadYears() }
 
-        page.lytYear.stackOnLargeText()
+        page.lytYear.root.stackOnLargeText()
         setupLabel(page.rowStandard, R.string.sc_ob_standard)
         setupLabel(page.rowSection, R.string.sc_ob_section)
         setupLabel(page.rowSubject, R.string.sc_ob_subject)
@@ -117,13 +115,13 @@ class HomeworkTarget(
             screen.rytAcademicYear.isVisible = true
             return
         }
-        page.lytYear.isVisible = true
+        page.lytYear.root.isVisible = true
         chooseYear(years.first())
     }
 
     private fun chooseYear(chosen: AcademicYear) {
         year = chosen
-        page.lblYear.text = chosen.year
+        page.lytYear.lblYear.text = chosen.year
         chooseSections(emptyList())
         standardsRequest.ask(chosen.id)
     }
@@ -219,7 +217,7 @@ class HomeworkTarget(
         screen.lblMsgSelectedSummary.text =
             if (count == 0) context.getString(R.string.sc_hw_no_section)
             else context.resources.getQuantityString(R.plurals.sc_msg_n_sections, count, count)
-        listOf(screen.rytSend, screen.lblSend, screen.imgSendIcon).forEach { it.isEnabled = pick != null }
+        screen.enableSend(pick != null)
     }
 
     private fun write(line: TextView, value: String?) {

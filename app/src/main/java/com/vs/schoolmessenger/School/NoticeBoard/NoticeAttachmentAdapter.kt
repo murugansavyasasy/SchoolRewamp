@@ -1,24 +1,14 @@
 package com.vs.schoolmessenger.School.NoticeBoard
 
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.webkit.MimeTypeMap
-import android.widget.Toast
-import androidx.core.content.FileProvider
 import androidx.recyclerview.widget.RecyclerView
-import com.vs.schoolmessenger.CommonScreens.CommonFileData
-import com.vs.schoolmessenger.CommonScreens.FilesViewActivity
-import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.databinding.ItemNoticeAttachmentBinding
-import java.io.File
 
 /**
  * Notice compose attachments (Module 5 design): a row of 72dp tiles. [items] is Constant.selectedFiles, whose
@@ -63,37 +53,7 @@ class NoticeAttachmentAdapter(
         }
         b.root.setOnClickListener {
             val pos = holder.bindingAdapterPosition
-            if (pos > 0 && pos < items.size) open(items[pos])
-        }
-    }
-
-    /** Photos / videos and uploaded files open in the common viewer; other picked files in an app that can show them. */
-    private fun open(item: FileItem) {
-        val uploaded = item.path.startsWith("http://") || item.path.startsWith("https://")
-        val media = item.type == FileType.IMAGE || item.type == FileType.VIDEO
-        if (uploaded || media) {
-            val files = items.drop(1).filter { uploaded || it.type == FileType.IMAGE || it.type == FileType.VIDEO }
-            Constant.commonFileList.clear()
-            Constant.commonFileList.addAll(files.map { CommonFileData(type = it.type.name, path = it.path) })
-            Constant.selectedFileIndex = files.indexOf(item).coerceAtLeast(0)
-            context.startActivity(Intent(context, FilesViewActivity::class.java))
-            return
-        }
-        val uri: Uri = if (item.path.startsWith("content://") || item.path.startsWith("file://")) {
-            Uri.parse(item.path)
-        } else {
-            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", File(item.path))
-        }
-        val mime = context.contentResolver.getType(uri)
-            ?: MimeTypeMap.getSingleton().getMimeTypeFromExtension(
-                MimeTypeMap.getFileExtensionFromUrl(item.path).lowercase()
-            ) ?: "*/*"
-        val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        try {
-            context.startActivity(Intent.createChooser(intent, null))
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, context.getString(R.string.something_went_wrong_please_try_again_later), Toast.LENGTH_SHORT).show()
+            if (pos > 0 && pos < items.size) NoticeBoardUi.openFile(context, items.drop(1), items[pos])
         }
     }
 }

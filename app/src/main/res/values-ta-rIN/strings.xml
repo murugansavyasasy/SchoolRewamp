@@ -2440,4 +2440,20 @@
         <item quantity="one">%d இணைப்பு</item>
         <item quantity="other">%d இணைப்புகள்</item>
     </plurals>
+
+    <!-- ===== Files ===== -->
+    <string name="sc_fl_send_to">கோப்பை அனுப்ப வேண்டியவர்</string>
+    <string name="sc_fl_types">படம், PDF, வீடியோ மற்றும் பல</string>
+    <string name="sc_fl_add_error">குறைந்தது ஒரு கோப்பைச் சேர்க்கவும்</string>
+    <string name="sc_fl_none">இன்னும் இணைப்பு இல்லை</string>
+    <string name="sc_fl_next_school">அடுத்து: பள்ளியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_fl_next_who">அடுத்து: யாருக்கு என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_fl_tick">கோப்பை அனுப்ப ஒரு வகுப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_fl_and">%1$s மற்றும் %2$s</string>
+    <string name="sc_fl_no_match">“%1$s” உடன் பொருந்தும் கோப்புகள் இல்லை</string>
+    <string name="sc_fl_search">கோப்புகளைத் தேடுங்கள்</string>
+    <plurals name="sc_fl_gets">
+        <item quantity="one">%1$s இந்தக் கோப்பைப் பெறும்.</item>
+        <item quantity="other">%1$s இந்தக் கோப்பைப் பெறும்.</item>
+    </plurals>
 </resources>

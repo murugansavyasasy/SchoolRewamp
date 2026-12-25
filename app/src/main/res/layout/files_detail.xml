@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One sent file (FilesDetail): the sheet of the history, larger, and who received it -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <View
+        android:id="@+id/statusBarBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/seven"
+            android:paddingBottom="@dimen/twenty_eight">
+
+            <include
+                android:id="@+id/lytSheet"
+                layout="@layout/item_files_history" />
+
+            <LinearLayout
+                android:id="@+id/lytSentTo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/eighteen"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sc_tp_sent_to"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblReceivers"
+                    style="@style/SC.Text.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/four"
+                    android:accessibilityLiveRegion="polite"
+                    tools:text="LKG and III" />
+
+                <!-- the names are read out from the text above -->
+                <HorizontalScrollView
+                    android:id="@+id/scrollCorridor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:background="@drawable/sc_fl_corridor"
+                    android:fillViewport="true"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:scrollbars="none"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <com.vs.schoolmessenger.School.Attachment.FilesCorridorView
+                        android:id="@+id/vwCorridor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/lytNames"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/minus_four"
+                    android:layout_marginTop="@dimen/ten"
+                    android:layout_marginEnd="@dimen/minus_four"
+                    android:visibility="gone"
+                    app:flexWrap="wrap" />
+
+                <TextView
+                    android:id="@+id/lblTryAgain"
+                    style="@style/SC.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:background="@drawable/sc_pill_soft"
+                    android:text="@string/sc_try_again"
+                    android:textColor="@color/sc_primary_strong"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

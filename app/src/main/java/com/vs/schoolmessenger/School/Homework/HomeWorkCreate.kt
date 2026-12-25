@@ -23,7 +23,6 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.EditText
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -34,7 +33,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
-import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.gson.JsonArray
@@ -147,8 +145,7 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
         binding.lytToday.stackOnLargeText()
         binding.lblToday.text =
             LocalDate.now().format(DateTimeFormatter.ofPattern("dd MMM yyyy", ScPickerSheet.localeOf(this)))
-        binding.edtTitle.doAfterTextChanged { showError(binding.edtTitle, binding.lblTitleError, false) }
-        binding.edtDescription.doAfterTextChanged { showError(binding.edtDescription, binding.lblDescError, false) }
+        binding.fields.clearErrorsOnTyping()
         isStaffDetails = SharedPreference.getStaffDetails(this)
         isAccessToken = isStaffDetails!!.access_token
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
@@ -413,7 +410,7 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
                 onBackPressed()
             }
 
-            R.id.btnChooseRecipient -> if (isFilled()) {
+            R.id.btnChooseRecipient -> if (binding.fields.isFilled()) {
                 if (homeworkData != null) askToUpdate() else isRedirectToSectionStudents()
             }
 
@@ -429,27 +426,9 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
     }
 
     /** Marks what is still empty and goes to the first of them. */
-    private fun isFilled(): Boolean {
-        val isTitleEmpty = binding.edtTitle.text.isNullOrBlank()
-        val isDescriptionEmpty = binding.edtDescription.text.isNullOrBlank()
-        showError(binding.edtTitle, binding.lblTitleError, isTitleEmpty)
-        showError(binding.edtDescription, binding.lblDescError, isDescriptionEmpty)
-        if (isTitleEmpty) {
-            binding.edtTitle.requestFocus()
-        } else if (isDescriptionEmpty) {
-            binding.edtDescription.requestFocus()
-        }
-        return !isTitleEmpty && !isDescriptionEmpty
-    }
-
-    private fun showError(field: EditText, message: TextView, isShown: Boolean) {
-        field.isActivated = isShown
-        message.isVisible = isShown
-    }
-
     private fun isRedirectToSectionStudents() {
-        val title = binding.edtTitle.text.toString().trim()
-        val description = binding.edtDescription.text.toString().trim()
+        val title = binding.fields.edtTitle.text.toString().trim()
+        val description = binding.fields.edtDescription.text.toString().trim()
         val sectionDetails = SectionDetails(title, description)
         val intent = Intent(this, RecipientActivity::class.java)
         intent.putExtra(Constant.section_data, sectionDetails)
@@ -1371,8 +1350,8 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
         val jsonObject = JsonObject()
         val filePathArray = JsonArray()
         jsonObject.addProperty(APIKeyNames.id, homeworkData!!.id)
-        jsonObject.addProperty(APIKeyNames.title, binding.edtTitle.text.toString())
-        jsonObject.addProperty(APIKeyNames.description, binding.edtDescription.text.toString())
+        jsonObject.addProperty(APIKeyNames.title, binding.fields.edtTitle.text.toString())
+        jsonObject.addProperty(APIKeyNames.description, binding.fields.edtDescription.text.toString())
         jsonObject.addProperty(APIKeyNames.iframe, "")
         jsonObject.addProperty(APIKeyNames.file_size, "")
         jsonObject.addProperty(APIKeyNames.thumbnail, "")
@@ -1410,8 +1389,8 @@ class HomeWorkCreate : BaseActivity<HomeWorkBinding>(), View.OnClickListener, On
             )
         }
         binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-        binding.edtTitle.setText(data!!.title)
-        binding.edtDescription.setText(data.description)
+        binding.fields.edtTitle.setText(data!!.title)
+        binding.fields.edtDescription.setText(data.description)
 
         if (data.file_path.isNotEmpty()) {
             val mappedList = data.file_path.map { filePath ->

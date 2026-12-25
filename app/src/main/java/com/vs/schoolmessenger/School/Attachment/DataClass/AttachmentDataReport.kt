@@ -1,6 +1,8 @@
 package com.vs.schoolmessenger.School.Attachment.DataClass
 
 import android.os.Parcelable
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
+import com.vs.schoolmessenger.Utils.FileItem
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -24,3 +26,7 @@ data class AttachmentDataReport(
     val can_delete: Boolean,
     val file_path: List<AttachmentFilePath>
 ) : Parcelable
+
+val AttachmentDataReport.files: List<FileItem>
+    // Gson leaves a list that the API did not send as null
+    get() = (file_path as List<AttachmentFilePath>?).orEmpty().map { FileItem(it.url, NoticeBoardUi.fileType(it.type)) }

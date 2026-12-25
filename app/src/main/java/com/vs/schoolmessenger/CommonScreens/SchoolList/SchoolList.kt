@@ -54,6 +54,7 @@ import com.vs.schoolmessenger.School.AbsenteesMarking.AttendanceMark
 import com.vs.schoolmessenger.School.AbsenteesReport.AbsenteesReport
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.ApproveStaffLeaveRequest
 import com.vs.schoolmessenger.School.Assignment.AssignmentCreate
+import com.vs.schoolmessenger.School.Attachment.FilesPopups
 import com.vs.schoolmessenger.School.AttendanceReportFromStaff.AttendanceReportFromStaff
 import com.vs.schoolmessenger.School.ClassTest.Standard.StandardActivity
 import com.vs.schoolmessenger.School.DailyCollection.DailyCollection
@@ -230,14 +231,10 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
         }
         appViewModel!!.isAttachmentSend?.observe(this) { response ->
             Constant.hideLoading(this@SchoolList)
-            if (response != null && response.status) {
-                Constant.showTopAlertPopup(response.message, this)
+            if (response?.status == true) {
+                FilesPopups.done(this, response.message)
             } else {
-                Constant.errorAlert(
-                    this,
-                    this.getString(R.string.Oops),
-                    response!!.message
-                )
+                FilesPopups.failed(this, response?.message)
             }
         }
 
@@ -410,10 +407,7 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
                             resources.getString(R.string.are_you_sure_you_want_to_sent)
                         )
                     } else if (SELECTED_MENU_ID == M_ATTACHMENTS) {
-                        showConfirmationAlert(
-                            resources.getString(R.string.selected_target_1) + selectedSchoolIds.size.toString() + " ",
-                            resources.getString(R.string.are_you_sure_you_want_to_sent)
-                        )
+                        confirmFiles()
                     }
                 } else {
                     Constant.showValidationAlertPopup(
@@ -1010,12 +1004,24 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
     }
 
     /** Ticked schools come from the signed-in user's schools (UserDetails.staff_details). */
+    private fun selectedSchools() = isUserDetails?.staff_details.orEmpty()
+        .filter { selectedSchoolIds.contains(it.school_id.toIntOrNull()?.toString() ?: it.school_id) }
+
+    private fun confirmFiles() {
+        val count = selectedSchoolIds.size
+        FilesPopups.confirmSend(
+            activity = this,
+            count = resources.getQuantityString(R.plurals.sc_nb_n_schools, count, count),
+            names = selectedSchools().map { it.school_name },
+            question = getString(R.string.sc_msg_review_question)
+        ) { if (Constant.selectedFiles.size > 1) isUploadFilesInServer("file") }
+    }
+
     private fun showNoticeConfirmSheet() {
         val sheet = BottomSheetDialog(this)
         val sheetBinding = SheetNoticeConfirmBinding.inflate(layoutInflater)
         sheetBinding.lblNoticeConfirmCount.text = String.format(java.util.Locale.getDefault(), "%d", selectedSchoolIds.size)
-        isUserDetails?.staff_details.orEmpty()
-            .filter { selectedSchoolIds.contains(it.school_id.toIntOrNull()?.toString() ?: it.school_id) }
+        selectedSchools()
             .forEach { school ->
                 val row = ItemNoticeConfirmSchoolBinding.inflate(layoutInflater, sheetBinding.lnrConfirmSchools, true)
                 row.lblConfirmSchoolName.text = school.school_name
@@ -1154,10 +1160,10 @@ class SchoolList : BaseActivity<SchoolListActivityBinding>(), SchoolListClickLis
                     }
                 }
 
-                M_ATTACHMENTS, M_NOTICEBOARD -> {
+                M_NOTICEBOARD -> {
                     if (Constant.selectedFiles.size != 1) {
                         isUploadFilesInServer("file")
-                    } else if (SELECTED_MENU_ID == M_NOTICEBOARD) {
+                    } else {
                         noticeboardsendapi()
                     }
                 }

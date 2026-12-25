@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Choose Academic Year" and the chosen year. Homework and Files -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    tools:background="@color/white">
+
+    <TextView
+        style="@style/SC.Text.Label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/twele"
+        android:layout_weight="1"
+        android:text="@string/sc_pt_choose_year"
+        android:textColor="@color/sc_ink_secondary" />
+
+    <TextView
+        android:id="@+id/lblYear"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_pill_white"
+        android:drawablePadding="@dimen/eight"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fourty_eight"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingEnd="@dimen/twele"
+        app:drawableEndCompat="@drawable/ic_sc_tp_caret_down"
+        app:drawableStartCompat="@drawable/sc_atm_ic_calendar_blank"
+        tools:text="2026-2027" />
+</LinearLayout>

@@ -2,7 +2,6 @@ package com.vs.schoolmessenger.School.Homework
 
 import android.content.Intent
 import android.view.View
-import android.view.inputmethod.InputMethodManager
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
@@ -28,7 +27,9 @@ import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.close
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.databinding.HomeworkReportBinding
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -102,24 +103,10 @@ class HomeworkReport : BaseActivity<HomeworkReportBinding>(), OnDateSelectedList
         lblSchoolName.text = schoolName
         imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         imgSearchToolBar.contentDescription = getString(R.string.sc_search)
-        imgSearchToolBar.setOnClickListener { if (binding.lytSearch.isVisible) closeSearch() else openSearch() }
-        binding.imgCloseSearch.setOnClickListener { closeSearch() }
-        binding.edtSearch.doAfterTextChanged { if (homeworks.isNotEmpty()) showHomework() }
+        binding.lytSearch.openWith(imgSearchToolBar)
+        binding.lytSearch.edtSearch.setHint(R.string.sc_hw_search_hint)
+        binding.lytSearch.edtSearch.doAfterTextChanged { if (homeworks.isNotEmpty()) showHomework() }
     }
-
-    private fun openSearch() {
-        binding.lytSearch.isVisible = true
-        binding.edtSearch.requestFocus()
-        keyboard()?.showSoftInput(binding.edtSearch, InputMethodManager.SHOW_IMPLICIT)
-    }
-
-    private fun closeSearch() {
-        binding.lytSearch.isVisible = false
-        binding.edtSearch.text.clear()
-        keyboard()?.hideSoftInputFromWindow(binding.edtSearch.windowToken, 0)
-    }
-
-    private fun keyboard() = getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager
 
     /** [date] is dd-MM-yyyy, from the date picker. */
     override fun onDateSelected(date: String) {
@@ -180,7 +167,7 @@ class HomeworkReport : BaseActivity<HomeworkReportBinding>(), OnDateSelectedList
     /** A newly loaded day; [message] is what the API says about an empty one, null when it gave no answer. */
     private fun showHomework(loaded: List<HomeWorkReportData>, message: String?) {
         homeworks = loaded
-        closeSearch()
+        binding.lytSearch.close()
         binding.toolbarLayout.imgSearchToolBar.isVisible = loaded.isNotEmpty()
         if (loaded.isEmpty()) {
             homeworkAdapter.show(emptyList())
@@ -192,7 +179,7 @@ class HomeworkReport : BaseActivity<HomeworkReportBinding>(), OnDateSelectedList
 
     /** The loaded homework that fits the search. */
     private fun showHomework() {
-        val search = binding.edtSearch.text.toString().trim()
+        val search = binding.lytSearch.edtSearch.text.toString().trim()
         val found = homeworks.filter { homework ->
             listOf<String?>(homework.title, homework.description, homework.subject_name)
                 .any { it.orEmpty().contains(search, ignoreCase = true) }
