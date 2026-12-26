@@ -11,6 +11,7 @@ import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.Standar
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.StandardList.StandardResponse
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.enableSend
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.setupSendColors
+import com.vs.schoolmessenger.CommonScreens.SelectRecipient.showNoCurrentYear
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.LatestRequest
 import com.vs.schoolmessenger.Utils.ScDropdown
@@ -105,14 +106,7 @@ class HomeworkTarget(
         }
         years = loaded.sortedByDescending { it.current_academic_year }
         if (years.none { it.current_academic_year }) {
-            // the school has no current year: the shared page says whom to write to
-            page.root.isVisible = false
-            screen.scrollRytList.isVisible = true
-            screen.lnrAcademicYearView.isVisible = false
-            screen.tabLayout.isVisible = false
-            screen.grouplabel.isVisible = false
-            screen.rytStandardDropDown.isVisible = false
-            screen.rytAcademicYear.isVisible = true
+            screen.showNoCurrentYear(page.root)
             return
         }
         page.lytYear.root.isVisible = true

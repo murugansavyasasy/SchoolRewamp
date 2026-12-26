@@ -768,6 +768,9 @@
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
         <activity
+            android:name=".School.Event.EventDetail"
+            android:theme="@style/AppTheme" />
+        <activity
             android:name=".School.Attachment.FilesDetail"
             android:theme="@style/AppTheme" />
         <activity

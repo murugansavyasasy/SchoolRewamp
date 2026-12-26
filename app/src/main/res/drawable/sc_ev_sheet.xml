@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Event attachment: a sheet with a folded corner, the file icon is drawn on it -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/sixty"
+    android:height="@dimen/seventy_two"
+    android:autoMirrored="true"
+    android:viewportWidth="60"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M8,1H41L59,19V64A7,7 0 0 1 52,71H8A7,7 0 0 1 1,64V8A7,7 0 0 1 8,1Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="@color/sc_dash_stroke"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/sc_primary_soft"
+        android:pathData="M41,1V13A6,6 0 0 0 47,19H59Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="@color/sc_dash_stroke"
+        android:strokeLineJoin="round" />
+</vector>

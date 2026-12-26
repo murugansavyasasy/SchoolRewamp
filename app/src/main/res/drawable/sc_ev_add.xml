@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Events: the striped tile that adds an attachment -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/eighty_four"
+    android:height="@dimen/eighty_four"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <group>
+        <clip-path android:pathData="M17,1 H67 A16,16 0 0 1 83,17 V67 A16,16 0 0 1 67,83 H17 A16,16 0 0 1 1,67 V17 A16,16 0 0 1 17,1 Z" />
+        <path
+            android:fillAlpha="0.6"
+            android:fillColor="@color/sc_primary_soft"
+            android:pathData="M-84,84 l84,-84 h7 l-84,84 z M-70,84 l84,-84 h7 l-84,84 z M-56,84 l84,-84 h7 l-84,84 z M-42,84 l84,-84 h7 l-84,84 z M-28,84 l84,-84 h7 l-84,84 z M-14,84 l84,-84 h7 l-84,84 z M0,84 l84,-84 h7 l-84,84 z M14,84 l84,-84 h7 l-84,84 z M28,84 l84,-84 h7 l-84,84 z M42,84 l84,-84 h7 l-84,84 z M56,84 l84,-84 h7 l-84,84 z M70,84 l84,-84 h7 l-84,84 z" />
+    </group>
+    <path
+        android:pathData="M17,1 H67 A16,16 0 0 1 83,17 V67 A16,16 0 0 1 67,83 H17 A16,16 0 0 1 1,67 V17 A16,16 0 0 1 17,1 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="@color/sc_dash_stroke" />
+</vector>

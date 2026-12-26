@@ -1,640 +1,208 @@
 package com.vs.schoolmessenger.School.Event
 
-import com.vs.schoolmessenger.Utils.AppColors
-
-
-import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
-import android.util.TypedValue
-import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
-import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.PopupWindow
-import android.widget.TextView
+import androidx.annotation.DrawableRes
 import androidx.core.view.isVisible
+import androidx.core.view.updatePaddingRelative
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.Event.Adapter.SchoolEventAdapter
-import com.vs.schoolmessenger.School.Event.Adapter.SchoolEventCategoryAdapter
-import com.vs.schoolmessenger.School.Event.Adapter.SchoolEventCompletedAdapter
-import com.vs.schoolmessenger.School.Event.Adapter.SchoolEventUpcomingAdapter
-import com.vs.schoolmessenger.School.Event.Listener.SchoolEventClickListener
 import com.vs.schoolmessenger.School.Event.Model.EventCategory
+import com.vs.schoolmessenger.School.Event.Model.SchoolEventData
 import com.vs.schoolmessenger.School.Event.Model.SchoolEventItem
+import com.vs.schoolmessenger.School.Event.Model.SchoolEventResponse
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.close
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.databinding.EventReportBinding
-import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import okhttp3.RequestBody.Companion.toRequestBody
-import org.json.JSONObject
+import com.vs.schoolmessenger.databinding.ItemEventCategoryBinding
+import kotlin.math.ceil
 
-class EventReport : BaseActivity<EventReportBinding>(), View.OnClickListener,
-    SchoolEventClickListener {
+/** Events history: ongoing, upcoming and completed events, by category, with edit and delete where the API allows it. */
+class EventReport : BaseActivity<EventReportBinding>() {
 
-    override fun getViewBinding(): EventReportBinding {
-        return EventReportBinding.inflate(layoutInflater)
-    }
-
-    lateinit var mAdapter: SchoolEventAdapter
-    lateinit var categoryadapter: SchoolEventCategoryAdapter
-    lateinit var eventupcomingadapter: SchoolEventUpcomingAdapter
-    lateinit var eventcompletedadapter: SchoolEventCompletedAdapter
+    override fun getViewBinding(): EventReportBinding = EventReportBinding.inflate(layoutInflater)
 
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isStaffDetails: StaffDetails? = null
+    private var accessToken = ""
+    private var categories = emptyList<EventCategory>()
+    private var category: EventCategory? = null // null = all
+    private var sections = emptyList<EventSection>()
 
-    private var selectedCategory: EventCategory? = null
-
-    private var allOngoingEvents: List<SchoolEventItem>? = null
-    private var allUpcomingEvents: List<SchoolEventItem>? = null
-    private var allCompletedEvents: List<SchoolEventItem>? = null
-
-
-    var isEventId = ""
-    var isEventPosition = 0
+    private val historyAdapter = EventHistoryAdapter(::openEvent, ::openOptions)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel?.init()
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
 
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.toolbarLayout.rytSearch.isVisible) {
-                binding.toolbarLayout.rytSearch.visibility = View.GONE
-                binding.toolbarLayout.txtSearch.setText("")
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.toolbarLayout.txtSearch.windowToken, 0)
-            } else {
-                binding.toolbarLayout.rytSearch.visibility = View.VISIBLE
-                binding.toolbarLayout.txtSearch.setText("")
-                binding.toolbarLayout.txtSearch.requestFocus()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.showSoftInput(
-                    binding.toolbarLayout.txtSearch,
-                    InputMethodManager.SHOW_IMPLICIT
-                )
-            }
-        }
-        binding.headerview.visibility = View.GONE
-        binding.categoryHeaderview.visibility = View.GONE
-        binding.upcomingeventHeaderview.visibility = View.GONE
-        binding.completedeventHeaderview.visibility = View.GONE
-        binding.dotindicator.visibility = View.GONE
-        binding.rcycategoryEvent.visibility = View.GONE
+        val staff = SharedPreference.getStaffDetails(this)
+        accessToken = staff?.access_token.orEmpty()
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.toolbarLayout.lblSchoolName.text = staff?.school_name
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        setupSearch()
+        // The round signs, not their wider labels, start at the edge of the page
+        val side = resources.getDimensionPixelSize(R.dimen.sc_page_gutter) - resources.getDimensionPixelSize(R.dimen.ten)
+        binding.scrollCategories.updatePaddingRelative(start = side, end = side)
+        binding.rcyEvents.adapter = historyAdapter
+        binding.btnShowAll.setOnClickListener { choose(null) }
+        binding.lblTryAgain.setOnClickListener { loadHistory() }
 
-        loadeventdata()
-
-        binding.toolbarLayout.txtSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                val query = s?.toString() ?: ""
-
-                // Always filter from full lists (global search, ignores category)
-                val ongoingFiltered = if (query.isEmpty()) {
-                    allOngoingEvents
-                } else {
-                    allOngoingEvents?.filter { it.title.contains(query, true) }
-                }
-                mAdapter.updateList(ongoingFiltered)
-
-                val upcomingFiltered = if (query.isEmpty()) {
-                    allUpcomingEvents
-                } else {
-                    allUpcomingEvents?.filter { it.title.contains(query, true) }
-                }
-                eventupcomingadapter.updateList(upcomingFiltered)
-
-                val completedFiltered = if (query.isEmpty()) {
-                    allCompletedEvents
-                } else {
-                    allCompletedEvents?.filter { it.title.contains(query, true) }
-                }
-                eventcompletedadapter.updateList(completedFiltered)
-
-                // Immediate visibility updates (no delay needed with afterTextChanged)
-                val isAllEmpty = mAdapter.itemCount == 0 &&
-                        eventupcomingadapter.itemCount == 0 &&
-                        eventcompletedadapter.itemCount == 0
-
-                binding.lytNoDataFound.visibility = if (isAllEmpty) View.VISIBLE else View.GONE
-
-                binding.rcyongoingevent.visibility =
-                    if (mAdapter.itemCount > 0) View.VISIBLE else View.GONE
-                binding.headerview.visibility =
-                    if (mAdapter.itemCount > 0) View.VISIBLE else View.GONE
-                binding.dotindicator.visibility =
-                    if (mAdapter.itemCount > 1) View.VISIBLE else View.GONE
-
-                binding.rcyupcomingevent.visibility =
-                    if (eventupcomingadapter.itemCount > 0) View.VISIBLE else View.GONE
-                binding.upcomingeventHeaderview.visibility =
-                    if (eventupcomingadapter.itemCount > 0) View.VISIBLE else View.GONE
-
-                binding.rcycompletedevent.visibility =
-                    if (eventcompletedadapter.itemCount > 0) View.VISIBLE else View.GONE
-                binding.completedeventHeaderview.visibility =
-                    if (eventcompletedadapter.itemCount > 0) View.VISIBLE else View.GONE
-
-                updateDotIndicator()
-            }
-        })
-
-
-
-        appViewModel?.IsGetEventSchoolReport?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response?.status == true && !response.data.isNullOrEmpty()) {
-                val data = response.data[0]
-                binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-
-                allOngoingEvents = data.on_going
-                allUpcomingEvents = data.up_coming
-                allCompletedEvents = data.completed
-
-                mAdapter.updateList(allOngoingEvents)
-                updateDotIndicator()
-
-
-                val isAllEmpty = allOngoingEvents.isNullOrEmpty() &&
-                        allUpcomingEvents.isNullOrEmpty() &&
-                        allCompletedEvents.isNullOrEmpty()
-
-                binding.lytNoDataFound.visibility = if (isAllEmpty) View.VISIBLE else View.GONE
-
-                val CategoryList = data.categories
-
-                updateVisibility(
-                    allOngoingEvents,
-                    binding.rcyongoingevent,
-                    binding.headerview
-                )
-                updateVisibility(CategoryList, binding.rcycategoryEvent, binding.categoryHeaderview)
-                updateVisibility(
-                    allUpcomingEvents,
-                    binding.rcyupcomingevent,
-                    binding.upcomingeventHeaderview
-                )
-                updateVisibility(
-                    allCompletedEvents,
-                    binding.rcycompletedevent,
-                    binding.completedeventHeaderview
-                )
-
-                isloadeventData(allOngoingEvents)
-                isloadCategoryData(CategoryList)
-                isloadUpcomingData(allUpcomingEvents)
-                isloadCompletedData(allCompletedEvents)
-
-
-            } else {
-                binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                hideAllSections()
-                binding.lytNoDataFound.visibility = View.VISIBLE
-                binding.txtNoDataFound.text =
-                    response!!.message ?: getString(R.string.no_data_found)
-            }
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.IsGetEventSchoolReport?.observe(this, ::onLoaded)
+            it.isEventDelete?.observe(this) { answer -> onDeleted(answer?.status == true, answer?.message) }
         }
-
-        appViewModel!!.isEventDelete?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    Constant.hideLoading(this@EventReport)
-                    eventupcomingadapter.removeItemAt(isEventPosition)
-                    loadeventdata()
-                } else {
-                    Constant.showDataValidation(
-                        resources.getString(R.string.fail), response.message, this
-                    )
-                }
-            }
-        }
-
+        loadHistory()
     }
 
-    private fun <T> updateVisibility(
-        dataList: List<T>?, recyclerView: RecyclerView, vararg headers: View
-    ) {
-        if (!dataList.isNullOrEmpty()) {
-            recyclerView.visibility = View.VISIBLE
-            headers.forEach { it.visibility = View.VISIBLE }
-        } else {
-            recyclerView.visibility = View.GONE
-            headers.forEach { it.visibility = View.GONE }
-        }
+    private fun setupSearch() {
+        binding.toolbarLayout.imgSearchToolBar.contentDescription = getString(R.string.sc_ev_search)
+        binding.lytSearch.openWith(binding.toolbarLayout.imgSearchToolBar)
+        binding.lytSearch.edtSearch.setHint(R.string.sc_ev_search)
+        binding.lytSearch.edtSearch.doAfterTextChanged { if (sections.isNotEmpty()) showEvents() }
     }
 
-
-    private fun hideAllSections() {
-        updateVisibility(
-            emptyList<Any>(), binding.rcyongoingevent, binding.headerview, binding.dotindicator
-        )
-        updateVisibility(emptyList<Any>(), binding.rcycategoryEvent, binding.categoryHeaderview)
-        updateVisibility(
-            emptyList<Any>(), binding.rcyupcomingevent, binding.upcomingeventHeaderview
-        )
-        updateVisibility(
-            emptyList<Any>(), binding.rcycompletedevent, binding.completedeventHeaderview
-        )
-    }
-
-
-    private fun isloadeventData(newData: List<SchoolEventItem>?) {
-        mAdapter.setData(newData)
-    }
-
-    private fun isloadCategoryData(newData: List<EventCategory>?) {
-        categoryadapter.updateList(newData)
-    }
-
-    private fun isloadUpcomingData(newData: List<SchoolEventItem>?) {
-        eventupcomingadapter.setData(newData)
-    }
-
-    private fun isloadCompletedData(newData: List<SchoolEventItem>?) {
-        eventcompletedadapter.setData(newData)
-    }
-
-    private fun loadeventdata() {
+    private fun loadHistory() {
         Constant.showLoading(this)
-        mAdapter = SchoolEventAdapter(null, this, this, true)
-        binding.rcyongoingevent.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        binding.rcyongoingevent.isNestedScrollingEnabled = false
-        binding.rcyongoingevent.adapter = mAdapter
-
-
-        categoryadapter =
-            SchoolEventCategoryAdapter(null, this, this, true)
-        binding.rcycategoryEvent.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        binding.rcycategoryEvent.isNestedScrollingEnabled = false
-        binding.rcycategoryEvent.adapter = categoryadapter
-
-
-        eventupcomingadapter =
-            SchoolEventUpcomingAdapter(null, this, this, true)
-        binding.rcyupcomingevent.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        binding.rcyupcomingevent.isNestedScrollingEnabled = false
-        binding.rcyupcomingevent.adapter = eventupcomingadapter
-
-
-        eventcompletedadapter =
-            SchoolEventCompletedAdapter(null, this, this, true)
-        binding.rcycompletedevent.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        binding.rcycompletedevent.isNestedScrollingEnabled = false
-        binding.rcycompletedevent.adapter = eventcompletedadapter
-
-
-        appViewModel!!.IsGetEventSchoolReport(isAccessToken!!, this)
+        appViewModel?.IsGetEventSchoolReport(accessToken, this)
     }
 
-    fun showEditDeletePopup(data: SchoolEventItem, anchor: View) {
-        val popupView = LayoutInflater.from(this).inflate(R.layout.popup_edit_delete, null)
-        val popupWindow = PopupWindow(
-            popupView,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        popupWindow.elevation = 10f
+    private fun onLoaded(answer: SchoolEventResponse?) {
+        Constant.hideLoading(this)
+        // Gson leaves a list that the API did not send as null
+        val data = (answer?.data as List<SchoolEventData>?)?.firstOrNull()
+        categories = data?.categories.orEmpty()
+        sections = listOf(
+            EventSection(R.string.ongoing_events, data?.on_going.orEmpty()),
+            EventSection(R.string.upcoming_events, data?.up_coming.orEmpty()),
+            EventSection(R.string.completed_events, data?.completed.orEmpty())
+        ).filter { it.events.isNotEmpty() }
 
-        val layoutEdit = popupView.findViewById<LinearLayout>(R.id.layout_edit)
-        val layoutDelete = popupView.findViewById<LinearLayout>(R.id.layout_delete)
-
-        if (data.can_edit) {
-            layoutEdit.visibility = View.VISIBLE
-        } else {
-            layoutEdit.visibility = View.GONE
-        }
-
-        if (data.can_delete) {
-            layoutDelete.visibility = View.VISIBLE
-        } else {
-            layoutDelete.visibility = View.GONE
-        }
-
-        layoutEdit.setOnClickListener {
-            Constant.isClickEdit = true
-            val intent = Intent(this, CreateEvent::class.java)
-            intent.putExtra(Constant.event_data, data)
-            startActivity(intent)
-            // isEditProcess(data)
-            popupWindow.dismiss()
-        }
-
-        layoutDelete.setOnClickListener {
-            showSendConfirmationDialog(false)
-            popupWindow.dismiss()
-        }
-        popupWindow.showAsDropDown(anchor, 0, 10)
-    }
-
-
-    fun showEditDeletePopupCompleted(data: SchoolEventItem, anchor: View) {
-        val popupView = LayoutInflater.from(this).inflate(R.layout.popup_edit_delete, null)
-        val popupWindow = PopupWindow(
-            popupView,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        popupWindow.elevation = 10f
-
-
-        val layoutEdit = popupView.findViewById<LinearLayout>(R.id.layout_edit)
-        val layoutDelete = popupView.findViewById<LinearLayout>(R.id.layout_delete)
-
-
-        if (data.can_edit) {
-            layoutEdit.visibility = View.VISIBLE
-        } else {
-            layoutEdit.visibility = View.GONE
-        }
-
-        if (data.can_delete) {
-            layoutDelete.visibility = View.VISIBLE
-        } else {
-            layoutDelete.visibility = View.GONE
-        }
-        layoutEdit.setOnClickListener {
-            Constant.isClickEdit = true
-            val intent = Intent(this, CreateEvent::class.java)
-            intent.putExtra(Constant.event_data, data)
-            startActivity(intent)
-            // isEditProcess(data)
-            popupWindow.dismiss()
-        }
-
-        layoutDelete.setOnClickListener {
-            showSendConfirmationDialog(false)
-            popupWindow.dismiss()
-        }
-        popupWindow.showAsDropDown(anchor, 0, 10)
-    }
-
-    private fun updateDotIndicator() {
-        val ongoingCount = mAdapter.itemCount
-        binding.dotindicator.visibility = if (ongoingCount > 1) View.VISIBLE else View.GONE
-        Log.d("OngoingCOunt", ongoingCount.toString())
-    }
-
-
-    private fun filterAllEventLists() {
-        val selectedId = selectedCategory?.name
-        Log.d("selectedId", selectedId.toString())
-
-
-        val ongoingFiltered: List<SchoolEventItem>? = when {
-            selectedId.isNullOrEmpty() -> allOngoingEvents
-            selectedId.equals("All", ignoreCase = true) -> allOngoingEvents
-            else -> allOngoingEvents?.filter { it.category.equals(selectedId, ignoreCase = true) }
-        }
-
-        val upcomingFiltered: List<SchoolEventItem>? = when {
-            selectedId.isNullOrEmpty() -> allUpcomingEvents
-            selectedId.equals("All", ignoreCase = true) -> allUpcomingEvents
-            else -> allUpcomingEvents?.filter { it.category.equals(selectedId, ignoreCase = true) }
-        }
-
-        val completedFiltered: List<SchoolEventItem>? = when {
-            selectedId.isNullOrEmpty() -> allCompletedEvents
-            selectedId.equals("All", ignoreCase = true) -> allCompletedEvents
-            else -> allCompletedEvents?.filter { it.category.equals(selectedId, ignoreCase = true) }
-        }
-
-        mAdapter.updateList(ongoingFiltered)
-        eventupcomingadapter.updateList(upcomingFiltered)
-        eventcompletedadapter.updateList(completedFiltered)
-
-
-        val hasOngoing = !ongoingFiltered.isNullOrEmpty()
-        binding.rcyongoingevent.visibility = if (hasOngoing) View.VISIBLE else View.GONE
-        binding.headerview.visibility = if (hasOngoing) View.VISIBLE else View.GONE
-        binding.dotindicator.visibility =
-            if (hasOngoing && ongoingFiltered!!.size > 1) View.VISIBLE else View.GONE
-
-        val hasUpcoming = !upcomingFiltered.isNullOrEmpty()
-        binding.rcyupcomingevent.visibility = if (hasUpcoming) View.VISIBLE else View.GONE
-        binding.upcomingeventHeaderview.visibility = if (hasUpcoming) View.VISIBLE else View.GONE
-
-        val hasCompleted = !completedFiltered.isNullOrEmpty()
-        binding.rcycompletedevent.visibility = if (hasCompleted) View.VISIBLE else View.GONE
-        binding.completedeventHeaderview.visibility = if (hasCompleted) View.VISIBLE else View.GONE
-
-        val allEmpty = !hasOngoing && !hasUpcoming && !hasCompleted
-        binding.lytNoDataFound.visibility = if (allEmpty) View.VISIBLE else View.GONE
-        binding.toolbarLayout.imgSearchToolBar.visibility =
-            if (allEmpty) View.GONE else View.VISIBLE
-        binding.toolbarLayout.rytSearch.visibility = if (allEmpty) View.GONE else View.VISIBLE
-    }
-
-
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-
-        }
-    }
-
-
-    override fun onSearchResultEmpty(adapterTag: String, isEmpty: Boolean) {
-        when (adapterTag) {
-            Constant.ONGOING -> {
-                binding.rcyongoingevent.visibility = if (isEmpty) View.GONE else View.VISIBLE
-                binding.headerview.visibility =
-                    if (isEmpty) View.GONE else View.VISIBLE  // Also hide header if empty
-            }
-
-            Constant.COMPLETED -> {
-                binding.rcycompletedevent.visibility = if (isEmpty) View.GONE else View.VISIBLE
-                binding.completedeventHeaderview.visibility =
-                    if (isEmpty) View.GONE else View.VISIBLE  // Add header
-            }
-
-            Constant.UPCOMING -> {
-                binding.rcyupcomingevent.visibility = if (isEmpty) View.GONE else View.VISIBLE
-                binding.upcomingeventHeaderview.visibility =
-                    if (isEmpty) View.GONE else View.VISIBLE  // Add header
-            }
-        }
-
-        val isAllEmpty = mAdapter.itemCount == 0 &&
-                eventupcomingadapter.itemCount == 0 &&
-                eventcompletedadapter.itemCount == 0
-
-        binding.lytNoDataFound.visibility = if (isAllEmpty) View.VISIBLE else View.GONE
-
-        updateDotIndicator()
-    }
-
-    override fun onDeleteEvent(type: String?, id: String?, position: Int) {
-        showConfirmationDialog(
-            title = getString(R.string.delete_event),
-            message = getString(R.string.are_you_sure_you_want_to_delete_this_event),
-            activity = this
-        ) {
-            val json = JSONObject()
-            json.put(APIKeyNames.id, id)
-            json.toString().toRequestBody("application/json".toMediaTypeOrNull())
-
-            appViewModel!!.isEventDelete?.observe(this) { response ->
-                if (response != null) {
-                    if (response.status) {
-                        Constant.hideLoading(this@EventReport)
-                        loadeventdata()
-                    } else {
-                        showConfirmationDialog(
-                            resources.getString(R.string.fail),
-                            response.message,
-                            this
-                        ) {}
-                    }
-                }
-            }
-        }
-    }
-
-    fun showSendConfirmationDialog(isEventUpdate: Boolean) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-        alertMessage.text = getString(R.string.are_you_sure_want_to_delete)
-
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
-            alertDialog.dismiss()
-            val jsonObject = JsonObject()
-            jsonObject.addProperty(APIKeyNames.id, isEventId)
-            appViewModel?.isEventDelete(isAccessToken!!, jsonObject, this)
-
-        }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
-    }
-
-
-    override fun onEditAndDelete(
-        data: SchoolEventItem, anchorView: View, adapterPosition: Int
-    ) {
-        isEventId = data.id
-        isEventPosition = adapterPosition
-        showEditDeletePopup(data, anchorView)
-    }
-
-    override fun onEditAndDeleteCompleted(
-        data: SchoolEventItem,
-        anchorView: View,
-        adapterPosition: Int
-    ) {
-        isEventId = data.id
-        isEventPosition = adapterPosition
-        showEditDeletePopupCompleted(data, anchorView)
-    }
-
-
-    override fun onCategoryClicked(data: EventCategory) {
-        selectedCategory = data
-        Log.d("selectedCategory", selectedCategory.toString())
-        binding.toolbarLayout.txtSearch.setText("")
-        filterAllEventLists()
-    }
-
-    fun showConfirmationDialog(
-        title: String,
-        message: String,
-        activity: Activity,
-        onConfirm: () -> Unit
-    ) {
-        val inflater = LayoutInflater.from(activity)
-        val view = inflater.inflate(R.layout.success_popup, null)
-
-        val messageText = view.findViewById<TextView>(R.id.alertMessage)
-        val titleText = view.findViewById<TextView>(R.id.alertTitle)
-        val okButton = view.findViewById<TextView>(R.id.btnOk)
-        val cancelButton = view.findViewById<TextView>(R.id.btnCancel)
-
-        titleText.text = title
-        messageText.text = message
-
-        val rootView = activity.findViewById<ViewGroup>(android.R.id.content)
-
-        val dimView = View(activity).apply {
-            setBackgroundColor(AppColors.get(R.color.light_gray_8))
-            layoutParams = ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
+        binding.toolbarLayout.imgSearchToolBar.isVisible = sections.isNotEmpty()
+        binding.lytCategories.isVisible = sections.isNotEmpty() && categories.isNotEmpty()
+        showCategories()
+        if (sections.isEmpty()) {
+            binding.rcyEvents.isVisible = false
+            showEmpty(
+                answer?.message ?: getString(R.string.something_went_wrong_please_try_again_later),
+                R.drawable.ic_sc_event_other, canTryAgain = answer == null
             )
-            isClickable = true
-        }
-
-        val marginInPx = TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP, 20f, activity.resources.displayMetrics
-        ).toInt()
-
-        val popupLayoutParams = FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
-            gravity = Gravity.CENTER
-            setMargins(marginInPx, 0, marginInPx, 0)
-        }
-
-        rootView.addView(dimView)
-        rootView.addView(view, popupLayoutParams)
-
-        val closePopup = {
-            rootView.removeView(view)
-            rootView.removeView(dimView)
-        }
-
-        okButton.text = getString(R.string.confirm)
-        cancelButton.visibility = View.VISIBLE
-        cancelButton.text = getString(R.string.Cancel)
-
-        okButton.setOnClickListener {
-            closePopup()
-            onConfirm()
-        }
-
-        cancelButton.setOnClickListener {
-            closePopup()
+        } else {
+            choose(categories.find { it.id == category?.id })
         }
     }
 
+    private fun showCategories() {
+        binding.lytCategoryItems.removeAllViews()
+        (listOf<EventCategory?>(null) + categories).forEach { item ->
+            val view = ItemEventCategoryBinding.inflate(layoutInflater, binding.lytCategoryItems, true)
+            if (item == null) view.imgCategory.setImageResource(R.drawable.ic_sc_event_all)
+            else view.imgCategory.showCategory(item)
+            val name = item?.name ?: getString(R.string.all)
+            view.lblCategory.text = name
+            // At least as wide as the longest word, so that no word breaks in the middle
+            val longestWord = name.split(" ").maxOf { ceil(view.lblCategory.paint.measureText(it)).toInt() }
+            view.lblCategory.width = maxOf(resources.getDimensionPixelSize(R.dimen.seventy_six), longestWord)
+            view.root.setOnClickListener { choose(item) }
+        }
+    }
 
+    private fun choose(chosen: EventCategory?) {
+        category = chosen
+        val position = categories.indexOf(chosen) + 1 // the first one is All
+        for (i in 0 until binding.lytCategoryItems.childCount) {
+            binding.lytCategoryItems.getChildAt(i).isSelected = i == position
+        }
+        binding.lytShowing.isVisible = chosen != null
+        binding.lblShowing.text = chosen?.name
+        showEvents()
+        binding.rcyEvents.scrollToPosition(0)
+    }
+
+    /** The events of the chosen category that fit the search. */
+    private fun showEvents() {
+        val search = binding.lytSearch.edtSearch.text.trim().toString()
+        val found = sections.map { section -> EventSection(section.title, section.events.filter { fits(it, search) }) }
+        val hasEvents = found.any { it.events.isNotEmpty() }
+        historyAdapter.show(found, categories)
+        binding.rcyEvents.isVisible = hasEvents
+        binding.lytEmpty.isVisible = !hasEvents
+        when {
+            hasEvents -> return
+            search.isNotEmpty() -> showEmpty(
+                getString(R.string.sc_ev_no_match, search), R.drawable.ic_sc_search, R.string.sc_nb_no_match_hint
+            )
+
+            else -> showEmpty(
+                getString(R.string.sc_ev_none_in, category?.name.orEmpty()), R.drawable.ic_sc_event_other,
+                R.string.sc_ev_other_category
+            )
+        }
+    }
+
+    private fun fits(event: SchoolEventItem, search: String): Boolean {
+        val isInCategory = category == null || categories.named(event.category)?.id == category?.id
+        return isInCategory && listOf(event.title, event.description, event.venue, event.category, event.sent_by)
+            .any { it.orEmpty().contains(search, ignoreCase = true) }
+    }
+
+    private fun showEmpty(text: String, @DrawableRes icon: Int, help: Int? = null, canTryAgain: Boolean = false) {
+        binding.lytEmpty.isVisible = true
+        binding.lblEmpty.text = text
+        binding.imgEmpty.setImageResource(icon)
+        binding.lblEmptyHelp.isVisible = help != null
+        help?.let(binding.lblEmptyHelp::setText)
+        binding.lblTryAgain.isVisible = canTryAgain
+    }
+
+    private fun openEvent(event: SchoolEventItem) = EventDetail.open(this, event, categories.named(event.category))
+
+    private fun openOptions(event: SchoolEventItem, button: View) {
+        val options = buildList {
+            if (event.can_edit) add(R.string.edit to { editEvent(event) })
+            if (event.can_delete) add(R.string.delete to { askToDelete(event) })
+        }
+        ScDropdown.show(button, options.map { getString(it.first) }, selected = -1) { options[it].second() }
+    }
+
+    private fun editEvent(event: SchoolEventItem) {
+        Constant.isClickEdit = true
+        startActivity(Intent(this, CreateEvent::class.java).putExtra(Constant.event_data, Gson().toJson(event)))
+    }
+
+    private fun askToDelete(event: SchoolEventItem) = PtmPopups.confirm(
+        this, getString(R.string.confirmation), getString(R.string.are_you_sure_want_to_delete)
+    ) {
+        Constant.showLoading(this)
+        val request = JsonObject().apply { addProperty(APIKeyNames.id, event.id) }
+        appViewModel?.isEventDelete(accessToken, request, this)
+    }
+
+    private fun onDeleted(isDone: Boolean, message: String?) {
+        Constant.hideLoading(this)
+        if (isDone) {
+            binding.lytSearch.close()
+            loadHistory()
+        } else {
+            PtmPopups.message(
+                this, getString(R.string.fail),
+                message ?: getString(R.string.something_went_wrong_please_try_again_later)
+            )
+        }
+    }
 }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One attachment of an event: the photo, or a sheet with the icon of its type (EventDetail) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="@dimen/eight">
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/imgSheet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_ev_sheet" />
+
+        <ImageView
+            android:id="@+id/imgFileIcon"
+            android:layout_width="@dimen/twenty_eight"
+            android:layout_height="@dimen/twenty_eight"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="@dimen/sixteen"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/ic_sc_file_word" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPhoto"
+            android:layout_width="@dimen/seventy_two"
+            android:layout_height="@dimen/seventy_two"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:shapeAppearanceOverlay="@style/SC.Shape.R10" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/lblFile"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ten"
+        android:textAlignment="center"
+        android:textSize="@dimen/fourteen_point_five_sp"
+        tools:text="Word file" />
+</LinearLayout>

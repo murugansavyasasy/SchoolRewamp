@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One standard, section, group or school that received an event (EventDetail) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text.Bold"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ten"
+    android:layout_marginEnd="@dimen/ten"
+    android:background="@drawable/sc_nb_soft_r12"
+    android:gravity="center"
+    android:minHeight="@dimen/fourty"
+    android:paddingStart="@dimen/eighteen"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/eighteen"
+    android:paddingBottom="@dimen/eight"
+    android:textColor="@color/sc_primary_strong"
+    tools:text="LKG" />

@@ -292,13 +292,13 @@ class AwsUploadingPreSigned {
                 path.startsWith("file:/") -> {
                     val filePath = Uri.parse(path).path   // <-- IMPORTANT
                     val file = File(filePath!!)
-                    java.nio.file.Files.readAllBytes(file.toPath())
+                    file.readBytes()
                 }
 
                 // ✅ Normal file path (/storage/...)
                 else -> {
                     val file = File(path)
-                    java.nio.file.Files.readAllBytes(file.toPath())
+                    file.readBytes()
                 }
             }
 

@@ -863,6 +863,15 @@
         <item name="android:focusable">true</item>
     </style>
 
+    <!-- One of the overlapping round file signs of an event -->
+    <style name="SC.EventFileSign" parent="">
+        <item name="android:layout_width">@dimen/thirty_four</item>
+        <item name="android:layout_height">@dimen/thirty_four</item>
+        <item name="android:padding">@dimen/nine</item>
+        <item name="android:background">@drawable/sc_ev_file_sign</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
     <style name="SC.Text.HomeworkChip">
         <item name="android:fontFamily">@font/app_font_bold</item>
         <item name="fontFamily">@font/app_font_bold</item>

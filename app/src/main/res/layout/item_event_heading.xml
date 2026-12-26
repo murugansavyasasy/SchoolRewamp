@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ongoing, Upcoming or Completed events in the history -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text.Title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityHeading="true"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingTop="@dimen/twenty_four"
+    android:paddingEnd="@dimen/sc_page_gutter"
+    android:paddingBottom="@dimen/ten"
+    android:textSize="@dimen/eighteen_sp"
+    tools:targetApi="p"
+    tools:text="@string/upcoming_events" />

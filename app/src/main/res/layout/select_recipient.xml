@@ -82,6 +82,15 @@
             android:layout_weight="1"
             android:visibility="gone" />
 
+        <!-- Events: its own "send to" page too (EventTarget) -->
+        <include
+            android:id="@+id/layoutEvent"
+            layout="@layout/layout_event_target"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/zero"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
         <!-- Nested: a plain ScrollView measures only one screen of the list, the rest could not be reached -->
         <androidx.core.widget.NestedScrollView
             android:id="@+id/scrollRytList"

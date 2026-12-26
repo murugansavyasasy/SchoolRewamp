@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One round category of the events history -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/four"
+    android:paddingTop="@dimen/four"
+    android:paddingEnd="@dimen/four"
+    android:paddingBottom="@dimen/eight">
+
+    <ImageView
+        android:id="@+id/imgCategory"
+        android:layout_width="@dimen/fifty_four"
+        android:layout_height="@dimen/fifty_four"
+        android:background="@drawable/sc_ev_category"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/fifteen"
+        tools:src="@drawable/ic_sc_event_sports" />
+
+    <TextView
+        android:id="@+id/lblCategory"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eight"
+        android:textAlignment="center"
+        android:textColor="@color/sc_segment_text"
+        android:textSize="@dimen/twele_point_five_sp"
+        tools:text="School Celebrations" />
+</LinearLayout>

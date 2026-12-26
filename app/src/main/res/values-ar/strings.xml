@@ -2528,4 +2528,47 @@
         <item quantity="many">يستلم هذا الملف: %1$s.</item>
         <item quantity="other">يستلم هذا الملف: %1$s.</item>
     </plurals>
+
+    <!-- ===== Events ===== -->
+    <string name="sc_ev_venue_error">أدخل المكان</string>
+    <string name="sc_ev_map">الخريطة</string>
+    <string name="sc_ev_send_to">إرسال الفعالية إلى</string>
+    <string name="sc_ev_showing">عرض</string>
+    <string name="sc_ev_search">البحث في الفعاليات</string>
+    <string name="sc_ev_no_match">لا توجد فعالية تطابق “%1$s”</string>
+    <string name="sc_ev_none_in">لا توجد فعاليات في %1$s بعد</string>
+    <string name="sc_ev_other_category">اختر فئة أخرى.</string>
+    <string name="sc_ev_category_error">اختر فئة</string>
+    <string name="sc_ev_in_top">بعد</string>
+    <string name="sc_ev_ago_top">منذ</string>
+    <string name="sc_ev_word">ملف Word</string>
+    <string name="sc_ev_picture">صورة</string>
+    <string name="sc_ev_excel">ملف Excel</string>
+    <string name="sc_ev_powerpoint">ملف PowerPoint</string>
+    <string name="sc_ev_text_file">ملف نصي</string>
+    <string name="sc_ev_file">ملف</string>
+    <plurals name="sc_ev_in_days">
+        <item quantity="zero">يوم</item>
+        <item quantity="one">يوم</item>
+        <item quantity="two">يوم</item>
+        <item quantity="few">أيام</item>
+        <item quantity="many">يومًا</item>
+        <item quantity="other">يوم</item>
+    </plurals>
+    <plurals name="sc_ev_days_ago">
+        <item quantity="zero">يوم</item>
+        <item quantity="one">يوم</item>
+        <item quantity="two">يوم</item>
+        <item quantity="few">أيام</item>
+        <item quantity="many">يومًا</item>
+        <item quantity="other">يوم</item>
+    </plurals>
+    <plurals name="sc_ev_to_go">
+        <item quantity="zero">باقٍ %1$d يوم</item>
+        <item quantity="one">باقٍ %1$d يوم</item>
+        <item quantity="two">باقٍ %1$d يوم</item>
+        <item quantity="few">باقٍ %1$d أيام</item>
+        <item quantity="many">باقٍ %1$d يومًا</item>
+        <item quantity="other">باقٍ %1$d يوم</item>
+    </plurals>
 </resources>

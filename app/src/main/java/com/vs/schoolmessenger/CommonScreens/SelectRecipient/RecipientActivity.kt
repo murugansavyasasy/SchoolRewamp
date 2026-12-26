@@ -70,6 +70,9 @@ import com.vs.schoolmessenger.School.Assignment.DataClass.AssignmentSendingData
 import com.vs.schoolmessenger.School.Attachment.FilesPopups
 import com.vs.schoolmessenger.School.Attachment.FilesTarget
 import com.vs.schoolmessenger.School.Event.Model.EventDetails
+import com.vs.schoolmessenger.School.Event.EventPick
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Event.EventTarget
 import com.vs.schoolmessenger.School.Homework.HomeworkPick
 import com.vs.schoolmessenger.School.Homework.HomeworkPopups
 import com.vs.schoolmessenger.School.Homework.HomeworkTarget
@@ -160,6 +163,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     private var totalFilesToUpload = 0
     private var isStaffSearchTab = false
     private var homework: HomeworkTarget? = null // only for Homework, it has its own page here
+    private var event: EventTarget? = null // only for Events, it has its own page here
     private var files: FilesTarget? = null // only for Files, it changes the look of this page
 
 
@@ -202,6 +206,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             binding.toolbarLayout.lblSchoolName.visibility = View.GONE
         }
         if (SELECTED_MENU_ID == M_HOMEWORK) setupHomework()
+        if (SELECTED_MENU_ID == M_SCHOOL_CLASS_EVENTS) setupEvent()
         if (SELECTED_MENU_ID == M_ATTACHMENTS) setupFiles()
 
         isGetAcademicYear()
@@ -245,6 +250,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 it.showYears(response?.data)
                 return@observe
             }
+            event?.let {
+                it.showYears(response?.data)
+                return@observe
+            }
             if (response == null) files?.let { showEmptyList(message = null) }
             response?.data?.let { academicList ->
                 val reorderedList = academicList.sortedByDescending { it.current_academic_year }
@@ -275,6 +284,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         appViewModel!!.isGetGroupList?.observe(this) { response ->
             Constant.hideLoading(this@RecipientActivity)
 
+            event?.let {
+                it.showGroups(response)
+                return@observe
+            }
             if (response != null) {
                 isGetGroupListData = response.data
                 if (isGetGroupListData!!.isNotEmpty()) {
@@ -345,6 +358,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                 it.showStandards(response)
                 return@observe
             }
+            event?.let {
+                it.showStandards(response)
+                return@observe
+            }
 
             if (response != null) {
                 if (response.status) {
@@ -412,10 +429,8 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         appViewModel!!.sendevent?.observe(this) { response ->
             Constant.hideLoading(this@RecipientActivity)
             ProgressDialogHelper.dismiss()
-            if (response != null) {
-                Log.d("Response", response.status.toString())
-                Constant.showTopAlertPopup(response.message, this)
-            }
+            if (response?.status == true) EventPopups.done(this, response.message)
+            else EventPopups.failed(this, response?.message, onOk = ::finish) // back to the event, to change it
         }
 
         appViewModel!!.isCreateQuiz?.observe(this) { response ->
@@ -1117,6 +1132,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                     it.pick?.let(::confirmHomework)
                     return
                 }
+                event?.let {
+                    it.pick?.let(::confirmEvent)
+                    return
+                }
                 var isTypeOfName = ""
 
                 Log.d("isSelectedType++", isSelectedType.toString())
@@ -1304,13 +1323,43 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         selectedIds = pick.sections.map { it.id.toString() }.toMutableList()
         isSubjectId = pick.subject.id
         isAcademicYearId = pick.year.id
-        val question =
-            if (pick.year.current_academic_year) getString(R.string.sc_msg_review_question)
-            else listOf(
-                getString(R.string.NOTE_message_addressed), pick.year.year,
-                getString(R.string.which_communication_academic)
-            ).joinToString(" ")
-        HomeworkPopups.confirm(this, pick, question, ::sendAfterConfirm)
+        HomeworkPopups.confirm(this, pick, sendQuestion(pick.year), ::sendAfterConfirm)
+    }
+
+    /** "Are you sure…", or the note about a past academic year. */
+    private fun sendQuestion(year: AcademicYear): String =
+        if (year.current_academic_year) getString(R.string.sc_msg_review_question)
+        else listOf(
+            getString(R.string.NOTE_message_addressed), year.year, getString(R.string.which_communication_academic)
+        ).joinToString(" ")
+
+    /** Events have their own page here too. */
+    private fun setupEvent() {
+        binding.toolbarLayout.lblSchoolName.setText(R.string.sc_ev_send_to)
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        setupSelectedFooter()
+        event = EventTarget(
+            screen = binding,
+            isStaff = isUserDetails?.staff_role == Constant.isStaffRole,
+            loadYears = ::isGetAcademicYear,
+            loadStandards = { yearId ->
+                isAcademicYearId = yearId
+                isGetStandardSection()
+            },
+            loadGroups = { yearId ->
+                isAcademicYearId = yearId
+                isGetGroupList()
+            }
+        )
+    }
+
+    private fun confirmEvent(pick: EventPick) {
+        isTargetType = pick.type
+        selectedIds =
+            if (pick.type == Constant.isSchool) listOfNotNull(isStaffDetails?.school_id).toMutableList()
+            else pick.ids.map(Int::toString).toMutableList()
+        isAcademicYearId = pick.year.id
+        EventPopups.confirmSend(this, pick.count, sendQuestion(pick.year), ::sendAfterConfirm)
     }
 
     private fun setupFiles() {

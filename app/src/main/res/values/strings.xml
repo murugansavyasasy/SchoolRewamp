@@ -2489,4 +2489,35 @@
         <item quantity="one">%1$s gets this file.</item>
         <item quantity="other">%1$s get this file.</item>
     </plurals>
+
+    <!-- ===== Events ===== -->
+    <string name="sc_ev_venue_error">Enter the venue</string>
+    <string name="sc_ev_map">Map</string>
+    <string name="sc_ev_send_to">Send the event to</string>
+    <string name="sc_ev_showing">Showing</string>
+    <string name="sc_ev_search">Search events</string>
+    <string name="sc_ev_no_match">No event matches “%1$s”</string>
+    <string name="sc_ev_none_in">No events in %1$s yet</string>
+    <string name="sc_ev_other_category">Pick another category.</string>
+    <string name="sc_ev_category_error">Choose a category</string>
+    <string name="sc_ev_in_top">in</string>
+    <string name="sc_ev_ago_top"></string>
+    <string name="sc_ev_word">Word file</string>
+    <string name="sc_ev_picture">Picture</string>
+    <string name="sc_ev_excel">Excel file</string>
+    <string name="sc_ev_powerpoint">PowerPoint file</string>
+    <string name="sc_ev_text_file">Text file</string>
+    <string name="sc_ev_file">File</string>
+    <plurals name="sc_ev_in_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="sc_ev_days_ago">
+        <item quantity="one">day ago</item>
+        <item quantity="other">days ago</item>
+    </plurals>
+    <plurals name="sc_ev_to_go">
+        <item quantity="one">%1$d day to go</item>
+        <item quantity="other">%1$d days to go</item>
+    </plurals>
 </resources>

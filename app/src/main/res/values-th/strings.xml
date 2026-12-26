@@ -2435,4 +2435,32 @@
     <plurals name="sc_fl_gets">
         <item quantity="other">%1$s จะได้รับไฟล์นี้</item>
     </plurals>
+
+    <!-- ===== Events ===== -->
+    <string name="sc_ev_venue_error">กรอกสถานที่</string>
+    <string name="sc_ev_map">แผนที่</string>
+    <string name="sc_ev_send_to">ส่งกิจกรรมถึง</string>
+    <string name="sc_ev_showing">กำลังแสดง</string>
+    <string name="sc_ev_search">ค้นหากิจกรรม</string>
+    <string name="sc_ev_no_match">ไม่มีกิจกรรมที่ตรงกับ “%1$s”</string>
+    <string name="sc_ev_none_in">ยังไม่มีกิจกรรมใน %1$s</string>
+    <string name="sc_ev_other_category">เลือกหมวดหมู่อื่น</string>
+    <string name="sc_ev_category_error">เลือกหมวดหมู่</string>
+    <string name="sc_ev_in_top">อีก</string>
+    <string name="sc_ev_ago_top"></string>
+    <string name="sc_ev_word">ไฟล์ Word</string>
+    <string name="sc_ev_picture">รูปภาพ</string>
+    <string name="sc_ev_excel">ไฟล์ Excel</string>
+    <string name="sc_ev_powerpoint">ไฟล์ PowerPoint</string>
+    <string name="sc_ev_text_file">ไฟล์ข้อความ</string>
+    <string name="sc_ev_file">ไฟล์</string>
+    <plurals name="sc_ev_in_days">
+        <item quantity="other">วัน</item>
+    </plurals>
+    <plurals name="sc_ev_days_ago">
+        <item quantity="other">วันก่อน</item>
+    </plurals>
+    <plurals name="sc_ev_to_go">
+        <item quantity="other">อีก %1$d วัน</item>
+    </plurals>
 </resources>

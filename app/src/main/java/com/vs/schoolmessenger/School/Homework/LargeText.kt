@@ -8,8 +8,11 @@ import androidx.core.view.updateLayoutParams
 import com.vs.schoolmessenger.R
 
 private const val LARGE_TEXT = 1.3f
+private const val NARROW_DP = 270 // the screen width that is left for text of the normal size
 
-val Context.isLargeText get() = resources.configuration.fontScale > LARGE_TEXT
+/** Also true for a slightly larger text on a small phone or in split screen. */
+val Context.isLargeText: Boolean
+    get() = resources.configuration.run { fontScale > LARGE_TEXT || screenWidthDp / fontScale < NARROW_DP }
 
 /** With a large font there is no room side by side: the parts of this row go below each other. */
 fun LinearLayout.stackOnLargeText() {

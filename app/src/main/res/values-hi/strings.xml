@@ -2456,4 +2456,35 @@
         <item quantity="one">%1$s को यह फ़ाइल मिलेगी।</item>
         <item quantity="other">%1$s को यह फ़ाइल मिलेगी।</item>
     </plurals>
+
+    <!-- ===== Events ===== -->
+    <string name="sc_ev_venue_error">स्थान दर्ज करें</string>
+    <string name="sc_ev_map">मैप</string>
+    <string name="sc_ev_send_to">इवेंट इन्हें भेजें</string>
+    <string name="sc_ev_showing">दिखा रहे हैं</string>
+    <string name="sc_ev_search">इवेंट खोजें</string>
+    <string name="sc_ev_no_match">“%1$s” से मेल खाता कोई इवेंट नहीं है</string>
+    <string name="sc_ev_none_in">%1$s में अभी कोई इवेंट नहीं है</string>
+    <string name="sc_ev_other_category">कोई दूसरी श्रेणी चुनें।</string>
+    <string name="sc_ev_category_error">श्रेणी चुनें</string>
+    <string name="sc_ev_in_top"></string>
+    <string name="sc_ev_ago_top"></string>
+    <string name="sc_ev_word">वर्ड फ़ाइल</string>
+    <string name="sc_ev_picture">चित्र</string>
+    <string name="sc_ev_excel">एक्सेल फ़ाइल</string>
+    <string name="sc_ev_powerpoint">पावरपॉइंट फ़ाइल</string>
+    <string name="sc_ev_text_file">टेक्स्ट फ़ाइल</string>
+    <string name="sc_ev_file">फ़ाइल</string>
+    <plurals name="sc_ev_in_days">
+        <item quantity="one">दिन में</item>
+        <item quantity="other">दिन में</item>
+    </plurals>
+    <plurals name="sc_ev_days_ago">
+        <item quantity="one">दिन पहले</item>
+        <item quantity="other">दिन पहले</item>
+    </plurals>
+    <plurals name="sc_ev_to_go">
+        <item quantity="one">%1$d दिन बाकी</item>
+        <item quantity="other">%1$d दिन बाकी</item>
+    </plurals>
 </resources>

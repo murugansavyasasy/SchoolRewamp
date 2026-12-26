@@ -3735,6 +3735,8 @@ class SchoolServices {
                             val status = response.body()!!.status
                             getchildhomeworkstandard.postValue(response.body())
                         }
+                    } else {
+                        getchildhomeworkstandard.postValue(null)
                     }
                 }
 

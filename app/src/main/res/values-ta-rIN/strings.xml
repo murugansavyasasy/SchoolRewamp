@@ -2456,4 +2456,35 @@
         <item quantity="one">%1$s இந்தக் கோப்பைப் பெறும்.</item>
         <item quantity="other">%1$s இந்தக் கோப்பைப் பெறும்.</item>
     </plurals>
+
+    <!-- ===== Events ===== -->
+    <string name="sc_ev_venue_error">இடத்தை உள்ளிடவும்</string>
+    <string name="sc_ev_map">வரைபடம்</string>
+    <string name="sc_ev_send_to">நிகழ்வை அனுப்ப வேண்டியவர்கள்</string>
+    <string name="sc_ev_showing">காட்டுவது</string>
+    <string name="sc_ev_search">நிகழ்வுகளைத் தேடவும்</string>
+    <string name="sc_ev_no_match">“%1$s” உடன் பொருந்தும் நிகழ்வு இல்லை</string>
+    <string name="sc_ev_none_in">%1$s பிரிவில் இன்னும் நிகழ்வுகள் இல்லை</string>
+    <string name="sc_ev_other_category">வேறு வகையைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sc_ev_category_error">வகையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_ev_in_top"></string>
+    <string name="sc_ev_ago_top"></string>
+    <string name="sc_ev_word">வேர்ட் கோப்பு</string>
+    <string name="sc_ev_picture">படம்</string>
+    <string name="sc_ev_excel">எக்செல் கோப்பு</string>
+    <string name="sc_ev_powerpoint">பவர்பாயிண்ட் கோப்பு</string>
+    <string name="sc_ev_text_file">உரை கோப்பு</string>
+    <string name="sc_ev_file">கோப்பு</string>
+    <plurals name="sc_ev_in_days">
+        <item quantity="one">நாளில்</item>
+        <item quantity="other">நாட்களில்</item>
+    </plurals>
+    <plurals name="sc_ev_days_ago">
+        <item quantity="one">நாள் முன்பு</item>
+        <item quantity="other">நாட்கள் முன்பு</item>
+    </plurals>
+    <plurals name="sc_ev_to_go">
+        <item quantity="one">இன்னும் %1$d நாள்</item>
+        <item quantity="other">இன்னும் %1$d நாட்கள்</item>
+    </plurals>
 </resources>

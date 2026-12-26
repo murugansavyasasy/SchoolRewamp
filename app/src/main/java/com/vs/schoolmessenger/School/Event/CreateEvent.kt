@@ -1,21 +1,17 @@
 package com.vs.schoolmessenger.School.Event
 
 import android.Manifest
-import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.AlertDialog
 import android.app.Dialog
-import android.content.Context
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.media.MediaPlayer
 import android.media.MediaRecorder
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
@@ -23,11 +19,9 @@ import android.provider.OpenableColumns
 import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.AdapterView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -37,28 +31,29 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
+import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.AWS.AwsUploadingPreSigned
 import com.vs.schoolmessenger.AWS.UploadCallback
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
-import com.vs.schoolmessenger.CommonScreens.ImagePickingAdapter
-import com.vs.schoolmessenger.CommonScreens.OnImageClickListener
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.RecipientActivity
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.Repository.RestClient
-import com.vs.schoolmessenger.School.Event.Adapter.EventCategorySpinnerAdapter
+import com.vs.schoolmessenger.School.Attachment.showPrints
 import com.vs.schoolmessenger.School.Event.Model.EventCategory
 import com.vs.schoolmessenger.School.Event.Model.EventDetails
 import com.vs.schoolmessenger.School.Event.Model.SchoolEventItem
-import com.vs.schoolmessenger.School.NoticeBoard.CreateNoticeBoard
-import com.vs.schoolmessenger.Utils.ScTimePickerDialog
-import com.vs.schoolmessenger.Utils.ScDatePickerDialog
+import com.vs.schoolmessenger.School.Homework.clearErrorsOnTyping
+import com.vs.schoolmessenger.School.Homework.isFilled
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
 import com.vs.schoolmessenger.Utils.AwsUploadedFiles
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.Constant.M_ASSIGNMENT
@@ -67,33 +62,38 @@ import com.vs.schoolmessenger.Utils.Constant.M_HOMEWORK
 import com.vs.schoolmessenger.Utils.Constant.M_NOTICEBOARD
 import com.vs.schoolmessenger.Utils.Constant.M_SCHOOL_CLASS_EVENTS
 import com.vs.schoolmessenger.Utils.Constant.SELECTED_MENU_ID
-import com.vs.schoolmessenger.Utils.DateFormatterUtil
 import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
-import com.vs.schoolmessenger.Utils.OnDateSelectedListener
 import com.vs.schoolmessenger.Utils.ProgressDialogHelper
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
+import com.vs.schoolmessenger.Utils.ScDropdown
+import com.vs.schoolmessenger.Utils.ScTimePickerDialog
 import com.vs.schoolmessenger.Utils.SharedPreference
-import com.vs.schoolmessenger.Utils.TimeSelectedListener
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.CreateEventBinding
 import com.vs.schoolmessenger.util.VimeoVideoUpload
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.text.SimpleDateFormat
-import java.util.Calendar
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatterBuilder
+import java.time.format.DateTimeParseException
+import java.time.temporal.ChronoUnit
 import java.util.Date
 import java.util.Locale
 
-class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
-    View.OnClickListener, OnDateSelectedListener, EventClickListener, TimeSelectedListener,
-    VimeoVideoUpload.UploadCompletionListener {
+/** Events: what, where and when, with files. An old event is edited here too. */
+class CreateEvent : BaseActivity<CreateEventBinding>(), VimeoVideoUpload.UploadCompletionListener {
 
     override fun getViewBinding(): CreateEventBinding {
         return CreateEventBinding.inflate(layoutInflater)
     }
 
-    private var isSchoolEventItem: SchoolEventItem? = null
-    var isTotalSelectedItem = 0
+    private var isTotalSelectedItem = 0
     private var cameraPermissionDeniedCount = 0
     private var pickImagesLauncher: ActivityResultLauncher<PickVisualMediaRequest>? = null
     private var pickVideoLauncher: ActivityResultLauncher<PickVisualMediaRequest>? = null
@@ -105,6 +105,8 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         private const val PICK_AUDIO_REQUEST = 1005
         private const val RECORD_AUDIO_PERMISSION_REQUEST_CODE = 201
         private const val MAX_AUDIO_DURATION_MS = 180_000   // picked audio: 3 minutes max
+        private const val API_DATE = "dd-MM-yyyy"
+        private const val API_TIME = "hh:mm a"
     }
 
     // Voice recorder state
@@ -113,60 +115,42 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
     private var isRecording = false
     private var audioPermissionDeniedCount = 0
 
-    var isSelectedCategory = ""
-    var isSelectedCategoryId = 0
-
-    private var timeSelectedListener: TimeSelectedListener? = null
-    private var selectedHour24: Int? = null
-    private var selectedMinute24: Int? = null
     private var cameraImageFilePath: String? = null
     private val CAMERA_PERMISSION_REQUEST_CODE = 200
-    private var mAdapter: ImagePickingAdapter? = null
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    var isFromTime = true
+    private var accessToken = ""
     private var isStaffDetails: StaffDetails? = null
 
-    private var lastSelectedDate: Calendar? = null
+    private var editedEvent: SchoolEventItem? = null
+    private var categories = emptyList<EventCategory>()
+    private var category: EventCategory? = null
+    private var startDay = LocalDate.now()
+    private var startTime = LocalTime.now()
+    private var isTimePicked = false
 
+    /** Item 0 of Constant.selectedFiles: the upload removes the first item before it sends the files. */
+    private var placeholder: FileItem? = null
 
-    var selectedDate: Calendar? = null
-    private var selectedDateField: Int = 0
-    val isVideoSelectedArrayList = mutableListOf<FileItem>()
-    var isAwsUploadingPreSigned: AwsUploadingPreSigned? = null
+    /** The files of this screen, for when another screen or an upload emptied Constant.selectedFiles. */
+    private var ownFiles = emptyList<FileItem>()
+    private var isUploading = false
+    private val isVideoSelectedArrayList = mutableListOf<FileItem>()
+    private var isAwsUploadingPreSigned: AwsUploadingPreSigned? = null
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-        Constant.Remaining = MAX_FILES
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
+
+        isStaffDetails = SharedPreference.getStaffDetails(this)
+        accessToken = isStaffDetails?.access_token.orEmpty()
+        isAwsUploadingPreSigned = AwsUploadingPreSigned()
+        startFileList()
+        setupPage()
 
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.btnNext.setOnClickListener(this)
-        binding.rytStartDate.setOnClickListener(this)
-        binding.btnNext.text = getString(R.string.NEXT)
-        binding.txtStartTime.setOnClickListener(this)
-        binding.rytHistory.setOnClickListener(this)
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener(this)
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
-        isAwsUploadingPreSigned = AwsUploadingPreSigned()
-
-        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
-        saveDrawableToCache(R.drawable.attachment_with_bg)?.let {
-            Constant.selectedFiles.add(
-                FileItem(
-                    it, FileType.IMAGE
-                )
-            )
-        }
-
         pickImagesLauncher =
             registerForActivityResult(
                 ActivityResultContracts.PickMultipleVisualMedia(Constant.isFilesAllow)
@@ -175,7 +159,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
                 if (uris.isEmpty()) return@registerForActivityResult
 
                 if (uris.size > Constant.isFilesAllow) {
-                    Toast.makeText(this, "Maximum 10 images allowed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.max_10_files_allowed), Toast.LENGTH_SHORT).show()
                 }
 
                 val limitedUris = uris.take(Constant.isFilesAllow)
@@ -191,46 +175,172 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
                 if (uris.isEmpty()) return@registerForActivityResult
 
                 if (uris.size > Constant.isVideoAllow) {
-                    Toast.makeText(this, "Only 2 videos allowed", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.only_2_videos_are_allowed), Toast.LENGTH_SHORT).show()
                     return@registerForActivityResult
                 }
 
                 handleSelectedImages(uris, Constant.VIDEO)
             }
 
-        binding.txtStartTime.text = Constant.getCurrentTime()
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles!!, this)
-        binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-        binding.rcyImages.adapter = mAdapter
-
-        val (_, dayOfWeek, fullDate, _) = Constant.getCurrentDateInfo2()
-        binding.lblDay.text = dayOfWeek
-        binding.txtStartDate.text = fullDate
-
-        lastSelectedDate = Calendar.getInstance()
         appViewModel!!.isEditEvent?.observe(this) { response ->
             Constant.hideLoading(this@CreateEvent)
-            if (response != null) {
-                Log.d("Response", response.status.toString())
-                Constant.showTopAlertPopup(response.message, this)
-            }
+            if (response?.status == true) EventPopups.done(this, response.message)
+            else onUpdateFailed(response?.message)
         }
-
         appViewModel!!.isGetEventCategory?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    isLoadCategory(response.data)
-                }
-            }
+            Constant.hideLoading(this@CreateEvent)
+            // Gson leaves a list that the API did not send as null
+            categories = (response?.takeIf { it.status }?.data as List<EventCategory>?).orEmpty()
+            chooseFirstCategory()
         }
-
-
-        appViewModel?.isGetEventCategories(
-            isAccessToken!!, this
-        )
+        loadCategories()
     }
 
+    private fun setupPage() {
+        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.toolbarLayout.lblSchoolName.text = isStaffDetails?.school_name
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
+        binding.lblHistory.setOnClickListener { startActivity(Intent(this, EventReport::class.java)) }
+
+        NoticeBoardUi.markRequired(binding.lblVenue)
+        NoticeBoardUi.markRequired(binding.lblStartsOn)
+        binding.lblMap.setOnClickListener { openMap() }
+        binding.edtVenue.doAfterTextChanged { showVenueError(false) }
+        binding.fields.clearErrorsOnTyping()
+        val descriptionHeight = resources.getDimensionPixelSize(R.dimen.hundred_eight)
+        binding.fields.edtDescription.minHeight = descriptionHeight
+        binding.fields.edtDescription.minimumHeight = descriptionHeight // the layout's own one, a View keeps both
+        binding.lytCategory.setOnClickListener { openCategories() }
+
+        binding.vwStartLine.isVisible = !isLargeText
+        binding.lytStart.stackOnLargeText()
+        binding.lytDate.setOnClickListener { openDatePicker() }
+        binding.lblTime.setOnClickListener { openTimePicker() }
+        showStart()
+
+        binding.lytFilesLabel.stackOnLargeText()
+        binding.btnAdd.setOnClickListener {
+            currentFocus?.clearFocus() // or the keyboard is back over the new files
+            showBottomDialog()
+        }
+        binding.btnNext.setOnClickListener { goNext() }
+    }
+
+    /** Looks for the typed venue in a map app. */
+    private fun openMap() {
+        val venue = binding.edtVenue.text.trim().toString()
+        if (venue.isEmpty()) {
+            showVenueError(true)
+            binding.edtVenue.requestFocus()
+            return
+        }
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("${Constant.geo_}0,0?q=${Uri.encode(venue)}")))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.Something_went_wrong_Please_try_again, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showVenueError(isShown: Boolean) {
+        binding.edtVenue.isActivated = isShown
+        binding.lblVenueError.isVisible = isShown
+    }
+
+    private fun loadCategories() {
+        Constant.showLoading(this)
+        appViewModel?.isGetEventCategories(accessToken, this)
+    }
+
+    private fun openCategories() {
+        if (categories.isEmpty()) {
+            loadCategories()
+            return
+        }
+        ScDropdown.show(binding.lytCategory, categories.map(EventCategory::name), categories.indexOf(category)) {
+            showCategory(categories[it])
+        }
+    }
+
+    /** The category of the edited event; a new event starts with the first one. */
+    private fun chooseFirstCategory() =
+        showCategory(editedEvent.let { if (it == null) categories.firstOrNull() else categories.named(it.category) })
+
+    private fun showCategory(chosen: EventCategory?) {
+        category = chosen
+        binding.lblCategory.text = chosen?.name
+        binding.imgCategory.showCategory(chosen)
+        if (chosen != null) showCategoryError(false)
+    }
+
+    private fun showCategoryError(isShown: Boolean) {
+        binding.lytCategory.isActivated = isShown
+        binding.lblCategoryError.isVisible = isShown
+    }
+
+    private fun openDatePicker() = ScDatePickerDialog(this, { _, year, month, day ->
+        startDay = LocalDate.of(year, month + 1, day)
+        if (isTimePicked) moveOutOfPast()
+        showStart()
+    }, startDay.year, startDay.monthValue - 1, startDay.dayOfMonth).run {
+        datePicker.minDate = System.currentTimeMillis()
+        show()
+    }
+
+    private fun openTimePicker() = ScTimePickerDialog(this, { _, hour, minute ->
+        startTime = LocalTime.of(hour, minute)
+        isTimePicked = true
+        moveOutOfPast()
+        showStart()
+    }, startTime.hour, startTime.minute).show()
+
+    /** Today cannot start at a time that is over: that becomes the time of now. */
+    private fun moveOutOfPast() {
+        val now = LocalTime.now().truncatedTo(ChronoUnit.MINUTES)
+        if (startDay != LocalDate.now() || !startTime.isBefore(now)) return
+        startTime = now
+        Toast.makeText(this, getString(R.string.time_cannot_be_past), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showStart() {
+        binding.lblDay.text = startDay.inWords(this, "dd")
+        binding.lblMonth.text = startDay.inWords(this, "MMM yyyy")
+        binding.lblWeekday.text = startDay.inWords(this, "EEEE")
+        binding.lblTime.text = apiTime()
+    }
+
+    // English, as the API reads them. Upper case: some Android versions write "pm"
+    private fun apiDate() = startDay.format(DateTimeFormatter.ofPattern(API_DATE, Locale.ENGLISH))
+    private fun apiTime() =
+        startTime.format(DateTimeFormatter.ofPattern(API_TIME, Locale.ENGLISH)).uppercase(Locale.ENGLISH)
+
+    /** An empty list with only the placeholder in it. */
+    private fun startFileList() {
+        placeholder = saveDrawableToCache(R.drawable.attachment_with_bg)?.let { FileItem(it, FileType.IMAGE) }
+        Constant.selectedFiles.clear()
+        Constant.isAwsUploadedFiles.clear()
+        placeholder?.let(Constant.selectedFiles::add)
+    }
+
+    /** Draws the chosen files, with Add after them. */
+    private fun showFiles() {
+        updateRemainingCount()
+        val files = Constant.selectedFiles.drop(1)
+        binding.lytFiles.showPrints(
+            files, resources.getDimensionPixelSize(R.dimen.eighty_four),
+            onOpen = { openFile(files, it) }, onRemove = ::removeFile
+        )
+        binding.lytFiles.addView(binding.btnAdd)
+    }
+
+    private fun openFile(files: List<FileItem>, index: Int) = NoticeBoardUi.openFile(
+        this, files, files[index], inViewer = setOf(FileType.IMAGE, FileType.VIDEO, FileType.AUDIO)
+    )
+
+    private fun removeFile(index: Int) {
+        Constant.selectedFiles.removeAt(index + 1) // after the placeholder
+        showFiles()
+    }
 
     private fun handleSelectedImages(uris: List<Uri>, fileType: String) {
 
@@ -239,7 +349,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         if (uris.size > Constant.isFileLimit) {
             Toast.makeText(
                 this,
-                "You can select only $Constant.isFileLimit files",
+                getString(R.string.max_10_files_allowed),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -295,7 +405,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
                     if (videoCount >= 2) {
                         Toast.makeText(
                             this,
-                            "Only 2 videos are allowed",
+                            getString(R.string.only_2_videos_are_allowed),
                             Toast.LENGTH_SHORT
                         ).show()
                         return@forEach
@@ -318,7 +428,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
                 Log.d("SelectedFile", "URI: $uri, Type: $type")
             }
 
-            mAdapter?.notifyDataSetChanged()
+            showFiles()
 
             val addedCount = Constant.selectedFiles.size - previousCount
             val totalCount = Constant.selectedFiles.size
@@ -328,33 +438,10 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         else if (Constant.Remaining <= 0) {
             Toast.makeText(
                 this,
-                "File limit reached",
+                getString(R.string.max_10_files_allowed),
                 Toast.LENGTH_SHORT
             ).show()
         }
-    }
-
-
-
-    fun isLoadCategory(data: List<EventCategory>) {
-        val adapter = EventCategorySpinnerAdapter(this, data)
-        binding.isCategorySpinner.adapter = adapter
-
-        binding.isCategorySpinner.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>,
-                    view: View?,
-                    position: Int,
-                    id: Long
-                ) {
-                    Log.d("isSelectedId", data[position].name)
-                    isSelectedCategory = data[position].name
-                    isSelectedCategoryId = data[position].id
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -391,7 +478,6 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
             }
         }
     }
-
 
     override fun onRequestPermissionsResult(
         requestCode: Int, permissions: Array<out String>, grantResults: IntArray
@@ -481,7 +567,6 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         }
     }
 
-
     private fun openSystemDocumentPicker() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
@@ -499,460 +584,6 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
 
         super.onBackPressed()
     }
-
-    override fun onPause() {
-        super.onPause()
-        Constant.stopDelay()
-    }
-
-    override fun onClick(v: View?) {
-        when (v?.id) {
-
-
-            R.id.imgBack -> {
-                Constant.selectedFiles.clear()
-                Constant.isAwsUploadedFiles.clear()
-                onBackPressed()
-            }
-
-            R.id.rytStartDate -> {
-
-                selectedDateField = 1
-                showDatePicker11(this, false) { selectedDate ->
-                    Log.d("selectedDate", selectedDate)
-                    binding.txtStartDate.text =
-                        Constant.covertDateFormate(selectedDate) // 13 may 2222
-                    val (_, formattedDate) = Constant.getDayAndDateOnly2(binding.txtStartDate.text.toString())// 13 Monday
-                    binding.lblDay.text = formattedDate
-
-                    validateTimeAfterDateChange(this)
-
-                }
-            }
-
-
-            R.id.txtStartTime -> {
-                isFromTime = true
-                showTimePickerDialog1(this, this)
-
-            }
-
-            R.id.rytHistory -> startActivity(Intent(this, EventReport::class.java))
-
-
-            R.id.btnNext -> {
-                if (binding.btnNext.text.toString() == getString(R.string.update_event)) {
-                    showSendConfirmationDialog(true)
-                } else {
-                    RedirectToRecepientActivity()
-                }
-            }
-
-        }
-    }
-
-
-    override fun onDateSelected(date: String) {
-        when (selectedDateField) {
-            1 -> binding.txtStartDate.text = date
-        }
-    }
-
-
-    override fun onTimeSelected(hour: Int, minute: Int, amPm: String) {
-        Log.d("isSelectedTime___hour",hour.toString())
-        Log.d("isSelectedTime___minute",minute.toString())
-        Log.d("isSelectedTime___amPm",amPm)
-        if (isFromTime) {
-            binding.txtStartTime.text =
-                String.format(Constant.timeForMateWithAMPM, hour, minute, amPm)
-        } else {
-
-        }
-    }
-
-
-    override fun onImageClick(position: Int) {
-        if (position == 0) {
-            showBottomDialog()
-        }
-    }
-
-    fun showDatePicker11(
-        activity: Activity,
-        dateFormatType: Boolean,
-        onDateSelected: (String) -> Unit
-    ) {
-        val calendar = lastSelectedDate ?: Calendar.getInstance()
-
-        // Force English locale globally for this dialog creation
-        val originalLocale = Locale.getDefault()
-        Locale.setDefault(Locale.ENGLISH)
-
-        val config = Configuration(activity.resources.configuration)
-        config.setLocale(Locale.ENGLISH)
-        activity.resources.updateConfiguration(config, activity.resources.displayMetrics)
-
-        val dialog = ScDatePickerDialog(
-            activity,
-            { _, year, month, day ->
-                // Restore original locale after selection
-                Locale.setDefault(originalLocale)
-                activity.resources.updateConfiguration(
-                    Configuration(activity.resources.configuration).apply {
-                        setLocale(originalLocale)
-                    },
-                    activity.resources.displayMetrics
-                )
-
-                val selectedCalendar = Calendar.getInstance().apply {
-                    set(year, month, day)
-                }
-                lastSelectedDate = selectedCalendar
-
-                val formattedDate = SimpleDateFormat(
-                    "dd/MM/yyyy",
-                    Locale.ENGLISH
-                ).format(selectedCalendar.time)
-
-                onDateSelected(formattedDate)
-            },
-            calendar.get(Calendar.YEAR),
-            calendar.get(Calendar.MONTH),
-            calendar.get(Calendar.DAY_OF_MONTH)
-        )
-
-        dialog.setOnCancelListener {
-            // Restore locale if dialog is cancelled
-            Locale.setDefault(originalLocale)
-            activity.resources.updateConfiguration(
-                Configuration(activity.resources.configuration).apply {
-                    setLocale(originalLocale)
-                },
-                activity.resources.displayMetrics
-            )
-        }
-
-        dialog.datePicker.minDate = System.currentTimeMillis()
-        dialog.show()
-    }
-
-//    fun showDatePicker11(
-//        context: Context,
-//        dateFormatType: Boolean,
-//        onDateSelected: (String) -> Unit
-//    ) {
-//        val calendar = lastSelectedDate ?: Calendar.getInstance()
-//
-//        val year = calendar.get(Calendar.YEAR)
-//        val month = calendar.get(Calendar.MONTH)
-//        val day = calendar.get(Calendar.DAY_OF_MONTH)
-//
-//        val datePickerDialog = ScDatePickerDialog(
-//            context,
-//            { _, selectedYear, selectedMonth, selectedDay ->
-//                val selectedCalendar = Calendar.getInstance().apply {
-//                    set(selectedYear, selectedMonth, selectedDay)
-//                }
-//
-//                // Save for next time
-//                lastSelectedDate = selectedCalendar
-//
-//                val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-//                val formattedDate = sdf.format(selectedCalendar.time)
-//                onDateSelected(formattedDate)
-//            },
-//            year, month, day
-//        )
-//
-//        // Prevent past dates
-//        datePickerDialog.datePicker.minDate = System.currentTimeMillis()
-//
-//        datePickerDialog.show()
-//    }
-
-    private fun validateTimeAfterDateChange(context: Context) {
-
-        if (selectedHour24 == null || selectedMinute24 == null) return
-
-        val today = Calendar.getInstance()
-
-        val selectedDate = try {
-            val sdf = SimpleDateFormat(
-                "dd MMM yyyy",
-                Locale.ENGLISH
-            )
-            sdf.parse(binding.txtStartDate.text.toString())
-        } catch (e: Exception) {
-            null
-        } ?: return
-
-        val selectedDateTime = Calendar.getInstance().apply {
-            time = selectedDate
-            set(Calendar.HOUR_OF_DAY, selectedHour24!!)
-            set(Calendar.MINUTE, selectedMinute24!!)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-
-        val isSameDay =
-            selectedDateTime.get(Calendar.YEAR) == today.get(Calendar.YEAR) &&
-                    selectedDateTime.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR)
-
-        // Today + past time
-        if (isSameDay && selectedDateTime.before(today)) {
-
-            // RESET TO CURRENT TIME
-            val currentHour = today.get(Calendar.HOUR_OF_DAY)
-            val currentMinute = today.get(Calendar.MINUTE)
-
-            selectedHour24 = currentHour
-            selectedMinute24 = currentMinute
-
-            val hour12 =
-                if (currentHour == 0) 12
-                else if (currentHour > 12) currentHour - 12
-                else currentHour
-
-            val amPm =
-                if (currentHour < 12) Constant.AM
-                else Constant.PM
-
-            timeSelectedListener?.onTimeSelected(hour12, currentMinute, amPm)
-
-            Toast.makeText(
-                context,
-                context.getString(R.string.time_cannot_be_past),
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-    }
-
-    fun showTimePickerDialog1(context: Context, listener: TimeSelectedListener) {
-
-        timeSelectedListener = listener
-        val calendar = Calendar.getInstance()
-        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
-        val currentMinute = calendar.get(Calendar.MINUTE)
-
-        // Force English locale globally for this dialog creation
-        val originalLocale = Locale.getDefault()
-        Locale.setDefault(Locale.ENGLISH)
-
-        val config = Configuration(context.resources.configuration)
-        config.setLocale(Locale.ENGLISH)
-        context.resources.updateConfiguration(config, context.resources.displayMetrics)
-
-        val timePickerDialog = ScTimePickerDialog(
-            context,
-            { _, selectedHour, selectedMinute ->
-
-                // Restore original locale after selection
-                Locale.setDefault(originalLocale)
-                context.resources.updateConfiguration(
-                    Configuration(context.resources.configuration).apply {
-                        setLocale(originalLocale)
-                    },
-                    context.resources.displayMetrics
-                )
-
-                val today = Calendar.getInstance()
-
-                // GET SELECTED DATE FROM TEXTVIEW
-                val effectiveSelectedDate = try {
-                    val sdf = SimpleDateFormat(
-                        "dd MMM yyyy",
-                        Locale.ENGLISH
-                    )
-                    val date = sdf.parse(binding.txtStartDate.text.toString())
-                    Calendar.getInstance().apply {
-                        time = date!!
-                    }
-                } catch (e: Exception) {
-                    today
-                }
-
-                val isSameDay =
-                    effectiveSelectedDate.get(Calendar.YEAR) == today.get(Calendar.YEAR) &&
-                            effectiveSelectedDate.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR)
-
-                if (isSameDay) {
-
-                    // COMBINE SELECTED DATE + TIME
-                    val selectedCal = Calendar.getInstance().apply {
-                        set(Calendar.YEAR, effectiveSelectedDate.get(Calendar.YEAR))
-                        set(Calendar.MONTH, effectiveSelectedDate.get(Calendar.MONTH))
-                        set(Calendar.DAY_OF_MONTH, effectiveSelectedDate.get(Calendar.DAY_OF_MONTH))
-                        set(Calendar.HOUR_OF_DAY, selectedHour)
-                        set(Calendar.MINUTE, selectedMinute)
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
-                    }
-
-                    val currentCal = Calendar.getInstance().apply {
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
-                    }
-
-                    if (selectedCal.before(currentCal)) {
-
-                        val resetHour12 =
-                            if (currentCal.get(Calendar.HOUR_OF_DAY) == 0) 12
-                            else if (currentCal.get(Calendar.HOUR_OF_DAY) > 12)
-                                currentCal.get(Calendar.HOUR_OF_DAY) - 12
-                            else currentCal.get(Calendar.HOUR_OF_DAY)
-
-                        val resetAmPm =
-                            if (currentCal.get(Calendar.HOUR_OF_DAY) < 12)
-                                Constant.AM
-                            else
-                                Constant.PM
-
-                        listener.onTimeSelected(
-                            resetHour12,
-                            currentCal.get(Calendar.MINUTE),
-                            resetAmPm
-                        )
-
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.time_cannot_be_past),
-                            Toast.LENGTH_SHORT
-                        ).show()
-
-                        return@ScTimePickerDialog
-                    }
-                }
-
-                // VALID TIME → CONTINUE ORIGINAL FLOW
-                val amPm = if (selectedHour < 12) Constant.AM else Constant.PM
-                val hourIn12Format =
-                    if (selectedHour == 0) 12
-                    else if (selectedHour > 12) selectedHour - 12
-                    else selectedHour
-
-                selectedHour24 = selectedHour
-                selectedMinute24 = selectedMinute
-
-                listener.onTimeSelected(hourIn12Format, selectedMinute, amPm)
-
-            },
-            currentHour,
-            currentMinute
-        )
-
-        timePickerDialog.setOnCancelListener {
-            // Restore locale if dialog is cancelled
-            Locale.setDefault(originalLocale)
-            context.resources.updateConfiguration(
-                Configuration(context.resources.configuration).apply {
-                    setLocale(originalLocale)
-                },
-                context.resources.displayMetrics
-            )
-        }
-
-        timePickerDialog.show()
-    }
-
-
-//    fun showTimePickerDialog1(context: Context, listener: TimeSelectedListener) {
-//
-//        timeSelectedListener = listener
-//        val calendar = Calendar.getInstance()
-//        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
-//        val currentMinute = calendar.get(Calendar.MINUTE)
-//
-//        val timePickerDialog = ScTimePickerDialog(
-//            context,
-//            { _, selectedHour, selectedMinute ->
-//
-//                val today = Calendar.getInstance()
-//
-//                // 🔹 GET SELECTED DATE FROM TEXTVIEW
-//                val effectiveSelectedDate = try {
-//                    val sdf = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
-//                    val date = sdf.parse(binding.txtStartDate.text.toString())
-//                    Calendar.getInstance().apply {
-//                        time = date!!
-//                    }
-//                } catch (e: Exception) {
-//                    today
-//                }
-//
-//                val isSameDay =
-//                    effectiveSelectedDate.get(Calendar.YEAR) == today.get(Calendar.YEAR) &&
-//                            effectiveSelectedDate.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR)
-//
-//                if (isSameDay) {
-//
-//                    // 🔹 COMBINE SELECTED DATE + TIME
-//                    val selectedCal = Calendar.getInstance().apply {
-//                        set(Calendar.YEAR, effectiveSelectedDate.get(Calendar.YEAR))
-//                        set(Calendar.MONTH, effectiveSelectedDate.get(Calendar.MONTH))
-//                        set(Calendar.DAY_OF_MONTH, effectiveSelectedDate.get(Calendar.DAY_OF_MONTH))
-//                        set(Calendar.HOUR_OF_DAY, selectedHour)
-//                        set(Calendar.MINUTE, selectedMinute)
-//                        set(Calendar.SECOND, 0)
-//                        set(Calendar.MILLISECOND, 0)
-//                    }
-//
-//                    val currentCal = Calendar.getInstance().apply {
-//                        set(Calendar.SECOND, 0)
-//                        set(Calendar.MILLISECOND, 0)
-//                    }
-//
-//                    if (selectedCal.before(currentCal)) {
-//
-//                        val resetHour12 =
-//                            if (currentCal.get(Calendar.HOUR_OF_DAY) == 0) 12
-//                            else if (currentCal.get(Calendar.HOUR_OF_DAY) > 12)
-//                                currentCal.get(Calendar.HOUR_OF_DAY) - 12
-//                            else currentCal.get(Calendar.HOUR_OF_DAY)
-//
-//                        val resetAmPm =
-//                            if (currentCal.get(Calendar.HOUR_OF_DAY) < 12)
-//                                Constant.AM
-//                            else
-//                                Constant.PM
-//
-//                        listener.onTimeSelected(
-//                            resetHour12,
-//                            currentCal.get(Calendar.MINUTE),
-//                            resetAmPm
-//                        )
-//
-//                        Toast.makeText(
-//                            context,
-//                            context.getString(R.string.time_cannot_be_past),
-//                            Toast.LENGTH_SHORT
-//                        ).show()
-//
-//                        return@ScTimePickerDialog
-//                    }
-//                }
-//
-//                // ✅ VALID TIME → CONTINUE ORIGINAL FLOW
-//                val amPm = if (selectedHour < 12) Constant.AM else Constant.PM
-//                val hourIn12Format =
-//                    if (selectedHour == 0) 12
-//                    else if (selectedHour > 12) selectedHour - 12
-//                    else selectedHour
-//
-//                selectedHour24 = selectedHour
-//                selectedMinute24 = selectedMinute
-//
-//                listener.onTimeSelected(hourIn12Format, selectedMinute, amPm)
-//
-//            },
-//            currentHour,
-//            currentMinute,
-//            false
-//        )
-//
-//        timePickerDialog.show()
-//    }
-
 
     private fun showBottomDialog() {
         val dialog = Dialog(this)
@@ -1018,7 +649,6 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
             }
         }
 
-
         rlaDocument.setOnClickListener {
             Constant.isFileLimit = 10
             openAlbumSelectActivity(Constant.DOCUMENT)
@@ -1075,7 +705,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         } catch (e: Exception) {
             Toast.makeText(
                 this,
-                "Camera not available on this device",
+                getString(R.string.camera_not_available_on_this_device),
                 Toast.LENGTH_SHORT
             ).show()
             Log.e("CameraError", "Camera launch failed", e)
@@ -1210,7 +840,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
                 addPickedAudio(uri)
             }
         }
-        mAdapter?.notifyDataSetChanged()
+        showFiles()
     }
 
     // ---------------------------------------------------------------- voice picker (as HomeWorkCreate)
@@ -1402,7 +1032,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
             if (file.exists() && file.length() > 0) {
                 if (Constant.selectedFiles.size < MAX_FILES + 1) {
                     Constant.selectedFiles.add(FileItem(path, FileType.AUDIO))
-                    mAdapter?.notifyDataSetChanged()
+                    showFiles()
                     updateRemainingCount()
                     Toast.makeText(this, getString(R.string.audio_recorded_and_added), Toast.LENGTH_SHORT).show()
                 } else {
@@ -1483,91 +1113,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         )
     }
 
-
-    override fun onClickListener(data: CreateEvent) {
-        Constant.isAwsUploadedFiles.clear()
-        Constant.selectedFiles.clear()
-        saveDrawableToCache(R.drawable.attachment_with_bg)?.let {
-            Constant.selectedFiles.add(
-                FileItem(
-                    it, FileType.IMAGE
-                )
-            )
-        }
-
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this)
-        binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-        binding.rcyImages.adapter = mAdapter
-    }
-
-    private fun RedirectToRecepientActivity() {
-
-        val txtLocation = binding.txtLocation.text.toString().trim()
-        val txtTitle = binding.txtTitle.text.toString().trim()
-        val txtDesc = binding.txtDesc.text.toString().trim()
-        val txtStartDate = DateFormatterUtil.normalizeToApiFormat(Constant.convertDateFormat(binding.txtStartDate.text.toString()))
-        val txtStartTime = DateFormatterUtil.normalizeToApiFormat(binding.txtStartTime.text.toString().trim())
-
-        if (txtLocation.isEmpty()) {
-            binding.txtLocation.error = getString(R.string.This_field_required)
-            binding.txtLocation.requestFocus()
-            return
-        }
-
-        if (txtTitle.isEmpty()) {
-            binding.txtTitle.error = getString(R.string.This_field_required)
-            binding.txtTitle.requestFocus()
-            return
-        }
-
-        if (txtDesc.isEmpty()) {
-            binding.txtDesc.error = getString(R.string.This_field_required)
-            binding.txtDesc.requestFocus()
-            return
-        }
-
-        val eventDetails = EventDetails(
-            txtLocation,
-            txtTitle,
-            txtDesc,
-            txtStartDate,
-            txtStartTime,
-            isSelectedCategoryId
-        )
-
-        val intent = Intent(this, RecipientActivity::class.java)
-        intent.putExtra(Constant.event_data, eventDetails)
-        startActivity(intent)
-    }
-
-    fun showSendConfirmationDialog(isEventUpdate: Boolean) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-        alertMessage.text = getString(R.string.are_you_sure_want_to_update_this_event)
-
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
-            alertDialog.dismiss()
-            ProgressDialogHelper.show(this)
-            isUploadFilesInServer(Constant.file_)
-
-        }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
-    }
-
-
-    // Edit Update code
-    fun isUploadFilesInServer(isFileType: String?) {
+    private fun isUploadFilesInServer(isFileType: String?) {
 
         if (SELECTED_MENU_ID == M_ATTACHMENTS || SELECTED_MENU_ID == M_HOMEWORK || SELECTED_MENU_ID == M_SCHOOL_CLASS_EVENTS || SELECTED_MENU_ID == M_ASSIGNMENT || SELECTED_MENU_ID == M_NOTICEBOARD) {
             Constant.selectedFiles.removeAt(0) // Remove '+' placeholder
@@ -1613,6 +1159,11 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
             isVideoSelectedArrayList.isNotEmpty() -> videoUploading(
                 totalTasks,
                 { completedTasks++; updateProgress() })
+
+            else -> { // the files are optional
+                ProgressDialogHelper.dismiss()
+                isUpdateEvent()
+            }
         }
     }
 
@@ -1722,7 +1273,7 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
 
                                 override fun onUploadError(error: String?) {
                                     Log.d("isUploadIssue", error.toString())
-                                    onTaskComplete()
+                                    onUpdateFailed(message = null)
                                 }
                             })
                     }
@@ -1785,104 +1336,122 @@ class CreateEvent : BaseActivity<CreateEventBinding>(), OnImageClickListener,
         }
     }
 
-
     override fun onFailure(errorMessage: String?) {
         runOnUiThread {
             Log.e("VimeoUploadError", errorMessage ?: "Unknown error")
+            onUpdateFailed(message = null)
         }
     }
 
+    /** The event could not be changed: the files are back in the list, for another try. */
+    private fun onUpdateFailed(message: String?) {
+        if (!isUploading) return // one message, also when more files failed
+        isUploading = false
+        ProgressDialogHelper.dismiss()
+        restoreFiles()
+        EventPopups.failed(this, message, onOk = {})
+    }
 
-    fun isEditProcess(data: SchoolEventItem?) {
-        Constant.isAwsUploadedFiles.clear()
+    private fun restoreFiles() {
         Constant.selectedFiles.clear()
-        saveDrawableToCache(R.drawable.attachment_with_bg)?.let {
-            Constant.selectedFiles.add(
-                FileItem(
-                    it, FileType.IMAGE
-                )
-            )
-        }
-        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-        binding.rytRecyclewview.visibility = View.VISIBLE  // Typo? Assuming rytRecycleView
-
-        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-        binding.txtTitle.setText(data!!.title)
-        binding.txtDesc.setText(data.description)
-        binding.txtLocation.setText(data.venue)
-        isSelectedCategory = data.category
-        binding.txtStartDate.text = Constant.covertDateFormate(data.date)
-        binding.txtStartTime.text = data.time
-
-
-        try {
-            val sdfInput = SimpleDateFormat(
-                "dd/MM/yyyy",
-                Locale.ENGLISH
-            )  // Adjust if data.date format differs
-            val parsedDate = sdfInput.parse(binding.txtStartDate.text.toString())
-            selectedDate = Calendar.getInstance().apply { time = parsedDate!! }
-        } catch (e: Exception) {
-            Log.e("EditProcess", "Failed to parse date: ${e.message}")
-            selectedDate = Calendar.getInstance()  // Fallback to today
-        }
-
-        if (data.file_path.isNotEmpty()) {
-            val mappedList = data.file_path.map { filePath ->
-                val fileType = try {
-                    FileType.valueOf(filePath.type.uppercase())
-                } catch (e: IllegalArgumentException) {
-                    FileType.OTHER
-                }
-                FileItem(path = filePath.url, type = fileType)
-            }
-            Constant.selectedFiles.addAll(mappedList)
-        }
-        binding.rcyImages.visibility = View.VISIBLE
-        mAdapter = ImagePickingAdapter(this, Constant.selectedFiles, this)
-        binding.rcyImages.layoutManager = GridLayoutManager(this, 3)
-        binding.rcyImages.adapter = mAdapter
+        Constant.selectedFiles.addAll(ownFiles)
+        showFiles()
     }
 
+    private fun showEditedEvent(event: SchoolEventItem) {
+        editedEvent = event
+        binding.lblHistory.isVisible = false
+        binding.lblNext.setText(R.string.update_event)
+        binding.imgNext.isVisible = false
+        binding.edtVenue.setText(event.venue)
+        binding.fields.edtTitle.setText(event.title)
+        binding.fields.edtDescription.setText(event.description)
+        event.day?.let { startDay = it }
+        timeOf(event)?.let { startTime = it }
+        showStart()
+        chooseFirstCategory()
+        startFileList()
+        Constant.selectedFiles.addAll(event.files)
+    }
 
-    fun isUpdateEvent() {
-        RestClient.changeApiBaseUrl(SharedPreference.getBaseUrl(this).toString())
-        val jsonObject = JsonObject()
-        val filePathArray = JsonArray()
-
-        jsonObject.addProperty(APIKeyNames.id, isSchoolEventItem!!.id)
-        jsonObject.addProperty(APIKeyNames.title, binding.txtTitle.text.toString())
-        jsonObject.addProperty(APIKeyNames.description, binding.txtDesc.text.toString())
-        jsonObject.addProperty(APIKeyNames.iframe, "")
-        jsonObject.addProperty(APIKeyNames.file_size, "")
-        jsonObject.addProperty(APIKeyNames.thumbnail, "")
-        jsonObject.addProperty(
-            APIKeyNames.event_date, DateFormatterUtil.normalizeToApiFormat(Constant.convertDateFormat(binding.txtStartDate.text.toString())
-            )
-        )
-        jsonObject.addProperty(APIKeyNames.event_time, DateFormatterUtil.normalizeToApiFormat(binding.txtStartTime.text.toString().trim()))
-        jsonObject.addProperty(APIKeyNames.category, isSelectedCategoryId)
-        jsonObject.addProperty(APIKeyNames.venue, binding.txtLocation.text.toString())
-        for (i in Constant.isAwsUploadedFiles.indices) {
-            val isSelectedObject = JsonObject()
-            isSelectedObject.addProperty(APIKeyNames.url, Constant.isAwsUploadedFiles[i].isFileUrl)
-            isSelectedObject.addProperty(
-                APIKeyNames.type, Constant.isAwsUploadedFiles[i].isFileType
-            )
-            filePathArray.add(isSelectedObject)
+    private fun timeOf(event: SchoolEventItem): LocalTime? = try {
+        event.time?.let {
+            val format = DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern(API_TIME)
+            LocalTime.parse(it.trim(), format.toFormatter(Locale.ENGLISH))
         }
-        jsonObject.add(APIKeyNames.file_path, filePathArray)
-        appViewModel?.isEventUpdate(isAccessToken!!, jsonObject, this)
+    } catch (_: DateTimeParseException) {
+        null
+    }
+
+    private fun goNext() {
+        val isFilled = binding.fields.isFilled()
+        val venue = binding.edtVenue.text.trim().toString()
+        showVenueError(venue.isEmpty())
+        showCategoryError(category == null)
+        if (venue.isEmpty()) binding.edtVenue.requestFocus() // the first field of the page
+        val category = category
+        if (!isFilled || venue.isEmpty() || category == null) return
+
+        if (editedEvent != null) {
+            EventPopups.confirmUpdate(this) {
+                ownFiles = Constant.selectedFiles.toList()
+                isUploading = true
+                ProgressDialogHelper.show(this)
+                isUploadFilesInServer(Constant.file_)
+            }
+            return
+        }
+        val event = EventDetails(
+            txtLocation = venue,
+            txtTitle = binding.fields.edtTitle.text.trim().toString(),
+            txtDesc = binding.fields.edtDescription.text.trim().toString(),
+            txtStartDate = apiDate(),
+            txtStartTime = apiTime(),
+            isCategory = category.id
+        )
+        startActivity(Intent(this, RecipientActivity::class.java).putExtra(Constant.event_data, event))
+    }
+
+    private fun isUpdateEvent() {
+        Constant.showLoading(this)
+        val filePathArray = JsonArray()
+        for (file in Constant.isAwsUploadedFiles) {
+            filePathArray.add(JsonObject().apply {
+                addProperty(APIKeyNames.url, file.isFileUrl)
+                addProperty(APIKeyNames.type, file.isFileType)
+            })
+        }
+        val jsonObject = JsonObject().apply {
+            addProperty(APIKeyNames.id, editedEvent?.id)
+            addProperty(APIKeyNames.title, binding.fields.edtTitle.text.trim().toString())
+            addProperty(APIKeyNames.description, binding.fields.edtDescription.text.trim().toString())
+            addProperty(APIKeyNames.iframe, "")
+            addProperty(APIKeyNames.file_size, "")
+            addProperty(APIKeyNames.thumbnail, "")
+            addProperty(APIKeyNames.event_date, apiDate())
+            addProperty(APIKeyNames.event_time, apiTime())
+            addProperty(APIKeyNames.category, category?.id)
+            addProperty(APIKeyNames.venue, binding.edtVenue.text.trim().toString())
+            add(APIKeyNames.file_path, filePathArray)
+        }
+        appViewModel?.isEventUpdate(accessToken, jsonObject, this)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (!isUploading) ownFiles = Constant.selectedFiles.toList()
     }
 
     override fun onResume() {
         super.onResume()
-        if (Constant.isClickEdit) {
-            binding.btnNext.text = getString(R.string.update_event)
+        if (isUploading) return
+        val edited = intent.getStringExtra(Constant.event_data)
+        if (Constant.isClickEdit && !edited.isNullOrEmpty()) {
             Constant.isClickEdit = false
-            isSchoolEventItem = intent.getParcelableExtra<SchoolEventItem>(Constant.event_data)
-            isEditProcess(isSchoolEventItem)
+            showEditedEvent(Gson().fromJson(edited, SchoolEventItem::class.java))
+        } else if (ownFiles.isNotEmpty() && Constant.selectedFiles.firstOrNull() != placeholder) {
+            restoreFiles()
         }
+        showFiles()
     }
-
 }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entire School, Standards, Sections or Groups in "Send the event to" (EventTarget).
+     The choices of the selected one are added below its row -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout android:id="@+id/lytRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fifty_two"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/ten"
+        android:paddingBottom="@dimen/ten">
+
+        <ImageView
+            android:layout_width="@dimen/twenty_two"
+            android:layout_height="@dimen/twenty_two"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_ev_radio" />
+
+        <ImageView
+            android:id="@+id/imgAudience"
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:importantForAccessibility="no"
+            app:tint="@color/sc_segment_text"
+            tools:src="@drawable/ic_sc_building_bold" />
+
+        <TextView
+            android:id="@+id/lblAudience"
+            style="@style/SC.Text.Bold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/sc_nb_seg_content"
+            android:textSize="@dimen/sixteen_point_five_sp"
+            tools:text="@string/Standards" />
+    </LinearLayout>
+</LinearLayout>
