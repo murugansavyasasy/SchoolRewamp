@@ -1,201 +1,131 @@
 package com.vs.schoolmessenger.Parent.QuizExam
 
 import android.animation.ObjectAnimator
-import android.view.View
 import android.view.animation.DecelerateInterpolator
-import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.annotation.StringRes
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.Parent.QuizExam.Adapter.QuizCompletedAdapter
+import com.vs.schoolmessenger.Parent.QuizExam.Model.MySubmission.GetMySubmission
 import com.vs.schoolmessenger.Parent.QuizExam.Model.MySubmission.GetMySubmissionData
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.LessonPlan.filledIn
+import com.vs.schoolmessenger.School.QuizExam.show
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.SubmittedQuizPreviewBinding
 
-class SubmittedQuizPreview : BaseActivity<SubmittedQuizPreviewBinding>(), View.OnClickListener {
+/** The answers of a student. A parent opens it for their child, staff from the submissions of a quiz. */
+class SubmittedQuizPreview : BaseActivity<SubmittedQuizPreviewBinding>() {
 
-    private lateinit var isMySubmission: List<GetMySubmissionData>
-    private lateinit var adapter1: QuizCompletedAdapter
+    override fun getViewBinding(): SubmittedQuizPreviewBinding = SubmittedQuizPreviewBinding.inflate(layoutInflater)
 
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isChildDetails: ChildDetails? = null
-    private var isStaffDetails: StaffDetails? = null
-
-    var isQuizID = ""
-    var isSubmittedOn = ""
-    var isSubject = ""
-    var isStudentId = ""
-
-
-    override fun getViewBinding(): SubmittedQuizPreviewBinding {
-        return SubmittedQuizPreviewBinding.inflate(layoutInflater)
-    }
+    private var accessToken = ""
+    private var studentId = "" // only sent by staff: the token of a parent already names the child
+    private var quizId = ""
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        binding.toolbarLayout.lblParentToolBar.setText(R.string.quiz_submission)
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        binding.lytScore.stackOnLargeText()
+
+        if (intent.getBooleanExtra(Constant.isQuizScreenRole, false)) {
+            accessToken = SharedPreference.getStaffDetails(this)?.access_token.orEmpty()
+            studentId = intent.getStringExtra(Constant.isSSStudentID).orEmpty()
+            showStudent(
+                intent.getStringExtra(Constant.isStudentName), intent.getStringExtra(Constant.isStandardName),
+                intent.getStringExtra(Constant.isSectionName)
+            )
+        } else {
+            val child = SharedPreference.getChildDetails(this)
+            accessToken = child?.access_token.orEmpty()
+            showStudent(child?.name, child?.standard_name, child?.section_name)
+        }
+        quizId = intent.getStringExtra(Constant.isRSSubmittedQuizId).orEmpty()
+
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isGetMySubmission?.observe(this, ::onLoaded)
+        }
+        loadAnswers()
+    }
+
+    private fun showStudent(name: String?, standard: String?, section: String?) {
+        val className = listOfNotNull(filledIn(standard), filledIn(section)).joinToString("-")
+        binding.toolbarLayout.lblSchoolName.text = listOfNotNull(filledIn(name), filledIn(className)).joinToString(", ")
+        binding.toolbarLayout.lblSchoolName.isVisible = binding.toolbarLayout.lblSchoolName.text.isNotEmpty()
+    }
+
+    private fun loadAnswers() {
+        Constant.showLoading(this)
+        appViewModel?.isGetMySubmission(accessToken, quizId, studentId, this)
+    }
+
+    private fun onLoaded(answer: GetMySubmission?) {
+        Constant.hideLoading(this)
+        val submission = answer?.takeIf { it.status }?.data?.firstOrNull()
+        binding.scrollAnswers.isVisible = submission != null
+        binding.lytEmpty.root.isVisible = false
+        when {
+            submission != null -> showAnswers(submission)
+            answer == null -> binding.lytEmpty.show(
+                getString(R.string.something_went_wrong_please_try_again_later), onTryAgain = ::loadAnswers
+            )
+            else -> binding.lytEmpty.show(
+                answer.message.takeUnless { answer.status || it.isNullOrBlank() } ?: getString(R.string.no_data_found)
+            )
+        }
+    }
+
+    private fun showAnswers(submission: GetMySubmissionData) {
+        binding.lblMessage.showIfFilled(submission.message)
+        binding.lblSubjectTitle.showIfFilled(intent.getStringExtra(Constant.isRSSubmittedSubject))
+        val submittedOn = filledIn(intent.getStringExtra(Constant.isRSSubmittedSubmittedOn))
+        binding.lblCompletedAt.showIfFilled(
+            submittedOn?.let { "${getString(R.string.completed_at)} ${Constant.convertDateFormatType(it)}" }
         )
-        appViewModel = ViewModelProvider(this).get(App::class.java)
-        appViewModel?.init()
-
-        // Toolbar setup
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.toolbarLayout.lblLeftSideBar.setOnClickListener(this)
-        binding.toolbarLayout.lblRightSideBar.setOnClickListener(this)
-        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.rytSearch.visibility = View.GONE
-
-        //Staff/Principal no need to send the access token only student_id is enough
-        //Parent no need to send the student_id only  access tokenis enough
-        if (intent.getBooleanExtra(Constant.isQuizScreenRole, false)){
-            isStudentId = intent.getStringExtra(Constant.isSSStudentID).toString()
-            isStaffDetails = SharedPreference.getStaffDetails(this)
-            isAccessToken = isStaffDetails!!.access_token
-            binding.toolbarLayout.lblStudentName.text = intent.getStringExtra(Constant.isStudentName).toString() ?: ""
-            binding.toolbarLayout.lblStudentSection.text =
-                intent.getStringExtra(Constant.isStandardName).toString()  + " - " + intent.getStringExtra(Constant.isSectionName).toString()
-        }
-        else{
-            isStudentId =""
-            isChildDetails = SharedPreference.getChildDetails(this)
-            isAccessToken = isChildDetails!!.access_token
-            binding.toolbarLayout.lblStudentName.text = isChildDetails?.name ?: ""
-            binding.toolbarLayout.lblStudentSection.text =
-                isChildDetails?.standard_name + " - " + isChildDetails?.section_name
-        }
-
-        isSubject = intent.getStringExtra(Constant.isRSSubmittedSubject).toString()
-        isQuizID = intent.getStringExtra(Constant.isRSSubmittedQuizId).toString()
-        isSubmittedOn = intent.getStringExtra(Constant.isRSSubmittedSubmittedOn).toString()
-
-
-
-
-
-        appViewModel?.isGetMySubmission?.observe(this) { response ->
-
-            if (response != null) {
-                if (response.status) {
-                    Constant.hideLoading(this)
-                    isMySubmission = response.data
-                    isLoadSubmittedQuiz(isMySubmission)
-                    binding.lytList.visibility = View.GONE
-
-                } else {
-                    Constant.hideLoading(this)
-                    binding.lytList.visibility = View.VISIBLE
-                    ErrorMessage(response.message)
-                }
-            } else {
-                Constant.hideLoading(this)
-                binding.lytList.visibility = View.VISIBLE
-                ErrorMessage(getString(R.string.Something_went_wrong_Please_try_again))
-            }
-        }
-
-        isFetchSubmittedQuiz()
+        showPercent(submission.right_answer)
+        binding.lblCorrectAnswer.showCount(R.string.correct, submission.right_answer)
+        binding.lblWrongAnswer.showCount(R.string.wrong, submission.wrong_answer)
+        binding.lblNotAnswer.showCount(R.string.not_answered1, submission.un_answer)
+        binding.rcyAnswers.adapter = QuizCompletedAdapter(submission.quiz_details.orEmpty())
     }
 
-    private fun isLoadSubmittedQuiz(data: List<GetMySubmissionData>) {
-
-        val rightAnswer = data.get(0).right_answer
-        val wrongAnswer = data.get(0).wrong_answer
-        val unAnswer = data.get(0).un_answer
-        binding.lblMessage.text = data.get(0).message
-
-        val rightParts = rightAnswer.split("/")
-        val wrongParts = wrongAnswer.split("/")
-        val unParts = unAnswer.split("/")
-
-        val right = rightParts[0].toInt()
-        val total = rightParts[1].toInt()
-
-        val wrong = wrongParts[0].toInt()
-        val un_answer = unParts[0].toInt()
-
-        val percentage = if (total > 0) {
-            (right * 100) / total
-        } else 0
-
-
-        binding.lblCompletedAt.text =
-            "${getString(R.string.completed_at)} ${Constant.convertDateFormatType(isSubmittedOn)}"
-        binding.lblSubjectTitle.text = isSubject
-        binding.lblQuizPercent.text = percentage.toString()
-        animateProgress(binding.quizPercent, percentage, 100)
-
-        binding.lblCorrectAnswer.text = "${getString(R.string.correct)}: ${rightAnswer}"
-        if (total == right) {
-
-            binding.lblWrongAnswer.text = "${getString(R.string.wrong)}: ${wrong}"
-            binding.lblNotAnswer.text = "${getString(R.string.not_answered)}${un_answer}"
-        } else {
-            binding.lblWrongAnswer.text = "${getString(R.string.wrong)}: ${wrongAnswer}"
-            binding.lblNotAnswer.text = "${getString(R.string.not_answered)} ${unAnswer}"
-        }
-
-        if (data.get(0).quiz_details.size > 0) {
-            binding.lytList.visibility = View.GONE
-            binding.rcSubmitedQuiz.visibility = View.VISIBLE
-            adapter1 = QuizCompletedAdapter(data.get(0).quiz_details, this, false)
-            binding.rcSubmitedQuiz.layoutManager = object : LinearLayoutManager(this) {
-                override fun canScrollVertically(): Boolean {
-                    return false
-                }
-            }
-            binding.rcSubmitedQuiz.adapter = adapter1
-        } else {
-            binding.lytList.visibility = View.VISIBLE
-            binding.rcSubmitedQuiz.visibility = View.GONE
-        }
-
-    }
-
-
-    fun ErrorMessage(errorMessage: String) {
-        binding.lytList.visibility = View.VISIBLE
-        binding.txtNoData.text = errorMessage
-    }
-
-    private fun isFetchSubmittedQuiz() {
-        adapter1 = QuizCompletedAdapter(null, this, true)
-        binding.rcSubmitedQuiz.layoutManager = object : LinearLayoutManager(this) {
-            override fun canScrollVertically(): Boolean {
-                return false
-            }
-        }
-
-        binding.rcSubmitedQuiz.adapter = adapter1
-        appViewModel?.isGetMySubmission(isAccessToken ?: "", isQuizID,isStudentId, this)
-    }
-
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-
-            R.id.imgBack -> {
-                onBackPressed()
-            }
+    /** [rightAnswers] is "15/20"; without a total there is no percentage. */
+    private fun showPercent(rightAnswers: String?) {
+        val parts = rightAnswers.orEmpty().split("/").map { it.trim().toIntOrNull() }
+        val right = parts.first()
+        val total = parts.getOrNull(1) ?: 0
+        binding.lytPercent.isVisible = right != null && total > 0
+        if (right == null || total <= 0) return
+        val percent = right * FULL / total
+        binding.lblQuizPercent.text = getString(R.string.one_view_percent, percent.toString())
+        ObjectAnimator.ofInt(binding.quizPercent, Constant.progress, 0, percent).apply {
+            duration = PERCENT_MILLIS
+            interpolator = DecelerateInterpolator()
+            start()
         }
     }
 
-    fun animateProgress(progressBar: ProgressBar, current: Int, max: Int, duration: Long = 1000) {
-        val safeMax = if (max <= 0) 1 else max           // Avoid divide by zero
-        val safeCurrent = current.coerceIn(0, safeMax)   // Clamp current within valid range
+    private fun TextView.showCount(@StringRes label: Int, count: String?) =
+        showIfFilled(filledIn(count)?.let { "${getString(label)}: $it" })
 
-        val percentage = ((safeCurrent.toFloat() / safeMax) * 100).toInt()
+    private fun TextView.showIfFilled(value: String?) {
+        text = filledIn(value)
+        isVisible = text.isNotEmpty()
+    }
 
-        progressBar.max = 100
-        val animator = ObjectAnimator.ofInt(progressBar, Constant.progress, 0, percentage)
-        animator.duration = duration
-        animator.interpolator = DecelerateInterpolator()
-        animator.start()
+    private companion object {
+        const val FULL = 100
+        const val PERCENT_MILLIS = 700L
     }
 }

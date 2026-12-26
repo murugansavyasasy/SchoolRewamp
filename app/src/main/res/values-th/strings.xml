@@ -2471,4 +2471,41 @@
     <string name="sc_lp_search_plans">ค้นหาแผนการสอน</string>
     <string name="sc_lp_ask_create">คุณแน่ใจหรือไม่ว่าต้องการสร้างแผนการสอนนี้</string>
     <string name="sc_lp_status_count">%1$s (%2$d)</string>
+    <!-- Quiz -->
+    <string name="sc_qz_search">ค้นหาแบบทดสอบ</string>
+    <string name="sc_qz_no_match">ไม่มีแบบทดสอบที่ตรงกับ “%1$s”</string>
+    <string name="sc_qz_no_student">ไม่มีนักเรียนที่ตรงกับ “%1$s”</string>
+    <string name="sc_qz_count_error">ป้อนจำนวนคำถาม</string>
+    <string name="sc_qz_fewer">ลดหนึ่งคำถาม</string>
+    <string name="sc_qz_more">เพิ่มหนึ่งคำถาม</string>
+    <string name="sc_qz_question_n">คำถามที่ %1$d</string>
+    <string name="sc_qz_remove_question">ลบคำถามที่ %1$d</string>
+    <string name="sc_qz_options">ตัวเลือก</string>
+    <string name="sc_qz_options_hint">ระบายวงกลมของคำตอบที่ถูกต้อง</string>
+    <string name="sc_qz_pick_answer">ตั้งตัวเลือก %1$s เป็นคำตอบที่ถูกต้อง</string>
+    <string name="sc_qz_select_option">เลือกตัวเลือกที่ถูกต้อง</string>
+    <string name="sc_qz_enter_chapter">ป้อนบทเรียน</string>
+    <string name="sc_qz_enter_mark">ป้อนคะแนน</string>
+    <string name="sc_qz_chapter_error">ต้องป้อนบทเรียน</string>
+    <string name="sc_qz_question_error">ต้องป้อนคำถาม</string>
+    <string name="sc_qz_options_error">กรอกตัวเลือกให้ครบทั้งสี่ข้อ</string>
+    <string name="sc_qz_answer_error">เลือกคำตอบที่ถูกต้อง</string>
+    <string name="sc_qz_mark_error">ต้องป้อนคะแนน</string>
+    <string name="sc_qz_empty_import">เพิ่มคำถาม หรือนำเข้าจากคลังคำถาม</string>
+    <string name="sc_qz_send_to">ส่งแบบทดสอบถึง</string>
+    <plurals name="sc_qz_empty_holds">
+        <item quantity="other">แบบทดสอบนี้มี %1$d คำถาม</item>
+    </plurals>
+    <plurals name="sc_qz_created">
+        <item quantity="other">ใกล้เสร็จแล้ว! คุณสร้างแล้ว &lt;b&gt;%1$d จาก %2$d&lt;/b&gt; คำถาม</item>
+    </plurals>
+    <plurals name="sc_qz_left">
+        <item quantity="other">คุณยังต้องเพิ่มอีก %1$d คำถามเพื่อให้แบบทดสอบสมบูรณ์ — ไม่ต้องกังวล คุณเพิ่มภายหลังได้</item>
+    </plurals>
+    <plurals name="sc_qz_submitted_by">
+        <item quantity="other">นักเรียน %1$d คนส่งแบบทดสอบนี้แล้ว คุณต้องการเปลี่ยนหรือไม่</item>
+    </plurals>
+    <plurals name="sc_qz_bank_changed">
+        <item quantity="other">คุณแก้ไข %1$d คำถามจากคลังคำถาม คุณต้องการอัปเดตคลังคำถามหรือไม่</item>
+    </plurals>
 </resources>

@@ -66,13 +66,12 @@ object EventPopups {
             }
         }
 
-    private fun showPlane(popup: HomeworkPopupBinding) = showSign(
-        popup, R.drawable.ic_sc_paper_plane_tilt_bold, R.color.sc_primary_strong, R.drawable.sc_msg_round_soft
-    )
+    private fun showPlane(popup: HomeworkPopupBinding) = showSign(popup, R.drawable.ic_sc_paper_plane_tilt_bold)
 
     /** A round sign in place of the notebook. */
-    private fun showSign(
-        popup: HomeworkPopupBinding, @DrawableRes icon: Int, @ColorRes tint: Int, @DrawableRes circle: Int
+    fun showSign(
+        popup: HomeworkPopupBinding, @DrawableRes icon: Int, @ColorRes tint: Int = R.color.sc_primary_strong,
+        @DrawableRes circle: Int = R.drawable.sc_msg_round_soft
     ) {
         popup.imgNotebook.isVisible = false
         val resources = popup.root.resources

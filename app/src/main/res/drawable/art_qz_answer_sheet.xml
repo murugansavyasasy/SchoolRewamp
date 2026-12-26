@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An answer sheet that nobody has filled in: the quiz has no questions yet -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="192dp"
+    android:viewportWidth="220"
+    android:viewportHeight="192">
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M17,1h186a16,16 0 0,1 16,16v158a16,16 0 0,1 -16,16h-186a16,16 0 0,1 -16,-16v-158a16,16 0 0,1 16,-16z"
+        android:strokeWidth="1.5"
+        android:strokeColor="@color/sc_msg_route_dash" />
+    <path
+        android:fillColor="@color/sc_tile_stroke"
+        android:pathData="M24,18h80a4,4 0 0,1 0,8h-80a4,4 0 0,1 0,-8z" />
+    <path
+        android:fillColor="@color/sc_nav_hairline"
+        android:pathData="M154,18h42a4,4 0 0,1 0,8h-42a4,4 0 0,1 0,-8z" />
+    <path
+        android:pathData="M59.5,52a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M97.5,52a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M135.5,52a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M173.5,52a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M59.5,82a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M97.5,82a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M135.5,82a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M173.5,82a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M59.5,112a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M97.5,112a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M135.5,112a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M173.5,112a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M59.5,142a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M97.5,142a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M135.5,142a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M173.5,142a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M59.5,172a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M97.5,172a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M135.5,172a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0M173.5,172a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0"
+        android:strokeWidth="1.5"
+        android:strokeColor="@color/sc_msg_route_dash" />
+    <path
+        android:pathData="M67,55.5L70,48.5L73,55.5M68,53.2h4M105.8,48.5v7h2.8a2,2 0 0,0 0,-3.9h-2.8M108.2,51.6a1.6,1.6 0 0,0 0,-3.1h-2.4M148.8,49.8a3.5,3.5 0 1,0 0,4.4M181.6,48.5v7h1.8a3.5,3.5 0 0,0 0,-7zM67,85.5L70,78.5L73,85.5M68,83.2h4M105.8,78.5v7h2.8a2,2 0 0,0 0,-3.9h-2.8M108.2,81.6a1.6,1.6 0 0,0 0,-3.1h-2.4M148.8,79.8a3.5,3.5 0 1,0 0,4.4M181.6,78.5v7h1.8a3.5,3.5 0 0,0 0,-7zM67,115.5L70,108.5L73,115.5M68,113.2h4M105.8,108.5v7h2.8a2,2 0 0,0 0,-3.9h-2.8M108.2,111.6a1.6,1.6 0 0,0 0,-3.1h-2.4M148.8,109.8a3.5,3.5 0 1,0 0,4.4M181.6,108.5v7h1.8a3.5,3.5 0 0,0 0,-7zM67,145.5L70,138.5L73,145.5M68,143.2h4M105.8,138.5v7h2.8a2,2 0 0,0 0,-3.9h-2.8M108.2,141.6a1.6,1.6 0 0,0 0,-3.1h-2.4M148.8,139.8a3.5,3.5 0 1,0 0,4.4M181.6,138.5v7h1.8a3.5,3.5 0 0,0 0,-7zM67,175.5L70,168.5L73,175.5M68,173.2h4M105.8,168.5v7h2.8a2,2 0 0,0 0,-3.9h-2.8M108.2,171.6a1.6,1.6 0 0,0 0,-3.1h-2.4M148.8,169.8a3.5,3.5 0 1,0 0,4.4M181.6,168.5v7h1.8a3.5,3.5 0 0,0 0,-7z"
+        android:strokeWidth="1.3"
+        android:strokeColor="@color/sc_ink_disabled"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M26.2,49.4L28.4,48v8M25.6,79.8a2.4,2.4 0 1,1 4.3,1.5L25.6,86h5M25.6,108h4.6l-2.6,3.2a2.4,2.4 0 1,1 -2.2,3.6M29.2,146v-8l-4,5.6h5.8M30.2,168h-4l-0.5,3.4a2.5,2.5 0 1,1 -0.2,3.6"
+        android:strokeWidth="1.5"
+        android:strokeColor="@color/sc_ink_muted"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

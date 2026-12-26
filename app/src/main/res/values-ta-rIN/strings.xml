@@ -2495,4 +2495,46 @@
     <string name="sc_lp_search_plans">பாடத்திட்டங்களைத் தேடவும்</string>
     <string name="sc_lp_ask_create">இந்தப் பாடத்திட்டத்தை உருவாக்க விரும்புகிறீர்களா?</string>
     <string name="sc_lp_status_count">%1$s (%2$d)</string>
+    <!-- Quiz -->
+    <string name="sc_qz_search">வினாடி வினாக்களைத் தேடவும்</string>
+    <string name="sc_qz_no_match">“%1$s” உடன் எந்த வினாடி வினாவும் பொருந்தவில்லை</string>
+    <string name="sc_qz_no_student">“%1$s” உடன் எந்த மாணவரும் பொருந்தவில்லை</string>
+    <string name="sc_qz_count_error">கேள்விகளின் எண்ணிக்கையை உள்ளிடவும்</string>
+    <string name="sc_qz_fewer">ஒரு கேள்வியைக் குறைக்கவும்</string>
+    <string name="sc_qz_more">ஒரு கேள்வியைக் கூட்டவும்</string>
+    <string name="sc_qz_question_n">கேள்வி %1$d</string>
+    <string name="sc_qz_remove_question">கேள்வி %1$d ஐ நீக்கவும்</string>
+    <string name="sc_qz_options">விருப்பங்கள்</string>
+    <string name="sc_qz_options_hint">சரியான பதிலின் வட்டத்தை நிரப்பவும்</string>
+    <string name="sc_qz_pick_answer">விருப்பம் %1$s ஐ சரியான பதிலாக அமைக்கவும்</string>
+    <string name="sc_qz_select_option">சரியான விருப்பத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_qz_enter_chapter">பாடத்தை உள்ளிடவும்</string>
+    <string name="sc_qz_enter_mark">மதிப்பெண்ணை உள்ளிடவும்</string>
+    <string name="sc_qz_chapter_error">பாடத்தின் பெயரை உள்ளிடவும்</string>
+    <string name="sc_qz_question_error">கேள்வியை உள்ளிடவும்</string>
+    <string name="sc_qz_options_error">நான்கு விருப்பங்களையும் நிரப்பவும்</string>
+    <string name="sc_qz_answer_error">சரியான பதிலைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_qz_mark_error">கேள்விக்கான மதிப்பெண்ணை உள்ளிடவும்</string>
+    <string name="sc_qz_empty_import">ஒன்றைச் சேர்க்கவும், அல்லது கேள்வி வங்கியிலிருந்து இறக்குமதி செய்யவும்.</string>
+    <string name="sc_qz_send_to">வினாடி வினாவை அனுப்ப வேண்டியவர்கள்</string>
+    <plurals name="sc_qz_empty_holds">
+        <item quantity="one">இந்த வினாடி வினாவில் %1$d கேள்வி உள்ளது.</item>
+        <item quantity="other">இந்த வினாடி வினாவில் %1$d கேள்விகள் உள்ளன.</item>
+    </plurals>
+    <plurals name="sc_qz_created">
+        <item quantity="one">கிட்டத்தட்ட முடிந்தது! &lt;b&gt;%2$d இல் %1$d&lt;/b&gt; கேள்வியை உருவாக்கியுள்ளீர்கள்.</item>
+        <item quantity="other">கிட்டத்தட்ட முடிந்தது! &lt;b&gt;%2$d இல் %1$d&lt;/b&gt; கேள்விகளை உருவாக்கியுள்ளீர்கள்.</item>
+    </plurals>
+    <plurals name="sc_qz_left">
+        <item quantity="one">வினாடி வினாவை முடிக்க இன்னும் %1$d கேள்வியைச் சேர்க்க வேண்டும் — கவலை வேண்டாம், பின்னர் சேர்க்கலாம்.</item>
+        <item quantity="other">வினாடி வினாவை முடிக்க இன்னும் %1$d கேள்விகளைச் சேர்க்க வேண்டும் — கவலை வேண்டாம், பின்னர் சேர்க்கலாம்.</item>
+    </plurals>
+    <plurals name="sc_qz_submitted_by">
+        <item quantity="one">%1$d மாணவர் இந்த வினாடி வினாவை ஏற்கனவே சமர்ப்பித்துவிட்டார். இதை மாற்ற விரும்புகிறீர்களா?</item>
+        <item quantity="other">%1$d மாணவர்கள் இந்த வினாடி வினாவை ஏற்கனவே சமர்ப்பித்துவிட்டனர். இதை மாற்ற விரும்புகிறீர்களா?</item>
+    </plurals>
+    <plurals name="sc_qz_bank_changed">
+        <item quantity="one">கேள்வி வங்கியின் %1$d கேள்வியை மாற்றியுள்ளீர்கள். கேள்வி வங்கியைப் புதுப்பிக்க விரும்புகிறீர்களா?</item>
+        <item quantity="other">கேள்வி வங்கியின் %1$d கேள்விகளை மாற்றியுள்ளீர்கள். கேள்வி வங்கியைப் புதுப்பிக்க விரும்புகிறீர்களா?</item>
+    </plurals>
 </resources>

@@ -1,184 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The questions of a quiz (AddQuestion) -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/athens_gray">
-
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
     <include
         android:id="@+id/toolbarLayout"
         layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
-
-    <RelativeLayout
-        android:id="@+id/lnrQuesheader"
-        android:layout_width="@dimen/zero"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten"
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/lytFooter"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
 
-        <TextView
-            android:id="@+id/marqueeText"
-            style="@style/CustomTextStylePoppinsBold"
+        <!-- scrolls away, so that a large text leaves room for the questions -->
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/five"
-            android:ellipsize="marquee"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:marqueeRepeatLimit="marquee_forever"
-            android:scrollHorizontally="true"
-            android:singleLine="true"
-            android:textColor="@color/dark_bg_orange"
-            android:textSize="@dimen/thirteen_sp"
-            android:visibility="gone" />
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/marqueeText">
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@+id/lblImportQuestion">
-
-                <TextView
-                    android:id="@+id/lblQuestionCount"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:text="@string/question_limit"></TextView>
-
-                <TextView
-                    android:id="@+id/tvQuestionCount"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/two"
-                    android:layout_toEndOf="@+id/lblQuestionCount"
-                    android:textColor="@color/PrimaryColor"></TextView>
-
-
-            </RelativeLayout>
+            android:background="@color/white"
+            android:stateListAnimator="@null"
+            app:elevation="@dimen/zero"
+            app:liftOnScroll="false">
 
             <TextView
-                android:id="@+id/lblImportQuestion"
-                android:layout_width="wrap_content"
+                android:id="@+id/lblNote"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:drawableStart="@drawable/import_icon"
-                android:drawablePadding="@dimen/three"
-                android:text="@string/import_from_question_bank"
-                android:textColor="@color/iconBlue"></TextView>
-        </RelativeLayout>
+                android:background="@drawable/sc_qz_note"
+                android:drawablePadding="@dimen/nine"
+                android:gravity="center_vertical"
+                android:lineSpacingExtra="@dimen/two"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/ten"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:paddingBottom="@dimen/ten"
+                android:text="@string/the_quiz_will_be_visible_to_students_only_after_all_questions_are_filled_and_submitted"
+                android:textColor="@color/sc_pt_warn"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_sc_tp_hourglass"
+                app:drawableTint="@color/sc_pt_warn"
+                app:layout_scrollFlags="scroll" />
 
-    </RelativeLayout>
+            <LinearLayout
+                android:id="@+id/lytLimit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/four"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:paddingBottom="@dimen/four"
+                android:visibility="gone"
+                app:layout_scrollFlags="scroll|enterAlways"
+                tools:visibility="visible">
 
+                <com.google.android.flexbox.FlexboxLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:alignItems="center"
+                    app:flexWrap="wrap"
+                    app:justifyContent="space_between">
 
-    <LinearLayout
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@+id/lblSendQuiz"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/lnrQuesheader">
+                    <TextView
+                        android:id="@+id/lblLimit"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/twele"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/fourty"
+                        android:textSize="@dimen/fifteen_sp"
+                        tools:text="Question Limit : 1/5" />
+
+                    <TextView
+                        android:id="@+id/btnImport"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:drawablePadding="@dimen/six"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/fourty_eight"
+                        android:text="@string/import_from_question_bank"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/fourteen_sp"
+                        tools:drawableStart="@drawable/ic_sc_upload_simple_bold"
+                        app:drawableTint="@color/sc_primary_strong" />
+                </com.google.android.flexbox.FlexboxLayout>
+
+                <com.vs.schoolmessenger.School.LessonPlan.LessonPlanTrackView
+                    android:id="@+id/viewTrack"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/six"
+                    android:layout_marginBottom="@dimen/eight"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rcAddQuestion"
+            android:id="@+id/rcyQuestions"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/zero"
-            android:layout_weight="1">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:descendantFocusability="beforeDescendants"
+            android:paddingBottom="@dimen/twenty"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            tools:listitem="@layout/add_question_item" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-        </androidx.recyclerview.widget.RecyclerView>
-
-        <LinearLayout
-            android:id="@+id/lytList"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/zero"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <ImageView
-                android:id="@+id/nomessage"
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:src="@drawable/no_school_quiz_message" />
-
-            <TextView
-                android:id="@+id/txtNoData"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/no_question_have_been_added_yet"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp" />
-
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/lblAddQuestion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/five"
-            android:layout_marginTop="@dimen/ten"
-            android:drawableStart="@drawable/add_icon"
-            android:drawablePadding="@dimen/three"
-            android:drawableTint="@color/iconBlue"
-            android:text="@string/add_question"
-            android:textColor="@color/iconBlue"></TextView>
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/lblSendQuiz"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="wrap_content"
+    <FrameLayout
+        android:id="@+id/lytFooter"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginBottom="@dimen/ten"
-        android:background="@drawable/bg_light_orange"
-        android:backgroundTint="@color/PrimaryColor"
-        android:drawableStart="@drawable/send_icon"
-        android:drawablePadding="@dimen/five"
-        android:gravity="center"
-        android:paddingStart="@dimen/twenty_five"
-        android:paddingTop="@dimen/five"
-        android:paddingEnd="@dimen/twenty_five"
-        android:paddingBottom="@dimen/five"
-        android:text="@string/send_quiz"
-        android:textColor="@color/white"
+        android:background="@drawable/sc_msg_footer"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twele"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"></TextView>
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible">
 
+        <LinearLayout
+            android:id="@+id/btnSend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_nb_cta"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/fifty_six"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingTop="@dimen/eight"
+            android:paddingEnd="@dimen/sixteen"
+            android:paddingBottom="@dimen/eight">
+
+            <ImageView
+                android:id="@+id/imgSend"
+                android:layout_width="@dimen/nineteen"
+                android:layout_height="@dimen/nineteen"
+                android:layout_marginEnd="@dimen/eight"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_paper_plane_tilt_bold"
+                app:tint="@color/sc_btn_primary_text" />
+
+            <TextView
+                android:id="@+id/lblSend"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:text="@string/send_quiz"
+                android:textColor="@color/sc_btn_primary_text"
+                android:textSize="@dimen/seventeen_sp" />
+        </LinearLayout>
+    </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

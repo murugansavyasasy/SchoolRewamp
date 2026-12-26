@@ -1,585 +1,318 @@
 package com.vs.schoolmessenger.School.QuizExam
 
-import android.app.AlertDialog
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
-import android.view.inputmethod.InputMethodManager
-import android.widget.TextView
-import androidx.core.content.ContextCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.CommonScreens.SelectRecipient.RecipientActivity
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Homework.clearErrorsOnTyping
+import com.vs.schoolmessenger.School.Homework.isFilled
+import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
 import com.vs.schoolmessenger.School.QuizExam.Adapter.ExamQuizReport.ExamQuizReportAdapter
 import com.vs.schoolmessenger.School.QuizExam.Model.AddQuestion.QuizRequestBody
 import com.vs.schoolmessenger.School.QuizExam.Model.CreateQuiz.SaveCreateExamQuizDetails
 import com.vs.schoolmessenger.School.QuizExam.Model.EditQuiz.SaveEditExamQuizDetails
+import com.vs.schoolmessenger.School.QuizExam.Model.QuizReport.GetQuizExamReport
 import com.vs.schoolmessenger.School.QuizExam.Model.QuizReport.GetQuizExamReportData
 import com.vs.schoolmessenger.School.QuizExam.QuizExamReport.AddQuestion
 import com.vs.schoolmessenger.School.QuizExam.QuizExamReport.QuizDataTempHolder
+import com.vs.schoolmessenger.School.QuizExam.QuizExamReport.SubmitReport
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.KeyboardUtils
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.close
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.databinding.ExamQuizBinding
 
+/** Create or edit a quiz, and the quizzes that were already sent. */
+class ExamQuiz : BaseActivity<ExamQuizBinding>(), ExamQuizReportListener {
 
-class ExamQuiz : BaseActivity<ExamQuizBinding>(),
-    View.OnClickListener, ExamQuizReportListener {
-
-    override fun getViewBinding(): ExamQuizBinding {
-        return ExamQuizBinding.inflate(layoutInflater)
-    }
-
-    private var isAccessToken: String? = null
-    private var isStaffDetails: StaffDetails? = null
-    var isType = "2"
-    var isNextLevelChecked = false
-    var isDeletedId = ""
-
-    private lateinit var adapter: ExamQuizReportAdapter
-    private var isSubmission: List<GetQuizExamReportData>? = emptyList()
-
-    private var isQuizEditData: SaveEditExamQuizDetails? = null
-
+    override fun getViewBinding(): ExamQuizBinding = ExamQuizBinding.inflate(layoutInflater)
 
     private var appViewModel: App? = null
+    private var accessToken = ""
+    private var editedQuiz: SaveEditExamQuizDetails? = null // null = a new quiz
+    private var quizzes = emptyList<GetQuizExamReportData>()
+    private var deletedId: String? = null
+
+    private val quizAdapter = ExamQuizReportAdapter(this)
+
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-        binding.rbNextLvl.buttonTintList = null
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.btnChooseRecipient.setOnClickListener(this)
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
+
+        val staff = SharedPreference.getStaffDetails(this)
+        accessToken = staff?.access_token.orEmpty()
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.toolbarLayout.lblSchoolName.text = staff?.school_name
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
-        isQuizEditData = intent.getSerializableExtra(Constant.edit_quiz_exam_data)
-                as? SaveEditExamQuizDetails
-        Constant.isQuizReportPage = false
+        @Suppress("DEPRECATION") // the typed version is only for Android 13 and newer
+        editedQuiz = intent.getSerializableExtra(Constant.edit_quiz_exam_data) as? SaveEditExamQuizDetails
+        setupForm()
+        setupReports()
 
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.rytSearch1.visibility == View.VISIBLE) {
-                binding.rytSearch1.visibility = View.GONE
-                binding.txtSearch1.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearch1.windowToken, 0)
-
-            } else {
-                binding.rytSearch1.visibility = View.VISIBLE
-                binding.txtSearch1.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearch1.windowToken, 0)
-
-            }
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isGetQuizExamReport?.observe(this, ::onLoaded)
+            it.isEditQuiz?.observe(this) { answer -> onEdited(answer?.status == true, answer?.message) }
+            it.isDeleteQuiz?.observe(this) { answer -> onDeleted(answer?.status == true, answer?.message) }
         }
-
-
-        binding.rbNextLvl.setOnCheckedChangeListener { _, isChecked ->
-            isNextLevelChecked = isChecked
-            Log.d("isNextLevelChecked", isNextLevelChecked.toString())
-        }
-
-        //This function is to check whether we are at EDIT or CREATE page in QUIZ accordingly we are change the UI Behaviour and functionality
-        CheckQuizMode()
-
-
-        binding.txtSearch1.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-
-            }
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                filter(s.toString())
-                Log.d("Search", s.toString())
-
-
-            }
-        })
-
-
-        appViewModel?.isGetQuizExamReport?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    binding.rcQuizExamReport.visibility = View.VISIBLE
-                    binding.lytList.visibility = View.GONE
-                    if (isType == "2") {
-                        isLoadEQReport(response.data)
-                        isSubmission = response.data
-                    }
-                } else {
-                    binding.rlaQuizExamReport.visibility = View.VISIBLE
-                    binding.rcQuizExamReport.visibility = View.GONE
-                    ErrorMessage(response.message)
-                }
-            } else {
-                binding.rlaQuizExamReport.visibility = View.VISIBLE
-                binding.rcQuizExamReport.visibility = View.GONE
-                ErrorMessage(getString(R.string.Something_went_wrong_Please_try_again))
-            }
-        }
-
-        appViewModel?.isEditQuiz?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response != null) {
-                if (response.status) {
-                    Constant.showDataValidation(
-                        resources.getString(R.string.success), response.message, this
-                    )
-                } else {
-                    Constant.showDataValidation(
-                        resources.getString(R.string.Oops), response.message, this
-                    )
-                }
-            } else {
-                Constant.showDataValidation(
-                    resources.getString(R.string.Oops),
-                    getString(R.string.something_went_wrong_please_try_again_later),
-                    this
-                )
-            }
-        }
-
-        appViewModel?.isDeleteQuiz?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response != null) {
-                if (response.status) {
-                    binding.txtSearch1.text.clear()
-                    Constant.showDataValidationNoDashboardRedirect(
-                        resources.getString(R.string.success), response.message, this
-                    )
-                    onQuizDeletedSuccess(isDeletedId)
-                } else {
-                    Constant.showDataValidationNoDashboardRedirect(
-                        resources.getString(R.string.Oops), response.message, this
-                    )
-                }
-            } else {
-                Constant.showDataValidationNoDashboardRedirect(
-                    resources.getString(R.string.Oops),
-                    getString(R.string.something_went_wrong_please_try_again_later),
-                    this
-                )
-            }
-        }
-
-
-
-        binding.lnrTabOneName.setOnClickListener {
-            Constant.isQuizReportPage = false
-            binding.lnrTabOneName.isEnabled = false
-            binding.lnrTabTwoName.isEnabled = true
-            binding.line1.setBackgroundResource(R.color.PrimaryColor)
-            binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.line2.setBackgroundResource(R.color.athens_gray)
-            showTabOne()
-        }
-
-        binding.lnrTabTwoName.setOnClickListener {
-            // clear edit data
-            isQuizEditData = null
-            Constant.isQuizReportPage = true
-            // reset UI to CREATE mode
-            CheckQuizMode()
-
-            isType = "2"
-            binding.lnrTabOneName.isEnabled = true
-            binding.lnrTabTwoName.isEnabled = false
-            binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.line2.setBackgroundResource(R.color.PrimaryColor)
-            binding.line1.setBackgroundResource(R.color.athens_gray)
-            showTabTwo()
-            isFetchEQReport()
-
-        }
+        showForm()
     }
 
-    private fun CheckQuizMode() {
-        //Making the UI to  EDIT Create Page handling so UI Behaviour
-        if (isQuizEditData != null) {
-            if (isQuizEditData!!.type == "EDIT") {
-                Log.d("ScreenName", "EditPage")
+    // ---- Create and edit ----
 
-                binding.tabOneName.text = getString(R.string.edit)
-                binding.btnChooseRecipient.text = getString(R.string.Update)
+    private fun setupForm() {
+        binding.lytTexts.edtDescription.minimumHeight = resources.getDimensionPixelSize(R.dimen.one_twelve)
+        binding.lytTexts.clearErrorsOnTyping()
+        binding.edtCount.doAfterTextChanged { showCountError(null) }
+        binding.btnFewer.setOnClickListener { changeCount(-1) }
+        binding.btnMore.setOnClickListener { changeCount(1) }
+        binding.btnNext.setOnClickListener { onNext() }
+        binding.lblTabCreate.setOnClickListener { showForm() }
+        fillForm()
+    }
 
-                binding.edtTitle.setText(isQuizEditData?.title)
-                binding.edtDescription.setText(isQuizEditData?.description)
-                binding.edtQuestion.setText(isQuizEditData?.no_of_question)
-                binding.rbNextLvl.isChecked = isQuizEditData?.level_flag == true
-                isNextLevelChecked = isQuizEditData?.level_flag == true
+    /** With the edited quiz, or empty for a new one. */
+    private fun fillForm() {
+        val quiz = editedQuiz
+        val isNew = quiz == null
+        binding.lblTabCreate.setText(if (isNew) R.string.Create else R.string.edit)
+        binding.lblNext.setText(if (isNew) R.string.next else R.string.Update)
+        binding.imgNext.isVisible = isNew
+        binding.lytTexts.edtTitle.setText(quiz?.title)
+        binding.lytTexts.edtDescription.setText(quiz?.description)
+        binding.edtCount.setText(quiz?.no_of_question)
+        binding.chkNextLevel.isChecked = quiz?.level_flag == true
 
-                binding.edtQuestion.isEnabled = false
-                binding.rbNextLvl.isClickable = false
-                binding.rbNextLvl.isFocusable = false
+        // the API only changes the title and the description
+        listOf(binding.edtCount, binding.btnFewer, binding.btnMore, binding.chkNextLevel).forEach {
+            it.isEnabled = isNew
+        }
+        listOf(binding.lytCount, binding.chkNextLevel).forEach { it.alpha = if (isNew) 1f else LOCKED_ALPHA }
+    }
 
-                binding.edtQuestion.alpha = 0.4f
-                binding.rbNextLvl.alpha = 0.4f
-                binding.lblNoQuestion.alpha = 0.4f
-                binding.lblStq2332wear8.alpha = 0.4f
+    private fun questionCount() = binding.edtCount.text.toString().toIntOrNull() ?: 0
 
-            }
+    private fun changeCount(by: Int) {
+        binding.edtCount.setText((questionCount() + by).coerceIn(1, MOST_QUESTIONS).toString())
+        binding.edtCount.setSelection(binding.edtCount.length())
+    }
+
+    private fun showCountError(message: Int?) {
+        binding.edtCount.isActivated = message != null
+        binding.lblCountError.isVisible = message != null
+        message?.let(binding.lblCountError::setText)
+    }
+
+    private fun onNext() {
+        val hasTexts = binding.lytTexts.isFilled()
+        val countError = when {
+            binding.edtCount.text.isNullOrBlank() -> R.string.sc_qz_count_error
+            questionCount() == 0 -> R.string.no_of_question_greater_than_zero
+            else -> null
+        }
+        showCountError(countError)
+        if (hasTexts && countError != null) binding.edtCount.requestFocus()
+        if (!hasTexts || countError != null) return
+
+        val quiz = editedQuiz
+        if (quiz == null) {
+            QuizPopups.askAddQuestions(this, onLater = ::sendWithoutQuestions, onAddNow = ::addQuestions)
         } else {
-            //Making the UI to  Normal Create Page reseting all
-            Log.d("ScreenName", "CreatePage")
-            binding.tabOneName.text = getString(R.string.Create)
-            binding.btnChooseRecipient.text = getString(R.string.next)
-
-            binding.edtTitle.text = null
-            binding.edtDescription.text = null
-            binding.edtQuestion.text = null
-
-
-            binding.rbNextLvl.isChecked = false
-            isNextLevelChecked = false
-
-            binding.edtQuestion.isEnabled = true
-            binding.rbNextLvl.isClickable = true
-            binding.rbNextLvl.isFocusable = true
-
-
-            binding.edtQuestion.alpha = 1f
-            binding.rbNextLvl.alpha = 1f
-            binding.lblNoQuestion.alpha = 1f
-            binding.lblStq2332wear8.alpha = 1f
+            PtmPopups.confirm(
+                this, getString(R.string.confirmation), getString(R.string.are_you_sure_you_want_to_update_the_quiz)
+            ) { update(quiz) }
         }
     }
 
+    private fun newQuiz(type: String) = SaveCreateExamQuizDetails(
+        title = binding.lytTexts.edtTitle.text.trim().toString(),
+        description = binding.lytTexts.edtDescription.text.trim().toString(),
+        no_of_question = questionCount().toString(),
+        level_flag = binding.chkNextLevel.isChecked,
+        type = type
+    )
 
-    private fun onQuizDeletedSuccess(deletedId: String) {
-
-        //  Remove from original list (used for search/filter)
-        isSubmission = isSubmission?.filterNot { it.id == deletedId }
-
-        // Remove from adapter
-        adapter.removeItemById(deletedId)
-
-        // Handle empty state
-        if (isSubmission.isNullOrEmpty()) {
-            binding.rcQuizExamReport.visibility = View.GONE
-            binding.lytList.visibility = View.VISIBLE
-            binding.txtNoData.text = getString(R.string.no_data_found)
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-            if (binding.rytSearch1.isVisible) {
-                binding.rytSearch1.visibility = View.GONE
-            }
-        } else {
-            binding.rcQuizExamReport.visibility = View.VISIBLE
-            binding.lytList.visibility = View.GONE
-            binding.rytSearch1.visibility = View.VISIBLE
-            if (binding.rytSearch1.isVisible) {
-                binding.rytSearch1.visibility = View.VISIBLE
-            }
-        }
+    private fun addQuestions() {
+        QuizDataTempHolder.quizDataBody = newQuiz(ADD_NOW)
+        startActivity(Intent(this, AddQuestion::class.java))
     }
 
-
-    private fun filter(text: String) {
-        val searchWords = text.trim().lowercase().split("\\s+".toRegex())
-
-        val filteredList = if (searchWords.isEmpty() || searchWords.first().isBlank()) {
-            isSubmission.orEmpty()
-        } else {
-            isSubmission.orEmpty().filter { isSubList ->
-                val fieldsToSearch = mutableListOf(
-                    isSubList.sent_by?.lowercase().orEmpty(),
-                    isSubList.title?.lowercase().orEmpty(),
-                    isSubList.description?.lowercase().orEmpty(),
-                    isSubList.subject?.lowercase().orEmpty(),
-                    isSubList.sent_time?.lowercase().orEmpty(),
-                    isSubList.level.toString()?.lowercase().orEmpty(),
-                )
-
-                searchWords.all { word ->
-                    fieldsToSearch.any { field -> field.contains(word) }
-                }
-            }
-        }
-
-        // Update UI
-        if (filteredList.isNotEmpty()) {
-            ShowData()
-            adapter.updateData(filteredList)
-        } else {
-            binding.rcQuizExamReport.visibility = View.GONE
-            ErrorMessage(getString(R.string.no_data_found))
-        }
+    private fun sendWithoutQuestions() {
+        QuizDataTempHolder.quizDataBody = newQuiz(LATER)
+        QuizTempHolder.quizBody = QuizRequestBody("", emptyList(), 0, false, false, emptyList())
+        startActivity(Intent(this, RecipientActivity::class.java))
     }
 
-    fun ShowData() {
-        binding.rcQuizExamReport.visibility = View.VISIBLE
-        binding.lytList.visibility = View.GONE
-    }
-
-    private fun isLoadEQReport(data: List<GetQuizExamReportData>) {
-        if (data.isNotEmpty()) {
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-            adapter = ExamQuizReportAdapter(data, this, this, Constant.isShimmerViewDisable)
-            binding.rcQuizExamReport.layoutManager = LinearLayoutManager(this)
-            binding.rcQuizExamReport.adapter = adapter
-            binding.rcQuizExamReport.visibility = View.VISIBLE
-            binding.lytList.visibility = View.GONE
-        } else {
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-            binding.rcQuizExamReport.visibility = View.GONE
-            binding.lytList.visibility = View.VISIBLE
-            binding.txtNoData.text = getString(R.string.no_data_found)
-        }
-    }
-
-    fun ErrorMessage(errorMessage: String) {
-        binding.lytList.visibility = View.VISIBLE
-        binding.txtNoData.text = errorMessage
-    }
-
-
-    private fun isFetchEQReport() {
-        adapter = ExamQuizReportAdapter(null, this, this, Constant.isShimmerViewShow)
-        binding.rcQuizExamReport.layoutManager = LinearLayoutManager(this)
-        binding.rcQuizExamReport.adapter = adapter
-
-        appViewModel?.isGetQuizExamReport(isAccessToken ?: "", isType, this)
-    }
-
-
-    private fun isQuizBasicValidationPassed(): Boolean {
-
-        val title = binding.edtTitle.text.toString().trim()
-        val description = binding.edtDescription.text.toString().trim()
-        val noOfQuestions = binding.edtQuestion.text.toString().trim()
-
-        if (title.isEmpty()) {
-            binding.edtTitle.error = getString(R.string.This_field_required)
-            binding.edtTitle.requestFocus()
-            return false
-        }
-
-        if (description.isEmpty()) {
-            binding.edtDescription.error = getString(R.string.This_field_required)
-            binding.edtDescription.requestFocus()
-            return false
-        }
-
-        if (noOfQuestions.isEmpty()) {
-            binding.edtQuestion.error = getString(R.string.This_field_required)
-            binding.edtQuestion.requestFocus()
-            return false
-        }
-
-        if (noOfQuestions.toInt() <= 0) {
-            binding.edtQuestion.error = getString(R.string.no_of_question_greater_than_zero)
-            binding.edtQuestion.requestFocus()
-            return false
-        }
-
-        return true
-    }
-
-
-    private fun showTabOne() {
-        binding.lytList.visibility = View.GONE
-        binding.txtSearch1.text.clear()
-        binding.rytSearch1.visibility = View.GONE
-        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(binding.txtSearch1.windowToken, 0)
-        binding.rlaQuizExamReport.visibility = View.GONE
-        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-        binding.svOverallCreateQE.visibility = View.VISIBLE
-    }
-
-    private fun showTabTwo() {
-        //Ensure to remove all the caches from create quiz Page
-        val saveCreateExamQuizDetails: SaveCreateExamQuizDetails? = null
-        val isQuizRequestBody: QuizRequestBody? = null
-        QuizDataTempHolder.quizDataBody = saveCreateExamQuizDetails
-        QuizTempHolder.quizBody = isQuizRequestBody
-        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(binding.txtSearch1.windowToken, 0)
-        binding.lytList.visibility = View.GONE
-        binding.svOverallCreateQE.visibility = View.GONE
-        binding.rlaQuizExamReport.visibility = View.VISIBLE
-    }
-
-
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.imgBack -> {
-                onBackPressed()
-            }
-
-
-//We are two scenrio are handle here
-//        Before that In Create Quiz the title, decription,no of questions,flag all details are fetched
-//        1.Here comes the main thing if user check "ADD_NOW" means it all the details will be saved and no quiz will be created directly we are redirected to "Add Question Page" here we are adding the question and then going to "Recipient page" and then taking all the target details etc and finally calling the "create quiz api" call
-//        2.Here if user already created means we used have all the details about the quiz and only need to add the questions and do "Add Question api"
-
-            R.id.btnChooseRecipient -> {
-                if (!isQuizBasicValidationPassed()) {
-                    return
-                }
-
-                val title = binding.edtTitle.text.toString().trim()
-                val description = binding.edtDescription.text.toString().trim()
-                val no_of_questions = binding.edtQuestion.text.toString().trim()
-
-                if (isQuizEditData != null) {
-                    if (isQuizEditData!!.type == "EDIT") {
-                        Constant.showSendConfirmationDialog(
-                            this,
-                            getString(R.string.confirmation),
-                            getString(R.string.Update),
-                            getString(R.string.Cancel),
-                            "",
-                            getString(R.string.are_you_sure_you_want_to_update_the_quiz)
-                        ) { confirmed ->
-                            if (confirmed) {
-                                Constant.showLoading(this)
-                                val request = JsonObject().apply {
-                                    addProperty("id", isQuizEditData!!.id)
-                                    addProperty("title", title)
-                                    addProperty("description", description)
-                                }
-                                appViewModel?.isEditQuiz(isAccessToken!!, request, this)
-                            }
-                        }
-                    }
-                } else {
-
-                    val dialogView =
-                        LayoutInflater.from(this).inflate(R.layout.alert_popup_three_options, null)
-                    val builder = AlertDialog.Builder(this)
-                    builder.setView(dialogView)
-                    val alertDialog = builder.create()
-
-                    alertDialog.setCancelable(false)
-                    alertDialog.setCanceledOnTouchOutside(false)
-                    alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-                    alertDialog.show()
-
-                    val lblAddnow = dialogView.findViewById<TextView>(R.id.lblAddnow)
-                    val lblalertTitle = dialogView.findViewById<TextView>(R.id.alertTitle)
-                    val btnLater = dialogView.findViewById<TextView>(R.id.btnLater)
-                    val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-                    val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-                    val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-
-                    alertMessage.text =
-                        getString(R.string.you_haven_t_added_questions_to_this_quiz_yet_would_you_like_to_add_them_now_or_do_it_later)
-                    lblAddnow.text = getString(R.string.add_now)
-                    lblalertTitle.text = getString(R.string.alert)
-                    btnLater.text = getString(R.string.later)
-
-                    lblSelectTarget.visibility = View.GONE
-
-                    lblAddnow.setOnClickListener {
-                        alertDialog.dismiss()
-                        val SaveCreateExamQuizDetails = SaveCreateExamQuizDetails(
-                            title,
-                            description,
-                            no_of_questions,
-                            isNextLevelChecked,
-                            "ADD_NOW"
-                        )
-                        QuizDataTempHolder.quizDataBody = SaveCreateExamQuizDetails
-                        val intent = Intent(this, AddQuestion::class.java)
-//                        intent.putExtra(
-//                            Constant.create_quiz_exam_data_add_now,
-//                            SaveCreateExamQuizDetails
-//                        )
-                        startActivity(intent)
-                    }
-                    btnCancel.setOnClickListener {
-                        alertDialog.dismiss()
-                    }
-
-                    btnLater.setOnClickListener {
-                        alertDialog.dismiss()
-                        val SaveCreateExamQuizDetails = SaveCreateExamQuizDetails(
-                            title,
-                            description,
-                            no_of_questions,
-                            isNextLevelChecked,
-                            "LATER"
-                        )
-                        val isQuizRequestBody = QuizRequestBody(
-                            "",
-                            emptyList(),
-                            0,
-                            false,
-                            false,
-                            emptyList(),
-                        )
-                        QuizDataTempHolder.quizDataBody = SaveCreateExamQuizDetails
-                        QuizTempHolder.quizBody = isQuizRequestBody
-
-                        val intent = Intent(this, RecipientActivity::class.java)
-                        startActivity(intent)
-                    }
-                }
-            }
-        }
-    }
-
-    override fun onEditClick(
-        data: GetQuizExamReportData,
-        position: Int
-    ) {
-        Log.d("Edit", "Quiz Data: ${data} Postion: ${position}")
-        val SaveEditExamQuizDetails = SaveEditExamQuizDetails(
-            data.id,
-            data.title,
-            data.description,
-            data.no_of_questions.toString(),
-            data.level_flag,
-            "EDIT"
-        )
-        val intent = Intent(this, ExamQuiz::class.java)
-        intent.putExtra(Constant.edit_quiz_exam_data, SaveEditExamQuizDetails)
-        startActivity(intent)
-    }
-
-    override fun onDeleteClick(id: String, position: Int) {
-        Log.d("Delete", "Quiz id: ${id} Postion: ${position}")
-
+    private fun update(quiz: SaveEditExamQuizDetails) {
+        Constant.showLoading(this)
         val request = JsonObject().apply {
-            addProperty("id", id)
+            addProperty("id", quiz.id)
+            addProperty("title", binding.lytTexts.edtTitle.text.trim().toString())
+            addProperty("description", binding.lytTexts.edtDescription.text.trim().toString())
         }
+        appViewModel?.isEditQuiz(accessToken, request, this)
+    }
 
-        Constant.showSendConfirmationDialog(
-            this,
-            getString(R.string.confirmation),
-            getString(R.string.delete),
-            getString(R.string.Cancel),
-            "",
-            getString(R.string.are_you_sure_you_want_to_delete_this_quiz)
-        ) { confirmed ->
-            if (confirmed) {
-                Constant.showLoading(this)
-                isDeletedId = id
-                appViewModel?.isDeleteQuiz(isAccessToken!!, request, this)
-            }
+    private fun onEdited(isDone: Boolean, message: String?) {
+        Constant.hideLoading(this)
+        if (isDone) EventPopups.done(this, message.orEmpty()) else EventPopups.failed(this, message) {}
+    }
+
+    private fun showForm() {
+        chooseTab(binding.lblTabCreate)
+        binding.toolbarLayout.imgSearchToolBar.isVisible = false
+        binding.lytSearch.close()
+        binding.rcyQuizzes.isVisible = false
+        binding.lytEmpty.root.isVisible = false
+    }
+
+    // ---- Reports ----
+
+    private fun setupReports() {
+        binding.toolbarLayout.imgSearchToolBar.contentDescription = getString(R.string.sc_qz_search)
+        binding.lytSearch.openWith(binding.toolbarLayout.imgSearchToolBar)
+        binding.lytSearch.edtSearch.setHint(R.string.sc_qz_search)
+        binding.lytSearch.edtSearch.doAfterTextChanged { if (isReportsShown && quizzes.isNotEmpty()) showQuizzes() }
+        binding.rcyQuizzes.adapter = quizAdapter
+        binding.lblTabReports.setOnClickListener { if (!isReportsShown) showReports() }
+    }
+
+    private val isReportsShown get() = binding.lblTabReports.isSelected
+
+    /** Leaves the edited quiz, or the one that was being created. */
+    private fun showReports() {
+        KeyboardUtils.hideKeyboard(this)
+        editedQuiz = null
+        fillForm()
+        QuizDataTempHolder.quizDataBody = null
+        QuizTempHolder.quizBody = null
+        chooseTab(binding.lblTabReports)
+        loadQuizzes()
+    }
+
+    private fun chooseTab(chosen: View) {
+        binding.lytTabs.children.forEach { it.isSelected = it === chosen }
+        binding.lblTabCreate.showAsTab(R.drawable.ic_sc_pencil_line_bold)
+        binding.lblTabReports.showAsTab(R.drawable.ic_sc_chart_bar_bold)
+        val isForm = chosen === binding.lblTabCreate
+        binding.scrollForm.isVisible = isForm
+        binding.lytFooter.isVisible = isForm
+    }
+
+    private fun loadQuizzes() {
+        Constant.showLoading(this)
+        appViewModel?.isGetQuizExamReport(accessToken, REPORT_TYPE, this)
+    }
+
+    private fun onLoaded(answer: GetQuizExamReport?) {
+        Constant.hideLoading(this)
+        quizzes = answer?.takeIf { it.status }?.data.orEmpty()
+        if (!isReportsShown) return // the form was opened again in the meantime
+        binding.toolbarLayout.imgSearchToolBar.isVisible = quizzes.isNotEmpty()
+        when {
+            quizzes.isNotEmpty() -> showQuizzes()
+            answer == null ->
+                showNothing(getString(R.string.something_went_wrong_please_try_again_later), ::loadQuizzes)
+            else -> showNothing(
+                answer.message.takeUnless { answer.status || it.isNullOrBlank() } ?: getString(R.string.no_data_found)
+            )
         }
+    }
+
+    private fun showNothing(message: String, onTryAgain: (() -> Unit)? = null) {
+        binding.rcyQuizzes.isVisible = false
+        binding.lytEmpty.show(message, onTryAgain = onTryAgain)
+    }
+
+    /** The quizzes that fit every word of the search. */
+    private fun showQuizzes() {
+        val search = binding.lytSearch.edtSearch.text.trim().toString()
+        val words = search.split(Regex("\\s+"))
+        val found = quizzes.filter { quiz ->
+            val texts = with(quiz) { listOf(sent_by, title, description, subject, sent_time, level) }
+            words.all { word -> texts.any { it.orEmpty().contains(word, ignoreCase = true) } }
+        }
+        quizAdapter.show(found)
+        binding.rcyQuizzes.isVisible = found.isNotEmpty()
+        if (found.isEmpty()) binding.lytEmpty.showNoMatch(getString(R.string.sc_qz_no_match, search))
+        else binding.lytEmpty.root.isVisible = false
+    }
+
+    override fun onOptions(quiz: GetQuizExamReportData, button: View) {
+        val options = buildList {
+            if (quiz.can_edit) add(R.string.edit to { edit(quiz) })
+            if (quiz.can_delete) add(R.string.delete to { askToDelete(quiz) })
+        }
+        ScDropdown.show(button, options.map { getString(it.first) }, selected = -1) { options[it].second() }
+    }
+
+    private fun edit(quiz: GetQuizExamReportData) = startActivity(
+        Intent(this, ExamQuiz::class.java).putExtra(
+            Constant.edit_quiz_exam_data, SaveEditExamQuizDetails(
+                quiz.id.orEmpty(), quiz.title.orEmpty(), quiz.description.orEmpty(), quiz.no_of_questions.toString(),
+                quiz.level_flag, EDIT
+            )
+        )
+    )
+
+    private fun askToDelete(quiz: GetQuizExamReportData) = PtmPopups.confirm(
+        this, getString(R.string.confirmation), getString(R.string.are_you_sure_you_want_to_delete_this_quiz)
+    ) {
+        Constant.showLoading(this)
+        deletedId = quiz.id
+        appViewModel?.isDeleteQuiz(accessToken, JsonObject().apply { addProperty("id", quiz.id) }, this)
+    }
+
+    private fun onDeleted(isDone: Boolean, message: String?) {
+        Constant.hideLoading(this)
+        PtmPopups.message(
+            this, getString(if (isDone) R.string.sc_tp_success_title else R.string.Oops),
+            message ?: getString(R.string.something_went_wrong_please_try_again_later)
+        )
+        if (!isDone) return
+        quizzes = quizzes.filterNot { it.id == deletedId }
+        if (quizzes.isNotEmpty()) {
+            showQuizzes()
+        } else {
+            binding.toolbarLayout.imgSearchToolBar.isVisible = false
+            binding.lytSearch.close()
+            showNothing(getString(R.string.no_data_found))
+        }
+    }
+
+    override fun onAddQuestions(quiz: GetQuizExamReportData) {
+        val submitted = quiz.submitted_count
+        if (submitted <= 0) AddQuestion.open(this, quiz)
+        else PtmPopups.confirm(
+            this, getString(R.string.confirmation),
+            resources.getQuantityString(R.plurals.sc_qz_submitted_by, submitted, submitted)
+        ) { AddQuestion.open(this, quiz) }
+    }
+
+    override fun onSubmissions(quiz: GetQuizExamReportData) = SubmitReport.open(this, quiz)
+
+    private companion object {
+        const val REPORT_TYPE = "2"
+        const val ADD_NOW = "ADD_NOW"
+        const val LATER = "LATER"
+        const val EDIT = "EDIT"
+        const val MOST_QUESTIONS = 999 // three figures fit in the field
+        const val LOCKED_ALPHA = 0.4f
     }
 }

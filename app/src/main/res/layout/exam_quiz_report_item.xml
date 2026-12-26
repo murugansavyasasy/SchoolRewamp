@@ -1,227 +1,229 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One quiz of the reports -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/five"
-    tools:ignore="MissingDefaultResource">
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingEnd="@dimen/sc_page_gutter">
 
-    <RelativeLayout
+    <View
+        android:id="@+id/viewLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
+
+    <LinearLayout
+        android:id="@+id/lytTop"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten"
-        android:background="@drawable/rect_shadow_white">
+        android:layout_marginTop="@dimen/eighteen"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
 
-        <RelativeLayout
-            android:id="@+id/rlaHeader"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgQuiz"
+            android:layout_width="@dimen/hundred_four"
+            android:layout_height="@dimen/seventy"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/SC.Shape.R12"
+            tools:src="@drawable/quiz1" />
 
-
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/imgItem"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/one_eighty"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/fifteen"
-                android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/RoundedAllCornersEvenly" />
-
-            <TextView
-                android:id="@+id/lblLevelStatus"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="@dimen/eighty"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:background="@drawable/rounded_radius_quiz"
-                android:elevation="@dimen/ten"
-                android:gravity="center"
-                android:padding="@dimen/five"
-                android:text="Level 0"
-                android:textColor="@color/white"
-                android:textSize="@dimen/thirteen_sp">
-
-            </TextView>
-
-            <ImageView
-                android:id="@+id/imgOptions"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:layout_alignParentEnd="true"
-                android:layout_marginTop="@dimen/two"
-                android:layout_marginEnd="@dimen/five"
-                android:background="@drawable/circle_bg"
-                android:backgroundTint="@color/PrimaryColor"
-                android:elevation="@dimen/ten"
-                android:gravity="center"
-                android:padding="@dimen/five"
-                android:src="@drawable/threedot"
-                app:tint="@color/white"></ImageView>
-
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <LinearLayout
-                android:id="@+id/lnrPendingQuiz"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/imgItem"
-                android:layout_marginTop="@dimen/ten"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <ImageView
-                    android:layout_width="@dimen/twenty_five"
-                    android:layout_height="@dimen/twenty_five"
-                    android:src="@drawable/sandclockicon"
-                    app:tint="@color/dark_bg_orange"></ImageView>
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/ten"
-                    android:layout_marginTop="@dimen/five"
-                    android:gravity="center"
-                    android:text="@string/pending_please_complete_all_required_questions"
-                    android:textColor="@color/dark_bg_orange">
-
-                </TextView>
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/lblCreatedOn"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lnrPendingQuiz"
-                android:layout_alignParentStart="true"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/five"
-                android:gravity="start"
-                android:text="Create on 16,Oct 2025 06:32 PM"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp">
-
-            </TextView>
-
-            <TextView
-                android:id="@+id/lblSubmitttedOn"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblCreatedOn"
-                android:layout_alignParentStart="true"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/five"
-                android:gravity="start"
-                android:text="Submitted on 16,Oct 2025 06:32 PM"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                android:visibility="gone">
-
-            </TextView>
-
-
-            <TextView
-                android:id="@+id/lblTitle"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSubmitttedOn"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/five"
-                android:layout_marginEnd="@dimen/twenty_five"
-                android:gravity="start"
-                android:text="@string/online_quiz"
-                android:textSize="@dimen/fourteen_sp">
-
-            </TextView>
-
-            <TextView
-
-                android:id="@+id/lblQuizDescription"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblTitle"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/five"
-                android:layout_marginEnd="@dimen/fifteen"
-                android:text="Play Quiz games to improve the learning in a funnier way it will reduce the stress and improve the brain activities ">
-
-            </TextView>
-
-            <TextView
-                android:id="@+id/subjectvalue"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblQuizDescription"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/five"
-                android:text="Tamil">
-
-            </TextView>
-
-            <LinearLayout
-                android:id="@+id/lnrAddSubmit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/subjectvalue"
-                android:layout_marginTop="@dimen/five"
-                android:gravity="center_horizontal"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/lblAdd"
-                    style="@style/CustomTextStylePoppinsBold"
+                    android:id="@+id/lblLevel"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:background="@drawable/light_green_radius"
-                    android:paddingStart="@dimen/twenty"
-                    android:paddingTop="@dimen/five"
-                    android:paddingEnd="@dimen/twenty"
-                    android:paddingBottom="@dimen/five"
-                    android:text="@string/add_question"
-                    android:textColor="@color/white"></TextView>
+                    android:background="@drawable/sc_ob_r8"
+                    android:backgroundTint="@color/sc_primary_soft"
+                    android:gravity="center"
+                    android:minHeight="@dimen/twenty_four"
+                    android:paddingStart="@dimen/ten"
+                    android:paddingTop="@dimen/three"
+                    android:paddingEnd="@dimen/ten"
+                    android:paddingBottom="@dimen/three"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/twele_point_five_sp"
+                    tools:text="Level 1" />
 
-                <TextView
-                    android:id="@+id/lblSubmitted"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:background="@drawable/bg_light_orange"
-                    android:paddingStart="@dimen/twenty"
-                    android:paddingTop="@dimen/five"
-                    android:paddingEnd="@dimen/twenty"
-                    android:paddingBottom="@dimen/five"
-                    android:text="@string/submission_report"
-                    android:textColor="@color/white"></TextView>
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
 
+                <ImageView
+                    android:id="@+id/btnOptions"
+                    android:layout_width="@dimen/fourty_eight"
+                    android:layout_height="@dimen/fourty_eight"
+                    android:layout_marginTop="@dimen/minus_twele"
+                    android:layout_marginEnd="@dimen/minus_twele"
+                    android:layout_marginBottom="@dimen/minus_twele"
+                    android:background="@drawable/sc_msg_round_ghost"
+                    android:contentDescription="@string/sc_nb_more_options"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_sc_tp_more" />
             </LinearLayout>
 
             <TextView
-                android:id="@+id/lblPostedBy"
-                style="@style/CustomTextStylePoppinsMedium"
+                android:id="@+id/lblTitle"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:textSize="@dimen/eighteen_sp"
+                tools:text="Hdhdb" />
+
+            <TextView
+                android:id="@+id/lblDescription"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:lineSpacingExtra="@dimen/three"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Hdhd" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblSubject"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twele"
+        android:drawablePadding="@dimen/seven"
+        android:gravity="center_vertical"
+        android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+        app:drawableStartCompat="@drawable/ic_sc_tp_book"
+        app:drawableTint="@color/sc_primary_strong"
+        tools:text="ENGLISH" />
+
+    <TextView
+        android:id="@+id/lblPending"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twele"
+        android:drawablePadding="@dimen/seven"
+        android:gravity="center_vertical"
+        android:lineSpacingExtra="@dimen/two"
+        android:text="@string/pending_please_complete_all_required_questions"
+        android:textColor="@color/sc_tp_pending"
+        android:textSize="@dimen/fourteen_sp"
+        app:drawableStartCompat="@drawable/ic_sc_tp_hourglass"
+        app:drawableTint="@color/sc_tp_pending" />
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eight"
+        app:flexWrap="wrap"
+        app:justifyContent="space_between">
+
+        <TextView
+            android:id="@+id/lblSentAt"
+            style="@style/SC.Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/ten"
+            tools:text="Sent At 24, Nov 2026 02:51 PM" />
+
+        <TextView
+            android:id="@+id/lblPostedBy"
+            style="@style/SC.Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Posted By : Principal" />
+    </com.google.android.flexbox.FlexboxLayout>
+
+    <LinearLayout
+        android:id="@+id/lytButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        android:layout_marginBottom="@dimen/eighteen"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btnAddQuestion"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/ten"
+            android:layout_weight="1"
+            android:background="@drawable/sc_btn_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/eight"
+            android:paddingTop="@dimen/six"
+            android:paddingEnd="@dimen/eight"
+            android:paddingBottom="@dimen/six">
+
+            <ImageView
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
+                android:layout_marginEnd="@dimen/seven"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_plus_circle_bold" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lnrAddSubmit"
-                android:layout_alignParentEnd="true"
-                android:layout_marginTop="@dimen/eight"
-                android:layout_marginEnd="@dimen/ten"
-                android:layout_marginBottom="@dimen/ten"
-                android:text="Posted By :Sathish"
-                android:textColor="@color/grey"
-                android:textSize="@dimen/fourteen_sp"></TextView>
+                android:text="@string/add_question"
+                android:textSize="@dimen/fifteen_sp" />
+        </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/btnSubmissions"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/sc_btn_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/eight"
+            android:paddingTop="@dimen/six"
+            android:paddingEnd="@dimen/eight"
+            android:paddingBottom="@dimen/six">
 
-        </RelativeLayout>
-    </RelativeLayout>
-</RelativeLayout>
+            <ImageView
+                android:layout_width="@dimen/eighteen"
+                android:layout_height="@dimen/eighteen"
+                android:layout_marginEnd="@dimen/seven"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_chart_bar_bold" />
+
+            <TextView
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/submission_report"
+                android:textSize="@dimen/fifteen_sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

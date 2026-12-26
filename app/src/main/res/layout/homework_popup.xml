@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Send it?" and "It is sent" of a homework (HomeworkPopups) and of files (FilesPopups) -->
+<!-- "Send it?" and "It is sent" of a homework (HomeworkPopups), files (FilesPopups) and a quiz (QuizPopups) -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -104,7 +104,20 @@
                 tools:text="@string/sc_msg_review_question" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/lblPopupNote"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:background="@drawable/sc_pt_warn"
+            android:padding="@dimen/twele"
+            android:textColor="@color/sc_pt_warn"
+            android:textSize="@dimen/fourteen_sp"
+            android:visibility="gone" />
+
         <LinearLayout
+            android:id="@+id/lytPopupButtons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/twenty"
@@ -119,6 +132,16 @@
                 android:layout_marginEnd="@dimen/twele"
                 android:layout_weight="1"
                 android:text="@string/Cancel" />
+
+            <TextView
+                android:id="@+id/btnPopupLater"
+                style="@style/SC.Button.Outline"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/twele"
+                android:layout_weight="1"
+                android:text="@string/later"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/btnPopupYes"

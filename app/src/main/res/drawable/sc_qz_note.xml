@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Amber note over the full width, with a line under it -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/sc_pt_warn_line" />
+        </shape>
+    </item>
+    <item android:bottom="@dimen/one">
+        <shape>
+            <solid android:color="@color/sc_pt_warn_bg" />
+        </shape>
+    </item>
+</layer-list>

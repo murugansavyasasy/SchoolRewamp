@@ -2495,4 +2495,46 @@
     <string name="sc_lp_search_plans">लेसन प्लान खोजें</string>
     <string name="sc_lp_ask_create">क्या आप वाकई यह लेसन प्लान बनाना चाहते हैं?</string>
     <string name="sc_lp_status_count">%1$s (%2$d)</string>
+    <!-- Quiz -->
+    <string name="sc_qz_search">क्विज़ खोजें</string>
+    <string name="sc_qz_no_match">“%1$s” से कोई क्विज़ मेल नहीं खाता</string>
+    <string name="sc_qz_no_student">“%1$s” से कोई छात्र मेल नहीं खाता</string>
+    <string name="sc_qz_count_error">प्रश्नों की संख्या दर्ज करें</string>
+    <string name="sc_qz_fewer">एक प्रश्न कम करें</string>
+    <string name="sc_qz_more">एक प्रश्न बढ़ाएँ</string>
+    <string name="sc_qz_question_n">प्रश्न %1$d</string>
+    <string name="sc_qz_remove_question">प्रश्न %1$d हटाएँ</string>
+    <string name="sc_qz_options">विकल्प</string>
+    <string name="sc_qz_options_hint">सही उत्तर का गोला भरें</string>
+    <string name="sc_qz_pick_answer">विकल्प %1$s को सही उत्तर बनाएँ</string>
+    <string name="sc_qz_select_option">सही विकल्प चुनें</string>
+    <string name="sc_qz_enter_chapter">अध्याय दर्ज करें</string>
+    <string name="sc_qz_enter_mark">अंक दर्ज करें</string>
+    <string name="sc_qz_chapter_error">अध्याय का नाम दर्ज करें</string>
+    <string name="sc_qz_question_error">प्रश्न दर्ज करें</string>
+    <string name="sc_qz_options_error">चारों विकल्प भरें</string>
+    <string name="sc_qz_answer_error">सही उत्तर चुनें</string>
+    <string name="sc_qz_mark_error">प्रश्न के अंक दर्ज करें</string>
+    <string name="sc_qz_empty_import">एक जोड़ें, या प्रश्न बैंक से आयात करें।</string>
+    <string name="sc_qz_send_to">क्विज़ इन्हें भेजें</string>
+    <plurals name="sc_qz_empty_holds">
+        <item quantity="one">इस क्विज़ में %1$d प्रश्न है।</item>
+        <item quantity="other">इस क्विज़ में %1$d प्रश्न हैं।</item>
+    </plurals>
+    <plurals name="sc_qz_created">
+        <item quantity="one">लगभग हो गया! आपने &lt;b&gt;%2$d में से %1$d&lt;/b&gt; प्रश्न बनाया है।</item>
+        <item quantity="other">लगभग हो गया! आपने &lt;b&gt;%2$d में से %1$d&lt;/b&gt; प्रश्न बनाए हैं।</item>
+    </plurals>
+    <plurals name="sc_qz_left">
+        <item quantity="one">क्विज़ पूरा करने के लिए आपको अभी %1$d और प्रश्न जोड़ना है — चिंता न करें, आप इसे बाद में जोड़ सकते हैं।</item>
+        <item quantity="other">क्विज़ पूरा करने के लिए आपको अभी %1$d और प्रश्न जोड़ने हैं — चिंता न करें, आप उन्हें बाद में जोड़ सकते हैं।</item>
+    </plurals>
+    <plurals name="sc_qz_submitted_by">
+        <item quantity="one">%1$d छात्र यह क्विज़ पहले ही जमा कर चुका है। क्या आप इसे बदलना चाहते हैं?</item>
+        <item quantity="other">%1$d छात्र यह क्विज़ पहले ही जमा कर चुके हैं। क्या आप इसे बदलना चाहते हैं?</item>
+    </plurals>
+    <plurals name="sc_qz_bank_changed">
+        <item quantity="one">आपने प्रश्न बैंक का %1$d प्रश्न बदला है। क्या आप प्रश्न बैंक को अपडेट करना चाहते हैं?</item>
+        <item quantity="other">आपने प्रश्न बैंक के %1$d प्रश्न बदले हैं। क्या आप प्रश्न बैंक को अपडेट करना चाहते हैं?</item>
+    </plurals>
 </resources>

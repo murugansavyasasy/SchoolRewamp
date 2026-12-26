@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing to show on a quiz page: no quizzes, nothing found, no answer of the server (QuizEmpty.kt) -->
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/fourty"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty">
+
+        <ImageView
+            android:id="@+id/imgEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/art_qz_answer_sheet" />
+
+        <TextView
+            android:id="@+id/lblEmpty"
+            style="@style/SC.Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/eighteen"
+            android:accessibilityLiveRegion="polite"
+            android:maxWidth="@dimen/three_hundred"
+            android:textAlignment="center"
+            tools:text="@string/no_question_have_been_added_yet" />
+
+        <TextView
+            android:id="@+id/lblEmptyHelp"
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/six"
+            android:lineSpacingExtra="@dimen/three"
+            android:maxWidth="@dimen/two_seventy"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            android:visibility="gone"
+            tools:text="@string/sc_qz_empty_import"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/btnTryAgain"
+            style="@style/SC.Button"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:background="@drawable/sc_pill_soft"
+            android:text="@string/sc_try_again"
+            android:textColor="@color/sc_primary_strong"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

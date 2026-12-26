@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tab of the quiz page: the brand line under the chosen one -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item
+                android:drawable="@drawable/sc_tab_line"
+                android:gravity="bottom|fill_horizontal"
+                android:height="@dimen/three" />
+        </layer-list>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

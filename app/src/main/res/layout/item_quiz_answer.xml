@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One option of an answered question: the bubble shows the correct and the wrong answer -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/six"
+    android:paddingBottom="@dimen/six">
+
+    <TextView
+        android:id="@+id/lblBubble"
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/thirty_four"
+        android:layout_height="@dimen/thirty_four"
+        android:layout_marginEnd="@dimen/twele"
+        android:background="@drawable/sc_qz_bubble"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:textColor="@color/sc_msg_chip_content"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="A" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/thirty_four"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblOption"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Delhi" />
+
+        <TextView
+            android:id="@+id/lblResult"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="@string/correct_answer1" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgOption"
+            android:layout_width="@dimen/eighty_four"
+            android:layout_height="@dimen/eighty_four"
+            android:layout_marginTop="@dimen/six"
+            android:contentDescription="@string/image"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:shapeAppearanceOverlay="@style/SC.Shape.R12" />
+    </LinearLayout>
+</LinearLayout>

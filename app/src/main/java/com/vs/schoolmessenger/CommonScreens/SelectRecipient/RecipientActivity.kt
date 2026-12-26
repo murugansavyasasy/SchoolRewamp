@@ -208,6 +208,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         if (SELECTED_MENU_ID == M_HOMEWORK) setupHomework()
         if (SELECTED_MENU_ID == M_SCHOOL_CLASS_EVENTS) setupEvent()
         if (SELECTED_MENU_ID == M_ATTACHMENTS) setupFiles()
+        if (isQuiz) setupQuiz()
 
         isGetAcademicYear()
 
@@ -436,14 +437,12 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         appViewModel!!.isCreateQuiz?.observe(this) { response ->
             Constant.hideLoading(this@RecipientActivity)
             ProgressDialogHelper.dismiss()
-            if (response != null) {
-                Log.d("Response", response.status.toString())
-                val saveCreateExamQuizDetails: SaveCreateExamQuizDetails? = null
-                val isQuizRequestBody: QuizRequestBody? = null
-                QuizDataTempHolder.quizDataBody = saveCreateExamQuizDetails
-                QuizTempHolder.quizBody = isQuizRequestBody
-
-                Constant.showTopAlertPopup(response.message, this)
+            if (response?.status == true) {
+                QuizDataTempHolder.quizDataBody = null
+                QuizTempHolder.quizBody = null
+                EventPopups.done(this, response.message)
+            } else {
+                EventPopups.failed(this, response?.message, onOk = ::finish) // back to the quiz, to change it
             }
         }
 
@@ -467,14 +466,6 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
                         response.message
                     )
                 }
-            }
-        }
-
-
-        appViewModel!!.isCreateQuiz?.observe(this) { response ->
-            Constant.hideLoading(this@RecipientActivity)
-            if (response != null) {
-                Constant.showTopAlertPopup(response.message, this)
             }
         }
 
@@ -1370,6 +1361,14 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         renderMessagesAudience()
     }
 
+    private fun setupQuiz() {
+        binding.toolbarLayout.lblSchoolName.setText(R.string.sc_qz_send_to)
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.setupSendColors()
+        setupSelectedFooter()
+        renderMessagesAudience()
+    }
+
     /** Redesign, Messages only: step 2 of 3 and the message being sent, with Edit back to the compose step. */
     private fun setupMessagesChrome() {
         if (SELECTED_MENU_ID != M_COMMUNICATION) return
@@ -1383,8 +1382,10 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
 
     private val isMessages get() = SELECTED_MENU_ID == M_COMMUNICATION
 
-    /** Messages and Files show what is selected next to the send button. */
-    private val hasSelectedFooter get() = isMessages || files != null
+    private val isQuiz get() = SELECTED_MENU_ID == Constant.M_QUIZ_EXAM
+
+    /** Messages, Files and Quiz show what is selected next to the send button. */
+    private val hasSelectedFooter get() = isMessages || files != null || isQuiz
 
     /** School card, field labels, tiles and the footer summary + Review button. */
     private fun setupMessagesAudience() {
@@ -1452,7 +1453,7 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
     }
 
     /**
-     * Messages and Files, after any change: selection summary, Select-all position and the always-visible group /
+     * Messages, Files and Quiz, after any change: selection summary, Select-all position and the always-visible group /
      * staff search.
      */
     private fun renderMessagesAudience() {
@@ -1460,8 +1461,8 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
         val selected = messagesTargetCount()
         binding.lblMsgSelectedSummary.text = selected ?: getString(R.string.sc_msg_none_yet)
         binding.lnrMsgSelected.isVisible = !binding.btnSpecificStudent.isVisible
+        if (!isMessages) binding.enableSend(selected != null)
         files?.let {
-            binding.enableSend(selected != null)
             it.show(if (isSelectedType == 1) isGetStandard.orEmpty() else emptyList(), isStandardSelectedIds)
         }
 
@@ -2136,9 +2137,13 @@ class RecipientActivity : BaseActivity<SelectRecipientBinding>(), View.OnClickLi
             showMessagesReview(isMessage)
             return
         }
+        // [isMessage] carries the note about a past academic year
+        val question = if (isCurrentAcademicYear) getString(R.string.sc_msg_review_question) else isMessage
+        if (isQuiz) {
+            EventPopups.confirmSend(this, messagesTargetCount().orEmpty(), question, ::sendAfterConfirm)
+            return
+        }
         if (files != null) {
-            // [isMessage] carries the note about a past academic year
-            val question = if (isCurrentAcademicYear) getString(R.string.sc_msg_review_question) else isMessage
             FilesPopups.confirmSend(
                 this, messagesTargetCount().orEmpty(), selectedNames(), question, ::sendAfterConfirm
             )

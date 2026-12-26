@@ -2579,4 +2579,66 @@
     <string name="sc_lp_search_plans">البحث في خطط الدروس</string>
     <string name="sc_lp_ask_create">هل أنت متأكد أنك تريد إنشاء خطة الدرس هذه؟</string>
     <string name="sc_lp_status_count">%1$s (%2$d)</string>
+    <!-- Quiz -->
+    <string name="sc_qz_search">البحث في الاختبارات</string>
+    <string name="sc_qz_no_match">لا يوجد اختبار يطابق "%1$s"</string>
+    <string name="sc_qz_no_student">لا يوجد طالب يطابق "%1$s"</string>
+    <string name="sc_qz_count_error">أدخل عدد الأسئلة</string>
+    <string name="sc_qz_fewer">سؤال أقل</string>
+    <string name="sc_qz_more">سؤال إضافي</string>
+    <string name="sc_qz_question_n">السؤال %1$d</string>
+    <string name="sc_qz_remove_question">إزالة السؤال %1$d</string>
+    <string name="sc_qz_options">الخيارات</string>
+    <string name="sc_qz_options_hint">املأ دائرة الإجابة الصحيحة</string>
+    <string name="sc_qz_pick_answer">تعيين الخيار %1$s كإجابة صحيحة</string>
+    <string name="sc_qz_select_option">اختر الخيار الصحيح</string>
+    <string name="sc_qz_enter_chapter">أدخل الفصل</string>
+    <string name="sc_qz_enter_mark">أدخل الدرجة</string>
+    <string name="sc_qz_chapter_error">أدخل اسم الفصل</string>
+    <string name="sc_qz_question_error">أدخل السؤال</string>
+    <string name="sc_qz_options_error">املأ الخيارات الأربعة كلها</string>
+    <string name="sc_qz_answer_error">اختر الإجابة الصحيحة</string>
+    <string name="sc_qz_mark_error">أدخل درجة السؤال</string>
+    <string name="sc_qz_empty_import">أضف سؤالاً أو استورده من بنك الأسئلة.</string>
+    <string name="sc_qz_send_to">إرسال الاختبار إلى</string>
+    <plurals name="sc_qz_empty_holds">
+        <item quantity="zero">لا يحتوي هذا الاختبار على أسئلة.</item>
+        <item quantity="one">يتسع هذا الاختبار لسؤال واحد.</item>
+        <item quantity="two">يتسع هذا الاختبار لسؤالين.</item>
+        <item quantity="few">يتسع هذا الاختبار لـ %1$d أسئلة.</item>
+        <item quantity="many">يتسع هذا الاختبار لـ %1$d سؤالاً.</item>
+        <item quantity="other">يتسع هذا الاختبار لـ %1$d سؤال.</item>
+    </plurals>
+    <plurals name="sc_qz_created">
+        <item quantity="zero">أوشكت على الانتهاء! لقد أنشأت &lt;b&gt;%1$d من %2$d&lt;/b&gt; سؤال.</item>
+        <item quantity="one">أوشكت على الانتهاء! لقد أنشأت &lt;b&gt;%1$d من %2$d&lt;/b&gt; سؤال.</item>
+        <item quantity="two">أوشكت على الانتهاء! لقد أنشأت &lt;b&gt;%1$d من %2$d&lt;/b&gt; سؤال.</item>
+        <item quantity="few">أوشكت على الانتهاء! لقد أنشأت &lt;b&gt;%1$d من %2$d&lt;/b&gt; أسئلة.</item>
+        <item quantity="many">أوشكت على الانتهاء! لقد أنشأت &lt;b&gt;%1$d من %2$d&lt;/b&gt; سؤالاً.</item>
+        <item quantity="other">أوشكت على الانتهاء! لقد أنشأت &lt;b&gt;%1$d من %2$d&lt;/b&gt; سؤال.</item>
+    </plurals>
+    <plurals name="sc_qz_left">
+        <item quantity="zero">لا توجد أسئلة متبقية.</item>
+        <item quantity="one">ما زلت بحاجة إلى إضافة سؤال واحد لإكمال الاختبار، ولكن لا تقلق، يمكنك إضافتها لاحقاً.</item>
+        <item quantity="two">ما زلت بحاجة إلى إضافة سؤالين لإكمال الاختبار، ولكن لا تقلق، يمكنك إضافتها لاحقاً.</item>
+        <item quantity="few">ما زلت بحاجة إلى إضافة %1$d أسئلة لإكمال الاختبار، ولكن لا تقلق، يمكنك إضافتها لاحقاً.</item>
+        <item quantity="many">ما زلت بحاجة إلى إضافة %1$d سؤالاً لإكمال الاختبار، ولكن لا تقلق، يمكنك إضافتها لاحقاً.</item>
+        <item quantity="other">ما زلت بحاجة إلى إضافة %1$d سؤال لإكمال الاختبار، ولكن لا تقلق، يمكنك إضافتها لاحقاً.</item>
+    </plurals>
+    <plurals name="sc_qz_submitted_by">
+        <item quantity="zero">لم يسلّم أي طالب هذا الاختبار. هل تريد تغييره؟</item>
+        <item quantity="one">سلّم طالب واحد هذا الاختبار بالفعل. هل تريد تغييره؟</item>
+        <item quantity="two">سلّم طالبان هذا الاختبار بالفعل. هل تريد تغييره؟</item>
+        <item quantity="few">سلّم %1$d طلاب هذا الاختبار بالفعل. هل تريد تغييره؟</item>
+        <item quantity="many">سلّم %1$d طالباً هذا الاختبار بالفعل. هل تريد تغييره؟</item>
+        <item quantity="other">سلّم %1$d طالب هذا الاختبار بالفعل. هل تريد تغييره؟</item>
+    </plurals>
+    <plurals name="sc_qz_bank_changed">
+        <item quantity="zero">لم تعدّل أي سؤال من بنك الأسئلة.</item>
+        <item quantity="one">لقد عدّلت سؤالاً واحداً من بنك الأسئلة. هل تريد تحديث بنك الأسئلة؟</item>
+        <item quantity="two">لقد عدّلت سؤالين من بنك الأسئلة. هل تريد تحديث بنك الأسئلة؟</item>
+        <item quantity="few">لقد عدّلت %1$d أسئلة من بنك الأسئلة. هل تريد تحديث بنك الأسئلة؟</item>
+        <item quantity="many">لقد عدّلت %1$d سؤالاً من بنك الأسئلة. هل تريد تحديث بنك الأسئلة؟</item>
+        <item quantity="other">لقد عدّلت %1$d سؤال من بنك الأسئلة. هل تريد تحديث بنك الأسئلة؟</item>
+    </plurals>
 </resources>

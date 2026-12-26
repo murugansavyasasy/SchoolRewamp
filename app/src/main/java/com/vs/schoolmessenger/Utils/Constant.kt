@@ -288,7 +288,6 @@ object Constant {
     var selectedFileIndex: Int = -1
     var isCommunicationType = 1
     var isVoiceType = 1
-    var isQuestionLimit = -1
     var isClickEdit = false
     var isMarkUploadFromAi = true
 
@@ -753,9 +752,6 @@ object Constant {
     var openToStudent = "openToStudent"
     var subjectID = "subjectID"
 
-    var isQuizReportPage = false
-
-    var isQuizQuestionPickCount = 0
     var category_name = "category_name"
     var category = "category"
     var parent_dashboard_tour = "parent_dashboard_tour"

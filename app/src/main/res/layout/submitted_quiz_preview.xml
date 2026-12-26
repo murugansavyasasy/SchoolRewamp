@@ -1,259 +1,200 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The answers of a student (SubmittedQuizPreview), for the parent and for the staff -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/very_light_grey">
-
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/parent_side_tool_bar"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
-    <TextView
-        android:id="@+id/lblParentToolBar"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/five"
-        android:layout_marginTop="@dimen/ten"
-        android:paddingStart="@dimen/sixteen"
-        android:text="@string/quiz_submission"
-        android:textAlignment="viewStart"
-        android:textColor="@color/black"
-        android:textSize="@dimen/twenty"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
-
-    </TextView>
-
-
     <androidx.core.widget.NestedScrollView
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:layout_below="@+id/lblParentToolBar"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        android:scrollbars="none"
+        android:id="@+id/scrollAnswers"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/lblParentToolBar">
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        tools:visibility="visible">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/twenty">
 
             <LinearLayout
+                android:id="@+id/lytScore"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/sixteen"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/sixteen"
-                android:background="@drawable/white_bg_card"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/ten"
+                android:paddingEnd="@dimen/sc_page_gutter">
 
                 <FrameLayout
-                    android:layout_width="@dimen/hundred"
-                    android:layout_height="@dimen/hundred"
-                    android:layout_gravity="center">
+                    android:id="@+id/lytPercent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/sixteen">
 
                     <ProgressBar
                         android:id="@+id/quizPercent"
                         style="@android:style/Widget.DeviceDefault.Light.ProgressBar.Horizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:indeterminate="false"
+                        android:layout_width="@dimen/ninety_two"
+                        android:layout_height="@dimen/ninety_two"
+                        android:importantForAccessibility="no"
+                        android:layoutDirection="ltr"
                         android:max="100"
-                        android:progress="100"
                         android:progressDrawable="@drawable/progress_circle"
-                        android:rotation="270" />
+                        android:rotation="270"
+                        tools:progress="75" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/lblQuizPercent"
-                            style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:maxLength="4"
-                            android:text="100"
-                            android:textColor="@color/PrimaryColor"
-                            android:textSize="@dimen/eighteen_sp" />
-
-                        <TextView
-                            style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/three"
-                            android:text="%"
-                            android:textColor="@color/PrimaryColor"
-                            android:textSize="@dimen/fourteen_sp" />
-                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/lblQuizPercent"
+                        style="@style/SC.Text.Bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/twenty_sp"
+                        tools:text="75%" />
                 </FrameLayout>
 
-                <TextView
-                    android:id="@+id/lblMessage"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center"
-                    android:text="Great Job"
-                    android:textSize="@dimen/seventeen_sp"></TextView>
-
-                <TextView
-                    android:id="@+id/lblCompletedAt"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/five"
-                    android:gravity="center"
-                    android:text="Completed at :04.00 Am"
-                    android:textColor="@color/mild_grey_dark"></TextView>
-
-                <TextView
-                    android:id="@+id/lblSubjectTitle"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/five"
-                    android:gravity="center"
-                    android:text="Maths Quiz"
-                    android:textColor="@color/mild_grey_dark"></TextView>
-
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:layout_marginHorizontal="@dimen/fourty"
-                    android:layout_marginTop="@dimen/five"
-                    android:weightSum="2">
-
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/lblCorrectAnswer"
-                        style="@style/CustomTextStylePoppinsBold"
+                        android:id="@+id/lblMessage"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_weight="1"
-                        android:background="@drawable/gray_bg_radius"
-                        android:drawableStart="@drawable/correct_answer"
-                        android:drawablePadding="@dimen/five"
-                        android:gravity="center_vertical"
-                        android:padding="@dimen/five"
-                        android:text="Correct : 15/20"
-                        android:textColor="@color/green"
-                        android:textSize="@dimen/eleven_sp"></TextView>
+                        android:textSize="@dimen/eighteen_sp"
+                        tools:text="Great job!" />
 
                     <TextView
-                        android:id="@+id/lblWrongAnswer"
-                        style="@style/CustomTextStylePoppinsBold"
+                        android:id="@+id/lblSubjectTitle"
+                        style="@style/SC.Text.Bold"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_weight="1"
-                        android:background="@drawable/gray_bg_radius"
-                        android:drawableStart="@drawable/wrong_answer"
-                        android:drawablePadding="@dimen/five"
-                        android:gravity="center_vertical"
-                        android:padding="@dimen/five"
-                        android:text="Wrong : 03/20"
-                        android:textColor="@color/red"
-                        android:textSize="@dimen/eleven_sp"></TextView>
+                        android:layout_marginTop="@dimen/four"
+                        android:textColor="@color/sc_primary_strong"
+                        android:textSize="@dimen/fourteen_sp"
+                        tools:text="ENGLISH" />
 
+                    <TextView
+                        android:id="@+id/lblCompletedAt"
+                        style="@style/SC.Text.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/four"
+                        tools:text="Completed at : 24 Dec 2026" />
                 </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.flexbox.FlexboxLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/sixteen"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/eight"
+                app:flexWrap="wrap">
 
                 <TextView
-                    android:layout_gravity="center"
-                    android:id="@+id/lblNotAnswer"
-                    style="@style/CustomTextStylePoppinsBold"
+                    android:id="@+id/lblCorrectAnswer"
+                    style="@style/SC.Text.Bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/gray_bg_radius"
-                    android:drawableStart="@drawable/not_answered"
-                    android:drawablePadding="@dimen/five"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="@dimen/ten"
-                    android:paddingVertical="@dimen/five"
-                    android:layout_marginTop="@dimen/five"
-                    android:text="Not Answer : 02/20"
-                    android:textColor="@color/orange"
-                    android:textSize="@dimen/eleven_sp"></TextView>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/one"
-                android:layout_marginStart="@dimen/sixteen"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/sixteen"
-                android:background="@color/gray4">
-
-            </View>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rcSubmitedQuiz"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
-                android:nestedScrollingEnabled="false"
-                android:paddingStart="@dimen/sixteen"
-                android:paddingEnd="@dimen/sixteen"></androidx.recyclerview.widget.RecyclerView>
-
-            <LinearLayout
-                android:id="@+id/lytList"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/sixteen"
-                android:paddingEnd="@dimen/sixteen"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/nomessage"
-                    android:layout_width="@dimen/two_fifty"
-                    android:layout_height="@dimen/two_fifty"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:src="@drawable/nomessages"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:layout_marginEnd="@dimen/eight"
+                    android:layout_marginBottom="@dimen/eight"
+                    android:background="@drawable/sc_tp_pill_done"
+                    android:backgroundTint="@color/sc_tp_success_bg"
+                    android:paddingStart="@dimen/twele"
+                    android:paddingTop="@dimen/six"
+                    android:paddingEnd="@dimen/twele"
+                    android:paddingBottom="@dimen/six"
+                    android:textColor="@color/sc_success"
+                    android:textSize="@dimen/thirteen_sp"
+                    tools:text="Correct: 15/20" />
 
                 <TextView
-                    android:id="@+id/txtNoData"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
+                    android:id="@+id/lblWrongAnswer"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:gravity="center"
-                    android:text="@string/no_list_found"
-                    android:textSize="@dimen/fifteen_sp" />
-            </LinearLayout>
+                    android:layout_marginEnd="@dimen/eight"
+                    android:layout_marginBottom="@dimen/eight"
+                    android:background="@drawable/sc_tp_pill_done"
+                    android:backgroundTint="@color/sc_danger_soft"
+                    android:paddingStart="@dimen/twele"
+                    android:paddingTop="@dimen/six"
+                    android:paddingEnd="@dimen/twele"
+                    android:paddingBottom="@dimen/six"
+                    android:textColor="@color/sc_danger"
+                    android:textSize="@dimen/thirteen_sp"
+                    tools:text="Wrong: 3/20" />
 
+                <TextView
+                    android:id="@+id/lblNotAnswer"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/eight"
+                    android:layout_marginBottom="@dimen/eight"
+                    android:background="@drawable/sc_tp_pill_done"
+                    android:backgroundTint="@color/sc_pt_grey_bg"
+                    android:paddingStart="@dimen/twele"
+                    android:paddingTop="@dimen/six"
+                    android:paddingEnd="@dimen/twele"
+                    android:paddingBottom="@dimen/six"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp"
+                    tools:text="Not answered: 2/20" />
+            </com.google.android.flexbox.FlexboxLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rcyAnswers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/submitted_quiz_preview_item" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-
+    <include
+        android:id="@+id/lytEmpty"
+        layout="@layout/layout_quiz_empty"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout" />
 </androidx.constraintlayout.widget.ConstraintLayout>

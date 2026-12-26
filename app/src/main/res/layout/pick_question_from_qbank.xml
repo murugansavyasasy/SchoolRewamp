@@ -1,97 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Sheet with the questions of the question bank (QuestionBankSheet) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/transparent"
-    android:padding="@dimen/twenty">
+    android:layout_height="wrap_content"
+    android:background="@drawable/sc_sheet_top"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/eight">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/white_bg_radius"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingEnd="@dimen/four">
 
-        <LinearLayout
-            android:id="@+id/lnrHeader"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_above="@+id/LnrCancelOk"
-            android:layout_margin="@dimen/ten"
-            android:orientation="vertical">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_toStartOf="@+id/cbSelect"
-                    android:text="@string/pick_from_question_bank"></TextView>
-
-                <CheckBox
-                    android:id="@+id/cbSelect"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginEnd="@dimen/three"
-                    android:button="@drawable/ch_square"
-                    android:text="@string/Selectallaspresent"
-                    android:visibility="visible" />
-            </RelativeLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rcPickFromQBank"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"></androidx.recyclerview.widget.RecyclerView>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/LnrCancelOk"
-            android:layout_width="match_parent"
+        <TextView
+            style="@style/SC.Text.SheetTitle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:orientation="horizontal"
-            android:weightSum="1">
+            android:layout_weight="1"
+            android:text="@string/pick_from_question_bank" />
 
-            <TextView
-                android:id="@+id/lblImportQuestion"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/ten"
-                android:layout_weight="0.5"
-                android:background="@drawable/bg_light_orange"
-                android:gravity="center"
-                android:padding="@dimen/five"
-                android:text="@string/import_question"
-                android:textColor="@color/white">
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/Close"
+            android:padding="@dimen/fifteen"
+            android:src="@drawable/ic_sc_x_bold"
+            app:tint="@color/sc_ink" />
+    </LinearLayout>
 
-            </TextView>
+    <CheckBox
+        android:id="@+id/chkAll"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:button="@drawable/sc_checkbox"
+        android:minHeight="@dimen/fourty_eight"
+        android:paddingStart="@dimen/twele"
+        android:paddingEnd="@dimen/sixteen"
+        android:text="@string/Selectall"
+        android:textSize="@dimen/fifteen_sp"
+        app:buttonTint="@null" />
 
-            <TextView
-                android:id="@+id/lblClose"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/ten"
-                android:layout_weight="0.5"
-                android:background="@drawable/bg_red_radoius_15dp"
-                android:gravity="center"
-                android:padding="@dimen/five"
-                android:text="@string/Cancel"
-                android:textColor="@color/white">
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
 
-            </TextView>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcyBank"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_quiz_bank_question" />
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_msg_footer"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twele">
 
-        </LinearLayout>
-    </RelativeLayout>
-
-
+        <TextView
+            android:id="@+id/btnImport"
+            style="@style/SC.Button"
+            android:layout_width="match_parent"
+            android:background="@drawable/sc_msg_cta"
+            android:text="@string/import_question" />
+    </FrameLayout>
 </LinearLayout>

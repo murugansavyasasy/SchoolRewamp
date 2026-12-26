@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Under the questions of a quiz: another one, or what to do when there are none -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingEnd="@dimen/sc_page_gutter">
+
+    <include
+        android:id="@+id/lytEmpty"
+        layout="@layout/layout_quiz_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <View
+        android:id="@+id/viewLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
+
+    <TextView
+        android:id="@+id/btnAddQuestion"
+        style="@style/SC.Text.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/add_question"
+        android:textSize="@dimen/fifteen_sp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:drawablePadding="@dimen/six"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fourty_eight"
+        android:textColor="@color/sc_primary_strong"
+        app:drawableStartCompat="@drawable/ic_sc_plus_circle_bold" />
+</LinearLayout>

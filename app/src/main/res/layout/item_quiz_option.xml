@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One option of a question. The bubble is filled when it is the correct answer -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <FrameLayout
+        android:id="@+id/btnBubble"
+        android:layout_width="@dimen/fourty_eight"
+        android:layout_height="@dimen/fourty_eight"
+        android:layout_marginStart="@dimen/minus_eight"
+        android:background="@drawable/sc_msg_round_ghost"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="@id/edtOption"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/edtOption">
+
+        <TextView
+            android:id="@+id/lblBubble"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/thirty_four"
+            android:layout_height="@dimen/thirty_four"
+            android:layout_gravity="center"
+            android:background="@drawable/sc_qz_bubble"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textAlignment="center"
+            android:textColor="@color/sc_msg_chip_content"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="A" />
+    </FrameLayout>
+
+    <EditText
+        android:id="@+id/edtOption"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/four"
+        android:background="@drawable/sc_hw_field"
+        android:importantForAutofill="no"
+        android:textColorHint="@color/sc_ink_muted"
+        android:inputType="textCapSentences|textMultiLine"
+        android:minHeight="@dimen/fifty"
+        android:padding="@dimen/fourteen"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnBubble"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:hint="@string/enter_option_a" />
+
+    <TextView
+        android:id="@+id/btnImage"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/thirteen_sp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:drawablePadding="@dimen/six"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fourty_eight"
+        android:textColor="@color/sc_primary_strong"
+        app:layout_constraintStart_toStartOf="@id/edtOption"
+        app:layout_constraintTop_toBottomOf="@id/edtOption"
+        tools:drawableStart="@drawable/ic_sc_file_picture"
+        tools:text="@string/add_image" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imgOption"
+        android:layout_width="@dimen/eighty_four"
+        android:layout_height="@dimen/eighty_four"
+        android:layout_marginBottom="@dimen/six"
+        android:contentDescription="@string/image"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@id/edtOption"
+        app:layout_constraintTop_toBottomOf="@id/btnImage"
+        app:shapeAppearanceOverlay="@style/SC.Shape.R12" />
+</androidx.constraintlayout.widget.ConstraintLayout>

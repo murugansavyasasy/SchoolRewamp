@@ -1,106 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- A student of a quiz. After it is submitted the row opens the answers -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="@dimen/twele">
-
-    <RelativeLayout
-        android:id="@+id/rlaDetails"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <FrameLayout
-            android:id="@+id/avatarContainer"
-            android:layout_width="@dimen/fifty"
-            android:layout_height="@dimen/fifty"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true">
-
-            <ImageView
-                android:id="@+id/imgAvatar"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerInside"
-                android:src="@drawable/default_profile" />
-        </FrameLayout>
-
-        <!-- Name and class container -->
-        <LinearLayout
-
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/twele"
-
-            android:layout_marginEnd="@dimen/twele"
-            android:layout_toStartOf="@+id/tvStatus"
-            android:layout_toEndOf="@+id/avatarContainer"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvName"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Lakshmanan"
-                android:textAlignment="viewStart"
-                android:textSize="@dimen/sixteen_sp" />
-
-            <TextView
-                android:id="@+id/tvClass"
-                android:textAlignment="viewStart"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/six"
-                android:text="Class : 10 B"
-                android:textSize="@dimen/thirteen_sp" />
-        </LinearLayout>
-
-        <!-- Submitted pill -->
-        <LinearLayout
-            android:id="@+id/tvStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:background="@drawable/green_bg_radius"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/ten"
-            android:paddingVertical="@dimen/five"
-            android:paddingBottom="@dimen/eight">
-
-            <TextView
-                android:id="@+id/tvStatus1"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="Submitted"
-                android:textColor="@color/white"
-                android:textSize="@dimen/fourteen_sp" />
-
-            <TextView
-                android:id="@+id/tvSubmittedOn"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="12/09/2002"
-                android:textColor="@color/white"
-                android:textSize="@dimen/eleven_sp"
-                android:visibility="gone" />
-
-        </LinearLayout>
-    </RelativeLayout>
+    android:background="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingEnd="@dimen/sc_page_gutter">
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="@dimen/two"
-        android:layout_below="@+id/rlaDetails"
-        android:layout_marginTop="@dimen/five"
-        android:background="@color/athens_gray">
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
 
-    </View>
+    <LinearLayout
+        android:id="@+id/lytStudent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/thirteen"
+        android:paddingBottom="@dimen/thirteen">
 
-</RelativeLayout>
+        <TextView
+            android:id="@+id/lblInitials"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty_four"
+            android:layout_height="@dimen/fourty_four"
+            android:layout_marginEnd="@dimen/twele"
+            android:background="@drawable/sc_ob_oval"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textAlignment="center"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="AK" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/ten"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Akash" />
+
+            <TextView
+                android:id="@+id/lblClass"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/three"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="Class: LKG-flower" />
+
+            <TextView
+                android:id="@+id/lblSubmittedOn"
+                style="@style/SC.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                tools:text="24, Nov 2026 02:51 PM" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblStatus"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/five"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/twenty_eight"
+            android:paddingStart="@dimen/ten"
+            android:paddingTop="@dimen/four"
+            android:paddingEnd="@dimen/twele"
+            android:paddingBottom="@dimen/four"
+            android:textSize="@dimen/thirteen_sp"
+            tools:background="@drawable/sc_tp_pill_pending"
+            tools:text="@string/pending" />
+    </LinearLayout>
+</LinearLayout>

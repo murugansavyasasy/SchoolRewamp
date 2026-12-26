@@ -1,650 +1,261 @@
 package com.vs.schoolmessenger.School.QuizExam.Adapter.AddQuestion
 
-import android.content.Context
-import android.content.Intent
-import android.graphics.drawable.Drawable
-import android.util.Log
+import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
 import android.widget.EditText
-import android.widget.FrameLayout
-import android.widget.ImageView
-import android.widget.ProgressBar
-import android.widget.RelativeLayout
-import android.widget.Spinner
+import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.doAfterTextChanged
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.bumptech.glide.load.DataSource
-import com.bumptech.glide.load.engine.GlideException
-import com.bumptech.glide.request.RequestListener
-import com.vs.schoolmessenger.CommonScreens.CommonFileData
-import com.vs.schoolmessenger.CommonScreens.FilesViewActivity
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.QuizExam.Adapter.QuestionAttachmentAdapter
-import com.vs.schoolmessenger.School.QuizExam.AddQuestionListner
+import com.vs.schoolmessenger.School.Attachment.showPrints
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
+import com.vs.schoolmessenger.School.QuizExam.AddQuestionListener
 import com.vs.schoolmessenger.School.QuizExam.Model.QuizQuestionsReport.GetQuizQuestionReportData
-import com.vs.schoolmessenger.School.QuizExam.Model.QuizQuestionsReport.QuestionSource
-import com.vs.schoolmessenger.School.QuizExam.OnAttachmentListener
-import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.ShimmerUtil
-import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter
+import com.vs.schoolmessenger.School.QuizExam.QuizQuestionPart
+import com.vs.schoolmessenger.School.QuizExam.correctOption
+import com.vs.schoolmessenger.School.QuizExam.files
+import com.vs.schoolmessenger.School.QuizExam.images
+import com.vs.schoolmessenger.School.QuizExam.missing
+import com.vs.schoolmessenger.School.QuizExam.optionLetter
+import com.vs.schoolmessenger.School.QuizExam.options
+import com.vs.schoolmessenger.School.QuizExam.setImage
+import com.vs.schoolmessenger.School.QuizExam.setOption
+import com.vs.schoolmessenger.School.QuizExam.show
+import com.vs.schoolmessenger.School.QuizExam.showStartIcon
+import com.vs.schoolmessenger.Utils.FileItem
+import com.vs.schoolmessenger.Utils.FileType
+import com.vs.schoolmessenger.Utils.ScDropdown
+import com.vs.schoolmessenger.databinding.AddQuestionItemBinding
+import com.vs.schoolmessenger.databinding.ItemQuizAddQuestionBinding
+import com.vs.schoolmessenger.databinding.ItemQuizOptionBinding
 
+/** The questions of a quiz, and under them the link for another one while there are fewer than [limit]. */
 class AddQuestionAdapter(
-    private var itemList: MutableList<GetQuizQuestionReportData>?,
-    private var context: Context,
-    var listener: AddQuestionListner,
-    var isListener: OnAttachmentListener,
-    private var isLoading: Boolean,
-    var onQBankItemRemoved: ((String) -> Unit)? = null
-
+    private val limit: Int, private val canImport: Boolean, private val listener: AddQuestionListener
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    private val TYPE_SHIMMER = 0
-    private val TYPE_DATA = 1
-    var isLastAnswerIndex = 0
+    private val shown = mutableListOf<GetQuizQuestionReportData>()
+    private val checked = mutableSetOf<GetQuizQuestionReportData>() // these say what is still missing
 
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
+    val questions: List<GetQuizQuestionReportData> get() = shown
+
+    fun add(questions: List<GetQuizQuestionReportData>) {
+        val first = shown.size
+        shown += questions
+        notifyItemRangeInserted(first, questions.size)
+        notifyItemRangeChanged(0, itemCount)
     }
 
+    fun remove(question: GetQuizQuestionReportData) {
+        val position = shown.indexOf(question)
+        if (position < 0) return
+        shown.removeAt(position)
+        checked -= question
+        notifyItemRemoved(position)
+        notifyItemRangeChanged(0, itemCount) // the numbers, and what is under the last question
+    }
+
+    fun refresh(question: GetQuizQuestionReportData) = notifyItemChanged(shown.indexOf(question))
+
+    /** Shows what is missing. Returns the first question that is not complete, or null. */
+    fun findIncomplete(): Int? {
+        checked += shown
+        notifyItemRangeChanged(0, shown.size)
+        return shown.indexOfFirst { it.missing().isNotEmpty() }.takeIf { it >= 0 }
+    }
+
+    override fun getItemCount() = shown.size + 1
+
+    override fun getItemViewType(position: Int) = if (position < shown.size) QUESTION else UNDER
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, R.layout.add_question_item)
-            ShimmerViewHolder(shimmerView)
-        } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.add_question_item, parent, false)
-            DataViewHolder(view)
-        }
+        val inflater = LayoutInflater.from(parent.context)
+        return if (viewType == QUESTION) QuestionHolder(AddQuestionItemBinding.inflate(inflater, parent, false))
+        else UnderHolder(ItemQuizAddQuestionBinding.inflate(inflater, parent, false))
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
-            itemList!![position].let { holder.bind(it, position) }
-        } else if (holder is ShimmerViewHolder) {
-            holder.startShimmer()
+        when (holder) {
+            is QuestionHolder -> holder.bind(shown[position], position)
+            is UnderHolder -> holder.bind()
         }
     }
 
-    override fun getItemCount(): Int {
-        return if (isLoading) 20 else itemList!!.size
-    }
+    private inner class UnderHolder(private val view: ItemQuizAddQuestionBinding) : RecyclerView.ViewHolder(view.root) {
 
-    fun removeItemsByIds(ids: List<String>) {
-        if (ids.isEmpty()) return
-        val iterator = itemList!!.iterator()
-        while (iterator.hasNext()) {
-            val q = iterator.next()
-            if (ids.contains(q.id)) {
-                iterator.remove()
+        init {
+            view.btnAddQuestion.setOnClickListener { listener.onAddQuestion() }
+        }
+
+        fun bind() {
+            val isEmpty = shown.isEmpty()
+            val hasRoom = shown.size < limit
+            view.viewLine.isVisible = !isEmpty && hasRoom
+            view.btnAddQuestion.isVisible = hasRoom
+            view.btnAddQuestion.updateLayoutParams<LinearLayout.LayoutParams> {
+                gravity = if (isEmpty) Gravity.CENTER_HORIZONTAL else Gravity.START
             }
+            view.lytEmpty.root.isVisible = isEmpty
+            if (isEmpty) showEmpty()
         }
-        notifyDataSetChanged()
-    }
 
-    fun addItems(newItems: List<GetQuizQuestionReportData>) {
-        itemList!!.size
-        itemList!!.addAll(newItems)
-        notifyItemRangeChanged(0, itemList!!.size)//refresh to update remove visibility on all items
-
-    }
-
-    fun addItem(recyclerView: RecyclerView) {
-        itemList!!.add(
-            GetQuizQuestionReportData(
-                id = "",
-                quiz_id = "",
-                question = "",
-                chapter = "",
-                answer = "",
-                a_option = "",
-                b_option = "",
-                c_option = "",
-                d_option = "",
-                mark = 0,
-                iframe = "",
-                file_size = "",
-                thumbnail = "",
-                sourceType = QuestionSource.USER,
-                file_path = mutableListOf()
+        private fun showEmpty() {
+            val context = view.root.context
+            val holds = context.resources.getQuantityString(R.plurals.sc_qz_empty_holds, limit, limit)
+            view.lytEmpty.show(
+                context.getString(R.string.no_question_have_been_added_yet),
+                if (canImport) "$holds ${context.getString(R.string.sc_qz_empty_import)}" else holds
             )
-        )
-        Constant.isQuestionLimit -= 1
-        notifyItemInserted(itemList!!.size - 1)
-        notifyItemRangeChanged(0, itemList!!.size)//refresh to update remove visibility on all items
-        recyclerView.post {
-            recyclerView.smoothScrollToPosition(itemList!!.size - 1)
         }
-        listener?.onUICheck(itemList!!)
-
     }
 
+    private inner class QuestionHolder(private val view: AddQuestionItemBinding) : RecyclerView.ViewHolder(view.root) {
 
-    fun removeItem(position: Int) {
-        if (position >= 0 && position < itemList!!.size) {
+        private val context = view.root.context
+        private val options = listOf(view.optionA, view.optionB, view.optionC, view.optionD)
+        private var question: GetQuizQuestionReportData? = null // null while the fields are filled by bind
 
-            val removed = itemList!![position]
-
-            // If it's a QBANK question → notify PickQuestionAdapter
-            if (removed.sourceType == QuestionSource.QBANK && removed.id.isNotEmpty()) {
-                onQBankItemRemoved?.invoke(removed.id)
+        init {
+            view.lytAnswerMark.stackOnLargeText()
+            view.lytOptionsLabel.stackOnLargeText()
+            view.btnAddFiles.showStartIcon(R.drawable.ic_sc_paperclip_bold)
+            view.edtChapter.onTyped { chapter = it }
+            view.edtQuestion.onTyped { question = it }
+            view.edtMark.onTyped { mark = it.toIntOrNull() ?: 0 }
+            options.forEachIndexed { index, option ->
+                option.lblBubble.text = optionLetter(index)
+                option.btnBubble.contentDescription = context.getString(R.string.sc_qz_pick_answer, optionLetter(index))
+                option.edtOption.setHint(OPTION_HINTS[index])
+                option.edtOption.onTyped { setOption(index, it) }
+                option.btnBubble.setOnClickListener { choose(index) }
             }
-
-            itemList!!.removeAt(position)
-            notifyItemRemoved(position)
-            notifyItemRangeChanged(
-                0,
-                itemList!!.size
-            )// Rebind all items so lblremove visibility updates correctly
-            Constant.isQuestionLimit += 1
-            listener?.onCountUpdated()
-            listener?.onUICheck(itemList!!)
-
+            view.lblAnswer.setOnClickListener {
+                ScDropdown.show(it, OPTION_NAMES.map(context::getString), question?.correctOption ?: -1, ::choose)
+            }
+            view.btnAddFiles.setOnClickListener { question?.let(listener::onAddFiles) }
+            view.btnRemove.setOnClickListener { question?.let(listener::onRemove) }
         }
-    }
 
-    fun showValidationErrors(recyclerView: RecyclerView): Boolean {
-        var isAllValid = true
-        var firstInvalidIndex: Int? = null
-
-        itemList!!.forEachIndexed { index, item ->
-            val holder = recyclerView.findViewHolderForAdapterPosition(index) as? DataViewHolder
-
-            when {
-                item.chapter.isBlank() -> {
-                    holder?.edtChapterName?.error = context.getString(R.string.this_is_required)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                item.question.isBlank() -> {
-                    holder?.edtQuestion?.error = context.getString(R.string.this_is_required)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                item.a_option.isBlank() -> {
-                    holder?.edtOptionA?.error = context.getString(R.string.this_is_required)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                item.b_option.isBlank() -> {
-
-                    holder?.edtOptionB?.error = context.getString(R.string.this_is_required)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                item.c_option.isBlank() -> {
-                    holder?.edtOptionC?.error = context.getString(R.string.this_is_required)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                item.d_option.isBlank() -> {
-                    holder?.edtOptionD?.error = context.getString(R.string.this_is_required)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                //here "0" means means option if option is 0 need to show Please select correct option
-                item.answer.isBlank() || item.answer == "0" -> {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.please_select_correct_option), Toast.LENGTH_SHORT
-                    ).show()
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                item.mark == null -> {
-                    holder?.edtMark?.error = context.getString(R.string.this_is_required)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
-
-                item.mark!! <= 0 -> {
-                    holder?.edtMark?.error =
-                        context.getString(R.string.mark_should_be_greater_than_zero)
-                    if (firstInvalidIndex == null) firstInvalidIndex = index
-                    isAllValid = false
-                }
+        private fun EditText.onTyped(write: GetQuizQuestionReportData.(String) -> Unit) = doAfterTextChanged { text ->
+            question?.let {
+                it.write(text.toString())
+                showMissing(it)
             }
         }
 
-        // scroll & focus on first invalid field
-        firstInvalidIndex?.let { invalidIndex ->
-            recyclerView.smoothScrollToPosition(invalidIndex)
-
-            recyclerView.post {
-                recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                    override fun onScrollStateChanged(rv: RecyclerView, newState: Int) {
-                        if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                            rv.removeOnScrollListener(this)
-
-                            val holder =
-                                rv.findViewHolderForAdapterPosition(invalidIndex) as? DataViewHolder
-                            holder?.let {
-                                when {
-                                    itemList!![invalidIndex].chapter.isBlank() -> it.edtChapterName.requestFocus()
-                                    itemList!![invalidIndex].question.isBlank() -> it.edtQuestion.requestFocus()
-                                    itemList!![invalidIndex].a_option.isBlank() -> it.edtOptionA.requestFocus()
-                                    itemList!![invalidIndex].b_option.isBlank() -> it.edtOptionB.requestFocus()
-                                    itemList!![invalidIndex].c_option.isBlank() -> it.edtOptionC.requestFocus()
-                                    itemList!![invalidIndex].d_option.isBlank() -> it.edtOptionD.requestFocus()
-                                    itemList!![invalidIndex].mark == null || itemList!![invalidIndex].mark!! <= 0 -> it.edtMark.requestFocus()
-                                    else -> {}
-                                }
-                            }
-                        }
-                    }
-                })
-            }
+        private fun choose(option: Int) {
+            val question = question ?: return
+            question.correctOption = option
+            showAnswer(question)
+            showMissing(question)
         }
 
-        return isAllValid
-    }
+        fun bind(item: GetQuizQuestionReportData, position: Int) {
+            question = null
+            view.viewLine.isVisible = position > 0
+            view.lblNumber.text = context.getString(R.string.sc_qz_question_n, position + 1)
+            view.btnRemove.contentDescription = context.getString(R.string.sc_qz_remove_question, position + 1)
+            view.edtChapter.write(item.chapter)
+            view.edtQuestion.write(item.question)
+            view.edtMark.write(if (item.mark == 0) "" else item.mark.toString())
+            options.forEachIndexed { index, option ->
+                option.edtOption.write(item.options[index])
+                option.showImage(item, index)
+            }
+            showFiles(item)
+            showAnswer(item)
+            showMissing(item)
+            question = item
+        }
 
-    fun updateList(newList: MutableList<GetQuizQuestionReportData>) {
-        itemList!!.clear()
-        itemList!!.addAll(newList)
-        notifyDataSetChanged()
-    }
+        /** The cursor stays where it is when nothing changed. */
+        private fun EditText.write(value: String?) {
+            if (text.toString() != value.orEmpty()) setText(value)
+        }
 
-    private fun openImagePreview(context: Context, imageUrl: String) {
-        if (imageUrl.isBlank()) return
-
-        Constant.commonFileList.clear()
-        Constant.commonFileList.add(
-            CommonFileData(Constant.IMAGE, imageUrl)
-        )
-        Constant.selectedFileIndex = 0
-
-        context.startActivity(Intent(context, FilesViewActivity::class.java))
-    }
-
-    fun getUpdatedList(): List<GetQuizQuestionReportData> = itemList!!
-
-    inner class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val edtChapterName: EditText = itemView.findViewById(R.id.edtChapterName)
-        val edtQuestion: EditText = itemView.findViewById(R.id.edtQuestion)
-        val lblQuestionPick: TextView = itemView.findViewById(R.id.lblQuestionPick)
-        val lblAddImageA: TextView = itemView.findViewById(R.id.lblAddImageA)
-        val lblAddImageB: TextView = itemView.findViewById(R.id.lblAddImageB)
-        val lblAddImageC: TextView = itemView.findViewById(R.id.lblAddImageC)
-        val lblAddImageD: TextView = itemView.findViewById(R.id.lblAddImageD)
-        val edtOptionA: EditText = itemView.findViewById(R.id.edtOptionA)
-        val edtOptionB: EditText = itemView.findViewById(R.id.edtOptionB)
-        val edtOptionC: EditText = itemView.findViewById(R.id.edtOptionC)
-        val edtOptionD: EditText = itemView.findViewById(R.id.edtOptionD)
-        val spinnerCorrectAnswer: Spinner = itemView.findViewById(R.id.spinnerCorrectAnswer)
-        val rytSpinnerHeader: RelativeLayout = itemView.findViewById(R.id.rytSpinnerHeader)
-        val edtCorrectAns: EditText = itemView.findViewById(R.id.edtCorrectAns)
-        val edtMark: EditText = itemView.findViewById(R.id.edtMark)
-        val lblremove: ImageView = itemView.findViewById(R.id.lblremove)
-        val rcyQuestions: RecyclerView = itemView.findViewById(R.id.rcyQuestions)
-        val imgOptionA: ImageView = itemView.findViewById(R.id.imgOptionA)
-        val imgOptionB: ImageView = itemView.findViewById(R.id.imgOptionB)
-        val imgOptionC: ImageView = itemView.findViewById(R.id.imgOptionC)
-        val imgOptionD: ImageView = itemView.findViewById(R.id.imgOptionD)
-
-        val fremOptionA: FrameLayout = itemView.findViewById(R.id.framOptionA)
-        val fremOptionB: FrameLayout = itemView.findViewById(R.id.framOptionB)
-        val fremOptionC: FrameLayout = itemView.findViewById(R.id.framOptionC)
-        val fremOptionD: FrameLayout = itemView.findViewById(R.id.framOptionD)
-
-        val progressOptionA: ProgressBar = itemView.findViewById(R.id.progressOptionA)
-        val progressOptionB: ProgressBar = itemView.findViewById(R.id.progressOptionB)
-        val progressOptionC: ProgressBar = itemView.findViewById(R.id.progressOptionC)
-        val progressOptionD: ProgressBar = itemView.findViewById(R.id.progressOptionD)
-
-
-        fun bind(data: GetQuizQuestionReportData, position: Int) {
-            Log.d(
-                "ATTACH_DEBUG",
-                "Question $adapterPosition attachments = ${data.file_path?.size}"
+        private fun showFiles(question: GetQuizQuestionReportData) {
+            val files = question.files.map { FileItem(it.url, NoticeBoardUi.fileType(it.type)) }
+            view.lytFiles.isVisible = files.isNotEmpty()
+            view.lytFiles.showPrints(
+                files, context.resources.getDimensionPixelSize(R.dimen.eighty_four),
+                onOpen = { NoticeBoardUi.openFile(context, files, files[it]) },
+                onRemove = {
+                    question.files.removeAt(it)
+                    showFiles(question)
+                }
             )
-
-            lblAddImageD.visibility = View.VISIBLE
-            lblAddImageC.visibility = View.VISIBLE
-            lblAddImageB.visibility = View.VISIBLE
-            lblAddImageA.visibility = View.VISIBLE
-            lblQuestionPick.visibility = View.VISIBLE
-            rcyQuestions.visibility = View.VISIBLE
-
-            rytSpinnerHeader.visibility = View.VISIBLE
-            edtCorrectAns.visibility = View.GONE
-            bindOptionImages(data)
-            setupAttachmentRecycler(data, adapterPosition)
-            edtChapterName.setText(data.chapter)
-            edtQuestion.setText(data.question)
-            edtOptionA.setText(data.a_option)
-            edtOptionB.setText(data.b_option)
-            edtOptionC.setText(data.c_option)
-            edtOptionD.setText(data.d_option)
-            edtMark.setText(if (data.mark == 0) "" else data.mark.toString())
-            val optionsList = listOf(
-                "Select correct option",
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-            )
-
-            val spinnerAdapter = SpinnerLoadingAdapter(context, optionsList)
-            spinnerCorrectAnswer.adapter = spinnerAdapter
-
-            // pre-select saved answer index
-            val selectedIndex = data.answer.toIntOrNull() ?: 0
-            spinnerCorrectAnswer.setSelection(selectedIndex)
-            spinnerAdapter.selectedPosition = selectedIndex
-
-            spinnerCorrectAnswer.onItemSelectedListener =
-                object : AdapterView.OnItemSelectedListener {
-                    override fun onItemSelected(
-                        parent: AdapterView<*>,
-                        view: View?,
-                        pos: Int,
-                        id: Long
-                    ) {
-                        if (adapterPosition != RecyclerView.NO_POSITION) {
-                            itemList!![adapterPosition].answer = pos.toString()
-                            isLastAnswerIndex = pos
-                            spinnerAdapter.selectedPosition = pos
-
-                            spinnerAdapter.notifyDataSetChanged()
-                        }
-                    }
-
-                    override fun onNothingSelected(parent: AdapterView<*>) {}
-                }
-
-            edtChapterName.doAfterTextChanged { text ->
-                if (adapterPosition != RecyclerView.NO_POSITION) {
-                    itemList!![adapterPosition].chapter = text.toString()
-                }
-            }
-            edtQuestion.doAfterTextChanged { text ->
-                if (adapterPosition != RecyclerView.NO_POSITION) {
-                    itemList!![adapterPosition].question = text.toString()
-                }
-            }
-            edtOptionA.doAfterTextChanged { text ->
-                if (adapterPosition != RecyclerView.NO_POSITION) {
-                    itemList!![adapterPosition].a_option = text.toString()
-                }
-            }
-            edtOptionB.doAfterTextChanged { text ->
-                if (adapterPosition != RecyclerView.NO_POSITION) {
-                    itemList!![adapterPosition].b_option = text.toString()
-                }
-            }
-            edtOptionC.doAfterTextChanged { text ->
-                if (adapterPosition != RecyclerView.NO_POSITION) {
-                    itemList!![adapterPosition].c_option = text.toString()
-                }
-            }
-            edtOptionD.doAfterTextChanged { text ->
-                if (adapterPosition != RecyclerView.NO_POSITION) {
-                    itemList!![adapterPosition].d_option = text.toString()
-                }
-            }
-
-            edtMark.doAfterTextChanged { text ->
-                if (adapterPosition != RecyclerView.NO_POSITION) {
-                    itemList!![adapterPosition].mark = text.toString().toIntOrNull() ?: 0
-                }
-            }
-
-            rcyQuestions.post {
-                rcyQuestions.requestLayout()
-            }
-            imgOptionA.setOnClickListener {
-                openImagePreview(context, data.a_image.toString())
-            }
-            imgOptionB.setOnClickListener {
-                openImagePreview(context, data.b_image.toString())
-            }
-            imgOptionC.setOnClickListener {
-                openImagePreview(context, data.c_image.toString())
-            }
-            imgOptionD.setOnClickListener {
-                openImagePreview(context, data.d_image.toString())
-            }
-
-            lblremove.setOnClickListener {
-
-                //Local item (USER, QBANK)
-                if (data.id.isNullOrEmpty() || data.sourceType != QuestionSource.API) {
-                    Log.d("QuestionType", "USER & QUESTION BANK Question")
-                    removeItem(position)
-                    return@setOnClickListener
-                }
-
-                // Delete only for API Data
-//                We ask for the Confirmation to delete API question
-                Log.d("QuestionType", "API Question")
-                listener.onDeleteQuizQuestion(data.id) { isSuccess ->
-                    Log.d("QuestionType", "API Question")
-                    if (isSuccess) {
-                        removeItem(position)
-                    } else {
-                        return@onDeleteQuizQuestion
-                    }
-                }
-            }
-
-            lblQuestionPick.setOnClickListener {
-                isListener.onAttachmentPick(adapterPosition, itemList, true, lblQuestionPick)
-            }
         }
 
-        private fun setupOptionImageUI(
-            imageUrl: String?,
-            imageView: ImageView,
-            labelView: TextView,
-            isFremLayout: FrameLayout,
-            isProgressBar: ProgressBar
-        ) {
-            if (imageUrl.isNullOrEmpty()) {
-                imageView.visibility = View.GONE
-                isFremLayout.visibility = View.GONE
-                labelView.text = context.getString(R.string.add_image)
-                labelView.setCompoundDrawablesWithIntrinsicBounds(
-                    R.drawable.attachment_icon_2, 0, 0, 0
-                )
-            } else {
-                imageView.visibility = View.VISIBLE
-                isFremLayout.visibility = View.VISIBLE
-                Glide.with(itemView.context).load(imageUrl).into(imageView)
-                labelView.text = context.getString(R.string.remove_image)
-                labelView.setCompoundDrawablesWithIntrinsicBounds(
-                    R.drawable.trash_bin_red_icon, 0, 0, 0
-                )
-                loadImageWithProgress(imageUrl, imageView, isProgressBar, isFremLayout)
-
-            }
-        }
-
-        private fun loadImageWithProgress(
-            imageUrl: String,
-            imageView: ImageView,
-            progressBar: ProgressBar,
-            isFremLayout: FrameLayout
-        ) {
-            progressBar.visibility = View.VISIBLE
-            imageView.visibility = View.INVISIBLE
-            isFremLayout.visibility = View.INVISIBLE
-
-            Glide.with(itemView.context)
-                .load(imageUrl)
-                .listener(object : RequestListener<Drawable> {
-
-                    override fun onLoadFailed(
-                        e: GlideException?,
-                        model: Any?,
-                        target: com.bumptech.glide.request.target.Target<Drawable?>,
-                        isFirstResource: Boolean
-                    ): Boolean {
-                        progressBar.visibility = View.GONE
-                        imageView.visibility = View.GONE
-                        isFremLayout.visibility = View.GONE
-                        return false
-                    }
-
-                    override fun onResourceReady(
-                        resource: Drawable,
-                        model: Any,
-                        target: com.bumptech.glide.request.target.Target<Drawable?>?,
-                        dataSource: DataSource,
-                        isFirstResource: Boolean
-                    ): Boolean {
-                        progressBar.visibility = View.GONE
-                        imageView.visibility = View.VISIBLE
-                        isFremLayout.visibility = View.VISIBLE
-                        return false
-                    }
-                })
-                .into(imageView)
-        }
-
-
-        private fun handleOptionImageClick(
-            isFremLayout: FrameLayout,
-            imageUrl: String?,
-            labelView: TextView,
-            imageView: ImageView,
-            onPick: () -> Unit,
-            onRemove: () -> Unit
-        ) {
-            labelView.setOnClickListener {
-                if (imageUrl.isNullOrEmpty()) {
-                    onPick()
+        private fun ItemQuizOptionBinding.showImage(question: GetQuizQuestionReportData, option: Int) {
+            val path = question.images[option]
+            val hasImage = path.isNotBlank()
+            btnImage.setText(if (hasImage) R.string.remove_image else R.string.add_image)
+            btnImage.showStartIcon(if (hasImage) R.drawable.ic_sc_trash else R.drawable.ic_sc_file_picture)
+            btnImage.setOnClickListener {
+                if (hasImage) {
+                    question.setImage(option, "")
+                    showImage(question, option)
                 } else {
-                    onRemove()
-                    imageView.visibility = View.GONE
-                    isFremLayout.visibility = View.GONE
-                    imageView.setImageDrawable(null)
+                    listener.onAddImage(question, option)
                 }
             }
-        }
-
-        private fun bindOptionImages(data: GetQuizQuestionReportData) {
-
-            setupOptionImageUI(
-                data.a_image,
-                imgOptionA,
-                lblAddImageA, fremOptionA, progressOptionA
-            )
-            handleOptionImageClick(
-                fremOptionA,
-                data.a_image,
-                lblAddImageA,
-                imgOptionA,
-                onPick = {
-                    isListener.onAttachmentPick(adapterPosition, itemList, false, lblAddImageA)
-                },
-                onRemove = {
-                    data.a_image = ""
-                    notifyItemChanged(adapterPosition)
-                }
-            )
-
-            setupOptionImageUI(
-                data.b_image,
-                imgOptionB,
-                lblAddImageB, fremOptionB, progressOptionB
-            )
-            handleOptionImageClick(
-                fremOptionB,
-                data.b_image,
-                lblAddImageB,
-                imgOptionB,
-                onPick = {
-                    isListener.onAttachmentPick(adapterPosition, itemList, false, lblAddImageB)
-                },
-                onRemove = {
-                    data.b_image = ""
-                    notifyItemChanged(adapterPosition)
-                }
-            )
-
-            setupOptionImageUI(
-                data.c_image,
-                imgOptionC,
-                lblAddImageC, fremOptionC, progressOptionC
-            )
-            handleOptionImageClick(
-                fremOptionC,
-                data.c_image,
-                lblAddImageC,
-                imgOptionC,
-                onPick = {
-                    isListener.onAttachmentPick(adapterPosition, itemList, false, lblAddImageC)
-                },
-                onRemove = {
-                    data.c_image = ""
-                    notifyItemChanged(adapterPosition)
-                }
-            )
-
-            setupOptionImageUI(
-                data.d_image,
-                imgOptionD,
-                lblAddImageD, fremOptionD, progressOptionD
-            )
-            handleOptionImageClick(
-                fremOptionD,
-                data.d_image,
-                lblAddImageD,
-                imgOptionD,
-                onPick = {
-                    isListener.onAttachmentPick(adapterPosition, itemList, false, lblAddImageD)
-                },
-                onRemove = {
-                    data.d_image = ""
-                    notifyItemChanged(adapterPosition)
-                }
-            )
-        }
-
-        private fun setupAttachmentRecycler(
-            data: GetQuizQuestionReportData,
-            questionPos: Int
-        ) {
-            val attachments = data.file_path ?: return
-
-            if (attachments.isEmpty()) {
-                rcyQuestions.visibility = View.GONE
-                rcyQuestions.adapter = null
+            imgOption.isVisible = hasImage
+            if (!hasImage) {
+                Glide.with(imgOption).clear(imgOption)
                 return
             }
-            rcyQuestions.visibility = View.VISIBLE
-            rcyQuestions.isNestedScrollingEnabled = false
-            rcyQuestions.layoutManager = GridLayoutManager(itemView.context, 3)
+            Glide.with(imgOption).load(NoticeBoardUi.glideModel(path))
+                .placeholder(R.drawable.sc_nb_soft_r12).error(R.drawable.sc_nb_soft_r12).into(imgOption)
+            val picture = FileItem(path, FileType.IMAGE)
+            imgOption.setOnClickListener { NoticeBoardUi.openFile(context, listOf(picture), picture) }
+        }
 
-            rcyQuestions.adapter = QuestionAttachmentAdapter(
-                itemView.context,
-                attachments
-            ) { removePos ->
-                attachments.removeAt(removePos)
-                notifyItemChanged(questionPos)
+        /** The filled bubble and the answer field always say the same. */
+        private fun showAnswer(question: GetQuizQuestionReportData) {
+            val correct = question.correctOption
+            options.forEachIndexed { index, option ->
+                option.lblBubble.isSelected = index == correct
+                option.btnBubble.isSelected = index == correct
+                option.edtOption.isSelected = index == correct
+            }
+            view.lblAnswer.setText(correct?.let(OPTION_NAMES::get) ?: R.string.sc_qz_select_option)
+            view.lblAnswer.setTextColor(
+                ContextCompat.getColor(context, if (correct == null) R.color.sc_ink_muted else R.color.sc_ink)
+            )
+        }
+
+        private fun showMissing(question: GetQuizQuestionReportData) {
+            val missing = if (question in checked) question.missing() else emptySet()
+            show(QuizQuestionPart.CHAPTER in missing, view.edtChapter, view.lblChapterError)
+            show(QuizQuestionPart.QUESTION in missing, view.edtQuestion, view.lblQuestionError)
+            show(QuizQuestionPart.ANSWER in missing, view.lblAnswer, view.lblAnswerError)
+            show(QuizQuestionPart.MARK in missing, view.edtMark, view.lblMarkError)
+            val isOptionMissing = QuizQuestionPart.OPTIONS in missing
+            view.lblOptionsError.isVisible = isOptionMissing
+            options.forEachIndexed { index, option ->
+                option.edtOption.isActivated = isOptionMissing && question.options[index].isBlank()
             }
         }
-    }
 
-    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun startShimmer() {
-            ShimmerUtil.startShimmer(itemView)
+        private fun show(isMissing: Boolean, field: TextView, error: TextView) {
+            field.isActivated = isMissing
+            error.isVisible = isMissing
         }
     }
+
+    private companion object {
+        const val QUESTION = 0
+        const val UNDER = 1
+        val OPTION_NAMES = listOf(R.string.option_a, R.string.option_b, R.string.option_c, R.string.option_d)
+        val OPTION_HINTS = listOf(
+            R.string.enter_option_a, R.string.enter_option_b, R.string.enter_option_c, R.string.enter_option_d
+        )
+    }
 }
-
-
