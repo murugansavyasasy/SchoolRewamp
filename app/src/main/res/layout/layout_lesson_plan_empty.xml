@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing to show on a lesson plan page: a template page that is not made yet (LessonPlanEmpty.kt) -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:id="@+id/lytEmptyContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/twenty"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/fifty_six">
+
+        <FrameLayout
+            android:layout_width="@dimen/two_seventy_four"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_soft_glow"
+            android:backgroundTint="@color/sc_primary_soft"
+            android:importantForAccessibility="noHideDescendants"
+            android:layoutDirection="ltr">
+
+            <!-- the second page, for every class -->
+            <ImageView
+                android:id="@+id/imgPageBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/art_lp_page_back"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/art_lp_page" />
+
+            <ImageView
+                android:layout_width="@dimen/fourty_eight"
+                android:layout_height="@dimen/fourty_eight"
+                android:layout_gravity="top|end"
+                android:layout_marginEnd="@dimen/fourty"
+                android:background="@drawable/sc_badge_brand"
+                android:padding="@dimen/thirteen"
+                android:src="@drawable/ic_sc_lp_article_bold" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/lblEmpty"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/twenty_six"
+            android:accessibilityLiveRegion="polite"
+            android:lineSpacingExtra="@dimen/three"
+            android:maxWidth="@dimen/three_hundred"
+            android:textAlignment="center"
+            android:textSize="@dimen/nineteen_sp"
+            tools:text="No lesson plan template added by the school." />
+
+        <TextView
+            android:id="@+id/lblEmptyHelp"
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/eight"
+            android:lineSpacingExtra="@dimen/three"
+            android:maxWidth="@dimen/three_hundred"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="@string/sc_lp_empty_all" />
+
+        <TextView
+            android:id="@+id/lblTryAgain"
+            style="@style/SC.Button"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:background="@drawable/sc_pill_soft"
+            android:text="@string/sc_try_again"
+            android:textColor="@color/sc_primary_strong"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

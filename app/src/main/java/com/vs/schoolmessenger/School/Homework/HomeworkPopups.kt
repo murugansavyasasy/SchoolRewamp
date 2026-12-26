@@ -43,6 +43,18 @@ object HomeworkPopups {
     /** Sent or updated: [message] of the API, then back to the dashboard. [decorate] can change the picture. */
     fun done(
         activity: Activity, message: String, decorate: (HomeworkPopupBinding) -> Unit = {}
+    ) = success(activity, message, decorate) {
+        Constant.isAwsUploadedFiles.clear()
+        Constant.selectedFiles.clear()
+        Constant.isCommunicationType = 1
+        activity.startActivity(
+            Intent(activity, SchoolDashboard::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        )
+    }
+
+    /** [message] of the API; [onOk] goes on from there. */
+    fun success(
+        activity: Activity, message: String, decorate: (HomeworkPopupBinding) -> Unit = {}, onOk: () -> Unit
     ) = show(activity) { popup, dialog ->
         dialog.setCancelable(false)
         decorate(popup)
@@ -53,12 +65,7 @@ object HomeworkPopups {
         popup.btnPopupYes.setText(R.string.OK_2)
         popup.btnPopupYes.setOnClickListener {
             dialog.dismiss()
-            Constant.isAwsUploadedFiles.clear()
-            Constant.selectedFiles.clear()
-            Constant.isCommunicationType = 1
-            activity.startActivity(
-                Intent(activity, SchoolDashboard::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            )
+            onOk()
         }
     }
 

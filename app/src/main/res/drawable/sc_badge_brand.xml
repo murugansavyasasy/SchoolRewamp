@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round brand badge with a white ring, on the corner of a picture -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/sc_primary_strong" />
+    <stroke android:width="@dimen/three" android:color="@color/white" />
+</shape>

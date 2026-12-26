@@ -2571,4 +2571,12 @@
         <item quantity="many">باقٍ %1$d يومًا</item>
         <item quantity="other">باقٍ %1$d يوم</item>
     </plurals>
+
+    <!-- Lesson plans -->
+    <string name="sc_lp_empty_all">تظهر هنا خطط الدروس لجميع الصفوف بعد أن تضيف المدرسة نموذجًا.</string>
+    <string name="sc_lp_empty_mine">تظهر هنا خطط الدروس للصفوف التي تدرّسها بعد أن تضيف المدرسة نموذجًا.</string>
+    <string name="sc_lp_search_classes">ابحث عن مادة أو صف أو معلم</string>
+    <string name="sc_lp_search_plans">البحث في خطط الدروس</string>
+    <string name="sc_lp_ask_create">هل أنت متأكد أنك تريد إنشاء خطة الدرس هذه؟</string>
+    <string name="sc_lp_status_count">%1$s (%2$d)</string>
 </resources>

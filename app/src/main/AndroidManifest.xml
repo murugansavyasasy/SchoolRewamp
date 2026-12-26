@@ -287,7 +287,7 @@
             android:name=".School.LessonPlan.LessonPlanViewSummary.LessonPlanViewDetails"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".School.LSRW.LsrwMain"
             android:configChanges="uiMode|orientation|screenSize"
@@ -307,13 +307,13 @@
             android:name=".School.LessonPlan.LessonPlanSummary.LessonPlan"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".School.LessonPlan.LessonPlanCreate.LessonPlanCreateActivity"
+            android:name=".School.LessonPlan.LessonPlanForm"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".School.Homework.HomeWorkCreate"
             android:configChanges="uiMode|orientation|screenSize|keyboardHidden"
@@ -439,12 +439,6 @@
 
         <activity
             android:name=".Parent.Homework.HomeWork"
-            android:configChanges="uiMode|orientation|screenSize"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme"
-            android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
-        <activity
-            android:name=".School.LessonPlan.LessonPlanEdit.LessonPlanEditActivity"
             android:configChanges="uiMode|orientation|screenSize"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"

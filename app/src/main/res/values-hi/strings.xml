@@ -2487,4 +2487,12 @@
         <item quantity="one">%1$d दिन बाकी</item>
         <item quantity="other">%1$d दिन बाकी</item>
     </plurals>
+
+    <!-- Lesson plans -->
+    <string name="sc_lp_empty_all">स्कूल के टेम्पलेट जोड़ने पर सभी कक्षाओं के लेसन प्लान यहाँ दिखेंगे।</string>
+    <string name="sc_lp_empty_mine">स्कूल के टेम्पलेट जोड़ने पर आपकी पढ़ाई जाने वाली कक्षाओं के लेसन प्लान यहाँ दिखेंगे।</string>
+    <string name="sc_lp_search_classes">विषय, कक्षा या स्टाफ खोजें</string>
+    <string name="sc_lp_search_plans">लेसन प्लान खोजें</string>
+    <string name="sc_lp_ask_create">क्या आप वाकई यह लेसन प्लान बनाना चाहते हैं?</string>
+    <string name="sc_lp_status_count">%1$s (%2$d)</string>
 </resources>

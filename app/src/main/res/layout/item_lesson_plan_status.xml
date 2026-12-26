@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All or one status in the filter, with how many lesson plans have it -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Chip.Toggle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/eight"
+    android:background="@drawable/sc_chip_toggle_touch"
+    android:minHeight="@dimen/fourty_eight"
+    android:paddingTop="@dimen/ten"
+    android:paddingBottom="@dimen/ten"
+    tools:text="In Progress 2" />

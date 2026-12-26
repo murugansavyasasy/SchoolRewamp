@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lesson plans, nothing yet: the page behind, for every class -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="274dp"
+    android:height="251dp"
+    android:viewportWidth="236"
+    android:viewportHeight="216">
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M70.75,8.75 h124.5 a14,14 0 0 1 14,14 v158.5 a14,14 0 0 1 -14,14 h-124.5 a14,14 0 0 1 -14,-14 v-158.5 a14,14 0 0 1 14,-14 z" />
+    <path
+        android:fillAlpha="0.045"
+        android:fillColor="@color/sc_primary_strong"
+        android:pathData="M70.75,8.75 h124.5 a14,14 0 0 1 14,14 v158.5 a14,14 0 0 1 -14,14 h-124.5 a14,14 0 0 1 -14,-14 v-158.5 a14,14 0 0 1 14,-14 z" />
+    <path
+        android:pathData="M70.75,8.75 h124.5 a14,14 0 0 1 14,14 v158.5 a14,14 0 0 1 -14,14 h-124.5 a14,14 0 0 1 -14,-14 v-158.5 a14,14 0 0 1 14,-14 z"
+        android:strokeAlpha="0.16"
+        android:strokeColor="@color/sc_primary_strong"
+        android:strokeWidth="1.5" />
+</vector>

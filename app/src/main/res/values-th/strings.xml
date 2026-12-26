@@ -2463,4 +2463,12 @@
     <plurals name="sc_ev_to_go">
         <item quantity="other">อีก %1$d วัน</item>
     </plurals>
+
+    <!-- Lesson plans -->
+    <string name="sc_lp_empty_all">แผนการสอนของทุกชั้นเรียนจะแสดงที่นี่เมื่อโรงเรียนเพิ่มแม่แบบ</string>
+    <string name="sc_lp_empty_mine">แผนการสอนของชั้นเรียนที่คุณสอนจะแสดงที่นี่เมื่อโรงเรียนเพิ่มแม่แบบ</string>
+    <string name="sc_lp_search_classes">ค้นหาวิชา ชั้นเรียน หรือครู</string>
+    <string name="sc_lp_search_plans">ค้นหาแผนการสอน</string>
+    <string name="sc_lp_ask_create">คุณแน่ใจหรือไม่ว่าต้องการสร้างแผนการสอนนี้</string>
+    <string name="sc_lp_status_count">%1$s (%2$d)</string>
 </resources>

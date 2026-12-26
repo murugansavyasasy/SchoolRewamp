@@ -2487,4 +2487,12 @@
         <item quantity="one">இன்னும் %1$d நாள்</item>
         <item quantity="other">இன்னும் %1$d நாட்கள்</item>
     </plurals>
+
+    <!-- Lesson plans -->
+    <string name="sc_lp_empty_all">பள்ளி ஒரு வார்ப்புருவைச் சேர்த்ததும் அனைத்து வகுப்புகளின் பாடத்திட்டங்களும் இங்கே தெரியும்.</string>
+    <string name="sc_lp_empty_mine">பள்ளி ஒரு வார்ப்புருவைச் சேர்த்ததும் நீங்கள் கற்பிக்கும் வகுப்புகளின் பாடத்திட்டங்கள் இங்கே தெரியும்.</string>
+    <string name="sc_lp_search_classes">பாடம், வகுப்பு அல்லது ஆசிரியரைத் தேடவும்</string>
+    <string name="sc_lp_search_plans">பாடத்திட்டங்களைத் தேடவும்</string>
+    <string name="sc_lp_ask_create">இந்தப் பாடத்திட்டத்தை உருவாக்க விரும்புகிறீர்களா?</string>
+    <string name="sc_lp_status_count">%1$s (%2$d)</string>
 </resources>

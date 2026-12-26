@@ -113,6 +113,7 @@
     <dimen name="minus_eight">-8dp</dimen>
     <dimen name="minus_six">-6dp</dimen>
     <dimen name="minus_four">-4dp</dimen>
+    <dimen name="minus_three">-3dp</dimen>
     <dimen name="minus_two">-2dp</dimen>
     <dimen name="minus_one">-1dp</dimen>
     <dimen name="zero_point_two">0.2dp</dimen>

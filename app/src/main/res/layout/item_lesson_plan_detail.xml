@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One field of a lesson plan: its name and what is filled in -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/six">
+
+    <TextView
+        android:id="@+id/lblName"
+        style="@style/SC.Text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/twele"
+        android:layout_weight="2"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="Admin Remarks" />
+
+    <TextView
+        android:id="@+id/lblValue"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:textDirection="locale"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="Explain with the plant in the school garden" />
+</LinearLayout>

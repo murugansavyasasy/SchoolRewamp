@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One field of the form: lblChoice for a list or a date, edtText for a text, lblLocked if it cannot change -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/sixteen">
+
+    <TextView
+        android:id="@+id/lblName"
+        style="@style/SC.Text.FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/six"
+        tools:text="Month" />
+
+    <TextView
+        android:id="@+id/lblChoice"
+        style="@style/SC.Text.DropdownField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/sc_select"
+        android:textColorHint="@color/sc_ink_secondary"
+        android:textDirection="locale"
+        android:visibility="gone"
+        app:drawableTint="@color/sc_primary_strong"
+        tools:text="October"
+        tools:visibility="visible" />
+
+    <EditText
+        android:id="@+id/edtText"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_hw_field"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences|textMultiLine"
+        android:minHeight="@dimen/sc_field_h"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/twele"
+        android:saveEnabled="false"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/lblLocked"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_field_box"
+        android:drawablePadding="@dimen/ten"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/sc_field_h"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/eight"
+        android:paddingEnd="@dimen/fourteen"
+        android:paddingBottom="@dimen/eight"
+        android:textColor="@color/sc_ink_secondary"
+        android:textDirection="locale"
+        android:visibility="gone"
+        app:drawableEndCompat="@drawable/ic_sc_lock_duo" />
+</LinearLayout>

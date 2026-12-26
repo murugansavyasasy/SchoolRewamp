@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round glow that fades to nothing; set its colour with backgroundTint -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:centerColor="@color/light_gray_8"
+        android:endColor="@android:color/transparent"
+        android:gradientRadius="@dimen/one_twenty"
+        android:startColor="@color/black"
+        android:type="radial" />
+</shape>

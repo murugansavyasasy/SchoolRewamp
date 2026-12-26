@@ -2520,4 +2520,12 @@
         <item quantity="one">%1$d day to go</item>
         <item quantity="other">%1$d days to go</item>
     </plurals>
+
+    <!-- Lesson plans -->
+    <string name="sc_lp_empty_all">Lesson plans for every class show here once the school adds a template.</string>
+    <string name="sc_lp_empty_mine">Lesson plans for the classes you teach show here once the school adds a template.</string>
+    <string name="sc_lp_search_classes">Search subject, class or staff</string>
+    <string name="sc_lp_search_plans">Search lesson plans</string>
+    <string name="sc_lp_ask_create">Are you sure you want to create this lesson plan?</string>
+    <string name="sc_lp_status_count">%1$s (%2$d)</string>
 </resources>

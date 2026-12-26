@@ -1,252 +1,160 @@
 package com.vs.schoolmessenger.School.LessonPlan.LessonPlanSummary
 
-import android.annotation.SuppressLint
-import android.app.Activity
-import android.content.Intent
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
-import android.util.TypedValue
-import android.view.Gravity
-import android.view.View
-import android.view.inputmethod.InputMethodManager
+import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.LessonPlan.LessonPlanSummaryModel.AllClassData
+import com.vs.schoolmessenger.School.LessonPlan.LessonPlanSummaryModel.AllClassResponse
+import com.vs.schoolmessenger.School.LessonPlan.LessonPlanSummaryModel.className
 import com.vs.schoolmessenger.School.LessonPlan.LessonPlanViewSummary.LessonPlanViewDetails
+import com.vs.schoolmessenger.School.LessonPlan.show
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.LatestRequest
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.close
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.databinding.LessonPlanBinding
 
-class LessonPlan : BaseActivity<LessonPlanBinding>(), View.OnClickListener,
-    LessonPlanChartClickListener {
+/** How far the lesson plans of each subject are: for all classes, and for the classes of this staff. */
+class LessonPlan : BaseActivity<LessonPlanBinding>() {
 
-    override fun getViewBinding(): LessonPlanBinding {
-        return LessonPlanBinding.inflate(layoutInflater)
-    }
-
-    private var currentRequestType = Constant.allclass
+    override fun getViewBinding(): LessonPlanBinding = LessonPlanBinding.inflate(layoutInflater)
 
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isStaffDetails: StaffDetails? = null
+    private var accessToken = ""
+    private var requestType = Constant.allclass
+    private var classes = emptyList<AllClassData>()
 
-    private lateinit var lessonplanAdapter: LessonPlanPicChartAdapter
+    private val classAdapter = LessonPlanClassAdapter { LessonPlanViewDetails.open(this, it, requestType) }
 
-    @SuppressLint("UseKtx")
+    private val report = LatestRequest<String> { type ->
+        Constant.showLoading(this)
+        appViewModel?.getlpStaffReport(accessToken, type, this)
+    }
+
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
-        )
-        binding.toolbarLayout.rytSearch.visibility = View.GONE
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        keepContentAboveKeyboard()
 
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
-
+        val staff = SharedPreference.getStaffDetails(this)
+        accessToken = staff?.access_token.orEmpty()
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.visibility = View.VISIBLE
-        binding.toolbarLayout.lblSchoolName.text = isStaffDetails!!.school_name
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.toolbarLayout.lblSchoolName.text = staff?.school_name
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        binding.rcyClasses.adapter = classAdapter
+        setupTabs()
+        setupSearch()
 
-        if (Constant.user_details!!.staff_role == "p3") {
-            binding.lnrTabOneName.visibility = View.GONE
-            binding.line1.visibility = View.GONE
-            binding.line2.visibility = View.GONE
-            binding.tabTwoName.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-            binding.tabTwoName.gravity = Gravity.START
-            loadlpAllClassdata(Constant.myclass)
-        } else {
-            binding.lnrTabOneName.visibility = View.VISIBLE
-            binding.line1.visibility = View.VISIBLE
-            loadlpAllClassdata(Constant.allclass)
-        }
-
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.rytSearch1.isVisible) {
-                binding.rytSearch1.visibility = View.GONE
-                binding.txtSearchMenu1.text.clear()
-                binding.root.hideKeyboard()
-            } else {
-                binding.txtSearchMenu1.text.clear()
-                binding.rytSearch1.visibility = View.VISIBLE
-            }
-        }
-
-        appViewModel?.getlpStaffReport?.observe(this) { response ->
-            if (response != null && response.status) {
-                binding.nomessage.visibility = View.GONE
-                binding.txtNoData.visibility = View.GONE
-                binding.rcyLessonPlan.visibility = View.VISIBLE
-                islpStaffData(response.data, currentRequestType)
-            } else {
-                binding.nomessage.visibility = View.VISIBLE
-                binding.txtNoData.visibility = View.VISIBLE
-                binding.txtNoData.text = response?.message ?: getString(R.string.no_list_found)
-                binding.rcyLessonPlan.visibility = View.GONE
-            }
-        }
-
-
-
-
-        binding.lnrTabOneName.setOnClickListener {
-            hideKeyboard()
-            binding.lnrTabOneName.isEnabled = false
-            binding.lnrTabTwoName.isEnabled = true
-            binding.line1.setBackgroundResource(R.color.PrimaryColor)
-            binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.line2.setBackgroundResource(R.color.athens_gray)
-            binding.txtSearchMenu1.text.clear()
-            binding.rytSearch1.visibility = View.GONE
-            loadlpAllClassdata(Constant.allclass)
-
-
-        }
-
-        binding.lnrTabTwoName.setOnClickListener {
-            if (Constant.user_details!!.staff_role == "p3") {
-                Log.d("Empty Click", "Empty")
-            } else {
-                hideKeyboard()
-                binding.lnrTabOneName.isEnabled = true
-                binding.lnrTabTwoName.isEnabled = false
-                binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.black))
-                binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-                binding.line2.setBackgroundResource(R.color.PrimaryColor)
-                binding.line1.setBackgroundResource(R.color.athens_gray)
-                binding.txtSearchMenu1.text.clear()
-                binding.rytSearch1.visibility = View.GONE
-                loadlpAllClassdata(Constant.myclass)
-            }
-        }
-
-        binding.txtSearchMenu1.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                if (::lessonplanAdapter.isInitialized) {
-                    lessonplanAdapter.filter.filter(s)
-                }
-            }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
-
-
-    }
-
-    fun Activity.hideKeyboard() {
-        val view = this.currentFocus
-        if (view != null) {
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(view.windowToken, 0)
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.getlpStaffReport?.observe(this, ::onLoaded)
         }
     }
 
-    fun View.hideKeyboard() {
-        val imm = context.getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(windowToken, 0)
-    }
-
-    private fun islpStaffData(data: List<AllClassData>?, requestType: String) {
-        if (data.isNullOrEmpty()) {
-            binding.rytSearch1.visibility = View.GONE
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-        } else {
-            binding.rytSearch1.visibility = View.GONE
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-            lessonplanAdapter = LessonPlanPicChartAdapter(
-                data, this, this, Constant.isShimmerViewDisable, requestType
-            )
-            binding.rcyLessonPlan.adapter = lessonplanAdapter
-        }
-    }
-
-    private fun loadlpAllClassdata(requestType: String) {
-        currentRequestType = requestType
-        lessonplanAdapter =
-            LessonPlanPicChartAdapter(null, this, this, Constant.isShimmerViewShow, requestType)
-        binding.rcyLessonPlan.layoutManager = LinearLayoutManager(this)
-        binding.rcyLessonPlan.isNestedScrollingEnabled = false
-        binding.rcyLessonPlan.adapter = lessonplanAdapter
-
-        appViewModel!!.getlpStaffReport(isAccessToken!!, requestType, this@LessonPlan)
-    }
-
-
-    override fun onSearchResultEmpty(isEmpty: Boolean) {
-        if (isEmpty) {
-
-            binding.nomessage.visibility = View.VISIBLE
-            binding.txtNoData.visibility = View.VISIBLE
-            binding.txtNoData.text = getString(R.string.no_matching_lesson_plan_found)
-            binding.rcyLessonPlan.visibility = View.GONE
-        } else {
-
-            binding.nomessage.visibility = View.GONE
-            binding.txtNoData.visibility = View.GONE
-            binding.rcyLessonPlan.visibility = View.VISIBLE
-        }
-    }
-
-
-    override fun onClick(view: View?) {
-        when (view?.id) {
-            R.id.imgBack -> onBackPressed()
-        }
-    }
-
-    override fun onItem(data: AllClassData, requestType: String) {
-        val intent = Intent(this@LessonPlan, LessonPlanViewDetails::class.java)
-        intent.putExtra(Constant.section_subject_id, data.section_subject_id)
-        intent.putExtra(Constant.request_type, requestType)
-        intent.putExtra(Constant.subject_name, data.subject_name)
-        intent.putExtra(Constant.items_completed, data.items_completed)
-        intent.putExtra(Constant.completed_items, data.completed_items)
-        intent.putExtra(Constant.total_items, data.total_items)
-        startActivity(intent)
-    }
-
+    /** Also after a lesson plan was changed on the next page. */
     override fun onResume() {
         super.onResume()
-        if (Constant.user_details!!.staff_role == "p3") {
-            binding.lnrTabOneName.visibility = View.GONE
-            binding.line1.visibility = View.GONE
-            binding.line2.visibility = View.GONE
-            binding.tabTwoName.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-            binding.tabTwoName.gravity = Gravity.START
-            binding.lnrTabOneName.isEnabled = true
-            binding.lnrTabTwoName.isEnabled = false
-            binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.line2.setBackgroundResource(R.color.PrimaryColor)
-            binding.line1.setBackgroundResource(R.color.athens_gray)
-            binding.txtSearchMenu1.text.clear()
-            binding.rytSearch1.visibility = View.GONE
-            loadlpAllClassdata(Constant.myclass)
-        } else {
-            binding.lnrTabOneName.visibility = View.VISIBLE
-            binding.line1.visibility = View.VISIBLE
-            binding.lnrTabOneName.isEnabled = false
-            binding.lnrTabTwoName.isEnabled = true
-            binding.line1.setBackgroundResource(R.color.PrimaryColor)
-            binding.tabOneName.setTextColor(ContextCompat.getColor(this, R.color.PrimaryColor))
-            binding.tabTwoName.setTextColor(ContextCompat.getColor(this, R.color.black))
-            binding.line2.setBackgroundResource(R.color.athens_gray)
-            binding.txtSearchMenu1.text.clear()
-            binding.rytSearch1.visibility = View.GONE
-            loadlpAllClassdata(Constant.allclass)
-        }
+        report.ask(requestType)
+    }
 
+    private fun setupTabs() {
+        // Staff only have their own classes
+        val hasOnlyMine = Constant.user_details?.staff_role == Constant.isStaffRole
+        binding.lytTabs.isVisible = !hasOnlyMine
+        if (hasOnlyMine) requestType = Constant.myclass
+        binding.lblTabAll.setOnClickListener { choose(Constant.allclass) }
+        binding.lblTabMine.setOnClickListener { choose(Constant.myclass) }
+        binding.lytTabs.addOnLayoutChangeListener { _, start, _, end, _, oldStart, _, oldEnd, _ ->
+            if (end - start != oldEnd - oldStart) binding.viewTabLine.x = tabLineX()
+        }
+        showTabs()
+    }
+
+    private fun choose(type: String) {
+        if (type == requestType) return
+        requestType = type
+        showTabs()
+        binding.viewTabLine.animate().x(tabLineX()).setDuration(TAB_MILLIS)
+            .setInterpolator(FastOutSlowInInterpolator()).start()
+        classes = emptyList()
+        classAdapter.show(classes)
+        binding.lytEmpty.root.isVisible = false
+        binding.toolbarLayout.imgSearchToolBar.isVisible = false
+        binding.lytSearch.close()
+        report.ask(type)
+    }
+
+    private fun showTabs() {
+        showTab(binding.lblTabAll, requestType == Constant.allclass)
+        showTab(binding.lblTabMine, requestType == Constant.myclass)
+    }
+
+    private fun showTab(tab: TextView, isChosen: Boolean) {
+        tab.isSelected = isChosen
+        tab.typeface = ResourcesCompat.getFont(this, if (isChosen) R.font.app_font_bold else R.font.app_font_semibold)
+        tab.setTextColor(ContextCompat.getColor(this, if (isChosen) R.color.sc_ink else R.color.sc_ink_muted))
+    }
+
+    private fun tabLineX(): Float {
+        val tab = if (requestType == Constant.allclass) binding.lblTabAll else binding.lblTabMine
+        return tab.left + (tab.width - binding.viewTabLine.width) / 2f
+    }
+
+    private fun setupSearch() {
+        binding.toolbarLayout.imgSearchToolBar.contentDescription = getString(R.string.sc_lp_search_classes)
+        binding.lytSearch.openWith(binding.toolbarLayout.imgSearchToolBar)
+        binding.lytSearch.edtSearch.setHint(R.string.sc_lp_search_classes)
+        binding.lytSearch.edtSearch.doAfterTextChanged { if (classes.isNotEmpty()) showClasses() }
+    }
+
+    private fun onLoaded(answer: AllClassResponse?) {
+        if (!report.isAnswered()) return
+        Constant.hideLoading(this)
+        classes = answer?.takeIf { it.status }?.data.orEmpty()
+        binding.toolbarLayout.imgSearchToolBar.isVisible = classes.isNotEmpty()
+        if (classes.isEmpty()) showNothing(answer) else showClasses()
+    }
+
+    private fun showNothing(answer: AllClassResponse?) {
+        classAdapter.show(emptyList())
+        val message = answer?.message ?: getString(R.string.something_went_wrong_please_try_again_later)
+        val isEveryClass = requestType == Constant.allclass
+        // The help is about the template, so it only fits a message about the template
+        val help = if (isEveryClass) R.string.sc_lp_empty_all else R.string.sc_lp_empty_mine
+        binding.lytEmpty.show(
+            message, help.takeIf { message.contains(TEMPLATE, ignoreCase = true) }, isEveryClass,
+            onTryAgain = if (answer == null) ({ report.ask(requestType) }) else null
+        )
+    }
+
+    private fun showClasses() {
+        val search = binding.lytSearch.edtSearch.text.trim().toString()
+        val found = classes.filter { subject ->
+            listOf(subject.subject_name, subject.className, subject.staff_name)
+                .any { it.orEmpty().contains(search, ignoreCase = true) }
+        }
+        classAdapter.show(found)
+        if (found.isEmpty()) {
+            binding.lytEmpty.show(getString(R.string.no_matching_lesson_plan_found), R.string.sc_nb_no_match_hint)
+        } else {
+            binding.lytEmpty.root.isVisible = false
+        }
+    }
+
+    private companion object {
+        const val TAB_MILLIS = 280L
+        const val TEMPLATE = "template"
     }
 }

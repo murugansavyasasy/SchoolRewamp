@@ -1,208 +1,86 @@
 package com.vs.schoolmessenger.School.LessonPlan.LessonPlanViewSummary
 
-import android.content.Context
-import android.graphics.PorterDuff
+import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Filter
-import android.widget.Filterable
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.PopupWindow
-import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.facebook.shimmer.ShimmerFrameLayout
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.LessonPlan.LessonPlanClickListener
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.LessonPlan.LessonPlanStatus
+import com.vs.schoolmessenger.School.LessonPlan.LessonPlanViewSummaryModel.LessonPlanViewSummaryDetail
 import com.vs.schoolmessenger.School.LessonPlan.LessonPlanViewSummaryModel.LessonPlanViewSummaryItem
-import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.School.LessonPlan.headline
+import com.vs.schoolmessenger.School.LessonPlan.status
+import com.vs.schoolmessenger.School.LessonPlan.valueInWords
+import com.vs.schoolmessenger.databinding.ItemLessonPlanDetailBinding
+import com.vs.schoolmessenger.databinding.LessonPlanItemBinding
 
+/** The lesson plans of a subject; each keeps its number of the whole list, also in a filter. */
 class LessonPlanAdapter(
-    private var itemList: List<LessonPlanViewSummaryItem>?,
-    private val listener: LessonPlanClickListener,
-    private val context: Context,
-    private val isLoading: Boolean,
-    private val requestType: String,
-    private val subject_name: String,
-    private val items_completed: String,
-    private val completed_items: String,
-    private val total_items: String
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
+    private val onOptions: (LessonPlanViewSummaryItem, View) -> Unit
+) : RecyclerView.Adapter<LessonPlanAdapter.LessonPlanHolder>() {
 
-    private var fullList: List<LessonPlanViewSummaryItem> = itemList ?: listOf()
-    private var filteredList: List<LessonPlanViewSummaryItem> = itemList ?: listOf()
+    private var lessonPlans = emptyList<IndexedValue<LessonPlanViewSummaryItem>>()
 
-    private val TYPE_SHIMMER = 0
-    private val TYPE_DATA = 1
-
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.shimmer_view_small_list, parent, false)
-            ShimmerViewHolder(view)
-        } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.lesson_plan_item, parent, false)
-            DataViewHolder(view)
-        }
-    }
-
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder && !isLoading) {
-            filteredList.getOrNull(position)?.let { data ->
-                holder.bind(
-                    data,
-                    context,
-                    subject_name,
-                    items_completed,
-                    completed_items,
-                    total_items
-                )
-            }
-        }
-    }
-
-
-    override fun getItemCount(): Int {
-        return if (isLoading) 5 else filteredList.size
-    }
-
-
-    inner class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun bind(
-            item: LessonPlanViewSummaryItem,
-            context: Context,
-            subject_name: String,
-            items_completed: String,
-            completed_items: String,
-            total_items: String
-        ) {
-            val recyclerView = itemView.findViewById<RecyclerView>(R.id.detailsRecyclerView)
-            val lblSubjectId = itemView.findViewById<TextView>(R.id.lblSubjectId)
-            val lblTeaching = itemView.findViewById<TextView>(R.id.lblTeaching)
-            val lblLevel = itemView.findViewById<TextView>(R.id.lblLevel)
-            val status_text1label = itemView.findViewById<ImageView>(R.id.status_text1label)
-
-
-            item.details.find { it.name.equals(Constant.Activity, ignoreCase = true) }
-            item.details.find { it.name.equals(Constant.Topic, ignoreCase = true) }
-
-            lblSubjectId.text = subject_name
-            lblTeaching.text =
-                context.getString(R.string.chapters_completed) + completed_items + " - " + total_items
-            lblLevel.text = item.lesson_plan_status.toString() ?: ""
-
-            val btnedit = itemView.findViewById<ImageView>(R.id.edit_icon)
-            itemView.findViewById<LinearLayout>(R.id.btnDeleteContainer)
-
-            recyclerView.layoutManager = LinearLayoutManager(this@LessonPlanAdapter.context)
-            recyclerView.adapter = LessonPlanDetailAdapter(item.details, context)
-
-
-            when (item.lesson_plan_status) {
-                3 -> {
-                    status_text1label.setImageResource(R.drawable.completed_icon_3)
-
-                }
-
-                2 -> {
-                    status_text1label.setImageResource(R.drawable.progress_icon_2)
-
-                }
-
-                1 -> {
-                    status_text1label.setImageResource(R.drawable.sandclockicon)
-                    status_text1label.setColorFilter(
-                        ContextCompat.getColor(
-                            this@LessonPlanAdapter.context,
-                            R.color.dark_orange
-                        ),   // your color
-                        PorterDuff.Mode.SRC_IN
-                    )
-
-                }
-            }
-
-            btnedit.setOnClickListener {
-
-                val popupView =
-                    LayoutInflater.from(context).inflate(R.layout.popup_edit_delete, null)
-                val popupWindow = PopupWindow(
-                    popupView,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    true
-                )
-                popupWindow.elevation = 10f
-
-                val layoutEdit = popupView.findViewById<LinearLayout>(R.id.layout_edit)
-                val layoutDelete = popupView.findViewById<LinearLayout>(R.id.layout_delete)
-
-
-                layoutDelete.visibility =
-                    if (requestType == Constant.myclass) View.VISIBLE else View.GONE
-
-                layoutEdit.setOnClickListener {
-                    listener.onEditItem(item)
-                    popupWindow.dismiss()
-                }
-
-                layoutDelete.setOnClickListener {
-                    listener.onDeleteItem(item)
-                    popupWindow.dismiss()
-                }
-
-                popupWindow.showAsDropDown(btnedit, 0, 10)
-            }
-
-
-        }
-    }
-
-    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val shimmerLayout: ShimmerFrameLayout =
-            itemView.findViewById(R.id.shimmer_view_container)
-
-        init {
-            shimmerLayout.startShimmer()
-        }
-    }
-
-    override fun getFilter(): Filter {
-        return object : Filter() {
-            override fun performFiltering(constraint: CharSequence?): FilterResults {
-                val query = constraint?.toString()?.trim()?.lowercase() ?: ""
-                val resultList = if (query.isEmpty()) {
-                    fullList
-                } else {
-                    fullList.filter { item ->
-                        item.details.any { detail ->
-                            detail.name.lowercase().contains(query) || detail.value.lowercase()
-                                .contains(query)
-                        }
-                    }
-                }
-                return FilterResults().apply { values = resultList }
-            }
-
-            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
-                filteredList = results?.values as? List<LessonPlanViewSummaryItem> ?: listOf()
-                notifyDataSetChanged()
-                listener.onSearchResultEmpty(filteredList.isEmpty())
-            }
-        }
-    }
-
-    fun updateData(newData: List<LessonPlanViewSummaryItem>) {
-        fullList = newData
-        filteredList = newData
+    @SuppressLint("NotifyDataSetChanged") // a filter changes the whole list
+    fun show(lessonPlans: List<IndexedValue<LessonPlanViewSummaryItem>>) {
+        this.lessonPlans = lessonPlans
         notifyDataSetChanged()
+    }
+
+    override fun getItemCount() = lessonPlans.size
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        LessonPlanHolder(LessonPlanItemBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(holder: LessonPlanHolder, position: Int) {
+        val (index, lessonPlan) = lessonPlans[position]
+        holder.show(index + 1, lessonPlan, isLast = position == lessonPlans.lastIndex)
+    }
+
+    inner class LessonPlanHolder(private val view: LessonPlanItemBinding) : RecyclerView.ViewHolder(view.root) {
+
+        private val context = view.root.context
+
+        fun show(number: Int, lessonPlan: LessonPlanViewSummaryItem, isLast: Boolean) {
+            view.lblNumber.text = number.toString()
+            view.viewLine.isVisible = !isLast
+            showStatus(lessonPlan.status)
+            val headline = lessonPlan.headline
+            view.lblTitleName.text = headline?.name
+            view.lblTitle.text = valueInWords(context, headline?.value)
+            view.lblTitleName.isVisible = headline != null
+            view.lblTitle.isVisible = headline != null
+            view.lytDetails.removeAllViews()
+            lessonPlan.details.orEmpty().filter { it !== headline }.forEach(::addDetail)
+            view.btnOptions.setOnClickListener { onOptions(lessonPlan, it) }
+        }
+
+        private fun showStatus(status: LessonPlanStatus?) {
+            view.imgStatus.isVisible = status != null
+            view.lblStatus.text = status?.let { context.getString(it.label) }
+            status?.let {
+                view.imgStatus.setImageResource(it.icon)
+                view.imgStatus.imageTintList = tint(it.color)
+                view.lblStatus.setTextColor(tint(it.color))
+            }
+            // Started: the number is filled in the colour of its status
+            val isStarted = status == LessonPlanStatus.IN_PROGRESS || status == LessonPlanStatus.COMPLETED
+            view.lblNumber.backgroundTintList = tint(if (isStarted) status.color else R.color.sc_primary_soft)
+            view.lblNumber.setTextColor(tint(if (isStarted) R.color.white else R.color.sc_primary_strong))
+        }
+
+        private fun addDetail(detail: LessonPlanViewSummaryDetail) {
+            val row = ItemLessonPlanDetailBinding.inflate(LayoutInflater.from(context), view.lytDetails, true)
+            row.root.stackOnLargeText()
+            row.lblName.text = detail.name
+            row.lblValue.text = valueInWords(context, detail.value).ifEmpty { context.getString(R.string.fee_no_value) }
+        }
+
+        private fun tint(color: Int): ColorStateList? = ContextCompat.getColorStateList(context, color)
     }
 }

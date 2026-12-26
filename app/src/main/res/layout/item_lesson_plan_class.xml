@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One subject of a class, and how far its lesson plans are -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingEnd="@dimen/sc_page_gutter">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingBottom="@dimen/fourteen">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblSubject"
+                style="@style/SC.Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="COMMON" />
+
+            <TextView
+                android:id="@+id/lblStaff"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Suji Test" />
+
+            <include
+                android:id="@+id/lytProgress"
+                layout="@layout/layout_lesson_plan_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ten" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
+            android:layout_marginStart="@dimen/sixteen"
+            android:background="@drawable/sc_msg_round_soft"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/twele"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            app:tint="@color/sc_primary_strong" />
+    </LinearLayout>
+</LinearLayout>
