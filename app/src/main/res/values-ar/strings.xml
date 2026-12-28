@@ -539,8 +539,6 @@
     <string name="copied">تم النسخ</string>
     <string name="failed_to_access_clipboard">فشل الوصول إلى الحافظة</string>
     <string name="today_s_event">حدث اليوم</string>
-    <string name="Holidays_for">العطلات لـ</string>
-    <string name="No_holidays_in">لا توجد عطلات في </string>
     <string name="Marks">الدرجات</string>
     <string name="Exam_Reminder">تذكير بالامتحان</string>
     <string name="no_calendar_app_found">لم يتم العثور على تطبيق تقويم!</string>
@@ -1969,7 +1967,6 @@
     <string name="whats_new_showcase_title">ما الجديد!</string>
     <string name="whats_new_showcase_message">اكتشف أحدث الميزات والتحسينات.</string>
     <string name="explore_now">استكشف الآن</string>
-    <string name="whats_new_button">ما الجديد</string>
     <!-- Redesign: sign-in progress label -->
     <string name="sc_step_1_of_3">1 من 3</string>
     <string name="sc_step_2_of_3">2 من 3</string>
@@ -2668,6 +2665,8 @@
     <string name="sc_home_office">المكتب</string>
     <string name="sc_hol_in">العطلات في %1$s</string>
     <string name="sc_hol_none">لا توجد عطلات في %1$s</string>
+    <string name="sc_hol_none_help">ستظهر هنا العطلات التي تضيفها المدرسة.</string>
+    <string name="sc_hol_next">العطلة القادمة</string>
 
     <!-- Leave of the parent -->
     <string name="sc_lv_signs">معنى العلامات</string>

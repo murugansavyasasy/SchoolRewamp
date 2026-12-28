@@ -176,9 +176,9 @@ class DashboardTour(
         tip.animate().alpha(1f).setStartDelay(160).setDuration(200).start()
     }
 
-    /** Scrim with a rounded hole around the current target, a white ring and a soft brand halo. */
+    /** Scrim with a rounded hole around the current target, a white ring and a soft brand halo. Also used by [WhatsNewShowcase]. */
     @SuppressLint("ViewConstructor")
-    private class SpotlightView(context: Context) : FrameLayout(context) {
+    internal class SpotlightView(context: Context) : FrameLayout(context) {
         var spot: RectF? = null
         private val scrim = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AppColors.get(R.color.color_b8091c3e) }
         private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {

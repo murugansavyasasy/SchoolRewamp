@@ -12,7 +12,7 @@ import com.vs.schoolmessenger.databinding.ItemHolidayDayBinding
 /** A box of the calendar; [number] is null before the first and after the last day of the month. */
 class CalendarDay(val number: Int?, val label: String, val isToday: Boolean, val holidays: List<String>)
 
-/** One month of the parent's holiday calendar, seven boxes per row, Sunday first. */
+/** One month of the holiday calendar, seven boxes per row, Sunday first. */
 class HolidayMonthAdapter : RecyclerView.Adapter<HolidayMonthAdapter.DayHolder>() {
     private var days: List<CalendarDay> = emptyList()
 

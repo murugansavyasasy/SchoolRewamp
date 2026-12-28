@@ -539,8 +539,6 @@
     <string name="copied">คัดลอกแล้ว</string>
     <string name="failed_to_access_clipboard">ไม่สามารถเข้าถึงคลิปบอร์ดได้</string>
     <string name="today_s_event">กิจกรรมวันนี้</string>
-    <string name="Holidays_for">วันหยุดสำหรับ</string>
-    <string name="No_holidays_in">ไม่มีวันหยุดใน </string>
     <string name="Marks">คะแนน</string>
     <string name="Exam_Reminder">การแจ้งเตือนสอบ</string>
     <string name="no_calendar_app_found">ไม่พบแอปปฏิทิน!</string>
@@ -1929,7 +1927,6 @@
     <string name="whats_new_showcase_title">มีอะไรใหม่!</string>
     <string name="whats_new_showcase_message">ค้นพบฟีเจอร์และการปรับปรุงล่าสุด</string>
     <string name="explore_now">สำรวจเลย</string>
-    <string name="whats_new_button">มีอะไรใหม่</string>
     <!-- Redesign: sign-in progress label -->
     <string name="sc_step_1_of_3">1 จาก 3</string>
     <string name="sc_step_2_of_3">2 จาก 3</string>
@@ -2530,6 +2527,8 @@
     <string name="sc_home_office">สำนักงาน</string>
     <string name="sc_hol_in">วันหยุดใน %1$s</string>
     <string name="sc_hol_none">ไม่มีวันหยุดใน %1$s</string>
+    <string name="sc_hol_none_help">วันหยุดที่โรงเรียนเพิ่มจะแสดงที่นี่</string>
+    <string name="sc_hol_next">วันหยุดถัดไป</string>
 
     <!-- Leave of the parent -->
     <string name="sc_lv_signs">ความหมายของสัญลักษณ์</string>

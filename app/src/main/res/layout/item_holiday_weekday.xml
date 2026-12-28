@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Name of a weekday above the parent's holiday calendar -->
+<!-- Name of a weekday above the holiday calendar -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/SC.Text.Medium"
     android:layout_width="@dimen/zero"

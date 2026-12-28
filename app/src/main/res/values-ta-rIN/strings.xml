@@ -539,8 +539,6 @@
     <string name="copied">நகலெடுக்கப்பட்டது</string>
     <string name="failed_to_access_clipboard">கிளிப்ப்போர்டை அணுக முடியவில்லை</string>
     <string name="today_s_event">இன்றைய நிகழ்ச்சி</string>
-    <string name="Holidays_for">விடுமுறைகள்:</string>
-    <string name="No_holidays_in">விடுமுறைகள் இல்லை </string>
     <string name="Marks">மதிப்பெண்கள்</string>
     <string name="Exam_Reminder">தேர்வு நினைவூட்டல்</string>
     <string name="no_calendar_app_found">காலண்டர் செயலி காணப்படவில்லை!</string>
@@ -1937,7 +1935,6 @@
     <string name="whats_new_showcase_title">புதியவை என்ன!</string>
     <string name="whats_new_showcase_message">சமீபத்திய அம்சங்களையும் மேம்பாடுகளையும் கண்டறியுங்கள்.</string>
     <string name="explore_now">இப்போது பாருங்கள்</string>
-    <string name="whats_new_button">புதியவை என்ன</string>
     <!-- Redesign: sign-in progress label -->
     <string name="sc_step_1_of_3">3 இல் 1</string>
     <string name="sc_step_2_of_3">3 இல் 2</string>
@@ -2560,6 +2557,8 @@
     <string name="sc_home_office">அலுவலகம்</string>
     <string name="sc_hol_in">%1$s விடுமுறைகள்</string>
     <string name="sc_hol_none">%1$s இல் விடுமுறைகள் இல்லை</string>
+    <string name="sc_hol_none_help">பள்ளி சேர்க்கும் விடுமுறைகள் இங்கே தோன்றும்.</string>
+    <string name="sc_hol_next">அடுத்த விடுமுறை</string>
 
     <!-- Leave of the parent -->
     <string name="sc_lv_signs">குறியீடுகளின் பொருள்</string>

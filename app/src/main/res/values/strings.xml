@@ -541,8 +541,6 @@
     <string name="copied">Copied</string>
     <string name="failed_to_access_clipboard">Failed to access clipboard</string>
     <string name="today_s_event">Today\'s Event</string>
-    <string name="Holidays_for">Holidays for</string>
-    <string name="No_holidays_in">No holidays in </string>
     <string name="Marks">Marks</string>
     <string name="Exam_Reminder">Exam Reminder</string>
     <string name="no_calendar_app_found">No Calendar app found!</string>
@@ -1954,7 +1952,6 @@
     <string name="whats_new_showcase_title">What\'s New!</string>
     <string name="whats_new_showcase_message">Discover the latest features and improvements.</string>
     <string name="explore_now">Explore Now</string>
-    <string name="whats_new_button">What\'s new</string>
     <string name="update_student_photo">Update Student Photo</string>
     <!-- Redesign: sign-in progress label -->
     <string name="sc_step_1_of_3">1 of 3</string>
@@ -2593,6 +2590,8 @@
     <string name="sc_home_office">Office</string>
     <string name="sc_hol_in">Holidays in %1$s</string>
     <string name="sc_hol_none">No holidays in %1$s</string>
+    <string name="sc_hol_none_help">Holidays added by the school will appear here.</string>
+    <string name="sc_hol_next">Next holiday</string>
 
     <!-- Leave of the parent -->
     <string name="sc_lv_signs">What the signs mean</string>

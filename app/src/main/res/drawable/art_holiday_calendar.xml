@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Month without holidays: a wall calendar in the school colour, with the next page behind it -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="66dp"
+    android:viewportWidth="104"
+    android:viewportHeight="96">
+    <group
+        android:pivotX="52"
+        android:pivotY="52"
+        android:rotation="9">
+        <path
+            android:fillColor="@color/sc_primary_stroke"
+            android:pathData="M26,16h52a10,10 0 0 1 10,10v52a10,10 0 0 1 -10,10h-52a10,10 0 0 1 -10,-10v-52a10,10 0 0 1 10,-10z" />
+    </group>
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M26,14h52a10,10 0 0 1 10,10v54a10,10 0 0 1 -10,10h-52a10,10 0 0 1 -10,-10v-54a10,10 0 0 1 10,-10z" />
+    <path
+        android:fillColor="@color/sc_primary_strong"
+        android:pathData="M26,14h52a10,10 0 0 1 10,10v12h-72v-12a10,10 0 0 1 10,-10z" />
+    <path
+        android:pathData="M36,8v13M68,8v13"
+        android:strokeWidth="5"
+        android:strokeColor="@color/sc_ink"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="@color/sc_primary_stroke"
+        android:pathData="M28,45h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M42,45h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M56,45h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M70,45h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M28,58h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M42,58h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M56,58h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M70,58h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M28,71h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M42,71h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M56,71h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z M70,71h7a2,2 0 0 1 2,2v5a2,2 0 0 1 -2,2h-7a2,2 0 0 1 -2,-2v-5a2,2 0 0 1 2,-2z" />
+</vector>

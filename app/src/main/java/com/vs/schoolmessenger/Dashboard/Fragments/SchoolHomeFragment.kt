@@ -136,7 +136,7 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
     private var filteredMenuList = ArrayList<MenuDetail>()
     private var adSlider: AdSlider? = null
 
-    // What's New sparkle button + one-time showcase bubble
+    // What's New button + one-time showcase bubble
     private var whatsNewShowcase: WhatsNewShowcase? = null
 
 
@@ -227,21 +227,13 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
             (activity as? SchoolDashboard)?.openDrawer()
         }
 
-        // What's New: sparkle button opens the same screen as Settings -> What's New
-        // NEW icon: checked on every dashboard init; shown only while
+        // What's New: opens the same screen as Settings -> What's New.
+        // The whole button is checked on every dashboard init; shown only while
         // Constant.currentSchoolVersion > saved school version (SharedPreference, default 0)
-        binding.lottieWhatsNew.visibility =
-            if (isNewFeatureAvailable()) View.VISIBLE else View.GONE
-        binding.lottieWhatsNew.setOnClickListener { onNewFeatureClicked() }
-        // Design: the What's New pill is always shown and opens the same screen; only the sparkle marks "new"
+        // Without it Search takes the full row.
+        binding.lnrWhatsNew.isVisible = isNewFeatureAvailable()
         binding.lnrWhatsNew.setOnClickListener { onNewFeatureClicked() }
-        // dimBackground: grey out the rest of the screen so the focus is on the button + bubble
-        whatsNewShowcase = WhatsNewShowcase(
-            requireActivity(), binding.lottieWhatsNew, dimBackground = true
-        ) {
-            // sparkle tapped in side the showcase / "Explore Now" -> same as tapping the NEW icon
-            onNewFeatureClicked()
-        }
+        whatsNewShowcase = WhatsNewShowcase(requireActivity(), binding.lnrWhatsNew) { onNewFeatureClicked() }
 
         appViewModel!!.isDashBoardData?.observe(requireActivity()) { response ->
             if (response != null) {
@@ -860,17 +852,17 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         startActivity(Intent(requireActivity(), WhatsNewActivity::class.java))
     }
 
-    /** NEW icon: school feature version (Constant) newer than the saved one (SharedPreference). */
+    /** What's New button: school feature version (Constant) newer than the saved one (SharedPreference). */
     private fun isNewFeatureAvailable(): Boolean {
         val safeActivity = activity ?: return false
         return Constant.currentSchoolVersion > SharedPreference.getSavedSchoolFeatureVersion(safeActivity)
     }
 
-    /** NEW icon clicked: save the current school version, hide the icon now, then the existing navigation. */
+    /** What's New clicked: save the current school version, hide the whole button now, then the existing navigation. */
     private fun onNewFeatureClicked() {
         val safeActivity = activity ?: return
         SharedPreference.setSavedSchoolFeatureVersion(safeActivity, Constant.currentSchoolVersion)
-        binding.lottieWhatsNew.visibility = View.GONE
+        binding.lnrWhatsNew.isVisible = false
         openWhatsNew()
     }
 
@@ -883,8 +875,8 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         if (activity == null || !isResumed || view == null) return
         // closed by the user on this screen -> not again until a new home screen is created
         if (whatsNewShowcase?.isClosedByUser != false) return
-        // NEW icon hidden (feature already clicked) -> no showcase
-        if (!binding.lottieWhatsNew.isVisible) return
+        // Button hidden (feature already clicked) -> no showcase
+        if (!binding.lnrWhatsNew.isVisible) return
         startWatchingPopups()
         updateWhatsNewShowcase()
     }
@@ -919,14 +911,14 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
     private fun updateWhatsNewShowcase() {
         if (activity == null) return
         val showcase = whatsNewShowcase ?: return
-        if (!isResumed || view == null || showcase.isClosedByUser || !binding.lottieWhatsNew.isVisible) {
+        if (!isResumed || view == null || showcase.isClosedByUser || !binding.lnrWhatsNew.isVisible) {
             stopWatchingPopups()
             return
         }
         if (isOtherPopupOnScreen()) {
             if (showcase.isShowing) showcase.remove()
         } else if (!showcase.isShowing) {
-            binding.lottieWhatsNew.post {
+            binding.lnrWhatsNew.post {
                 if (isResumed && !isOtherPopupOnScreen()) whatsNewShowcase?.show()
             }
         }

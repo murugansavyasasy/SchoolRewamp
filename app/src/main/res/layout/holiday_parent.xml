@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Holidays opened from the parent's Attendance; the calendar is ParentHolidaysFragment -->
+<!-- Holidays opened from the parent's Attendance; the calendar is HolidaysFragment -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"

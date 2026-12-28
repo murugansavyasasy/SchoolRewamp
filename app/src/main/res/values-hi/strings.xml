@@ -539,8 +539,6 @@
     <string name="copied">कॉपी किया गया</string>
     <string name="failed_to_access_clipboard">क्लिपबोर्ड तक पहुंचने में विफल</string>
     <string name="today_s_event">आज का कार्यक्रम</string>
-    <string name="Holidays_for">छुट्टियाँ:</string>
-    <string name="No_holidays_in">इस महीने कोई छुट्टियाँ नहीं</string>
     <string name="Marks">अंक</string>
     <string name="Exam_Reminder">परीक्षा रिमाइंडर</string>
     <string name="no_calendar_app_found">कोई कैलेंडर ऐप नहीं मिला!</string>
@@ -1937,7 +1935,6 @@
     <string name="whats_new_showcase_title">नया क्या है!</string>
     <string name="whats_new_showcase_message">नवीनतम सुविधाओं और सुधारों को जानें।</string>
     <string name="explore_now">अभी देखें</string>
-    <string name="whats_new_button">नया क्या है</string>
     <!-- Redesign: sign-in progress label -->
     <string name="sc_step_1_of_3">3 में से 1</string>
     <string name="sc_step_2_of_3">3 में से 2</string>
@@ -2560,6 +2557,8 @@
     <string name="sc_home_office">कार्यालय</string>
     <string name="sc_hol_in">%1$s की छुट्टियाँ</string>
     <string name="sc_hol_none">%1$s में कोई छुट्टी नहीं है</string>
+    <string name="sc_hol_none_help">स्कूल द्वारा जोड़ी गई छुट्टियाँ यहाँ दिखेंगी।</string>
+    <string name="sc_hol_next">अगली छुट्टी</string>
 
     <!-- Leave of the parent -->
     <string name="sc_lv_signs">चिह्नों का अर्थ</string>

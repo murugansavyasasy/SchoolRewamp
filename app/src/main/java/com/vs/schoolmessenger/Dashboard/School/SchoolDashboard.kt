@@ -252,7 +252,7 @@ class SchoolDashboard : BaseActivity<SchoolDashboardBinding>(), View.OnClickList
                 }
 
                 R.id.help_click -> {
-                    loadFragment(this, HolidaysFragment())
+                    loadFragment(this, HolidaysFragment.ofSchool())
                     updateNavBar(R.id.icon_help)
                 }
 

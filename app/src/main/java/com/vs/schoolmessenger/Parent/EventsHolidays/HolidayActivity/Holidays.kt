@@ -3,7 +3,7 @@ package com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Dashboard.Fragments.ParentHolidaysFragment
+import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
@@ -20,10 +20,10 @@ class Holidays : BaseActivity<HolidayParentBinding>() {
     override fun setupViews() {
         super.setupViews()
         showParentHeader(binding.toolbarLayout, binding.statusBarBackground, getString(R.string.HoliDay))
-        supportFragmentManager.setFragmentResultListener(ParentHolidaysFragment.LOADED, this) { _, _ -> addRewardPoints() }
+        supportFragmentManager.setFragmentResultListener(HolidaysFragment.LOADED, this) { _, _ -> addRewardPoints() }
         if (supportFragmentManager.findFragmentById(R.id.lytHolidays) == null) {
             supportFragmentManager.beginTransaction()
-                .replace(R.id.lytHolidays, ParentHolidaysFragment.underHeader())
+                .replace(R.id.lytHolidays, HolidaysFragment.ofParent(isUnderHeader = true))
                 .commit()
         }
     }

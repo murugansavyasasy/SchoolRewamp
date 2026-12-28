@@ -167,6 +167,7 @@
                     android:contentDescription="@string/sc_search" />
             </FrameLayout>
 
+            <!-- Only while something is new (code); without it Search takes the full row -->
             <LinearLayout
                 android:id="@+id/lnrWhatsNew"
                 android:layout_width="wrap_content"
@@ -179,13 +180,13 @@
                 android:paddingStart="@dimen/six"
                 android:paddingEnd="@dimen/fourteen">
 
-                <!-- Sparkle animation; the What's New coach mark points at this view -->
+                <!-- Sparkle animation -->
                 <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/lottieWhatsNew"
                     android:layout_width="@dimen/thirty_six"
                     android:layout_height="@dimen/thirty_six"
                     android:background="@drawable/sc_whats_new_circle"
-                    android:contentDescription="@string/whats_new_button"
+                    android:importantForAccessibility="no"
                     app:lottie_autoPlay="true"
                     app:lottie_loop="true"
                     app:lottie_rawRes="@raw/whats_new_sparkle" />

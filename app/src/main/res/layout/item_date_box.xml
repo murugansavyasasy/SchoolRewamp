@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Day cell of the holiday calendar (CustomDateAdapter): linaer_layout gets the today / holiday disc
-     in code; dateBox shows the day number -->
+<!-- Day cell of the month calendar (School/Communication DateAdapter): linaer_layout gets its disc in code; dateBox shows the day number -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="@dimen/fourty_four">

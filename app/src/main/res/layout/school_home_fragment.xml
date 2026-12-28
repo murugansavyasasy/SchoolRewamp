@@ -3,8 +3,8 @@
      name with the role chip, school name, bell; then Search and the What's New pill),
      then a scrolling page with the ad banner, the menu in sections (SchoolMenuAdapter -> DashboardMenuAdapter),
      the "Frequently used" row and the empty state. The search field (rytsearch) still expands under the
-     header when Search is tapped. Ids and view types used by the code are unchanged; lnrWhatsNew follows
-     lottieWhatsNew's visibility (set in code). -->
+     header when Search is tapped. Ids and view types used by the code are unchanged; lnrWhatsNew is
+     shown only while something is new (set in code). -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -184,6 +184,7 @@
                     android:contentDescription="@string/sc_search" />
             </FrameLayout>
 
+            <!-- Only while something is new (code); without it Search takes the full row -->
             <LinearLayout
                 android:id="@+id/lnrWhatsNew"
                 android:layout_width="wrap_content"
@@ -195,13 +196,13 @@
                 android:paddingStart="@dimen/six"
                 android:paddingEnd="@dimen/fourteen">
 
-                <!-- Sparkle animation; the What's New coach mark points at this view -->
+                <!-- Sparkle animation -->
                 <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/lottieWhatsNew"
                     android:layout_width="@dimen/thirty_six"
                     android:layout_height="@dimen/thirty_six"
                     android:background="@drawable/sc_whats_new_circle"
-                    android:contentDescription="@string/whats_new_button"
+                    android:importantForAccessibility="no"
                     app:lottie_autoPlay="true"
                     app:lottie_loop="true"
                     app:lottie_rawRes="@raw/whats_new_sparkle" />

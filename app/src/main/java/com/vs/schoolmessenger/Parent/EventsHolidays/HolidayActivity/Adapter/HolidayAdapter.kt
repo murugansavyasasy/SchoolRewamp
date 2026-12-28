@@ -1,44 +1,36 @@
 package com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity.Adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity.Model.Holiday
-import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.databinding.ItemHolidayBinding
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 
-class HolidayAdapter(
-    private val holidays: List<Holiday>
-) : RecyclerView.Adapter<HolidayAdapter.HolidayViewHolder>() {
+/** A holiday on its [day]. */
+class HolidayOn(val day: Calendar, val name: String)
 
-    class HolidayViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val txtName: TextView = itemView.findViewById(R.id.txtHolidayName)
-        val txtDate: TextView = itemView.findViewById(R.id.txtHolidayDate)
-    }
+/** The holidays of one month, below the calendar of school and parent. */
+class HolidayAdapter(private val holidays: List<HolidayOn>) : RecyclerView.Adapter<HolidayAdapter.HolidayHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HolidayViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_holiday, parent, false)
-        return HolidayViewHolder(view)
-    }
+    override fun getItemCount() = holidays.size
 
-    override fun onBindViewHolder(holder: HolidayViewHolder, position: Int) {
-        val holiday = holidays[position]
-        holder.txtName.text = holiday.name
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        HolidayHolder(ItemHolidayBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
-        // Format date to "dd MMM yyyy"
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
-        val outputFormat = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
-        holder.txtDate.text = try {
-            val parsedDate = inputFormat.parse(holiday.date)
-            outputFormat.format(parsedDate!!)
-        } catch (e: Exception) {
-            holiday.date
+    override fun onBindViewHolder(holder: HolidayHolder, position: Int) = holder.bind(holidays[position])
+
+    class HolidayHolder(private val binding: ItemHolidayBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(holiday: HolidayOn) = with(binding) {
+            lblDay.text = holiday.day.get(Calendar.DAY_OF_MONTH).toString()
+            lblMonth.text = holiday.day.format(Constant.MMM_)
+            lblName.text = holiday.name
+            lblWeekday.text = holiday.day.format(Constant.EEEE)
         }
+
+        private fun Calendar.format(pattern: String) = SimpleDateFormat(pattern, Locale.getDefault()).format(time)
     }
-
-    override fun getItemCount(): Int = holidays.size
 }
-

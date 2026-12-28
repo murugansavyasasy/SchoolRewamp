@@ -48,7 +48,6 @@ import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Splash.Splash
 import com.vs.schoolmessenger.CommonScreens.Ads.MenuAds
 import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
-import com.vs.schoolmessenger.Dashboard.Fragments.ParentHolidaysFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.ParentHomeFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.ParentProfileRewampFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.SchoolProfileRewampFragment
@@ -748,7 +747,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             updateNavBar(icon_home)
         }
         nav_help.setOnClickListener {
-            loadFragment(this, if (Constant.isParentChoose) ParentHolidaysFragment() else HolidaysFragment())
+            loadFragment(this, if (Constant.isParentChoose) HolidaysFragment.ofParent() else HolidaysFragment.ofSchool())
             updateNavBar(icon_help)
         }
         nav_settings.setOnClickListener {

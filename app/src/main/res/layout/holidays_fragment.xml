@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Holidays of the parent (ParentHolidaysFragment): child's name and class, the month as a ruled
-     calendar and its holidays below -->
+<!-- Holidays of school and parent (HolidaysFragment): the name of the school or the child, the month as a
+     ruled calendar and its holidays below, or a card and the next holiday for a month without holidays -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -31,7 +31,7 @@
             android:textSize="@dimen/twenty_six_sp" />
 
         <TextView
-            android:id="@+id/lblChild"
+            android:id="@+id/lblOwner"
             style="@style/SC.Text.Medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -124,6 +124,56 @@
                 android:layout_height="@dimen/one"
                 android:background="@color/sc_nav_hairline" />
 
+            <LinearLayout
+                android:id="@+id/lytNoHolidays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sc_page_gutter"
+                android:layout_marginTop="@dimen/twenty"
+                android:layout_marginEnd="@dimen/sc_page_gutter"
+                android:background="@drawable/sc_soft_box"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/eighteen"
+                android:paddingTop="@dimen/sixteen"
+                android:paddingEnd="@dimen/fourteen"
+                android:paddingBottom="@dimen/sixteen"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="@dimen/zero"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/lblNoHolidays"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:lineHeight="@dimen/twenty_four_sp"
+                        android:textSize="@dimen/seventeen_sp"
+                        tools:text="@string/sc_hol_none" />
+
+                    <TextView
+                        android:id="@+id/lblNoHolidaysHelp"
+                        style="@style/SC.Text.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/four"
+                        android:text="@string/sc_hol_none_help" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/fourteen"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/art_holiday_calendar" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/lblHolidays"
                 style="@style/SC.Text.Semibold"
@@ -135,7 +185,9 @@
                 android:paddingTop="@dimen/twenty_two"
                 android:paddingEnd="@dimen/sc_page_gutter"
                 android:textSize="@dimen/seventeen_sp"
-                tools:text="@string/sc_hol_none" />
+                android:visibility="gone"
+                tools:text="@string/sc_hol_in"
+                tools:visibility="visible" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rcyHolidays"
@@ -144,8 +196,8 @@
                 android:layout_marginTop="@dimen/six"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never"
-                android:paddingStart="@dimen/ten"
-                android:paddingEnd="@dimen/ten"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/sc_page_gutter"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:listitem="@layout/item_holiday" />
 

@@ -40,7 +40,7 @@ import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.Login
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
 import com.vs.schoolmessenger.Dashboard.Combination.PrioritySelection
-import com.vs.schoolmessenger.Dashboard.Fragments.ParentHolidaysFragment
+import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.ParentHomeFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.ParentProfileRewampFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.SettingsFragment
@@ -165,7 +165,7 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
                 }
 
                 R.id.help_click -> {
-                    loadFragment(this, ParentHolidaysFragment())
+                    loadFragment(this, HolidaysFragment.ofParent())
                     updateNavBar(R.id.icon_help)
                 }
 
