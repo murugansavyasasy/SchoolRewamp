@@ -1,113 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/relative_layout"
+<!-- One blocked student with the reason, and Unblock -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/ten"
-    android:background="@drawable/rect_white"
-    android:padding="@dimen/ten">
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/twele"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/twele">
 
     <TextView
-        android:id="@+id/lblLogo"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="@dimen/fifty"
-        android:layout_height="@dimen/fifty"
-        android:layout_alignParentStart="true"
-        android:layout_centerVertical="true"
-        android:background="@drawable/circle_bg_violet"
+        android:id="@+id/lblInitials"
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/fourty"
+        android:layout_height="@dimen/fourty"
+        android:background="@drawable/sc_ob_oval"
         android:gravity="center"
-        android:text="SA"
-        android:textColor="@color/white"
-        android:textSize="@dimen/sixteen_sp" />
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:padding="@dimen/four"
+        android:textAlignment="center"
+        app:autoSizeMaxTextSize="@dimen/fourteen_sp"
+        app:autoSizeMinTextSize="@dimen/eight_sp"
+        app:autoSizeTextType="uniform"
+        tools:text="CL" />
 
     <LinearLayout
-        android:id="@+id/lytHeader"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_toEndOf="@id/lblLogo"
-        android:orientation="horizontal">
-        <!-- Left Side: Details -->
-        <LinearLayout
-            android:layout_width="@dimen/zero"
+        android:layout_marginStart="@dimen/twele"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblStudent"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            tools:text="Sathish G" />
 
-            <TextView
-                android:id="@+id/nameheader"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Saran Raj"
-                android:textColor="@color/black" />
+        <TextView
+            android:id="@+id/lblClass"
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="LKG - flower" />
 
+        <TextView
+            android:id="@+id/lblReason"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/six"
+            android:textColor="@color/sc_ink"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="Reason : repeated messages" />
 
-            <TextView
-                android:id="@+id/reason"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
-                android:text="Saraajkjkn Raj"
-                android:textColor="@color/grey" />
+        <TextView
+            android:id="@+id/lblBlockedOn"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="Blocked on 10-07-2026" />
 
-
-            <TextView
-                android:id="@+id/standardSectiondetails"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
-                android:text="Saraajkjkn Raj"
-                android:textColor="@color/grey" />
-
-
-            <TextView
-                android:id="@+id/subjectheader"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
-                android:text=" I - B "
-                android:textColor="@color/black"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/blocked_on"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
-                android:text="Blocked on : 25-10-2025 11.07 PM"
-                android:textColor="@color/grey"
-                android:textSize="@dimen/twele_sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/lytunblock"
+        <TextView
+            android:id="@+id/btnUnblock"
+            style="@style/SC.Button"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:background="@drawable/bg_gradient_student_one_primary"
-            android:orientation="vertical"
-            android:padding="@dimen/ten">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:text="Unblock"
-                android:textColor="@color/white" />
-        </LinearLayout>
+            android:layout_marginTop="@dimen/ten"
+            android:background="@drawable/sc_pill_soft"
+            android:paddingStart="@dimen/twenty"
+            android:paddingEnd="@dimen/twenty"
+            android:text="@string/unblock"
+            android:textColor="@color/sc_primary_strong" />
     </LinearLayout>
-
-    <View
-        android:id="@+id/viewline"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/one"
-        android:layout_below="@id/lytHeader"
-        android:layout_marginTop="@dimen/twenty"
-        android:background="@color/light_white_4"
-        android:visibility="visible" />
-</RelativeLayout>
+</LinearLayout>

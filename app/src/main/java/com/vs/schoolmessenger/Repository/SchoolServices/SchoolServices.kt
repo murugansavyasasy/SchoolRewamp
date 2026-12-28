@@ -2771,12 +2771,7 @@ class SchoolServices {
                     "GetChildAttendanceReportData Response",
                     response.code().toString() + " - " + response.toString()
                 )
-                if (response.code() == 200) {
-                    if (response.body() != null) {
-                        val status = response.body()!!.status
-                        getstaffquestions.postValue(response.body())
-                    }
-                }
+                getstaffquestions.postValue(response.body().takeIf { response.code() == 200 })
             }
 
             override fun onFailure(
@@ -3914,12 +3909,7 @@ class SchoolServices {
                         "isAddQuestion Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isblockstudent.postValue(response.body())
-                        }
-                    }
+                    isblockstudent.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -3948,12 +3938,7 @@ class SchoolServices {
                         "isAddQuestion Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isblockstudentlist.postValue(response.body())
-                        }
-                    }
+                    isblockstudentlist.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(

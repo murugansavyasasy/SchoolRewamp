@@ -2570,4 +2570,19 @@
         <item quantity="one">You have modified %1$d question from the question bank. Do you want to update the question bank?</item>
         <item quantity="other">You have modified %1$d questions from the question bank. Do you want to update the question bank?</item>
     </plurals>
+
+    <!-- Interaction with students -->
+    <string name="sc_iw_search">Search classes</string>
+    <string name="sc_iw_no_match">No class matches “%1$s”</string>
+    <string name="sc_iw_no_match_help">Search by class, teacher or message.</string>
+    <string name="sc_iw_about">Each class keeps its questions and replies in one thread. Tap a class to read it.</string>
+    <string name="sc_iw_blocked_students">Blocked students</string>
+    <string name="sc_iw_no_questions">No questions from this class yet</string>
+    <string name="sc_iw_min_ago">%1$d min ago</string>
+    <string name="sc_iw_hr_ago">%1$d hr ago</string>
+    <string name="sc_iw_question_mark">\?</string>
+    <plurals name="sc_iw_days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
 </resources>

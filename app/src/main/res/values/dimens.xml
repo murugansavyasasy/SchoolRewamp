@@ -368,6 +368,8 @@
 
     <!-- ===== Shared redesign ===== -->
     <dimen name="sc_tablet_inset">0dp</dimen>
+    <!-- widest bubble of a conversation, wider on tablets -->
+    <dimen name="sc_chat_bubble_max_w">262dp</dimen>
     <!-- 16dp page gutter plus the tablet inset -->
     <dimen name="sc_page_gutter">16dp</dimen>
 

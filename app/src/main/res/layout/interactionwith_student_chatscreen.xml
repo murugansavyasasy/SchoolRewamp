@@ -1,255 +1,229 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Questions of one class with their replies (InteractionWithStudentChatScreen) -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/AthensGray">
+    android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <RelativeLayout
-        android:id="@+id/rytHeader"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:background="@color/white"
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcyQuestions"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty_eight"
+        android:visibility="gone"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/lytReply"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        tools:listitem="@layout/interaction_with_question_staff_chat"
+        tools:visibility="visible" />
+
+    <include
+        android:id="@+id/lytEmpty"
+        layout="@layout/layout_quiz_empty"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout" />
 
-        <RelativeLayout
-            android:id="@+id/toolbarlayout"
+    <LinearLayout
+        android:id="@+id/lytReply"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_msg_footer"
+        android:clickable="true"
+        android:focusable="false"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/four"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twele"
+        android:visibility="gone"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        app:layout_constraintVertical_bias="1"
+        tools:visibility="visible">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_header_rounded"
-            android:paddingVertical="@dimen/fifteen">
+            android:layout_marginEnd="@dimen/minus_ten"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblReplyTo"
+                style="@style/SC.Text.Bold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Replying To Sathish G" />
 
             <ImageView
-                android:id="@+id/imgBack"
-                android:layout_width="@dimen/thirty_five"
-                android:layout_height="@dimen/thirty_five"
-                android:layout_centerVertical="true"
-                android:src="@drawable/arrow_left_white" />
+                android:id="@+id/btnCloseReply"
+                android:layout_width="@dimen/fourty_eight"
+                android:layout_height="@dimen/fourty_eight"
+                android:background="@drawable/sc_msg_round_ghost"
+                android:contentDescription="@string/Close"
+                android:padding="@dimen/fifteen"
+                android:src="@drawable/ic_sc_x_bold"
+                app:tint="@color/sc_ink" />
+        </LinearLayout>
 
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/profileImage"
-                android:layout_width="@dimen/fourty"
-                android:layout_height="@dimen/fourty"
-                android:layout_marginTop="@dimen/three"
-                android:layout_toEndOf="@id/imgBack"
-                android:scaleType="centerCrop"
-                android:src="@drawable/default_profile"
-                android:visibility="gone"
-                app:shapeAppearanceOverlay="@style/CircleImageShape" />
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
 
             <LinearLayout
-                android:id="@+id/rlaStudentName"
-                android:layout_width="wrap_content"
+                android:id="@+id/lytReplyContent"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginTop="@dimen/five"
-                android:layout_marginEnd="@dimen/ten"
-                android:layout_toEndOf="@id/profileImage"
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/lblStudentName"
-                    style="@style/CustomTextStylePoppinsBold"
+                    android:id="@+id/lblReplyQuestion"
+                    style="@style/SC.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="SARAN"
-                    android:textColor="@color/white" />
+                    android:paddingStart="@dimen/fourteen"
+                    android:paddingTop="@dimen/eight"
+                    android:paddingEnd="@dimen/fourteen"
+                    android:paddingBottom="@dimen/eight"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp"
+                    tools:text="Good morning sir" />
+
+                <EditText
+                    android:id="@+id/edtReply"
+                    style="@style/SC.Text.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ten"
+                    android:background="@drawable/sc_hw_field"
+                    android:hint="@string/type_your_message_here"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minHeight="@dimen/sc_field_h"
+                    android:paddingStart="@dimen/fourteen"
+                    android:paddingTop="@dimen/ten"
+                    android:paddingEnd="@dimen/fourteen"
+                    android:paddingBottom="@dimen/ten"
+                    android:textSize="@dimen/sixteen_sp" />
 
                 <TextView
-                    android:id="@+id/lblStudentSection"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ENGLISH"
-                    android:textColor="@color/white" />
-            </LinearLayout>
-        </RelativeLayout>
-
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rcystaffQuestionchatdata"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_above="@id/bottomChatInput"
-            android:layout_below="@id/toolbarlayout"
-            android:nestedScrollingEnabled="false" />
-
-
-        <!-- Bottom Input Section -->
-        <LinearLayout
-            android:id="@+id/bottomChatInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:background="@color/white"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="@dimen/ten">
-
-            <ImageView
-                android:id="@+id/btnAdd"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:layout_marginEnd="@dimen/ten"
-                android:layout_marginBottom="@dimen/ten"
-                android:src="@drawable/ic_plus"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/reply_linearlayout"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/ten"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-
-                <!-- Reply preview container -->
-                <LinearLayout
-
+                    android:id="@+id/lblReplyError"
+                    style="@style/SC.Text.FieldError"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/five"
-                    android:background="@drawable/bg_message_input"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/five"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/txtReplyingTo"
-                            style="@style/CustomTextStylePoppinsBold"
-                            android:layout_width="@dimen/zero"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Replying "
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/twele_sp" />
-
-                        <ImageView
-                            android:id="@+id/imgCloseReply"
-                            android:layout_width="@dimen/twenty"
-                            android:layout_height="@dimen/twenty"
-                            android:layout_marginEnd="@dimen/eight"
-                            android:src="@drawable/close_red_color" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/txtquestion"
-                        android:textAlignment="viewStart"
-                        style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/five"
-                        android:text="Hi How are you"
-                        android:textSize="@dimen/twele_sp" />
-                </LinearLayout>
-
-
-                <!-- Message Input -->
-                <EditText
-                    android:id="@+id/edtMessage"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/fourty"
-                    android:textAlignment="viewStart"
-                    android:background="@drawable/bg_message_input"
-                    android:hint="@string/type_your_message_here"
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:paddingHorizontal="@dimen/twele"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fourteen_sp"
+                    android:layout_marginTop="@dimen/four"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/This_field_required"
                     android:visibility="gone" />
-
-
-                <!-- Reply + Reply All BELOW EditText -->
-                <LinearLayout
-                    android:id="@+id/replyall_linearlayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/five"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:weightSum="2">
-
-                    <TextView
-                        android:id="@+id/replytext"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="@dimen/zero"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_weight="1"
-                        android:background="@drawable/rect_gray_radius"
-                        android:gravity="center"
-                        android:padding="@dimen/five"
-                        android:text="@string/reply"
-                        android:textColor="@color/iconBlue"
-                        android:textSize="@dimen/fifteen_sp" />
-
-                    <TextView
-                        android:id="@+id/replyalltext"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="@dimen/zero"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/rect_gray_radius"
-                        android:gravity="center"
-                        android:padding="@dimen/five"
-                        android:text="@string/reply_all"
-                        android:textColor="@color/iconBlue"
-                        android:textSize="@dimen/fifteen_sp" />
-                </LinearLayout>
-
             </LinearLayout>
-        </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
 
-
-        <!-- No Data Layout -->
         <LinearLayout
-            android:id="@+id/lytList"
+            android:id="@+id/lytReplyButtons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:orientation="vertical">
+            android:layout_marginTop="@dimen/ten"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btnPrivateReply"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/twele"
+            android:layout_weight="1"
+            android:background="@drawable/sc_btn_secondary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:orientation="horizontal"
+            android:padding="@dimen/eight">
 
             <ImageView
-                android:id="@+id/nomessage"
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:layout_gravity="center"
-                android:layout_marginTop="@dimen/twenty"
-                android:src="@drawable/no_notification_message"
-                android:visibility="gone" />
+                android:layout_width="@dimen/seventeen"
+                android:layout_height="@dimen/seventeen"
+                android:layout_marginEnd="@dimen/six"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_lock_simple_bold"
+                app:tint="@color/sc_primary_strong" />
 
             <TextView
-                android:id="@+id/txtNoData"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/twenty"
-                android:gravity="center"
-                android:text="@string/no_list_found"
-                android:textSize="@dimen/fifteen_sp"
-                android:visibility="gone" />
+                android:text="@string/private_reply"
+                android:textColor="@color/sc_primary_strong" />
         </LinearLayout>
 
-    </RelativeLayout>
+        <LinearLayout
+            android:id="@+id/btnPublicReply"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/sc_msg_cta"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:orientation="horizontal"
+            android:padding="@dimen/eight">
+
+            <ImageView
+                android:layout_width="@dimen/seventeen"
+                android:layout_height="@dimen/seventeen"
+                android:layout_marginEnd="@dimen/six"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_globe_hemisphere_bold"
+                app:tint="@color/white" />
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/public_reply"
+                android:textColor="@color/white" />
+        </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

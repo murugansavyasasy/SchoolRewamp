@@ -2537,4 +2537,19 @@
         <item quantity="one">आपने प्रश्न बैंक का %1$d प्रश्न बदला है। क्या आप प्रश्न बैंक को अपडेट करना चाहते हैं?</item>
         <item quantity="other">आपने प्रश्न बैंक के %1$d प्रश्न बदले हैं। क्या आप प्रश्न बैंक को अपडेट करना चाहते हैं?</item>
     </plurals>
+
+    <!-- Interaction with students -->
+    <string name="sc_iw_search">कक्षाएँ खोजें</string>
+    <string name="sc_iw_no_match">“%1$s” से कोई कक्षा मेल नहीं खाती</string>
+    <string name="sc_iw_no_match_help">कक्षा, शिक्षक या संदेश से खोजें।</string>
+    <string name="sc_iw_about">हर कक्षा के प्रश्न और उत्तर एक ही बातचीत में रहते हैं। पढ़ने के लिए कक्षा पर टैप करें।</string>
+    <string name="sc_iw_blocked_students">ब्लॉक किए गए छात्र</string>
+    <string name="sc_iw_no_questions">इस कक्षा से अभी कोई प्रश्न नहीं है</string>
+    <string name="sc_iw_min_ago">%1$d मिनट पहले</string>
+    <string name="sc_iw_hr_ago">%1$d घंटे पहले</string>
+    <string name="sc_iw_question_mark">\?</string>
+    <plurals name="sc_iw_days_ago">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
 </resources>

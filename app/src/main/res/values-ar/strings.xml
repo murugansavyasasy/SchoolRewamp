@@ -2641,4 +2641,23 @@
         <item quantity="many">لقد عدّلت %1$d سؤالاً من بنك الأسئلة. هل تريد تحديث بنك الأسئلة؟</item>
         <item quantity="other">لقد عدّلت %1$d سؤال من بنك الأسئلة. هل تريد تحديث بنك الأسئلة؟</item>
     </plurals>
+
+    <!-- Interaction with students -->
+    <string name="sc_iw_search">ابحث عن الصفوف</string>
+    <string name="sc_iw_no_match">لا يوجد صف يطابق “%1$s”</string>
+    <string name="sc_iw_no_match_help">ابحث بالصف أو المعلم أو الرسالة.</string>
+    <string name="sc_iw_about">يحتفظ كل صف بأسئلته وردوده في محادثة واحدة. اضغط على صف لقراءتها.</string>
+    <string name="sc_iw_blocked_students">الطلاب المحظورون</string>
+    <string name="sc_iw_no_questions">لا توجد أسئلة من هذا الصف بعد</string>
+    <string name="sc_iw_min_ago">قبل %1$d د</string>
+    <string name="sc_iw_hr_ago">قبل %1$d س</string>
+    <string name="sc_iw_question_mark">؟</string>
+    <plurals name="sc_iw_days_ago">
+        <item quantity="zero">قبل %1$d يوم</item>
+        <item quantity="one">قبل يوم واحد</item>
+        <item quantity="two">قبل يومين</item>
+        <item quantity="few">قبل %1$d أيام</item>
+        <item quantity="many">قبل %1$d يومًا</item>
+        <item quantity="other">قبل %1$d يوم</item>
+    </plurals>
 </resources>

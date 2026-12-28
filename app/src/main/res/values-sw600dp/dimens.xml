@@ -4,4 +4,5 @@
     <dimen name="sc_tablet_inset">96dp</dimen>
     <!-- 16dp page gutter plus the tablet inset -->
     <dimen name="sc_page_gutter">112dp</dimen>
+    <dimen name="sc_chat_bubble_max_w">420dp</dimen>
 </resources>

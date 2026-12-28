@@ -2537,4 +2537,19 @@
         <item quantity="one">கேள்வி வங்கியின் %1$d கேள்வியை மாற்றியுள்ளீர்கள். கேள்வி வங்கியைப் புதுப்பிக்க விரும்புகிறீர்களா?</item>
         <item quantity="other">கேள்வி வங்கியின் %1$d கேள்விகளை மாற்றியுள்ளீர்கள். கேள்வி வங்கியைப் புதுப்பிக்க விரும்புகிறீர்களா?</item>
     </plurals>
+
+    <!-- Interaction with students -->
+    <string name="sc_iw_search">வகுப்புகளைத் தேடுங்கள்</string>
+    <string name="sc_iw_no_match">“%1$s” உடன் பொருந்தும் வகுப்பு இல்லை</string>
+    <string name="sc_iw_no_match_help">வகுப்பு, ஆசிரியர் அல்லது செய்தி மூலம் தேடுங்கள்.</string>
+    <string name="sc_iw_about">ஒவ்வொரு வகுப்பின் கேள்விகளும் பதில்களும் ஒரே உரையாடலில் இருக்கும். படிக்க ஒரு வகுப்பைத் தட்டவும்.</string>
+    <string name="sc_iw_blocked_students">தடுக்கப்பட்ட மாணவர்கள்</string>
+    <string name="sc_iw_no_questions">இந்த வகுப்பிலிருந்து இதுவரை கேள்விகள் இல்லை</string>
+    <string name="sc_iw_min_ago">%1$d நிமி முன்</string>
+    <string name="sc_iw_hr_ago">%1$d மணி முன்</string>
+    <string name="sc_iw_question_mark">\?</string>
+    <plurals name="sc_iw_days_ago">
+        <item quantity="one">%1$d நாள் முன்</item>
+        <item quantity="other">%1$d நாட்கள் முன்</item>
+    </plurals>
 </resources>

@@ -8,8 +8,8 @@ data class InteractionWithStudentResponse(
     @SerializedName(APIKeyNames.status)
     val status: Boolean,
     @SerializedName(APIKeyNames.message)
-    val message: String,
+    val message: String?,
     @SerializedName(APIKeyNames.data)
-    val data: List<StudentChatData>
+    val data: List<StudentChatData>?
 )
 

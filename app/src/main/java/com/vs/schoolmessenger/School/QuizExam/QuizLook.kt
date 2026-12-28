@@ -34,6 +34,19 @@ fun LayoutQuizEmptyBinding.showNoMatch(message: String) {
     )
 }
 
+/** Nothing here or nothing found, with [icon] on a soft tile. */
+fun LayoutQuizEmptyBinding.showSign(
+    message: String, help: String? = null, @DrawableRes icon: Int = R.drawable.ic_sc_magnifying_glass_duo,
+    onTryAgain: (() -> Unit)? = null
+) {
+    show(message, help, onTryAgain)
+    val resources = root.resources
+    showPicture(
+        icon, R.drawable.sc_nb_soft_r20,
+        resources.getDimensionPixelSize(R.dimen.sixty_four), resources.getDimensionPixelSize(R.dimen.sixteen)
+    )
+}
+
 private fun LayoutQuizEmptyBinding.showPicture(
     @DrawableRes picture: Int, @DrawableRes circle: Int, size: Int, padding: Int
 ) {

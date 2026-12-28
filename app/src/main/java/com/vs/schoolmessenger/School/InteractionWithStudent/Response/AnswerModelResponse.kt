@@ -4,6 +4,6 @@ import com.vs.schoolmessenger.School.InteractionWithStudent.Model.AnswerDataClas
 
 data class AnswerModelResponse(
     val status: Boolean,
-    val message: String,
+    val message: String?,
     val data: List<AnswerDataClass>
 )

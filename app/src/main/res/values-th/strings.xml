@@ -2508,4 +2508,18 @@
     <plurals name="sc_qz_bank_changed">
         <item quantity="other">คุณแก้ไข %1$d คำถามจากคลังคำถาม คุณต้องการอัปเดตคลังคำถามหรือไม่</item>
     </plurals>
+
+    <!-- Interaction with students -->
+    <string name="sc_iw_search">ค้นหาชั้นเรียน</string>
+    <string name="sc_iw_no_match">ไม่พบชั้นเรียนที่ตรงกับ “%1$s”</string>
+    <string name="sc_iw_no_match_help">ค้นหาด้วยชั้นเรียน ครู หรือข้อความ</string>
+    <string name="sc_iw_about">แต่ละชั้นเรียนเก็บคำถามและคำตอบไว้ในการสนทนาเดียว แตะชั้นเรียนเพื่ออ่าน</string>
+    <string name="sc_iw_blocked_students">นักเรียนที่ถูกบล็อก</string>
+    <string name="sc_iw_no_questions">ยังไม่มีคำถามจากชั้นเรียนนี้</string>
+    <string name="sc_iw_min_ago">%1$d นาทีที่แล้ว</string>
+    <string name="sc_iw_hr_ago">%1$d ชม. ที่แล้ว</string>
+    <string name="sc_iw_question_mark">\?</string>
+    <plurals name="sc_iw_days_ago">
+        <item quantity="other">%1$d วันที่แล้ว</item>
+    </plurals>
 </resources>

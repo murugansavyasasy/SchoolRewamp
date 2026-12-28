@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Under the classes: a question gets a public or a private reply -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/ninety_six">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/lytFigure"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="noHideDescendants"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/three_fourty">
+
+        <com.vs.schoolmessenger.School.InteractionWithStudent.ThreadLineView
+            android:id="@+id/linePrivate"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/nineteen"
+            app:layout_constraintBottom_toBottomOf="@id/spacePrivate"
+            app:layout_constraintEnd_toStartOf="@id/lblPrivate"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblQuestion" />
+
+        <com.vs.schoolmessenger.School.InteractionWithStudent.ThreadLineView
+            android:id="@+id/linePublic"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/nineteen"
+            app:layout_constraintBottom_toBottomOf="@id/spacePublic"
+            app:layout_constraintEnd_toStartOf="@id/lblPublic"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblQuestion" />
+
+        <TextView
+            android:id="@+id/lblQuestion"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty"
+            android:layout_height="@dimen/fourty"
+            android:background="@drawable/sc_ob_oval"
+            android:backgroundTint="@color/color_eef2f8"
+            android:gravity="center"
+            android:padding="@dimen/four"
+            android:text="@string/sc_iw_question_mark"
+            android:textAlignment="center"
+            android:textColor="@color/sc_ink_secondary"
+            app:autoSizeMaxTextSize="@dimen/seventeen_sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/lytQuestion"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/fifty"
+            android:layout_marginStart="@dimen/twele"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingEnd="@dimen/fourteen"
+            app:layout_constraintStart_toEndOf="@id/lblQuestion"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.54">
+
+            <View
+                android:layout_width="@dimen/one_twenty"
+                android:layout_height="@dimen/six"
+                android:background="@drawable/sc_sheet_handle" />
+
+            <View
+                android:layout_width="@dimen/seventy_six"
+                android:layout_height="@dimen/six"
+                android:layout_marginTop="@dimen/eight"
+                android:background="@drawable/sc_sheet_handle"
+                android:backgroundTint="@color/sc_star_empty" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/lytPublic"
+            android:layout_width="@dimen/one_twenty_eight"
+            android:layout_height="@dimen/thirty_six"
+            android:layout_marginTop="@dimen/fourteen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lytQuestion">
+
+            <View
+                android:layout_width="@dimen/eighty"
+                android:layout_height="@dimen/five"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="@dimen/fourteen"
+                android:background="@drawable/sc_sheet_handle"
+                android:backgroundTint="@color/sc_art_card_stroke" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/lblPublic"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/two"
+            android:drawablePadding="@dimen/six"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/eight"
+            android:paddingEnd="@dimen/eight"
+            android:text="@string/public_reply"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fourteen_sp"
+            app:drawableStartCompat="@drawable/ic_sc_globe_hemisphere_bold"
+            app:drawableTint="@color/sc_primary_strong"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="@id/lytPublic"
+            app:layout_constraintEnd_toStartOf="@id/lytPublic"
+            app:layout_constraintHorizontal_bias="1"
+            app:layout_constraintStart_toEndOf="@id/lblQuestion"
+            app:layout_constraintTop_toTopOf="@id/lytPublic" />
+
+        <Space
+            android:id="@+id/spacePublic"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            app:layout_constraintBottom_toBottomOf="@id/lytPublic"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/lytPublic" />
+
+        <FrameLayout
+            android:id="@+id/lytPrivate"
+            android:layout_width="@dimen/sc_tp_ring"
+            android:layout_height="@dimen/thirty_six"
+            android:layout_marginTop="@dimen/fourteen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lytPublic">
+
+            <View
+                android:layout_width="@dimen/sixty_four"
+                android:layout_height="@dimen/five"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="@dimen/fourteen"
+                android:background="@drawable/sc_sheet_handle"
+                android:backgroundTint="@color/sc_primary_stroke" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/lblPrivate"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/two"
+            android:drawablePadding="@dimen/six"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/eight"
+            android:paddingEnd="@dimen/eight"
+            android:text="@string/private_reply"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fourteen_sp"
+            app:drawableStartCompat="@drawable/ic_sc_lock_simple_bold"
+            app:drawableTint="@color/sc_primary_strong"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="@id/lytPrivate"
+            app:layout_constraintEnd_toStartOf="@id/lytPrivate"
+            app:layout_constraintHorizontal_bias="1"
+            app:layout_constraintStart_toEndOf="@id/lblQuestion"
+            app:layout_constraintTop_toTopOf="@id/lytPrivate" />
+
+        <Space
+            android:id="@+id/spacePrivate"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            app:layout_constraintBottom_toBottomOf="@id/lytPrivate"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/lytPrivate" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        style="@style/SC.Text.BodySmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twenty_two"
+        android:maxWidth="@dimen/three_hundred"
+        android:text="@string/sc_iw_about"
+        android:textAlignment="center"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lytFigure" />
+</androidx.constraintlayout.widget.ConstraintLayout>

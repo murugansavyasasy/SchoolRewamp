@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Saved punch locations -->
+<!-- A list in a sheet: saved punch locations (LocationSheets), blocked students (BlockedStudentsSheets) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -34,6 +34,7 @@
             android:src="@drawable/ic_sc_arrow_left_bold" />
 
         <TextView
+            android:id="@+id/lblSheetTitle"
             style="@style/SC.Text.Bold"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -87,6 +88,7 @@
                 android:padding="@dimen/twenty_four">
 
                 <ImageView
+                    android:id="@+id/imgEmpty"
                     android:layout_width="@dimen/sixty_four"
                     android:layout_height="@dimen/sixty_four"
                     android:background="@drawable/sc_msg_round_soft"

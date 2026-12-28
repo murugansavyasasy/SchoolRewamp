@@ -1106,58 +1106,6 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
     }
 
 
-    fun isToolBarPrimaryInteractionwithStaff(mainViewId: Int, statusBarBgView: View) {
-        enableEdgeToEdge()
-
-        val mainView = findViewById<View>(mainViewId)
-        val toolbarLayout =
-            findViewById<View>(R.id.toolbarlayout)  // Fixed: lowercase 'l' to match XML
-        val headerView = findViewById<View>(R.id.rytHeader)
-
-        ViewCompat.setOnApplyWindowInsetsListener(mainView) { v, insets ->
-            val combinedType = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
-            val combinedInsets = insets.getInsets(combinedType)
-
-            v.updatePadding(
-                left = combinedInsets.left,
-                right = combinedInsets.right,
-                bottom = combinedInsets.bottom
-            )
-
-            // Size status bar background to cover the status bar area
-            statusBarBgView.updateLayoutParams {
-                height = combinedInsets.top
-            }
-
-            insets
-        }
-
-        ViewCompat.setOnApplyWindowInsetsListener(toolbarLayout) { _, insets ->
-            insets  // Passthrough: No specific handling needed for toolbar
-        }
-
-        ViewCompat.setOnApplyWindowInsetsListener(headerView) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            // Fixed: No top padding needed—rytHeader is already positioned below statusBarBackground.
-            // Adding it caused double-offset (status bar height x2). Handle other insets if needed in future.
-            v.updatePadding(
-                left = systemBars.left, right = systemBars.right
-            )
-            // Optionally add bottom padding if RecyclerView needs it, but mainView already handles global bottom.
-            WindowInsetsCompat.CONSUMED  // Consume to prevent propagation to children
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            val window = this.window
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            window.statusBarColor = resources.getColor(R.color.PrimaryColor)
-            window.navigationBarColor = resources.getColor(R.color.bpWhite)
-            window.setBackgroundDrawableResource(R.drawable.gradient_theme_parent)
-        }
-    }
-
-
     fun lsrwshowDatePickerDialog(
         context: Context, listener: OnDateSelectedListener, preselectedDate: String? = null
     ) {
