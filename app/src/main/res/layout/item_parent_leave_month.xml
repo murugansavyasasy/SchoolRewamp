@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Month above its leave applications -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text.Semibold"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityHeading="true"
+    android:background="@color/lib_soft_box"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/thirty_four"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingTop="@dimen/six"
+    android:paddingEnd="@dimen/sc_page_gutter"
+    android:paddingBottom="@dimen/six"
+    android:textColor="@color/sc_ink_secondary"
+    android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+    tools:text="September 2026" />

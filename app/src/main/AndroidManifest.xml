@@ -266,7 +266,7 @@
             android:name=".Parent.RequestLeave.NewLeaveRequest"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Parent.RequestLeave.OutPass"
             android:configChanges="uiMode|orientation|screenSize"
@@ -527,7 +527,7 @@
             android:name=".Parent.RequestLeave.LeaveRequest"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Parent.Noticeboard.NoticeBoard"
             android:configChanges="uiMode|orientation|screenSize"
@@ -651,7 +651,7 @@
             android:name=".Parent.Attendance.AttendanceReport.AttendanceReport"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".School.MessageFromManagement.MessageFromManagement"
             android:configChanges="uiMode|orientation|screenSize"

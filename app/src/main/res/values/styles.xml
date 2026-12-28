@@ -825,6 +825,16 @@
     <style name="SC.PopupMenu" parent="Widget.Material3.PopupMenu">
         <item name="android:popupBackground">@drawable/sc_dropdown_menu</item>
     </style>
+    <!-- Lays the app font over a menu: PopupMenu(ContextThemeWrapper(context, R.style.SC_Menu), view) -->
+    <style name="SC.Menu" parent="">
+        <item name="textAppearanceLargePopupMenu">@style/SC.TextAppearance.Menu</item>
+    </style>
+    <style name="SC.TextAppearance.Menu" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/app_font_semibold</item>
+        <item name="fontFamily">@font/app_font_semibold</item>
+        <item name="android:textColor">@color/sc_ink</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
+    </style>
 
     <!-- ===== Homework ===== -->
     <!-- Name above a field -->
@@ -883,5 +893,86 @@
         <item name="android:paddingEnd">@dimen/twele</item>
         <item name="android:paddingTop">@dimen/six</item>
         <item name="android:paddingBottom">@dimen/six</item>
+    </style>
+    <!-- Big number of the parent's Attendance page and its name -->
+    <style name="SC.Text.Stat">
+        <item name="android:fontFamily">@font/app_font_semibold</item>
+        <item name="fontFamily">@font/app_font_semibold</item>
+        <item name="android:textSize">@dimen/twenty_eight_sp</item>
+        <item name="android:lineHeight">@dimen/thirty_six_sp</item>
+        <item name="android:letterSpacing">-0.014</item>
+    </style>
+    <style name="SC.Text.Stat.Label">
+        <item name="android:fontFamily">@font/app_font_medium</item>
+        <item name="fontFamily">@font/app_font_medium</item>
+        <item name="android:textColor">@color/sc_ink_secondary</item>
+        <item name="android:textSize">@dimen/sc_lw_thirteen_point_five_sp</item>
+        <item name="android:lineHeight">@dimen/eighteen_sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <!-- Tabs as text with a line under the chosen one -->
+    <style name="SC.Tabs" parent="Widget.MaterialComponents.TabLayout">
+        <item name="android:background">@drawable/sc_pt_tabs_line</item>
+        <item name="android:minHeight">@dimen/fourty_eight</item>
+        <item name="tabGravity">fill</item>
+        <item name="tabMode">fixed</item>
+        <item name="tabMaxWidth">0dp</item>
+        <item name="tabMinWidth">0dp</item>
+        <item name="tabPaddingStart">@dimen/six</item>
+        <item name="tabPaddingEnd">@dimen/six</item>
+        <item name="tabIndicatorColor">@color/sc_primary_strong</item>
+        <item name="tabIndicatorHeight">@dimen/three</item>
+        <item name="tabIndicator">@drawable/sc_tab_line</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabRippleColor">@color/sc_primary_soft</item>
+        <item name="tabTextColor">@color/sc_ink_secondary</item>
+        <item name="tabSelectedTextColor">@color/sc_primary_strong</item>
+        <item name="tabTextAppearance">@style/SC.TextAppearance.Tab</item>
+    </style>
+    <style name="SC.TextAppearance.Tab" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:fontFamily">@font/app_font_semibold</item>
+        <item name="fontFamily">@font/app_font_semibold</item>
+        <item name="android:textSize">@dimen/sc_atr_fifteen_point_five_sp</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <!-- Form with 8dp fields: label, text field, dropdown, half of a date field, line between two labels -->
+    <style name="SC.Text.FormLabel">
+        <item name="android:fontFamily">@font/app_font_medium</item>
+        <item name="fontFamily">@font/app_font_medium</item>
+        <item name="android:textColor">@color/sc_ink_secondary</item>
+        <item name="android:textSize">@dimen/sc_lw_thirteen_point_five_sp</item>
+        <item name="android:lineHeight">@dimen/eighteen_sp</item>
+        <item name="android:layout_marginTop">@dimen/sixteen</item>
+        <item name="android:layout_marginBottom">@dimen/six</item>
+    </style>
+    <style name="SC.Text.FormField">
+        <item name="android:fontFamily">@font/app_font_semibold</item>
+        <item name="fontFamily">@font/app_font_semibold</item>
+        <item name="android:background">@drawable/sc_field_r8</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/sc_field_h</item>
+        <item name="android:paddingStart">@dimen/fourteen</item>
+        <item name="android:paddingEnd">@dimen/fourteen</item>
+        <item name="android:paddingTop">@dimen/eight</item>
+        <item name="android:paddingBottom">@dimen/eight</item>
+        <item name="android:textColorHint">@color/sc_ink_muted</item>
+    </style>
+    <style name="SC.Text.FormField.Dropdown">
+        <item name="android:drawablePadding">@dimen/six</item>
+        <item name="drawableEndCompat">@drawable/ic_sc_pt_caret_down</item>
+        <item name="android:foreground">?selectableItemBackground</item>
+    </style>
+    <style name="SC.Text.FormField.Date">
+        <item name="android:background">@null</item>
+        <item name="android:minHeight">@dimen/fourty_six</item>
+        <item name="android:foreground">?selectableItemBackground</item>
+    </style>
+    <style name="SC.FormLabelLine" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/one</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginBottom">@dimen/fourteen</item>
+        <item name="android:background">@color/sc_radio_ring</item>
     </style>
 </resources>

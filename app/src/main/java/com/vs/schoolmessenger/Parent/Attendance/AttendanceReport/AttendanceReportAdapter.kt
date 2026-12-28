@@ -1,142 +1,81 @@
 package com.vs.schoolmessenger.Parent.Attendance.AttendanceReport
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.Filter
-import android.widget.Filterable
-import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.vs.schoolmessenger.Parent.Attendance.AttendanceMark
+import com.vs.schoolmessenger.Parent.Attendance.DayAttendance
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.LeaveRequests.colourWith
+import com.vs.schoolmessenger.School.LeaveRequests.softenWith
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.ShimmerUtil
-import java.text.ParseException
-import java.text.SimpleDateFormat
-import java.util.Locale
+import com.vs.schoolmessenger.Utils.ScPickerSheet
+import com.vs.schoolmessenger.Utils.format
+import com.vs.schoolmessenger.Utils.toLocalDate
+import com.vs.schoolmessenger.databinding.ItemAbsentDayBinding
+import java.time.LocalDate
 
-class AttendanceReportAdapter(
-    private var itemList: List<AttendanceReportStudentData>?,
-    private var listener: AttendanceReportClickListener,
-    private var context: Context,
-    private var isLoading: Boolean
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
+/** The days a child was absent, each with its place in the week. */
+class AttendanceReportAdapter : RecyclerView.Adapter<AttendanceReportAdapter.DayHolder>() {
 
-    private val TYPE_SHIMMER = 0
-    private val TYPE_DATA = 1
+    private var days: List<AttendanceReportStudentData> = emptyList()
 
-    private var fullList: List<AttendanceReportStudentData> = itemList ?: listOf()
-    private var filteredList: List<AttendanceReportStudentData> = itemList ?: listOf()
-
-
-    init {
-        fullList = itemList ?: listOf()
-        filteredList = fullList
+    @SuppressLint("NotifyDataSetChanged") // the search replaces the whole list
+    fun show(days: List<AttendanceReportStudentData>) {
+        this.days = days
+        notifyDataSetChanged()
     }
 
+    override fun getItemCount() = days.size
 
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
-    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        DayHolder(ItemAbsentDayBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val shimmerView =
-                ShimmerUtil.wrapWithShimmer(parent, R.layout.attendance_report_student)
-            ShimmerViewHolder(shimmerView)
-        } else {
-            val view =
-                LayoutInflater.from(parent.context)
-                    .inflate(R.layout.attendance_report_student, parent, false)
-            DataViewHolder(view, context)
+    override fun onBindViewHolder(holder: DayHolder, position: Int) = holder.bind(days[position])
+
+    class DayHolder(private val binding: ItemAbsentDayBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        private val letters = List(DAYS_OF_WEEK) {
+            (LayoutInflater.from(itemView.context).inflate(R.layout.item_week_letter, binding.lytWeek, false) as TextView)
+                .also(binding.lytWeek::addView)
         }
-    }
 
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
-            holder.bind(filteredList[position], position, this)
-        } else if (holder is ShimmerViewHolder) {
-            holder.startShimmer()
+        fun bind(day: AttendanceReportStudentData) {
+            binding.lblDate.text = Constant.convertDateTimeFormat(day.date.orEmpty())
+            binding.lblDay.text = listOfNotNull(day.day, absentHalf(day)).filter { it.isNotBlank() }.joinToString(", ")
+            val date = day.date.toLocalDate(Constant.ddMMyyyy)
+            binding.lytWeek.isVisible = date != null
+            date?.let(::showWeek)
         }
-    }
 
-
-    override fun getItemCount(): Int {
-        return if (isLoading) 20 else filteredList.size
-    }
-
-
-    override fun getFilter(): Filter {
-        return object : Filter() {
-            override fun performFiltering(constraint: CharSequence?): FilterResults {
-                val query = constraint?.toString()?.lowercase()?.trim() ?: ""
-                val result = if (query.isEmpty()) {
-                    fullList
-                } else {
-                    fullList.filter {
-                        it.date.lowercase().contains(query) ||
-                                it.day.lowercase().contains(query)
-                    }
-                }
-                val filterResults = FilterResults()
-                filterResults.values = result
-                return filterResults
+        /** "Second half" when the child was there for the other half; null for a whole day. */
+        private fun absentHalf(day: AttendanceReportStudentData): String? {
+            val (first, second) = DayAttendance.of(day.type)
+            return when {
+                first == second -> null
+                first == AttendanceMark.ABSENT -> itemView.context.getString(R.string.sc_atm_first_half)
+                second == AttendanceMark.ABSENT -> itemView.context.getString(R.string.sc_atm_second_half)
+                else -> null
             }
+        }
 
-            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
-                filteredList = results?.values as? List<AttendanceReportStudentData> ?: listOf()
-                listener.onSearchResultEmpty(filteredList.isEmpty())
-                notifyDataSetChanged()
+        private fun showWeek(date: LocalDate) {
+            val locale = ScPickerSheet.localeOf(itemView.context)
+            val monday = date.minusDays(date.dayOfWeek.ordinal.toLong())
+            letters.forEachIndexed { index, letter ->
+                val weekday = monday.plusDays(index.toLong())
+                val isAbsent = weekday == date
+                letter.text = weekday.format("EEEEE", locale)
+                letter.softenWith(if (isAbsent) R.color.sc_danger else R.color.sc_field)
+                letter.colourWith(if (isAbsent) R.color.white else R.color.sc_ink_muted)
             }
         }
     }
 
-
-    class DataViewHolder(itemView: View, private val context: Context) :
-        RecyclerView.ViewHolder(itemView) {
-
-        private val lnrDateCircle: RelativeLayout = itemView.findViewById(R.id.lnrDateCircle)
-        private val tvMonth: TextView = itemView.findViewById(R.id.tvMonth)
-        private val tvDay: TextView = itemView.findViewById(R.id.tvDay)
-        private val tvFullDate: TextView = itemView.findViewById(R.id.tvFullDate)
-        private val tvDayName: TextView = itemView.findViewById(R.id.tvDayName)
-        private val tvStatus: TextView = itemView.findViewById(R.id.tvStatus)
-
-
-        @SuppressLint("UseCompatLoadingForDrawables")
-        fun bind(
-            data: AttendanceReportStudentData,
-            position: Int,
-            adapter: AttendanceReportAdapter
-        ) {
-
-            tvStatus.setBackgroundDrawable(context.resources.getDrawable(R.drawable.bg_status_badge))
-            tvFullDate.text = Constant.convertDateTimeFormat2(data.date)
-            tvStatus.text = context.getString(R.string.absent)
-            tvDayName.text = data.day
-
-            val inputDate = data.date
-            val inputFormat = SimpleDateFormat(Constant.ddMMyyyy, Locale.ENGLISH)
-            val outputMonthFormat = SimpleDateFormat(Constant.MMM_, Locale.ENGLISH)
-            val outputDayFormat = SimpleDateFormat(Constant.dd, Locale.ENGLISH)
-
-            try {
-                val dateObj = inputFormat.parse(inputDate)
-                tvMonth.text = outputMonthFormat.format(dateObj)
-                tvDay.text = outputDayFormat.format(dateObj)
-            } catch (e: ParseException) {
-                e.printStackTrace()
-                tvMonth.text = ""
-                tvDay.text = ""
-            }
-        }
-    }
-
-    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun startShimmer() {
-            ShimmerUtil.startShimmer(itemView)
-        }
+    private companion object {
+        const val DAYS_OF_WEEK = 7
     }
 }

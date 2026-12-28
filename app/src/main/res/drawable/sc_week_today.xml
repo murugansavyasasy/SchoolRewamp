@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The column of today on the Attendance page of the parent -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:bottomLeftRadius="@dimen/four" android:bottomRightRadius="@dimen/four"
+        android:topLeftRadius="@dimen/ten" android:topRightRadius="@dimen/ten" />
+    <solid android:color="@color/sc_primary_strong" />
+</shape>

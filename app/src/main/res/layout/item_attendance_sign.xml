@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "H  Holiday": what a sign of the week means -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/twele"
+    android:layout_marginEnd="@dimen/twenty_two"
+    android:lineHeight="@dimen/twenty_sp"
+    android:textColor="@color/sc_ink_secondary"
+    android:textSize="@dimen/fourteen_sp"
+    tools:text="H  Holiday" />

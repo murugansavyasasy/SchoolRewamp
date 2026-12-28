@@ -6,12 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.text.buildSpannedString
-import androidx.core.text.color
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.className
 import com.vs.schoolmessenger.Parent.EventsHolidays.CalendarDay
 import com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity.Adapter.HolidayAdapter
 import com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity.Model.Holiday
@@ -22,13 +20,17 @@ import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.nameAndClass
 import com.vs.schoolmessenger.databinding.ParentHolidaysFragmentBinding
 import java.text.DateFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-/** Holidays tab of the parent: the holidays API on a month calendar. The school side has [HolidaysFragment]. */
+/**
+ * Holidays of the parent on a month calendar: a tab of the dashboard, or a page under a header of its own
+ * ([underHeader]). The school side has [HolidaysFragment].
+ */
 class ParentHolidaysFragment : Fragment() {
     private var _binding: ParentHolidaysFragmentBinding? = null
     private val binding get() = checkNotNull(_binding)
@@ -45,7 +47,8 @@ class ParentHolidaysFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        showChild()
+        binding.lytHeading.isVisible = arguments?.getBoolean(UNDER_HEADER) != true
+        binding.lblChild.text = SharedPreference.getChildDetails(requireContext())?.nameAndClass(requireContext())
         showWeekdays()
         binding.rcyDays.adapter = monthAdapter
         binding.imgPreviousMonth.setOnClickListener { moveMonth(-1) }
@@ -57,6 +60,7 @@ class ParentHolidaysFragment : Fragment() {
             holidays = answer?.data.orEmpty().takeIf { answer != null }
             showMonth()
             if (answer == null) showNoAnswer()
+            parentFragmentManager.setFragmentResult(LOADED, Bundle.EMPTY)
         }
         loadHolidays()
     }
@@ -71,17 +75,6 @@ class ParentHolidaysFragment : Fragment() {
         binding.lytEmpty.root.isVisible = false
         val token = SharedPreference.getChildDetails(requireContext())?.access_token ?: return
         appViewModel.IsGetHolidayReport(token, requireActivity())
-    }
-
-    private fun showChild() {
-        val child = SharedPreference.getChildDetails(requireContext())
-        val names = listOf(child?.name.orEmpty(), child?.className.orEmpty()).filter { it.isNotBlank() }
-        binding.lblChild.text = buildSpannedString {
-            names.forEachIndexed { index, name ->
-                if (index > 0) color(ContextCompat.getColor(requireContext(), R.color.sc_radio_ring)) { append("  |  ") }
-                append(name)
-            }
-        }
     }
 
     private fun showWeekdays() {
@@ -144,5 +137,14 @@ class ParentHolidaysFragment : Fragment() {
             getString(R.string.something_went_wrong_please_try_again_later),
             icon = R.drawable.ic_sc_calendar_star_duo, onTryAgain = ::loadHolidays
         )
+    }
+
+    companion object {
+        /** Fragment result: the server has answered. */
+        const val LOADED = "holidays_loaded"
+        private const val UNDER_HEADER = "under_header"
+
+        /** Without the title and the child's name, which stand in the header of the page. */
+        fun underHeader() = ParentHolidaysFragment().apply { arguments = bundleOf(UNDER_HEADER to true) }
     }
 }

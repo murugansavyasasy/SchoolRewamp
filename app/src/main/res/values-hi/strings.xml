@@ -2560,4 +2560,12 @@
     <string name="sc_home_office">कार्यालय</string>
     <string name="sc_hol_in">%1$s की छुट्टियाँ</string>
     <string name="sc_hol_none">%1$s में कोई छुट्टी नहीं है</string>
+
+    <!-- Leave of the parent -->
+    <string name="sc_lv_signs">चिह्नों का अर्थ</string>
+    <string name="sc_lv_select_type">छुट्टी का प्रकार चुनें</string>
+    <string name="sc_lv_edit_request">अनुरोध संपादित करें</string>
+    <string name="sc_lv_cancel_request">अनुरोध रद्द करें</string>
+    <string name="sc_lv_search_requests">छुट्टी के अनुरोध खोजें</string>
+    <string name="sc_lv_search_history">छुट्टी का इतिहास खोजें</string>
 </resources>

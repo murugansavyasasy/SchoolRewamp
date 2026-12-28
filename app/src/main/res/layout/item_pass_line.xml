@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One fact on the out pass: its name and its value -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/fourteen"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/lblName"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineHeight="@dimen/eighteen_sp"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+        tools:text="@string/approved_by" />
+
+    <TextView
+        android:id="@+id/lblValue"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineHeight="@dimen/twenty_two_sp"
+        tools:text="Priya" />
+</LinearLayout>

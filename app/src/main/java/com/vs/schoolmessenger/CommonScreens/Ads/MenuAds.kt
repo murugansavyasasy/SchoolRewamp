@@ -10,7 +10,6 @@ import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import com.vs.schoolmessenger.Parent.Attendance.Attendance
 import com.vs.schoolmessenger.Parent.Homework.HomeWork
 import com.vs.schoolmessenger.Parent.Timetable.TimeTable
 import com.vs.schoolmessenger.R
@@ -69,7 +68,6 @@ object MenuAds {
      * screen -> id of the view the ad should sit under.
      */
     private val adBelowViewId: Map<Class<out Activity>, Int> = mapOf(
-        Attendance::class.java to R.id.cardCalendarDetails,
         HomeWork::class.java to R.id.cltDateSelection,
         // PTM: toolbarLayout wraps the whole screen, so the ad goes under the
         // Meetings / Booked Slots tabs; the lists and no-data image are layout_below lnrTabsContainer

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No leave to show (ParentLeaveViews.kt). Leave Requests and Leave History of the parent -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/fourty"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty_four">
+
+        <TextView
+            android:id="@+id/lblNone"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:lineHeight="@dimen/twenty_four_sp"
+            android:textAlignment="center"
+            android:textSize="@dimen/eighteen_sp"
+            tools:text="@string/no_list_found" />
+
+        <TextView
+            android:id="@+id/btnTryAgain"
+            style="@style/SC.Button"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/sixteen"
+            android:background="@drawable/sc_pill_soft"
+            android:text="@string/sc_try_again"
+            android:textColor="@color/sc_primary_strong"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/lytGhosts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/twenty"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="vertical">
+
+            <include layout="@layout/item_leave_ghost" />
+
+            <include
+                layout="@layout/item_leave_ghost"
+                android:alpha="0.65" />
+
+            <include
+                layout="@layout/item_leave_ghost"
+                android:alpha="0.35" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

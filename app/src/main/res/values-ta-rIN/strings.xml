@@ -2560,4 +2560,12 @@
     <string name="sc_home_office">அலுவலகம்</string>
     <string name="sc_hol_in">%1$s விடுமுறைகள்</string>
     <string name="sc_hol_none">%1$s இல் விடுமுறைகள் இல்லை</string>
+
+    <!-- Leave of the parent -->
+    <string name="sc_lv_signs">குறியீடுகளின் பொருள்</string>
+    <string name="sc_lv_select_type">விடுப்பு வகையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sc_lv_edit_request">கோரிக்கையைத் திருத்து</string>
+    <string name="sc_lv_cancel_request">கோரிக்கையை ரத்து செய்</string>
+    <string name="sc_lv_search_requests">விடுப்பு கோரிக்கைகளைத் தேடு</string>
+    <string name="sc_lv_search_history">விடுப்பு வரலாற்றைத் தேடு</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the week strip in Leave History -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text.Medium"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/four"
+    android:background="@drawable/sc_art_r6"
+    android:gravity="center"
+    android:minWidth="@dimen/thirty"
+    android:minHeight="@dimen/thirty"
+    android:textAlignment="center"
+    android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+    tools:text="M" />

@@ -10,6 +10,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.annotation.LayoutRes
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.vs.schoolmessenger.R
@@ -20,12 +21,14 @@ import java.util.Locale
 /**
  * The month calendar inside every date sheet: month arrows, Sunday-first days and a quick jump (tap the month name,
  * then pick a year and a month). The sheet decides what is picked, asked through [isPicked] and [isBand].
- * [isPeriodLook]: for a sheet about a period, with a brand coloured band that starts and ends inside the picked days.
+ * [isPeriodLook]: for a period, with a brand coloured band that starts and ends inside the picked days.
+ * [layoutId]: where the month name and the arrows stand; the page look is sc_month_grid_inline.
  */
 class ScMonthGrid(
     context: Context,
     private val locale: Locale,
-    private val isPeriodLook: Boolean = false
+    private val isPeriodLook: Boolean = false,
+    @LayoutRes private val layoutId: Int = R.layout.sc_month_grid
 ) : LinearLayout(context) {
 
     /** First and last day that can be picked; null = open. */
@@ -55,7 +58,7 @@ class ScMonthGrid(
 
     init {
         orientation = VERTICAL
-        LayoutInflater.from(context).inflate(R.layout.sc_month_grid, this, true)
+        LayoutInflater.from(context).inflate(layoutId, this, true)
         prev = findViewById(R.id.imgGridPrev)
         next = findViewById(R.id.imgGridNext)
         title = findViewById(R.id.lblGridMonth)
@@ -71,7 +74,7 @@ class ScMonthGrid(
             render()
         }
         buildWeekDays()
-        if (isPeriodLook) applyPeriodLook()
+        if (isPeriodLook && layoutId == R.layout.sc_month_grid) applyPeriodLook()
     }
 
     private fun applyPeriodLook() {

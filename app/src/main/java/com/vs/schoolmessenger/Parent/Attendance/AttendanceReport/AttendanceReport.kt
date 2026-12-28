@@ -1,172 +1,83 @@
 package com.vs.schoolmessenger.Parent.Attendance.AttendanceReport
 
-import android.graphics.PorterDuff
-import android.text.Editable
-import android.text.TextWatcher
-import android.view.View
-import android.view.inputmethod.InputMethodManager
-import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
+import com.vs.schoolmessenger.Parent.RequestLeave.show
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.close
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.AttendanceReportParentBinding
 
-class AttendanceReport : BaseActivity<AttendanceReportParentBinding>(), View.OnClickListener,
-    AttendanceReportClickListener {
+/** Leave History: the days on which the child was absent. */
+class AttendanceReport : BaseActivity<AttendanceReportParentBinding>() {
 
-    override fun getViewBinding(): AttendanceReportParentBinding {
-        return AttendanceReportParentBinding.inflate(layoutInflater)
-    }
-
-    private lateinit var mAdapter: AttendanceReportAdapter
-    private lateinit var attendanceReportList: List<AttendanceReportStudentData>
+    private val dayAdapter = AttendanceReportAdapter()
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isChildDetails: ChildDetails? = null
+    private var absentDays: List<AttendanceReportStudentData> = emptyList()
+
+    override fun getViewBinding() = AttendanceReportParentBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-
-
-        // Toolbar setup
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.lblParentToolBar.text = getString(R.string.leave_history)
-        isChildDetails = SharedPreference.getChildDetails(this)
-        binding.toolbarLayout.lblStudentName.text = isChildDetails?.name ?: ""
-        binding.toolbarLayout.lblStudentName.setTextColor(
-            ContextCompat.getColor(
-                this,
-                R.color.white
-            )
-        )
-        binding.toolbarLayout.lblStudentSection.text =
-            isChildDetails?.standard_name + " - " + isChildDetails?.section_name
-        binding.toolbarLayout.lblStudentSection.setTextColor(
-            ContextCompat.getColor(
-                this,
-                R.color.white
-            )
-        )
-        binding.toolbarLayout.imgBack.setColorFilter(
-            ContextCompat.getColor(this, R.color.white),
-            PorterDuff.Mode.SRC_IN
-        )
-        binding.toolbarLayout.imgSearchToolBar.setColorFilter(
-            ContextCompat.getColor(this, R.color.white),
-            PorterDuff.Mode.SRC_IN
-        )
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.rytSearch.visibility == View.VISIBLE) {
-                binding.rytSearch.visibility = View.GONE
-                binding.txtVideoMenu.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtVideoMenu.windowToken, 0)
-            } else {
-                binding.rytSearch.visibility = View.VISIBLE
-                binding.txtVideoMenu.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtVideoMenu.windowToken, 0)
-            }
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, getString(R.string.leave_history))
+        keepContentAboveKeyboard()
+        binding.rcyAbsentDays.adapter = dayAdapter
+        binding.lytNone.lytGhosts.isVisible = false
+        setupSearch()
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isChildAttendanceReport?.observe(this, ::onDaysAnswered)
         }
+        loadDays()
+    }
 
+    private fun setupSearch() {
+        binding.toolbarLayout.imgSearchToolBar.contentDescription = getString(R.string.sc_lv_search_history)
+        binding.search.edtSearch.setHint(R.string.sc_lv_search_history)
+        binding.search.openWith(binding.toolbarLayout.imgSearchToolBar)
+        binding.search.edtSearch.doAfterTextChanged { if (absentDays.isNotEmpty()) showDays() }
+    }
 
+    private fun loadDays() {
+        val token = SharedPreference.getChildDetails(this)?.access_token ?: return
+        binding.lytNone.root.isVisible = false
+        Constant.showLoading(this)
+        appViewModel?.getChildAttendanceReport(token, this)
+    }
 
-        isAccessToken = isChildDetails?.access_token
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        loadData()
-
-
-        binding.txtVideoMenu.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                if (::mAdapter.isInitialized) {
-                    mAdapter.filter.filter(s)
-                }
+    private fun onDaysAnswered(answer: ChildAttendanceResponse?) {
+        Constant.hideLoading(this)
+        // Gson leaves the list null when the API does not send it
+        absentDays = answer?.takeIf { it.status }?.data.orEmpty()
+        binding.toolbarLayout.imgSearchToolBar.isVisible = absentDays.isNotEmpty()
+        when {
+            absentDays.isNotEmpty() -> showDays()
+            answer == null -> {
+                binding.search.close()
+                binding.lytNone.show(getString(R.string.Something_went_wrong_Please_try_again), ::loadDays)
             }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
-
-
-
-        appViewModel!!.isChildAttendanceReport?.observe(this) { response ->
-            if (response != null && response.status) {
-                val dataList = response.data
-                if (!dataList.isNullOrEmpty()) {
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-                    binding.rcyAttendanceReport.visibility = View.VISIBLE
-                    binding.lytList.visibility = View.GONE
-
-                    attendanceReportList = dataList
-                    mAdapter = AttendanceReportAdapter(
-                        attendanceReportList,
-                        this,
-                        this,
-                        Constant.isShimmerViewDisable
-                    )
-                    binding.rcyAttendanceReport.layoutManager = GridLayoutManager(this, 2)
-                    binding.rcyAttendanceReport.adapter = mAdapter
-                } else {
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                    binding.rcyAttendanceReport.visibility = View.GONE
-                    binding.lytList.visibility = View.VISIBLE
-                    binding.txtNoData.text = response.message ?: getString(R.string.no_data_found)
-                }
-            } else {
-                binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                binding.rcyAttendanceReport.visibility = View.GONE
-                binding.lytList.visibility = View.VISIBLE
-                binding.txtNoData.text = response?.message
-                    ?: getString(R.string.something_went_wrong_please_try_again_later)
-
+            else -> {
+                binding.search.close()
+                binding.lytNone.show(answer.message.orEmpty().ifBlank { getString(R.string.no_list_found) })
             }
         }
     }
 
-    override fun onSearchResultEmpty(isEmpty: Boolean) {
-        if (isEmpty) {
-            binding.lytList.visibility = View.VISIBLE
-            binding.txtNoData.text = getString(R.string.no_matching_report_found)
-            binding.rcyAttendanceReport.visibility = View.GONE
-        } else {
-            binding.lytList.visibility = View.GONE
-            binding.rcyAttendanceReport.visibility = View.VISIBLE
+    private fun showDays() {
+        val search = binding.search.edtSearch.text.toString().trim()
+        val found = absentDays.filter { day ->
+            listOf(day.date.orEmpty(), Constant.convertDateTimeFormat(day.date.orEmpty()), day.day.orEmpty())
+                .any { it.contains(search, ignoreCase = true) }
         }
-    }
-
-    override fun onClick(view: View?) {
-        when (view?.id) {
-            R.id.imgBack -> onBackPressed()
-        }
-    }
-
-    private fun showShimmer() {
-        val shimmerAdapter = AttendanceReportAdapter(
-            null,
-            this,
-            this,
-            Constant.isShimmerViewShow
-        )
-        binding.rcyAttendanceReport.layoutManager = GridLayoutManager(this, 2)
-        binding.rcyAttendanceReport.isNestedScrollingEnabled = false
-        binding.rcyAttendanceReport.adapter = shimmerAdapter
-    }
-
-    private fun loadData() {
-        showShimmer()
-        appViewModel?.getChildAttendanceReport(
-            isAccessToken.orEmpty(), activity = this
-        )
+        if (found.isEmpty()) binding.lytNone.show(getString(R.string.no_list_found))
+        else binding.lytNone.root.isVisible = false
+        dayAdapter.show(found)
     }
 }

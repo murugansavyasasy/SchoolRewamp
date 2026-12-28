@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Holidays tab of the parent (ParentHolidaysFragment): child's name and class, the month as a ruled
+<!-- Holidays of the parent (ParentHolidaysFragment): child's name and class, the month as a ruled
      calendar and its holidays below -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,35 +11,42 @@
     android:paddingStart="@dimen/sc_tablet_inset"
     android:paddingEnd="@dimen/sc_tablet_inset">
 
-    <TextView
-        style="@style/SC.Text.Bold"
+    <LinearLayout
+        android:id="@+id/lytHeading"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:accessibilityHeading="true"
-        android:letterSpacing="-0.012"
-        android:lineHeight="@dimen/thirty_two_sp"
-        android:paddingStart="@dimen/sc_page_gutter"
-        android:paddingTop="@dimen/twele"
-        android:paddingEnd="@dimen/sc_page_gutter"
-        android:text="@string/HoliDay"
-        android:textSize="@dimen/twenty_six_sp" />
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/lblChild"
-        style="@style/SC.Text.Medium"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:lineHeight="@dimen/eighteen_sp"
-        android:paddingStart="@dimen/sc_page_gutter"
-        android:paddingEnd="@dimen/sc_page_gutter"
-        android:paddingBottom="@dimen/sixteen"
-        android:textColor="@color/sc_ink_secondary"
-        android:textSize="@dimen/thirteen_sp" />
+        <TextView
+            style="@style/SC.Text.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:letterSpacing="-0.012"
+            android:lineHeight="@dimen/thirty_two_sp"
+            android:paddingStart="@dimen/sc_page_gutter"
+            android:paddingTop="@dimen/twele"
+            android:paddingEnd="@dimen/sc_page_gutter"
+            android:text="@string/HoliDay"
+            android:textSize="@dimen/twenty_six_sp" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/one"
-        android:background="@color/sc_nav_hairline" />
+        <TextView
+            android:id="@+id/lblChild"
+            style="@style/SC.Text.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:paddingStart="@dimen/sc_page_gutter"
+            android:paddingEnd="@dimen/sc_page_gutter"
+            android:paddingBottom="@dimen/sixteen"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/one"
+            android:background="@color/sc_nav_hairline" />
+    </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"

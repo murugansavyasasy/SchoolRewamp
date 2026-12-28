@@ -1,86 +1,57 @@
 package com.vs.schoolmessenger.Parent.RequestLeave
 
-import android.graphics.PorterDuff
-import android.view.View
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.ViewModelProvider
+import android.graphics.drawable.Drawable
+import androidx.annotation.StringRes
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
-import com.bumptech.glide.Priority
+import com.bumptech.glide.request.target.DrawableImageViewTarget
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.GatePassBinding
+import com.vs.schoolmessenger.databinding.ItemPassLineBinding
 
+/** The pass of an approved leave, shown at the gate of the school. The leave comes from [LeaveRequest]. */
+class OutPass : BaseActivity<GatePassBinding>() {
 
-class OutPass : BaseActivity<GatePassBinding>(), View.OnClickListener {
-
-    override fun getViewBinding(): GatePassBinding {
-        return GatePassBinding.inflate(layoutInflater)
-    }
-    private var appViewModel: App? = null
-
+    override fun getViewBinding() = GatePassBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        setupToolbarBlueWhite()
-        appViewModel = ViewModelProvider(this).get(App::class.java)
-        appViewModel?.init()
-        val childDetails = SharedPreference.getChildDetails(this)
-        binding.btnOk.setOnClickListener(this)
-        binding.btnOk.setColorFilter(
-            ContextCompat.getColor(this, R.color.white),
-            PorterDuff.Mode.SRC_IN
-        )
-
-        if (childDetails!!.profile != "") {
-            Glide.with(this)
-                .load(childDetails!!.profile)
-                .dontAnimate()  // Skip fade-in for snappier lists
-                .priority(Priority.HIGH)  // Prioritize over other loads
-                .placeholder(R.drawable.user_vector_icon)
-                .error(R.drawable.user_vector_icon)
-                .into(binding.profileImage1)
-        } else {
-            Glide.with(this)
-                .load(binding.profileImage1)
-                .dontAnimate()  // Skip fade-in for snappier lists
-                .priority(Priority.HIGH)  // Prioritize over other loads
-                .placeholder(R.drawable.user_vector_icon)
-                .error(R.drawable.user_vector_icon)
-                .into(binding.profileImage1)
-        }
-
-
-        binding.tvName.text = Constant.isLeaveData!!.student_name
-        binding.isLeaveApplyOn.text =
-            Constant.convertToReadableDateformat(Constant.isLeaveData!!.applied_on)
-        binding.tvStandard.text =
-            Constant.isLeaveData!!.class_name + " - " + Constant.isLeaveData!!.section_name
-        binding.lblFromDate.text = Constant.convertToReadableDate(Constant.isLeaveData!!.leave_from)
-        binding.lblToDate.text = Constant.convertToReadableDate(Constant.isLeaveData!!.leave_to)
-        if (Constant.isLeaveData!!.no_of_days == Constant.one) {
-            binding.lblDays.text = "${Constant.isLeaveData!!.no_of_days} ${getString(R.string.Day)}"
-        } else {
-            binding.lblDays.text =
-                "${Constant.isLeaveData!!.no_of_days} ${getString(R.string.days)}"
-        }
-        binding.lblApprovalBy.text = Constant.isLeaveData!!.approved_by
-        binding.lblReason.text = Constant.isLeaveData!!.reason
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, getString(R.string.outpass))
+        val leave = Constant.isLeaveData ?: return finish() // Android had closed the app in the background
+        // Gson leaves a field null when the API does not send it
+        val name = leave.student_name.orEmpty().trim()
+        binding.lblName.text = name
+        binding.lblInitials.text = Constant.getFirstLetters(name)
+        binding.lblClass.text =
+            listOfNotNull(leave.class_name, leave.section_name).filter { it.isNotBlank() }.joinToString(" - ")
+        showPhoto(SharedPreference.getChildDetails(this)?.profile)
+        binding.dates.show(leave.leave_from.orEmpty(), leave.leave_to.orEmpty(), leave.no_of_days.orEmpty().trim())
+        binding.lineType.show(R.string.type, leave.leave_type)
+        binding.lineReason.show(R.string.reason, leave.reason)
+        binding.lineApprovedBy.show(R.string.approved_by, leave.approved_by)
+        binding.lineAppliedOn.show(R.string.applied_on, Constant.convertToReadableDateformat(leave.applied_on.orEmpty()))
     }
 
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.imgBack -> {
-                onBackPressed()
+    /** Without a photo, or when it cannot be loaded, the initials stand in its place. */
+    private fun showPhoto(url: String?) {
+        binding.imgPhoto.isInvisible = true
+        if (url.isNullOrBlank()) return
+        Glide.with(this).load(url).into(object : DrawableImageViewTarget(binding.imgPhoto) {
+            override fun setResource(resource: Drawable?) {
+                super.setResource(resource)
+                binding.imgPhoto.isInvisible = resource == null
             }
+        })
+    }
 
-            R.id.btn_ok -> {
-                onBackPressed()
-            }
-        }
-
+    private fun ItemPassLineBinding.show(@StringRes name: Int, value: String?) {
+        lblName.setText(name)
+        lblValue.text = value?.trim()
+        root.isVisible = !value.isNullOrBlank()
     }
 }

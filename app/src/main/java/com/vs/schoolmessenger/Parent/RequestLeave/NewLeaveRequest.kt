@@ -1,634 +1,327 @@
 package com.vs.schoolmessenger.Parent.RequestLeave
 
-import android.graphics.Color
-import android.graphics.PorterDuff
-import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
+import android.content.Intent
+import android.graphics.Rect
 import android.view.View
-import android.widget.AdapterView
+import android.view.inputmethod.InputMethodManager
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
+import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
+import com.vs.schoolmessenger.Parent.RequestLeave.LeaveRequestModel.GetLeaveCategoriesData
 import com.vs.schoolmessenger.Parent.RequestLeave.LeaveRequestModel.LeaveRequestUpdate
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Homework.HomeworkPopups
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.LeaveRequests.colourWith
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.ScDropdown
+import com.vs.schoolmessenger.Utils.ScMonthGrid
+import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.SharedPreference
-import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter_New
-import com.vs.schoolmessenger.Utils.SpinnerLoadingAdapter_New_2
+import com.vs.schoolmessenger.Utils.format
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.Utils.toCalendar
+import com.vs.schoolmessenger.Utils.toLocalDate
 import com.vs.schoolmessenger.databinding.ActivityNewLeaveRequestBinding
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
+import java.util.Locale
 
-class NewLeaveRequest : BaseActivity<ActivityNewLeaveRequestBinding>(),
-    CustomCalendarFragment.CalendarDateListener, View.OnClickListener {
+/** Asks for leave, or changes an application that still waits when [Constant.isRequestEdit] is sent along. */
+class NewLeaveRequest : BaseActivity<ActivityNewLeaveRequestBinding>() {
 
-    private var fromDate: LocalDate? = null
-    private var toDate: LocalDate? = null
+    /** What the parent fills in. */
+    private data class Form(val typeId: Int?, val reason: String, val period: LeavePeriod)
 
-    private val leaveCategories = mutableListOf<getCatorgiesData>()
+    private enum class DateField { FROM, TO }
 
-    var isFromSession = ""
-    var isToSession = ""
-    var isLeaveCategoryType = ""
-    var isLeaveCatoryID = 0
-    var RequestEdit = false
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isChildDetails: ChildDetails? = null
+    private var accessToken = ""
+    private var types: List<getCatorgiesData> = emptyList()
+    private var typeId: Int? = null
+    private var period = LeavePeriod()
+    private var openField: DateField? = null
 
-    private var originalReason: String = ""
-    private var originalLeaveFrom: String = ""
-    private var originalLeaveTo: String = ""
-    private var originalLeaveType: String = ""
-    private var originalLeaveID: Int = 0
-    private var originalFromSession: String = ""
-    private var originalToSession: String = ""
+    /** The application before it was changed; null for a new one. */
+    private var original: Form? = null
 
-    private val Session = listOf(
-        "First Half", "Second Half",
-    )
+    /** Missing fields are only pointed out once the parent has tried to send. */
+    private var hasTriedToSend = false
 
-    override fun getViewBinding(): ActivityNewLeaveRequestBinding {
-        return ActivityNewLeaveRequestBinding.inflate(layoutInflater)
+    private val calendar by lazy {
+        ScMonthGrid(this, ScPickerSheet.localeOf(this), isPeriodLook = true, layoutId = R.layout.sc_month_grid_inline)
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+    override fun getViewBinding() = ActivityNewLeaveRequestBinding.inflate(layoutInflater)
 
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.btnupdate.setOnClickListener(this)
-        binding.btnApplyLeave.setOnClickListener(this)
-        binding.lblParentToolBar.text = getString(R.string.new_leave)
-        isChildDetails = SharedPreference.getChildDetails(this)
-        binding.toolbarLayout.lblStudentName.text = isChildDetails?.name ?: ""
-        binding.toolbarLayout.lblStudentName.setTextColor(
-            ContextCompat.getColor(
-                this,
-                R.color.white
-            )
-        )
-        binding.toolbarLayout.lblStudentSection.text =
-            isChildDetails?.standard_name + " - " + isChildDetails?.section_name
-        binding.toolbarLayout.lblStudentSection.setTextColor(
-            ContextCompat.getColor(
-                this,
-                R.color.white
-            )
-        )
+    override fun setupViews() {
+        super.setupViews()
+        val isEdit = intent.getBooleanExtra(Constant.isRequestEdit, false)
+        val title = getString(if (isEdit) R.string.edit_leave_request else R.string.leave_requests)
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, title)
+        keepContentAboveKeyboard()
+        binding.btnSend.setText(if (isEdit) R.string.update_leave else R.string.apply_leave)
+        binding.lytSessions.stackOnLargeText()
 
-        isAccessToken = isChildDetails?.access_token
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
+        if (isEdit) readApplication()
+        setupFields()
+        setupCalendar()
+        showForm()
+        if (isEdit) openCalendar(DateField.FROM)
 
-        binding.toolbarLayout.imgBack.setColorFilter(
-            ContextCompat.getColor(this, R.color.white),
-            PorterDuff.Mode.SRC_IN
-        )
-
-        loadFromCalendar()
-        isFromSpinner()
-        isToSpinner()
-        loadLeaveCategories()
-        validateDateAndSession(showError = true)
-
-        binding.etLeaveReason.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {}
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                validateDateAndSession(showError = true)
+        accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.getLeaveCategories?.observe(this, ::onTypesAnswered)
+            it.isLeaveRequest?.observe(this) { answer ->
+                if (answer?.status == true) addRewardPoints()
+                onSent(answer?.status == true, answer?.message) { openAndFinish(ParentDashboard::class.java) }
             }
-        })
-
-        appViewModel!!.isleaverequestupdate?.observe(this) { response ->
-            Constant.hideLoading(this@NewLeaveRequest)
-            if (response != null) {
-                if (response.status) {
-                    Log.d("isleaverequestupdate", response.message)
-                    Constant.showRedirecttoMenu(
-                        resources.getString(R.string.success), response.message, this
-                    )
-                } else {
-                    Constant.showRedirecttoMenu(
-                        resources.getString(R.string.fail), response.message, this
-                    )
-                }
+            it.isleaverequestupdate?.observe(this) { answer ->
+                onSent(answer?.status == true, answer?.message) { openAndFinish(LeaveRequest::class.java) }
             }
         }
-
-        appViewModel!!.isLeaveRequest?.observe(this) { response ->
-            Constant.hideLoading(this@NewLeaveRequest)
-            if (response != null) {
-                if (response.status) {
-                    val mobileNumber = SharedPreference.getMobileNumber(this)
-                    val jsonObject = JsonObject().apply {
-                        addProperty(APIKeyNames.mobile_number, mobileNumber)
-                        addProperty(APIKeyNames.activity, Constant.add_points_apply_leave)
-                        addProperty(APIKeyNames.user_type, Constant.user_type_as_parent)
-                        addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
-                    }
-                    appViewModel?.isAddRewardPoints("" ?: "", jsonObject, this)
-                    Constant.showParentDataValidation(
-                        resources.getString(R.string.success), response.message, this
-                    )
-                } else {
-                    Constant.showParentDataValidation(
-                        resources.getString(R.string.fail), response.message, this
-                    )
-                }
-            }
-        }
-
-        appViewModel!!.getLeaveCategories?.observe(this) { response ->
-            Constant.hideLoading(this@NewLeaveRequest)
-            if (response != null) {
-                if (response.status) {
-                    leaveCategories.clear()
-                    leaveCategories.add(
-                        getCatorgiesData(
-                            0,
-                            Constant.Select_a_leave_type
-                        )
-                    ) // Default
-                    leaveCategories.addAll(response.data)
-                    isLeaveCategorySpinner()
-                    getIntentValuesIfEditing()
-                } else {
-                    Constant.showParentDataValidation(
-                        response.status.toString(), response.message, this
-                    )
-                }
-            }
-        }
-
-        binding.lnrFromDate.setOnClickListener {
-            loadFromCalendar()
-        }
-        binding.lnrFromDateImg.setOnClickListener {
-            loadFromCalendar()
-        }
-
-        binding.lnrToDate.setOnClickListener {
-            loadToCalendar(fromDate ?: LocalDate.now())
-        }
-
-        binding.lnrToDateImg.setOnClickListener {
-            loadToCalendar(fromDate ?: LocalDate.now())
-        }
-
-        binding.FromDone.setOnClickListener {
-            binding.calendarFromFragmentContainer.visibility = View.GONE
-            binding.FromDone.visibility = View.GONE
-            binding.activityMain.visibility = View.GONE
-            binding.lblSelect.text = ""
-        }
-
-        binding.ToDone.setOnClickListener {
-            binding.calendarToFragmentContainer.visibility = View.GONE
-            binding.ToDone.visibility = View.GONE
-            binding.activityMain.visibility = View.GONE
-            binding.lblSelect.text = ""
-        }
-    }
-
-    private fun loadFromCalendar() {
-        val today = LocalDate.now()
-        val minFromDate = today.minusMonths(1)
-        val maxFromDate = today.plusYears(1)
-
-
-        val fromFragment = CustomCalendarFragment.newInstance(
-            minDate = minFromDate.toString(),
-            maxDate = maxFromDate.toString(),
-            selectedDate = fromDate?.toString(),
-            tag = Constant.FROM_DATE
-        )
-
-        supportFragmentManager.beginTransaction()
-            .replace(binding.calendarFromFragmentContainer.id, fromFragment, "FROM_CALENDAR")
-            .commit()
-
-        binding.calendarFromFragmentContainer.visibility = View.VISIBLE
-        binding.calendarToFragmentContainer.visibility = View.GONE
-        binding.activityMain.visibility = View.VISIBLE
-        binding.FromDone.visibility = View.VISIBLE
-        binding.ToDone.visibility = View.GONE
-        binding.lblSelect.text = getString(R.string.select_from_date)
-    }
-
-    private fun loadToCalendar(fromDate: LocalDate) {
-        val maxToDate = fromDate.plusYears(1)
-
-        val toFragment = CustomCalendarFragment.newInstance(
-            minDate = fromDate.toString(),
-            maxDate = maxToDate.toString(),
-            selectedDate = toDate?.toString(),
-            tag = Constant.TO_DATE
-        )
-
-        supportFragmentManager.beginTransaction()
-            .replace(binding.calendarToFragmentContainer.id, toFragment, "TO_CALENDAR")
-            .commit()
-
-        binding.calendarFromFragmentContainer.visibility = View.GONE
-        binding.activityMain.visibility = View.VISIBLE
-        binding.calendarToFragmentContainer.visibility = View.VISIBLE
-        binding.FromDone.visibility = View.GONE
-        binding.ToDone.visibility = View.VISIBLE
-        binding.lblSelect.text = getString(R.string.select_to_date)
-    }
-
-    override fun onDateSelected(date: String, tag: String) {
-        val selected = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
-
-        when (tag) {
-            Constant.FROM_DATE -> {
-                fromDate = selected
-                binding.tvFromDate.text = formatDate(selected)
-            }
-
-            Constant.TO_DATE -> {
-                toDate = selected
-                binding.tvToDate.text = formatDate(selected)
-            }
-        }
-        validateDateAndSession(showError = true)
-    }
-
-
-    private fun formatDate(date: LocalDate): String {
-        val formatter = DateTimeFormatter.ofPattern(Constant.EEE_comma_dd_MMM_yyyy)
-        return formatter.format(date)
-    }
-
-
-    private fun isFromSpinner() {
-
-        val adapter = SpinnerLoadingAdapter_New(this, Session)
-        binding.isFromSession.adapter = adapter
-        binding.isFromSession.setSelection(0)
-        isFromSession = Session[0]
-
-        binding.isFromSession.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>, view: View?, position: Int, id: Long
-            ) {
-                adapter.selectedPosition = position
-                adapter.notifyDataSetChanged()
-                isFromSession = Session[position]
-                validateDateAndSession(showError = true)
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-    }
-
-    private fun isLeaveCategorySpinner() {
-        val adapter = SpinnerLoadingAdapter_New_2(this, leaveCategories)
-
-        adapter.enableFirstItemAsHint()
-
-        binding.isLeaveCategories.adapter = adapter
-        binding.isLeaveCategories.setSelection(0)
-
-        // Default selected
-        isLeaveCategoryType = leaveCategories[0].name
-        isLeaveCatoryID = leaveCategories[0].id
-
-        binding.isLeaveCategories.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    adapter.selectedPosition = position
-                    adapter.notifyDataSetChanged()
-
-                    if (position > 0) {
-                        isLeaveCategoryType = leaveCategories[position].name
-                        isLeaveCatoryID = leaveCategories[position].id
-                        validateDateAndSession(showError = true)
-                    }
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
-    }
-
-
-    private fun isToSpinner() {
-
-        val adapter = SpinnerLoadingAdapter_New(this, Session)
-        binding.isToSession.adapter = adapter
-
-        // Set default selection to Session 2 (index 1 if exists)
-        val defaultToSessionIndex = if (Session.size > 1) 1 else 0
-        binding.isToSession.setSelection(defaultToSessionIndex)
-        isToSession = Session[defaultToSessionIndex]
-
-        binding.isToSession.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>, view: View?, position: Int, id: Long
-            ) {
-                adapter.selectedPosition = position
-                adapter.notifyDataSetChanged()
-                isToSession = Session[position]
-                validateDateAndSession(showError = true)
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-    }
-
-
-    override fun onClick(view: View?) {
-        when (view?.id) {
-            R.id.imgBack -> onBackPressed()
-            R.id.btnApplyLeave -> {
-                Constant.showSendConfirmationDialog(
-                    this,
-                    getString(R.string.confirmation),
-                    getString(R.string.permission_ok),
-                    getString(R.string.Cancel),
-                    "",
-                    getString(R.string.Are_you_sure_you_want_to_apply_for_leave)
-                ) { confirmed ->
-                    if (confirmed) {
-                        Constant.showLoading(this)
-                        isApplyLeave()
-                    }
-                }
-            }
-
-            R.id.btnupdate -> {
-                Log.d("hasChangesMade", hasChangesMade().toString())
-                if (hasChangesMade()) {
-                    Constant.showSendConfirmationDialog(
-                        this,
-                        getString(R.string.confirmation),
-                        getString(R.string.permission_ok),
-                        getString(R.string.Cancel),
-                        "",
-                        getString(R.string.Are_you_sure_you_want_to_update_this_request)
-                    ) { confirmed ->
-                        if (confirmed) {
-                            Constant.showLoading(this)
-                            isUpdateLeaveReq()
-                        }
-                    }
-                } else {
-                    Constant.showErrorAlert(
-                        this,
-                        getString(R.string.alert),
-                        getString(R.string.no_changes_made)
-                    )
-                }
-            }
-        }
-    }
-
-    private fun isApplyLeave() {
-        val jsonObject = JsonObject().apply {
-            addProperty(
-                APIKeyNames.leave_from,
-                fromDate?.format(DateTimeFormatter.ofPattern(Constant.ddMMyyyy)) ?: ""
-            )
-            addProperty(
-                APIKeyNames.leave_to,
-                toDate?.format(DateTimeFormatter.ofPattern(Constant.ddMMyyyy)) ?: ""
-            )
-            addProperty(APIKeyNames.reason, binding.etLeaveReason.text.toString().trim())
-            addProperty(
-                APIKeyNames.f_session,
-                if (isFromSession == Constant.First_Half) Constant.firstHalf else Constant.secondHalf
-            )
-            addProperty(
-                APIKeyNames.t_session,
-                if (isToSession == Constant.First_Half) Constant.firstHalf else Constant.secondHalf
-            )
-            addProperty(APIKeyNames.leave_type, isLeaveCatoryID)
-
-
-        }
-
-        Log.d("isApplyLeave", jsonObject.toString())
-
-        appViewModel?.isSendLeaveRequestApply(isAccessToken!!, jsonObject, this)
-    }
-
-
-    private fun isUpdateLeaveReq() {
-        val updatedRequest = LeaveRequestUpdate(
-            id = intent.getStringExtra(Constant.isIdValue) ?: "",
-            leave_from = fromDate?.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")) ?: "",
-            leave_to = toDate?.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")) ?: "",
-            reason = binding.etLeaveReason.text.toString().trim(),
-            f_session = if (isFromSession == Constant.First_Half) Constant.firstHalf else Constant.secondHalf,
-            t_session = if (isToSession == Constant.First_Half) Constant.firstHalf else Constant.secondHalf,
-            leave_type = isLeaveCatoryID
-        )
-        appViewModel?.isleaverequestupdate(isAccessToken!!, updatedRequest, this)
-    }
-
-
-    private fun getIntentValuesIfEditing() {
-        RequestEdit = intent.getBooleanExtra(Constant.isRequestEdit, false)
-
-        if (RequestEdit) {
-            binding.lblParentToolBar.text = getString(R.string.edit_leave_request)
-            binding.btnApplyLeave.visibility = View.GONE
-            binding.btnupdate.visibility = View.VISIBLE
-            originalReason = intent.getStringExtra(Constant.isReason) ?: ""
-            originalLeaveFrom = intent.getStringExtra(Constant.isLeaveFrom) ?: ""
-            originalLeaveTo = intent.getStringExtra(Constant.isLeaveTo) ?: ""
-            originalLeaveType = intent.getStringExtra(Constant.isLeaveType) ?: Constant.Others2
-            originalLeaveID = intent.getIntExtra(Constant.isLeaveTypeID, 0)
-            originalFromSession = intent.getStringExtra(Constant.isFromSession) ?: Session[0]
-            originalToSession = intent.getStringExtra(Constant.isToSession) ?: Session[1]
-
-            binding.etLeaveReason.setText(originalReason)
-
-            val backendFormat = DateTimeFormatter.ofPattern(Constant.ddMMyyyy)
-            val displayFormat = DateTimeFormatter.ofPattern(Constant.EEE_comma_dd_MMM_yyyy)
-
-            try {
-                fromDate = LocalDate.parse(originalLeaveFrom, backendFormat)
-                binding.tvFromDate.text = displayFormat.format(fromDate)
-                loadFromCalendar()//here were setting the fromDate in from date calendar by deafult
-
-                toDate = LocalDate.parse(originalLeaveTo, backendFormat)
-                binding.tvToDate.text = displayFormat.format(toDate)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            val fromSessionIndex = Session.indexOf(originalFromSession)
-            if (fromSessionIndex != -1) binding.isFromSession.setSelection(fromSessionIndex)
-
-            val toSessionIndex = Session.indexOf(originalToSession)
-            if (toSessionIndex != -1) binding.isToSession.setSelection(toSessionIndex)
-
-            Log.d("leaveCategories", leaveCategories.toString())
-            val leaveTypeIndex = leaveCategories.indexOfFirst { it.id == originalLeaveID }
-            if (leaveTypeIndex != -1) {
-                binding.isLeaveCategories.setSelection(leaveTypeIndex)
-                isLeaveCatoryID = leaveCategories[leaveTypeIndex].id
-                originalLeaveID = leaveCategories[leaveTypeIndex].id
-                isLeaveCategoryType = leaveCategories[leaveTypeIndex].name
-            }
-
-            isFromSession = originalFromSession
-            isToSession = originalToSession
-
-            Log.d("isLeaveCategoryType", isLeaveCategoryType)
-
-            validateDateAndSession(showError = true)
-        }
-    }
-
-    private fun hasChangesMade(): Boolean {
-
-        val currentReason = binding.etLeaveReason.text.toString().trim()
-        val currentFrom = fromDate?.format(DateTimeFormatter.ofPattern(Constant.ddMMyyyy)) ?: ""
-        val currentTo = toDate?.format(DateTimeFormatter.ofPattern(Constant.ddMMyyyy)) ?: ""
-        val currentFSession = isFromSession
-        val currentTSession = isToSession
-        val currentLeaveCatoryID = isLeaveCatoryID
-
-        Log.d("isLeaveFinalID", isLeaveCatoryID.toString())
-        Log.d("isLeaveFinalID", currentTSession.toString())
-        Log.d("isLeaveFinalID", currentFSession.toString())
-        Log.d("isLeaveFinalID", currentTo.toString())
-        Log.d("isLeaveFinalID", currentFrom.toString())
-        Log.d("isLeaveFinalID", currentReason.toString())
-        Log.d("isLeaveFinalID", originalReason.toString())
-        Log.d("isLeaveFinalID", originalLeaveFrom.toString())
-        Log.d("isLeaveFinalID", originalLeaveTo.toString())
-        Log.d("isLeaveFinalID", originalFromSession.toString())
-        Log.d("isLeaveFinalID", originalToSession.toString())
-        Log.d("isLeaveFinalID", originalLeaveID.toString())
-
-
-        return originalReason != currentReason ||
-                originalLeaveFrom != currentFrom ||
-                originalLeaveTo != currentTo ||
-                originalFromSession != currentFSession ||
-                originalToSession != currentTSession ||
-                originalLeaveID != currentLeaveCatoryID
-    }
-
-
-    private fun validateDateAndSession(showError: Boolean = true): Boolean {
-        val errors = mutableListOf<String>()
-        val reason = binding.etLeaveReason.text.toString().trim()
-        if (isLeaveCatoryID < 0 || isLeaveCategoryType == Constant.Select_a_leave_type) {
-            errors.add(getString(R.string.leave_type_is_required))
-        }
-        if (reason.isEmpty()) {
-            errors.add(getString(R.string.reason_is_required))
-        }
-
-        // Validate Dates
-        val isFromDateInvalid =
-            fromDate == null || binding.tvFromDate.text == getString(R.string.select_date)
-        val isToDateInvalid =
-            toDate == null || binding.tvToDate.text == getString(R.string.select_date)
-
-        if (isFromDateInvalid || isToDateInvalid) {
-            errors.add(getString(R.string.both_from_and_to_dates_are_required))
-        }
-
-        // Validate Session (only if dates are valid)
-        if (!isFromDateInvalid && !isToDateInvalid && fromDate != null && toDate != null) {
-            if (toDate!!.isBefore(fromDate)) {
-                errors.add(getString(R.string.to_date_cannot_be_before_from_date))
-            }
-
-            val fromIndex = Session.indexOf(isFromSession)
-            val toIndex = Session.indexOf(isToSession)
-
-            if (fromDate == toDate && fromIndex > toIndex) {
-                errors.add(getString(R.string.from_session_cannot_be_after_to_session_on_the_same_day))
-            }
-        }
-
-        // Show error if any
-        if (errors.isNotEmpty()) {
-            if (showError) {
-                binding.lblErrorMessage.text = errors.joinToString("\n")
-            }
-            disableButtons()
-            return false
-        }
-
-        // Clear error
-        binding.lblErrorMessage.text = ""
-
-        // Calculate leave days
-        var totalDays = 0f
-        val fromIndex = Session.indexOf(isFromSession)
-        val toIndex = Session.indexOf(isToSession)
-
-        if (fromDate == toDate) {
-            totalDays = if (fromIndex == toIndex) 0.5f else 1f
-        } else {
-            val daysBetween = ChronoUnit.DAYS.between(fromDate, toDate).toInt() + 1
-            totalDays = daysBetween.toFloat()
-
-            if (fromIndex > 0) totalDays -= 0.5f
-            if (toIndex < Session.lastIndex) totalDays -= 0.5f
-        }
-
-        val formattedDays =
-            if (totalDays % 1 == 0f) totalDays.toInt().toString() else totalDays.toString()
-        val dayText = if (totalDays == 1f) getString(R.string.Day) else getString(R.string.days)
-
-        binding.btnApplyLeave.text =
-            "${getString(R.string.Apply_for)} $formattedDays $dayText ${getString(R.string.Leave)}"
-        binding.btnupdate.text =
-            "${getString(R.string.Update_for)} $formattedDays $dayText ${getString(R.string.Leave)}"
-
-        enableButtons()
-        return true
-    }
-
-
-    private fun disableButtons() {
-        val grayDrawable =
-            ContextCompat.getDrawable(this, R.drawable.background_radius_button)?.mutate()
-        grayDrawable?.setTint(Color.GRAY)
-        binding.btnApplyLeave.background = grayDrawable
-        binding.btnupdate.background = grayDrawable
-        binding.btnApplyLeave.isEnabled = false
-        binding.btnupdate.isEnabled = false
-        binding.btnApplyLeave.text = getString(R.string.apply_leave)
-        binding.btnupdate.text = getString(R.string.update_leave)
-    }
-
-    private fun enableButtons() {
-        val normalDrawable =
-            ContextCompat.getDrawable(this, R.drawable.background_radius_button)?.mutate()
-        binding.btnApplyLeave.background = normalDrawable
-        binding.btnupdate.background = normalDrawable
-        binding.btnApplyLeave.isEnabled = true
-        binding.btnupdate.isEnabled = true
-    }
-
-    private fun loadLeaveCategories() {
         Constant.showLoading(this)
-        appViewModel!!.getLeaveCategories(isAccessToken!!, this)
+        appViewModel?.getLeaveCategories(accessToken, this)
     }
 
+    /** The application comes from the row that was tapped in [LeaveRequest]. */
+    private fun readApplication() {
+        typeId = intent.getIntExtra(Constant.isLeaveTypeID, 0)
+        binding.edtCause.setText(intent.getStringExtra(Constant.isReason).orEmpty())
+        period = LeavePeriod(
+            from = intent.getStringExtra(Constant.isLeaveFrom).toLocalDate(Constant.ddMMyyyy),
+            to = intent.getStringExtra(Constant.isLeaveTo).toLocalDate(Constant.ddMMyyyy),
+            fromHalf = DayHalf.of(intent.getStringExtra(Constant.isFromSession)) ?: DayHalf.FIRST,
+            toHalf = DayHalf.of(intent.getStringExtra(Constant.isToSession)) ?: DayHalf.SECOND
+        )
+        original = filledIn()
+    }
 
+    private fun filledIn() = Form(typeId, binding.edtCause.text.toString().trim(), period)
+
+    private fun setupFields() {
+        binding.lblType.setOnClickListener { field ->
+            ScDropdown.show(field, types.map { it.name.orEmpty() }, types.indexOfFirst { it.id == typeId }) {
+                typeId = types[it].id
+                showForm()
+            }
+        }
+        binding.edtCause.doAfterTextChanged { showErrors() }
+        binding.lblFromDate.setOnClickListener { toggleCalendar(DateField.FROM) }
+        binding.lblToDate.setOnClickListener { toggleCalendar(DateField.TO) }
+        binding.lblFromHalf.setOnClickListener { field ->
+            pickHalf(field, period.fromHalf) { period = period.copy(fromHalf = it) }
+        }
+        binding.lblToHalf.setOnClickListener { field ->
+            pickHalf(field, period.toHalf) { period = period.copy(toHalf = it) }
+        }
+        binding.btnDone.setOnClickListener { closeCalendar() }
+        binding.btnSend.setOnClickListener { send() }
+    }
+
+    private fun pickHalf(field: View, selected: DayHalf, onPick: (DayHalf) -> Unit) {
+        val halves = DayHalf.values()
+        ScDropdown.show(field, halves.map { getString(it.label) }, selected.ordinal) {
+            onPick(halves[it])
+            showForm()
+        }
+    }
+
+    // region Calendar
+
+    private fun setupCalendar() {
+        binding.lytGrid.addView(
+            calendar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        )
+        calendar.isPicked = { day -> day.toLocalDate().let { it == period.from || it == period.to } }
+        calendar.isBand = { day -> period.holds(day.toLocalDate()) }
+        calendar.onDay = { day ->
+            val date = day.toLocalDate()
+            period = if (openField == DateField.TO) period.copy(to = date) else period.copy(from = date)
+            showForm()
+        }
+    }
+
+    private fun toggleCalendar(field: DateField) = if (openField == field) closeCalendar() else openCalendar(field)
+
+    private fun openCalendar(field: DateField) {
+        openField = field
+        hideKeyboard()
+        val today = LocalDate.now()
+        val isFrom = field == DateField.FROM
+        val first = if (isFrom) today.minusMonths(1) else period.from ?: today
+        calendar.first = first.toCalendar()
+        calendar.last = (if (isFrom) today else first).plusYears(1).toCalendar()
+        calendar.findViewById<TextView>(R.id.lblGridTitle)
+            .setText(if (isFrom) R.string.select_from_date else R.string.select_to_date)
+        calendar.open((if (isFrom) period.from else period.to ?: period.from)?.toCalendar() ?: today.toCalendar())
+        binding.lytCalendar.isVisible = true
+        showForm()
+        binding.scrollForm.post { binding.scrollForm.smoothScrollTo(0, binding.lytDates.top) }
+    }
+
+    private fun closeCalendar() {
+        openField = null
+        binding.lytCalendar.isVisible = false
+        showForm()
+    }
+
+    private fun hideKeyboard() {
+        binding.edtCause.clearFocus()
+        getSystemService<InputMethodManager>()?.hideSoftInputFromWindow(binding.edtCause.windowToken, 0)
+    }
+
+    // endregion
+
+    private fun showForm() {
+        val type = types.firstOrNull { it.id == typeId }?.name
+        binding.lblType.text = type ?: getString(R.string.sc_lv_select_type)
+        binding.lblType.colourWith(if (type == null) R.color.sc_ink_muted else R.color.sc_ink)
+        binding.lblFromDate.showDate(period.from, DateField.FROM)
+        binding.lblToDate.showDate(period.to, DateField.TO)
+        binding.lblFromHalf.setText(period.fromHalf.label)
+        binding.lblToHalf.setText(period.toHalf.label)
+        val days = period.days
+        binding.imgArrow.isVisible = days == null
+        binding.lblDays.isVisible = days != null
+        binding.lblDays.text = days?.let(::daysText)
+        showErrors()
+    }
+
+    private fun TextView.showDate(date: LocalDate?, field: DateField) {
+        text = date?.format("dd MMM yyyy", ScPickerSheet.localeOf(context)) ?: getString(R.string.select_date)
+        colourWith(if (date == null) R.color.sc_ink_muted else R.color.sc_ink)
+        val isOpen = openField == field
+        isSelected = isOpen
+        setBackgroundColor(ContextCompat.getColor(context, if (isOpen) R.color.sc_primary_soft else android.R.color.transparent))
+    }
+
+    private fun daysText(days: Double): String {
+        val whole = days.toInt()
+        return if (days == whole.toDouble()) resources.getQuantityString(R.plurals.sc_nb_days, whole, whole)
+        else getString(R.string.one_view_att_n_days, days.toString())
+    }
+
+    private fun showErrors() {
+        val form = filledIn()
+        val hasType = types.any { it.id == form.typeId }
+        binding.lblTypeError.showError(R.string.leave_type_is_required, binding.lblType, hasTriedToSend && !hasType)
+        binding.lblCauseError.showError(R.string.reason_is_required, binding.edtCause, hasTriedToSend && form.reason.isEmpty())
+        val isDateMissing = hasTriedToSend && !period.isComplete
+        binding.lblDateError.showError(
+            if (isDateMissing) R.string.both_from_and_to_dates_are_required else R.string.to_date_cannot_be_before_from_date,
+            binding.lytDateFields, isDateMissing || period.endsBeforeItStarts
+        )
+        binding.lblHalfError.showError(
+            R.string.from_session_cannot_be_after_to_session_on_the_same_day, binding.lblToHalf, period.halfEndsBeforeItStarts
+        )
+    }
+
+    private fun TextView.showError(@StringRes message: Int, field: View, isWrong: Boolean) {
+        setText(message)
+        isVisible = isWrong
+        field.isActivated = isWrong
+    }
+
+    // region Sending
+
+    private fun send() {
+        hasTriedToSend = true
+        hideKeyboard()
+        showErrors()
+        val firstError = listOf(binding.lblTypeError, binding.lblCauseError, binding.lblDateError, binding.lblHalfError)
+            .firstOrNull { it.isVisible }
+        when {
+            firstError != null -> firstError.run { requestRectangleOnScreen(Rect(0, 0, width, height)) }
+            original == null -> confirm(R.string.Are_you_sure_you_want_to_apply_for_leave, ::apply)
+            original == filledIn() -> EventPopups.failed(this, getString(R.string.no_changes_made)) {}
+            else -> confirm(R.string.Are_you_sure_you_want_to_update_this_request, ::update)
+        }
+    }
+
+    private fun confirm(@StringRes question: Int, onYes: () -> Unit) = HomeworkPopups.show(this) { popup, dialog ->
+        EventPopups.showSign(popup, R.drawable.ic_sc_paper_plane_tilt_bold)
+        popup.lblPopupTitle.setText(R.string.confirmation)
+        popup.lblPopupText.setText(question)
+        popup.btnPopupCancel.setOnClickListener { dialog.dismiss() }
+        popup.btnPopupYes.setOnClickListener {
+            dialog.dismiss()
+            Constant.showLoading(this)
+            onYes()
+        }
+    }
+
+    private fun apply() {
+        val form = filledIn()
+        val request = JsonObject().apply {
+            addProperty(APIKeyNames.leave_from, form.period.from.forApi())
+            addProperty(APIKeyNames.leave_to, form.period.to.forApi())
+            addProperty(APIKeyNames.reason, form.reason)
+            addProperty(APIKeyNames.f_session, form.period.fromHalf.apiCode)
+            addProperty(APIKeyNames.t_session, form.period.toHalf.apiCode)
+            addProperty(APIKeyNames.leave_type, form.typeId)
+        }
+        appViewModel?.isSendLeaveRequestApply(accessToken, request, this)
+    }
+
+    private fun update() {
+        val form = filledIn()
+        val request = LeaveRequestUpdate(
+            id = intent.getStringExtra(Constant.isIdValue).orEmpty(),
+            leave_from = form.period.from.forApi(),
+            leave_to = form.period.to.forApi(),
+            reason = form.reason,
+            f_session = form.period.fromHalf.apiCode,
+            t_session = form.period.toHalf.apiCode,
+            leave_type = form.typeId ?: 0
+        )
+        appViewModel?.isleaverequestupdate(accessToken, request, this)
+    }
+
+    private fun LocalDate?.forApi(): String = this?.format(Constant.ddMMyyyy, Locale.ENGLISH).orEmpty()
+
+    private fun onSent(isDone: Boolean, message: String?, onOk: () -> Unit) {
+        Constant.hideLoading(this)
+        if (isDone) {
+            HomeworkPopups.success(
+                this, message.orEmpty(), { EventPopups.showSign(it, R.drawable.ic_sc_paper_plane_tilt_bold) }, onOk
+            )
+        } else EventPopups.failed(this, message) {} // the form stays, to change it
+    }
+
+    private fun openAndFinish(page: Class<*>) {
+        startActivity(Intent(this, page).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+        finish()
+    }
+
+    private fun addRewardPoints() {
+        val points = JsonObject().apply {
+            addProperty(APIKeyNames.mobile_number, SharedPreference.getMobileNumber(this@NewLeaveRequest))
+            addProperty(APIKeyNames.activity, Constant.add_points_apply_leave)
+            addProperty(APIKeyNames.user_type, Constant.user_type_as_parent)
+            addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
+        }
+        appViewModel?.isAddRewardPoints("", points, this)
+    }
+
+    // endregion
+
+    /** Without the leave types nothing can be asked. */
+    private fun onTypesAnswered(answer: GetLeaveCategoriesData?) {
+        Constant.hideLoading(this)
+        types = answer?.takeIf { it.status }?.data.orEmpty()
+        if (types.isEmpty()) EventPopups.failed(this, answer?.message, onOk = ::finish) else showForm()
+    }
 }

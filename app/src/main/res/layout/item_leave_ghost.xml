@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty row of the leave list, where an application would stand -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eighteen"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="@dimen/eighty_four"
+            android:layout_height="@dimen/twele"
+            android:background="@drawable/sc_art_r4"
+            android:backgroundTint="@color/sc_nav_hairline" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="@dimen/one"
+            android:layout_marginStart="@dimen/eight"
+            android:layout_marginEnd="@dimen/eight"
+            android:layout_weight="1"
+            android:background="@color/sc_nav_hairline" />
+
+        <View
+            android:layout_width="@dimen/eighty_four"
+            android:layout_height="@dimen/twele"
+            android:background="@drawable/sc_art_r4"
+            android:backgroundTint="@color/sc_nav_hairline" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="@dimen/hundred_thirty"
+        android:layout_height="@dimen/ten"
+        android:layout_marginTop="@dimen/fourteen"
+        android:layout_marginBottom="@dimen/eighteen"
+        android:background="@drawable/sc_art_r4"
+        android:backgroundTint="@color/sc_nav_hairline" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

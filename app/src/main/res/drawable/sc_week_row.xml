@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The week on the Attendance page of the parent: soft row with a line above and below -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="@color/sc_tile_stroke" /></item>
+    <item android:bottom="@dimen/one" android:top="@dimen/one"><color android:color="@color/sc_field" /></item>
+</layer-list>

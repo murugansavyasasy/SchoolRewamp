@@ -4,8 +4,6 @@ import android.content.Intent
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.ApproveStaffLeaveRequest
 import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveApproveRequest
-import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveData
-import com.vs.schoolmessenger.School.LeaveRequests.Response.LeaveRequestResponse
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 
@@ -49,22 +47,4 @@ class LeaveRequests : LeaveListActivity() {
         notifiedLeaveId?.let(::pointOut)
         notifiedLeaveId = null
     }
-
-    // Gson leaves a field null when the API does not send it
-    private fun LeaveRequestResponse.months(): List<LeaveMonth> =
-        takeIf { it.status }?.data.orEmpty().map { month ->
-            LeaveMonth(month.month.orEmpty(), month.details.orEmpty().map { it.asApplication() })
-        }
-
-    private fun LeaveData.asApplication() = LeaveApplication(
-        id = id.orEmpty(),
-        name = student_name.orEmpty().trim(),
-        days = no_of_days.orEmpty().trim(),
-        from = leave_from.orEmpty(),
-        to = leave_to.orEmpty(),
-        type = leave_type.orEmpty().trim(),
-        reason = reason.orEmpty().trim(),
-        status = status.orEmpty(),
-        searchOnly = "${class_name.orEmpty()} ${section_name.orEmpty()}"
-    )
 }

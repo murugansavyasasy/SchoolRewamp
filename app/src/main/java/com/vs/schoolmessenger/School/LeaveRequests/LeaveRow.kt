@@ -1,5 +1,7 @@
 package com.vs.schoolmessenger.School.LeaveRequests
 
+import androidx.recyclerview.widget.DiffUtil
+
 /** Rows of the leave list: a month, then its applications. */
 sealed class LeaveRow {
 
@@ -19,4 +21,12 @@ sealed class LeaveRow {
         private fun LeaveApplication.matches(search: String): Boolean = search.isEmpty() ||
                 listOf(name, role, type, reason, days, searchOnly).any { it.contains(search, ignoreCase = true) }
     }
+}
+
+object SameLeaveRow : DiffUtil.ItemCallback<LeaveRow>() {
+    override fun areItemsTheSame(oldItem: LeaveRow, newItem: LeaveRow) =
+        if (oldItem is LeaveRow.Application && newItem is LeaveRow.Application) oldItem.leave.id == newItem.leave.id
+        else oldItem == newItem
+
+    override fun areContentsTheSame(oldItem: LeaveRow, newItem: LeaveRow) = oldItem == newItem
 }

@@ -2668,4 +2668,12 @@
     <string name="sc_home_office">المكتب</string>
     <string name="sc_hol_in">العطلات في %1$s</string>
     <string name="sc_hol_none">لا توجد عطلات في %1$s</string>
+
+    <!-- Leave of the parent -->
+    <string name="sc_lv_signs">معنى العلامات</string>
+    <string name="sc_lv_select_type">اختر نوع الإجازة</string>
+    <string name="sc_lv_edit_request">تعديل الطلب</string>
+    <string name="sc_lv_cancel_request">إلغاء الطلب</string>
+    <string name="sc_lv_search_requests">البحث في طلبات الإجازة</string>
+    <string name="sc_lv_search_history">البحث في سجل الإجازات</string>
 </resources>

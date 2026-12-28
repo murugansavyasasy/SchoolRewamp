@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One leave application of the child (ParentLeaveViews.kt) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/dates"
+        layout="@layout/layout_leave_dates"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/sixteen"
+        android:layout_marginEnd="@dimen/sc_page_gutter" />
+
+    <LinearLayout
+        android:id="@+id/lytDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fifty"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/four"
+        android:paddingEnd="@dimen/four"
+        android:paddingBottom="@dimen/six">
+
+        <TextView
+            android:id="@+id/lblReason"
+            style="@style/SC.Text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/eight"
+            android:layout_weight="1"
+            android:lineHeight="@dimen/twenty_one_sp"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_point_five_sp"
+            tools:text="Casual Leave\nGoing to a wedding" />
+
+        <TextView
+            android:id="@+id/lblStatus"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twele"
+            android:background="@drawable/sc_art_r4"
+            android:drawablePadding="@dimen/five"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/twenty_four"
+            android:paddingStart="@dimen/eight"
+            android:paddingTop="@dimen/two"
+            android:paddingEnd="@dimen/eight"
+            android:paddingBottom="@dimen/two"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="Awaiting" />
+
+        <ImageView
+            android:id="@+id/imgMore"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/sc_tp_more_options"
+            android:padding="@dimen/thirteen"
+            android:src="@drawable/ic_sc_tp_more"
+            app:tint="@color/sc_ink_secondary" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

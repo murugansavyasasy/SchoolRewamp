@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the week on the Attendance page of the parent: its letter and the sign of its attendance -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/fifty"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/eighty_four">
+
+    <View
+        android:id="@+id/viewLine"
+        android:layout_width="@dimen/one"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/sc_nav_hairline" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/thirteen"
+        android:paddingBottom="@dimen/thirteen">
+
+        <TextView
+            android:id="@+id/lblLetter"
+            style="@style/SC.Text.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineHeight="@dimen/eighteen_sp"
+            android:textAlignment="center"
+            android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+            tools:text="M" />
+
+        <TextView
+            android:id="@+id/lblSign"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/nine"
+            android:gravity="center"
+            android:minHeight="@dimen/twenty_six"
+            android:textAlignment="center"
+            android:textSize="@dimen/nineteen_sp"
+            tools:text="P" />
+    </LinearLayout>
+</FrameLayout>

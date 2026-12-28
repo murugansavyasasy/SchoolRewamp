@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Row that opens another page of the parent's Attendance -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_row_press"
+        android:duplicateParentState="true"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fifty_six"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/eight"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/eight">
+
+        <ImageView
+            android:id="@+id/imgLink"
+            android:layout_width="@dimen/twenty_two"
+            android:layout_height="@dimen/twenty_two"
+            android:importantForAccessibility="no"
+            app:tint="@color/sc_primary_strong"
+            tools:src="@drawable/ic_sc_list" />
+
+        <TextView
+            android:id="@+id/lblLink"
+            style="@style/SC.Text.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:layout_weight="1"
+            tools:text="@string/leave_requests" />
+
+        <ImageView
+            android:layout_width="@dimen/sixteen"
+            android:layout_height="@dimen/sixteen"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            app:tint="@color/sc_ink_muted" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

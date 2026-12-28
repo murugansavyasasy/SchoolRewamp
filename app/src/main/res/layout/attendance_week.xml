@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This week on the Attendance page of the parent: today is a column in the brand colour from its date down through
+     the week, and what the signs mean opens below (AttendanceWeekViews.kt) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:id="@+id/viewWeek"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/sc_week_row"
+            app:layout_constraintBottom_toBottomOf="@id/barrierWeek"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lytDate" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrierWeek"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="day1,day2,day3,day4,day5,day6,day7" />
+
+        <View
+            android:id="@+id/viewToday"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/sc_week_today"
+            app:layout_constraintBottom_toBottomOf="@id/barrierWeek"
+            app:layout_constraintEnd_toEndOf="@id/day1"
+            app:layout_constraintStart_toStartOf="@id/day1"
+            app:layout_constraintTop_toTopOf="@id/lytDate" />
+
+        <!-- fits the width of the column, which is a seventh of the page -->
+        <TextView
+            android:id="@+id/lblDate"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/thirty_eight"
+            android:layout_marginTop="@dimen/ten"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="@dimen/two"
+            android:paddingEnd="@dimen/two"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            app:autoSizeMaxTextSize="@dimen/twenty_six_sp"
+            app:autoSizeMinTextSize="@dimen/fourteen_sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintEnd_toEndOf="@id/day1"
+            app:layout_constraintStart_toStartOf="@id/day1"
+            app:layout_constraintTop_toTopOf="@id/lytDate"
+            tools:text="15th" />
+
+        <LinearLayout
+            android:id="@+id/lytDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/twenty_two"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/lblWeekday"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/twenty_six_sp"
+                android:textSize="@dimen/twenty_sp"
+                tools:text="Tuesday" />
+
+            <TextView
+                android:id="@+id/lblMonth"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/twenty_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_point_five_sp"
+                tools:text="December 2026" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/lblHeading"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:lineHeight="@dimen/twenty_sp"
+                    android:text="@string/this_week_status"
+                    android:textSize="@dimen/fifteen_sp" />
+
+                <ImageView
+                    android:id="@+id/imgInfo"
+                    android:layout_width="@dimen/fourty_eight"
+                    android:layout_height="@dimen/fourty_eight"
+                    android:background="@drawable/sc_msg_round_ghost"
+                    android:contentDescription="@string/sc_lv_signs"
+                    android:padding="@dimen/fifteen"
+                    android:src="@drawable/ic_sc_info"
+                    app:tint="@color/sc_primary_strong" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <include
+            android:id="@+id/day1"
+            layout="@layout/item_attendance_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@id/day2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/viewWeek" />
+
+        <include
+            android:id="@+id/day2"
+            layout="@layout/item_attendance_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@id/day3"
+            app:layout_constraintStart_toEndOf="@id/day1"
+            app:layout_constraintTop_toTopOf="@id/viewWeek" />
+
+        <include
+            android:id="@+id/day3"
+            layout="@layout/item_attendance_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@id/day4"
+            app:layout_constraintStart_toEndOf="@id/day2"
+            app:layout_constraintTop_toTopOf="@id/viewWeek" />
+
+        <include
+            android:id="@+id/day4"
+            layout="@layout/item_attendance_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@id/day5"
+            app:layout_constraintStart_toEndOf="@id/day3"
+            app:layout_constraintTop_toTopOf="@id/viewWeek" />
+
+        <include
+            android:id="@+id/day5"
+            layout="@layout/item_attendance_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@id/day6"
+            app:layout_constraintStart_toEndOf="@id/day4"
+            app:layout_constraintTop_toTopOf="@id/viewWeek" />
+
+        <include
+            android:id="@+id/day6"
+            layout="@layout/item_attendance_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@id/day7"
+            app:layout_constraintStart_toEndOf="@id/day5"
+            app:layout_constraintTop_toTopOf="@id/viewWeek" />
+
+        <include
+            android:id="@+id/day7"
+            layout="@layout/item_attendance_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/day6"
+            app:layout_constraintTop_toTopOf="@id/viewWeek" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:id="@+id/lytSigns"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone"
+        app:flexWrap="wrap"
+        tools:visibility="visible" />
+</LinearLayout>

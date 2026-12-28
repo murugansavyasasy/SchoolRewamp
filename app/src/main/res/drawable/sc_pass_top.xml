@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top of the out pass, in the brand colour -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:topLeftRadius="@dimen/twele" android:topRightRadius="@dimen/twele" />
+    <solid android:color="@color/sc_primary_strong" />
+</shape>

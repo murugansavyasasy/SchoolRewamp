@@ -2593,4 +2593,12 @@
     <string name="sc_home_office">Office</string>
     <string name="sc_hol_in">Holidays in %1$s</string>
     <string name="sc_hol_none">No holidays in %1$s</string>
+
+    <!-- Leave of the parent -->
+    <string name="sc_lv_signs">What the signs mean</string>
+    <string name="sc_lv_select_type">Select a leave type</string>
+    <string name="sc_lv_edit_request">Edit request</string>
+    <string name="sc_lv_cancel_request">Cancel request</string>
+    <string name="sc_lv_search_requests">Search leave requests</string>
+    <string name="sc_lv_search_history">Search leave history</string>
 </resources>
