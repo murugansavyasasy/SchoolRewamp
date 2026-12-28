@@ -125,6 +125,7 @@
                 android:paddingStart="@dimen/twenty"
                 android:paddingEnd="@dimen/twenty"
                 android:text="@string/next"
+                android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="@dimen/fifteen_sp" />
         </LinearLayout>

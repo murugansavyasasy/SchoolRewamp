@@ -2552,4 +2552,12 @@
         <item quantity="one">%1$d दिन पहले</item>
         <item quantity="other">%1$d दिन पहले</item>
     </plurals>
+
+    <!-- Parent home and holidays -->
+    <string name="sc_home_every_day">हर दिन</string>
+    <string name="sc_home_from_school">स्कूल की ओर से</string>
+    <string name="sc_home_learning">पढ़ाई</string>
+    <string name="sc_home_office">कार्यालय</string>
+    <string name="sc_hol_in">%1$s की छुट्टियाँ</string>
+    <string name="sc_hol_none">%1$s में कोई छुट्टी नहीं है</string>
 </resources>

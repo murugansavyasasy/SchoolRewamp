@@ -1,7 +1,6 @@
 package com.vs.schoolmessenger.Dashboard.Fragments
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -38,25 +37,9 @@ class HolidaysFragment : Fragment(), View.OnClickListener {
         userDetails = SharedPreference.getUserDetails(requireActivity())
         isStaffDetails = SharedPreference.getStaffDetails(requireActivity())
 
-        if (Constant.isParentChoose) {
-            val isChildDetails = SharedPreference.getChildDetails(requireActivity())
-            isAccessToken = isChildDetails?.access_token
-            Log.d("Log", "child " + isAccessToken)
-
-        } else {
-
-            if (userDetails?.staff_role.equals(Constant.isStaffRole)) {
-                isAccessToken = isStaffDetails!!.access_token
-                Log.d("Log", "staff " + isAccessToken)
-
-            } else {
-                //even multiple role comes like mutiple school principal or single school principal we directly use the first school token
-                isAccessToken = userDetails!!.staff_details.get(0).access_token
-                Log.d("Log", "principal " + isAccessToken)
-
-            }
-        }
-
+        // Staff with several schools: the first school's token, as the holidays are the same page for all
+        isAccessToken = if (userDetails?.staff_role.equals(Constant.isStaffRole)) isStaffDetails?.access_token
+        else userDetails?.staff_details?.firstOrNull()?.access_token
 
         loadHolidayData()
         loadCalendarFragment()
@@ -80,7 +63,7 @@ class HolidaysFragment : Fragment(), View.OnClickListener {
     }
 
     private fun loadHolidayData() {
-        appViewModel!!.IsGetHolidayReport(isAccessToken!!, requireActivity())
+        appViewModel?.IsGetHolidayReport(isAccessToken.orEmpty(), requireActivity())
     }
 
     private fun loadCalendarFragment() {

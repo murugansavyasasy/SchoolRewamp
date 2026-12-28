@@ -15,6 +15,13 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.drawable.Drawable
+import android.view.animation.PathInterpolator
+import androidx.core.view.isInvisible
+import com.bumptech.glide.request.target.DrawableImageViewTarget
+import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.className
+import com.vs.schoolmessenger.Dashboard.School.DashboardMenuIcons
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
@@ -30,12 +37,14 @@ import android.view.ViewTreeObserver
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
@@ -85,6 +94,8 @@ import com.vs.schoolmessenger.Parent.StudentLibrary.StudentLibrary
 import com.vs.schoolmessenger.Parent.Timetable.TimeTable
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.School.Library.LibraryActivity
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FestivalPopup
@@ -148,14 +159,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         userDetails = SharedPreference.getUserDetails(requireActivity())
         mobile_number = SharedPreference.getMobileNumber(requireActivity()).toString()
         access_token = childDetails!!.access_token
-        binding.username.text = childDetails!!.name
-        binding.lblSchoolName.text = childDetails!!.school_name
-        if (childDetails!!.school_logo_url != "") {
-            Glide.with(this)
-                .load(childDetails!!.school_logo_url)
-                .error(R.drawable.school_sample)
-                .into(binding.profileImage)
-        }
+        showChild()
         Constant.checkBiometricSupport(requireActivity())
         appViewModel = ViewModelProvider(this)[App::class.java]
         appViewModel!!.init()
@@ -182,12 +186,6 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 access_token, Constant.parent, requireActivity()
             )
         }
-        binding.profileImage.setOnClickListener {
-            val imageUrl = childDetails!!.school_logo_url
-            if (imageUrl.isNullOrEmpty()) return@setOnClickListener
-            Constant.showImagePreview(requireContext(),imageUrl)
-        }
-        binding.imgBurgerMenu.setOnClickListener(this)
         binding.imgBurgerMenu.setOnClickListener {
             (activity as? ParentDashboard)?.openDrawer()
         }
@@ -198,7 +196,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         binding.lottieWhatsNew.visibility =
             if (isNewFeatureAvailable()) View.VISIBLE else View.GONE
         binding.lottieWhatsNew.setOnClickListener { onNewFeatureClicked() }
-        // Design: the What's New pill is always shown and opens the same screen; only the sparkle marks "new"
+        // The What's New button is always shown; only the sparkle marks something new
         binding.lnrWhatsNew.setOnClickListener { onNewFeatureClicked() }
         // dimBackground: grey out the rest of the screen so the focus is on the button + bubble
         whatsNewShowcase = WhatsNewShowcase(
@@ -209,94 +207,61 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         }
 
         appViewModel!!.isDashBoardData?.observe(requireActivity()) { response ->
-            if (response != null) {
-                val status = response.status
-                response.message
-                if (status) {
-                    val isDashboardResponse = response.data
-                    isParentDashBoardData = isDashboardResponse
-
-                    // festival first, so a birthday popup (if any) sits on top of it
-                    if (isDashboardResponse.isNotEmpty() && isDashboardResponse[0].is_festival) {
-                        FestivalPopup.show(requireActivity(), isDashboardResponse[0].festival_details)
-                    }
-
-                    if (isDashboardResponse.isNotEmpty() && isDashboardResponse[0].is_birthday) {
-                        showBirthdayPopup()
-                    }
-
-                    isParentContactDetails = isParentDashBoardData!![0].contactDetails
-                    isParentMenuDetails = isParentDashBoardData!![0].menus
-                    FrequentParentlyUsedMenuItems = isParentDashBoardData!![0].frequently_used
-                    allMenuItems = isParentMenuDetails!!
-
-                    originalMenuList.clear()
-                    originalMenuList.addAll(isParentMenuDetails!!)
-
-                    //Hardcode from here
-                    //Added the hardcode data
-                    originalMenuList.add(
-                        MenuDetail(
-                            id = Constant.M_LIBRARY,
-                            name = "Library",
-                            description = "The new library module"
-                        )
-                    )
-
-
-                    filteredMenuList.clear()
-                    filteredMenuList.addAll(originalMenuList)
-
-                    allMenuItems = filteredMenuList
-
-
-                    //We are saving the menu name in list to use anywhere
-                    Constant.setMenuNames(allMenuItems)
-                    isLoadData()
-                    setupRecyclerView()
-                    val safeActivity = activity ?: return@observe
-
-                    appViewModel!!.isDashBoardCountData(
-                        access_token, Constant.parent, safeActivity
-                    )
-                    
-
-                    Log.d("isMenuDetails", isParentMenuDetails!!.size.toString())
-
-                }
+            val safeActivity = activity ?: return@observe
+            val dashboard = response?.takeIf { it.status }?.data?.firstOrNull()
+            if (dashboard == null) {
+                onMenusFailed(response?.message)
+                return@observe
             }
+            isParentDashBoardData = response.data
+
+            // festival first, so a birthday popup (if any) sits on top of it
+            if (dashboard.is_festival) FestivalPopup.show(safeActivity, dashboard.festival_details)
+            if (dashboard.is_birthday) showBirthdayPopup()
+
+            isParentContactDetails = dashboard.contactDetails
+            isParentMenuDetails = dashboard.menus
+            FrequentParentlyUsedMenuItems = dashboard.frequently_used
+
+            originalMenuList.clear()
+            originalMenuList.addAll(isParentMenuDetails.orEmpty())
+            // The dashboard API does not send the library yet; once it does, only its own entry is shown
+            if (originalMenuList.none { it.id == Constant.M_LIBRARY }) {
+                originalMenuList.add(MenuDetail(Constant.M_LIBRARY, getString(R.string.lib_title), getString(R.string.lib_subtitle)))
+            }
+            filteredMenuList.clear()
+            filteredMenuList.addAll(originalMenuList)
+            allMenuItems = filteredMenuList
+
+            //We are saving the menu name in list to use anywhere
+            Constant.setMenuNames(allMenuItems)
+            binding.lytEmpty.root.isVisible = false
+            binding.gridRecyclerView.isVisible = true
+            isLoadData()
+            setupRecyclerView()
+            appViewModel!!.isDashBoardCountData(access_token, Constant.parent, safeActivity)
         }
 
         appViewModel!!.isDashBoardCountData?.observe(requireActivity()) { response ->
-            if (response != null) {
-                val safeActivity = activity ?: return@observe
-
-                Constant.hideLoadingEnable(safeActivity)
-                // screen is touchable again -> the showcase can be closed by a tap
-                // (it waits while the guided tour is still to be shown)
-                if (!isTourPending()) showWhatsNewShowcaseIfNeeded()
-                val status = response.status
-                response.message
-                if (status) {
-                    val isDashboardResponse = response.data
-                    isDashBoardCountData = isDashboardResponse
-                    isParentMenuCountDetails = isDashBoardCountData!![0].menu_details
-                    // isGetAds()
-                    isLoadData()
-                    setupRecyclerView()
-                    startTourIfNeeded()
-                } else {
-                    // Count API said no: no tour this time, so the coach mark is not held back by it
-                    showWhatsNewShowcaseIfNeeded()
-
-                }
+            if (activity == null) return@observe
+            finishLoading()
+            // screen is touchable again -> the showcase can be closed by a tap
+            // (it waits while the guided tour is still to be shown)
+            if (!isTourPending()) showWhatsNewShowcaseIfNeeded()
+            val counts = response?.takeIf { it.status }?.data?.firstOrNull()
+            if (counts != null) {
+                isDashBoardCountData = response.data
+                isParentMenuCountDetails = counts.menu_details
+                isLoadData()
+                setupRecyclerView()
             }
+            startTourIfNeeded()
         }
 
         adSlider = AdSlider(
             binding.lytAds, binding.adViewPager, binding.adDotsIndicator, binding.imgCloseAd
         )
-        // Design: the banner sits under Communication, inside the menu list. Take it out of the page here;
+        // The banner sits under "From the school", inside the menu list. Take it out of the page here;
         // the menu adapter places it once the dashboard data arrives (isLoadData).
         (binding.lytAds.parent as? ViewGroup)?.removeView(binding.lytAds)
 
@@ -353,6 +318,85 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         Constant.showLoadingDisableScreen(requireActivity())
     }
 
+    private fun showChild() {
+        val child = childDetails ?: return
+        binding.username.text = child.name
+        binding.lblSchoolName.text = child.school_name
+        binding.lblClass.text = child.className
+        binding.lblClass.isVisible = child.className.isNotEmpty()
+        binding.lblInitials.text = Constant.getFirstLetters(child.name)
+        // Without a photo, or when it cannot be loaded, the child's initials stand in its place
+        showPicture(child.profile, binding.profileImage) { isShown ->
+            binding.profileImage.isInvisible = !isShown
+            binding.lblInitials.isVisible = !isShown
+        }
+        showPicture(child.school_logo_url, binding.imgSchoolLogo) { binding.imgSchoolLogo.isVisible = it }
+        binding.lblFrequentlyUsed.lblSectionTitle.setText(R.string.sc_frequently_used)
+        if (requireContext().isLargeText) makeRoomForLargeText()
+    }
+
+    /** The name goes below the buttons, and the header scrolls with the page so that the menus stay reachable. */
+    private fun makeRoomForLargeText() {
+        binding.lnrName.updateLayoutParams<RelativeLayout.LayoutParams> {
+            removeRule(RelativeLayout.START_OF)
+            removeRule(RelativeLayout.END_OF)
+            removeRule(RelativeLayout.CENTER_VERTICAL)
+            addRule(RelativeLayout.BELOW, R.id.imgBurgerMenu)
+            marginStart = resources.getDimensionPixelSize(R.dimen.six)
+            marginEnd = resources.getDimensionPixelSize(R.dimen.twele)
+        }
+        binding.lnrSearchBar.stackOnLargeText()
+
+        val header = binding.lnrHeaderBlock
+        binding.main.removeView(header)
+        (binding.frmSchool.parent as ViewGroup).addView(header, 0)
+        header.isFocusableInTouchMode = true // first focus, so the page opens at its top
+    }
+
+    /** Loads [url] into [view], a tap enlarges it. [onResult] gets false when there is no picture to show. */
+    private fun showPicture(url: String?, view: ImageView, onResult: (isShown: Boolean) -> Unit) {
+        onResult(!url.isNullOrBlank())
+        if (url.isNullOrBlank()) return
+        view.setOnClickListener { Constant.showImagePreview(requireContext(), url) }
+        Glide.with(this).load(url).into(object : DrawableImageViewTarget(view) {
+            override fun onLoadFailed(errorDrawable: Drawable?) {
+                super.onLoadFailed(errorDrawable)
+                onResult(false)
+            }
+        })
+    }
+
+    private fun onMenusFailed(message: String?) {
+        finishLoading()
+        if (originalMenuList.isNotEmpty()) {
+            isLoadData()
+            return
+        }
+        binding.gridRecyclerView.isVisible = false
+        binding.lytEmpty.showSign(
+            message.takeUnless { it.isNullOrBlank() } ?: getString(R.string.something_went_wrong_please_try_again_later),
+            icon = R.drawable.ic_sc_squares_four_duo
+        ) {
+            activity?.let { Constant.showLoadingDisableScreen(it) }
+            binding.lytEmpty.root.isVisible = false
+            binding.gridRecyclerView.isVisible = true
+            isDashBoardData()
+        }
+    }
+
+    private fun finishLoading() {
+        activity?.let { Constant.hideLoadingEnable(it) }
+        if (!binding.imgBus.isVisible) driveBusIn()
+    }
+
+    /** Design: the bus drives up to the school once, when the page is ready. */
+    private fun driveBusIn() = with(binding.imgBus) {
+        translationX = -resources.getDimension(R.dimen.one_fifty)
+        isVisible = true
+        animate().translationX(0f).setStartDelay(BUS_DELAY).setDuration(BUS_DURATION)
+            .setInterpolator(PathInterpolator(0.2f, 0.7f, 0.2f, 1f)).start()
+    }
+
     private fun filterDashboardMenu(query: String) {
         filteredMenuList.clear()
 
@@ -373,13 +417,13 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         if (filteredMenuList.isEmpty()) {
             binding.gridRecyclerView.visibility = View.GONE
-            binding.rytNORecordFound.visibility = View.VISIBLE
+            binding.lytEmpty.showSign(getString(R.string.sc_no_menu_found))
         } else {
             binding.gridRecyclerView.visibility = View.VISIBLE
-            binding.rytNORecordFound.visibility = View.GONE
+            binding.lytEmpty.root.isVisible = false
         }
 
-        isMenuAdapter!!.updateList(filteredMenuList)
+        isMenuAdapter?.updateList(filteredMenuList)
     }
 
 
@@ -611,7 +655,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         if (!FrequentParentlyUsedMenuItems.isNullOrEmpty()) {
             binding.autoScrollRecyclerView.visibility = View.VISIBLE
-            binding.lblFrequentlyUsed.visibility = View.VISIBLE
+            binding.lblFrequentlyUsed.root.visibility = View.VISIBLE
 
             layoutManager =
                 LinearLayoutManager(safeActivity, LinearLayoutManager.HORIZONTAL, false)
@@ -620,7 +664,8 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
             adapter = AutoScrollAdapterWithDots(
                 FrequentParentlyUsedMenuItems!!,
                 isParentMenuCountDetails,
-                this
+                this,
+                DashboardMenuIcons::parentIconFor
             )
             binding.autoScrollRecyclerView.adapter = adapter
 
@@ -633,7 +678,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
         } else {
             binding.autoScrollRecyclerView.visibility = View.GONE
-            binding.lblFrequentlyUsed.visibility = View.GONE
+            binding.lblFrequentlyUsed.root.visibility = View.GONE
         }
 
     }
@@ -648,6 +693,8 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
     private fun isLoadData() {
         val safeActivity = activity ?: return
+        // The guided tour points at the rows on the screen; a late answer must not replace them
+        if (dashboardTour?.isShowing == true) return
 
         isMenuAdapter = ChildMenuAdapter(
             safeActivity,
@@ -657,7 +704,6 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
             Constant.isShimmerViewDisable
         )
 
-        // Redesign: sectioned menu (Communication / Attendance / Academics / More)
         binding.gridRecyclerView.layoutManager =
             DashboardMenuAdapter.gridLayoutManager(safeActivity, isMenuAdapter!!)
         binding.gridRecyclerView.adapter = isMenuAdapter
@@ -703,10 +749,11 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 startActivity(intent)
             }
 
-            // Design: one search field. Search swaps the Search | What's new row for the field; X swaps back.
+            // One search field: it takes the place of the button row, and X brings the row back
             R.id.imgSearch -> {
                 binding.lnrSearchBar.visibility = View.GONE
                 binding.rytsearch.visibility = View.VISIBLE
+                binding.frmSchool.isVisible = false
                 binding.edtSearch.requestFocus()
             }
 
@@ -715,6 +762,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                 binding.edtSearch.text.clear()
                 binding.rytsearch.visibility = View.GONE
                 binding.lnrSearchBar.visibility = View.VISIBLE
+                binding.frmSchool.isVisible = true
             }
         }
     }
@@ -785,6 +833,7 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
     }
 
     override fun onDestroyView() {
+        binding.imgBus.animate().cancel()
         adSlider?.stop()
         adSlider = null
         stopWatchingPopups()
@@ -965,5 +1014,10 @@ class ParentHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
         }
         // menu id goes with the Intent -> the menu screen loads its own ads (MenuAds.kt)
         intent?.let { requireActivity().startActivity(MenuAds.putMenuId(it, data.id)) }
+    }
+
+    private companion object {
+        const val BUS_DELAY = 200L
+        const val BUS_DURATION = 1500L
     }
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Heading of a menu group on the parent home, on an ink line (DashboardMenuAdapter, Frequently used) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/ten"
+    android:layout_marginEnd="@dimen/ten"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/eighteen">
+
+    <TextView
+        android:id="@+id/lblSectionTitle"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:lineHeight="@dimen/twenty_sp"
+        android:paddingBottom="@dimen/seven"
+        android:textSize="@dimen/fifteen_sp"
+        tools:text="@string/sc_home_every_day" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one_point_five"
+        android:background="@color/sc_ink" />
+</LinearLayout>

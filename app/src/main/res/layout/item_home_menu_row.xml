@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two menus side by side on the parent home, ruled like a timetable (DashboardMenuAdapter).
+     One menu per row with a large text. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/ten"
+    android:layout_marginEnd="@dimen/ten"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:minHeight="@dimen/fifty_six"
+        android:orientation="horizontal">
+
+        <include
+            android:id="@+id/cellStart"
+            layout="@layout/item_home_menu_cell"
+            android:layout_width="@dimen/zero"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <View
+            android:id="@+id/viewCellLine"
+            android:layout_width="@dimen/one"
+            android:layout_height="match_parent"
+            android:background="@color/sc_nav_hairline" />
+
+        <include
+            android:id="@+id/cellEnd"
+            layout="@layout/item_home_menu_cell"
+            android:layout_width="@dimen/zero"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

@@ -50,4 +50,14 @@ object DashboardMenuIcons {
         Constant.M_EXAMREVIEW -> R.drawable.ic_sc_magnifying_glass_duo
         else -> R.drawable.ic_sc_squares_four_duo
     }
+
+    /** The parent home has its own sign for these menus. */
+    fun parentIconFor(menuId: Int): Int = when (menuId) {
+        Constant.M_COMMUNICATION -> R.drawable.ic_sc_envelope_simple_duo
+        Constant.M_NOTICEBOARD -> R.drawable.ic_sc_nb_megaphone_duo
+        Constant.M_HOMEWORK -> R.drawable.ic_sc_note_pencil_duo
+        Constant.M_QUIZ_EXAM -> R.drawable.ic_sc_question_duo
+        Constant.M_LSRW -> R.drawable.ic_sc_headphones_duo
+        else -> iconFor(menuId)
+    }
 }

@@ -32,7 +32,9 @@ import android.widget.PopupWindow
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.splashscreen.SplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -46,6 +48,7 @@ import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Splash.Splash
 import com.vs.schoolmessenger.CommonScreens.Ads.MenuAds
 import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
+import com.vs.schoolmessenger.Dashboard.Fragments.ParentHolidaysFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.ParentHomeFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.ParentProfileRewampFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.SchoolProfileRewampFragment
@@ -745,7 +748,7 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             updateNavBar(icon_home)
         }
         nav_help.setOnClickListener {
-            loadFragment(this, HolidaysFragment())
+            loadFragment(this, if (Constant.isParentChoose) ParentHolidaysFragment() else HolidaysFragment())
             updateNavBar(icon_help)
         }
         nav_settings.setOnClickListener {
@@ -833,6 +836,8 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         findViewById<ImageView>(R.id.icon_help).background = null
         findViewById<ImageView>(R.id.icon_home).background = null
 
+        showFilledTab(selectedItemId)
+
         // Set color for selected icon
 
         when (selectedItemId) {
@@ -890,6 +895,20 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    /** Design: the chosen tab has a filled icon and a bold name. */
+    private fun showFilledTab(selectedItemId: Int) {
+        fun show(iconId: Int, labelId: Int, @DrawableRes icon: Int, @DrawableRes filledIcon: Int) {
+            val isChosen = iconId == selectedItemId
+            findViewById<ImageView>(iconId).setImageResource(if (isChosen) filledIcon else icon)
+            findViewById<TextView>(labelId).typeface =
+                ResourcesCompat.getFont(this, if (isChosen) R.font.app_font_bold else R.font.app_font_medium)
+        }
+        show(R.id.icon_home, R.id.lblHome, R.drawable.ic_sc_house, R.drawable.ic_sc_house_fill)
+        show(R.id.icon_help, R.id.lblHelp, R.drawable.ic_sc_calendar_star, R.drawable.ic_sc_calendar_star_fill)
+        show(R.id.icon_settings, R.id.lblSettings, R.drawable.ic_sc_gear, R.drawable.ic_sc_gear_fill)
+        show(R.id.icon_profile, R.id.lblProfile, R.drawable.ic_sc_user_circle, R.drawable.ic_sc_user_circle_fill)
     }
 
     private fun zoomOutToZoomIn(imageView: ImageView, duration: Long = 500) {

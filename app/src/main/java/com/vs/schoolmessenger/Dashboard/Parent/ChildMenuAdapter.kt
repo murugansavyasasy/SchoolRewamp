@@ -6,7 +6,7 @@ import com.vs.schoolmessenger.CommonScreens.MenuDetails.MenuCountDetail
 import com.vs.schoolmessenger.CommonScreens.MenuDetails.MenuDetail
 import com.vs.schoolmessenger.Dashboard.School.DashboardMenuAdapter
 
-/** Parent home menu (redesign): sectioned layout from [DashboardMenuAdapter]. */
+/** Parent home menu: the parent groups of [DashboardMenuAdapter]. */
 class ChildMenuAdapter(
     context: Context,
     listener: MenuClickListener,

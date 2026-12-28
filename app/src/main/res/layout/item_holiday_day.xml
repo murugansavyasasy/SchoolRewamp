@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Day of the parent's holiday calendar (HolidayMonthAdapter): the lines are the background showing through -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/sc_nav_hairline">
+
+    <LinearLayout
+        android:id="@+id/lnrDay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/one"
+        android:layout_marginTop="@dimen/one"
+        android:minHeight="@dimen/sixty_three"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/six"
+        android:paddingTop="@dimen/six">
+
+        <TextView
+            android:id="@+id/lblDay"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/sc_primary_strong"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:minWidth="@dimen/twenty_eight"
+            android:minHeight="@dimen/twenty_eight"
+            android:textAlignment="center"
+            android:textSize="@dimen/fifteen_sp" />
+
+        <ImageView
+            android:id="@+id/imgHoliday"
+            android:layout_width="@dimen/fourteen"
+            android:layout_height="@dimen/fourteen"
+            android:layout_marginStart="@dimen/seven"
+            android:layout_marginTop="@dimen/two"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_star_fill"
+            android:tint="@color/sc_danger"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

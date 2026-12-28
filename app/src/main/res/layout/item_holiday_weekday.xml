@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Name of a weekday above the parent's holiday calendar -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/SC.Text.Medium"
+    android:layout_width="@dimen/zero"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center"
+    android:minHeight="@dimen/thirty"
+    android:textAlignment="center"
+    android:textColor="@color/sc_ink_secondary"
+    android:textSize="@dimen/thirteen_sp" />

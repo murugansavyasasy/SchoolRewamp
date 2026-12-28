@@ -2585,4 +2585,12 @@
         <item quantity="one">%1$d day ago</item>
         <item quantity="other">%1$d days ago</item>
     </plurals>
+
+    <!-- Parent home and holidays -->
+    <string name="sc_home_every_day">Every day</string>
+    <string name="sc_home_from_school">From the school</string>
+    <string name="sc_home_learning">Learning</string>
+    <string name="sc_home_office">Office</string>
+    <string name="sc_hol_in">Holidays in %1$s</string>
+    <string name="sc_hol_none">No holidays in %1$s</string>
 </resources>

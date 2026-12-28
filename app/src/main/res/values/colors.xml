@@ -1071,4 +1071,10 @@
     <color name="sc_hw_stitch">#F1DEC2</color>
     <color name="sc_hw_page_edge">#D9C3A0</color>
     <color name="sc_hw_eraser">#F29BA6</color>
+
+    <!-- Parent home picture and holiday calendar -->
+    <color name="sc_home_tree">#CFE6D9</color>
+    <color name="sc_home_tree_dark">#BFDCCB</color>
+    <color name="sc_home_bus">#F0B849</color>
+    <color name="sc_hol_sunday">#FFF8F7</color>
 </resources>

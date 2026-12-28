@@ -18,8 +18,8 @@ class AutoScrollAdapterWithDots(
     private var items: List<MenuDetail>,
     private var itemCountList: ArrayList<MenuCountDetail>?,
     private var listener: MenuClickListener,
-
-    ) : RecyclerView.Adapter<AutoScrollAdapterWithDots.ViewHolder>() {
+    private val iconFor: (Int) -> Int = DashboardMenuIcons::iconFor
+) : RecyclerView.Adapter<AutoScrollAdapterWithDots.ViewHolder>() {
 
     fun updateList(newItems: List<MenuDetail>) {
         items = newItems
@@ -36,7 +36,7 @@ class AutoScrollAdapterWithDots(
         when (holder) {
             is ViewHolder -> {
                 items.getOrNull(position)?.let { item ->
-                    holder.bind(item, position, itemCountList, listener)
+                    holder.bind(item, position, itemCountList, listener, iconFor)
                 }
             }
         }
@@ -58,7 +58,8 @@ class AutoScrollAdapterWithDots(
             item: MenuDetail,
             position: Int,
             itemCountList: ArrayList<MenuCountDetail>?,
-            listener: MenuClickListener
+            listener: MenuClickListener,
+            iconFor: (Int) -> Int
         ) {
             itemText.text = item.name
 
@@ -79,7 +80,7 @@ class AutoScrollAdapterWithDots(
             }
 
             // Redesign: same duotone icon as the menu sections; the soft icon box is in the layout
-            itemImage.setImageResource(DashboardMenuIcons.iconFor(item.id))
+            itemImage.setImageResource(iconFor(item.id))
 
             // safe click listener
             itemView.setOnClickListener {

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parent home: the school bus that drives up to the school. Decorative. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="58dp"
+    android:height="34dp"
+    android:viewportWidth="58"
+    android:viewportHeight="34">
+    <path
+        android:fillColor="@color/sc_home_bus"
+        android:pathData="M5,0h48a5,5 0 0 1 5,5v17a5,5 0 0 1 -5,5h-48a5,5 0 0 1 -5,-5v-17a5,5 0 0 1 5,-5z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M6.5,4h7.0a1.5,1.5 0 0 1 1.5,1.5v6.0a1.5,1.5 0 0 1 -1.5,1.5h-7.0a1.5,1.5 0 0 1 -1.5,-1.5v-6.0a1.5,1.5 0 0 1 1.5,-1.5zM19.5,4h7.0a1.5,1.5 0 0 1 1.5,1.5v6.0a1.5,1.5 0 0 1 -1.5,1.5h-7.0a1.5,1.5 0 0 1 -1.5,-1.5v-6.0a1.5,1.5 0 0 1 1.5,-1.5zM32.5,4h7.0a1.5,1.5 0 0 1 1.5,1.5v6.0a1.5,1.5 0 0 1 -1.5,1.5h-7.0a1.5,1.5 0 0 1 -1.5,-1.5v-6.0a1.5,1.5 0 0 1 1.5,-1.5zM46.5,4h10.0a1.5,1.5 0 0 1 1.5,1.5v7.0a1.5,1.5 0 0 1 -1.5,1.5h-10.0a1.5,1.5 0 0 1 -1.5,-1.5v-7.0a1.5,1.5 0 0 1 1.5,-1.5z" />
+    <path
+        android:fillColor="@color/sc_ink"
+        android:pathData="M7.5,28a5.5,5.5 0 1 0 11.0,0a5.5,5.5 0 1 0 -11.0,0zM39.5,28a5.5,5.5 0 1 0 11.0,0a5.5,5.5 0 1 0 -11.0,0z" />
+</vector>

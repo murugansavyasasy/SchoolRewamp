@@ -32,3 +32,7 @@ data class ChildDetails(
     val is_not_allow: Boolean,
 
 )
+
+/** "III - A"; empty when the server sent neither the standard nor the section. */
+val ChildDetails.className: String
+    get() = listOfNotNull(standard_name, section_name).filter { it.isNotBlank() }.joinToString(" - ")

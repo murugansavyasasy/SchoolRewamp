@@ -323,11 +323,8 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
                     // isGetAds()
                     isLoadData()
                     setupRecyclerView()
-                    startTourIfNeeded()
-                } else {
-                    // Count API said no: no tour this time, so the coach mark is not held back by it
-                    showWhatsNewShowcaseIfNeeded()
                 }
+                startTourIfNeeded()
             }
         }
 
@@ -709,6 +706,8 @@ class SchoolHomeFragment : Fragment(), View.OnClickListener, MenuClickListener {
 
     private fun isLoadData() {
         val safeActivity = activity ?: return
+        // The guided tour points at the rows on the screen; a late answer must not replace them
+        if (dashboardTour?.isShowing == true) return
 
         isMenuAdapter = SchoolMenuAdapter(
             safeActivity,

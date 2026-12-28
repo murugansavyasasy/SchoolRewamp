@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One menu of the parent home: icon with a red dot for unread items, and the name -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lnrTile"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/sc_dash_row_press"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/fifty_six"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/six"
+    android:paddingBottom="@dimen/eight">
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/itemIcon"
+            android:layout_width="@dimen/twenty_six"
+            android:layout_height="@dimen/twenty_six"
+            android:importantForAccessibility="no" />
+
+        <View
+            android:id="@+id/imgReadCount"
+            android:layout_width="@dimen/ten"
+            android:layout_height="@dimen/ten"
+            android:layout_gravity="top|end"
+            android:background="@drawable/bg_red_circle"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/itemTitle"
+        style="@style/SC.Text.Bold"
+        android:layout_width="@dimen/zero"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/eleven"
+        android:layout_weight="1"
+        android:lineHeight="@dimen/nineteen_sp"
+        android:textSize="@dimen/sc_tp_name_sp"
+        tools:text="@string/sc_section_attendance" />
+</LinearLayout>

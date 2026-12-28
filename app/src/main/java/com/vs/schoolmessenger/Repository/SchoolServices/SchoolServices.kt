@@ -415,12 +415,7 @@ class SchoolServices {
                     Log.d(
                         "isGetCountryList", response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isDashBoard.postValue(response.body())
-                        }
-                    }
+                    isDashBoard.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<DashboardResponse?>, t: Throwable) {
@@ -443,12 +438,7 @@ class SchoolServices {
                     Log.d(
                         "isGetCountryList", response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isDashBoardCount.postValue(response.body())
-                        }
-                    }
+                    isDashBoardCount.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<DashboardCountResponse?>, t: Throwable) {

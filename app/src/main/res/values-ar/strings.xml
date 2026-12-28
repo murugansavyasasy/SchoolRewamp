@@ -2660,4 +2660,12 @@
         <item quantity="many">قبل %1$d يومًا</item>
         <item quantity="other">قبل %1$d يوم</item>
     </plurals>
+
+    <!-- Parent home and holidays -->
+    <string name="sc_home_every_day">كل يوم</string>
+    <string name="sc_home_from_school">من المدرسة</string>
+    <string name="sc_home_learning">التعلّم</string>
+    <string name="sc_home_office">المكتب</string>
+    <string name="sc_hol_in">العطلات في %1$s</string>
+    <string name="sc_hol_none">لا توجد عطلات في %1$s</string>
 </resources>

@@ -40,7 +40,7 @@ import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.Login
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
 import com.vs.schoolmessenger.Dashboard.Combination.PrioritySelection
-import com.vs.schoolmessenger.Dashboard.Fragments.HolidaysFragment
+import com.vs.schoolmessenger.Dashboard.Fragments.ParentHolidaysFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.ParentHomeFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.Profile.ParentProfileRewampFragment
 import com.vs.schoolmessenger.Dashboard.Fragments.SettingsFragment
@@ -131,26 +131,7 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
         isHomeMenuBackgroundChange()
 
         val menu = navigationView.menu
-        val menuItem = menu.findItem(R.id.role_click)
-        if (userDetails!!.is_parent && userDetails!!.is_staff) {
-            menuItem.isVisible = true  // show
-        } else if (userDetails!!.is_parent) {
-            if (userDetails!!.child_details.size > 1) {
-                menuItem.isVisible = true  // show
-            } else {
-                menuItem.isVisible = false  // hide
-            }
-        } else if (userDetails!!.is_staff) {
-            if (userDetails!!.staff_role.equals(Constant.isStaffRole)) {
-                if (userDetails!!.staff_details.size > 1) {
-                    menuItem.isVisible = true  // show
-                } else {
-                    menuItem.isVisible = false  // hide
-                }
-            } else {
-                menuItem.isVisible = false
-            }
-        }
+        menu.findItem(R.id.role_click).isVisible = canChooseRole()
 
         headerBinding.imgProfile.setOnClickListener {
             val imageUrl = childDetails?.profile
@@ -184,14 +165,12 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
                 }
 
                 R.id.help_click -> {
-                    loadFragment(this, HolidaysFragment())
+                    loadFragment(this, ParentHolidaysFragment())
                     updateNavBar(R.id.icon_help)
                 }
 
                 R.id.role_click -> {
-                    val intent = Intent(this, PrioritySelection::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
+                    openRoleSelection()
                 }
 
                 R.id.log_out -> {
@@ -257,6 +236,21 @@ class ParentDashboard : BaseActivity<ChildDashboardBinding>(), View.OnClickListe
 
     override fun onClick(v: View?) {
 
+    }
+
+    /** More than one child or school, or both a parent and a member of the staff. */
+    private fun canChooseRole(): Boolean {
+        val user = userDetails ?: return false
+        return when {
+            user.is_parent && user.is_staff -> true
+            user.is_parent -> user.child_details.size > 1
+            user.is_staff -> user.staff_role == Constant.isStaffRole && user.staff_details.size > 1
+            else -> false
+        }
+    }
+
+    private fun openRoleSelection() {
+        startActivity(Intent(this, PrioritySelection::class.java).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK))
     }
 
     private fun isShowLogoutPopup() {

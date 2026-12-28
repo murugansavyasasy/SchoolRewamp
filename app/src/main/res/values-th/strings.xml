@@ -2522,4 +2522,12 @@
     <plurals name="sc_iw_days_ago">
         <item quantity="other">%1$d วันที่แล้ว</item>
     </plurals>
+
+    <!-- Parent home and holidays -->
+    <string name="sc_home_every_day">ทุกวัน</string>
+    <string name="sc_home_from_school">จากโรงเรียน</string>
+    <string name="sc_home_learning">การเรียนรู้</string>
+    <string name="sc_home_office">สำนักงาน</string>
+    <string name="sc_hol_in">วันหยุดใน %1$s</string>
+    <string name="sc_hol_none">ไม่มีวันหยุดใน %1$s</string>
 </resources>
