@@ -2581,4 +2581,36 @@
     <string name="sc_chat_not_found">உரையாடல் எதுவும் கிடைக்கவில்லை</string>
     <string name="sc_chat_not_found_help">ஆசிரியர், பாடம், தேதி அல்லது செய்தி மூலம் தேடுங்கள்.</string>
     <string name="sc_chat_asked_by">கேட்டவர்: %1$s</string>
+
+    <!-- Class tests of the parent -->
+    <string name="sc_ct_search">தேர்வுகளைத் தேடுங்கள்</string>
+    <string name="sc_ct_not_found">தேர்வு எதுவும் கிடைக்கவில்லை</string>
+    <string name="sc_ct_not_found_help">தேர்வு, பாடம் அல்லது செயல்பாடு மூலம் தேடுங்கள்.</string>
+    <string name="sc_ct_mark_analysis">மதிப்பெண் பகுப்பாய்வைப் பார்க்கவும்</string>
+    <string name="sc_ct_view_analysis">பகுப்பாய்வைப் பார்க்கவும்</string>
+    <string name="sc_ct_max_marks">அதிகபட்சம்</string>
+    <string name="sc_ct_min_marks">குறைந்தபட்சம்</string>
+    <string name="sc_ct_min_mark">குறைந்தபட்ச மதிப்பெண் - %1$s</string>
+    <string name="sc_ct_remarks">குறிப்புகள்: %1$s</string>
+    <string name="sc_ct_forenoon">காலை</string>
+    <string name="sc_ct_afternoon">மதியம்</string>
+    <string name="sc_ct_subjects_and_tests">%1$s, %2$s</string>
+    <string name="sc_ct_of">%1$s / %2$s</string>
+    <string name="sc_ct_numbered">%1$d. %2$s</string>
+    <string name="sc_ct_number">#</string>
+    <string name="sc_ct_pass">P</string>
+    <string name="sc_ct_fail">F</string>
+    <string name="sc_ct_absent">AB</string>
+    <plurals name="sc_ct_subjects">
+        <item quantity="one">%d பாடம்</item>
+        <item quantity="other">%d பாடங்கள்</item>
+    </plurals>
+    <plurals name="sc_ct_tests">
+        <item quantity="one">%d தேர்வு</item>
+        <item quantity="other">%d தேர்வுகள்</item>
+    </plurals>
+    <plurals name="sc_ct_activities">
+        <item quantity="one">%d செயல்பாடு</item>
+        <item quantity="other">%d செயல்பாடுகள்</item>
+    </plurals>
 </resources>

@@ -5,11 +5,11 @@ import com.google.gson.annotations.SerializedName
 data class TestSubjectData(
 
     @SerializedName("subject_id")
-    val subjectId: String,
+    val subjectId: String?,
 
     @SerializedName("subject_name")
-    val subjectName: String,
+    val subjectName: String?,
 
     @SerializedName("activities")
-    val activities: List<TestActivityData>
+    val activities: List<TestActivityData>?
 )

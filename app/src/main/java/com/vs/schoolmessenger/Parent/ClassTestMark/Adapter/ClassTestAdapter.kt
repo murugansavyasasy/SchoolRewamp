@@ -1,150 +1,65 @@
 package com.vs.schoolmessenger.Parent.ClassTestMark.Adapter
 
-import android.content.Context
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.flexbox.FlexboxLayout
 import com.vs.schoolmessenger.Parent.ClassTestMark.DataClass.ClassTestData
 import com.vs.schoolmessenger.R
-import kotlin.text.contains
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.Utils.joinWithLine
+import com.vs.schoolmessenger.databinding.ItemClassTestBinding
 
 class ClassTestAdapter(
-    examList: List<ClassTestData>,
-    private val onViewMarksClick: (ClassTestData) -> Unit
-) : RecyclerView.Adapter<ClassTestAdapter.ExamViewHolder>() {
+    private val onViewMarks: (ClassTestData) -> Unit
+) : RecyclerView.Adapter<ClassTestAdapter.ViewHolder>() {
 
-    private var originalList: List<ClassTestData> = examList
-    private var examList: List<ClassTestData> = examList
+    class ViewHolder(val binding: ItemClassTestBinding) : RecyclerView.ViewHolder(binding.root)
 
-    private val expandedPositions = mutableSetOf<Int>()
+    private var tests = emptyList<ClassTestData>()
+    private val openIds = mutableSetOf<String?>()
 
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExamViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_class_test, parent, false)
-        return ExamViewHolder(view)
-    }
-
-    override fun onBindViewHolder(holder: ExamViewHolder, position: Int) {
-        holder.bind(examList[position], position)
-    }
-
-    override fun getItemCount(): Int = examList.size
-
-    fun updateList(newList: List<ClassTestData>) {
-        originalList = newList
-        examList = newList
-
-        expandedPositions.clear()
-
+    @SuppressLint("NotifyDataSetChanged") // a search changes the whole list
+    fun show(tests: List<ClassTestData>) {
+        this.tests = tests
         notifyDataSetChanged()
     }
 
-    fun filter(query: String) {
+    override fun getItemCount() = tests.size
 
-        examList =
-            if (query.trim().isEmpty()) {
-                originalList
-            } else {
-                originalList.filter { exam ->
-                    exam.examName.contains(query, true) ||
-                            exam.subjects.any {
-                                it.subjectName.contains(query, true)
-                            }
-                }
-            }
-
-        expandedPositions.clear()
-
-        notifyDataSetChanged()
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val binding = ItemClassTestBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        binding.lytSubjectNames.stackOnLargeText()
+        return ViewHolder(binding)
     }
 
-    private fun createChip(context: Context, subjectName: String): TextView {
-        return TextView(context).apply {
-            text = subjectName
-            textSize = 10f
-            setTextColor(ContextCompat.getColor(context, R.color.PrimaryColor))
-            setPadding(24, 12, 24, 12)
-            background = ContextCompat.getDrawable(context, R.drawable.bg_subject_chip)
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.binding.run {
+        val test = tests[position]
+        val subjects = test.subjects.orEmpty()
+        val count = subjects.sumOf { it.activities.orEmpty().size }
+        val resources = root.resources
+        tvExamName.text = test.examName
+        tvExamInfo.text = resources.getString(
+            R.string.sc_ct_subjects_and_tests,
+            resources.getQuantityString(R.plurals.sc_ct_subjects, subjects.size, subjects.size),
+            resources.getQuantityString(R.plurals.sc_ct_tests, count, count)
+        )
+        tvSubjects.text = root.context.joinWithLine(subjects.map { it.subjectName })
 
-            val params = FlexboxLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply {
-                setMargins(0, 8, 12, 8)
-            }
+        val isOpen = test.classTestId in openIds
+        ivExpand.rotation = if (isOpen) OPEN_ROTATION else 0f
+        rvSubjects.isVisible = isOpen
+        rvSubjects.adapter = if (isOpen) SubjectAdapter(subjects) else null
 
-            layoutParams = params
+        lytTest.setOnClickListener {
+            if (!openIds.remove(test.classTestId)) openIds.add(test.classTestId)
+            notifyItemChanged(holder.bindingAdapterPosition)
         }
+        btnViewMarks.setOnClickListener { onViewMarks(test) }
     }
 
-    inner class ExamViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-
-        private val tvExamName: TextView = itemView.findViewById(R.id.tvExamName)
-        private val tvExamInfo: TextView? = itemView.findViewById(R.id.tvExamInfo)
-        private val ivExpand: ImageView? = itemView.findViewById(R.id.ivExpand)
-        private val chipContainer: FlexboxLayout? = itemView.findViewById(R.id.chipContainer)
-        private val btnViewMarks: View? = itemView.findViewById(R.id.btnViewMarks)
-        private val expandableContainer: LinearLayout? =
-            itemView.findViewById(R.id.expandableContainer)
-        private val rvSubjects: RecyclerView? = itemView.findViewById(R.id.rvSubjects)
-
-        fun bind(exam: ClassTestData, position: Int) {
-
-            tvExamName.text = exam.examName
-
-            val totalSubjects = exam.subjects.size
-            val totalTests = exam.subjects.sumOf { it.activities.size }
-
-            tvExamInfo?.text =
-                "$totalSubjects ${if (totalSubjects == 1) "subject" else "subjects"} · $totalTests ${if (totalTests == 1) "test" else "tests"}"
-
-            chipContainer?.removeAllViews()
-
-            exam.subjects.forEach {
-                chipContainer?.addView(
-                    createChip(itemView.context, it.subjectName)
-                )
-            }
-
-            val isExpanded = expandedPositions.contains(position)
-
-            expandableContainer?.visibility =
-                if (isExpanded) View.VISIBLE else View.GONE
-
-            ivExpand?.rotation =
-                if (isExpanded) 180f else 0f
-
-            if (isExpanded) {
-                rvSubjects?.layoutManager =
-                    LinearLayoutManager(itemView.context)
-
-                rvSubjects?.adapter =
-                    SubjectAdapter(exam.subjects)
-
-                rvSubjects?.isNestedScrollingEnabled = false
-            }
-
-            ivExpand?.setOnClickListener {
-
-                if (expandedPositions.contains(position))
-                    expandedPositions.remove(position)
-                else
-                    expandedPositions.add(position)
-
-                notifyItemChanged(position)
-            }
-
-            btnViewMarks?.setOnClickListener {
-                onViewMarksClick(exam)
-            }
-        }
+    companion object {
+        const val OPEN_ROTATION = 180f
     }
 }

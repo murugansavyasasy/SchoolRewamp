@@ -31,10 +31,12 @@ fun BaseActivity<*>.showParentHeader(toolbar: SchoolSideToolBarBinding, statusBa
 }
 
 /** "SATHISH KUMAR | III - A" */
-fun ChildDetails.nameAndClass(context: Context): CharSequence = buildSpannedString {
-    // Gson leaves a field null when the API does not send it
-    listOf(name.orEmpty(), className).filter { it.isNotBlank() }.forEachIndexed { index, text ->
-        if (index > 0) color(ContextCompat.getColor(context, R.color.sc_radio_ring)) { append("  |  ") }
+fun ChildDetails.nameAndClass(context: Context): CharSequence = context.joinWithLine(listOf(name, className))
+
+/** The [texts] with a pale line between them. Gson leaves a text null when the API does not send it. */
+fun Context.joinWithLine(texts: List<String?>): CharSequence = buildSpannedString {
+    texts.filterNot { it.isNullOrBlank() }.forEachIndexed { index, text ->
+        if (index > 0) color(ContextCompat.getColor(this@joinWithLine, R.color.sc_radio_ring)) { append("  |  ") }
         append(text)
     }
 }

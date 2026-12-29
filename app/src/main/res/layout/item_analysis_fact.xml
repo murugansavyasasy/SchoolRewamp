@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Best Exam, Monthly Test 3 | 1210/2330 | 51.93%" (ParentExamAnalysisActivity) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/twele"
+        android:paddingBottom="@dimen/twele">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twele"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblName"
+                style="@style/SC.Text.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Best Exam" />
+
+            <TextView
+                android:id="@+id/lblDetail"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:textSize="@dimen/fifteen_sp"
+                tools:text="Monthly Test 3 | 1210/2330" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblValue"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:textSize="@dimen/eighteen_sp"
+            tools:text="51.93%" />
+    </LinearLayout>
+</LinearLayout>

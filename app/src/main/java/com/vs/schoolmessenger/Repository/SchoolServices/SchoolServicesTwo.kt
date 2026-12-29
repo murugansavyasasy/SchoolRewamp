@@ -593,17 +593,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<ClassTestResponse?>, response: Response<ClassTestResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isClassTestResponse.postValue(response.body())
-                        }
-                    } else {
-                        isClassTestResponse.postValue(null)
-                    }
+                    isClassTestResponse.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<ClassTestResponse?>, t: Throwable) {
@@ -623,17 +613,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<ClassTestMarkResponse?>, response: Response<ClassTestMarkResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isViewClassTestResponse.postValue(response.body())
-                        }
-                    } else {
-                        isViewClassTestResponse.postValue(null)
-                    }
+                    isViewClassTestResponse.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<ClassTestMarkResponse?>, t: Throwable) {
@@ -847,17 +827,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<StudentAnalysisResponse?>, response: Response<StudentAnalysisResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isExamtestAnalysis.postValue(response.body())
-                        }
-                    } else {
-                        isExamtestAnalysis.postValue(null)
-                    }
+                    isExamtestAnalysis.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<StudentAnalysisResponse?>, t: Throwable) {
@@ -879,17 +849,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<AnalysisSetsResponse?>, response: Response<AnalysisSetsResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isExamtestAnalysisSets.postValue(response.body())
-                        }
-                    } else {
-                        isExamtestAnalysisSets.postValue(null)
-                    }
+                    isExamtestAnalysisSets.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<AnalysisSetsResponse?>, t: Throwable) {

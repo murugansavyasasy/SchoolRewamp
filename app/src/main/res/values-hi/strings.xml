@@ -2581,4 +2581,36 @@
     <string name="sc_chat_not_found">कोई चैट नहीं मिली</string>
     <string name="sc_chat_not_found_help">शिक्षक, विषय, तारीख या संदेश से खोजें।</string>
     <string name="sc_chat_asked_by">%1$s ने पूछा</string>
+
+    <!-- Class tests of the parent -->
+    <string name="sc_ct_search">परीक्षण खोजें</string>
+    <string name="sc_ct_not_found">कोई परीक्षण नहीं मिला</string>
+    <string name="sc_ct_not_found_help">परीक्षण, विषय या गतिविधि से खोजें।</string>
+    <string name="sc_ct_mark_analysis">अंक विश्लेषण देखें</string>
+    <string name="sc_ct_view_analysis">विश्लेषण देखें</string>
+    <string name="sc_ct_max_marks">अधिकतम अंक</string>
+    <string name="sc_ct_min_marks">न्यूनतम अंक</string>
+    <string name="sc_ct_min_mark">न्यूनतम अंक - %1$s</string>
+    <string name="sc_ct_remarks">टिप्पणियाँ: %1$s</string>
+    <string name="sc_ct_forenoon">पूर्वाह्न</string>
+    <string name="sc_ct_afternoon">अपराह्न</string>
+    <string name="sc_ct_subjects_and_tests">%1$s, %2$s</string>
+    <string name="sc_ct_of">%1$s / %2$s</string>
+    <string name="sc_ct_numbered">%1$d. %2$s</string>
+    <string name="sc_ct_number">#</string>
+    <string name="sc_ct_pass">P</string>
+    <string name="sc_ct_fail">F</string>
+    <string name="sc_ct_absent">AB</string>
+    <plurals name="sc_ct_subjects">
+        <item quantity="one">%d विषय</item>
+        <item quantity="other">%d विषय</item>
+    </plurals>
+    <plurals name="sc_ct_tests">
+        <item quantity="one">%d परीक्षण</item>
+        <item quantity="other">%d परीक्षण</item>
+    </plurals>
+    <plurals name="sc_ct_activities">
+        <item quantity="one">%d गतिविधि</item>
+        <item quantity="other">%d गतिविधियाँ</item>
+    </plurals>
 </resources>

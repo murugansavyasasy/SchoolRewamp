@@ -2551,4 +2551,33 @@
     <string name="sc_chat_not_found">ไม่พบแชต</string>
     <string name="sc_chat_not_found_help">ค้นหาด้วยครู วิชา วันที่ หรือข้อความ</string>
     <string name="sc_chat_asked_by">ถามโดย %1$s</string>
+
+    <!-- Class tests of the parent -->
+    <string name="sc_ct_search">ค้นหาแบบทดสอบ</string>
+    <string name="sc_ct_not_found">ไม่พบแบบทดสอบ</string>
+    <string name="sc_ct_not_found_help">ค้นหาด้วยแบบทดสอบ วิชา หรือกิจกรรม</string>
+    <string name="sc_ct_mark_analysis">ดูการวิเคราะห์คะแนน</string>
+    <string name="sc_ct_view_analysis">ดูการวิเคราะห์</string>
+    <string name="sc_ct_max_marks">คะแนนสูงสุด</string>
+    <string name="sc_ct_min_marks">คะแนนขั้นต่ำ</string>
+    <string name="sc_ct_min_mark">คะแนนขั้นต่ำ - %1$s</string>
+    <string name="sc_ct_remarks">หมายเหตุ: %1$s</string>
+    <string name="sc_ct_forenoon">ช่วงเช้า</string>
+    <string name="sc_ct_afternoon">ช่วงบ่าย</string>
+    <string name="sc_ct_subjects_and_tests">%1$s, %2$s</string>
+    <string name="sc_ct_of">%1$s / %2$s</string>
+    <string name="sc_ct_numbered">%1$d. %2$s</string>
+    <string name="sc_ct_number">#</string>
+    <string name="sc_ct_pass">P</string>
+    <string name="sc_ct_fail">F</string>
+    <string name="sc_ct_absent">AB</string>
+    <plurals name="sc_ct_subjects">
+        <item quantity="other">%d วิชา</item>
+    </plurals>
+    <plurals name="sc_ct_tests">
+        <item quantity="other">%d แบบทดสอบ</item>
+    </plurals>
+    <plurals name="sc_ct_activities">
+        <item quantity="other">%d กิจกรรม</item>
+    </plurals>
 </resources>

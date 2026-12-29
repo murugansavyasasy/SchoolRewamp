@@ -1,188 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- One activity of a subject: when it is, what to learn and its marks (SubjectAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/eight"
-    android:layout_margin="@dimen/five"
-    android:background="@drawable/bg_test_form_inner">
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
 
     <LinearLayout
+        android:id="@+id/lytActivity"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/ten">
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingBottom="@dimen/fourteen">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:layout_width="@dimen/fourty"
-                android:layout_height="@dimen/fourty"
-                android:src="@drawable/ic_document"
-                android:background="@drawable/light_gray_radius"
-                android:padding="@dimen/ten"
-                app:tint="@color/PrimaryColor" />
+            android:layout_marginEnd="@dimen/fourteen"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvActivityName"
-                android:layout_width="@dimen/zero"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="@dimen/twele"
-                android:text=""
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/sessionContainer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_session_afternoon"
-                android:paddingHorizontal="@dimen/twele"
-                android:paddingVertical="@dimen/four"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="@dimen/eight"
-                    android:layout_height="@dimen/eight"
-                    android:background="@drawable/bg_circle_orange"
-                    android:layout_marginEnd="@dimen/six" />
-
-                <TextView
-                    android:id="@+id/tvSession"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textColor="@color/dark_orange_22"
-                    android:textSize="@dimen/twele_sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Date -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="@dimen/twele"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:layout_width="@dimen/seventeen"
-                android:layout_height="@dimen/seventeen"
-                android:src="@drawable/ic_calendar"
-                app:tint="@color/light_gray_2" />
+                android:textSize="@dimen/sixteen_point_five_sp"
+                tools:text="Formula Test" />
 
             <TextView
-                android:id="@+id/tvExamDate"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvWhen"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/eight"
-                android:text=""
-                android:textColor="@color/light_gray_5"
-                android:textSize="@dimen/thirteen_sp" />
-        </LinearLayout>
-
-        <!-- Syllabus -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="@dimen/eight"
-            android:background="@color/light_gray1"
-            android:padding="@dimen/ten"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:layout_width="@dimen/sixteen"
-                android:layout_height="@dimen/sixteen"
-                android:src="@drawable/ic_book"
-                app:tint="@color/light_gray_2" />
+                android:layout_marginTop="@dimen/six"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Forenoon | 14-08-2026" />
 
             <TextView
                 android:id="@+id/tvSyllabus"
-                android:layout_width="wrap_content"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/eight"
-                android:text=""
-                android:textColor="@color/light_gray_5"
-                android:textSize="@dimen/thirteen_sp" />
+                android:layout_marginTop="@dimen/four"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Lesson 1 to Lesson 2" />
         </LinearLayout>
 
-        <!-- Max/Min Marks -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/lytActivityMarks"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="@dimen/twele">
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="@dimen/zero"
+                android:id="@+id/lytMaxMark"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@drawable/bg_max_marks"
-                android:padding="@dimen/ten"
-                android:gravity="center"
+                android:layout_marginEnd="@dimen/sixteen"
+                android:gravity="end"
                 android:orientation="vertical">
 
                 <TextView
+                    style="@style/SC.Text.Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/max_marks1"
-                    android:textColor="@color/dark_green_9"
-                    android:textSize="@dimen/ten"
-                    android:textStyle="bold" />
+                    android:text="@string/sc_ct_max_marks"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
 
                 <TextView
                     android:id="@+id/tvMaxMark"
+                    style="@style/SC.Text.Semibold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text=""
-                    android:textColor="@color/dark_green_9"
-                    android:textSize="@dimen/fifteen_sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="@dimen/four" />
+                    android:layout_marginTop="@dimen/five"
+                    android:fontFeatureSettings="tnum"
+                    android:textSize="@dimen/eighteen_sp"
+                    tools:text="100" />
             </LinearLayout>
 
-            <View
-                android:layout_width="@dimen/eight"
-                android:layout_height="@dimen/zero" />
-
             <LinearLayout
-                android:layout_width="@dimen/zero"
+                android:id="@+id/lytMinMark"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@drawable/bg_min_marks"
-                android:padding="@dimen/ten"
-                android:gravity="center"
+                android:gravity="end"
                 android:orientation="vertical">
 
                 <TextView
+                    style="@style/SC.Text.Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/min_marks1"
-                    android:textColor="@color/color_c62828"
-                    android:textSize="@dimen/ten"
-                    android:textStyle="bold" />
+                    android:text="@string/sc_ct_min_marks"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
 
                 <TextView
                     android:id="@+id/tvMinMark"
+                    style="@style/SC.Text.Semibold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text=""
-                    android:textColor="@color/color_c62828"
-                    android:textSize="@dimen/fifteen_sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="@dimen/four" />
+                    android:layout_marginTop="@dimen/five"
+                    android:fontFeatureSettings="tnum"
+                    android:textSize="@dimen/eighteen_sp"
+                    tools:text="35" />
             </LinearLayout>
         </LinearLayout>
-
     </LinearLayout>
-</RelativeLayout>
+</LinearLayout>

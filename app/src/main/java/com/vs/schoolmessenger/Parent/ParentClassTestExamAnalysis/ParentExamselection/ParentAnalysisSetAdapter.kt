@@ -1,117 +1,55 @@
 package com.vs.schoolmessenger.Parent.ParentClassTestExamAnalysis.ParentExamselection
 
-import android.content.Context
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.CheckBox
-import android.widget.TextView
-import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.card.MaterialCardView
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.ExamReview.Adapter.AnalysisSetAdapter
-import com.vs.schoolmessenger.School.ExamReview.Adapter.ExamChipAdapter
 import com.vs.schoolmessenger.School.ExamReview.AnalysisSetResponseModel.AnalysisSet
+import com.vs.schoolmessenger.Utils.joinWithLine
+import com.vs.schoolmessenger.databinding.ItemParentAnalysisSetBinding
 
-class ParentAnalysisSetAdapter (
-    private var itemList: List<AnalysisSet>,
-    private val onSelectionChanged: (selected: AnalysisSet?) -> Unit
+class ParentAnalysisSetAdapter(
+    private val onPicked: (AnalysisSet) -> Unit
 ) : RecyclerView.Adapter<ParentAnalysisSetAdapter.ViewHolder>() {
 
-    private var selectedId: String? = null
+    class ViewHolder(val binding: ItemParentAnalysisSetBinding) : RecyclerView.ViewHolder(binding.root)
 
-    fun updateList(newList: List<AnalysisSet>) {
-        itemList = newList
-        selectedId = null
+    private var sets = emptyList<AnalysisSet>()
+    private var picked = RecyclerView.NO_POSITION
+
+    @SuppressLint("NotifyDataSetChanged") // the list is loaded as a whole
+    fun show(sets: List<AnalysisSet>) {
+        this.sets = sets
+        picked = RecyclerView.NO_POSITION
         notifyDataSetChanged()
     }
 
-    fun getSelectedItem(): AnalysisSet? = itemList.firstOrNull { it.id == selectedId }
+    override fun getItemCount() = sets.size
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_parent_analysis_set, parent, false)
-        return ViewHolder(view, parent.context)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        ViewHolder(ItemParentAnalysisSetBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.binding.run {
+        val set = sets[position]
+        val context = root.context
+        // Gson leaves the list null when the API does not send it
+        val tests = set.class_tests.orEmpty().mapIndexed { index, test ->
+            context.getString(R.string.sc_ct_numbered, index + 1, test.examName)
+        }
+        lblSetName.text = set.setName
+        lblTests.showOrHide(context.joinWithLine(tests))
+        root.isSelected = position == picked
+        root.setOnClickListener { pick(holder.bindingAdapterPosition) }
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = itemList[position]
-        holder.bind(item, isSelected = item.id == selectedId) {
-            val previousId = selectedId
-            selectedId = item.id
-
-            val previousIndex = itemList.indexOfFirst { it.id == previousId }
-            if (previousIndex != -1 && previousIndex != position) {
-                notifyItemChanged(previousIndex)
-            }
-            notifyItemChanged(position)
-            onSelectionChanged(item)
-        }
-    }
-
-    override fun getItemCount() = itemList.size
-
-    class ViewHolder(itemView: View, private val context: Context) :
-        RecyclerView.ViewHolder(itemView) {
-
-        private val cardSet: MaterialCardView = itemView.findViewById(R.id.cardSet)
-        private val cbSet: CheckBox = itemView.findViewById(R.id.cbSet)
-        private val lblSetName: TextView = itemView.findViewById(R.id.lblSetName)
-        private val lblSelectedPill: TextView = itemView.findViewById(R.id.lblSelectedPill)
-        private val chipGroupExams: ChipGroup = itemView.findViewById(R.id.chipGroupExams)
-
-        init {
-            cbSet.buttonDrawable = null
-            cbSet.background = null
-        }
-
-        fun bind(item: AnalysisSet, isSelected: Boolean, onSelect: () -> Unit) {
-            lblSetName.text = item.setName
-
-            chipGroupExams.removeAllViews()
-            item.class_tests.forEachIndexed { index, classTest ->
-                val chip = Chip(context).apply {
-                    text = "${index + 1}. ${classTest.examName}"
-                    isClickable = false
-                    isCheckable = false
-                    setChipBackgroundColorResource(R.color.light_white)
-                    setTextColor(ContextCompat.getColor(context, R.color.black))
-                    textSize = 12f
-                }
-                chipGroupExams.addView(chip)
-            }
-
-            applySelectionState(isSelected)
-
-            cbSet.setOnCheckedChangeListener(null)
-            cbSet.isChecked = isSelected
-
-            itemView.setOnClickListener {
-                if (!isSelected) onSelect()
-            }
-            cbSet.setOnClickListener {
-                if (!isSelected) onSelect() else cbSet.isChecked = true
-            }
-        }
-
-        private fun applySelectionState(isSelected: Boolean) {
-            val primaryColor = ContextCompat.getColor(context, R.color.PrimaryColor)
-
-            val iconRes = if (isSelected) R.drawable.ic_checkbox_checked else R.drawable.checked_box1
-            cbSet.buttonDrawable = ContextCompat.getDrawable(context, iconRes)
-
-            if (isSelected) {
-                cardSet.strokeWidth = context.resources.getDimensionPixelSize(R.dimen.two)
-                cardSet.strokeColor = primaryColor
-                lblSelectedPill.visibility = View.VISIBLE
-            } else {
-                cardSet.strokeWidth = 0
-                lblSelectedPill.visibility = View.GONE
-            }
-        }
+    private fun pick(position: Int) {
+        if (position == RecyclerView.NO_POSITION || position == picked) return
+        val before = picked
+        picked = position
+        if (before != RecyclerView.NO_POSITION) notifyItemChanged(before)
+        notifyItemChanged(position)
+        onPicked(sets[position])
     }
 }

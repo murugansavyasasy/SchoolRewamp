@@ -654,6 +654,20 @@
         <item name="android:textSize">@dimen/twele_sp</item>
     </style>
 
+    <!-- Lines of an empty chart, with the same room between them -->
+    <style name="SC.ChartLine" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/four</item>
+        <item name="android:background">@drawable/sc_dash_line</item>
+        <item name="android:layerType">software</item>
+    </style>
+
+    <style name="SC.ChartGap" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
     <!-- Buttons (TextView-based so existing view types stay) -->
     <style name="SC.Button" parent="">
         <item name="android:layout_height">wrap_content</item>

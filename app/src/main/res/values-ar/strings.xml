@@ -2689,4 +2689,48 @@
     <string name="sc_chat_not_found">لم يتم العثور على محادثة</string>
     <string name="sc_chat_not_found_help">ابحث بالمعلم أو المادة أو التاريخ أو الرسالة.</string>
     <string name="sc_chat_asked_by">سأل %1$s</string>
+
+    <!-- Class tests of the parent -->
+    <string name="sc_ct_search">البحث في الاختبارات</string>
+    <string name="sc_ct_not_found">لم يتم العثور على اختبار</string>
+    <string name="sc_ct_not_found_help">ابحث بالاختبار أو المادة أو النشاط.</string>
+    <string name="sc_ct_mark_analysis">عرض تحليل الدرجات</string>
+    <string name="sc_ct_view_analysis">عرض التحليل</string>
+    <string name="sc_ct_max_marks">أقصى الدرجات</string>
+    <string name="sc_ct_min_marks">أدنى الدرجات</string>
+    <string name="sc_ct_min_mark">أدنى درجة - %1$s</string>
+    <string name="sc_ct_remarks">ملاحظات: %1$s</string>
+    <string name="sc_ct_forenoon">صباح</string>
+    <string name="sc_ct_afternoon">مساء</string>
+    <string name="sc_ct_subjects_and_tests">%1$s، %2$s</string>
+    <string name="sc_ct_of">%1$s / %2$s</string>
+    <string name="sc_ct_numbered">%1$d. %2$s</string>
+    <string name="sc_ct_number">#</string>
+    <string name="sc_ct_pass">P</string>
+    <string name="sc_ct_fail">F</string>
+    <string name="sc_ct_absent">AB</string>
+    <plurals name="sc_ct_subjects">
+        <item quantity="zero">%d مواد</item>
+        <item quantity="one">مادة واحدة (%d)</item>
+        <item quantity="two">مادتان (%d)</item>
+        <item quantity="few">%d مواد</item>
+        <item quantity="many">%d مادة</item>
+        <item quantity="other">%d مادة</item>
+    </plurals>
+    <plurals name="sc_ct_tests">
+        <item quantity="zero">%d اختبارات</item>
+        <item quantity="one">اختبار واحد (%d)</item>
+        <item quantity="two">اختباران (%d)</item>
+        <item quantity="few">%d اختبارات</item>
+        <item quantity="many">%d اختبارًا</item>
+        <item quantity="other">%d اختبار</item>
+    </plurals>
+    <plurals name="sc_ct_activities">
+        <item quantity="zero">%d أنشطة</item>
+        <item quantity="one">نشاط واحد (%d)</item>
+        <item quantity="two">نشاطان (%d)</item>
+        <item quantity="few">%d أنشطة</item>
+        <item quantity="many">%d نشاطًا</item>
+        <item quantity="other">%d نشاط</item>
+    </plurals>
 </resources>

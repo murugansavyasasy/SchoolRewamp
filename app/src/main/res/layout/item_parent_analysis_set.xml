@@ -1,77 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cardSet"
+<!-- One set of class tests to analyse (ParentAnalysisSetAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/twele"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="@dimen/sixteen"
-    app:cardElevation="@dimen/two"
-    app:strokeWidth="@dimen/zero"
-    app:strokeColor="@color/PrimaryColor">
+    android:background="@drawable/sc_dash_row_press"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/fourteen">
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/sixteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/sixteen">
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        <View
+            android:layout_width="@dimen/twenty"
+            android:layout_height="@dimen/twenty"
+            android:layout_marginEnd="@dimen/twele"
+            android:background="@drawable/sc_radio_dot" />
 
-            <CheckBox
-                android:id="@+id/cbSet"
-                android:layout_width="@dimen/twenty_four"
-                android:layout_height="@dimen/twenty_four"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:button="@drawable/checked_box1"
-                android:background="@null"
-                android:clickable="false"
-                android:focusable="false" />
-
-            <TextView
-                android:id="@+id/lblSelectedPill"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:background="@drawable/bg_pill_primary_light"
-                android:paddingHorizontal="@dimen/twele"
-                android:paddingVertical="@dimen/four"
-                android:text="@string/selected"
-                android:textColor="@color/PrimaryColor"
-                android:textSize="@dimen/twele_sp"
-                android:visibility="gone" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/lblSetName"
-                style="@style/CustomTextStylePoppinsBold"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/fourteen"
-                android:layout_toStartOf="@id/lblSelectedPill"
-                android:layout_toEndOf="@id/cbSet"
-                android:text="KG-AllTESTs"
-                android:textAlignment="viewStart"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp" />
+                android:textSize="@dimen/sixteen_point_five_sp"
+                tools:text="KG-AllTESTs" />
 
-        </RelativeLayout>
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupExams"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/twele"
-            app:singleLine="false"
-            app:chipSpacingHorizontal="@dimen/eight"
-            app:chipSpacingVertical="@dimen/six" />
-
+            <TextView
+                android:id="@+id/lblTests"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:lineSpacingExtra="@dimen/four"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="1. Mid Term Test | 2. Final" />
+        </LinearLayout>
     </LinearLayout>
 
-</com.google.android.material.card.MaterialCardView>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

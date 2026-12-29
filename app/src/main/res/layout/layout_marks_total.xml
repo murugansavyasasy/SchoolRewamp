@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scored, total and percentage over one bar. Marks of a class test and the class set analysis -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/twenty_two"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/twenty">
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:flexWrap="wrap">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/twele"
+            app:layout_flexGrow="1">
+
+            <TextView
+                android:id="@+id/lblScoredLabel"
+                style="@style/SC.Text.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/scored"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+            <TextView
+                android:id="@+id/lblScored"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:fontFeatureSettings="tnum"
+                android:letterSpacing="-0.027"
+                android:textSize="@dimen/fourty_four_sp"
+                tools:text="143" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/twele"
+            app:layout_flexGrow="1">
+
+            <TextView
+                style="@style/SC.Text.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/total"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+            <!-- stands on the same line as the larger numbers -->
+            <TextView
+                android:id="@+id/lblTotal"
+                style="@style/SC.Text.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/twenty_sp"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twenty_seven_sp"
+                tools:text="200" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lytPercentage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SC.Text.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/percentage"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+            <TextView
+                android:id="@+id/lblPercentage"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:fontFeatureSettings="tnum"
+                android:letterSpacing="-0.027"
+                android:textSize="@dimen/fourty_four_sp"
+                tools:text="71.5%" />
+        </LinearLayout>
+    </com.google.android.flexbox.FlexboxLayout>
+
+    <com.vs.schoolmessenger.Parent.ClassTestMark.MarkBarView
+        android:id="@+id/barTotal"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/eight"
+        android:layout_marginTop="@dimen/fourteen"
+        android:importantForAccessibility="no" />
+</LinearLayout>

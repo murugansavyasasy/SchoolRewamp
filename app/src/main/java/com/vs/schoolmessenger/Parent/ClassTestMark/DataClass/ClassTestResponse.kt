@@ -8,8 +8,8 @@ data class ClassTestResponse(
     val status: Boolean,
 
     @SerializedName("message")
-    val message: String,
+    val message: String?,
 
     @SerializedName("data")
-    val data: List<ClassTestData>
+    val data: List<ClassTestData>?
 )

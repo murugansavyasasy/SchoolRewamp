@@ -2614,4 +2614,36 @@
     <string name="sc_chat_not_found">No chat found</string>
     <string name="sc_chat_not_found_help">Search by teacher, subject, date or message.</string>
     <string name="sc_chat_asked_by">Asked by %1$s</string>
+
+    <!-- Class tests of the parent -->
+    <string name="sc_ct_search">Search tests</string>
+    <string name="sc_ct_not_found">No test found</string>
+    <string name="sc_ct_not_found_help">Search by test, subject or activity.</string>
+    <string name="sc_ct_mark_analysis">View Mark Analysis</string>
+    <string name="sc_ct_view_analysis">View Analysis</string>
+    <string name="sc_ct_max_marks">Max marks</string>
+    <string name="sc_ct_min_marks">Min marks</string>
+    <string name="sc_ct_min_mark">Min mark - %1$s</string>
+    <string name="sc_ct_remarks">Remarks: %1$s</string>
+    <string name="sc_ct_forenoon">Forenoon</string>
+    <string name="sc_ct_afternoon">Afternoon</string>
+    <string name="sc_ct_subjects_and_tests">%1$s, %2$s</string>
+    <string name="sc_ct_of">%1$s / %2$s</string>
+    <string name="sc_ct_numbered">%1$d. %2$s</string>
+    <string name="sc_ct_number">#</string>
+    <string name="sc_ct_pass">P</string>
+    <string name="sc_ct_fail">F</string>
+    <string name="sc_ct_absent">AB</string>
+    <plurals name="sc_ct_subjects">
+        <item quantity="one">%d subject</item>
+        <item quantity="other">%d subjects</item>
+    </plurals>
+    <plurals name="sc_ct_tests">
+        <item quantity="one">%d test</item>
+        <item quantity="other">%d tests</item>
+    </plurals>
+    <plurals name="sc_ct_activities">
+        <item quantity="one">%d activity</item>
+        <item quantity="other">%d activities</item>
+    </plurals>
 </resources>

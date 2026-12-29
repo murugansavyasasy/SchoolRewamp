@@ -1,126 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One class test: opens to its subjects (ClassTestAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/twele"
-    app:cardCornerRadius="@dimen/sixteen"
-    app:cardElevation="@dimen/two">
+    android:orientation="vertical">
 
     <LinearLayout
+        android:id="@+id/lytTest"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/ten">
+        android:background="@drawable/sc_dash_row_press"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/eighteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/six">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:layout_width="@dimen/fourty_eight"
-                android:layout_height="@dimen/fourty_eight"
-                android:src="@drawable/ic_graduation_cap"
-                android:background="@drawable/bg_exam_icon"
-                android:padding="@dimen/twele" />
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:layout_marginStart="@dimen/twele">
-
-                <TextView
-                    android:id="@+id/tvExamName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp"
-                    style="@style/CustomTextStylePoppinsBold"/>
-
-                <TextView
-                    android:id="@+id/tvExamInfo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textColor="@color/light_gray_2"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:layout_marginTop="@dimen/two"
-                    style="@style/CustomTextStylePoppinsMedium"/>
-            </LinearLayout>
-
-            <ImageView
-                android:id="@+id/ivExpand"
-                android:layout_width="@dimen/thirty_six"
-                android:layout_height="@dimen/thirty_six"
-                android:src="@drawable/ic_chevron_down"
-                android:background="@drawable/bg_circle_light"
-                android:padding="@dimen/eight"
-                app:tint="@color/PrimaryColor" />
-        </LinearLayout>
-
-        <com.google.android.flexbox.FlexboxLayout
-            android:id="@+id/chipContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/twele"
-            app:flexWrap="wrap"
-            app:alignItems="flex_start"
-            app:justifyContent="flex_start" />
-
-        <LinearLayout
-            android:id="@+id/btnViewMarks"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fourty_eight"
-            android:layout_marginTop="@dimen/twele"
-            android:background="@drawable/bg_view_marks_button"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:src="@drawable/ic_chart_bar"
-                app:tint="@color/PrimaryColor" />
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/eight"
-                android:text="@string/view_marks"
-                android:textColor="@color/PrimaryColor"
-                android:textSize="@dimen/fourteen_sp"
-                style="@style/CustomTextStylePoppinsBold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/expandableContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="gone"
-            android:layout_marginTop="@dimen/twele">
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/one"
-                android:background="@color/color_e8e8e8"
-                android:layout_marginBottom="@dimen/twele" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvSubjects"
+                android:id="@+id/tvExamName"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false" />
+                android:textSize="@dimen/nineteen_sp"
+                tools:text="Unit Test 1" />
 
+            <TextView
+                android:id="@+id/tvExamInfo"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_point_five_sp"
+                tools:text="1 subject, 2 tests" />
         </LinearLayout>
 
+        <ImageView
+            android:id="@+id/ivExpand"
+            android:layout_width="@dimen/eighteen"
+            android:layout_height="@dimen/eighteen"
+            android:layout_marginStart="@dimen/twele"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_down_bold"
+            app:tint="@color/sc_ink_secondary" />
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+
+    <LinearLayout
+        android:id="@+id/lytSubjectNames"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginTop="@dimen/six"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvSubjects"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:lineSpacingExtra="@dimen/four"
+            android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+            tools:text="TAMIL" />
+
+        <TextView
+            android:id="@+id/btnViewMarks"
+            style="@style/SC.Button"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:background="@drawable/sc_outline_r8_brand"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingEnd="@dimen/sixteen"
+            android:text="@string/view_marks"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fourteen_point_five_sp"
+            app:fontFamily="@font/app_font_semibold" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSubjects"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginTop="@dimen/sixteen"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never"
+        android:visibility="gone"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="1"
+        tools:listitem="@layout/item_subject_header"
+        tools:visibility="visible" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/eight"
+        android:layout_marginTop="@dimen/eighteen"
+        android:background="@color/communication_player_bg" />
+</LinearLayout>
