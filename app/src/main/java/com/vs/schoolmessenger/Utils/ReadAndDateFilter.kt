@@ -41,10 +41,10 @@ class ReadAndDateFilter(private val binding: LayoutReadDateFilterBinding, privat
         binding.btnDates.setOnClickListener { openDates(!binding.lytDates.isVisible) }
         binding.imgClearDates.setOnClickListener { setDates(null, null) }
         binding.lblFromDate.setOnClickListener {
-            pickDay(from, first = null, last = to ?: LocalDate.now()) { setDates(it, to) }
+            context.pickDay(from, first = null, last = to ?: LocalDate.now()) { setDates(it, to) }
         }
         binding.lblToDate.setOnClickListener {
-            pickDay(to, first = from, last = LocalDate.now()) { setDates(from, it) }
+            context.pickDay(to, first = from, last = LocalDate.now()) { setDates(from, it) }
         }
         showState()
         showDates()
@@ -87,16 +87,5 @@ class ReadAndDateFilter(private val binding: LayoutReadDateFilterBinding, privat
         binding.lblFromDate.text = from?.inWords() ?: context.getString(R.string.from_date)
         binding.lblToDate.text = to?.inWords() ?: context.getString(R.string.to_date)
         binding.imgClearDates.isVisible = from != null || to != null
-    }
-
-    private fun pickDay(chosen: LocalDate?, first: LocalDate?, last: LocalDate, onPicked: (LocalDate) -> Unit) {
-        val start = chosen ?: last
-        val picker = ScDatePickerDialog(
-            context, { _, year, month, day -> onPicked(LocalDate.of(year, month + 1, day)) },
-            start.year, start.monthValue - 1, start.dayOfMonth
-        )
-        picker.datePicker.minDate = first?.toCalendar()?.timeInMillis
-        picker.datePicker.maxDate = last.toCalendar().timeInMillis
-        picker.show()
     }
 }

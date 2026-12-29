@@ -1,221 +1,197 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Fines that were paid, and their total (FineReportActivity) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lib_page_bg"
+    android:background="@color/white"
     android:orientation="vertical">
 
-    <LinearLayout
-        android:id="@+id/lytHeader"
+    <View
+        android:id="@+id/statusBarBackground"
         android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+
+    <include
+        android:id="@+id/etSearch"
+        layout="@layout/item_library_search" />
+
+    <!-- the days chosen with the calendar of the header; a tap lets go of them -->
+    <TextView
+        android:id="@+id/tvDateRange"
+        style="@style/SC.Chip.Toggle"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@color/lib_header"
-        android:orientation="vertical"
-        android:paddingStart="@dimen/sixteen"
-        android:paddingTop="@dimen/ten"
-        android:paddingEnd="@dimen/sixteen"
-        android:paddingBottom="@dimen/sixteen">
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/ten"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:background="@drawable/sc_chip_toggle_r8"
+        android:minHeight="@dimen/fourty_eight"
+        android:visibility="gone"
+        app:drawableEndCompat="@drawable/ic_sc_lw_close"
+        app:drawableTint="@color/sc_primary_strong"
+        tools:text="1 Dec 2026 – 24 Dec 2026"
+        tools:visibility="visible" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/imgBack"
-                style="@style/LibHeaderBack"
-                android:contentDescription="@null" />
-
-            <TextView
-                style="@style/LibHeaderTitle"
-                android:text="@string/lib_fine_report" />
-
-            <ImageView
-                android:id="@+id/imgCalendar"
-                android:layout_width="@dimen/fourty_four"
-                android:layout_height="@dimen/fourty_four"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@null"
-                android:padding="@dimen/nine"
-                android:visibility="gone"
-                android:src="@drawable/lib_ic_calendar"
-                app:tint="@android:color/white" />
-        </LinearLayout>
-
-        <EditText
-            android:id="@+id/etSearch"
-            style="@style/LibSearch"
-            android:layout_marginTop="@dimen/twele"
-            android:autofillHints="@null"
-            android:hint="@string/lib_search_fines" />
-
-        <!-- active paid-date range, tap to clear -->
-        <TextView
-            android:id="@+id/tvDateRange"
-            style="@style/LibPill"
-            android:layout_marginTop="@dimen/ten"
-            android:backgroundTint="@color/lib_segment_track"
-            android:drawableEnd="@drawable/lib_ic_close"
-            android:drawablePadding="@dimen/six"
-            android:drawableTint="@android:color/white"
-            android:paddingStart="@dimen/twele"
-            android:paddingTop="@dimen/six"
-            android:paddingEnd="@dimen/eight"
-            android:paddingBottom="@dimen/six"
-            android:textColor="@android:color/white"
-            android:visibility="gone"
-            tools:text="1 Nov 2025 – 30 Nov 2025"
-            tools:visibility="visible" />
-    </LinearLayout>
-
-    <androidx.core.widget.NestedScrollView
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
+        android:layout_height="0dp"
         android:layout_weight="1">
 
-        <LinearLayout
+        <!-- scrolls away with the list -->
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/sixteen">
+            android:background="@color/white"
+            android:stateListAnimator="@null"
+            app:elevation="0dp"
+            app:liftOnScroll="false">
 
-            <!-- Summary -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/lib_bg_dark_card"
                 android:orientation="vertical"
-                android:padding="@dimen/twenty_two">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/app_font_bold"
-                    android:letterSpacing="0.08"
-                    android:text="@string/lib_net_collected"
-                    android:textColor="@color/color_b3ffffff"
-                    android:textSize="@dimen/thirteen_sp" />
-
-                <TextView
-                    android:id="@+id/tvNetCollected"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/two"
-                    android:fontFamily="@font/app_font_semibold"
-                    android:textColor="@android:color/white"
-                    android:textSize="@dimen/thirty_eight_sp"
-                    tools:text="₹1,110.00" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/one"
-                    android:layout_marginTop="@dimen/twele"
-                    android:background="@color/color_33ffffff" />
+                app:layout_scrollFlags="scroll">
 
                 <LinearLayout
+                    android:id="@+id/lytSums"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/fourteen"
-                    android:orientation="horizontal">
+                    android:orientation="vertical">
 
+                    <!-- hidden when the amounts of the API cannot be added up -->
                     <LinearLayout
-                        android:layout_width="@dimen/zero"
+                        android:id="@+id/lytTotals"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/sc_page_gutter"
+                        android:paddingTop="@dimen/twenty_two"
+                        android:paddingEnd="@dimen/sc_page_gutter">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            style="@style/SC.Text.Medium"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/app_font_regular"
-                            android:text="@string/lib_fines_charged"
-                            android:textColor="@color/lib_white_80"
-                            android:textSize="@dimen/fourteen_sp" />
+                            android:paddingBottom="@dimen/four"
+                            android:text="@string/lib_net_collected"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/fourteen_point_five_sp" />
 
                         <TextView
-                            android:id="@+id/tvFinesCharged"
-                            android:layout_width="wrap_content"
+                            android:id="@+id/tvNetCollected"
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/app_font_bold"
-                            android:textColor="@android:color/white"
-                            android:textSize="@dimen/eighteen_sp"
-                            tools:text="₹1,300.00" />
+                            android:layout_marginBottom="@dimen/fourteen"
+                            android:letterSpacing="-0.02"
+                            android:textColor="@color/sc_primary_strong"
+                            android:textSize="@dimen/fourty_eight_sp"
+                            tools:text="₹830.00" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/one"
+                            android:background="@color/sc_nav_hairline" />
+
+                        <!-- fines and discounts (addFact) -->
+                        <LinearLayout
+                            android:id="@+id/lytTotalFacts"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="@dimen/zero"
+                    <TextView
+                        android:id="@+id/tvPaymentsCount"
+                        style="@style/SC.Text"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:paddingStart="@dimen/sc_page_gutter"
+                        android:paddingTop="@dimen/fourteen"
+                        android:paddingEnd="@dimen/sc_page_gutter"
+                        android:paddingBottom="@dimen/twenty_two"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fourteen_sp"
+                        tools:text="4 payments" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/eight"
+                        android:background="@color/color_f2f4f7" />
+
+                    <LinearLayout
+                        android:id="@+id/lytPaymentsTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/sc_page_gutter"
+                        android:paddingTop="@dimen/twenty_two"
+                        android:paddingEnd="@dimen/sc_page_gutter"
+                        android:paddingBottom="@dimen/six">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/app_font_regular"
-                            android:text="@string/lib_discounts_given"
-                            android:textColor="@color/lib_white_80"
-                            android:textSize="@dimen/fourteen_sp" />
+                            android:layout_marginEnd="@dimen/twele"
+                            android:layout_weight="1"
+                            android:text="@string/lib_payments_caps"
+                            android:textSize="@dimen/seventeen_sp" />
 
                         <TextView
-                            android:id="@+id/tvDiscountsGiven"
+                            style="@style/SC.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/app_font_bold"
-                            android:textColor="@android:color/white"
-                            android:textSize="@dimen/eighteen_sp"
-                            tools:text="₹190.00" />
+                            android:text="@string/lib_newest_first"
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/fourteen_point_five_sp" />
                     </LinearLayout>
                 </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvPaymentsCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/fourteen"
-                    android:fontFamily="@font/app_font_regular"
-                    android:textColor="@color/lib_white_80"
-                    android:textSize="@dimen/fourteen_sp"
-                    tools:text="2 payments" />
             </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/twenty_two"
-                android:layout_marginBottom="@dimen/ten"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFines"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/twenty"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            tools:visibility="visible" />
 
-                <TextView
-                    style="@style/LibCardLabel"
-                    android:layout_width="@dimen/zero"
-                    android:layout_weight="1"
-                    android:text="@string/lib_payments_caps" />
+        <include
+            android:id="@+id/lytNothing"
+            layout="@layout/layout_nothing_yet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/sc_tablet_inset"
+            android:layout_marginEnd="@dimen/sc_tablet_inset"
+            android:visibility="gone"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/app_font_regular"
-                    android:text="@string/lib_newest_first"
-                    android:textColor="@color/lib_text_secondary"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvFines"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false" />
-
-            <TextView
-                android:id="@+id/tvEmpty"
-                style="@style/LibEmpty"
-                android:layout_marginTop="@dimen/twenty_four"
-                android:text="@string/lib_no_fines" />
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        <include
+            android:id="@+id/lytEmpty"
+            layout="@layout/layout_quiz_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </LinearLayout>

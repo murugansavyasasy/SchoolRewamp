@@ -1,30 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pill chip: label + count. Selected / unselected look is applied in code (LibChips). -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One choice of a filter with how many fit it (LibChipRow) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Chip.Toggle"
     android:layout_width="wrap_content"
-    android:layout_height="@dimen/fourty_four"
+    android:layout_height="wrap_content"
     android:layout_marginEnd="@dimen/eight"
-    android:background="@drawable/lib_bg_pill_outline"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingStart="@dimen/eighteen"
-    android:paddingEnd="@dimen/eighteen">
-
-    <TextView
-        android:id="@+id/tvChipLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/app_font_bold"
-        android:textSize="@dimen/fifteen_sp"
-        tools:text="Overdue" />
-
-    <TextView
-        android:id="@+id/tvChipCount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/eight"
-        android:fontFamily="@font/app_font_medium"
-        android:textSize="@dimen/fourteen_sp"
-        tools:text="1" />
-</LinearLayout>
+    android:background="@drawable/sc_chip_toggle_r8"
+    android:minHeight="@dimen/fourty_eight"
+    android:textColor="@color/sc_segment_text"
+    tools:text="Overdue 2" />

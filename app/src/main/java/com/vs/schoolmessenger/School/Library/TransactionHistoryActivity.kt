@@ -1,308 +1,186 @@
 package com.vs.schoolmessenger.School.Library
 
 import android.content.Intent
-import android.content.res.ColorStateList
-import android.graphics.Color
 import android.view.View
-import android.widget.TextView
-import android.widget.Toast
-import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.tabs.TabLayout
 import com.google.gson.Gson
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.School.Library.Adapter.LibTransactionAdapter
-import com.vs.schoolmessenger.School.Library.Adapter.LibTxnRow
 import com.vs.schoolmessenger.School.Library.TransactionhistoryModel.LibraryTransactionData
+import com.vs.schoolmessenger.School.Library.TransactionhistoryModel.LibraryTransactionResponse
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.OnDateSelectedListener
+import com.vs.schoolmessenger.Utils.GhostRows
+import com.vs.schoolmessenger.Utils.LatestRequest
+import com.vs.schoolmessenger.Utils.ScPickerSheet
+import com.vs.schoolmessenger.Utils.format
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.pickDay
 import com.vs.schoolmessenger.databinding.LibraryTransactionHistoryBinding
-import java.text.SimpleDateFormat
-import java.util.Calendar
+import java.time.LocalDate
 import java.util.Locale
 
 /**
- * Transaction history (book-reports/transaction-history).
- *
- * Date filter card (shown by default, btnFilter shows / hides it):
- *  - Book Added  -> date_filter_type = "created"
- *  - Book Issued -> date_filter_type = "issue"
- *  - From / To   -> from_date / to_date (dd/MM/yyyy), sent on Apply
- *  - Clear       -> no from/to dates (full list for the selected type)
- * Switching Book Added / Book Issued calls the API straight away.
- * Search and the status chips work locally on the loaded list.
+ * Every book that was added or issued (book-reports/transaction-history). The type and the days are asked from the API;
+ * the search and the status work on the loaded list.
  */
 class TransactionHistoryActivity : BaseActivity<LibraryTransactionHistoryBinding>() {
 
-    /** Status chips under the filter card (null state = All). */
-    private enum class Quick(val state: LibTxnState?) {
-        ALL(null),
-        RETURNED(LibTxnState.RETURNED),     // API status
-        RENEWED(LibTxnState.RENEWED),       // API status
-        LOST(LibTxnState.LOST),             // API status
-        SCRAPPED(LibTxnState.SCRAPPED),     // API status
-        OTHERS(LibTxnState.OTHERS)          // nothing above matched
-    }
-
-    companion object {
-        private const val TYPE_CREATED = "created"   // Book Added
-        private const val TYPE_ISSUE = "issue"       // Book Issued
-    }
+    /** [type] is the date_filter_type of the API; without days it sends the full list. */
+    private data class Request(val type: String, val from: LocalDate?, val to: LocalDate?)
 
     private var appViewModel: App? = null
-    private var isAccessToken: String = ""
+    private var transactions: List<LibraryTransactionData> = emptyList()
+    private var message: String? = null
 
-    private var all: List<LibraryTransactionData> = emptyList()
-    private var loaded = false
+    private var type = TYPE_CREATED
+    private var from = LocalDate.now()
+    private var to = LocalDate.now()
 
-    // ---- date filter state ----
-    private var dateFilterType = TYPE_CREATED
-    private var fromDate: String? = null      // dd-MM-yyyy (picker format)
-    private var toDate: String? = null        // dd-MM-yyyy
-    private var appliedFrom: String? = null   // what the last API call used
-    private var appliedTo: String? = null
+    private lateinit var chips: LibChipRow<LibTxnState?>
+    private val adapter = LibTransactionAdapter(::openDetail)
 
-    private lateinit var chipRow: LibChipRow<Quick>
-    private lateinit var adapter: LibTransactionAdapter
+    private val request = LatestRequest<Request> {
+        Constant.showLoading(this)
+        // parent login: the token of the child, staff login: the token of the staff member
+        val accessToken = LibUtils.accessToken(this, LibUtils.isParent(this))
+        appViewModel?.gettransactionhistory(accessToken, it.type, it.from.forApi(), it.to.forApi(), this)
+    }
 
     override fun getViewBinding(): LibraryTransactionHistoryBinding =
         LibraryTransactionHistoryBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        LibUtils.applyInsets(this, binding.main, binding.lytHeader)
-
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        // parent login -> child token, staff login -> staff token
-        isAccessToken = LibUtils.accessToken(this, LibUtils.isParent(this))
-
-        binding.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-
-        // filter card is open by default; the filter icon toggles it
-        binding.lytDateFilter.visibility = View.VISIBLE
-        binding.btnFilter.setOnClickListener {
-            binding.lytDateFilter.visibility =
-                if (binding.lytDateFilter.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        showLibraryHeader(
+            binding.toolbarLayout, binding.statusBarBackground, R.string.lib_transaction_history, LibUtils.isParent(this)
+        )
+        binding.toolbarLayout.showLibraryButton(R.drawable.ic_sc_sliders_bold, R.string.lib_filter_transactions) {
+            binding.lytDateFilter.isVisible = !binding.lytDateFilter.isVisible
         }
-
-        setupDateFilter()
-
-        chipRow = LibChipRow(
-            binding.lytChips,
-            listOf(
-                Quick.ALL to getString(R.string.lib_all),
-                Quick.RETURNED to getString(R.string.lib_returned),
-                Quick.RENEWED to getString(R.string.lib_renewed),
-                Quick.LOST to getString(R.string.lib_lost),
-                Quick.SCRAPPED to getString(R.string.lib_scrapped),
-                Quick.OTHERS to getString(R.string.lib_others)
-            ),
-            Quick.ALL
-        ) { render() }
-
-        adapter = LibTransactionAdapter { openDetail(it) }
-        binding.rvTransactions.layoutManager = LinearLayoutManager(this)
+        keepContentAboveKeyboard()
+        binding.etSearch.root.setHint(R.string.lib_search_transactions)
+        binding.etSearch.root.doAfterTextChanged { if (transactions.isNotEmpty()) showTransactions() }
         binding.rvTransactions.adapter = adapter
-        binding.etSearch.doAfterTextChanged { render() }
+        binding.lytNothing.ghostRows.show(GhostRows.LOANS)
+        binding.tvAllCount.text = nameAndCount(R.string.lib_all, 0)
+        val states = LibTxnState.values().map { it to it.label }
+        chips = LibChipRow(binding.lytChips, listOf(null to R.string.lib_all) + states, ::showTransactions)
 
-        observe()
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.gettransactionhistory?.observe(this, ::onLoaded)
+        }
+        setupFilter()
         load()
     }
 
-    /* ------------------------------ date filter card ------------------------------ */
-
-    /** default range when the switch is turned on: last 1 month up to today */
-    private fun setDefaultRange() {
-        val pickerFormat = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-        val cal = Calendar.getInstance()
-        toDate = pickerFormat.format(cal.time)
-        cal.add(Calendar.MONTH, -1)
-        fromDate = pickerFormat.format(cal.time)
-    }
-
-    private fun setupDateFilter() {
-        // "Filter by date range" switch: OFF by default -> no dates sent
-        binding.switchDateRange.apply {
-            thumbTintList = null
-            trackTintList = null
-            setThumbDrawable(
-                androidx.appcompat.content.res.AppCompatResources
-                    .getDrawable(context, R.drawable.switch_thumb_fee)
-            )
-            setTrackDrawable(
-                androidx.appcompat.content.res.AppCompatResources
-                    .getDrawable(context, R.drawable.switch_track_fee)
-            )
-            isChecked = false
+    private fun setupFilter() {
+        if (isLargeText) { // room for a name on two lines
+            binding.tabTypes.updateLayoutParams { height = resources.getDimensionPixelSize(R.dimen.fourty_eight_sp) }
         }
-        binding.lytDateRange.visibility = View.GONE
-        binding.switchDateRange.setOnCheckedChangeListener { _, checked ->
-            if (checked) setDefaultRange()
-            binding.lytDateRange.visibility = if (checked) View.VISIBLE else View.GONE
-            bindDateFilter()
-            load()      // ON -> default range, OFF -> full list (no dates)
+        binding.tabTypes.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                type = if (tab.position == 0) TYPE_CREATED else TYPE_ISSUE
+                load()
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+            override fun onTabReselected(tab: TabLayout.Tab) = Unit
+        })
+        binding.lytDateRange.stackOnLargeText()
+        binding.rowDateRange.setOnClickListener { binding.switchDateRange.performClick() }
+        binding.switchDateRange.setOnClickListener {
+            val isOn = binding.switchDateRange.isChecked()
+            binding.lytDateRange.isVisible = isOn
+            binding.toolbarLayout.showLibraryFilterInUse(isOn)
+            setDays(LocalDate.now().minusMonths(1), LocalDate.now()) // the last month at first
         }
-
-        binding.tabBookAdded.setOnClickListener { selectType(TYPE_CREATED) }
-        binding.tabBookIssued.setOnClickListener { selectType(TYPE_ISSUE) }
-
         binding.tvFromDate.setOnClickListener {
-            showDatePickerDialogSelectedDate(this, fromDate, object : OnDateSelectedListener {
-                override fun onDateSelected(date: String) {
-                    fromDate = date
-                    // keep To >= From
-                    val to = toDate
-                    if (to != null && (LibUtils.daysBetween(date, to) ?: 0) < 0) toDate = date
-                    bindDateFilter()
-                }
-            })
+            pickDay(from, first = null, last = LocalDate.now()) { setDays(it, maxOf(it, to)) }
         }
         binding.tvToDate.setOnClickListener {
-            showDatePickerDialogSelectedDate(this, toDate ?: fromDate, object : OnDateSelectedListener {
-                override fun onDateSelected(date: String) {
-                    toDate = date
-                    val from = fromDate
-                    if (from != null && (LibUtils.daysBetween(from, date) ?: 0) < 0) fromDate = date
-                    bindDateFilter()
-                }
-            })
+            pickDay(to, first = null, last = LocalDate.now()) { setDays(minOf(from, it), it) }
         }
-
-        binding.btnApply.setOnClickListener {
-            if (fromDate == null || toDate == null) {
-                Toast.makeText(this, getString(R.string.lib_select_both_dates), Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            load()
-        }
-
-        // Clear -> back to the default range (switch stays ON)
-        binding.btnClear.setOnClickListener {
-            setDefaultRange()
-            bindDateFilter()
-            load()
-        }
-
-        bindDateFilter()
     }
 
-    /** Book Added / Book Issued changed -> new date_filter_type -> reload. */
-    private fun selectType(type: String) {
-        if (dateFilterType == type) return
-        dateFilterType = type
-        bindDateFilter()
+    private fun setDays(from: LocalDate, to: LocalDate) {
+        this.from = from
+        this.to = to
+        binding.tvFromDate.text = from.inWords()
+        binding.tvToDate.text = to.inWords()
         load()
     }
 
-    private fun bindDateFilter() {
-        styleTypeTab(binding.tabBookAdded, dateFilterType == TYPE_CREATED)
-        styleTypeTab(binding.tabBookIssued, dateFilterType == TYPE_ISSUE)
-        binding.tvFromDate.text = fromDate?.let { LibUtils.displayDate(it) }
-        binding.tvToDate.text = toDate?.let { LibUtils.displayDate(it) }
-    }
+    private fun LocalDate.inWords() = format("d MMM yyyy", ScPickerSheet.localeOf(this@TransactionHistoryActivity))
 
-    private fun styleTypeTab(tab: TextView, selected: Boolean) {
-        tab.backgroundTintList = ColorStateList.valueOf(
-            if (selected) ContextCompat.getColor(this, R.color.lib_header) else Color.TRANSPARENT
-        )
-        tab.setTextColor(
-            ContextCompat.getColor(this, if (selected) android.R.color.white else R.color.lib_text)
-        )
-    }
-
-    /** dd-MM-yyyy (picker) -> dd/MM/yyyy (API) */
-    private fun toApiDate(date: String?): String? {
-        val d = LibUtils.parseDate(date) ?: return null
-        return SimpleDateFormat("dd/MM/yyyy", Locale.ENGLISH).format(d)
-    }
-
-    /* ------------------------------ API ------------------------------ */
+    private fun LocalDate?.forApi(): String? = this?.format("dd/MM/yyyy", Locale.ENGLISH)
 
     private fun load() {
-        // from/to are sent only together (API rule); otherwise just the type
-        val from = toApiDate(fromDate)
-        val to = toApiDate(toDate)
-        val sendDates = binding.switchDateRange.isChecked && from != null && to != null
-        appliedFrom = if (sendDates) fromDate else null
-        appliedTo = if (sendDates) toDate else null
+        transactions = emptyList()
+        showOnly(null)
+        val hasDays = binding.switchDateRange.isChecked()
+        request.ask(Request(type, from.takeIf { hasDays }, to.takeIf { hasDays }))
+    }
 
-        Constant.showLoading(this)
-        appViewModel!!.gettransactionhistory(
-            isAccessToken,
-            dateFilterType,
-            if (sendDates) from else null,
-            if (sendDates) to else null,
-            this
+    private fun onLoaded(answer: LibraryTransactionResponse?) {
+        Constant.hideLoading(this)
+        if (!request.isAnswered()) return
+        transactions = answer?.takeIf { it.status }?.data.orEmpty()
+        message = answer?.message.takeIf { transactions.isEmpty() }
+        showTransactions()
+        if (answer != null) return
+        showOnly(binding.lytEmpty.root)
+        binding.lytEmpty.showSign(
+            getString(R.string.Something_went_wrong_Please_try_again), icon = R.drawable.ic_sc_books_duo,
+            onTryAgain = ::load
         )
     }
 
-    private fun observe() {
-        appViewModel!!.gettransactionhistory?.observe(this) { response ->
-            Constant.hideLoading(this)
-            loaded = true
-            if (response == null) {
-                Toast.makeText(
-                    this, getString(R.string.something_went_wrong_please_try_again_later),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-            all = response?.takeIf { it.status }?.data.orEmpty()
-            binding.tvEmpty.text =
-                response?.takeIf { !it.status }?.message?.takeIf { it.isNotBlank() }
-                    ?: getString(R.string.lib_no_transactions)
-            render()
+    private fun showTransactions() {
+        val search = binding.etSearch.root.text.trim()
+        val found = transactions.filter {
+            listOf(it.bookName, it.bookNo, it.barcodeNumber, it.issuedTo, it.studentName, it.admNoEmpId)
+                .any { text -> text.orEmpty().contains(search, ignoreCase = true) }
         }
+        // a status without books has no chip
+        if (chips.chosen != null && found.none { it.state == chips.chosen }) chips.choose(null)
+        chips.show(null, found.size)
+        LibTxnState.values().forEach { state ->
+            val count = found.count { it.state == state }
+            chips.show(state, count, isVisible = count > 0)
+        }
+
+        val shown = found.filter { chips.chosen == null || it.state == chips.chosen }
+        adapter.show(shown)
+        binding.lytNothing.lblNothing.text =
+            message.takeUnless { it.isNullOrBlank() } ?: getString(R.string.lib_no_transactions)
+        showOnly(if (shown.isEmpty()) binding.lytNothing.root else binding.rvTransactions)
     }
 
-    /* ------------------------------ list ------------------------------ */
-
-    private fun matchesSearch(t: LibraryTransactionData, query: String): Boolean {
-        if (query.isEmpty()) return true
-        return listOf(t.bookName, t.bookNo, t.barcodeNumber, t.issuedTo, t.studentName, t.admNoEmpId)
-            .any { it?.lowercase(Locale.ROOT)?.contains(query) == true }
+    private fun showOnly(part: View?) {
+        listOf(binding.rvTransactions, binding.lytNothing.root, binding.lytEmpty.root)
+            .forEach { it.isVisible = it === part }
+        binding.scrollChips.isVisible = part === binding.rvTransactions
+        binding.tvAllCount.isVisible = part === binding.lytNothing.root
     }
 
-    private fun matchesQuick(t: LibraryTransactionData, q: Quick) =
-        q.state == null || t.state == q.state
+    private fun openDetail(transaction: LibraryTransactionData) = startActivity(
+        Intent(this, TransactionDetailActivity::class.java)
+            .putExtra(LibUtils.EXTRA_TRANSACTION, Gson().toJson(transaction))
+            .putExtra(LibUtils.EXTRA_IS_PARENT, LibUtils.isParent(this))
+    )
 
-    private fun render() {
-        val q = binding.etSearch.text?.toString()?.trim()?.lowercase(Locale.ROOT).orEmpty()
-        val base = all.filter { matchesSearch(it, q) }
-        Quick.values().forEach { key ->
-            val count = base.count { matchesQuick(it, key) }
-            chipRow.setCount(key, count)
-            // only statuses that have data get a chip ("All" is always shown)
-            chipRow.setVisible(key, key == Quick.ALL || count > 0)
-        }
-        // selected chip has no data any more -> back to All
-        if (chipRow.selected != Quick.ALL && base.none { matchesQuick(it, chipRow.selected) }) {
-            chipRow.select(Quick.ALL)
-        }
-
-        val shown = base.filter { matchesQuick(it, chipRow.selected) }
-            .sortedByDescending { LibUtils.parseDate(it.issuedOn)?.time ?: 0L }
-
-        // group by issue month (list is already newest first)
-        val rows = mutableListOf<LibTxnRow>()
-        shown.groupBy { LibUtils.monthHeader(it.issuedOn) }.forEach { (month, items) ->
-            rows += LibTxnRow.Header(month, items.size)
-            items.forEach { rows += LibTxnRow.Item(it) }
-        }
-        adapter.submit(rows)
-
-        LibUtils.showOrGone(binding.tvEmpty, loaded && shown.isEmpty())
-        // dot on the filter icon while a date range is applied
-        LibUtils.showOrGone(binding.vFilterDot, appliedFrom != null && appliedTo != null)
-    }
-
-    private fun openDetail(t: LibraryTransactionData) {
-        startActivity(
-            Intent(this, TransactionDetailActivity::class.java)
-                .putExtra(LibUtils.EXTRA_TRANSACTION, Gson().toJson(t))
-        )
+    private companion object {
+        const val TYPE_CREATED = "created"   // Book Added
+        const val TYPE_ISSUE = "issue"       // Book Issued
     }
 }

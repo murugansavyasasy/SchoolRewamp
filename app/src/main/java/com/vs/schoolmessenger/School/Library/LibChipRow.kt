@@ -1,66 +1,46 @@
 package com.vs.schoolmessenger.School.Library
 
-import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.widget.LinearLayout
-import androidx.core.content.ContextCompat
-import com.vs.schoolmessenger.R
+import android.widget.TextView
+import androidx.annotation.StringRes
+import androidx.core.view.isVisible
 import com.vs.schoolmessenger.databinding.ItemLibraryFilterChipBinding
 
-/**
- * Single-select row of pill chips ("All 2", "Overdue 1", ...).
- * Selected chip = dark navy, others = white with outline.
- */
+/** Chips of which one is chosen, each with how many fit it: "All 2", "Overdue 1". The first one is chosen at the start. */
 class LibChipRow<K>(
-    private val container: LinearLayout,
-    items: List<Pair<K, String>>,
-    initial: K,
-    private val onSelected: (K) -> Unit
+    private val container: LinearLayout, items: List<Pair<K, Int>>, private val onChosen: () -> Unit
 ) {
-    private val chips = LinkedHashMap<K, ItemLibraryFilterChipBinding>()
+    private class Chip(@StringRes val name: Int, val view: TextView)
 
-    var selected: K = initial
+    private val chips: Map<K, Chip> = items.associate { (key, name) -> key to Chip(name, addChip(key)) }
+
+    var chosen: K = items.first().first
         private set
 
     init {
-        container.removeAllViews()
-        val inflater = LayoutInflater.from(container.context)
-        items.forEach { (key, label) ->
-            val chip = ItemLibraryFilterChipBinding.inflate(inflater, container, false)
-            chip.tvChipLabel.text = label
-            chip.root.setOnClickListener {
-                if (selected == key) return@setOnClickListener
-                select(key)
-                onSelected(key)
-            }
-            container.addView(chip.root)
-            chips[key] = chip
+        choose(chosen)
+    }
+
+    private fun addChip(key: K): TextView {
+        val chip = ItemLibraryFilterChipBinding.inflate(LayoutInflater.from(container.context), container, false).root
+        container.addView(chip)
+        chip.setOnClickListener {
+            if (chosen == key) return@setOnClickListener
+            choose(key)
+            onChosen()
         }
-        select(initial)
+        return chip
     }
 
-    fun select(key: K) {
-        selected = key
-        val c = container.context
-        chips.forEach { (k, chip) ->
-            val on = k == key
-            chip.root.setBackgroundResource(if (on) R.drawable.lib_bg_pill else R.drawable.lib_bg_pill_outline)
-            chip.root.backgroundTintList =
-                if (on) ColorStateList.valueOf(ContextCompat.getColor(c, R.color.lib_navy)) else null
-            chip.tvChipLabel.setTextColor(
-                ContextCompat.getColor(c, if (on) android.R.color.white else R.color.lib_neutral_text)
-            )
-            chip.tvChipCount.setTextColor(
-                ContextCompat.getColor(c, if (on) R.color.lib_bar_onloan else R.color.lib_text_secondary)
-            )
-        }
+    fun choose(key: K) {
+        chosen = key
+        chips.forEach { (other, chip) -> chip.view.isSelected = other == key }
     }
 
-    fun setVisible(key: K, visible: Boolean) {
-        chips[key]?.root?.visibility = if (visible) android.view.View.VISIBLE else android.view.View.GONE
-    }
-
-    fun setCount(key: K, count: Int) {
-        chips[key]?.tvChipCount?.text = count.toString()
+    fun show(key: K, count: Int, isVisible: Boolean = true) {
+        val chip = chips[key] ?: return
+        chip.view.text = listOf(container.context.getString(chip.name), count).joinToString(" ")
+        chip.view.isVisible = isVisible
     }
 }

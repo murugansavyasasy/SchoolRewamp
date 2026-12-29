@@ -1,199 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One paid fine (LibFineAdapter) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/fourteen"
-    android:background="@drawable/lib_bg_card"
     android:orientation="vertical"
-    android:padding="@dimen/eighteen">
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingEnd="@dimen/sc_page_gutter">
 
     <LinearLayout
+        android:id="@+id/lytWho"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/tvAvatar"
-            style="@style/LibAvatar"
-            android:layout_width="@dimen/fourty_six"
-            android:layout_height="@dimen/fourty_six"
-            android:textSize="@dimen/sixteen_sp"
-            tools:text="AM" />
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/sixteen">
 
         <LinearLayout
-            android:layout_width="@dimen/zero"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/twele"
+            android:layout_marginEnd="@dimen/sixteen"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvName"
-                android:layout_width="wrap_content"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/app_font_bold"
-                android:textColor="@color/lib_text"
-                android:textSize="@dimen/seventeen_sp"
-                tools:text="APSAR M" />
+                android:textSize="@dimen/sixteen_sp"
+                tools:text="Sathish Kumar" />
 
             <TextView
                 android:id="@+id/tvMeta"
-                android:layout_width="wrap_content"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/app_font_regular"
-                android:textColor="@color/lib_text_secondary"
-                android:textSize="@dimen/thirteen_sp"
-                tools:text="Student · SS-348 · PrKG – A6" />
+                android:layout_marginTop="@dimen/two"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Student | SS-348 | III - A" />
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/lytPaid"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/eight"
             android:gravity="end"
             android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/app_font_regular"
-                android:text="@string/lib_paid_on"
-                android:textColor="@color/lib_text_secondary"
-                android:textSize="@dimen/thirteen_sp" />
-
-            <TextView
-                android:id="@+id/tvPaidOn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/app_font_bold"
-                android:textColor="@color/lib_text"
-                android:textSize="@dimen/fifteen_sp"
-                tools:text="10 Nov 2025" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/fourteen"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/tvBookTile"
-            style="@style/LibBookTile"
-            android:layout_width="@dimen/thirty_eight"
-            android:layout_height="@dimen/thirty_eight"
-            android:textSize="@dimen/twele_sp"
-            tools:text="ST" />
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/twele"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvBookName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/app_font_bold"
-                android:textColor="@color/lib_text"
-                android:textSize="@dimen/sixteen_sp"
-                tools:text="Story book tamil" />
-
-            <TextView
-                android:id="@+id/tvBookRef"
-                style="@style/LibMono"
-                tools:text="313-ST-ST-TA2" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        style="@style/LibSoftBox"
-        android:layout_marginTop="@dimen/fourteen">
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                style="@style/LibBoxLabel"
-                android:text="@string/lib_fine" />
-
-            <TextView
-                android:id="@+id/tvFine"
-                style="@style/LibBoxValue"
-                tools:text="₹300.00" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                style="@style/LibBoxLabel"
-                android:text="@string/lib_discount" />
-
-            <TextView
-                android:id="@+id/tvDiscount"
-                style="@style/LibBoxValue"
-                android:textColor="@color/lib_neutral_text"
-                tools:text="−₹20.00" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                style="@style/LibBoxLabel"
-                android:text="@string/lib_paid" />
 
             <TextView
                 android:id="@+id/tvPaid"
-                style="@style/LibBoxValue"
-                tools:text="₹280.00" />
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/seventeen_sp"
+                tools:text="₹830.00" />
+
+            <TextView
+                android:id="@+id/tvPaidOn"
+                style="@style/SC.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/two"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="8 Dec 2026" />
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/tvBookName"
+        style="@style/SC.Text.Medium"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/fourteen"
+        android:layout_marginTop="@dimen/twele"
+        android:textSize="@dimen/fifteen_sp"
+        tools:text="Story book tamil" />
+
+    <TextView
+        android:id="@+id/tvBookRef"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/two"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="BK-12 | 890123" />
+
+    <TextView
+        android:id="@+id/tvAmounts"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eight"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="Fine ₹1,000.00 | Discount ₹170.00" />
+
+    <TextView
+        android:id="@+id/tvClosure"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/two"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="Closure #12 | Receipt #5" />
+
+    <TextView
+        android:id="@+id/tvViewReceipt"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?selectableItemBackground"
+        android:drawablePadding="@dimen/eight"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:minHeight="@dimen/fourty_eight"
+        android:text="@string/lib_view_receipt"
+        android:textColor="@color/sc_primary_strong"
+        android:textSize="@dimen/fifteen_sp"
+        app:drawableStartCompat="@drawable/ic_sc_receipt" />
 
-        <TextView
-            android:id="@+id/tvClosure"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:fontFamily="@font/app_font_regular"
-            android:textColor="@color/lib_text_secondary"
-            android:textSize="@dimen/fourteen_sp"
-            android:visibility="gone"
-            tools:text="Closure #77 · No receipt" />
-
-        <TextView
-            android:id="@+id/tvViewReceipt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
-            android:fontFamily="@font/app_font_bold"
-            android:padding="@dimen/four"
-            android:gravity="end"
-            android:text="@string/lib_view_receipt"
-            android:textColor="@color/lib_blue_text"
-            android:textSize="@dimen/fourteen_sp" />
-    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:layout_marginTop="@dimen/eight"
+        android:background="@color/sc_nav_hairline" />
 </LinearLayout>

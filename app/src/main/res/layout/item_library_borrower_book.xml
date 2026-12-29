@@ -1,74 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One book someone has: its spine in the colour of how soon it is due (showBook in LibraryUtils.kt) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/one"
-        android:background="@color/lib_divider" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="@dimen/seventy_eight"
         android:orientation="horizontal"
-        android:padding="@dimen/sixteen">
+        android:paddingTop="@dimen/fourteen"
+        android:paddingBottom="@dimen/fourteen">
 
-        <TextView
-            android:id="@+id/tvBookTile"
-            style="@style/LibBookTile"
-            tools:text="TY" />
+        <View
+            android:id="@+id/vSpine"
+            android:layout_width="@dimen/ten"
+            android:layout_height="match_parent"
+            android:background="@drawable/sc_lw_r3"
+            tools:backgroundTint="@color/sc_danger" />
 
         <LinearLayout
-            android:layout_width="@dimen/zero"
+            android:id="@+id/lytBook"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
             android:layout_marginStart="@dimen/fourteen"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvBookName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/app_font_bold"
-                android:textColor="@color/lib_text"
-                android:textSize="@dimen/seventeen_sp"
-                tools:text="tyry" />
-
-            <TextView
-                android:id="@+id/tvBookRef"
-                style="@style/LibMono"
-                android:layout_marginTop="@dimen/two"
-                tools:text="4482-TY-AC-EN2" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/six"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginEnd="@dimen/twele"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvBookName"
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+                    tools:text="Story book tamil" />
+
+                <TextView
+                    android:id="@+id/tvBookRef"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/two"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp"
+                    tools:text="BK-12" />
 
                 <TextView
                     android:id="@+id/tvDue"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/app_font_regular"
-                    android:textColor="@color/lib_text_secondary"
+                    android:layout_marginTop="@dimen/two"
+                    android:textColor="@color/sc_ink_secondary"
                     android:textSize="@dimen/fourteen_sp"
-                    tools:text="Due 11 Jul 2026" />
-
-                <TextView
-                    android:id="@+id/tvLoanStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:fontFamily="@font/app_font_medium"
-                    android:gravity="center_vertical"
-                    android:textSize="@dimen/thirteen_sp"
-                    tools:text="Overdue · 133 days" />
+                    tools:text="Due 24 Dec 2026" />
             </LinearLayout>
+
+            <include
+                android:id="@+id/tagTimeLeft"
+                layout="@layout/item_fee_tag" />
         </LinearLayout>
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
 </LinearLayout>

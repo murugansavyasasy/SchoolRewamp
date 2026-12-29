@@ -1,185 +1,115 @@
 package com.vs.schoolmessenger.School.Library
 
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.view.View
-import androidx.core.content.ContextCompat
+import androidx.annotation.StringRes
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
-import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
+import com.vs.schoolmessenger.Parent.FeeDetails.FeeState
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.School.Library.Adapter.LibBorrowerAdapter
-import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.School.QuizExam.showSign
+import com.vs.schoolmessenger.Utils.GhostRows
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.LibraryIssuedBooksBinding
-import java.util.Locale
 
-/** Issued books: Students / Staff tabs, search, All / Overdue / Due in 7 days. */
+/** Who has which books: with a search, and all, the overdue or the soon due ones. */
 class IssuedBooksActivity : BaseActivity<LibraryIssuedBooksBinding>() {
 
-    private enum class Filter { ALL, OVERDUE, DUE_SOON }
+    private enum class Filter(@StringRes val label: Int, val state: FeeState?) {
+        ALL(R.string.lib_all, null),
+        OVERDUE(R.string.lib_overdue, FeeState.BAD),
+        DUE_SOON(R.string.lib_due_in_7_days, FeeState.WAITING)
+    }
 
-    private var appViewModel: App? = null
-    private var isAccessToken: String = ""
-
-    private var isStaffTab = false
-    private var students: List<LibBorrower> = emptyList()
-    private var staff: List<LibBorrower> = emptyList()
-    private var pendingCalls = 0
+    private var borrowers: List<LibBorrower>? = null
+    private var message: String? = null
     private var isParent = false
 
-    private lateinit var chipRow: LibChipRow<Filter>
-    private lateinit var adapter: LibBorrowerAdapter
+    private lateinit var issuedBooks: IssuedBooksSource
+    private lateinit var chips: LibChipRow<Filter>
+    private val adapter = LibBorrowerAdapter(::openBorrower)
 
-    override fun getViewBinding(): LibraryIssuedBooksBinding =
-        LibraryIssuedBooksBinding.inflate(layoutInflater)
+    override fun getViewBinding(): LibraryIssuedBooksBinding = LibraryIssuedBooksBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        LibUtils.applyInsets(this, binding.main, binding.lytHeader)
-
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        // parent login -> child token + students only, staff login -> staff token + staff only
         isParent = LibUtils.isParent(this)
-        isAccessToken = LibUtils.accessToken(this, isParent)
-        isStaffTab = !isParent
-
-        // only one borrower type per login, so the Students / Staff switch is not needed
-        (binding.tabStudents.parent as? View)?.visibility = View.GONE
-
-        binding.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-
-        chipRow = LibChipRow(
-            binding.lytChips,
-            listOf(
-                Filter.ALL to getString(R.string.lib_all),
-                Filter.OVERDUE to getString(R.string.lib_overdue),
-                Filter.DUE_SOON to getString(R.string.lib_due_in_7_days)
-            ),
-            Filter.ALL
-        ) { render() }
-
-        adapter = LibBorrowerAdapter { openBorrower(it) }
-        binding.rvBorrowers.layoutManager = LinearLayoutManager(this)
+        showLibraryHeader(binding.toolbarLayout, binding.statusBarBackground, R.string.lib_issued_books, isParent)
+        keepContentAboveKeyboard()
+        binding.lytSummary.stackOnLargeText()
+        binding.etSearch.root.setHint(if (isParent) R.string.lib_search_students else R.string.lib_search_staff)
+        binding.etSearch.root.doAfterTextChanged { showBorrowers() }
         binding.rvBorrowers.adapter = adapter
-
-        binding.etSearch.doAfterTextChanged { render() }
-
-        styleTabs()
-        observe()
-        load()
+        binding.lytNothing.ghostRows.show(GhostRows.BOOKS)
+        chips = LibChipRow(binding.lytChips, Filter.values().map { it to it.label }, ::showBorrowers)
+        issuedBooks = IssuedBooksSource(this, isParent, ::onLoaded)
+        showBorrowers()
+        issuedBooks.load()
     }
 
-    private fun load() {
-        pendingCalls = 1
-        Constant.showLoading(this)
-        if (isParent) {
-            appViewModel!!.getissuedbookstudents(isAccessToken, this)
-        } else {
-            appViewModel!!.getissuedbookstaff(isAccessToken, this)
-        }
-    }
-
-    private fun observe() {
-        if (isParent) {
-            appViewModel!!.getissuedbookstudents?.observe(this) { response ->
-                students = response?.takeIf { it.status }?.data.orEmpty().map { it.toBorrower() }
-                onLoaded(response?.takeIf { !it.status }?.message)
-            }
-        } else {
-            appViewModel!!.getissuedbookstaff?.observe(this) { response ->
-                staff = response?.takeIf { it.status }?.data.orEmpty().map { it.toBorrower() }
-                onLoaded(response?.takeIf { !it.status }?.message)
-            }
-        }
-    }
-
-    private fun onLoaded(errorMessage: String?) {
-        pendingCalls = 0
-        Constant.hideLoading(this)
-        if (!errorMessage.isNullOrBlank()) binding.tvEmpty.text = errorMessage
-        render()
-    }
-
-    private fun styleTabs() {
-        fun style(tab: View, label: android.widget.TextView, badge: android.widget.TextView, on: Boolean) {
-            tab.backgroundTintList = ColorStateList.valueOf(
-                if (on) ContextCompat.getColor(this, android.R.color.white)
-                else android.graphics.Color.TRANSPARENT
-            )
-            label.setTextColor(
-                ContextCompat.getColor(this, if (on) R.color.lib_text else android.R.color.white)
-            )
-            badge.backgroundTintList = ColorStateList.valueOf(
-                ContextCompat.getColor(this, if (on) R.color.lib_navy else R.color.lib_segment_badge)
-            )
-        }
-        style(binding.tabStudents, binding.tvTabStudents, binding.tvTabStudentsCount, !isStaffTab)
-        style(binding.tabStaff, binding.tvTabStaff, binding.tvTabStaffCount, isStaffTab)
-        binding.etSearch.hint =
-            getString(if (isStaffTab) R.string.lib_search_staff else R.string.lib_search_students)
-    }
-
-    /** Applies search + chip filter and refreshes list, counts and summary. */
-    private fun render() {
-        val source = if (isStaffTab) staff else students
-        val query = binding.etSearch.text?.toString()?.trim()?.lowercase(Locale.ROOT).orEmpty()
-
-        val searched = if (query.isEmpty()) source else source.mapNotNull { borrower ->
-            val borrowerHit = listOf(borrower.name, borrower.code).any {
-                it?.lowercase(Locale.ROOT)?.contains(query) == true
-            }
-            if (borrowerHit) borrower
-            else {
-                val books = borrower.books.filter { b ->
-                    listOf(b.name, b.ref).any { it?.lowercase(Locale.ROOT)?.contains(query) == true }
-                }
-                if (books.isEmpty()) null else borrower.copy(books = books)
-            }
-        }
-
-        fun withBooks(list: List<LibBorrower>, keep: (LibLoanBook) -> Boolean) =
-            list.mapNotNull { br ->
-                val books = br.books.filter(keep)
-                if (books.isEmpty()) null else br.copy(books = books)
-            }
-
-        val overdue = withBooks(searched) { it.isOverdue }
-        val dueSoon = withBooks(searched) { it.isDueSoon }
-
-        chipRow.setCount(Filter.ALL, searched.size)
-        chipRow.setCount(Filter.OVERDUE, overdue.size)
-        chipRow.setCount(Filter.DUE_SOON, dueSoon.size)
-
-        val shown = when (chipRow.selected) {
-            Filter.ALL -> searched
-            Filter.OVERDUE -> overdue
-            Filter.DUE_SOON -> dueSoon
-        }.sortedBy { it.mostUrgentDays }
-
-        val bookCount = shown.sumOf { it.books.size }
-        binding.tvResultSummary.text = LibUtils.joinDot(
-            resources.getQuantityString(
-                if (isStaffTab) R.plurals.lib_staff_member_count else R.plurals.lib_students_count,
-                shown.size, shown.size
-            ),
-            resources.getQuantityString(R.plurals.lib_books_count, bookCount, bookCount)
+    private fun onLoaded(borrowers: List<LibBorrower>?, message: String?) {
+        this.borrowers = borrowers
+        this.message = message.takeIf { borrowers.isNullOrEmpty() }
+        showBorrowers()
+        if (borrowers != null) return
+        showOnly(binding.lytEmpty.root)
+        binding.lytEmpty.showSign(
+            getString(R.string.Something_went_wrong_Please_try_again), icon = R.drawable.ic_sc_books_duo,
+            onTryAgain = issuedBooks::load
         )
-
-        adapter.submit(shown)
-        LibUtils.showOrGone(binding.tvEmpty, shown.isEmpty() && pendingCalls == 0)
     }
 
+    private fun showBorrowers() {
+        val search = binding.etSearch.root.text.trim()
+        val found = borrowers.orEmpty().mapNotNull { it.matching(search) }
+        val byFilter = Filter.values().associateWith { filter ->
+            if (filter.state == null) found else found.mapNotNull { it.withBooks { book -> book.state == filter.state } }
+        }
+        byFilter.forEach { (filter, some) -> chips.show(filter, some.size) }
+
+        val shown = byFilter.getValue(chips.chosen).sortedBy { it.mostUrgentDays }
+        val books = shown.sumOf { it.books.size }
+        val people = if (isParent) R.plurals.lib_students_count else R.plurals.lib_staff_member_count
+        binding.tvResultSummary.text = listOf(
+            resources.getQuantityString(people, shown.size, shown.size),
+            resources.getQuantityString(R.plurals.lib_books_count, books, books)
+        ).joinToString(", ")
+        adapter.show(shown)
+        binding.lytNothing.lblNothing.text =
+            message.takeUnless { it.isNullOrBlank() } ?: getString(R.string.lib_no_borrowers)
+        showOnly(
+            when {
+                borrowers == null -> null
+                shown.isEmpty() -> binding.lytNothing.root
+                else -> binding.rvBorrowers
+            }
+        )
+    }
+
+    /** All books of a borrower who fits [search], else only the books that fit it. */
+    private fun LibBorrower.matching(search: CharSequence): LibBorrower? {
+        fun String?.fits() = orEmpty().contains(search, ignoreCase = true)
+        return if (name.fits() || code.fits()) this else withBooks { it.name.fits() || it.ref.fits() }
+    }
+
+    private fun LibBorrower.withBooks(fits: (LibLoanBook) -> Boolean): LibBorrower? =
+        books.filter(fits).takeIf { it.isNotEmpty() }?.let { copy(books = it) }
+
+    private fun showOnly(part: View?) {
+        listOf(binding.rvBorrowers, binding.lytNothing.root, binding.lytEmpty.root).forEach { it.isVisible = it === part }
+    }
+
+    /** The page shows all books of the borrower, also those that are filtered out here. */
     private fun openBorrower(borrower: LibBorrower) {
-        // always pass the full borrower (not the filtered copy)
-        val full = (if (borrower.isStaff) staff else students)
-            .firstOrNull { it.id == borrower.id && it.name == borrower.name } ?: borrower
+        val full = borrowers?.firstOrNull { it.id == borrower.id && it.name == borrower.name } ?: borrower
         startActivity(
             Intent(this, BorrowerActivity::class.java)
                 .putExtra(LibUtils.EXTRA_BORROWER, Gson().toJson(full))
+                .putExtra(LibUtils.EXTRA_IS_PARENT, isParent)
         )
     }
 }

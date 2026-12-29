@@ -138,6 +138,7 @@
     <dimen name="sixty_four">64dp</dimen>
     <dimen name="sixty_six">66dp</dimen>
     <dimen name="sixty_seven">67dp</dimen>
+    <dimen name="seventy_eight">78dp</dimen>
     <dimen name="sixty_eight">68dp</dimen>
     <dimen name="seventy_one">71dp</dimen>
     <dimen name="seventy_two">72dp</dimen>
@@ -233,6 +234,7 @@
     <dimen name="thirty_eight_sp">38sp</dimen>
     <dimen name="fourty_eight_sp">48sp</dimen>
     <dimen name="fifty_four_sp">54sp</dimen>
+    <dimen name="seventy_six_sp">76sp</dimen>
     <dimen name="three_point_five">3.5dp</dimen>
     <dimen name="minus_nine">-9dp</dimen>
     <dimen name="one_fifty_two">152dp</dimen>

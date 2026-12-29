@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The search field that is always there on the lists of the library -->
+<EditText xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text.FormField"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/sc_page_gutter"
+    android:layout_marginTop="@dimen/eighteen"
+    android:layout_marginEnd="@dimen/sc_page_gutter"
+    android:drawablePadding="@dimen/ten"
+    android:fontFamily="@font/app_font_medium"
+    android:imeOptions="actionSearch"
+    android:importantForAutofill="no"
+    android:inputType="text"
+    app:drawableStartCompat="@drawable/ic_sc_search"
+    app:drawableTint="@color/sc_ink_secondary"
+    tools:hint="@string/lib_search_students" />

@@ -1,154 +1,104 @@
 package com.vs.schoolmessenger.School.Library
 
-import android.content.res.ColorStateList
-import android.view.View
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import com.google.gson.Gson
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
+import com.vs.schoolmessenger.Parent.FeeDetails.showTag
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.Library.Adapter.LibTransactionAdapter
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.School.Library.TransactionhistoryModel.LibraryTransactionData
 import com.vs.schoolmessenger.databinding.ItemLibraryTimelineRowBinding
 import com.vs.schoolmessenger.databinding.LibraryTransactionDetailBinding
+import java.time.temporal.ChronoUnit
 
-/** One transaction: book, loan timeline, borrower and the raw record. */
+/** One transaction: the book, how the loan went, who had it, and the record. */
 class TransactionDetailActivity : BaseActivity<LibraryTransactionDetailBinding>() {
 
-    private data class Step(
-        val label: String,
-        val date: String,
-        @ColorRes val dotColor: Int,
-        val outlined: Boolean = false,
-        val note: String? = null
-    )
+    private class Step(val name: String, val day: String?, @ColorRes val color: Int, val note: String? = null)
 
     override fun getViewBinding(): LibraryTransactionDetailBinding =
         LibraryTransactionDetailBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        LibUtils.applyInsets(this, binding.main, binding.lytHeader)
-        binding.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-
-        val t = try {
-            Gson().fromJson(
-                intent.getStringExtra(LibUtils.EXTRA_TRANSACTION), LibraryTransactionData::class.java
-            )
-        } catch (e: Exception) {
-            null
-        }
-        if (t == null) {
+        showLibraryHeader(
+            binding.toolbarLayout, binding.statusBarBackground, R.string.lib_transaction, LibUtils.isParent(this)
+        )
+        val transaction: LibraryTransactionData? =
+            Gson().fromJson(intent.getStringExtra(LibUtils.EXTRA_TRANSACTION), LibraryTransactionData::class.java)
+        if (transaction == null) {
             finish()
             return
         }
-
-        bindBook(t)
-        bindTimeline(t)
-        bindBorrower(t)
-        bindRecord(t)
+        showBook(transaction)
+        val steps = stepsOf(transaction)
+        binding.lytLoan.isVisible = steps.isNotEmpty()
+        steps.forEachIndexed { index, step -> addStep(step, isLast = index == steps.lastIndex) }
+        showBorrower(transaction)
+        showRecord(transaction)
     }
 
-    private fun bindBook(t: LibraryTransactionData) {
-        val issueId = LibUtils.clean(t.issueId)
-        binding.tvIssueBadge.text = getString(R.string.lib_issue_no, issueId ?: "—")
-        LibUtils.showOrGone(binding.tvIssueBadge, issueId != null)
-
-        binding.cover.tvCoverInitials.text = LibUtils.bookInitials(t.bookName)
-        binding.tvBookName.text = LibUtils.clean(t.bookName) ?: "—"
-        binding.tvBookRef.text = LibUtils.clean(t.bookNo) ?: "—"
-        LibTransactionAdapter.bindStatusPill(binding.tvStatus, t)
-
-        // extra "Renewed" pill only when the main pill is not already "Renewed"
-        if (t.isRenewed && t.state != LibTxnState.RENEWED) {
-            binding.tvRenewedPill.visibility = View.VISIBLE
-            LibUtils.padPill(binding.tvRenewedPill)
-            LibUtils.setStartIcon(binding.tvRenewedPill, R.drawable.lib_ic_renew, R.color.lib_neutral_text)
-        }
+    private fun showBook(transaction: LibraryTransactionData) {
+        binding.tvBookName.text = LibUtils.clean(transaction.bookName)
+        val issue = LibUtils.clean(transaction.issueId)?.let { getString(R.string.lib_issue_no, it) }
+        binding.tvBookRef.showOrHide(joinSent(transaction.bookNo, issue))
+        binding.tagStatus.root.showTransactionState(transaction)
+        // only when the status does not say it already
+        val isExtra = transaction.isRenewed && transaction.state != LibTxnState.RENEWED
+        binding.tagRenewed.root.showTag(getString(R.string.lib_renewed).takeIf { isExtra }, LibTxnState.RENEWED.look)
     }
 
-    private fun bindTimeline(t: LibraryTransactionData) {
+    /** What the API knows about the loan, in the order it happened. */
+    private fun stepsOf(transaction: LibraryTransactionData): List<Step> {
         val steps = mutableListOf<Step>()
-        steps += Step(getString(R.string.lib_issued), LibUtils.displayDate(t.issuedOn), R.color.lib_blue_text)
-
-        if (t.isRenewed) {
-            steps += Step(
-                getString(R.string.lib_renewed), LibUtils.displayDate(t.renewDate), R.color.lib_blue_text
-            )
+        libraryDay(transaction.issuedOn)?.let {
+            steps += Step(getString(R.string.lib_issued), it, R.color.sc_primary_strong)
         }
-
-        steps += Step(
-            getString(R.string.lib_due), LibUtils.displayDate(t.dueDate),
-            R.color.lib_overdue_text, outlined = true
-        )
-
-        when (t.state) {
-            LibTxnState.RETURNED -> {
-                val late = LibUtils.daysBetween(t.dueDate, t.returnDate)
-                val note = if (late != null && late > 0) getString(R.string.lib_days_after_due, late) else null
-                steps += Step(
-                    getString(R.string.lib_returned), LibUtils.displayDate(t.returnDate),
-                    R.color.lib_navy, note = note
-                )
-            }
-
-            LibTxnState.LOST -> steps += Step(
-                getString(R.string.lib_lost), LibUtils.displayDate(t.returnDate), R.color.lib_navy,
-                note = getString(R.string.lib_marked_lost)
-            )
-
-            LibTxnState.SCRAPPED -> steps += Step(
-                getString(R.string.lib_scrapped), LibUtils.displayDate(t.returnDate), R.color.lib_navy
-            )
-
-            else -> Unit
+        if (transaction.isRenewed) {
+            steps += Step(getString(R.string.lib_renewed), libraryDay(transaction.renewDate), R.color.sc_primary_strong)
         }
+        libraryDay(transaction.dueDate)?.let { steps += Step(getString(R.string.lib_due), it, R.color.sc_ob_amber) }
 
-        binding.lytTimeline.removeAllViews()
-        steps.forEachIndexed { i, s ->
-            val row = ItemLibraryTimelineRowBinding.inflate(layoutInflater, binding.lytTimeline, false)
-            row.tvStep.text = s.label
-            row.tvStepDate.text = s.date
-
-            if (s.outlined) {
-                row.vDot.setBackgroundResource(R.drawable.lib_bg_dot_outline)
-                row.vDot.backgroundTintList = null
-            } else {
-                row.vDot.setBackgroundResource(R.drawable.lib_bg_dot)
-                row.vDot.backgroundTintList =
-                    ColorStateList.valueOf(ContextCompat.getColor(this, s.dotColor))
-            }
-
-            if (s.note != null) {
-                row.tvStepNote.visibility = View.VISIBLE
-                row.tvStepNote.text = s.note
-                LibUtils.setStartIcon(row.tvStepNote, R.drawable.lib_ic_alert, R.color.lib_overdue_text)
-            }
-
-            val last = i == steps.lastIndex
-            row.vLine.visibility = if (last) View.INVISIBLE else View.VISIBLE
-            if (last) row.root.getChildAt(1).setPadding(0, 0, 0, 0)
-            binding.lytTimeline.addView(row.root)
-        }
+        val state = transaction.state
+        if (state == LibTxnState.RENEWED || state == LibTxnState.OTHERS) return steps
+        val note = daysLate(transaction).takeIf { state == LibTxnState.RETURNED && it > 0 }
+            ?.let { getString(R.string.lib_days_after_due, it) }
+        steps += Step(getString(state.label), libraryDay(transaction.returnDate), state.look.text, note)
+        return steps
     }
 
-    private fun bindBorrower(t: LibraryTransactionData) {
-        binding.tvAvatar.text = LibUtils.initials(t.borrowerName)
-        binding.tvBorrower.text = t.borrowerName ?: "—"
-        binding.tvBorrowerMeta.text = LibTransactionAdapter.borrowerMeta(this, t)
+    private fun daysLate(transaction: LibraryTransactionData): Int {
+        val due = LibUtils.parseDate(transaction.dueDate) ?: return 0
+        val returned = LibUtils.parseDate(transaction.returnDate) ?: return 0
+        return ChronoUnit.DAYS.between(due, returned).toInt()
     }
 
-    private fun bindRecord(t: LibraryTransactionData) {
-        val r = binding.lytRecord
-        r.removeAllViews()
-        LibUtils.addDetailRow(r, getString(R.string.lib_issue_id), t.issueId, mono = true)
-        LibUtils.addDetailRow(r, getString(R.string.lib_book_id), t.bookId, mono = true)
-        LibUtils.addDetailRow(r, getString(R.string.lib_barcode), t.barcodeNumber, mono = true)
-        LibUtils.addDetailRow(r, getString(R.string.lib_author), t.author)
-        LibUtils.addDetailRow(r, getString(R.string.lib_remarks), t.remarks)
-        LibUtils.addDetailRow(
-            r, getString(R.string.lib_created_on),
-            LibUtils.clean(t.createdOn)?.let { LibUtils.displayDate(it) }
-        )
+    private fun addStep(step: Step, isLast: Boolean) {
+        val row = ItemLibraryTimelineRowBinding.inflate(layoutInflater, binding.lytTimeline, true)
+        row.lytStep.stackOnLargeText()
+        row.tvStep.text = step.name
+        row.tvStepDate.showOrHide(step.day)
+        row.tvStepNote.showOrHide(step.note)
+        row.vDot.backgroundTintList = ContextCompat.getColorStateList(this, step.color)
+        row.vLine.isVisible = !isLast
+    }
+
+    private fun showBorrower(transaction: LibraryTransactionData) {
+        val facts = borrowerFacts(transaction)
+        binding.lytBorrower.isVisible = transaction.borrowerName != null || facts.isNotEmpty()
+        binding.tvBorrower.showOrHide(transaction.borrowerName)
+        binding.tvBorrowerMeta.showOrHide(facts)
+    }
+
+    private fun showRecord(transaction: LibraryTransactionData) = with(binding.lytRecord) {
+        addFactIfSent(R.string.lib_issue_id, transaction.issueId)
+        addFactIfSent(R.string.lib_book_id, transaction.bookId)
+        addFactIfSent(R.string.lib_barcode, transaction.barcodeNumber)
+        addFactIfSent(R.string.lib_author, transaction.author)
+        addFactIfSent(R.string.lib_remarks, transaction.remarks)
+        addFactIfSent(R.string.lib_created_on, libraryDay(transaction.createdOn))
     }
 }

@@ -1,374 +1,307 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Home of the library: how many books are out, who has them, and the two reports (LibraryDashboard). Parent and staff -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lib_page_bg"
+    android:background="@color/white"
     android:orientation="vertical">
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/scrollLibrary"
+    <View
+        android:id="@+id/statusBarBackground"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:background="@color/white" />
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="@dimen/twenty_four">
+            android:paddingBottom="@dimen/twenty">
 
-            <!-- ============ Blue header ============ -->
+            <!-- shown with the first answer -->
             <LinearLayout
-                android:id="@+id/lytHeader"
+                android:id="@+id/lytNumbers"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/lib_header"
                 android:orientation="vertical"
-                android:paddingStart="@dimen/sixteen"
-                android:paddingTop="@dimen/twele"
-                android:paddingEnd="@dimen/sixteen"
-                android:paddingBottom="@dimen/twenty_two">
+                android:visibility="invisible"
+                tools:visibility="visible">
 
-                <ImageView
-                    android:id="@+id/imgBack"
-                    android:layout_width="@dimen/fourty"
-                    android:layout_height="@dimen/fourty"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@null"
-                    android:padding="@dimen/six"
-                    android:src="@drawable/lib_ic_back"
-                    app:tint="@android:color/white"
-  />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/fourteen"
-                    android:fontFamily="@font/app_font_semibold"
-                    android:includeFontPadding="false"
-                    android:text="@string/lib_title"
-                    android:textColor="@android:color/white"
-                    android:textSize="@dimen/thirty_four_sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/six"
-                    android:fontFamily="@font/app_font_regular"
-                    android:text="@string/lib_subtitle"
-                    android:textColor="@color/lib_white_80"
-                    android:textSize="@dimen/fifteen_sp" />
-
-                <!-- Books out now card -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:background="@drawable/lib_bg_header_stat"
                     android:orientation="vertical"
-                    android:padding="@dimen/eighteen">
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingTop="@dimen/twenty_four"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    android:paddingBottom="@dimen/twenty_six">
 
                     <TextView
+                        style="@style/SC.Text.Medium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/app_font_medium"
-                        android:letterSpacing="0.08"
                         android:text="@string/lib_books_out_now"
-                        android:textColor="@color/lib_white_80"
-                        android:textSize="@dimen/twele_sp" />
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fourteen_point_five_sp" />
 
                     <LinearLayout
+                        android:id="@+id/lytOut"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
+                        android:baselineAligned="false"
+                        android:gravity="bottom"
                         android:orientation="horizontal">
 
                         <LinearLayout
-                            android:layout_width="@dimen/zero"
+                            android:id="@+id/lytOutCount"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/twele"
                             android:layout_weight="1"
-                            android:baselineAligned="true"
                             android:orientation="horizontal">
 
                             <TextView
                                 android:id="@+id/tvBooksOutCount"
+                                style="@style/SC.Text.Medium"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/app_font_semibold"
                                 android:includeFontPadding="false"
-                                android:textColor="@android:color/white"
-                                android:textSize="@dimen/fifty_four_sp"
-                                tools:text="3" />
+                                android:letterSpacing="-0.03"
+                                android:textColor="@color/sc_primary_strong"
+                                android:textSize="@dimen/seventy_six_sp"
+                                tools:text="12" />
 
                             <TextView
                                 android:id="@+id/tvBooksOutLabel"
-                                android:layout_width="wrap_content"
+                                style="@style/SC.Text.Semibold"
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/ten"
-                                android:fontFamily="@font/app_font_regular"
-                                android:text="@string/lib_books"
-                                android:textColor="@android:color/white"
-                                android:textSize="@dimen/seventeen_sp" />
+                                android:layout_weight="1"
+                                android:textSize="@dimen/nineteen_sp"
+                                tools:text="books" />
                         </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/tvHeaderOverdue"
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/lib_bg_pill"
-                            android:fontFamily="@font/app_font_medium"
-                            android:paddingStart="@dimen/twele"
-                            android:paddingTop="@dimen/six"
-                            android:paddingEnd="@dimen/twele"
-                            android:paddingBottom="@dimen/six"
-                            android:textSize="@dimen/fourteen_sp"
-                            android:visibility="gone"
-                            tools:text="1 overdue"
-                            tools:visibility="visible" />
+                            android:orientation="vertical"
+                            android:paddingBottom="@dimen/ten">
+
+                            <TextView
+                                android:id="@+id/tvOnLoanLegend"
+                                style="@style/SC.Text.Medium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="@dimen/eight"
+                                android:paddingBottom="@dimen/four"
+                                android:textSize="@dimen/fifteen_sp"
+                                app:drawableStartCompat="@drawable/sc_legend_dot"
+                                app:drawableTint="@color/sc_primary_strong"
+                                tools:text="9 on loan" />
+
+                            <TextView
+                                android:id="@+id/tvOverdueLegend"
+                                style="@style/SC.Text.Medium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="@dimen/eight"
+                                android:paddingBottom="@dimen/four"
+                                android:textSize="@dimen/fifteen_sp"
+                                app:drawableStartCompat="@drawable/sc_legend_dot"
+                                app:drawableTint="@color/sc_ob_amber"
+                                tools:text="3 overdue" />
+                        </LinearLayout>
                     </LinearLayout>
 
-                    <!-- on loan / overdue bar -->
+                    <!-- the books on loan, then the overdue ones -->
                     <LinearLayout
-                        android:id="@+id/lytProgress"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/eight"
-                        android:layout_marginTop="@dimen/sixteen"
+                        android:layout_height="@dimen/six"
+                        android:layout_marginTop="@dimen/ten"
+                        android:background="@drawable/sc_lw_r3"
+                        android:backgroundTint="@color/sc_nav_hairline"
                         android:orientation="horizontal">
 
                         <View
                             android:id="@+id/vOnLoanBar"
-                            android:layout_width="@dimen/zero"
+                            android:layout_width="0dp"
                             android:layout_height="match_parent"
-                            android:layout_weight="2"
-                            android:background="@drawable/lib_bg_pill"
-                            android:backgroundTint="@color/lib_bar_onloan" />
+                            android:background="@drawable/sc_lw_r3"
+                            android:backgroundTint="@color/sc_primary_strong"
+                            tools:layout_weight="9" />
 
                         <View
                             android:id="@+id/vBarGap"
-                            android:layout_width="@dimen/six"
-                            android:layout_height="match_parent" />
+                            android:layout_width="@dimen/three"
+                            android:layout_height="match_parent"
+                            android:background="@color/white" />
 
                         <View
                             android:id="@+id/vOverdueBar"
-                            android:layout_width="@dimen/zero"
+                            android:layout_width="0dp"
                             android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/lib_bg_pill"
-                            android:backgroundTint="@color/lib_bar_overdue" />
+                            android:background="@drawable/sc_lw_r3"
+                            android:backgroundTint="@color/sc_ob_amber"
+                            tools:layout_weight="3" />
                     </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/fourteen"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <View
-                            android:layout_width="@dimen/nine"
-                            android:layout_height="@dimen/nine"
-                            android:background="@drawable/lib_bg_dot"
-                            android:backgroundTint="@color/lib_bar_onloan" />
-
-                        <TextView
-                            android:id="@+id/tvOnLoanLegend"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/eight"
-                            android:fontFamily="@font/app_font_regular"
-                            android:textColor="@android:color/white"
-                            android:textSize="@dimen/fourteen_sp"
-                            tools:text="2 on loan" />
-
-                        <View
-                            android:layout_width="@dimen/nine"
-                            android:layout_height="@dimen/nine"
-                            android:layout_marginStart="@dimen/twenty_two"
-                            android:background="@drawable/lib_bg_dot"
-                            android:backgroundTint="@color/lib_bar_overdue" />
-
-                        <TextView
-                            android:id="@+id/tvOverdueLegend"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/eight"
-                            android:fontFamily="@font/app_font_regular"
-                            android:textColor="@android:color/white"
-                            android:textSize="@dimen/fourteen_sp"
-                            tools:text="1 overdue" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- ============ Issued books ============ -->
-            <TextView
-                style="@style/LibSectionLabel"
-                android:layout_marginTop="@dimen/twenty_two"
-                android:text="@string/lib_issued_books_label" />
-
-            <!-- Students (parent login) / Staff (staff login): only one is visible -->
-            <LinearLayout
-                android:id="@+id/cardStudents"
-                style="@style/LibIssuedCard"
-                android:visibility="gone">
-
-                <ImageView
-                    style="@style/LibIssuedIcon"
-                    android:contentDescription="@null"
-                    android:src="@drawable/lib_ic_school" />
-
-                <LinearLayout
-                    android:layout_width="@dimen/zero"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/eighteen"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/LibIssuedTitle"
-                        android:text="@string/lib_students" />
-
-                    <TextView
-                        android:id="@+id/tvStudentsSummary"
-                        style="@style/LibRowSubtitle"
-                        tools:text="1 book · 1 student" />
-
-                    <TextView
-                        android:id="@+id/tvStudentsOverdue"
-                        style="@style/LibPill"
-                        android:layout_marginTop="@dimen/eight"
-                        tools:text="None overdue" />
-                </LinearLayout>
-
-                <ImageView
-                    style="@style/LibChevron"
-                    android:contentDescription="@null" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/cardStaff"
-                style="@style/LibIssuedCard"
-                android:visibility="gone">
-
-                <ImageView
-                    style="@style/LibIssuedIcon"
-                    android:contentDescription="@null"
-                    android:src="@drawable/lib_ic_briefcase" />
-
-                <LinearLayout
-                    android:layout_width="@dimen/zero"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/eighteen"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/LibIssuedTitle"
-                        android:text="@string/lib_staff" />
-
-                    <TextView
-                        android:id="@+id/tvStaffSummary"
-                        style="@style/LibRowSubtitle"
-                        tools:text="1 book · 1 staff member" />
-
-                    <TextView
-                        android:id="@+id/tvStaffOverdue"
-                        style="@style/LibPill"
-                        android:layout_marginTop="@dimen/eight"
-                        tools:text="None overdue" />
-                </LinearLayout>
-
-                <ImageView
-                    style="@style/LibChevron"
-                    android:contentDescription="@null" />
-            </LinearLayout>
-
-            <!-- ============ Reports ============ -->
-            <TextView
-                style="@style/LibSectionLabel"
-                android:layout_marginTop="@dimen/twenty_four"
-                android:text="@string/lib_reports_label" />
-
-            <LinearLayout
-                style="@style/LibCard"
-                android:layout_width="match_parent"
-                android:layout_marginStart="@dimen/sixteen"
-                android:layout_marginEnd="@dimen/sixteen">
-
-                <LinearLayout
-                    android:id="@+id/rowTransactionHistory"
-                    style="@style/LibReportRow">
-
-                    <ImageView
-                        style="@style/LibIconTile"
-                        android:backgroundTint="@color/lib_neutral_pill"
-                        android:contentDescription="@null"
-                        android:src="@drawable/lib_ic_history"
-                        app:tint="@color/lib_text"
-  />
-
-                    <LinearLayout
-                        android:layout_width="@dimen/zero"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/sixteen"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/LibRowTitle"
-                            android:text="@string/lib_transaction_history" />
-
-                        <TextView
-                            style="@style/LibRowSubtitle"
-                            android:text="@string/lib_transaction_history_sub" />
-                    </LinearLayout>
-
-                    <ImageView
-                        style="@style/LibChevron"
-                        android:contentDescription="@null" />
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/one"
-                    android:layout_marginStart="@dimen/eighty_eight"
-                    android:background="@color/lib_divider" />
+                    android:layout_height="@dimen/eight"
+                    android:background="@color/color_f2f4f7" />
 
                 <LinearLayout
-                    android:id="@+id/rowFineReport"
-                    style="@style/LibReportRow">
+                    android:id="@+id/cardBorrowers"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?selectableItemBackground"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingTop="@dimen/twenty_two"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    android:paddingBottom="@dimen/twenty_two">
 
-                    <ImageView
-                        style="@style/LibIconTile"
-                        android:backgroundTint="@color/lib_neutral_pill"
-                        android:contentDescription="@null"
-                        android:src="@drawable/lib_ic_receipt"
-                        app:tint="@color/lib_text"
-  />
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lib_issued_books"
+                        android:textSize="@dimen/seventeen_sp" />
+
+                    <TextView
+                        android:id="@+id/tvBorrowers"
+                        style="@style/SC.Text.Medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sixteen"
+                        android:gravity="center_vertical"
+                        android:textSize="@dimen/sixteen_sp"
+                        app:drawableEndCompat="@drawable/ic_sc_lw_caret_right"
+                        app:drawableTint="@color/sc_ink_muted"
+                        tools:text="Students" />
 
                     <LinearLayout
-                        android:layout_width="@dimen/zero"
+                        android:id="@+id/lytBorrowerNumbers"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/sixteen"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginTop="@dimen/twele"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <TextView
-                            style="@style/LibRowTitle"
-                            android:text="@string/lib_fine_report" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/thirty_two"
+                            android:orientation="vertical">
 
-                        <TextView
-                            style="@style/LibRowSubtitle"
-                            android:text="@string/lib_fine_report_sub" />
+                            <TextView
+                                android:id="@+id/tvBooks"
+                                style="@style/SC.Text.Semibold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="@dimen/twenty_two_sp"
+                                tools:text="12" />
+
+                            <TextView
+                                android:id="@+id/tvBooksWord"
+                                style="@style/SC.Text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/sc_ink_secondary"
+                                android:textSize="@dimen/fourteen_sp"
+                                tools:text="books" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/twele"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvBorrowerCount"
+                                style="@style/SC.Text.Semibold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="@dimen/twenty_two_sp"
+                                tools:text="5" />
+
+                            <TextView
+                                android:id="@+id/tvBorrowersWord"
+                                style="@style/SC.Text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/sc_ink_secondary"
+                                android:textSize="@dimen/fourteen_sp"
+                                tools:text="students" />
+                        </LinearLayout>
+
+                        <include
+                            android:id="@+id/tagOverdue"
+                            layout="@layout/item_fee_tag" />
                     </LinearLayout>
-
-                    <ImageView
-                        style="@style/LibChevron"
-                        android:contentDescription="@null" />
                 </LinearLayout>
+            </LinearLayout>
+
+            <include
+                android:id="@+id/lytEmpty"
+                layout="@layout/layout_quiz_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/eight"
+                android:background="@color/color_f2f4f7" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/twenty_two"
+                android:paddingEnd="@dimen/sc_page_gutter">
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lib_reports_label"
+                    android:textSize="@dimen/seventeen_sp"
+                    android:layout_marginBottom="@dimen/six" />
+
+                <include
+                    android:id="@+id/rowTransactions"
+                    layout="@layout/item_library_report" />
+
+                <include
+                    android:id="@+id/rowFines"
+                    layout="@layout/item_library_report" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

@@ -1,37 +1,23 @@
 package com.vs.schoolmessenger.School.Library
 
+import android.app.Activity
 import android.content.Context
-import android.content.res.ColorStateList
-import android.view.View
-import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
-import androidx.annotation.ColorRes
-import androidx.annotation.DrawableRes
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
-import com.vs.schoolmessenger.Utils.matchNavBarToStatusBar
-import androidx.core.content.res.ResourcesCompat
+import androidx.annotation.StringRes
+import com.vs.schoolmessenger.Parent.FeeDetails.FeeState
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Library.BookStudentsModel.StudentBookDetail
 import com.vs.schoolmessenger.School.Library.BookStudentsModel.StudentIssuedBookData
+import com.vs.schoolmessenger.School.Library.FineAmountReportModel.LibraryFineAmountData
 import com.vs.schoolmessenger.School.Library.Model.BookDetail
 import com.vs.schoolmessenger.School.Library.Model.IssuedBookData
 import com.vs.schoolmessenger.School.Library.TransactionhistoryModel.LibraryTransactionData
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
+import com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Utils.OneViewMoneySum
+import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.toLocalDate
+import java.math.BigDecimal
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import java.util.Locale
-import java.util.concurrent.TimeUnit
-
-/* ------------------------------------------------------------------ */
-/*  UI models shared by the Library screens                           */
-/* ------------------------------------------------------------------ */
 
 /** One book on loan (student and staff APIs mapped to the same shape). */
 data class LibLoanBook(
@@ -50,16 +36,23 @@ data class LibLoanBook(
     val classification: String?,
     val cost: String?
 ) {
-    /**
-     * Days until the due date (negative = overdue).
-     * Uses the API's due_days; only falls back to our own calculation from
-     * validity_date when the API does not send it.
-     */
-    val daysLeft: Int
-        get() = apiDueDays ?: LibUtils.daysFromToday(dueOn) ?: 0
+    /** Days until the due date, negative when overdue. From validity_date when the API sends no due_days; null without both. */
+    val daysLeft: Int?
+        get() = apiDueDays ?: LibUtils.parseDate(dueOn)?.let { ChronoUnit.DAYS.between(LocalDate.now(), it).toInt() }
 
-    val isOverdue: Boolean get() = daysLeft < 0
-    val isDueSoon: Boolean get() = daysLeft in 0..7
+    /** Red when overdue, amber in the last days, else green. */
+    val state: FeeState?
+        get() = daysLeft?.let {
+            when {
+                it < 0 -> FeeState.BAD
+                it <= DUE_SOON_DAYS -> FeeState.WAITING
+                else -> FeeState.GOOD
+            }
+        }
+
+    companion object {
+        const val DUE_SOON_DAYS = 7
+    }
 }
 
 /** A student or staff member with the books currently issued to them. */
@@ -72,8 +65,7 @@ data class LibBorrower(
     val sectionName: String?,
     val books: List<LibLoanBook>
 ) {
-    val overdueCount: Int get() = books.count { it.isOverdue }
-    val mostUrgentDays: Int get() = books.minOfOrNull { it.daysLeft } ?: Int.MAX_VALUE
+    val mostUrgentDays: Int get() = books.mapNotNull { it.daysLeft }.minOrNull() ?: Int.MAX_VALUE
 }
 
 fun StudentIssuedBookData.toBorrower() = LibBorrower(
@@ -96,120 +88,98 @@ fun IssuedBookData.toBorrower() = LibBorrower(
     books = book_details.orEmpty().map { it.toLoanBook() }
 )
 
-fun StudentBookDetail.toLoanBook() = LibLoanBook(
+private fun StudentBookDetail.toLoanBook() = LibLoanBook(
     book_name, book_id, book_ref, issued_on, validity_date, due_days, category_name,
     language_name, shelf_number, author, publisher, edition, classification, book_cost
 )
 
-fun BookDetail.toLoanBook() = LibLoanBook(
+private fun BookDetail.toLoanBook() = LibLoanBook(
     book_name, book_id, book_ref, issued_on, validity_date, due_days, category_name,
     language_name, shelf_number, author, publisher, edition, classification, book_cost
 )
 
-/** Transaction state shown as the status pill. */
-enum class LibTxnState { RETURNED, RENEWED, LOST, SCRAPPED, OTHERS }
+/** What became of a book, from the [status] of the API. Another or no status is [OTHERS]. */
+enum class LibTxnState(private val status: String?, @StringRes val label: Int, val look: FeeState) {
+    RETURNED("Returned", R.string.lib_returned, FeeState.GOOD),
+    RENEWED("Renewed", R.string.lib_renewed, FeeState.WAITING),
+    LOST("Lost", R.string.lib_lost, FeeState.BAD),
+    SCRAPPED("Scrapped", R.string.lib_scrapped, FeeState.BAD),
+    OTHERS(null, R.string.lib_others, FeeState.WAITING);
 
-/**
- * Only the API status is used:
- * "Returned", "Renewed", "Lost", "Scrapped" -> same state, anything else ("--", empty, unknown) -> OTHERS
- */
-val LibraryTransactionData.state: LibTxnState
-    get() {
-        val s = LibUtils.clean(status)
-        return when {
-            s.equals("Returned", true) -> LibTxnState.RETURNED
-            s.equals("Renewed", true) -> LibTxnState.RENEWED
-            s.equals("Lost", true) -> LibTxnState.LOST
-            s.equals("Scrapped", true) -> LibTxnState.SCRAPPED
-            else -> LibTxnState.OTHERS
-        }
+    companion object {
+        fun of(status: String?) =
+            values().find { it.status != null && it.status.equals(status?.trim(), ignoreCase = true) } ?: OTHERS
     }
+}
+
+val LibraryTransactionData.state: LibTxnState get() = LibTxnState.of(status)
 
 val LibraryTransactionData.isRenewed: Boolean
-    get() = status.equals("Renewed", true) || LibUtils.clean(renewDate) != null
-
-val LibraryTransactionData.isStaff: Boolean
-    get() = issuedToType.equals("Staff", true)
+    get() = state == LibTxnState.RENEWED || LibUtils.clean(renewDate) != null
 
 val LibraryTransactionData.borrowerName: String?
     get() = LibUtils.clean(issuedTo) ?: LibUtils.clean(studentName)
 
-/* ------------------------------------------------------------------ */
-/*  Helpers                                                            */
-/* ------------------------------------------------------------------ */
+/** The API sends "0" (or "--") for the id that does not apply. */
+val LibraryFineAmountData.isStaff: Boolean
+    get() = LibUtils.id(staffId) != null && LibUtils.id(studentId) == null
+
+val LibraryFineAmountData.payerName: String?
+    get() = LibUtils.clean(if (isStaff) staffName else studentName) ?: LibUtils.clean(if (isStaff) studentName else staffName)
+
+/** Adds up the amounts of [payments], written like the API writes them. All sums are null when one cannot be read. */
+class LibFineSums(payments: List<LibraryFineAmountData>) {
+
+    private val texts = payments.flatMap { listOfNotNull(LibUtils.clean(it.fineAmount), LibUtils.clean(it.discountAmount)) }
+    private val money = OneViewMoneySum.money(texts)
+    private val numbers = money?.let { texts.zip(it.values).toMap() }.orEmpty()
+
+    fun fines(payments: List<LibraryFineAmountData>): String? = write(total(payments) { it.fineAmount })
+
+    fun discounts(payments: List<LibraryFineAmountData>): String? = write(total(payments) { it.discountAmount })
+
+    fun paid(payments: List<LibraryFineAmountData>): String? =
+        write(total(payments) { it.fineAmount } - total(payments) { it.discountAmount })
+
+    private fun total(payments: List<LibraryFineAmountData>, amount: (LibraryFineAmountData) -> String?) =
+        payments.fold(BigDecimal.ZERO) { sum, payment -> sum + (numbers[LibUtils.clean(amount(payment))] ?: BigDecimal.ZERO) }
+
+    /** Without any payment there is no currency to follow either: "0.00". */
+    private fun write(sum: BigDecimal): String? =
+        if (texts.isEmpty()) sum.setScale(PLAIN_DECIMALS).toPlainString() else money?.format(sum)
+
+    private companion object {
+        const val PLAIN_DECIMALS = 2
+    }
+}
 
 object LibUtils {
 
     /** true = opened from the parent login (child token, student data only). */
     const val EXTRA_IS_PARENT = "lib_is_parent"
-    const val EXTRA_TAB_STAFF = "lib_tab_staff"
-
-    /**
-     * Token for the Library APIs:
-     * parent login -> child details token, staff login -> staff details token.
-     */
-    fun accessToken(context: Context, isParent: Boolean): String =
-        if (isParent) {
-            com.vs.schoolmessenger.Utils.SharedPreference.getChildDetails(context)?.access_token ?: ""
-        } else {
-            com.vs.schoolmessenger.Utils.SharedPreference.getStaffDetails(context)?.access_token ?: ""
-        }
-
-    fun isParent(activity: android.app.Activity): Boolean =
-        activity.intent.getBooleanExtra(EXTRA_IS_PARENT, false)
     const val EXTRA_BORROWER = "lib_borrower"
     const val EXTRA_TRANSACTION = "lib_transaction"
 
-    private val API_FORMATS = listOf("dd-MM-yyyy", "dd/MM/yyyy", "yyyy-MM-dd")
+    private val API_FORMATS = listOf("d-M-yyyy", "d/M/yyyy", "yyyy-M-d")
+
+    /** Parent login: the token of the child. Staff login: the token of the staff member. */
+    fun accessToken(context: Context, isParent: Boolean): String =
+        (if (isParent) SharedPreference.getChildDetails(context)?.access_token
+        else SharedPreference.getStaffDetails(context)?.access_token).orEmpty()
+
+    fun isParent(activity: Activity): Boolean = activity.intent.getBooleanExtra(EXTRA_IS_PARENT, false)
 
     /** null for empty / "--" / "-" / "null" values coming from the API. */
-    fun clean(value: String?): String? {
-        val v = value?.trim() ?: return null
-        return if (v.isEmpty() || v == "--" || v == "-" || v.equals("null", true)) null else v
-    }
+    fun clean(value: String?): String? =
+        value?.trim()?.takeUnless { it.isEmpty() || it == "--" || it == "-" || it.equals("null", true) }
 
-    fun parseDate(value: String?): Date? {
-        val v = clean(value) ?: return null
-        for (f in API_FORMATS) {
-            try {
-                val sdf = SimpleDateFormat(f, Locale.ENGLISH).apply { isLenient = false }
-                return sdf.parse(v)
-            } catch (_: Exception) {
-            }
-        }
-        return null
-    }
+    /** An id that is not "0". */
+    fun id(value: String?): String? = clean(value)?.takeIf { it != "0" }
 
-    /** "20-12-2026" -> "20 Dec 2026"; unknown -> "—" */
-    fun displayDate(value: String?): String {
-        val d = parseDate(value) ?: return clean(value) ?: "—"
-        return SimpleDateFormat("d MMM yyyy", Locale.ENGLISH).format(d)
-    }
-
-    /** "12-06-2026" -> "JUNE 2026" */
-    fun monthHeader(value: String?): String {
-        val d = parseDate(value) ?: return "—"
-        return SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(d).uppercase(Locale.ENGLISH)
-    }
-
-    fun startOfDay(date: Date): Long = Calendar.getInstance().apply {
-        time = date
-        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
-        set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-    }.timeInMillis
-
-    /** Whole days from today to [value] (negative when it is in the past). */
-    fun daysFromToday(value: String?): Int? {
-        val d = parseDate(value) ?: return null
-        val diff = startOfDay(d) - startOfDay(Date())
-        return Math.round(diff / TimeUnit.DAYS.toMillis(1).toDouble()).toInt()
-    }
-
-    /** Whole days from [from] to [to]. */
-    fun daysBetween(from: String?, to: String?): Int? {
-        val a = parseDate(from) ?: return null
-        val b = parseDate(to) ?: return null
-        return Math.round((startOfDay(b) - startOfDay(a)) / TimeUnit.DAYS.toMillis(1).toDouble()).toInt()
+    /** The day in this text of the API; a time after it does not matter. */
+    fun parseDate(value: String?): LocalDate? {
+        val day = clean(value)?.substringBefore(' ')?.substringBefore('T')
+        return API_FORMATS.firstNotNullOfOrNull { day.toLocalDate(it) }
     }
 
     fun initials(name: String?): String {
@@ -221,154 +191,13 @@ object LibUtils {
         }
     }
 
-    /** Two-letter book tile text: "Story book tamil" -> "ST" */
-    fun bookInitials(name: String?): String =
-        clean(name)?.filter { it.isLetterOrDigit() }?.take(2)?.uppercase(Locale.ENGLISH) ?: "BK"
-
     /** "PrKG – A6" (skips empty parts) */
-    fun classSection(className: String?, section: String?): String? {
-        val parts = listOfNotNull(clean(className), clean(section))
-        return if (parts.isEmpty()) null else parts.joinToString(" – ")
-    }
-
-    fun joinDot(vararg parts: String?): String =
-        parts.mapNotNull { clean(it) }.joinToString(" · ")
-
-    /* ---------- money ("₹1,000.00" strings from the API) ---------- */
-
-    fun parseAmount(value: String?): Double {
-        val v = clean(value) ?: return 0.0
-        val digits = v.filter { it.isDigit() || it == '.' || it == '-' }
-        return digits.toDoubleOrNull() ?: 0.0
-    }
+    fun classSection(className: String?, section: String?): String? =
+        listOfNotNull(clean(className), clean(section)).joinToString(" – ").ifEmpty { null }
 
     /** Currency symbol in front of the first digit, e.g. "₹". */
     fun currencySymbol(value: String?): String {
         val v = clean(value) ?: return ""
         return v.takeWhile { !it.isDigit() && it != '-' }.trim()
-    }
-
-    fun formatAmount(symbol: String, amount: Double): String {
-        val df = DecimalFormat("#,##0.00", DecimalFormatSymbols(Locale.ENGLISH))
-        return symbol + df.format(amount)
-    }
-
-    /* ---------- views ---------- */
-
-    fun dp(context: Context, v: Int): Int = (v * context.resources.displayMetrics.density).toInt()
-
-    /** Colours a rounded pill TextView (background drawable must be lib_bg_pill). */
-    fun stylePill(
-        tv: TextView,
-        @ColorRes bg: Int,
-        @ColorRes fg: Int,
-        @DrawableRes icon: Int? = null
-    ) {
-        val c = tv.context
-        tv.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(c, bg))
-        tv.setTextColor(ContextCompat.getColor(c, fg))
-        setStartIcon(tv, icon, fg)
-    }
-
-    fun setStartIcon(tv: TextView, @DrawableRes icon: Int?, @ColorRes tint: Int) {
-        val c = tv.context
-        if (icon == null) {
-            tv.setCompoundDrawablesRelative(null, null, null, null)
-            return
-        }
-        val d = ContextCompat.getDrawable(c, icon)?.mutate()
-        val size = (tv.textSize * 1.05f).toInt()
-        d?.setBounds(0, 0, size, size)
-        d?.setTint(ContextCompat.getColor(c, tint))
-        tv.setCompoundDrawablesRelative(d, null, null, null)
-        tv.compoundDrawablePadding = dp(c, 5)
-    }
-
-    /** Status text for a loan: "Overdue · 133 days", "Due in 4 days", "29 days left". */
-    fun bindLoanStatus(tv: TextView, book: LibLoanBook) {
-        val c = tv.context
-        val days = book.daysLeft
-        when {
-            days < 0 -> {
-                tv.text = if (days == -1) c.getString(R.string.lib_overdue_one_day)
-                else c.getString(R.string.lib_overdue_days, -days)
-                tv.setBackgroundResource(R.drawable.lib_bg_pill)
-                stylePill(tv, R.color.lib_overdue_bg, R.color.lib_overdue_text, R.drawable.lib_ic_alert)
-                padPill(tv)
-            }
-
-            days <= 7 -> {
-                tv.text = when (days) {
-                    0 -> c.getString(R.string.lib_due_today)
-                    1 -> c.getString(R.string.lib_due_tomorrow)
-                    else -> c.getString(R.string.lib_due_in_days, days)
-                }
-                tv.background = null
-                tv.setPadding(0, 0, 0, 0)
-                tv.setTextColor(ContextCompat.getColor(c, R.color.lib_overdue_text))
-                setStartIcon(tv, R.drawable.lib_ic_clock, R.color.lib_overdue_text)
-            }
-
-            else -> {
-                tv.text = c.getString(R.string.lib_days_left, days)
-                tv.background = null
-                tv.setPadding(0, 0, 0, 0)
-                tv.setTextColor(ContextCompat.getColor(c, R.color.lib_text_secondary))
-                setStartIcon(tv, null, R.color.lib_text_secondary)
-            }
-        }
-    }
-
-    fun padPill(tv: TextView) {
-        val h = dp(tv.context, 10)
-        val v = dp(tv.context, 4)
-        tv.setPadding(h, v, h, v)
-    }
-
-    /** Adds a "label ..... value" row (value "—" when empty). */
-    fun addDetailRow(
-        container: android.widget.LinearLayout,
-        label: String,
-        value: String?,
-        mono: Boolean = false,
-        showDivider: Boolean = true
-    ) {
-        val row = com.vs.schoolmessenger.databinding.ItemLibraryDetailRowBinding.inflate(
-            android.view.LayoutInflater.from(container.context), container, false
-        )
-        val v = clean(value)
-        row.tvLabel.text = label
-        row.tvValue.text = v ?: "—"
-        if (v == null) {
-            row.tvValue.setTextColor(ContextCompat.getColor(container.context, R.color.lib_text_secondary))
-            row.tvValue.typeface = ResourcesCompat.getFont(container.context, R.font.app_font_regular)
-        } else if (mono) {
-            row.tvValue.typeface = android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD)
-        }
-        (row.root.getChildAt(0)).visibility = if (showDivider) View.VISIBLE else View.GONE
-        container.addView(row.root)
-    }
-
-    fun showOrGone(view: View, show: Boolean) {
-        view.visibility = if (show) View.VISIBLE else View.GONE
-    }
-
-    /**
-     * Edge-to-edge: the blue [header] extends under the status bar (white icons),
-     * [root] gets the navigation bar padding.
-     */
-    fun applyInsets(activity: AppCompatActivity, root: View, header: View) {
-        activity.enableEdgeToEdge()
-        activity.matchNavBarToStatusBar(root, header) // bottom system bar = header colour
-        WindowCompat.getInsetsController(activity.window, activity.window.decorView)
-            .isAppearanceLightStatusBars = false
-        val headerTop = header.paddingTop
-        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
-            header.updatePadding(top = headerTop + bars.top)
-            insets
-        }
-        ViewCompat.requestApplyInsets(root)
     }
 }

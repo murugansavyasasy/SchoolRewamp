@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import com.vs.schoolmessenger.R
 import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.util.Calendar
 
 /**
@@ -107,4 +108,16 @@ class ScDateRangeDialog(
         val s = start ?: return
         onRangeSet(s.timeInMillis, (end ?: s).timeInMillis)
     }
+}
+
+/** Asks for one day from [first] to [last], and opens at the [chosen] one. */
+fun Context.pickDay(chosen: LocalDate?, first: LocalDate?, last: LocalDate, onPicked: (LocalDate) -> Unit) {
+    val start = chosen ?: last
+    val picker = ScDatePickerDialog(
+        this, { _, year, month, day -> onPicked(LocalDate.of(year, month + 1, day)) },
+        start.year, start.monthValue - 1, start.dayOfMonth
+    )
+    picker.datePicker.minDate = first?.toCalendar()?.timeInMillis
+    picker.datePicker.maxDate = last.toCalendar().timeInMillis
+    picker.show()
 }

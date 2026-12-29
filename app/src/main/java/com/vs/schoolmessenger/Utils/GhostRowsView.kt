@@ -5,10 +5,12 @@ import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.View
 import androidx.annotation.DimenRes
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.withRotation
 import com.vs.schoolmessenger.R
 
 /** The rows a page will have. [names] and [details] are the lengths of their two lines, as a share of the room. */
@@ -33,6 +35,12 @@ enum class GhostRows(
     /** Homework: a box to tick before the lines. */
     TASKS(R.dimen.seventy_four, listOf(0.74f, 0.58f, 0.82f, 0.66f, 0.76f), listOf(0.34f, 0.28f, 0.4f, 0.3f, 0.36f)),
 
+    /** Library: the spine of a book before the lines, and a tag. */
+    BOOKS(R.dimen.seventy_eight, listOf(0.88f, 0.7f, 0.94f, 0.78f, 0.84f), listOf(0.46f, 0.38f, 0.52f, 0.4f, 0.44f)),
+
+    /** Library: a book that went out or came back, and its day. */
+    LOANS(R.dimen.seventy_four, listOf(0.86f, 0.66f, 0.92f, 0.74f, 0.8f), listOf(0.44f, 0.36f, 0.5f, 0.4f, 0.34f)),
+
     /** Fees: two rows of three pages. */
     PAGES(R.dimen.zero, emptyList())
 }
@@ -52,6 +60,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
     )
     private val page = Path()
     private val fileSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_download_simple_bold)?.mutate()
+    private val moveSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_arrow_up_right)?.mutate()
 
     fun show(rows: GhostRows) {
         this.rows = rows
@@ -63,7 +72,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         if (layoutDirection == LAYOUT_DIRECTION_RTL) canvas.scale(-1f, 1f, width / 2f, 0f)
         if (rows == GhostRows.PAGES) return drawPages(canvas)
         val rowHeight = resources.getDimension(rows.rowHeight)
-        if (rows == GhostRows.FILES || rows == GhostRows.TASKS) {
+        if (rows in ROWS_WITH_TOP_LINE) {
             use(R.color.sc_nav_hairline, alpha = 1f)
             canvas.drawLine(gutter, 0f, width - gutter, 0f, outline)
         }
@@ -79,6 +88,8 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         val start = when (rows) {
             GhostRows.FILES -> drawFoldedPage(canvas, middle)
             GhostRows.TASKS -> drawTickBox(canvas, middle)
+            GhostRows.BOOKS -> drawSpine(canvas, middle)
+            GhostRows.LOANS -> drawMove(canvas, middle, isBack = row % 2 == 1)
             else -> gutter
         }
         val room = drawEnd(canvas, middle, end = width - gutter) - start
@@ -118,7 +129,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                 val amountEnd = button - resources.getDimension(R.dimen.eighteen)
                 val amountStart = amountEnd - resources.getDimension(R.dimen.fifty_eight)
                 drawBox(canvas, button, middle, end, R.dimen.thirty_six, R.dimen.eight)
-                drawFileSign(canvas, (button + end) / 2, middle)
+                drawSign(canvas, fileSign, (button + end) / 2, middle)
                 canvas.drawLine(amountStart, middle, amountEnd, middle, outline)
                 amountStart - gap
             }
@@ -132,6 +143,18 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                     canvas, end - resources.getDimension(R.dimen.fifty_eight), tag, end,
                     R.dimen.eighteen, R.dimen.four, isDashed = true
                 )
+                start - gap
+            }
+
+            GhostRows.BOOKS -> {
+                val start = end - resources.getDimension(R.dimen.seventy_six)
+                drawBox(canvas, start, middle, end, R.dimen.twenty_four, R.dimen.twele, isDashed = true)
+                start - gap
+            }
+
+            GhostRows.LOANS -> {
+                val start = end - resources.getDimension(R.dimen.fourty_six)
+                canvas.drawLine(start, middle, end, middle, outline)
                 start - gap
             }
 
@@ -159,6 +182,22 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         return end + resources.getDimension(R.dimen.fourteen)
     }
 
+    /** Returns where the lines after it start. */
+    private fun drawSpine(canvas: Canvas, middle: Float): Float {
+        val end = gutter + resources.getDimension(R.dimen.ten)
+        drawBox(canvas, gutter, middle, end, R.dimen.fourty_six, R.dimen.three)
+        return end + resources.getDimension(R.dimen.fourteen)
+    }
+
+    /** Returns where the lines after it start. */
+    private fun drawMove(canvas: Canvas, middle: Float, isBack: Boolean): Float {
+        val radius = resources.getDimension(R.dimen.nineteen)
+        val center = gutter + radius
+        canvas.drawCircle(center, middle, radius, outline)
+        canvas.withRotation(if (isBack) HALF_TURN else 0f, center, middle) { drawSign(this, moveSign, center, middle) }
+        return center + radius + resources.getDimension(R.dimen.fourteen)
+    }
+
     private fun drawBox(
         canvas: Canvas, start: Float, middle: Float, end: Float,
         @DimenRes height: Int, @DimenRes corner: Int, isDashed: Boolean = false
@@ -170,13 +209,13 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         outline.pathEffect = null
     }
 
-    private fun drawFileSign(canvas: Canvas, center: Float, middle: Float) {
+    private fun drawSign(canvas: Canvas, sign: Drawable?, center: Float, middle: Float) {
         val half = resources.getDimensionPixelSize(R.dimen.eight)
         val x = center.toInt()
         val y = middle.toInt()
-        fileSign?.setBounds(x - half, y - half, x + half, y + half)
-        fileSign?.setTint(outline.color)
-        fileSign?.draw(canvas)
+        sign?.setBounds(x - half, y - half, x + half, y + half)
+        sign?.setTint(outline.color)
+        sign?.draw(canvas)
     }
 
     private fun drawPages(canvas: Canvas) {
@@ -204,6 +243,8 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         const val OPAQUE = 255
         const val MOST_FADED = 0.75f // of the last row
         const val PAGES_IN_ROW = 3
+        const val HALF_TURN = 180f
+        val ROWS_WITH_TOP_LINE = setOf(GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS)
         val PAGE_ALPHAS = listOf(1f, 0.9f, 0.8f, 0.55f, 0.42f, 0.3f)
     }
 }

@@ -1254,15 +1254,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<IssuedBooksResponse?>, response: Response<IssuedBooksResponse?>
                 ) {
-
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getissuedbookstaff.postValue(response.body())
-                        }
-                    } else {
-                        getissuedbookstaff.postValue(null)
-                    }
+                    getissuedbookstaff.postValue(response.body()?.takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<IssuedBooksResponse?>, t: Throwable) {
@@ -1283,15 +1275,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<StudentIssuedBooksResponse?>, response: Response<StudentIssuedBooksResponse?>
                 ) {
-
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getissuedbookstudents.postValue(response.body())
-                        }
-                    } else {
-                        getissuedbookstudents.postValue(null)
-                    }
+                    getissuedbookstudents.postValue(response.body()?.takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<StudentIssuedBooksResponse?>, t: Throwable) {
@@ -1313,15 +1297,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<LibraryTransactionResponse?>, response: Response<LibraryTransactionResponse?>
                 ) {
-
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            gettransactionhistory.postValue(response.body())
-                        }
-                    } else {
-                        gettransactionhistory.postValue(null)
-                    }
+                    gettransactionhistory.postValue(response.body()?.takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<LibraryTransactionResponse?>, t: Throwable) {
@@ -1343,15 +1319,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<LibraryFineAmountResponse?>, response: Response<LibraryFineAmountResponse?>
                 ) {
-
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getfineamountreport.postValue(response.body())
-                        }
-                    } else {
-                        getfineamountreport.postValue(null)
-                    }
+                    getfineamountreport.postValue(response.body()?.takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<LibraryFineAmountResponse?>, t: Throwable) {
@@ -1372,15 +1340,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<PaymentDetailsResponse?>, response: Response<PaymentDetailsResponse?>
                 ) {
-
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            libpaymentdetails.postValue(response.body())
-                        }
-                    } else {
-                        libpaymentdetails.postValue(null)
-                    }
+                    libpaymentdetails.postValue(response.body()?.takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<PaymentDetailsResponse?>, t: Throwable) {

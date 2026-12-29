@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One step of the loan timeline: dot + connector line | label + date (+ optional note) -->
+<!-- One step of the loan: dot and line, what happened, and when (TransactionDetailActivity) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -10,67 +10,66 @@
         android:layout_width="@dimen/fourteen"
         android:layout_height="match_parent">
 
-        <!-- connector to the next step -->
+        <!-- to the next step -->
         <View
             android:id="@+id/vLine"
             android:layout_width="@dimen/two"
             android:layout_height="match_parent"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/sixteen"
-            android:background="@color/lib_divider" />
+            android:layout_marginTop="@dimen/twenty_two"
+            android:background="@color/sc_nav_hairline" />
 
         <View
             android:id="@+id/vDot"
-            android:layout_width="@dimen/fourteen"
-            android:layout_height="@dimen/fourteen"
+            android:layout_width="@dimen/twele"
+            android:layout_height="@dimen/twele"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/six"
-            android:background="@drawable/lib_bg_dot" />
+            android:background="@drawable/sc_pt_dot"
+            tools:backgroundTint="@color/sc_primary_strong" />
     </FrameLayout>
 
     <LinearLayout
-        android:layout_width="@dimen/zero"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginStart="@dimen/fourteen"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:paddingBottom="@dimen/sixteen">
+        android:paddingBottom="@dimen/eighteen">
 
         <LinearLayout
+            android:id="@+id/lytStep"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/tvStep"
-                android:layout_width="@dimen/zero"
+                style="@style/SC.Text.Medium"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/twele"
                 android:layout_weight="1"
-                android:fontFamily="@font/app_font_bold"
-                android:textColor="@color/lib_text"
-                android:textSize="@dimen/seventeen_sp"
+                android:textSize="@dimen/sixteen_sp"
                 tools:text="Issued" />
 
             <TextView
                 android:id="@+id/tvStepDate"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/app_font_regular"
-                android:textColor="@color/lib_text_secondary"
                 android:textSize="@dimen/fifteen_sp"
                 tools:text="12 Jul 2025" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvStepNote"
-            android:layout_width="wrap_content"
+            style="@style/SC.Text.Medium"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/two"
-            android:fontFamily="@font/app_font_medium"
-            android:gravity="center_vertical"
-            android:textColor="@color/lib_overdue_text"
+            android:textColor="@color/sc_danger"
             android:textSize="@dimen/fourteen_sp"
-            android:visibility="gone"
-            tools:text="117 days after the due date"
-            tools:visibility="visible" />
+            tools:text="117 days after the due date" />
     </LinearLayout>
 </LinearLayout>

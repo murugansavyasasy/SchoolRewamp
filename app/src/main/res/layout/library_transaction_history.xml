@@ -1,257 +1,246 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Every issue, renewal, return and loss of a book (TransactionHistoryActivity) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lib_page_bg"
+    android:background="@color/white"
     android:orientation="vertical">
 
-    <!-- ============ Blue header ============ -->
-    <LinearLayout
-        android:id="@+id/lytHeader"
+    <View
+        android:id="@+id/statusBarBackground"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/lib_header"
-        android:orientation="vertical"
-        android:paddingTop="@dimen/ten"
-        android:paddingBottom="@dimen/sixteen">
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="@dimen/sixteen"
-            android:paddingEnd="@dimen/twele">
-
-            <ImageView
-                android:id="@+id/imgBack"
-                style="@style/LibHeaderBack"
-                android:contentDescription="@null" />
-
-            <TextView
-                style="@style/LibHeaderTitle"
-                android:text="@string/lib_transaction_history" />
-
-            <!-- shows / hides the date filter card -->
-            <FrameLayout
-                android:id="@+id/btnFilter"
-                android:layout_width="@dimen/fourty_four"
-                android:layout_height="@dimen/fourty_four"
-                android:background="?attr/selectableItemBackgroundBorderless">
-
-                <ImageView
-                    android:layout_width="@dimen/twenty_six"
-                    android:layout_height="@dimen/twenty_six"
-                    android:layout_gravity="center"
-                    android:contentDescription="@null"
-                    android:src="@drawable/lib_ic_tune"
-                    app:tint="@android:color/white" />
-
-                <!-- shown when a date range is applied -->
-                <View
-                    android:id="@+id/vFilterDot"
-                    android:layout_width="@dimen/nine"
-                    android:layout_height="@dimen/nine"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="@dimen/eight"
-                    android:layout_marginEnd="@dimen/six"
-                    android:background="@drawable/lib_bg_dot"
-                    android:backgroundTint="@color/lib_bar_overdue"
-                    android:visibility="gone" />
-            </FrameLayout>
-        </LinearLayout>
-
-        <EditText
-            android:id="@+id/etSearch"
-            style="@style/LibSearch"
-            android:layout_marginStart="@dimen/sixteen"
-            android:layout_marginTop="@dimen/twele"
-            android:layout_marginEnd="@dimen/sixteen"
-            android:autofillHints="@null"
-            android:hint="@string/lib_search_transactions" />
-    </LinearLayout>
-
-    <!-- ============ Date filter card (toggled by btnFilter) ============ -->
-    <LinearLayout
-        android:id="@+id/lytDateFilter"
-        style="@style/LibCard"
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
         android:layout_width="match_parent"
-        android:layout_marginStart="@dimen/sixteen"
-        android:layout_marginTop="@dimen/fourteen"
-        android:layout_marginEnd="@dimen/sixteen"
-        android:padding="@dimen/fourteen">
+        android:layout_height="wrap_content" />
 
-        <!-- Book Added (created) / Book Issued (issue) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fourty_four"
-            android:background="@drawable/lib_bg_r14_fill"
-            android:backgroundTint="@color/lib_neutral_pill"
-            android:orientation="horizontal"
-            android:padding="@dimen/three">
-
-            <TextView
-                android:id="@+id/tabBookAdded"
-                style="@style/LibDateTypeTab"
-                android:text="@string/lib_book_added" />
-
-            <TextView
-                android:id="@+id/tabBookIssued"
-                style="@style/LibDateTypeTab"
-                android:text="@string/lib_book_issued" />
-        </LinearLayout>
-
-        <!-- Filter by date range: ON shows From / To + Clear / Apply -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/eight"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:fontFamily="@font/app_font_medium"
-                android:text="@string/lib_filter_by_date_range"
-                android:textColor="@color/lib_text"
-                android:textSize="@dimen/fifteen_sp" />
-
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switchDateRange"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@null"
-                android:thumb="@drawable/switch_thumb_fee"
-                android:thumbTint="@null"
-                app:track="@drawable/switch_track_fee"
-                app:trackTint="@null" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/lytDateRange"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/twele"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/LibBoxLabel"
-                    android:text="@string/lib_from" />
-
-                <TextView
-                    android:id="@+id/tvFromDate"
-                    style="@style/LibDatePill"
-                    tools:text="6 Oct 2026" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/LibBoxLabel"
-                    android:text="@string/lib_to" />
-
-                <TextView
-                    android:id="@+id/tvToDate"
-                    style="@style/LibDatePill"
-                    tools:text="12 Nov 2026" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fourty_four"
-            android:layout_marginTop="@dimen/fourteen"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/btnClear"
-                android:layout_width="@dimen/zero"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@drawable/lib_bg_r14_outline"
-                android:foreground="?attr/selectableItemBackground"
-                android:fontFamily="@font/app_font_medium"
-                android:gravity="center"
-                android:text="@string/lib_clear"
-                android:textColor="@color/lib_text_secondary"
-                android:textSize="@dimen/fifteen_sp" />
-
-            <Space
-                android:layout_width="@dimen/ten"
-                android:layout_height="@dimen/zero" />
-
-            <TextView
-                android:id="@+id/btnApply"
-                android:layout_width="@dimen/zero"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@drawable/lib_bg_r12"
-                android:backgroundTint="@color/lib_header"
-                android:foreground="?attr/selectableItemBackground"
-                android:fontFamily="@font/app_font_bold"
-                android:gravity="center"
-                android:text="@string/lib_apply"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/fifteen_sp" />
-        </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- ============ Status chips ============ -->
-    <HorizontalScrollView
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/fourteen"
-        android:clipToPadding="false"
-        android:paddingStart="@dimen/sixteen"
-        android:paddingEnd="@dimen/sixteen"
-        android:scrollbars="none">
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
 
-        <LinearLayout
-            android:id="@+id/lytChips"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal" />
-    </HorizontalScrollView>
+    <include
+        android:id="@+id/etSearch"
+        layout="@layout/item_library_search" />
 
-    <FrameLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
+        android:layout_height="0dp"
         android:layout_weight="1">
+
+        <!-- scrolls away with the list -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:stateListAnimator="@null"
+            app:elevation="0dp"
+            app:liftOnScroll="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_scrollFlags="scroll">
+
+                <!-- the icon of the header hides it -->
+                <LinearLayout
+                    android:id="@+id/lytDateFilter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.tabs.TabLayout
+                        android:id="@+id/tabTypes"
+                        style="@style/SC.Tabs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/ten"
+                        android:paddingStart="@dimen/sc_tablet_inset"
+                        android:paddingEnd="@dimen/sc_tablet_inset"
+                        app:tabContentStart="@dimen/two"
+                        app:tabMode="scrollable"
+                        app:tabPaddingEnd="@dimen/fourteen"
+                        app:tabPaddingStart="@dimen/fourteen">
+
+                        <com.google.android.material.tabs.TabItem
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lib_book_added" />
+
+                        <com.google.android.material.tabs.TabItem
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lib_book_issued" />
+                    </com.google.android.material.tabs.TabLayout>
+
+                    <LinearLayout
+                        android:id="@+id/rowDateRange"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/fifty_eight"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/sc_page_gutter"
+                        android:paddingEnd="@dimen/sc_page_gutter">
+
+                        <TextView
+                            style="@style/SC.Text.Medium"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/twele"
+                            android:layout_weight="1"
+                            android:importantForAccessibility="no"
+                            android:text="@string/lib_filter_by_date_range"
+                            android:textSize="@dimen/sc_atr_fifteen_point_five_sp" />
+
+                        <com.vs.schoolmessenger.Utils.ScSwitch
+                            android:id="@+id/switchDateRange"
+                            android:layout_width="@dimen/fifty_two"
+                            android:layout_height="@dimen/fourty_eight"
+                            android:contentDescription="@string/lib_filter_by_date_range" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/lytDateRange"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/sc_page_gutter"
+                        android:paddingEnd="@dimen/sc_page_gutter"
+                        android:paddingBottom="@dimen/eighteen"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/five"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SC.Text.FormLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="0dp"
+                                android:labelFor="@id/tvFromDate"
+                                android:text="@string/from_date" />
+
+                            <TextView
+                                android:id="@+id/tvFromDate"
+                                style="@style/SC.Text.FormField"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:foreground="?selectableItemBackground"
+                                android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+                                app:drawableEndCompat="@drawable/ic_sc_pt_calendar"
+                                tools:text="24 Dec 2026" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/five"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SC.Text.FormLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="0dp"
+                                android:labelFor="@id/tvToDate"
+                                android:text="@string/to_date" />
+
+                            <TextView
+                                android:id="@+id/tvToDate"
+                                style="@style/SC.Text.FormField"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:foreground="?selectableItemBackground"
+                                android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+                                app:drawableEndCompat="@drawable/ic_sc_pt_calendar"
+                                tools:text="24 Dec 2026" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/eight"
+                        android:background="@color/color_f2f4f7" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:id="@+id/scrollChips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingTop="@dimen/fourteen"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    android:paddingBottom="@dimen/fourteen"
+                    android:visibility="gone"
+                    android:scrollbars="none">
+
+                    <!-- one item_library_filter_chip each (LibChipRow) -->
+                    <LinearLayout
+                        android:id="@+id/lytChips"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <TextView
+                    android:id="@+id/tvAllCount"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingTop="@dimen/eighteen"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    android:textSize="@dimen/fifteen_sp"
+                    android:visibility="gone"
+                    tools:text="All 0" />
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvTransactions"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingStart="@dimen/sixteen"
-            android:paddingEnd="@dimen/sixteen"
-            android:paddingBottom="@dimen/twenty_four" />
+            android:paddingBottom="@dimen/twenty"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            tools:visibility="visible" />
 
-        <TextView
-            android:id="@+id/tvEmpty"
-            style="@style/LibEmpty"
-            android:text="@string/lib_no_transactions" />
-    </FrameLayout>
+        <include
+            android:id="@+id/lytNothing"
+            layout="@layout/layout_nothing_yet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/sc_tablet_inset"
+            android:layout_marginEnd="@dimen/sc_tablet_inset"
+            android:visibility="gone"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+        <include
+            android:id="@+id/lytEmpty"
+            layout="@layout/layout_quiz_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </LinearLayout>
