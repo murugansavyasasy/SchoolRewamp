@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Name of one activity over its column in the exam schedule -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:layout_width="@dimen/one"
+        android:layout_height="match_parent"
+        android:background="@color/white" />
+
+    <TextView
+        android:id="@+id/lblColumn"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:accessibilityHeading="true"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingTop="@dimen/ten"
+        android:paddingEnd="@dimen/ten"
+        android:paddingBottom="@dimen/ten"
+        android:textSize="@dimen/fifteen_sp"
+        tools:ignore="UnusedAttribute"
+        tools:text="Oral" />
+</LinearLayout>

@@ -2614,4 +2614,10 @@
         <item quantity="one">%d செயல்பாடு</item>
         <item quantity="other">%d செயல்பாடுகள்</item>
     </plurals>
+
+    <!-- Exams of the parent -->
+    <string name="sc_ex_search">தேர்வுகளைத் தேடு</string>
+    <string name="sc_ex_not_found">தேர்வு எதுவும் இல்லை</string>
+    <string name="sc_ex_fact">%1$s : %2$s</string>
+    <string name="sc_ex_overall_grade">மொத்த தரம்</string>
 </resources>

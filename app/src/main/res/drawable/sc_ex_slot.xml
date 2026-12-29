@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slot of the exam schedule: pale brand while its sheet is open -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_primary_soft">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape><solid android:color="@color/sc_primary_soft" /></shape>
+            </item>
+            <item>
+                <shape><solid android:color="@color/white" /></shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

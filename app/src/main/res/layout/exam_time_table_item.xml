@@ -1,49 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One exam with the way to its schedule (ExamTimeTableAdapter) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/eight"
-    android:background="@drawable/bg_exam_card_base"
-    android:elevation="@dimen/four"
-    android:backgroundTint="@color/light_blue2"
-    android:padding="@dimen/eight"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingEnd="@dimen/sixteen">
 
-    <RelativeLayout
+    <LinearLayout
+        android:id="@+id/lytExam"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/sixteen"
+        android:paddingBottom="@dimen/sixteen">
 
         <TextView
-            android:id="@+id/subjectName"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
+            android:id="@+id/lblExamName"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_marginStart="@dimen/five"
-            android:textColor="@color/black"
-            android:text=""
-            android:layout_marginEnd="@dimen/five"
-            android:layout_toStartOf="@+id/viewDetails"
-            android:textSize="@dimen/fourteen_sp"></TextView>
-
+            android:layout_marginEnd="@dimen/ten"
+            android:layout_weight="1"
+            android:textSize="@dimen/nineteen_sp"
+            tools:text="Mid term test" />
 
         <TextView
-
-            android:id="@+id/viewDetails"
-            style="@style/CustomTextStylePoppinsRegular"
+            android:id="@+id/btnViewSchedule"
+            style="@style/SC.Button"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/PrimaryColor"
-            android:background="@drawable/light_green_radius"
-            android:paddingHorizontal="@dimen/ten"
-            android:paddingVertical="@dimen/four"
+            android:paddingStart="@dimen/sixteen"
+            android:paddingEnd="@dimen/sixteen"
             android:text="@string/view_schedule"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:textColor="@android:color/white"
-            android:textSize="@dimen/ten_sp" />
-    </RelativeLayout>
+            android:textSize="@dimen/fifteen_sp" />
+    </LinearLayout>
 
-
-
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
 </LinearLayout>

@@ -1,218 +1,144 @@
 package com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableViewDetails
 
-import android.util.Log
+import android.app.Dialog
 import android.view.View
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.bottomsheet.BottomSheetDialog
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import androidx.core.content.IntentCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePaddingRelative
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
-import com.vs.schoolmessenger.Parent.ExamMarks.ExamMarkListener
-import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.ExamSubjectAdapter
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.ExamSlot
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.asMark
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.orDash
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.tableColumns
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.toSlot
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableRewampModel.ExamTimetable
-import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableRewampModel.ExamTimetableActivity
-import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableRewampModel.ExamTimetableRubric
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableRewampModel.ExamTimetableSubject
-import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableViewDetails.Adapter.ExamTimeTableActivityWise
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.QuizExam.showSign
+import com.vs.schoolmessenger.Utils.showAsScSheet
+import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.databinding.BottomSheetExamRubricBinding
+import com.vs.schoolmessenger.databinding.ExamTimeTableActivityItemBinding
 import com.vs.schoolmessenger.databinding.ExamTimeTableViewDetailsBinding
+import com.vs.schoolmessenger.databinding.ItemCertificateFactBinding
+import com.vs.schoolmessenger.databinding.ItemExamColumnBinding
+import com.vs.schoolmessenger.databinding.ItemExamSubjectBinding
 
-class ExamTimeTableViewDetails : BaseActivity<ExamTimeTableViewDetailsBinding>(), View.OnClickListener,
-    ExamMarkListener{
-    override fun getViewBinding(): ExamTimeTableViewDetailsBinding {
-        return ExamTimeTableViewDetailsBinding.inflate(layoutInflater)
-    }
+/** The schedule of one exam: a table of subjects and activities, or a list when they do not fit in one. */
+class ExamTimeTableViewDetails : BaseActivity<ExamTimeTableViewDetailsBinding>() {
 
-    private var isAccessToken: String? = null
-    lateinit var mAdapter: ExamSubjectAdapter
-
-    private var appViewModel: App? = null
-
-    private var msg_id: Int = -1
-    private var headerId: String? = null
-    private var receiverId: String? = null
-    private var menu_name: String? = null
-    private var fromNotification: Boolean = false
-    var userDetails: UserDetails? = null
-
-    private var examTimetable: ArrayList<ExamTimetable> = arrayListOf()
-    private var activityData: ArrayList<ExamTimetableActivity> = arrayListOf()
-
+    override fun getViewBinding(): ExamTimeTableViewDetailsBinding =
+        ExamTimeTableViewDetailsBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
+        val exam = IntentCompat.getParcelableExtra(intent, EXTRA_EXAM, ExamTimetable::class.java)
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, exam?.examName.orEmpty())
+        val subjects = exam?.subjects.orEmpty()
+        if (subjects.isEmpty()) {
+            binding.lytEmpty.showSign(getString(R.string.no_data_available), icon = R.drawable.ic_sc_exam_duo)
+            return
+        }
+        val columns = subjects.tableColumns(if (isLargeText) 0 else mostColumns())
+        showColumnNames(columns)
+        subjects.forEach { if (columns.isEmpty()) addSubject(it) else addTableRow(it, columns) }
+    }
+
+    /** The columns that stand next to the subject names. */
+    private fun mostColumns(): Int {
+        val inset = resources.getDimensionPixelSize(R.dimen.sc_tablet_inset) * 2
+        val subject = resources.getDimensionPixelSize(R.dimen.one_twenty_four)
+        val room = resources.displayMetrics.widthPixels - inset - subject
+        return room / resources.getDimensionPixelSize(R.dimen.hundred_twele)
+    }
+
+    private fun showColumnNames(columns: List<String>) {
+        binding.lytColumns.isVisible = columns.isNotEmpty()
+        columns.forEach {
+            ItemExamColumnBinding.inflate(layoutInflater, binding.lytColumns, true).lblColumn.text = it
+        }
+    }
+
+    private fun addTableRow(subject: ExamTimetableSubject, columns: List<String>) {
+        val row = ItemExamSubjectBinding.inflate(layoutInflater, binding.lytSubjects, true)
+        row.showSubject(subject)
+        columns.forEach { column ->
+            val cell = ExamTimeTableActivityItemBinding.inflate(layoutInflater, row.lytSlots, true)
+            val slot = subject.activities.orEmpty().find { it.activityName == column }?.toSlot(subject.subjectName)
+            if (slot == null) cell.lytSlot.visibility = View.INVISIBLE else cell.show(slot)
+        }
+    }
+
+    /** The subject on a grey band, with its activities and their rubrics below it. */
+    private fun addSubject(subject: ExamTimetableSubject) {
+        val band = ItemExamSubjectBinding.inflate(layoutInflater, binding.lytSubjects, true)
+        band.showSubject(subject)
+        band.lytSlots.isVisible = false
+        band.lytSubject.layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT
+        band.lytSubject.setBackgroundResource(R.color.communication_player_bg)
+        subject.activities.orEmpty().forEach { activity ->
+            val rubrics = activity.rubrics.orEmpty()
+            if (rubrics.isEmpty()) addSlot(activity.toSlot(subject.subjectName), null)
+            rubrics.forEach { addSlot(it.toSlot(subject.subjectName), activity.activityName) }
+        }
+    }
+
+    private fun addSlot(slot: ExamSlot, activity: String?) {
+        val item = ExamTimeTableActivityItemBinding.inflate(layoutInflater, binding.lytSubjects, true)
+        item.root.layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         )
+        item.lineStart.isVisible = false
+        item.lineBottom.isVisible = true
+        item.lytSlot.updatePaddingRelative(start = resources.getDimensionPixelSize(R.dimen.sixteen))
+        item.lblActivity.showOrHide(activity)
+        item.lblSlot.showOrHide(slot.name)
+        item.show(slot)
+    }
 
-        appViewModel = ViewModelProvider(this).get(App::class.java)
-        appViewModel?.init()
+    private fun ItemExamSubjectBinding.showSubject(subject: ExamTimetableSubject) {
+        lblSubject.text = subject.subjectName
+        lblTotalMarks.text =
+            getString(R.string.sc_ex_fact, getString(R.string.total_marks), subject.total_mark.asMark().orDash())
+    }
 
-        userDetails = SharedPreference.getUserDetails(this)
-        fromNotification = intent.getBooleanExtra(Constant.fromNotification, false)
+    private fun ExamTimeTableActivityItemBinding.show(slot: ExamSlot) {
+        val context = this@ExamTimeTableViewDetails
+        lblDay.text = slot.day(context)
+        lblMonth.showOrHide(slot.monthAndYear(context))
+        lblSession.text = getString(R.string.sc_ex_fact, getString(R.string.session), slot.session(context))
+        lytSlot.setOnClickListener { openSheet(slot, lytSlot) }
+    }
 
-
-
-        examTimetable =
-            intent.getParcelableArrayListExtra<ExamTimetable>("reciever_exam_data")
-                ?: arrayListOf()
-
-
-
-        Log.d("SelectedExamTimetable",examTimetable.toString())
-        Log.d("SelectedSubjectList",activityData.toString())
-        Log.d("SelectedActivity",activityData.toString())
-
-
-        if (fromNotification) {
-            Constant.isParentChoose = true
-            msg_id = intent.getIntExtra(Constant.msg_id, -1)
-            headerId = intent.getStringExtra(Constant.header_id)
-            receiverId = intent.getStringExtra(Constant.receiverid)
-            menu_name = intent.getStringExtra(Constant.menu_name)
-
-            Log.d(
-                "NoticeBoard_EXTRAS",
-                "Raw extras - headerId: $headerId, receiverId: $receiverId, menu_name: $menu_name"
-            )
-
-            val matchedChild = userDetails?.child_details?.find { it.child_id == receiverId }
-            SharedPreference.putChildDetails(this, matchedChild!!)
-            Constant.isSelectedMenuName = menu_name!!
+    /** [cell] stays marked while its sheet is open. */
+    private fun openSheet(slot: ExamSlot, cell: View) {
+        val sheet = BottomSheetExamRubricBinding.inflate(layoutInflater)
+        sheet.lblSlot.text = slot.name
+        sheet.lblSubject.showOrHide(slot.subject)
+        sheet.lblDay.text = slot.day(this)
+        sheet.lblMonth.text = slot.monthAndYear(this)
+        sheet.lblWeekday.text = slot.weekday(this)
+        sheet.lytMonth.isVisible = slot.monthAndYear(this) != null
+        slot.facts(this).forEach { (name, value) ->
+            val fact = ItemCertificateFactBinding.inflate(layoutInflater, sheet.lytFacts, true)
+            fact.lytFact.stackOnLargeText()
+            if (isLargeText) fact.lblValue.textAlignment = View.TEXT_ALIGNMENT_VIEW_START // under its name
+            fact.lblName.text = name
+            fact.lblValue.text = value
         }
-
-        val isChildDetails = SharedPreference.getChildDetails(this)
-        isAccessToken = isChildDetails?.access_token
-
-
-        binding.toolbarLayout.imgSearchToolBar.visibility= View.GONE
-
-
-//        binding.root.post {
-//            val finalName =
-//                Constant.isSelectedMenuName?.takeIf { it.isNotEmpty() } ?: menu_name ?: ""
-//            Log.d("NoticeBoard_HeaderFinal", "Setting headerview text: $finalName")
-//
-//            binding.lblHeaderTitle.text = if (activityData.size == 1) {
-//                getString(R.string.activity)+" ("+activityData.size+") "
-//            } else {
-//                getString(R.string.activity_2)+" ("+activityData.size+") "
-//            }
-//        }
-
-
-        binding.toolbarLayout.apply {
-            imgBack.setOnClickListener(this@ExamTimeTableViewDetails)
-            lblStudentName.text = isChildDetails!!.name
-            lblStudentSection.text =
-                "${isChildDetails.standard_name} - ${isChildDetails.section_name}"
-        }
-
-        isLoadExamTimeTableActivity()
-
-
+        val dialog = Dialog(this, R.style.ScPickerSheet)
+        sheet.imgClose.setOnClickListener { dialog.dismiss() }
+        cell.isSelected = true
+        dialog.setOnDismissListener { cell.isSelected = false }
+        dialog.showAsScSheet(this, sheet.root)
     }
 
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.imgBack -> {
-                onBackPressed()
-            }
-        }
-    }
-
-
-    private fun showScheduleBottomSheet(rubric: ExamTimetableRubric) {
-
-        val details = rubric.schedulingDetails ?: return
-
-        val dialog = BottomSheetDialog(this)
-        val view = layoutInflater.inflate(R.layout.bottom_sheet_exam_rubric, null)
-
-        dialog.setContentView(view)
-
-        val txtTitle = view.findViewById<TextView>(R.id.txtTitle)
-        val lblDate = view.findViewById<TextView>(R.id.lblDate)
-        val lblTime = view.findViewById<TextView>(R.id.lblTime)
-        val lblSession = view.findViewById<TextView>(R.id.lblSession)
-        val lblVenue = view.findViewById<TextView>(R.id.lblVenue)
-        val lblSyllabus = view.findViewById<TextView>(R.id.lblSyllabus)
-        val lblTotalMarks = view.findViewById<TextView>(R.id.lblTotalMarks)
-        val lblPassMarks = view.findViewById<TextView>(R.id.lblPassMarks)
-        val imgClose = view.findViewById<ImageView>(R.id.imgClose)
-
-        txtTitle.text = rubric.rubricName ?: ""
-
-        lblDate.text =
-            if (details.date.isNullOrEmpty()) "-" else Constant.formatDate33(details.date)
-
-        lblTime.text =
-            "${details.startTime ?: "-"} - ${details.endTime ?: "-"}"
-
-        lblSession.text =
-            if (details.session.isNullOrEmpty()) "-" else details.session
-
-        lblVenue.text =
-            if (details.venue.isNullOrEmpty()) "-" else details.venue
-
-        lblSyllabus.text =
-            if (details.syllabus.isNullOrEmpty()) "-" else details.syllabus
-        lblTotalMarks.text =rubric.max_mark
-
-        lblPassMarks.text =rubric.pass_mark
-
-
-
-        imgClose.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        dialog.show()
-    }
-    private fun isLoadExamTimeTableActivity() {
-
-        val data = examTimetable.getOrNull(0)?.subjects ?: emptyList()
-        Log.d("data", data.toString())
-
-        if (data.isEmpty()) {
-            binding.lytList.visibility = View.VISIBLE
-            binding.rcExamTimeTableAct.visibility = View.GONE
-        } else {
-            binding.lytList.visibility = View.GONE
-            binding.rcExamTimeTableAct.visibility = View.VISIBLE
-
-            binding.rcExamTimeTableAct.layoutManager = LinearLayoutManager(this)
-
-            mAdapter = ExamSubjectAdapter(
-                ArrayList(data),
-                this,
-                this
-            )
-
-            binding.rcExamTimeTableAct.adapter = mAdapter
-        }
-    }
-
-    override fun onBackPressed() {
-        super.onBackPressed()
-    }
-
-
-
-    override fun onSearchResultEmpty(isEmpty: Boolean) {
-    }
-
-    override fun onExamSelected(examid: String, examName: String,type: String) {
-    }
-
-    override fun onRubricClick(rubric: ExamTimetableRubric) {
-        showScheduleBottomSheet(rubric)
-
+    companion object {
+        const val EXTRA_EXAM = "reciever_exam_data"
     }
 }

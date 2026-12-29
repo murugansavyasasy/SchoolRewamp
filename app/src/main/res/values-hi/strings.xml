@@ -2614,4 +2614,10 @@
         <item quantity="one">%d गतिविधि</item>
         <item quantity="other">%d गतिविधियाँ</item>
     </plurals>
+
+    <!-- Exams of the parent -->
+    <string name="sc_ex_search">परीक्षाएँ खोजें</string>
+    <string name="sc_ex_not_found">कोई परीक्षा नहीं मिली</string>
+    <string name="sc_ex_fact">%1$s : %2$s</string>
+    <string name="sc_ex_overall_grade">कुल ग्रेड</string>
 </resources>

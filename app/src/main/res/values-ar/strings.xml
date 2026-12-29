@@ -2734,4 +2734,10 @@
         <item quantity="many">%d نشاطًا</item>
         <item quantity="other">%d نشاط</item>
     </plurals>
+
+    <!-- Exams of the parent -->
+    <string name="sc_ex_search">البحث في الامتحانات</string>
+    <string name="sc_ex_not_found">لم يتم العثور على امتحان</string>
+    <string name="sc_ex_fact">%1$s : %2$s</string>
+    <string name="sc_ex_overall_grade">التقدير العام</string>
 </resources>

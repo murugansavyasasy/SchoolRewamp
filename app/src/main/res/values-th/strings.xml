@@ -2581,4 +2581,10 @@
     <plurals name="sc_ct_activities">
         <item quantity="other">%d กิจกรรม</item>
     </plurals>
+
+    <!-- Exams of the parent -->
+    <string name="sc_ex_search">ค้นหาการสอบ</string>
+    <string name="sc_ex_not_found">ไม่พบการสอบ</string>
+    <string name="sc_ex_fact">%1$s : %2$s</string>
+    <string name="sc_ex_overall_grade">เกรดรวม</string>
 </resources>

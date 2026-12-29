@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Scored, total and percentage over one bar. Marks of a class test and the class set analysis -->
+<!-- Scored, total and percentage over one bar. Marks of a class test, an exam and the class set analysis -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -80,6 +80,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/lblPercentageLabel"
                 style="@style/SC.Text.Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

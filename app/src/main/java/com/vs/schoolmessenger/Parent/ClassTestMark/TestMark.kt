@@ -121,14 +121,22 @@ fun ItemMarkActivityBinding.show(number: Int, mark: TestMark) {
     )
 }
 
+/** "88 / 100", with the marks of the child larger. Also in Arabic the marks come first. */
+fun Context.largeMark(scored: String?, max: String?, @ColorRes color: Int = R.color.sc_ink): CharSequence {
+    val mark = buildSpannedString {
+        inSpans(AbsoluteSizeSpan(resources.getDimensionPixelSize(R.dimen.twenty_sp))) {
+            bold { color(ContextCompat.getColor(this@largeMark, color)) { append(scored.orEmpty()) } }
+        }
+        if (!max.isNullOrBlank()) append(" / ").append(max)
+    }
+    return BidiFormatter.getInstance().unicodeWrap(mark, TextDirectionHeuristicsCompat.LTR)
+}
+
 /** "88 / 100  P", or "AB / 100" */
 private fun TestMark.asText(context: Context): CharSequence = buildSpannedString {
     val scoredText = if (isAbsent) context.getString(R.string.sc_ct_absent) else scored.plain()
     val scoredColor = if (isAbsent) R.color.sc_ink_secondary else R.color.sc_ink
-    inSpans(AbsoluteSizeSpan(context.resources.getDimensionPixelSize(R.dimen.twenty_sp))) {
-        bold { color(ContextCompat.getColor(context, scoredColor)) { append(scoredText) } }
-    }
-    if (max != null) append(" / ").append(max.plain())
+    append(context.largeMark(scoredText, max?.plain(), scoredColor))
     if (isPass || isFail) {
         val sign = if (isFail) R.string.sc_ct_fail else R.string.sc_ct_pass
         append("   ")

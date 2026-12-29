@@ -2647,4 +2647,10 @@
         <item quantity="one">%d activity</item>
         <item quantity="other">%d activities</item>
     </plurals>
+
+    <!-- Exams of the parent -->
+    <string name="sc_ex_search">Search exams</string>
+    <string name="sc_ex_not_found">No exam found</string>
+    <string name="sc_ex_fact">%1$s : %2$s</string>
+    <string name="sc_ex_overall_grade">Overall grade</string>
 </resources>

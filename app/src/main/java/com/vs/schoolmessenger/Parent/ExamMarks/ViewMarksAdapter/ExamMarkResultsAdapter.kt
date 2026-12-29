@@ -1,98 +1,80 @@
 package com.vs.schoolmessenger.Parent.ExamMarks.ViewMarksAdapter
 
-import com.vs.schoolmessenger.Utils.AppColors
-
-import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.RecyclerView
+import com.vs.schoolmessenger.Parent.ClassTestMark.MarkBarView
+import com.vs.schoolmessenger.Parent.ClassTestMark.largeMark
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamMarkResultsModel.Group
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamMarkResultsModel.SubjectMark
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.Utils.ShimmerUtil
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.databinding.ExamMarkRecycledetailBinding
 
-class ExamMarkResultsAdapter(
-    private var itemList: List<SubjectMark>?,
-    private var context: Context,
-    private var isLoading: Boolean
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    private val TYPE_SHIMMER = 0
-    private val TYPE_DATA = 1
-    private lateinit var splitExamMarkResultAdapter: SplitExamMarkResultsAdapter
+/** One line of the marks page. [level] 0 is a subject or a group, 1 is a part of it, 2 a rubric of that part. */
+class MarkLine(
+    val level: Int, val name: String?, val mark: String?, val maxMark: String? = null, val bar: MarkBarView.Part? = null
+)
 
+/** A subject with its split marks and their rubrics. One split or rubric alone says the same as the line above it. */
+fun SubjectMark.toLines(): List<MarkLine> {
+    val percent = percentage?.replace("%", "")?.trim()?.toFloatOrNull()
+    val bar = percent?.let { MarkBarView.Part(it / 100, colorOf(it)) }
+    val parts = split.orEmpty().takeIf { it.size > 1 }.orEmpty().flatMap { part ->
+        val rubrics = part.rubrics.orEmpty().takeIf { it.size > 1 }.orEmpty()
+        listOf(MarkLine(1, part.name, part.mark_obtained, part.max_mark)) +
+            rubrics.map { MarkLine(2, it.name, it.mark_obtained, it.max_mark) }
+    }
+    return listOf(MarkLine(0, name, mark_obtained, max_mark, bar)) + parts
+}
 
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
+fun Group.toLines(): List<MarkLine> = listOf(MarkLine(0, name, mark)) +
+    subjects.orEmpty().takeIf { it.size > 1 }.orEmpty().map { MarkLine(1, it.name, it.mark) }
+
+private fun colorOf(percent: Float): Int = when {
+    percent <= 50 -> R.color.sc_danger
+    percent <= 75 -> R.color.sc_amber_dark
+    else -> R.color.sc_success
+}
+
+class ExamMarkResultsAdapter(private val lines: List<MarkLine>) :
+    RecyclerView.Adapter<ExamMarkResultsAdapter.LineHolder>() {
+
+    override fun getItemCount(): Int = lines.size
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LineHolder {
+        val binding = ExamMarkRecycledetailBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        binding.lytNameAndMark.stackOnLargeText()
+        return LineHolder(binding)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val shimmerView = ShimmerUtil.wrapWithShimmer(parent, R.layout.exam_mark_recycledetail)
-            ShimmerViewHolder(shimmerView)
-        } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.exam_mark_recycledetail, parent, false)
-            DataViewHolder(view)
-        }
-    }
+    override fun onBindViewHolder(holder: LineHolder, position: Int) = holder.bind(position)
 
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
-            itemList?.get(position)?.let { holder.bind(it) }
-        } else if (holder is ShimmerViewHolder) {
-            holder.startShimmer()
-        }
-    }
-
-    override fun getItemCount(): Int {
-        return if (isLoading) 20 else itemList?.size ?: 0
-    }
-
-    inner class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val subjectname: TextView = itemView.findViewById(R.id.subjectname)
-        private val markOutOf100: TextView = itemView.findViewById(R.id.markoutof100)
-        private val rcSplitMark: RecyclerView = itemView.findViewById(R.id.rcSplitMark)
-        private val colourPercent: View = itemView.findViewById(R.id.colourPercent)
-
-        fun bind(examMark: SubjectMark) {
-            subjectname.text = examMark.name
-            val markString = "${examMark.mark_obtained} / ${examMark.max_mark}"
-            markOutOf100.text = markString
-
-            val percentageStr = examMark.percentage ?: "0%"
-            val cleanedPercentageStr = percentageStr.replace("%", "").trim()
-            val percentage = cleanedPercentageStr.toFloatOrNull() ?: 0f
-
-            val bgDrawable = colourPercent.background.mutate() as GradientDrawable
-            when {
-                percentage <= 50 -> bgDrawable.setColor(Color.RED)
-                percentage <= 75 -> bgDrawable.setColor(AppColors.get(R.color.color_ffa500)) // Orange
-                else -> bgDrawable.setColor(Color.GREEN)
-            }
-            colourPercent.background = bgDrawable
-
-
-            if (examMark.split.size <= 1) {
-                rcSplitMark.visibility = View.GONE
+    inner class LineHolder(private val binding: ExamMarkRecycledetailBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(position: Int) = with(binding) {
+            val line = lines[position]
+            val isMain = line.level == 0
+            lytMain.isVisible = isMain
+            lytPart.isVisible = !isMain
+            if (isMain) {
+                lblName.text = line.name
+                lblMark.text = root.context.largeMark(line.mark, line.maxMark)
+                barMark.isVisible = line.bar != null
+                barMark.show(listOfNotNull(line.bar))
             } else {
-                rcSplitMark.visibility = View.VISIBLE
-                rcSplitMark.layoutManager =
-                    LinearLayoutManager(itemView.context, LinearLayoutManager.VERTICAL, false)
-                splitExamMarkResultAdapter =
-                    SplitExamMarkResultsAdapter(examMark.split, itemView.context, false)
-                rcSplitMark.isNestedScrollingEnabled = false
-                rcSplitMark.adapter = splitExamMarkResultAdapter
+                lblPart.text = line.name
+                lblPartMark.text = line.asText()
+                lytPart.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                    marginStart = (line.level - 1) * root.resources.getDimensionPixelSize(R.dimen.sixteen)
+                }
             }
+            lineBottom.isVisible = lines.getOrNull(position + 1)?.level.let { it == null || it == 0 }
         }
     }
 
-    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun startShimmer() {
-            ShimmerUtil.startShimmer(itemView)
-        }
-    }
+    private fun MarkLine.asText(): String? =
+        leftToRight(listOf(mark, maxMark).filterNot { it.isNullOrBlank() }.joinToString(" / "))
 }
