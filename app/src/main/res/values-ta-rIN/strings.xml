@@ -2567,4 +2567,12 @@
     <string name="sc_lv_cancel_request">கோரிக்கையை ரத்து செய்</string>
     <string name="sc_lv_search_requests">விடுப்பு கோரிக்கைகளைத் தேடு</string>
     <string name="sc_lv_search_history">விடுப்பு வரலாற்றைத் தேடு</string>
+
+    <!-- Certificate request of the parent -->
+    <string name="sc_cert_history">சான்றிதழ் வரலாறு</string>
+    <string name="sc_cert_search">சான்றிதழ்களைத் தேடு</string>
+    <string name="sc_cert_reason_needed">உங்கள் காரணத்தை உள்ளிடவும்</string>
+    <string name="sc_cert_received">பெறப்பட்டது</string>
+    <string name="sc_cert_being_processed">செயல்பாட்டில் உள்ளது</string>
+    <string name="sc_cert_issued">வழங்கப்பட்டது</string>
 </resources>

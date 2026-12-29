@@ -2537,4 +2537,12 @@
     <string name="sc_lv_cancel_request">ยกเลิกคำขอ</string>
     <string name="sc_lv_search_requests">ค้นหาคำขอลา</string>
     <string name="sc_lv_search_history">ค้นหาประวัติการลา</string>
+
+    <!-- Certificate request of the parent -->
+    <string name="sc_cert_history">ประวัติใบรับรอง</string>
+    <string name="sc_cert_search">ค้นหาใบรับรอง</string>
+    <string name="sc_cert_reason_needed">กรอกเหตุผลของคุณ</string>
+    <string name="sc_cert_received">ได้รับแล้ว</string>
+    <string name="sc_cert_being_processed">กำลังดำเนินการ</string>
+    <string name="sc_cert_issued">ออกแล้ว</string>
 </resources>

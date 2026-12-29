@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White outlined field with its label on the border; wrong and typing look like sc_field_r8 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/sc_field_r8" android:state_activated="true" />
+    <item android:drawable="@drawable/sc_field_r8" android:state_focused="true" />
+    <item>
+        <shape><corners android:radius="@dimen/eight" /><solid android:color="@color/white" />
+            <stroke android:width="@dimen/one" android:color="@color/sc_radio_ring" /></shape>
+    </item>
+</selector>

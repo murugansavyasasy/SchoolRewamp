@@ -1,289 +1,266 @@
 package com.vs.schoolmessenger.Parent.CertificateRequest
 
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
+import android.app.Dialog
+import android.content.Intent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.Toast
+import android.widget.TextView
+import androidx.annotation.ColorRes
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import androidx.core.widget.TextViewCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
+import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
+import com.vs.schoolmessenger.Parent.RequestLeave.show
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.Repository.StatusMessageModel
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.LeaveRequests.colourWith
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.ScDropdown
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.close
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
+import com.vs.schoolmessenger.Utils.showAsScSheet
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.CertificateRequestParentBinding
+import com.vs.schoolmessenger.databinding.SheetCertificateSentBinding
+import java.time.LocalDate
 
+/** Asks the school for a certificate, and shows the requests sent before. */
+class CertificateRequest : BaseActivity<CertificateRequestParentBinding>() {
 
-class CertificateRequest : BaseActivity<CertificateRequestParentBinding>(), View.OnClickListener {
-    private lateinit var adapter: CertificateRequestAdapter
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isChildDetails: ChildDetails? = null
-    private lateinit var certificateRequestList: List<CertificateListData>
-    private var isSelectedCertificateName: String? = null
-    private var urgency_level: String? = ""
+    private var accessToken = ""
+    private var types: List<String> = emptyList()
+    private var type: String? = null
+    private var isUrgent = false
+    private var requests: List<CertificateListData> = emptyList()
 
-    override fun getViewBinding(): CertificateRequestParentBinding {
-        return CertificateRequestParentBinding.inflate(layoutInflater)
+    private var isLoadingTypes = false
+    private var isLoadingHistory = false
+
+    /** The missing reason is only pointed out once the parent has tried to send. */
+    private var hasTriedToSend = false
+
+    private val historyAdapter = CertificateRequestAdapter { request ->
+        Constant.isCertificateData = request // read by CertificateViewActivity
+        startActivity(Intent(this, CertificateViewActivity::class.java))
     }
+
+    override fun getViewBinding() = CertificateRequestParentBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-        binding.ivradio.setOnClickListener(this)
-        binding.ivradio1.setOnClickListener(this)
-        urgency_level = getString(R.string.not_urgent)
+        // the name of the tapped menu; empty when a notification opens the page
+        val title = Constant.isSelectedMenuName.ifBlank { getString(R.string.request_certificate) }
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, title)
+        keepContentAboveKeyboard()
+        binding.rcyHistory.adapter = historyAdapter
+        binding.lytNone.lytGhosts.isVisible = false
+        setupForm()
+        setupSearch()
+        showForm()
 
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
-        binding.btnSendCertificateRequest.setOnClickListener(this)
-
-//        binding.headerText3.text=Constant.isParentMenuName
-        binding.headerText3.text = Constant.isSelectedMenuName
-        isChildDetails = SharedPreference.getChildDetails(this)
-        binding.toolbarLayout.lblStudentName.text = isChildDetails?.name ?: ""
-        binding.toolbarLayout.lblStudentSection.text =
-            isChildDetails?.standard_name + " - " + isChildDetails?.section_name
-
-        isAccessToken = isChildDetails?.access_token
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        loadCertificateTypes()
-        binding.ivradio.setImageResource(R.drawable.selected_radio_button)
-        binding.ivradio1.setImageResource(R.drawable.unselected_radio_button)
-
-        appViewModel!!.isCertificateRequestList?.observe(this) { response ->
-            if (response != null) {
-                if (response != null && response.status) {
-                    certificateRequestList = response.data
-                    if (certificateRequestList.isNotEmpty()) {
-                        binding.recyclerView.visibility = View.VISIBLE
-                        binding.lnrNoRecords.visibility = View.GONE
-                        setupRecyclerView()
-                        binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-                    }
-                } else {
-                    binding.recyclerView.visibility = View.GONE
-                    binding.lnrNoRecords.visibility = View.VISIBLE
-                    binding.txtNoData.text = response.message ?: getString(R.string.no_data_found)
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                }
-            }
+        accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isCertificateType?.observe(this, ::onTypesAnswered)
+            it.isCertificateRequestList?.observe(this, ::onHistoryAnswered)
+            it.isSendCertificateRequest?.observe(this, ::onSent)
         }
-
-        appViewModel!!.isCertificateType?.observe(this) { response ->
-            if (response != null) {
-                if (response != null && response.status) {
-                    val certificateTypeList = response.data
-                    loadCertificates(certificateTypeList)
-                }
-            }
-        }
-
-        appViewModel!!.isSendCertificateRequest?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response != null) {
-                if (response.status) {
-                    Constant.showParentDataValidation(
-                        getString(R.string.success),
-                        response!!.message,
-                        this
-                    )
-                } else {
-                    Constant.showParentDataValidation(
-                        getString(R.string.Oops),
-                        response!!.message,
-                        this
-                    )
-                }
-            } else {
-                Constant.showParentDataValidation(
-                    getString(R.string.Oops),
-                    getString(R.string.something_went_wrong_please_try_again_later),
-                    this
-                )
-            }
-        }
-        loadCertificateRequestData()
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.rlaSortSearch1.visibility == View.VISIBLE) {
-                binding.rlaSortSearch1.visibility = View.GONE
-                binding.txtSearchMenutext.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearchMenutext.windowToken, 0)
-
-            } else {
-                binding.rlaSortSearch1.visibility = View.VISIBLE
-                binding.txtSearchMenutext.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearchMenutext.windowToken, 0)
-            }
-        }
-
-        binding.txtSearchMenutext.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-
-            }
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                filter(s.toString())
-                Log.d("Filter", s.toString())
-            }
-        })
-
+        loadTypes()
+        loadHistory()
     }
 
-    private fun filter(text: String) {
-        val searchWords = text.trim().lowercase().split("\\s+".toRegex())
+    // region Form
 
-        val filteredList = if (searchWords.isEmpty() || searchWords.first().isBlank()) {
-            certificateRequestList.orEmpty()
-        } else {
-            certificateRequestList.orEmpty().filter { student ->
-                val convertedDate = try {
-                    Constant.convertDateTimeFormat(student.requested_on.orEmpty())
-                } catch (e: Exception) {
-                    student.requested_on.orEmpty()
-                }
-
-                val fieldsToSearch = listOf(
-                    convertedDate.lowercase(),
-                    student.status?.lowercase().orEmpty(),
-                    student.type?.lowercase().orEmpty(),
-                    student.reason?.lowercase().orEmpty(),
-                    student.urgency_level?.lowercase().orEmpty(),
-                )
-
-                searchWords.all { word ->
-                    fieldsToSearch.any { field -> field.contains(word.lowercase()) }
-                }
+    private fun setupForm() {
+        if (isLargeText) makeRoomForLargeText()
+        binding.lblType.setOnClickListener { field ->
+            if (types.isEmpty()) loadTypes()
+            else ScDropdown.show(field, types, types.indexOf(type)) {
+                type = types[it]
+                showForm()
             }
         }
-
-        if (filteredList.isNotEmpty()) {
-            ShowData()
-            adapter.updateData(filteredList)
-        } else {
-            binding.recyclerView.visibility = View.GONE
-            ErrorMessage(getString(R.string.no_certificate_found))
-        }
+        binding.lblNotUrgent.setOnClickListener { pickUrgency(false) }
+        binding.lblUrgent.setOnClickListener { pickUrgency(true) }
+        binding.edtReason.doAfterTextChanged { showReasonError() }
+        binding.btnRequest.setOnClickListener { send() }
     }
 
-    fun ShowData() {
-        binding.recyclerView.visibility = View.VISIBLE
-        binding.lnrNoRecords.visibility = View.GONE
+    /** A large label can take two lines: it stands above its field instead of on the border. */
+    private fun makeRoomForLargeText() {
+        binding.lytUrgency.stackOnLargeText()
+        binding.viewHalves.isVisible = false
+        binding.lblType.standUnder(binding.lblTypeLabel)
+        binding.lytUrgency.standUnder(binding.lblUrgencyLabel)
+        binding.edtReason.standUnder(binding.lblReasonLabel)
     }
 
-    fun ErrorMessage(ErrorMessage: String) {
-        binding.lnrNoRecords.visibility = View.VISIBLE
-        binding.txtNoData.text = ErrorMessage
+    private fun View.standUnder(label: View) = updateLayoutParams<ConstraintLayout.LayoutParams> {
+        topToTop = ConstraintLayout.LayoutParams.UNSET
+        topToBottom = label.id
     }
 
-    private fun loadCertificates(certificateTypes: List<String>) {
-        val adapter = ArrayAdapter(this, R.layout.sc_spinner_item, certificateTypes)
-        adapter.setDropDownViewResource(R.layout.sc_spinner_dropdown_item)
-        binding.spinnerText.adapter = adapter
-
-        binding.spinnerText.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>, view: View?, position: Int, id: Long
-            ) {
-                isSelectedCertificateName = certificateTypes[position]
-                Log.d("isSelectedCertificateName", isSelectedCertificateName!!)
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
+    private fun pickUrgency(isUrgent: Boolean) {
+        this.isUrgent = isUrgent
+        showForm()
     }
 
-
-    private fun setupRecyclerView() {
-        adapter = CertificateRequestAdapter(certificateRequestList, object : CertificateListener {
-            override fun onItemClick(
-                data: CertificateListData, holder: CertificateRequestAdapter.DataViewHolder
-            ) {
-
-            }
-        }, this, Constant.isShimmerViewDisable)
-
-        binding.recyclerView.layoutManager = GridLayoutManager(this, 2)
-        binding.recyclerView.adapter = adapter
+    private fun showForm() {
+        binding.lblType.text = type ?: getString(R.string.select_certificate)
+        binding.lblType.colourWith(if (type == null) R.color.sc_ink_muted else R.color.sc_ink)
+        binding.lblNotUrgent.showChoice(!isUrgent, R.color.sc_primary_soft, R.color.sc_primary_strong)
+        binding.lblUrgent.showChoice(isUrgent, R.color.sc_ob_amber_soft, R.color.one_view_waiting_text)
+        showReasonError()
     }
 
-
-    private fun loadCertificateRequestData() {
-        //  showShimmer()
-        appViewModel?.getCertificateRequestList(
-            isAccessToken.orEmpty(), activity = this
+    private fun TextView.showChoice(isPicked: Boolean, @ColorRes soft: Int, @ColorRes strong: Int) {
+        isSelected = isPicked
+        setBackgroundColor(ContextCompat.getColor(context, if (isPicked) soft else R.color.white))
+        colourWith(if (isPicked) strong else R.color.sc_ink)
+        TextViewCompat.setCompoundDrawableTintList(
+            this, ContextCompat.getColorStateList(context, if (isPicked) strong else R.color.sc_ink_muted)
         )
     }
 
-    private fun loadCertificateTypes() {
-        //  showShimmer()
-        appViewModel?.getCertificateTypes(
-            isAccessToken.orEmpty(), activity = this
-        )
+    private fun reason() = binding.edtReason.text.toString().trim()
+
+    private fun showReasonError() {
+        val isMissing = hasTriedToSend && reason().isEmpty()
+        binding.lblReasonError.isVisible = isMissing
+        binding.edtReason.isActivated = isMissing
     }
 
-    override fun onClick(v: View?) {
-        if (v == null) return
+    private fun send() {
+        hasTriedToSend = true
+        showReasonError()
+        val picked = type ?: return loadTypes()
+        if (reason().isEmpty()) return
+        binding.edtReason.clearFocus()
+        getSystemService<InputMethodManager>()?.hideSoftInputFromWindow(binding.edtReason.windowToken, 0)
+        val request = JsonObject().apply {
+            addProperty(APIKeyNames.requested_for, picked)
+            addProperty(APIKeyNames.urgency_level, getString(if (isUrgent) R.string.urgent else R.string.not_urgent))
+            addProperty(APIKeyNames.reason, reason())
+        }
+        Constant.showLoading(this)
+        appViewModel?.sendCertificateRequest(accessToken, request, this)
+    }
 
-        when (v.id) {
+    private fun onSent(answer: StatusMessageModel?) {
+        Constant.hideLoading(this)
+        if (answer?.status != true) {
+            EventPopups.failed(this, answer?.message, ::openDashboard)
+            return
+        }
+        val dialog = Dialog(this, R.style.ScPickerSheet)
+        val sheet = SheetCertificateSentBinding.inflate(layoutInflater)
+        sheet.lblSentMessage.text = answer.message
+        sheet.btnOk.setOnClickListener { dialog.dismiss() }
+        dialog.setOnDismissListener { openDashboard() }
+        dialog.showAsScSheet(this, sheet.root)
+    }
 
-            R.id.lblLeftSideBar -> {
-                binding.rytRequestTap.visibility = View.GONE
-                binding.recyclerView.visibility = View.VISIBLE
-                loadCertificateRequestData()
-            }
+    private fun openDashboard() {
+        startActivity(Intent(this, ParentDashboard::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+        finish()
+    }
 
-            R.id.lblRightSideBar -> {
-                binding.rytRequestTap.visibility = View.VISIBLE
-                binding.recyclerView.visibility = View.GONE
-                binding.lnrNoRecords.visibility = View.GONE
-            }
+    // endregion
 
-            R.id.ivradio -> {
-                urgency_level = getString(R.string.not_urgent)
-                binding.ivradio.setImageResource(R.drawable.selected_radio_button)
-                binding.ivradio1.setImageResource(R.drawable.unselected_radio_button)
-            }
+    // region Loading
 
-            R.id.ivradio1 -> {
-                urgency_level = getString(R.string.urgent)
-                binding.ivradio.setImageResource(R.drawable.unselected_radio_button)
-                binding.ivradio1.setImageResource(R.drawable.selected_radio_button)
-            }
+    private fun loadTypes() {
+        isLoadingTypes = true
+        Constant.showLoading(this)
+        appViewModel?.getCertificateTypes(accessToken, this)
+    }
 
+    private fun loadHistory() {
+        isLoadingHistory = true
+        Constant.showLoading(this)
+        appViewModel?.getCertificateRequestList(accessToken, this)
+    }
 
-            R.id.btnSendCertificateRequest -> {
-                if (binding.txtReason.text.isNotEmpty()) {
-                    Constant.showLoading(this)
-                    val jsonObject = JsonObject()
-                    jsonObject.addProperty(APIKeyNames.requested_for, isSelectedCertificateName)
-                    jsonObject.addProperty(APIKeyNames.urgency_level, urgency_level)
-                    jsonObject.addProperty(APIKeyNames.reason, binding.txtReason.text.toString())
-                    appViewModel?.sendCertificateRequest(
-                        isAccessToken.orEmpty(), jsonObject, activity = this
-                    )
-                } else {
-                    Toast.makeText(
-                        this, getString(R.string.please_enter_the_reason), Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
+    private fun stopLoading() {
+        if (!isLoadingTypes && !isLoadingHistory) Constant.hideLoading(this)
+    }
+
+    private fun onTypesAnswered(answer: CertificatesTypesResponse?) {
+        isLoadingTypes = false
+        stopLoading()
+        types = answer?.takeIf { it.status }?.data.orEmpty()
+        type = types.firstOrNull()
+        val message = answer?.message.orEmpty()
+        binding.lblTypeError.text = message.ifBlank { getString(R.string.Something_went_wrong_Please_try_again) }
+        binding.lblTypeError.isVisible = types.isEmpty()
+        binding.lblType.isActivated = types.isEmpty()
+        showForm()
+    }
+
+    private fun onHistoryAnswered(answer: CertificatesListResponse?) {
+        isLoadingHistory = false
+        stopLoading()
+        requests = answer?.takeIf { it.status }?.data.orEmpty()
+            .sortedByDescending { it.requestedDay ?: LocalDate.MIN }
+        binding.toolbarLayout.imgSearchToolBar.isVisible = requests.isNotEmpty()
+        if (requests.isEmpty()) binding.search.close()
+        binding.lytHistory.isVisible = true
+        when {
+            requests.isNotEmpty() -> showHistory()
+            answer == null -> showNone(getString(R.string.Something_went_wrong_Please_try_again), ::loadHistory)
+            else -> showNone(answer.message.orEmpty().ifBlank { getString(R.string.no_certificate_found) })
         }
     }
+
+    // endregion
+
+    // region History
+
+    private fun setupSearch() {
+        binding.toolbarLayout.imgSearchToolBar.contentDescription = getString(R.string.sc_cert_search)
+        binding.search.edtSearch.setHint(R.string.sc_cert_search)
+        binding.search.openWith(binding.toolbarLayout.imgSearchToolBar)
+        binding.search.edtSearch.doAfterTextChanged {
+            binding.lytForm.isVisible = it.isNullOrBlank() // only the results while searching
+            if (requests.isNotEmpty()) showHistory()
+        }
+    }
+
+    private fun showHistory() {
+        val words = binding.search.edtSearch.text.split(' ').filter { it.isNotBlank() }
+        val found = requests.filter { request ->
+            val texts = listOf(
+                request.requested_on.asDay(this, "dd MMM yyyy"), request.requested_on,
+                request.type, request.reason, request.status, request.urgency_level
+            )
+            words.all { word -> texts.any { it.orEmpty().contains(word, ignoreCase = true) } }
+        }
+        if (found.isEmpty()) showNone(getString(R.string.no_certificate_found))
+        else {
+            binding.lytNone.root.isVisible = false
+            historyAdapter.show(found)
+        }
+    }
+
+    private fun showNone(message: String, onTryAgain: (() -> Unit)? = null) {
+        historyAdapter.show(emptyList())
+        binding.lytNone.show(message, onTryAgain)
+    }
+
+    // endregion
 }

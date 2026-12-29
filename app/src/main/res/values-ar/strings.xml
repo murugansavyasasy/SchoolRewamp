@@ -2675,4 +2675,12 @@
     <string name="sc_lv_cancel_request">إلغاء الطلب</string>
     <string name="sc_lv_search_requests">البحث في طلبات الإجازة</string>
     <string name="sc_lv_search_history">البحث في سجل الإجازات</string>
+
+    <!-- Certificate request of the parent -->
+    <string name="sc_cert_history">سجل الشهادات</string>
+    <string name="sc_cert_search">البحث في الشهادات</string>
+    <string name="sc_cert_reason_needed">أدخل السبب</string>
+    <string name="sc_cert_received">تم الاستلام</string>
+    <string name="sc_cert_being_processed">قيد المعالجة</string>
+    <string name="sc_cert_issued">تم الإصدار</string>
 </resources>

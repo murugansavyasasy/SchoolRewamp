@@ -2567,4 +2567,12 @@
     <string name="sc_lv_cancel_request">अनुरोध रद्द करें</string>
     <string name="sc_lv_search_requests">छुट्टी के अनुरोध खोजें</string>
     <string name="sc_lv_search_history">छुट्टी का इतिहास खोजें</string>
+
+    <!-- Certificate request of the parent -->
+    <string name="sc_cert_history">प्रमाण पत्र इतिहास</string>
+    <string name="sc_cert_search">प्रमाण पत्र खोजें</string>
+    <string name="sc_cert_reason_needed">अपना कारण दर्ज करें</string>
+    <string name="sc_cert_received">प्राप्त हुआ</string>
+    <string name="sc_cert_being_processed">प्रक्रिया जारी है</string>
+    <string name="sc_cert_issued">जारी किया गया</string>
 </resources>

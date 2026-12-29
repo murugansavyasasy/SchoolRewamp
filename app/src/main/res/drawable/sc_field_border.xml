@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the border of sc_field_outline, drawn over a field that is split in coloured parts -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/eight" />
+    <solid android:color="@android:color/transparent" />
+    <stroke android:width="@dimen/one" android:color="@color/sc_radio_ring" />
+</shape>

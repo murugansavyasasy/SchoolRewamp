@@ -1,307 +1,287 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Certificate request of the parent: the form, and the requests sent before by year -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_gray_3_">
+    android:background="@color/white"
+    android:orientation="vertical">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/parent_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
+    <include
+        android:id="@+id/search"
+        layout="@layout/layout_search_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/four"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:layout_marginBottom="@dimen/ten"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
 
-
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/twenty_eight">
 
-
-            <RelativeLayout
-
-                android:id="@+id/rlaSortSearch1"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/sc_field_h"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/ten"
-                android:background="@drawable/rect_grey"
-                android:backgroundTint="@color/white"
-                android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@+id/header_text4">
-
-
-                <ImageView
-                    android:id="@+id/imgSearch1"
-                    android:layout_width="@dimen/thirty"
-                    android:layout_height="@dimen/thirty"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/ten"
-                    android:alpha="0.34"
-                    android:src="@drawable/ic_search" />
-
-                <EditText
-                    android:id="@+id/txtSearchMenutext"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="@dimen/five"
-                    android:layout_toEndOf="@+id/imgSearch1"
-                    android:background="@android:color/transparent"
-                    android:hint="@string/lblSearch"
-                    android:textAlignment="viewStart"
-                    android:imeOptions="actionDone"
-                    android:maxLines="1"
-                    android:scrollHorizontally="true"
-                    android:singleLine="true" />
-
-            </RelativeLayout>
-
-            <TextView
-                android:id="@+id/header_text3"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/twenty"
-                android:text="@string/request_for_certificate"
-                android:textSize="@dimen/twenty"
-                android:textAlignment="viewStart"
-                app:layout_constraintStart_toStartOf="@+id/rytRequestTap"
-                app:layout_constraintTop_toBottomOf="@+id/toolbarLayout"
-                tools:ignore="NotSibling" />
-
-            <RelativeLayout
-                android:id="@+id/rytRequestTap"
+            <LinearLayout
+                android:id="@+id/lytForm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/fifteen"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginEnd="@dimen/fifteen"
-                android:background="@drawable/rect_shadow_white"
-                android:visibility="visible"
-                app:layout_constraintTop_toBottomOf="@+id/header_text3">
+                android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/header_text"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:text="@string/select_certificate" />
-
-                <RelativeLayout
-                    android:id="@+id/lnrSpinnner"
+                <!-- each white line opens the border behind a label, in its middle: the field starts there at any text size -->
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/header_text"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:background="@drawable/sc_msg_select_row">
+                    android:layout_marginStart="@dimen/sc_tablet_inset"
+                    android:layout_marginTop="@dimen/four"
+                    android:layout_marginEnd="@dimen/sc_tablet_inset"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingEnd="@dimen/sc_page_gutter">
 
-                    <Spinner
-                        android:id="@+id/spinner_text"
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:id="@+id/lblType"
+                        style="@style/SC.Text.FormField.Dropdown"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:minHeight="@dimen/sc_field_h"
-                        android:layout_centerVertical="true"
-                        android:paddingStart="@dimen/six"
-                        android:paddingEnd="@dimen/thirty_six"></Spinner>
-                </RelativeLayout>
+                        android:background="@drawable/sc_field_outline"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingTop="@dimen/twele_sp"
+                        android:paddingBottom="@dimen/twele_sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/typeBorder"
+                        tools:text="Conduct Certificate" />
 
-                <TextView
-                    android:id="@+id/header_text1"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/lnrSpinnner"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/five"
-                    android:text="@string/select_urgency_level" />
+                    <View
+                        android:id="@id/typeBorder"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/two"
+                        android:background="@color/white"
+                        app:layout_constraintBottom_toBottomOf="@+id/lblTypeLabel"
+                        app:layout_constraintEnd_toEndOf="@+id/lblTypeLabel"
+                        app:layout_constraintStart_toStartOf="@+id/lblTypeLabel"
+                        app:layout_constraintTop_toTopOf="@+id/lblTypeLabel" />
 
-                <RadioGroup
-                    android:id="@+id/radioGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/header_text1"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@id/lblTypeLabel"
+                        style="@style/SC.Text.BorderLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_certificate"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/lblTypeError"
+                        style="@style/SC.Text.FieldError"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/lblType" />
 
                     <LinearLayout
-                        android:layout_width="@dimen/zero"
+                        android:id="@+id/lytUrgency"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_weight="1"
+                        android:background="@drawable/sc_field_outline"
+                        android:baselineAligned="false"
+                        android:clipToOutline="true"
+                        android:foreground="@drawable/sc_field_border"
                         android:orientation="horizontal"
-                        android:padding="@dimen/five">
-
-                        <ImageView
-                            android:id="@+id/ivradio"
-                            android:layout_width="@dimen/twenty_four"
-                            android:layout_height="@dimen/twenty_four"
-                            android:layout_marginStart="@dimen/five"
-                            android:layout_marginEnd="@dimen/five"
-                            android:src="@drawable/custom_radio_button" />
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/urgencyBorder">
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginStart="@dimen/five"
-                            android:button="@android:color/transparent"
-                            android:text="@string/not_urgent"
-                            android:textColor="@android:color/black"
-                            android:textSize="@dimen/thirteen_sp" />
-                    </LinearLayout>
+                            android:id="@+id/lblNotUrgent"
+                            style="@style/SC.Text.FormField.Half"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:text="@string/not_urgent" />
 
-                    <LinearLayout
-                        android:layout_width="@dimen/zero"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_weight="1"
-                        android:orientation="horizontal"
-                        android:padding="@dimen/five">
-
-                        <ImageView
-                            android:id="@+id/ivradio1"
-                            android:layout_width="@dimen/twenty_four"
-                            android:layout_height="@dimen/twenty_four"
-                            android:layout_marginStart="@dimen/five"
-                            android:layout_marginEnd="@dimen/five"
-                            android:src="@drawable/custom_radio_button" />
+                        <View
+                            android:id="@+id/viewHalves"
+                            android:layout_width="@dimen/one"
+                            android:layout_height="match_parent"
+                            android:background="@color/sc_radio_ring" />
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsMedium"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginStart="@dimen/five"
-                            android:button="@android:color/transparent"
+                            android:id="@+id/lblUrgent"
+                            style="@style/SC.Text.FormField.Half"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
                             android:text="@string/urgent" />
                     </LinearLayout>
 
-                </RadioGroup>
+                    <View
+                        android:id="@id/urgencyBorder"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/two"
+                        android:background="@color/white"
+                        app:layout_constraintBottom_toBottomOf="@+id/lblUrgencyLabel"
+                        app:layout_constraintEnd_toEndOf="@+id/lblUrgencyLabel"
+                        app:layout_constraintStart_toStartOf="@+id/lblUrgencyLabel"
+                        app:layout_constraintTop_toTopOf="@+id/lblUrgencyLabel" />
 
-                <TextView
-                    android:id="@+id/header_text5"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/radioGroup"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/fifteen"
-                    android:text="@string/reason" />
+                    <TextView
+                        android:id="@id/lblUrgencyLabel"
+                        style="@style/SC.Text.BorderLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_urgency_level"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/lblTypeError" />
 
-                <EditText
-                    android:id="@+id/txtReason"
-                    style="@style/CustomTextStylePoppinsMedium"
+                    <EditText
+                        android:id="@+id/edtReason"
+                        style="@style/SC.Text.FormField"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/sc_field_outline"
+                        android:hint="@string/enter_your_reason_here"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingTop="@dimen/twele_sp"
+                        android:paddingBottom="@dimen/twele_sp"
+                        app:fontFamily="@font/app_font_medium"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/reasonBorder" />
+
+                    <View
+                        android:id="@id/reasonBorder"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/two"
+                        android:background="@color/white"
+                        app:layout_constraintBottom_toBottomOf="@+id/lblReasonLabel"
+                        app:layout_constraintEnd_toEndOf="@+id/lblReasonLabel"
+                        app:layout_constraintStart_toStartOf="@+id/lblReasonLabel"
+                        app:layout_constraintTop_toTopOf="@+id/lblReasonLabel" />
+
+                    <TextView
+                        android:id="@id/lblReasonLabel"
+                        style="@style/SC.Text.BorderLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/edtReason"
+                        android:text="@string/reason"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/lytUrgency" />
+
+                    <TextView
+                        android:id="@+id/lblReasonError"
+                        style="@style/SC.Text.FieldError"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sc_cert_reason_needed"
+                        android:visibility="gone"
+                        app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/edtReason" />
+
+                    <TextView
+                        android:id="@+id/btnRequest"
+                        style="@style/SC.Button"
+                        android:layout_width="0dp"
+                        android:layout_marginTop="@dimen/twenty_two"
+                        android:text="@string/request_certificate"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/lblReasonError" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/header_text5"
-                    android:layout_marginStart="@dimen/ten"
-                    android:layout_marginTop="@dimen/ten"
-                    android:layout_marginEnd="@dimen/ten"
-                    android:textAlignment="viewStart"
-                    android:background="@drawable/text_bg"
-                    android:hint="@string/enter_your_reason_here"
-                    android:inputType="textMultiLine"
-                    android:padding="@dimen/ten" />
-
-                <Button
-                    android:id="@+id/btnSendCertificateRequest"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="@dimen/two_fifty"
-                    android:layout_height="@dimen/fourty"
-                    android:layout_below="@+id/txtReason"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:layout_marginBottom="@dimen/twele"
-                    android:background="@drawable/bg_orange"
-                    android:gravity="center"
-                    android:text="@string/request_certificate"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/thirteen_sp" />
-            </RelativeLayout>
-
-
-            <TextView
-                android:id="@+id/header_text4"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/twenty"
-                android:text="Certificate History"
-                android:textColor="@color/black"
-                android:textSize="@dimen/twenty"
-                app:layout_constraintStart_toStartOf="@+id/rytRequestTap"
-                app:layout_constraintTop_toBottomOf="@+id/rytRequestTap" />
-
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
-                android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@+id/rlaSortSearch1" />
-
-
-            <LinearLayout
-                android:id="@+id/lnrNoRecords"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="@dimen/ten"
-                android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@+id/header_text4">
-
-                <ImageView
-                    android:id="@+id/nomessage"
-                    android:layout_width="@dimen/two_fifty"
-                    android:layout_height="@dimen/two_fifty"
-                    android:layout_gravity="center"
-                    android:src="@drawable/no_certificaterequest_message"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp" />
-
-                <TextView
-                    android:id="@+id/txtNoData"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerInParent="true"
-                    android:layout_gravity="center"
-                    android:text="@string/no_list_found"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/fifteen_sp" />
+                    android:layout_height="@dimen/eight"
+                    android:layout_marginTop="@dimen/twenty_eight"
+                    android:background="@color/lib_soft_box" />
             </LinearLayout>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            <LinearLayout
+                android:id="@+id/lytHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sc_tablet_inset"
+                android:layout_marginEnd="@dimen/sc_tablet_inset"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
 
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/twenty"
+                    android:layout_marginBottom="@dimen/four"
+                    android:accessibilityHeading="true"
+                    android:lineHeight="@dimen/twenty_four_sp"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    android:text="@string/sc_cert_history"
+                    android:textSize="@dimen/seventeen_sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcyHistory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="4"
+                    tools:listitem="@layout/item_certificaterequest" />
+
+                <include
+                    android:id="@+id/lytNone"
+                    layout="@layout/layout_leave_none"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

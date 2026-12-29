@@ -2600,4 +2600,12 @@
     <string name="sc_lv_cancel_request">Cancel request</string>
     <string name="sc_lv_search_requests">Search leave requests</string>
     <string name="sc_lv_search_history">Search leave history</string>
+
+    <!-- Certificate request of the parent -->
+    <string name="sc_cert_history">Certificate History</string>
+    <string name="sc_cert_search">Search certificates</string>
+    <string name="sc_cert_reason_needed">Enter your reason</string>
+    <string name="sc_cert_received">Received</string>
+    <string name="sc_cert_being_processed">Being processed</string>
+    <string name="sc_cert_issued">Issued</string>
 </resources>

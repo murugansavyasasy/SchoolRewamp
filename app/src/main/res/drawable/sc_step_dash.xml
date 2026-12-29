@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Progress line that is not finished yet (needs a software layer below Android 9) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="line">
+    <stroke android:width="@dimen/two" android:color="@color/sc_pt_dial_minor"
+        android:dashWidth="@dimen/six" android:dashGap="@dimen/four" />
+</shape>

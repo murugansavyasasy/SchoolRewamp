@@ -975,4 +975,26 @@
         <item name="android:layout_marginBottom">@dimen/fourteen</item>
         <item name="android:background">@color/sc_radio_ring</item>
     </style>
+
+    <!-- Label that sits on the border of an outlined field (Certificate request) -->
+    <style name="SC.Text.BorderLabel" parent="SC.Text.FormLabel">
+        <item name="android:textSize">@dimen/thirteen_sp</item>
+        <item name="android:paddingStart">@dimen/five</item>
+        <item name="android:paddingEnd">@dimen/five</item>
+        <item name="android:layout_marginStart">@dimen/eleven</item>
+        <item name="android:layout_marginTop">@dimen/seventeen</item>
+        <item name="android:layout_marginBottom">@dimen/zero</item>
+    </style>
+
+    <!-- One choice of an outlined field that is split in two -->
+    <style name="SC.Text.FormField.Half">
+        <item name="android:background">@null</item>
+        <item name="android:minHeight">@dimen/sc_field_h</item>
+        <item name="android:paddingStart">@dimen/sixteen</item>
+        <item name="android:paddingTop">@dimen/twele_sp</item>
+        <item name="android:paddingBottom">@dimen/twele_sp</item>
+        <item name="android:drawablePadding">@dimen/eleven</item>
+        <item name="drawableStartCompat">@drawable/sc_radio_hollow</item>
+        <item name="android:foreground">?selectableItemBackground</item>
+    </style>
 </resources>

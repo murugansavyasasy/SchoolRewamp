@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radio ring that can be tinted: without the clear fill a tint would also colour the inside -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="oval">
+            <size android:width="@dimen/twenty" android:height="@dimen/twenty" />
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="@dimen/six" android:color="@color/sc_primary_strong" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <size android:width="@dimen/twenty" android:height="@dimen/twenty" />
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_ink_muted" />
+        </shape>
+    </item>
+</selector>

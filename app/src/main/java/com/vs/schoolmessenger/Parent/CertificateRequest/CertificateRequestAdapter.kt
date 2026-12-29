@@ -1,111 +1,53 @@
 package com.vs.schoolmessenger.Parent.CertificateRequest
 
-import android.content.Context
-import android.content.Intent
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.RelativeLayout
-import android.widget.TextView
-import androidx.core.text.bold
-import androidx.core.text.buildSpannedString
-import androidx.core.text.color
 import androidx.recyclerview.widget.RecyclerView
-import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.ShimmerUtil
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.databinding.ItemCertificaterequestBinding
 
+/** The requests by day; the year stands on the first row of each year. */
 class CertificateRequestAdapter(
-    private var itemList: List<CertificateListData>?,
-    private var listener: CertificateListener,
-    private var context: Context,
-    private var isLoading: Boolean
+    private val onOpen: (CertificateListData) -> Unit
+) : RecyclerView.Adapter<CertificateRequestAdapter.RequestRow>() {
 
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    private val TYPE_SHIMMER = 0
-    private val TYPE_DATA = 1
+    private var requests: List<CertificateListData> = emptyList()
 
-    override fun getItemViewType(position: Int): Int {
-        return if (isLoading) TYPE_SHIMMER else TYPE_DATA
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_SHIMMER) {
-            val shimmerView =
-                ShimmerUtil.wrapWithShimmer(parent, R.layout.item_certificaterequest)
-            DataViewHolder.ShimmerViewHolder(shimmerView)
-        } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_certificaterequest, parent, false)
-            DataViewHolder(view, context) // Pass context to DataViewHolder
-        }
-    }
-
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is DataViewHolder) {
-            // Bind actual data when loading is complete
-            holder.bind(itemList!![position], position, listener, this) // Pass adapter reference
-        }
-    }
-
-    override fun getItemCount(): Int {
-        return if (isLoading) 20 // Show shimmer items while loading
-        else itemList?.size ?: 0
-    }
-
-    fun updateData(newList: List<CertificateListData>) {
-        itemList = newList
+    fun show(requests: List<CertificateListData>) {
+        this.requests = requests
         notifyDataSetChanged()
     }
 
-    class DataViewHolder(itemView: View, private val context: Context) :
-        RecyclerView.ViewHolder(itemView) {
-        private val lblCertificateTitle: TextView = itemView.findViewById(R.id.lblCertificateTitle)
-        private val lblCertificateReason: TextView =
-            itemView.findViewById(R.id.lblCertificateReason)
-        private val lblDate: TextView = itemView.findViewById(R.id.lblDate)
-        private val rytCertificate: RelativeLayout = itemView.findViewById(R.id.rytCertificate)
+    override fun getItemCount() = requests.size
 
-        fun bind(
-            data: CertificateListData,
-            position: Int,
-            listener: CertificateListener,
-            adapter: CertificateRequestAdapter
-        ) {
-            lblCertificateTitle.text = data.type
-            lblCertificateReason.text = buildSpannedString {
-                bold { color(Color.BLACK) { append(context.getString(R.string.reason_2)) } }
-                append(data.reason ?: "")
-            }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        RequestRow(ItemCertificaterequestBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
+    override fun onBindViewHolder(holder: RequestRow, position: Int) =
+        holder.bind(requests[position], requests.getOrNull(position - 1))
 
+    inner class RequestRow(private val row: ItemCertificaterequestBinding) : RecyclerView.ViewHolder(row.root) {
 
-            lblDate.text = Constant.convertDateTimeFormat2(data.requested_on)
+        private val context = row.root.context
 
-            rytCertificate.setOnClickListener {
-
-                val context = it.context
-                val myIntent = Intent(context, CertificateViewActivity::class.java)
-                val saveCertificateData = CertificateListData(
-                    url = data.url,
-                    type = data.type,
-                    reason = data.reason,
-                    urgency_level = data.urgency_level,
-                    requested_on = data.requested_on,
-                    status = data.status,
-                    issued_on = data.issued_on,
-                    message = data.message
-                )
-                Constant.isCertificateData = saveCertificateData
-                context.startActivity(myIntent)
-            }
+        init {
+            row.lytRow.stackOnLargeText()
+            row.lytTexts.stackOnLargeText()
         }
 
-        class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-            fun startShimmer() {
-                ShimmerUtil.startShimmer(itemView)
+        fun bind(request: CertificateListData, before: CertificateListData?) {
+            val year = request.requestedDay?.year
+            row.lblYear.text = year?.toString().orEmpty()
+            row.lblYear.visibility = when {
+                year != null && year != before?.requestedDay?.year -> View.VISIBLE
+                context.isLargeText -> View.GONE
+                else -> View.INVISIBLE // keeps the column
             }
+            row.lblDate.text = request.requested_on.asDay(context, "dd MMM")
+            row.lblType.text = request.type.orEmpty()
+            row.root.setOnClickListener { onOpen(request) }
         }
     }
 }

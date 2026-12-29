@@ -1,295 +1,227 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One certificate request: how far it is, and what was asked -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gray_white">
+    android:background="@color/white"
+    android:orientation="vertical">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/parent_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
-
-    <ScrollView
+        layout="@layout/school_side_tool_bar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
+        android:layout_height="wrap_content" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/white_bg_radius"
             android:orientation="vertical"
-            android:paddingStart="@dimen/ten"
-            android:paddingEnd="@dimen/ten"
-            android:paddingBottom="@dimen/ten">
+            android:paddingBottom="@dimen/twenty_eight">
 
-            <ImageView
-                android:id="@+id/imgMoreOptions"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginTop="@dimen/five"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:padding="@dimen/five"
-                android:src="@drawable/ic_more_vert"
-                android:visibility="gone" />
-
-            <RelativeLayout
+            <!-- runs on to the edge of the screen while the request is not finished -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="@dimen/ten">
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sc_tablet_inset"
+                android:layout_marginTop="@dimen/twenty_eight"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sc_page_gutter">
 
-                <WebView
-                    android:id="@+id/wvCertificatePdf"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/two_hundred"
-                    android:visibility="gone" />
+                <ImageView
+                    android:id="@+id/imgReceived"
+                    android:layout_width="@dimen/thirty_two"
+                    android:layout_height="@dimen/thirty_two"
+                    android:background="@drawable/sc_step_node"
+                    android:padding="@dimen/eight"
+                    android:src="@drawable/ic_sc_check_bold_white" />
 
-                <ProgressBar
-                    android:id="@+id/loadingBar"
-                    android:layout_width="wrap_content"
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/two"
+                    android:layout_weight="1"
+                    android:background="@color/sc_primary_strong" />
+
+                <ImageView
+                    android:id="@+id/imgStatus"
+                    android:layout_width="@dimen/thirty_two"
+                    android:layout_height="@dimen/thirty_two"
+                    android:background="@drawable/sc_step_node"
+                    android:padding="@dimen/eight"
+                    tools:src="@drawable/ic_sc_tp_hourglass" />
+
+                <View
+                    android:id="@+id/viewRunsOn"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/four"
+                    android:layout_weight="1"
+                    android:background="@drawable/sc_step_dash"
+                    android:layerType="software" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lytSteps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sc_tablet_inset"
+                android:layout_marginTop="@dimen/nine"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sc_page_gutter">
+
+                <TextView
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_centerInParent="true"
-                    android:indeterminateDrawable="@drawable/progress_bar_white"
-                    android:indeterminateOnly="true"
-                    android:visibility="gone">
+                    android:layout_weight="1"
+                    android:text="@string/sc_cert_received"
+                    android:textColor="@color/sc_primary_strong"
+                    android:textSize="@dimen/fourteen_sp" />
 
-                </ProgressBar>
-
-                <RelativeLayout
-
-                    android:id="@+id/rytWaitingProcess"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/lblStatus"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/ten"
-                    android:gravity="center">
-
-                    <ImageView
-                        android:id="@+id/imgTimimg"
-                        android:layout_width="@dimen/fourty"
-                        android:layout_height="@dimen/fourty"
-                        android:layout_centerHorizontal="true"
-                        android:src="@drawable/waiting_for_approval"></ImageView>
-
-                    <TextView
-                        android:id="@+id/lblWaitingMessage"
-                        style="@style/CustomTextStylePoppinsMedium"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/imgTimimg"
-                        android:layout_marginTop="@dimen/ten"
-                        android:gravity="center"
-                        android:text=""
-                        android:textColor="@color/dark_orange"
-                        android:textSize="@dimen/sixteen_sp">
-
-                    </TextView>
-                </RelativeLayout>
-            </RelativeLayout>
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_weight="1"
+                    android:paddingEnd="@dimen/eight"
+                    android:textSize="@dimen/fourteen_sp"
+                    tools:text="@string/sc_cert_being_processed" />
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
-                android:orientation="vertical">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/ten">
-
-                    <ImageView
-                        android:id="@+id/imgRequeston"
-                        android:layout_width="@dimen/thirty"
-                        android:layout_height="@dimen/thirty"
-                        android:layout_centerVertical="true"
-                        android:src="@drawable/calendar_icon_4"></ImageView>
-
-                    <TextView
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_toEndOf="@+id/imgRequeston"
-                        android:text="@string/requested_on"
-                        android:textSize="@dimen/fifteen_sp"></TextView>
-                </RelativeLayout>
+                android:layout_marginStart="@dimen/sc_tablet_inset"
+                android:layout_marginTop="@dimen/twenty_two"
+                android:layout_marginEnd="@dimen/sc_tablet_inset"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:paddingBottom="@dimen/twenty_four">
 
                 <TextView
-                    android:textAlignment="viewStart"
-                    android:id="@+id/lblRequestedOnDate"
-                    style="@style/CustomTextStylePoppinsMedium"
+                    android:id="@+id/lblMessage"
+                    style="@style/SC.Text.Medium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/fourty"
-                    android:layout_marginEnd="@dimen/five"
-                    android:textSize="@dimen/fifteen_sp"></TextView>
+                    android:lineHeight="@dimen/twenty_six_sp"
+                    android:textSize="@dimen/seventeen_sp"
+                    tools:text="@string/the_management_has_recived_your_request_and_it_is_currently_being_process" />
 
-
-                <RelativeLayout
-                    android:id="@+id/rytCertificate"
+                <FrameLayout
+                    android:id="@+id/lytCertificate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/ten">
+                    android:layout_marginTop="@dimen/eighteen"
+                    android:background="@drawable/sc_field_outline"
+                    android:clipToOutline="true"
+                    android:foreground="@drawable/sc_field_border"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
-                    <ImageView
-                        android:id="@+id/imgCertificate"
-                        android:layout_width="@dimen/thirty"
-                        android:layout_height="@dimen/thirty"
-                        android:layout_centerVertical="true"
-                        android:src="@drawable/calendar_icon_3"></ImageView>
-
-                    <TextView
-                        style="@style/CustomTextStylePoppinsBold"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_toEndOf="@+id/imgCertificate"
-                        android:text="@string/certificated_date"
-                        android:textSize="@dimen/fifteen_sp"></TextView>
-                </RelativeLayout>
+                        android:importantForAccessibility="noHideDescendants"
+                        android:orientation="vertical">
 
-                <TextView
-                    android:textAlignment="viewStart"
-                    android:id="@+id/lblCertificateDate"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/fourty"
-                    android:layout_marginEnd="@dimen/five"
-                    android:textSize="@dimen/fifteen_sp"></TextView>
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/two_hundred"
+                            android:background="@color/lib_soft_box">
 
+                            <WebView
+                                android:id="@+id/webCertificate"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
 
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/ten">
+                            <ProgressBar
+                                android:id="@+id/barCertificate"
+                                android:layout_width="@dimen/thirty_two"
+                                android:layout_height="@dimen/thirty_two"
+                                android:layout_gravity="center"
+                                android:indeterminateTint="@color/sc_primary_strong" />
+                        </FrameLayout>
 
-                    <ImageView
-                        android:id="@+id/imgCertificateType"
-                        android:layout_width="@dimen/thirty"
-                        android:layout_height="@dimen/thirty"
-                        android:layout_centerVertical="true"
-                        android:src="@drawable/pin_icon_2"></ImageView>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:minHeight="@dimen/sc_btn_h"
+                            android:orientation="horizontal"
+                            android:padding="@dimen/twele">
 
-                    <TextView
-                        style="@style/CustomTextStylePoppinsBold"
+                            <ImageView
+                                android:layout_width="@dimen/twenty_two"
+                                android:layout_height="@dimen/twenty_two"
+                                android:src="@drawable/ic_sc_file_pdf"
+                                app:tint="@color/sc_primary_strong" />
+
+                            <TextView
+                                style="@style/SC.Text.Semibold"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/ten"
+                                android:layout_weight="1"
+                                android:text="@string/one_view_cert_view"
+                                android:textColor="@color/sc_primary_strong" />
+
+                            <ImageView
+                                android:layout_width="@dimen/sixteen"
+                                android:layout_height="@dimen/sixteen"
+                                android:src="@drawable/ic_sc_caret_right_bold"
+                                app:tint="@color/sc_primary_strong" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- takes the tap, also over the preview -->
+                    <View
+                        android:id="@+id/btnView"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_toEndOf="@+id/imgCertificateType"
-                        android:text="@string/certificate_type"
-                        android:textSize="@dimen/fifteen_sp"></TextView>
-                </RelativeLayout>
-
-                <TextView
-                    android:textAlignment="viewStart"
-                    android:id="@+id/lblCerticateTypeValue"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/fourty"
-                    android:layout_marginEnd="@dimen/five"
-                    android:textSize="@dimen/fifteen_sp"></TextView>
-
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/ten">
-
-                    <ImageView
-                        android:id="@+id/imgReason"
-                        android:layout_width="@dimen/thirty"
-                        android:layout_height="@dimen/thirty"
-                        android:layout_centerVertical="true"
-                        android:src="@drawable/edit_icon_3"></ImageView>
-
-                    <TextView
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="@dimen/ten"
-                        android:layout_marginEnd="@dimen/five"
-                        android:layout_toEndOf="@+id/imgReason"
-                        android:text="@string/reason"
-                        android:textSize="@dimen/fifteen_sp"></TextView>
-                </RelativeLayout>
-
-                <TextView
-                    android:textAlignment="viewStart"
-                    android:id="@+id/lblReasonValue"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/fourty"
-                    android:layout_marginEnd="@dimen/five"
-                    android:textSize="@dimen/fifteen_sp"></TextView>
-
+                        android:layout_height="match_parent"
+                        android:background="?selectableItemBackground"
+                        android:contentDescription="@string/one_view_cert_view" />
+                </FrameLayout>
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/eight"
+                android:background="@color/lib_soft_box" />
+
+            <LinearLayout
+                android:id="@+id/lytFacts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/sc_tablet_inset"
+                android:layout_marginTop="@dimen/six"
+                android:layout_marginEnd="@dimen/sc_tablet_inset"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/sc_page_gutter" />
         </LinearLayout>
-    </ScrollView>
-
-    <LinearLayout
-        android:id="@+id/lnrDownloadStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:layout_marginEnd="@dimen/twenty_five"
-        android:background="@color/light_gray_8"
-        android:elevation="@dimen/ten"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:padding="@dimen/twele"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
-
-        <ProgressBar
-            android:id="@+id/progressBar"
-            style="?android:attr/progressBarStyle"
-            android:layout_width="@dimen/thirty_two"
-            android:layout_height="@dimen/thirty_two"
-            android:layout_marginEnd="@dimen/eight"
-            android:indeterminate="true"
-            android:visibility="visible" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/downloading"
-            android:textColor="@color/white"
-            android:textSize="@dimen/sixteen_sp"
-            android:visibility="visible" />
-    </LinearLayout>
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

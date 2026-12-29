@@ -364,6 +364,8 @@ class ParentServices {
                             val status = response.body()!!.status
                             isCertificatetypes.postValue(response.body())
                         }
+                    } else {
+                        isCertificatetypes.postValue(null)
                     }
                 }
 
