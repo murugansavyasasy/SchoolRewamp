@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Under the last file: gets the archive, or tells what the API said about it (ShowOlderAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingTop="@dimen/fifteen"
+    android:paddingEnd="@dimen/sc_page_gutter">
+
+    <TextView
+        android:id="@+id/lblOlder"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:textAlignment="center"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="No older attachments" />
+
+    <include
+        android:id="@+id/btnOlder"
+        layout="@layout/button_show_older" />
+</LinearLayout>

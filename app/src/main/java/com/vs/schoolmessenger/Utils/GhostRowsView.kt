@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
+import android.graphics.Path
 import android.util.AttributeSet
 import android.view.View
 import androidx.annotation.DimenRes
@@ -26,6 +27,9 @@ enum class GhostRows(
     /** Fees: an amount above a tag. */
     TRANSACTIONS(R.dimen.eighty, listOf(0.7f, 0.56f, 0.8f, 0.62f, 0.74f), listOf(0.48f, 0.4f, 0.52f, 0.44f, 0.46f)),
 
+    /** Files: a page with a folded corner before the lines. */
+    FILES(R.dimen.seventy_six, listOf(0.74f, 0.58f, 0.82f, 0.64f, 0.7f), listOf(0.38f, 0.3f, 0.44f, 0.34f, 0.3f)),
+
     /** Fees: two rows of three pages. */
     PAGES(R.dimen.zero, emptyList())
 }
@@ -43,6 +47,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
     private val dashes = DashPathEffect(
         floatArrayOf(resources.getDimension(R.dimen.four), resources.getDimension(R.dimen.three)), 0f
     )
+    private val page = Path()
     private val fileSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_download_simple_bold)?.mutate()
 
     fun show(rows: GhostRows) {
@@ -55,6 +60,10 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         if (layoutDirection == LAYOUT_DIRECTION_RTL) canvas.scale(-1f, 1f, width / 2f, 0f)
         if (rows == GhostRows.PAGES) return drawPages(canvas)
         val rowHeight = resources.getDimension(rows.rowHeight)
+        if (rows == GhostRows.FILES) {
+            use(R.color.sc_nav_hairline, alpha = 1f)
+            canvas.drawLine(gutter, 0f, width - gutter, 0f, outline)
+        }
         rows.names.indices.forEach { row ->
             drawRow(canvas, row, row * rowHeight, rowHeight, alpha = 1f - row * MOST_FADED / rows.names.lastIndex)
         }
@@ -64,15 +73,16 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         val middle = top + rowHeight / 2
         val bottom = top + rowHeight
         use(R.color.sc_radio_ring, alpha)
-        val room = drawEnd(canvas, middle, end = width - gutter) - gutter
-        val name = gutter + room * rows.names[row]
+        val start = if (rows == GhostRows.FILES) drawFoldedPage(canvas, middle) else gutter
+        val room = drawEnd(canvas, middle, end = width - gutter) - start
+        val name = start + room * rows.names[row]
         if (rows.details.isEmpty()) {
-            canvas.drawLine(gutter, middle, name, middle, outline)
+            canvas.drawLine(start, middle, name, middle, outline)
         } else {
             val half = resources.getDimension(R.dimen.eight)
-            canvas.drawLine(gutter, middle - half, name, middle - half, outline)
+            canvas.drawLine(start, middle - half, name, middle - half, outline)
             use(R.color.sc_nav_hairline, alpha)
-            canvas.drawLine(gutter, middle + half, gutter + room * rows.details[row], middle + half, outline)
+            canvas.drawLine(start, middle + half, start + room * rows.details[row], middle + half, outline)
         }
         use(R.color.sc_nav_hairline, alpha)
         canvas.drawLine(gutter, bottom, width - gutter, bottom, outline)
@@ -118,8 +128,21 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                 start - gap
             }
 
-            GhostRows.PAGES -> end
+            GhostRows.FILES, GhostRows.PAGES -> end
         }
+    }
+
+    /** A page with one round corner. Returns where the lines after it start. */
+    private fun drawFoldedPage(canvas: Canvas, middle: Float): Float {
+        val end = gutter + resources.getDimension(R.dimen.thirty_two)
+        val half = resources.getDimension(R.dimen.twenty)
+        val small = resources.getDimension(R.dimen.four)
+        val fold = resources.getDimension(R.dimen.eleven)
+        val corners = floatArrayOf(small, small, fold, fold, small, small, small, small)
+        page.rewind()
+        page.addRoundRect(gutter, middle - half, end, middle + half, corners, Path.Direction.CW)
+        canvas.drawPath(page, outline)
+        return end + resources.getDimension(R.dimen.sixteen)
     }
 
     private fun drawBox(

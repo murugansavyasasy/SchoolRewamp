@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One sent file of the history: a folded sheet with its prints (AttachmentReportAdapter) -->
+<!-- One sent file: a folded sheet with its prints. History of the staff and Files of the parent (AttachmentReportAdapter) -->
 <com.vs.schoolmessenger.School.Attachment.FilesSheetLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -17,12 +17,14 @@
     tools:targetApi="p">
 
     <LinearLayout
+        android:id="@+id/lytTop"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:paddingStart="@dimen/fifteen">
 
         <LinearLayout
+            android:id="@+id/lytTexts"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/fifteen"
@@ -49,6 +51,25 @@
                 android:textSize="@dimen/fourteen_sp"
                 tools:text="Pictures of the first show." />
         </LinearLayout>
+
+        <!-- beside the folded corner -->
+        <TextView
+            android:id="@+id/lblNew"
+            style="@style/SC.Text.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fifteen"
+            android:layout_marginEnd="@dimen/twenty_eight"
+            android:background="@drawable/sc_am_new_tag"
+            android:paddingStart="@dimen/nine"
+            android:paddingTop="@dimen/two"
+            android:paddingEnd="@dimen/nine"
+            android:paddingBottom="@dimen/two"
+            android:text="@string/sc_am_new"
+            android:textColor="@color/white"
+            android:textSize="@dimen/twele_sp"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
         <!-- below the folded corner -->
         <ImageView

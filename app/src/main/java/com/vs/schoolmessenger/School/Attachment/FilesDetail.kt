@@ -10,6 +10,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.orDash
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Attachment.DataClass.AttachmentDataReport
@@ -22,10 +23,11 @@ import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.FilesDetailBinding
 import com.vs.schoolmessenger.databinding.ItemFilesPlateBinding
 
-/** One sent file, opened from the history (AttachmentReport), and who received it (attachment target API). */
+/** One sent file. From the history of the staff (AttachmentReport) also who received it (attachment target API), for a child not. */
 class FilesDetail : BaseActivity<FilesDetailBinding>() {
 
     override fun getViewBinding(): FilesDetailBinding = FilesDetailBinding.inflate(layoutInflater)
@@ -34,19 +36,20 @@ class FilesDetail : BaseActivity<FilesDetailBinding>() {
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
-        applyScLightHeader(binding.statusBarBackground)
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-
         val record: AttachmentDataReport? =
             Gson().fromJson(intent.getStringExtra(EXTRA_RECORD), AttachmentDataReport::class.java)
         if (record == null) {
             finish()
             return
         }
-        showHeader(record)
+        val isForChild = intent.getBooleanExtra(EXTRA_FOR_CHILD, false)
+        if (isForChild) showParentHeader(binding.toolbarLayout, binding.statusBarBackground, Constant.isSelectedMenuName)
+        else showStaffHeader(record)
         showRecord(record)
+        if (!isForChild) setupReceivers(record)
+    }
 
+    private fun setupReceivers(record: AttachmentDataReport) {
         appViewModel = ViewModelProvider(this)[App::class.java].also {
             it.init()
             it.getattachmentchildhomework?.observe(this) { answer ->
@@ -59,7 +62,10 @@ class FilesDetail : BaseActivity<FilesDetailBinding>() {
         loadReceivers(record)
     }
 
-    private fun showHeader(record: AttachmentDataReport) {
+    private fun showStaffHeader(record: AttachmentDataReport) {
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         val school = SharedPreference.getUserDetails(this)?.staff_details?.find { it.school_id == record.school_id }
             ?: SharedPreference.getStaffDetails(this)
         binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
@@ -75,7 +81,7 @@ class FilesDetail : BaseActivity<FilesDetailBinding>() {
         sheet.lblTitle.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.twenty_two_sp))
         sheet.lblDescription.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.sixteen_sp))
         val time = (record.date as String?).orEmpty().substringAfter(' ', "")
-        sheet.lblPostedOn.text = listOf(record.postedDay(this), time).filter(String::isNotBlank).joinToString(", ")
+        sheet.lblPostedOn.text = listOf(record.postedDay(this), time).filter(String::isNotBlank).joinToString(", ").orDash()
         // the prints share the width of the sheet, which is known after the first layout
         sheet.lytPrints.doOnLayout { it.post { showPrints(record) } }
     }
@@ -154,10 +160,13 @@ class FilesDetail : BaseActivity<FilesDetailBinding>() {
 
     companion object {
         private const val EXTRA_RECORD = "record"
+        private const val EXTRA_FOR_CHILD = "is_for_child"
 
         /** Sent as JSON, not Parcelable: a field the API leaves out is null and would crash the parcel code. */
-        fun open(context: Context, record: AttachmentDataReport) = context.startActivity(
-            Intent(context, FilesDetail::class.java).putExtra(EXTRA_RECORD, Gson().toJson(record))
+        fun open(context: Context, record: AttachmentDataReport, isForChild: Boolean = false) = context.startActivity(
+            Intent(context, FilesDetail::class.java)
+                .putExtra(EXTRA_RECORD, Gson().toJson(record))
+                .putExtra(EXTRA_FOR_CHILD, isForChild)
         )
     }
 }

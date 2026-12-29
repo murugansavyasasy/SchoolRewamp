@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All, unread or read, and the days from and to (ReadAndDateFilter). Files of the parent -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/eight"
+    android:paddingBottom="@dimen/four">
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:scrollbars="none">
+
+        <!-- before the date: one item_lesson_plan_status for each state -->
+        <LinearLayout
+            android:id="@+id/lytStates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnDates"
+                style="@style/SC.Chip.Toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sc_chip_toggle_touch"
+                android:minHeight="@dimen/fourty_eight"
+                android:paddingTop="@dimen/ten"
+                android:paddingBottom="@dimen/ten"
+                android:text="@string/date"
+                app:drawableStartCompat="@drawable/ic_sc_pt_calendar" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:id="@+id/lytDates"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/six"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/four"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/lytDateFields"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblFromDate"
+                style="@style/SC.Text.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/five"
+                android:layout_weight="1"
+                android:background="@drawable/sc_nb_search_field"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/sc_field_h"
+                android:paddingStart="@dimen/twele"
+                android:paddingTop="@dimen/six"
+                android:paddingEnd="@dimen/twele"
+                android:paddingBottom="@dimen/six"
+                android:textSize="@dimen/fourteen_sp"
+                app:drawableEndCompat="@drawable/ic_sc_pt_calendar"
+                tools:text="From Date" />
+
+            <TextView
+                android:id="@+id/lblToDate"
+                style="@style/SC.Text.Medium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/five"
+                android:layout_weight="1"
+                android:background="@drawable/sc_nb_search_field"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/sc_field_h"
+                android:paddingStart="@dimen/twele"
+                android:paddingTop="@dimen/six"
+                android:paddingEnd="@dimen/twele"
+                android:paddingBottom="@dimen/six"
+                android:textSize="@dimen/fourteen_sp"
+                app:drawableEndCompat="@drawable/ic_sc_pt_calendar"
+                tools:text="24 Dec 2026" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/imgClearDates"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/clear"
+            android:padding="@dimen/fifteen"
+            android:src="@drawable/ic_sc_x_bold"
+            android:visibility="gone"
+            app:tint="@color/sc_ink"
+            tools:visibility="visible" />
+    </LinearLayout>
+</LinearLayout>

@@ -225,12 +225,7 @@ class ParentServices {
                         "GetChildAttendanceReportData Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isAttachmentResponse.postValue(response.body())
-                        }
-                    }
+                    isAttachmentResponse.postValue(response.body()) // null for an error
                 }
 
                 override fun onFailure(
@@ -261,12 +256,7 @@ class ParentServices {
                         "GetChildAttendanceReportData Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isAttachmentResponseArchive.postValue(response.body())
-                        }
-                    }
+                    isAttachmentResponseArchive.postValue(response.body()) // null for an error
                 }
 
                 override fun onFailure(

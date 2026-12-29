@@ -15,7 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import com.vs.schoolmessenger.R
 
-/** A white sheet of paper with its top end corner folded over; app:foldSize is the size of that fold. */
+/** A white sheet of paper with its top end corner folded over; app:foldSize is the size of that fold. Activated, it gets a pale colour. */
 class FilesSheetLayout(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
 
     private var fold = 0f
@@ -24,6 +24,7 @@ class FilesSheetLayout(context: Context, attrs: AttributeSet?) : LinearLayout(co
 
     private val paper = paint(R.color.white)
     private val pressed = paint(R.color.sc_field)
+    private val marked = paint(R.color.sc_primary_soft)
     private val flapFill = paint(R.color.sc_primary_soft)
     private val sheetLine = line(R.color.sc_tile_stroke)
     private val flapLine = line(R.color.sc_primary_stroke)
@@ -79,6 +80,7 @@ class FilesSheetLayout(context: Context, attrs: AttributeSet?) : LinearLayout(co
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         canvas.drawPath(sheet, if (isPressed) pressed else paper)
+        if (isActivated) canvas.drawPath(sheet, marked)
         canvas.drawPath(sheet, sheetLine)
         canvas.drawPath(flap, flapFill)
         canvas.drawPath(flap, flapLine)
