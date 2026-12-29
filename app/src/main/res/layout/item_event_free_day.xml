@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day without events (Event). The first day of a month has the month above it -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/lblMonth"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/eighteen"
+        android:paddingBottom="@dimen/eight"
+        android:textSize="@dimen/fifteen_sp"
+        tools:text="December 2026" />
+
+    <LinearLayout
+        android:id="@+id/lytDay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fifty_eight"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblDay"
+            style="@style/SC.Text.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minWidth="@dimen/fourty"
+            android:minHeight="@dimen/fourty"
+            android:paddingStart="@dimen/four"
+            android:paddingEnd="@dimen/four"
+            android:textAlignment="center"
+            android:textSize="@dimen/twenty_sp"
+            tools:text="16" />
+
+        <TextView
+            android:id="@+id/lblWeekday"
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ten"
+            android:minWidth="@dimen/fifty_two"
+            android:paddingEnd="@dimen/eight"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="Wed" />
+
+        <View
+            android:id="@+id/vwToday"
+            android:layout_width="@dimen/nine"
+            android:layout_height="@dimen/nine"
+            android:background="@drawable/sc_nb_dot_start"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/vwLine"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/one"
+            android:layout_weight="1"
+            android:background="@color/sc_tile_stroke" />
+    </LinearLayout>
+</LinearLayout>

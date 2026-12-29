@@ -2459,6 +2459,7 @@
     <string name="sc_ev_map">मैप</string>
     <string name="sc_ev_send_to">इवेंट इन्हें भेजें</string>
     <string name="sc_ev_showing">दिखा रहे हैं</string>
+    <string name="sc_ev_empty_help">आपके स्कूल द्वारा जोड़े गए इवेंट यहाँ दिखाई देंगे।</string>
     <string name="sc_ev_search">इवेंट खोजें</string>
     <string name="sc_ev_no_match">“%1$s” से मेल खाता कोई इवेंट नहीं है</string>
     <string name="sc_ev_none_in">%1$s में अभी कोई इवेंट नहीं है</string>

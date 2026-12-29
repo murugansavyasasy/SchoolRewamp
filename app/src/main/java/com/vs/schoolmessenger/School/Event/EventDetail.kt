@@ -28,12 +28,13 @@ import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.EventDetailBinding
 import com.vs.schoolmessenger.databinding.ItemEventFileBinding
 import com.vs.schoolmessenger.databinding.ItemEventReceiverBinding
 import java.time.LocalDate
 
-/** One event, opened from the history (EventReport), and who received it (target details API). */
+/** One event. From the history of the staff (EventReport) also who received it (target details API), for a child (Event) not. */
 class EventDetail : BaseActivity<EventDetailBinding>() {
 
     override fun getViewBinding(): EventDetailBinding = EventDetailBinding.inflate(layoutInflater)
@@ -42,12 +43,9 @@ class EventDetail : BaseActivity<EventDetailBinding>() {
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
-        applyScLightHeader(binding.statusBarBackground)
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblSchoolName.isVisible = true
-        binding.toolbarLayout.lblSchoolName.text = SharedPreference.getStaffDetails(this)?.school_name
+        val isForChild = intent.getBooleanExtra(EXTRA_FOR_CHILD, false)
+        if (isForChild) showParentHeader(binding.toolbarLayout, binding.statusBarBackground, Constant.isSelectedMenuName)
+        else showStaffHeader()
 
         val event: SchoolEventItem? =
             Gson().fromJson(intent.getStringExtra(EXTRA_EVENT), SchoolEventItem::class.java)
@@ -59,7 +57,19 @@ class EventDetail : BaseActivity<EventDetailBinding>() {
         showCountdown(event)
         binding.lytAttachments.isVisible = event.files.isNotEmpty()
         binding.lytFiles.doOnLayout { it.post { showFiles(event) } } // as many in a row as fit
+        if (!isForChild) setupReceivers(event)
+    }
 
+    private fun showStaffHeader() {
+        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+        applyScLightHeader(binding.statusBarBackground)
+        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
+        binding.toolbarLayout.lblSchoolName.isVisible = true
+        binding.toolbarLayout.lblSchoolName.text = SharedPreference.getStaffDetails(this)?.school_name
+    }
+
+    private fun setupReceivers(event: SchoolEventItem) {
         appViewModel = ViewModelProvider(this)[App::class.java].also {
             it.init()
             it.getchildhomeworkstandard?.observe(this, ::showReceivers)
@@ -173,13 +183,16 @@ class EventDetail : BaseActivity<EventDetailBinding>() {
     companion object {
         private const val EXTRA_EVENT = "event"
         private const val EXTRA_CATEGORY = "category"
+        private const val EXTRA_FOR_CHILD = "for_child"
         private const val SHORT_DAY = "EEE dd MMM"
 
         /** [category] has the picture for the event, which itself only has the name. */
-        fun open(context: Context, event: SchoolEventItem, category: EventCategory?) = context.startActivity(
-            Intent(context, EventDetail::class.java)
-                .putExtra(EXTRA_EVENT, Gson().toJson(event))
-                .putExtra(EXTRA_CATEGORY, Gson().toJson(category))
-        )
+        fun open(context: Context, event: SchoolEventItem, category: EventCategory?, isForChild: Boolean = false) =
+            context.startActivity(
+                Intent(context, EventDetail::class.java)
+                    .putExtra(EXTRA_EVENT, Gson().toJson(event))
+                    .putExtra(EXTRA_CATEGORY, Gson().toJson(category))
+                    .putExtra(EXTRA_FOR_CHILD, isForChild)
+            )
     }
 }

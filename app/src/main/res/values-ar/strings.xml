@@ -2531,6 +2531,7 @@
     <string name="sc_ev_map">الخريطة</string>
     <string name="sc_ev_send_to">إرسال الفعالية إلى</string>
     <string name="sc_ev_showing">عرض</string>
+    <string name="sc_ev_empty_help">ستظهر هنا الفعاليات التي تضيفها مدرستك.</string>
     <string name="sc_ev_search">البحث في الفعاليات</string>
     <string name="sc_ev_no_match">لا توجد فعالية تطابق “%1$s”</string>
     <string name="sc_ev_none_in">لا توجد فعاليات في %1$s بعد</string>

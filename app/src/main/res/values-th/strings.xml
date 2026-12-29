@@ -2438,6 +2438,7 @@
     <string name="sc_ev_map">แผนที่</string>
     <string name="sc_ev_send_to">ส่งกิจกรรมถึง</string>
     <string name="sc_ev_showing">กำลังแสดง</string>
+    <string name="sc_ev_empty_help">กิจกรรมที่โรงเรียนของคุณเพิ่มจะแสดงที่นี่</string>
     <string name="sc_ev_search">ค้นหากิจกรรม</string>
     <string name="sc_ev_no_match">ไม่มีกิจกรรมที่ตรงกับ “%1$s”</string>
     <string name="sc_ev_none_in">ยังไม่มีกิจกรรมใน %1$s</string>

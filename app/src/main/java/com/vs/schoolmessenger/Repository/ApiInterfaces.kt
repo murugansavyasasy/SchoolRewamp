@@ -57,7 +57,6 @@ import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.ActivateCouponReq
 import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.CategorySummaryRequest
 import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.CouponDetailsRequest
 import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.CouponSummaryRequest
-import com.vs.schoolmessenger.Parent.EventsHolidays.EventActivty.RewampModelEvent.EventResponse
 import com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity.Model.HolidayResponse
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamMarkModel.ExamResponse
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamMarkResultsModel.ExamMarksResponse
@@ -633,7 +632,7 @@ interface ApiInterfaces {
     @GET(APIMethods.IsGetEventReport)
     fun IsGetEventReport(
         @Header(APIKeyNames.Authorization) token: String
-    ): Call<EventResponse?>?
+    ): Call<SchoolEventResponse?>?
 
     @GET(APIMethods.IsGetEventSchoolReport)
     fun IsGetEventSchoolReport(

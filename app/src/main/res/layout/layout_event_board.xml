@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The categories and the events, with search (EventBoard). Events history of the staff and Events of a child -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/lytSearch"
+        layout="@layout/layout_search_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/seven"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:layout_marginBottom="@dimen/seven"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lytSearch">
+
+        <!-- the categories scroll away with the list -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/lytCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:stateListAnimator="@null"
+            android:visibility="gone"
+            app:elevation="@dimen/zero"
+            app:liftOnScroll="false"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_scrollFlags="scroll">
+
+                <TextView
+                    style="@style/SC.Text.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sc_page_gutter"
+                    android:layout_marginTop="@dimen/ten"
+                    android:layout_marginEnd="@dimen/sc_page_gutter"
+                    android:text="@string/event_categories"
+                    android:textSize="@dimen/eighteen_sp" />
+
+                <!-- one item_event_category for All and for each category of the API -->
+                <HorizontalScrollView
+                    android:id="@+id/scrollCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/eight"
+                    android:clipToPadding="false"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/lytCategoryItems"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <LinearLayout
+                    android:id="@+id/lytShowing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sc_page_gutter"
+                    android:layout_marginTop="@dimen/ten"
+                    android:layout_marginEnd="@dimen/sc_page_gutter"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        style="@style/SC.Text.FieldLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/ten"
+                        android:text="@string/sc_ev_showing" />
+
+                    <LinearLayout
+                        android:id="@+id/btnShowAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/sc_pill_soft"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/fourty_eight"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingTop="@dimen/six"
+                        android:paddingEnd="@dimen/fourteen"
+                        android:paddingBottom="@dimen/six">
+
+                        <TextView
+                            android:id="@+id/lblShowing"
+                            style="@style/SC.Text.Bold"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/sc_primary_strong"
+                            android:textSize="@dimen/fourteen_sp"
+                            tools:text="Cultural &amp; Arts" />
+
+                        <ImageView
+                            android:layout_width="@dimen/fourteen"
+                            android:layout_height="@dimen/fourteen"
+                            android:layout_marginStart="@dimen/ten"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_sc_x_bold"
+                            app:tint="@color/sc_primary_strong" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcyEvents"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/twenty"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            tools:listitem="@layout/item_event_history" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/lytEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/twenty_eight"
+                android:paddingTop="@dimen/fifty_six"
+                android:paddingEnd="@dimen/twenty_eight"
+                android:paddingBottom="@dimen/twenty">
+
+                <ImageView
+                    android:id="@+id/imgEmpty"
+                    android:layout_width="@dimen/sixty_four"
+                    android:layout_height="@dimen/sixty_four"
+                    android:background="@drawable/sc_msg_round_soft"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/eighteen"
+                    app:tint="@color/sc_primary_strong"
+                    tools:src="@drawable/ic_sc_search" />
+
+                <TextView
+                    android:id="@+id/lblEmpty"
+                    style="@style/SC.Text.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/fourteen"
+                    android:accessibilityLiveRegion="polite"
+                    android:textAlignment="center"
+                    tools:text="No event matches “abc”" />
+
+                <TextView
+                    android:id="@+id/lblEmptyHelp"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/four"
+                    android:textAlignment="center"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp"
+                    tools:text="@string/sc_nb_no_match_hint" />
+
+                <TextView
+                    android:id="@+id/lblTryAgain"
+                    style="@style/SC.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:background="@drawable/sc_pill_soft"
+                    android:text="@string/sc_try_again"
+                    android:textColor="@color/sc_primary_strong"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

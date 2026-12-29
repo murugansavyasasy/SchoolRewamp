@@ -46,7 +46,6 @@ import com.vs.schoolmessenger.Parent.Coupon.CouponModel.PauketPoints.SpentPoints
 import com.vs.schoolmessenger.Parent.Coupon.CouponModel.TicketActivateCoupon.ActivateCouponResponse
 import com.vs.schoolmessenger.Parent.Coupon.CouponModel.TicketActivateCouponSummary.ActivateCouponSummaryResponse
 import com.vs.schoolmessenger.Parent.Coupon.CouponModel.TicketCouponSummary.TicketSummaryResponse
-import com.vs.schoolmessenger.Parent.EventsHolidays.EventActivty.RewampModelEvent.EventResponse
 import com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity.Model.HolidayResponse
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamMarkModel.ExamResponse
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamMarkResultsModel.ExamMarksResponse
@@ -312,7 +311,7 @@ class App(application: Application) : AndroidViewModel(application) {
     var isNoticeBoardStaffReport: LiveData<NoticeBoardStaffResponse?>? = null
         private set
 
-    var IsGetEventReport: LiveData<EventResponse?>? = null
+    var IsGetEventReport: LiveData<SchoolEventResponse?>? = null
         private set
 
     var IsGetEventSchoolReport: LiveData<SchoolEventResponse?>? = null

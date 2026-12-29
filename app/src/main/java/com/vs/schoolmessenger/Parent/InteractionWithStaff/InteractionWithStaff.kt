@@ -7,7 +7,6 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
 import com.vs.schoolmessenger.Parent.InteractionWithStaff.Adapter.InteractionWithStaffAdapter
 import com.vs.schoolmessenger.Parent.InteractionWithStaff.Model.InteractionWithStaffResponse
 import com.vs.schoolmessenger.Parent.InteractionWithStaff.Model.Staff
@@ -19,9 +18,11 @@ import com.vs.schoolmessenger.School.InteractionWithStudent.timeAgo
 import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.backToParentDashboard
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.Utils.takeChildOfNotification
 import com.vs.schoolmessenger.databinding.IntectionWithStaffBinding
 
 /** The teachers a parent can chat with, each with the last message. */
@@ -37,10 +38,10 @@ class InteractionWithStaff : BaseActivity<IntectionWithStaffBinding>() {
 
     override fun setupViews() {
         super.setupViews()
-        if (intent.getBooleanExtra(Constant.fromNotification, false)) openedFromNotification()
+        takeChildOfNotification()
         showParentHeader(binding.toolbarLayout, binding.statusBarBackground, Constant.isSelectedMenuName)
         keepContentAboveKeyboard()
-        onBackPressedDispatcher.addCallback(this) { backToDashboard() }
+        onBackPressedDispatcher.addCallback(this) { backToParentDashboard() }
         setupSearch()
         binding.rcyStaffs.adapter = staffAdapter
 
@@ -49,15 +50,6 @@ class InteractionWithStaff : BaseActivity<IntectionWithStaffBinding>() {
             it.init()
             it.getdetailsforchat?.observe(this, ::onLoaded)
         }
-    }
-
-    /** The child of the notification becomes the chosen child. */
-    private fun openedFromNotification() {
-        Constant.isParentChoose = true
-        val childId = intent.getStringExtra(Constant.receiverid)
-        SharedPreference.getUserDetails(this)?.child_details?.find { it.child_id == childId }
-            ?.let { SharedPreference.putChildDetails(this, it) }
-        intent.getStringExtra(Constant.menu_name)?.let { Constant.isSelectedMenuName = it }
     }
 
     private fun setupSearch() {
@@ -138,14 +130,6 @@ class InteractionWithStaff : BaseActivity<IntectionWithStaffBinding>() {
             addProperty(APIKeyNames.detail_id, staff.id)
         }
         appViewModel?.isUpdateStatusCommunication(accessToken, read, this)
-    }
-
-    private fun backToDashboard() {
-        startActivity(
-            Intent(this, ParentDashboard::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
-        finish()
     }
 
     private companion object {

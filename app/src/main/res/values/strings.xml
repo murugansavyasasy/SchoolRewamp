@@ -2492,6 +2492,7 @@
     <string name="sc_ev_map">Map</string>
     <string name="sc_ev_send_to">Send the event to</string>
     <string name="sc_ev_showing">Showing</string>
+    <string name="sc_ev_empty_help">Events added by your school will appear here.</string>
     <string name="sc_ev_search">Search events</string>
     <string name="sc_ev_no_match">No event matches “%1$s”</string>
     <string name="sc_ev_none_in">No events in %1$s yet</string>

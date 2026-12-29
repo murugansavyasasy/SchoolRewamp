@@ -2459,6 +2459,7 @@
     <string name="sc_ev_map">வரைபடம்</string>
     <string name="sc_ev_send_to">நிகழ்வை அனுப்ப வேண்டியவர்கள்</string>
     <string name="sc_ev_showing">காட்டுவது</string>
+    <string name="sc_ev_empty_help">உங்கள் பள்ளி சேர்க்கும் நிகழ்வுகள் இங்கே தோன்றும்.</string>
     <string name="sc_ev_search">நிகழ்வுகளைத் தேடவும்</string>
     <string name="sc_ev_no_match">“%1$s” உடன் பொருந்தும் நிகழ்வு இல்லை</string>
     <string name="sc_ev_none_in">%1$s பிரிவில் இன்னும் நிகழ்வுகள் இல்லை</string>

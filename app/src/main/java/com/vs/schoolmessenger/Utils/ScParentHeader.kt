@@ -1,6 +1,7 @@
 package com.vs.schoolmessenger.Utils
 
 import android.content.Context
+import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -12,6 +13,7 @@ import androidx.core.view.updateLayoutParams
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.className
+import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.databinding.SchoolSideToolBarBinding
 
@@ -28,6 +30,24 @@ fun BaseActivity<*>.showParentHeader(toolbar: SchoolSideToolBarBinding, statusBa
     toolbar.lytTitleAndName.updateLayoutParams<ViewGroup.MarginLayoutParams> {
         marginEnd = resources.getDimensionPixelSize(R.dimen.fourty) // a long name stays clear of the search icon
     }
+}
+
+/** Opened from a notification: the child it was sent to becomes the chosen child. */
+fun BaseActivity<*>.takeChildOfNotification() {
+    if (!intent.getBooleanExtra(Constant.fromNotification, false)) return
+    Constant.isParentChoose = true
+    val childId = intent.getStringExtra(Constant.receiverid)
+    SharedPreference.getUserDetails(this)?.child_details?.find { it.child_id == childId }
+        ?.let { SharedPreference.putChildDetails(this, it) }
+    intent.getStringExtra(Constant.menu_name)?.let { Constant.isSelectedMenuName = it }
+}
+
+fun BaseActivity<*>.backToParentDashboard() {
+    startActivity(
+        Intent(this, ParentDashboard::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+    )
+    finish()
 }
 
 /** "SATHISH KUMAR | III - A" */

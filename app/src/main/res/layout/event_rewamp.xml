@@ -1,181 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The events of the school for a child (Event) -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <RelativeLayout
-        android:id="@+id/relative_layout2"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground">
+        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
 
-        <include
-            android:id="@+id/toolbarLayout"
-            layout="@layout/parent_side_tool_bar" />
+    <include
+        android:id="@+id/board"
+        layout="@layout/layout_event_board"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout" />
 
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/main"
+    <!-- No events yet: the calendar of the next days, still free -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/lytNoEvents"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/white"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout"
+        tools:visibility="visible">
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@id/toolbarLayout"
-            android:fillViewport="true">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/twenty_eight">
 
-            <RelativeLayout
+            <TextView
+                android:id="@+id/lblNoEvents"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="@dimen/sixteen">
+                android:accessibilityLiveRegion="polite"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/twenty_six"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:textSize="@dimen/eighteen_sp"
+                tools:text="No events have been added yet." />
 
-                <TextView
-                    android:id="@+id/category_headerview"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:text="@string/event_categories"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/eighteen_sp" />
+            <TextView
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/five"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:paddingBottom="@dimen/twenty_four"
+                android:text="@string/sc_ev_empty_help"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fifteen_sp" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/eight"
+                android:background="@color/communication_player_bg" />
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcycategory_event"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/category_headerview"
-                    android:layout_marginTop="@dimen/five"
-                    android:clipToPadding="false"
-                    android:fadeScrollbars="false"
-                    android:paddingHorizontal="@dimen/ten"
-                    android:scrollbars="none" />
+            <!-- one item_event_free_day for each day -->
+            <LinearLayout
+                android:id="@+id/lytDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingEnd="@dimen/sc_page_gutter" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-                <TextView
-                    android:id="@+id/headerview"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/rcycategory_event"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:text="@string/ongoing_events"
-                    android:textAlignment="viewStart"
-                    android:textSize="@dimen/eighteen_sp" />
-
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcyongoingevent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/headerview"
-                    android:layout_marginTop="@dimen/five"
-                    android:clipToPadding="false"
-                    android:fadeScrollbars="false"
-                    android:paddingHorizontal="@dimen/ten"
-                    android:scrollbars="none" />
-
-
-                <ImageView
-                    android:id="@+id/dotindicator"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/rcyongoingevent"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:src="@drawable/dotindicator" />
-
-
-                <TextView
-                    android:id="@+id/upcomingevent_headerview"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/dotindicator"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:text="@string/upcoming_events"
-                    android:textAlignment="viewStart"
-                    android:textSize="@dimen/eighteen_sp" />
-
-                <LinearLayout
-                    android:id="@+id/lytNoDataFound"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/upcomingevent_headerview"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="@dimen/twenty"
-                    android:visibility="gone">
-
-                    <ImageView
-                        android:id="@+id/imgNoDataFound"
-                        android:layout_width="@dimen/two_fifty"
-                        android:layout_height="@dimen/two_fifty"
-                        android:contentDescription="@string/no_data_found"
-                        android:src="@drawable/no_events_message" />
-
-                    <TextView
-                        android:id="@+id/txtNoDataFound"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/eight"
-                        android:text="@string/no_data_found"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/fourteen_sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcyupcomingevent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/upcomingevent_headerview"
-                    android:layout_marginTop="@dimen/five"
-                    android:clipToPadding="false"
-                    android:fadeScrollbars="false"
-                    android:paddingHorizontal="@dimen/ten"
-                    android:scrollbars="none" />
-
-
-                <TextView
-                    android:id="@+id/completedevent_headerview"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/rcyupcomingevent"
-                    android:layout_marginStart="@dimen/twenty"
-                    android:layout_marginTop="@dimen/twenty"
-                    android:text="@string/completed_events"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/eighteen_sp" />
-
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcycompletedevent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/completedevent_headerview"
-                    android:layout_marginTop="@dimen/five"
-                    android:clipToPadding="false"
-                    android:fadeScrollbars="false"
-                    android:paddingHorizontal="@dimen/ten"
-                    android:scrollbars="none" />
-
-
-            </RelativeLayout>
-        </androidx.core.widget.NestedScrollView>
-    </RelativeLayout>
+    <View
+        android:layout_width="0dp"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLayout" />
 </androidx.constraintlayout.widget.ConstraintLayout>

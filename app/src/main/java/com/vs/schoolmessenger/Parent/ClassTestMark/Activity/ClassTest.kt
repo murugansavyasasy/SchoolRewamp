@@ -18,6 +18,7 @@ import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.Utils.takeChildOfNotification
 import com.vs.schoolmessenger.databinding.ClasstestViewmarkBinding
 
 /** The class tests of the child, with their subjects and activities. */
@@ -33,7 +34,7 @@ class ClassTest : BaseActivity<ClasstestViewmarkBinding>() {
 
     override fun setupViews() {
         super.setupViews()
-        if (intent.getBooleanExtra(Constant.fromNotification, false)) openedFromNotification()
+        takeChildOfNotification()
         showParentHeader(binding.toolbarLayout, binding.statusBarBackground, Constant.isSelectedMenuName)
         keepContentAboveKeyboard()
         setupSearch()
@@ -49,15 +50,6 @@ class ClassTest : BaseActivity<ClasstestViewmarkBinding>() {
             it.isClassTestResponsel?.observe(this, ::onLoaded)
         }
         loadTests()
-    }
-
-    /** The child of the notification becomes the chosen child. */
-    private fun openedFromNotification() {
-        Constant.isParentChoose = true
-        val childId = intent.getStringExtra(Constant.receiverid)
-        SharedPreference.getUserDetails(this)?.child_details?.find { it.child_id == childId }
-            ?.let { SharedPreference.putChildDetails(this, it) }
-        intent.getStringExtra(Constant.menu_name)?.let { Constant.isSelectedMenuName = it }
     }
 
     private fun setupSearch() {

@@ -34,7 +34,6 @@ import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.ActivateCouponReq
 import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.CategorySummaryRequest
 import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.CouponDetailsRequest
 import com.vs.schoolmessenger.Parent.Coupon.CouponRequestModel.CouponSummaryRequest
-import com.vs.schoolmessenger.Parent.EventsHolidays.EventActivty.RewampModelEvent.EventResponse
 import com.vs.schoolmessenger.Parent.EventsHolidays.HolidayActivity.Model.HolidayResponse
 import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetHomeworkData
 import com.vs.schoolmessenger.Parent.RequestLeave.LeaveRequestModel.LeaveRequestDelete
@@ -183,7 +182,7 @@ class SchoolServices {
     var isStaffWiseAttendanceReportList: MutableLiveData<StaffAttendanceReportResponse?>
     var isStaffWiseAttendanceReportListData: MutableLiveData<AttendanceReportFromStaffDataClass?>
     var isStudentReportList: MutableLiveData<GetStudentReportData?>
-    var IsGetEventReport: MutableLiveData<EventResponse?>
+    var IsGetEventReport: MutableLiveData<SchoolEventResponse?>
     var IsGetEventSchoolReport: MutableLiveData<SchoolEventResponse?>
     var IsGetHolidayReport: MutableLiveData<HolidayResponse?>
     var isSendAbsenteeSMS: MutableLiveData<SendAbsenteeSMSResponse?>
@@ -1168,31 +1167,21 @@ class SchoolServices {
         isToken: String, activity: Activity
     ) {
         RestClient.Companion.apiInterfaces.IsGetEventReport(isToken)
-            ?.enqueue(object : Callback<EventResponse?> {
+            ?.enqueue(object : Callback<SchoolEventResponse?> {
                 override fun onResponse(
-                    call: Call<EventResponse?>, response: Response<EventResponse?>
+                    call: Call<SchoolEventResponse?>, response: Response<SchoolEventResponse?>
                 ) {
-                    Log.d(
-                        "isGetCountryList", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            IsGetEventReport.postValue(response.body())
-                        }
-                    } else {
-                        IsGetEventReport.postValue(null)
-                    }
+                    IsGetEventReport.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
-                override fun onFailure(call: Call<EventResponse?>, t: Throwable) {
+                override fun onFailure(call: Call<SchoolEventResponse?>, t: Throwable) {
                     IsGetEventReport.postValue(null)
                     Log.d("t.printStackTrace()", t.printStackTrace().toString())
                 }
             })
     }
 
-    val IsGetEventReportLiveData: LiveData<EventResponse?>
+    val IsGetEventReportLiveData: LiveData<SchoolEventResponse?>
         get() = IsGetEventReport
 
 

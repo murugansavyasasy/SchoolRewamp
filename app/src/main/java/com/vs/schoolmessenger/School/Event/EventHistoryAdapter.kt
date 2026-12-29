@@ -2,6 +2,7 @@ package com.vs.schoolmessenger.School.Event
 
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
@@ -27,7 +28,7 @@ class EventSection(@StringRes val title: Int, val events: List<SchoolEventItem>)
 
 class EventHistoryAdapter(
     private val onOpen: (SchoolEventItem) -> Unit,
-    private val onOptions: (SchoolEventItem, View) -> Unit
+    private val onOptions: ((SchoolEventItem, View) -> Unit)?
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private sealed interface Row
@@ -36,6 +37,7 @@ class EventHistoryAdapter(
 
     private var rows = emptyList<Row>()
     private var categories = emptyList<EventCategory>()
+    private var markedId: String? = null
 
     @SuppressLint("NotifyDataSetChanged") // a filter changes the whole list
     fun show(sections: List<EventSection>, categories: List<EventCategory>) {
@@ -43,6 +45,18 @@ class EventHistoryAdapter(
         rows = sections.filter { it.events.isNotEmpty() }.flatMap { listOf(Heading(it.title)) + it.events.map(::Event) }
         notifyDataSetChanged()
     }
+
+    /** Colours the event with this id and returns its position; null takes the colour away. */
+    fun mark(eventId: String?): Int? {
+        val before = positionOf(markedId)
+        markedId = eventId
+        val now = positionOf(eventId)
+        listOfNotNull(before, now).forEach(::notifyItemChanged)
+        return now
+    }
+
+    private fun positionOf(eventId: String?): Int? =
+        if (eventId == null) null else rows.indexOfFirst { (it as? Event)?.item?.id == eventId }.takeIf { it >= 0 }
 
     override fun getItemCount() = rows.size
 
@@ -84,8 +98,10 @@ class EventHistoryAdapter(
             view.lblVenue.text = event.venue?.trim()
             view.lytVenue.isVisible = !event.venue.isNullOrBlank()
             showFiles(event.files.map { it.type })
-            view.btnOptions.isVisible = event.can_edit || event.can_delete
-            view.btnOptions.setOnClickListener { onOptions(event, it) }
+            view.btnOptions.isVisible = onOptions != null && (event.can_edit || event.can_delete)
+            view.btnOptions.setOnClickListener { onOptions?.invoke(event, it) }
+            view.root.foreground = if (markedId == null || event.id != markedId) null
+            else ColorDrawable(ContextCompat.getColor(context, R.color.sc_primary_soft))
             view.root.setOnClickListener { onOpen(event) }
         }
 
