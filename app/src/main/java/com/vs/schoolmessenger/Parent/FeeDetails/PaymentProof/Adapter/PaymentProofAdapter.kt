@@ -1,348 +1,47 @@
 package com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.Adapter
 
-import android.annotation.SuppressLint
-import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.cardview.widget.CardView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.orDash
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProofModel.PaymentProofDataModel.PaymentDetails
+import com.vs.schoolmessenger.Parent.FeeDetails.dayAndTime
+import com.vs.schoolmessenger.Parent.FeeDetails.showProofStatus
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.databinding.ItemPaymentProofBinding
 
-class PaymentProofAdapter(
-    private var fullList: List<PaymentDetails>,
-    private val context: Context,
-    private val onPaymentClick: (PaymentDetails) -> Unit
-) : RecyclerView.Adapter<PaymentProofAdapter.DataViewHolder>() {
+/** The payment proofs that are sent for the child. */
+class PaymentProofAdapter(private val onOpen: (PaymentDetails) -> Unit) :
+    RecyclerView.Adapter<PaymentProofAdapter.ProofHolder>() {
 
-    private var filteredList: List<PaymentDetails> = fullList
+    private var proofs = emptyList<PaymentDetails>()
 
-
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): DataViewHolder {
-
-        val view = LayoutInflater.from(parent.context)
-            .inflate(
-                R.layout.item_payment_proof,
-                parent,
-                false
-            )
-
-        return DataViewHolder(view)
-    }
-
-
-    override fun getItemCount(): Int {
-        return filteredList.size
-    }
-
-
-    override fun onBindViewHolder(
-        holder: DataViewHolder,
-        position: Int
-    ) {
-        holder.bind(filteredList[position])
-    }
-
-
-    @SuppressLint("NotifyDataSetChanged")
-    fun updateData(newList: List<PaymentDetails>) {
-
-        fullList = newList
-
-        filteredList = newList
-
+    fun show(proofs: List<PaymentDetails>) {
+        this.proofs = proofs
         notifyDataSetChanged()
     }
 
-    @SuppressLint("NotifyDataSetChanged")
-    fun filterByStatusAndSearch(
-        status: String,
-        searchText: String
-    ) {
+    override fun getItemCount(): Int = proofs.size
 
-        val query =
-            searchText.trim().lowercase()
-
-
-        filteredList =
-            fullList.filter { payment ->
-
-                val statusMatches =
-                    status.equals(
-                        "all",
-                        ignoreCase = true
-                    ) ||
-                            payment.is_payment_validated
-                                ?.trim()
-                                ?.equals(
-                                    status.trim(),
-                                    ignoreCase = true
-                                ) == true
-
-
-                if (!statusMatches) {
-                    return@filter false
-                }
-
-                if (query.isEmpty()) {
-                    return@filter true
-                }
-
-
-                val userAmountMatches =
-                    payment.user_enter_amount
-                        ?.lowercase()
-                        ?.contains(query) == true
-
-
-                val aiAmountMatches =
-                    payment.ai_detected_amount
-                        ?.lowercase()
-                        ?.contains(query) == true
-
-
-                val totalAmountMatches =
-                    payment.total_amount
-                        ?.lowercase()
-                        ?.contains(query) == true
-
-
-                val dateMatches =
-                    payment.created_on
-                        ?.lowercase()
-                        ?.contains(query) == true
-
-
-                val statusSearchMatches =
-                    payment.is_payment_validated
-                        ?.lowercase()
-                        ?.contains(query) == true
-
-
-                userAmountMatches ||
-                        aiAmountMatches ||
-                        totalAmountMatches ||
-                        dateMatches ||
-                        statusSearchMatches
-            }
-
-
-        notifyDataSetChanged()
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProofHolder {
+        val binding = ItemPaymentProofBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        binding.lytTexts.stackOnLargeText()
+        return ProofHolder(binding)
     }
 
-    fun getStatusCount(
-        status: String
-    ): Int {
+    override fun onBindViewHolder(holder: ProofHolder, position: Int) = holder.bind(proofs[position])
 
-        return if (
-            status.equals(
-                "all",
-                ignoreCase = true
-            )
-        ) {
-
-            fullList.size
-
-        } else {
-
-            fullList.count {
-
-                it.is_payment_validated.equals(
-                    status,
-                    ignoreCase = true
-                )
-            }
+    inner class ProofHolder(private val binding: ItemPaymentProofBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(proof: PaymentDetails) = with(binding) {
+            val context = root.context
+            val files = proof.proof_uploaded.orEmpty().size
+            lblAmount.text = leftToRight(proof.user_enter_amount).orDash()
+            lblCreated.text = context.dayAndTime(proof.created_on)
+            lblFiles.text = "$files ${context.getString(if (files == 1) R.string.proof else R.string.proofs)}"
+            tagStatus.root.showProofStatus(proof.is_payment_validated)
+            root.setOnClickListener { onOpen(proof) }
         }
-    }
-
-
-    inner class DataViewHolder(
-        itemView: View
-    ) : RecyclerView.ViewHolder(itemView) {
-
-        private val lblAmount: TextView =
-            itemView.findViewById(
-                R.id.lblAmount
-            )
-
-
-        private val lblDate: TextView =
-            itemView.findViewById(
-                R.id.lblDate
-            )
-        private val lblProofCount: TextView =
-            itemView.findViewById(
-                R.id.lblProofCount
-            )
-        private val cardPayment: CardView =
-            itemView.findViewById(
-                R.id.cardPayment
-            )
-
-
-        private val lblStatus: TextView =
-            itemView.findViewById(
-                R.id.lblStatus
-            )
-
-
-        private val viewStatusDot: View =
-            itemView.findViewById(
-                R.id.viewStatusDot
-            )
-
-
-        @SuppressLint("SetTextI18n")
-        fun bind(
-            data: PaymentDetails
-        ) {
-
-            lblAmount.text =
-                data.user_enter_amount ?: "0.00"
-
-            val status =
-                data.is_payment_validated
-                    ?.trim()
-                    ?.lowercase()
-                    ?: "pending"
-
-
-
-            val createdDate =
-                data.created_on ?: ""
-
-
-            cardPayment.setOnClickListener {
-                onPaymentClick(data)
-            }
-
-            val photoCount =
-                data.proof_uploaded?.size ?: 0
-
-
-            val photosLetter =
-                if (photoCount == 1) {
-                    context.getString(R.string.proof)
-
-                } else {
-
-                    context.getString(
-                        R.string.proofs
-                    )
-                }
-
-            lblDate.text ="${context.getString(R.string.created_on)} : ${createdDate}"
-
-            lblProofCount.text="$photoCount $photosLetter"
-
-
-//            if (
-//                status.equals(
-//                    "pending",
-//                    ignoreCase = true
-//                )
-//            ) {
-//
-//                lblAmount.setCompoundDrawablesWithIntrinsicBounds(
-//                    0,
-//                    0,
-//                    R.drawable.sparkles_emoji_icon,
-//                    0
-//                )
-//
-//                // Space between amount and sparkle
-//                lblAmount.compoundDrawablePadding =
-//                    dpToPx(4)
-//
-//            } else {
-//
-//                lblAmount.setCompoundDrawablesWithIntrinsicBounds(
-//                    0,
-//                    0,
-//                    0,
-//                    0
-//                )
-//
-//                lblAmount.compoundDrawablePadding = 0
-//            }
-
-
-            when (status) {
-                "approved" -> {
-
-                    lblStatus.text =
-                        context.getString(
-                            R.string.approved
-                        )
-
-
-                    lblStatus.setTextColor(
-                        ContextCompat.getColor(
-                            context,
-                            R.color.green
-                        )
-                    )
-
-
-                    viewStatusDot.background =
-                        ContextCompat.getDrawable(
-                            context,
-                            R.drawable.bg_payment_approved_dot
-                        )
-                }
-                "rejected" -> {
-
-                    lblStatus.text =
-                        context.getString(
-                            R.string.rejected
-                        )
-
-
-                    lblStatus.setTextColor(
-                        ContextCompat.getColor(
-                            context,
-                            R.color.red
-                        )
-                    )
-
-
-                    viewStatusDot.background =
-                        ContextCompat.getDrawable(
-                            context,
-                            R.drawable.bg_payment_rejected_dot
-                        )
-                }
-
-                else -> {
-
-                    lblStatus.text =
-                        context.getString(
-                            R.string.pending
-                        )
-
-
-                    lblStatus.setTextColor(
-                        ContextCompat.getColor(
-                            context,
-                            R.color.dark_brown_3
-                        )
-                    )
-
-
-                    viewStatusDot.background =
-                        ContextCompat.getDrawable(
-                            context,
-                            R.drawable.bg_payment_pending_dot
-                        )
-                }
-            }
-        }
-
     }
 }

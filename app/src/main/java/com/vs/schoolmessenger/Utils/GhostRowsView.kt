@@ -1,0 +1,172 @@
+package com.vs.schoolmessenger.Utils
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.DashPathEffect
+import android.graphics.Paint
+import android.util.AttributeSet
+import android.view.View
+import androidx.annotation.DimenRes
+import androidx.core.content.ContextCompat
+import com.vs.schoolmessenger.R
+
+/** The rows a page will have. [names] and [details] are the lengths of their two lines, as a share of the room. */
+enum class GhostRows(
+    @DimenRes val rowHeight: Int, val names: List<Float>, val details: List<Float> = emptyList()
+) {
+    /** Exams: one wide button in a row. */
+    TIMETABLE(R.dimen.eighty_four, listOf(0.6f, 0.49f, 0.66f)),
+
+    /** Exams: two small buttons in a row. */
+    MARKS(R.dimen.sixty_eight, listOf(0.62f, 0.48f, 0.78f, 0.56f, 0.7f, 0.44f)),
+
+    /** Fees: an amount and a file button. */
+    RECEIPTS(R.dimen.seventy_four, listOf(0.66f, 0.78f, 0.58f, 0.72f, 0.64f), listOf(0.4f, 0.34f, 0.46f, 0.38f, 0.42f)),
+
+    /** Fees: an amount above a tag. */
+    TRANSACTIONS(R.dimen.eighty, listOf(0.7f, 0.56f, 0.8f, 0.62f, 0.74f), listOf(0.48f, 0.4f, 0.52f, 0.44f, 0.46f)),
+
+    /** Fees: two rows of three pages. */
+    PAGES(R.dimen.zero, emptyList())
+}
+
+/** Pale outlines of the rows that will stand here once the school publishes something. */
+class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
+
+    private var rows = GhostRows.TIMETABLE
+
+    private val gutter = resources.getDimension(R.dimen.sixteen)
+    private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = resources.getDimension(R.dimen.one_point_five)
+    }
+    private val dashes = DashPathEffect(
+        floatArrayOf(resources.getDimension(R.dimen.four), resources.getDimension(R.dimen.three)), 0f
+    )
+    private val fileSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_download_simple_bold)?.mutate()
+
+    fun show(rows: GhostRows) {
+        this.rows = rows
+        invalidate()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        if (layoutDirection == LAYOUT_DIRECTION_RTL) canvas.scale(-1f, 1f, width / 2f, 0f)
+        if (rows == GhostRows.PAGES) return drawPages(canvas)
+        val rowHeight = resources.getDimension(rows.rowHeight)
+        rows.names.indices.forEach { row ->
+            drawRow(canvas, row, row * rowHeight, rowHeight, alpha = 1f - row * MOST_FADED / rows.names.lastIndex)
+        }
+    }
+
+    private fun drawRow(canvas: Canvas, row: Int, top: Float, rowHeight: Float, alpha: Float) {
+        val middle = top + rowHeight / 2
+        val bottom = top + rowHeight
+        use(R.color.sc_radio_ring, alpha)
+        val room = drawEnd(canvas, middle, end = width - gutter) - gutter
+        val name = gutter + room * rows.names[row]
+        if (rows.details.isEmpty()) {
+            canvas.drawLine(gutter, middle, name, middle, outline)
+        } else {
+            val half = resources.getDimension(R.dimen.eight)
+            canvas.drawLine(gutter, middle - half, name, middle - half, outline)
+            use(R.color.sc_nav_hairline, alpha)
+            canvas.drawLine(gutter, middle + half, gutter + room * rows.details[row], middle + half, outline)
+        }
+        use(R.color.sc_nav_hairline, alpha)
+        canvas.drawLine(gutter, bottom, width - gutter, bottom, outline)
+    }
+
+    /** The buttons, amount or tag of a row that ends at [end]. Returns where the room for its lines ends. */
+    private fun drawEnd(canvas: Canvas, middle: Float, end: Float): Float {
+        val gap = resources.getDimension(R.dimen.twele)
+        return when (rows) {
+            GhostRows.TIMETABLE -> {
+                val start = end - resources.getDimension(R.dimen.one_twenty)
+                drawBox(canvas, start, middle, end, R.dimen.fourty_eight, R.dimen.eight, isDashed = true)
+                start - gap
+            }
+
+            GhostRows.MARKS -> {
+                val button = resources.getDimension(R.dimen.fifty_two)
+                val second = end - button - gap
+                drawBox(canvas, end - button, middle, end, R.dimen.thirty_eight, R.dimen.six)
+                drawBox(canvas, second - button, middle, second, R.dimen.thirty_eight, R.dimen.six)
+                second - button - gap
+            }
+
+            GhostRows.RECEIPTS -> {
+                val button = end - resources.getDimension(R.dimen.thirty_six)
+                val amountEnd = button - resources.getDimension(R.dimen.eighteen)
+                val amountStart = amountEnd - resources.getDimension(R.dimen.fifty_eight)
+                drawBox(canvas, button, middle, end, R.dimen.thirty_six, R.dimen.eight)
+                drawFileSign(canvas, (button + end) / 2, middle)
+                canvas.drawLine(amountStart, middle, amountEnd, middle, outline)
+                amountStart - gap
+            }
+
+            GhostRows.TRANSACTIONS -> {
+                val start = end - resources.getDimension(R.dimen.seventy_two)
+                val amount = middle - resources.getDimension(R.dimen.fourteen)
+                val tag = middle + resources.getDimension(R.dimen.five)
+                canvas.drawLine(start, amount, end, amount, outline)
+                drawBox(
+                    canvas, end - resources.getDimension(R.dimen.fifty_eight), tag, end,
+                    R.dimen.eighteen, R.dimen.four, isDashed = true
+                )
+                start - gap
+            }
+
+            GhostRows.PAGES -> end
+        }
+    }
+
+    private fun drawBox(
+        canvas: Canvas, start: Float, middle: Float, end: Float,
+        @DimenRes height: Int, @DimenRes corner: Int, isDashed: Boolean = false
+    ) {
+        val half = resources.getDimension(height) / 2
+        val radius = resources.getDimension(corner)
+        outline.pathEffect = if (isDashed) dashes else null
+        canvas.drawRoundRect(start, middle - half, end, middle + half, radius, radius, outline)
+        outline.pathEffect = null
+    }
+
+    private fun drawFileSign(canvas: Canvas, center: Float, middle: Float) {
+        val half = resources.getDimensionPixelSize(R.dimen.eight)
+        val x = center.toInt()
+        val y = middle.toInt()
+        fileSign?.setBounds(x - half, y - half, x + half, y + half)
+        fileSign?.setTint(outline.color)
+        fileSign?.draw(canvas)
+    }
+
+    private fun drawPages(canvas: Canvas) {
+        val gap = resources.getDimension(R.dimen.twele)
+        val radius = resources.getDimension(R.dimen.eight)
+        val edge = outline.strokeWidth / 2 // the outline stays inside the view
+        val pageWidth = (width - 2 * gutter - (PAGES_IN_ROW - 1) * gap) / PAGES_IN_ROW
+        val pageHeight = pageWidth * 4 / 3
+        outline.pathEffect = dashes
+        PAGE_ALPHAS.forEachIndexed { page, alpha ->
+            val start = gutter + page % PAGES_IN_ROW * (pageWidth + gap)
+            val top = edge + page / PAGES_IN_ROW * (pageHeight + gap)
+            use(R.color.sc_radio_ring, alpha)
+            canvas.drawRoundRect(start, top, start + pageWidth, top + pageHeight, radius, radius, outline)
+        }
+        outline.pathEffect = null
+    }
+
+    private fun use(color: Int, alpha: Float) {
+        outline.color = ContextCompat.getColor(context, color)
+        outline.alpha = (alpha * OPAQUE).toInt()
+    }
+
+    private companion object {
+        const val OPAQUE = 255
+        const val MOST_FADED = 0.75f // of the last row
+        const val PAGES_IN_ROW = 3
+        val PAGE_ALPHAS = listOf(1f, 0.9f, 0.8f, 0.55f, 0.42f, 0.3f)
+    }
+}

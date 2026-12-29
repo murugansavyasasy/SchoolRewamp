@@ -1,40 +1,14 @@
 package com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.FeeBreakDownCustom
 
-/**
- * Three-tier model shared by ALL sections. feeAmount/discountAmount/paidAmount
- * on GroupRow and ChildRow are what item_fee_group.xml / item_fee_child.xml's
- * breakdown_row binds to — FeeAdapter already reads these three fields, so
- * FeeItemMapper MUST populate them on every row it builds, or the breakdown
- * row silently stays hidden (all-null is the adapter's "hide this line" case).
- */
+/** One kind of fee in a payment proof, with the rows below it in the order they are shown. */
+class FeeSection(val title: String, val total: String?, val rows: List<FeeItem>)
+
+/** A row below a [FeeSection]. The amounts are null when the API has none for this kind of fee. */
 sealed class FeeItem {
 
-    data class SectionHeader(
-        val sectionId: String,
-        val title: String,
-        val totalAmount: String,
-        val iconRes: String,
-        val isExpanded: Boolean,
-        val childCount: Int
-    ) : FeeItem()
+    class Group(val name: String, val amount: String?) : FeeItem()
 
-    data class GroupRow(
-        val parentSectionId: String,
-        val groupId: String,
-        val label: String,
-        val amount: String,
-        val feeAmount: String? = null,
-        val discountAmount: String? = null,
-        val paidAmount: String? = null
-    ) : FeeItem()
-
-    data class ChildRow(
-        val parentSectionId: String,
-        val groupId: String?,
-        val label: String,
-        val amount: String,
-        val actualAmount: String? = null,
-        val pending: String? = null,
-        val paidAmount: String? = null
+    class Fee(
+        val name: String, val amount: String?, val actual: String?, val pending: String?, val paid: String?
     ) : FeeItem()
 }

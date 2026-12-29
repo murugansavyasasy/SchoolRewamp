@@ -1411,7 +1411,7 @@
     <string name="principal">ผู้อำนวยการ</string>
     <string name="class_teacher">ครูประจำชั้น</string>
     <string name="actual_amount">จำนวนเงินจริง</string>
-    <string name="view_payment_proof"><u>ดูหลักฐานการชำระเงิน</u></string>
+    <string name="view_payment_proof">ดูหลักฐานการชำระเงิน</string>
     <string name="refresh">รีเฟรช</string>
     <string name="behavioural_remark">หมายเหตุด้านพฤติกรรม</string>
     <string name="update_profile">อัปเดตโปรไฟล์</string>
@@ -2587,4 +2587,10 @@
     <string name="sc_ex_not_found">ไม่พบการสอบ</string>
     <string name="sc_ex_fact">%1$s : %2$s</string>
     <string name="sc_ex_overall_grade">เกรดรวม</string>
+
+    <!-- Fees of the parent -->
+    <string name="sc_fee_search_receipts">ค้นหาใบเสร็จ</string>
+    <string name="sc_fee_search_transactions">ค้นหาธุรกรรม</string>
+    <string name="sc_fee_search_proofs">ค้นหาหลักฐานการชำระเงิน</string>
+    <string name="sc_fee_check_status">ตรวจสอบสถานะการชำระเงิน</string>
 </resources>

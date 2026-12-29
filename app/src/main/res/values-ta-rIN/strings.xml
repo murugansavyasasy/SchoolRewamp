@@ -1411,7 +1411,7 @@
     <string name="principal">முதல்வர்</string>
     <string name="class_teacher">வகுப்பு ஆசிரியர்</string>
     <string name="actual_amount">உண்மையான தொகை</string>
-    <string name="view_payment_proof"><u>கட்டணச் சான்றைக் காண்க</u></string>
+    <string name="view_payment_proof">கட்டணச் சான்றைக் காண்க</string>
     <string name="refresh">புதுப்பி</string>
     <string name="behavioural_remark">நடத்தை குறிப்பு</string>
     <string name="update_profile">சுயவிவரத்தைப் புதுப்பிக்கவும்</string>
@@ -2620,4 +2620,10 @@
     <string name="sc_ex_not_found">தேர்வு எதுவும் இல்லை</string>
     <string name="sc_ex_fact">%1$s : %2$s</string>
     <string name="sc_ex_overall_grade">மொத்த தரம்</string>
+
+    <!-- Fees of the parent -->
+    <string name="sc_fee_search_receipts">ரசீதுகளைத் தேடு</string>
+    <string name="sc_fee_search_transactions">பரிவர்த்தனைகளைத் தேடு</string>
+    <string name="sc_fee_search_proofs">கட்டணச் சான்றுகளைத் தேடு</string>
+    <string name="sc_fee_check_status">கட்டண நிலையைச் சரிபார்</string>
 </resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The certificate request is sent: the message of the API -->
+<!-- How it ended: a certificate request that is sent, a payment that is done or failed -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -23,6 +23,7 @@
             android:orientation="horizontal">
 
             <ImageView
+                android:id="@+id/imgResult"
                 android:layout_width="@dimen/thirty"
                 android:layout_height="@dimen/thirty"
                 android:importantForAccessibility="no"
@@ -37,6 +38,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/lblResult"
                     style="@style/SC.Text.Semibold"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

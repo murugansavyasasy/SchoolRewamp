@@ -5,9 +5,9 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ProofDetails(
-    val payment_status: String,
-    val receipt_type: String,
-    val payment_method: String,
+    val payment_status: String?,
+    val receipt_type: String?,
+    val payment_method: String?,
     val upi_provider: String?,
     val receipt_date: String?,
     val validation_message: String?,

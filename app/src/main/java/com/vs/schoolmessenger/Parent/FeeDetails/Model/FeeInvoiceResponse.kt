@@ -14,16 +14,16 @@ data class FeeInvoiceResponse(
 ) {
     data class InvoiceData(
         @SerializedName("id")
-        val id: String,
+        val id: String?,
 
         @SerializedName("invoice_no")
-        val invoice_no: String,
+        val invoice_no: String?,
 
         @SerializedName("invoice_date")
-        val invoice_date: String,
+        val invoice_date: String?,
 
         @SerializedName("invoice_amount")
-        val invoice_amount: String
+        val invoice_amount: String?
     )
 }
 

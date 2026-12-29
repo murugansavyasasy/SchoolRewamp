@@ -18,14 +18,13 @@ import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableRewampModel.ExamTime
 import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTableRewampModel.ExamTimetableSubject
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Homework.isLargeText
-import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.School.QuizExam.showSign
+import com.vs.schoolmessenger.Utils.addFact
 import com.vs.schoolmessenger.Utils.showAsScSheet
 import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.BottomSheetExamRubricBinding
 import com.vs.schoolmessenger.databinding.ExamTimeTableActivityItemBinding
 import com.vs.schoolmessenger.databinding.ExamTimeTableViewDetailsBinding
-import com.vs.schoolmessenger.databinding.ItemCertificateFactBinding
 import com.vs.schoolmessenger.databinding.ItemExamColumnBinding
 import com.vs.schoolmessenger.databinding.ItemExamSubjectBinding
 
@@ -124,13 +123,7 @@ class ExamTimeTableViewDetails : BaseActivity<ExamTimeTableViewDetailsBinding>()
         sheet.lblMonth.text = slot.monthAndYear(this)
         sheet.lblWeekday.text = slot.weekday(this)
         sheet.lytMonth.isVisible = slot.monthAndYear(this) != null
-        slot.facts(this).forEach { (name, value) ->
-            val fact = ItemCertificateFactBinding.inflate(layoutInflater, sheet.lytFacts, true)
-            fact.lytFact.stackOnLargeText()
-            if (isLargeText) fact.lblValue.textAlignment = View.TEXT_ALIGNMENT_VIEW_START // under its name
-            fact.lblName.text = name
-            fact.lblValue.text = value
-        }
+        slot.facts(this).forEach { (name, value) -> sheet.lytFacts.addFact(name, value) }
         val dialog = Dialog(this, R.style.ScPickerSheet)
         sheet.imgClose.setOnClickListener { dialog.dismiss() }
         cell.isSelected = true

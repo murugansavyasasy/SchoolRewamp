@@ -1,484 +1,155 @@
 package com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof
 
 import android.content.Intent
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.View
-import android.view.inputmethod.InputMethodManager
-import android.widget.TextView
-import androidx.core.content.ContextCompat
+import androidx.annotation.StringRes
+import androidx.core.view.children
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.Adapter.PaymentProofAdapter
+import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProofModel.PaymentProofDataModel.PaymentDetails
+import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProofModel.PaymentProofResponse
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.GhostRows
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.FeePaymentProofBinding
+import com.vs.schoolmessenger.databinding.ItemLessonPlanStatusBinding
 
-class FeePaymentProof :
-    BaseActivity<FeePaymentProofBinding>(),
-    View.OnClickListener {
+/** The payment proofs that are sent for the child, by what the school decided about them. */
+class FeePaymentProof : BaseActivity<FeePaymentProofBinding>() {
 
-    override fun getViewBinding(): FeePaymentProofBinding {
-        return FeePaymentProofBinding.inflate(layoutInflater)
+    override fun getViewBinding(): FeePaymentProofBinding = FeePaymentProofBinding.inflate(layoutInflater)
+
+    /** [value] is how the API spells it, null for all. */
+    private enum class Status(@StringRes val label: Int, val value: String?) {
+        ALL(R.string.all, null),
+        PENDING(R.string.pending, "pending"),
+        REJECTED(R.string.rejected, "rejected"),
+        APPROVED(R.string.approved, "approved")
     }
 
-    private var isAccessToken: String? = null
-    private var isChildDetails: ChildDetails? = null
-
     private var appViewModel: App? = null
-    private lateinit var paymentAdapter: PaymentProofAdapter
-    private var selectedStatus = "all"
-    private var country_id = "0"
+    private var proofs = emptyList<PaymentDetails>()
+    private var status = Status.ALL
+    private val proofAdapter = PaymentProofAdapter(::openProof)
 
     override fun setupViews() {
-
         super.setupViews()
-
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-
-        appViewModel =
-            ViewModelProvider(this)[App::class.java]
-
-        appViewModel?.init()
-
-        isChildDetails =
-            SharedPreference.getChildDetails(this)
-
-        binding.toolbarLayout.lblStudentName.text = isChildDetails!!.name
-        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblStudentSection.text =
-            isChildDetails!!.standard_name + " - " + isChildDetails!!.section_name
-
-        isAccessToken =
-            isChildDetails?.access_token
-
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-
-        binding.rvPaymentProof.layoutManager =
-            LinearLayoutManager(this)
-
-        binding.btnAll.setOnClickListener(this)
-        binding.btnPending.setOnClickListener(this)
-        binding.btnApproved.setOnClickListener(this)
-        binding.btnRejected.setOnClickListener(this)
-
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, getString(R.string.payment_proof))
+        keepContentAboveKeyboard()
         setupSearch()
+        binding.rvPaymentProof.adapter = proofAdapter
 
-        loadfeepaymentproof()
-
-        country_id = SharedPreference.getCountryId(this).toString()
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.rytSearch1.visibility == View.VISIBLE) {
-                binding.rytSearch1.visibility = View.GONE
-                binding.txtSearch1.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearch1.windowToken, 0)
-            } else {
-                binding.rytSearch1.visibility = View.VISIBLE
-                binding.txtSearch1.text.clear()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtSearch1.windowToken, 0)
-
-            }
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isPaymentProof?.observe(this, ::onProofsLoaded)
         }
-
-        binding.txtSearch1.addTextChangedListener(
-            object : TextWatcher {
-
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int
-                ) {
-                }
-
-                override fun onTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    before: Int,
-                    count: Int
-                ) {
-
-                    if (!::paymentAdapter.isInitialized) {
-                        return
-                    }
-
-                    val searchText =
-                        s?.toString()?.trim() ?: ""
-
-                    paymentAdapter.filterByStatusAndSearch(
-                        selectedStatus,
-                        searchText
-                    )
-
-                    updateListVisibility()
-                }
-
-                override fun afterTextChanged(
-                    s: Editable?
-                ) {
-                }
-            }
-        )
-
-        appViewModel?.isPaymentProof?.observe(this) { response ->
-
-            Constant.hideLoading(this)
-
-            if (
-                response?.status == true &&
-                !response.data.isNullOrEmpty()
-            ) {
-
-                val studentPayment =
-                    response.data[0]
-
-
-                val paymentList =
-                    studentPayment.payment_details ?: emptyList()
-
-                if (paymentList.isEmpty()) {
-                    binding.toolbarLayout.imgSearchToolBar.visibility= View.GONE
-
-                    binding.rvPaymentProof.visibility =
-                        View.GONE
-
-                    binding.hsvProofStatusTabs.visibility =
-                        View.GONE
-
-                    binding.lytList.visibility =
-                        View.VISIBLE
-
-                    binding.txtNoData.text =
-                        getString(R.string.no_data_found)
-
-                } else {
-                    binding.toolbarLayout.imgSearchToolBar.visibility= View.VISIBLE
-
-
-                    binding.rvPaymentProof.visibility =
-                        View.VISIBLE
-
-                    binding.hsvProofStatusTabs.visibility =
-                        View.VISIBLE
-
-                    binding.lytList.visibility =
-                        View.GONE
-
-                    paymentAdapter =
-                        PaymentProofAdapter(
-                            paymentList,
-                            this
-                        ) { paymentDetails ->
-
-                            val intent = Intent(
-                                this,
-                                ViewIndividualFeePaymentProofDetails::class.java
-                            )
-
-                            intent.putExtra(
-                                "individual_fee_payment_proof_details",
-                                paymentDetails
-                            )
-
-                            startActivity(intent)
-                        }
-
-                    binding.rvPaymentProof.adapter =
-                        paymentAdapter
-
-                    updateStatusCounts()
-
-                    selectStatus("all")
-                }
-
-            } else {
-
-                binding.rvPaymentProof.visibility =
-                    View.GONE
-
-                binding.lytList.visibility =
-                    View.VISIBLE
-
-                binding.hsvProofStatusTabs.visibility =
-                    View.GONE
-
-                binding.toolbarLayout.imgSearchToolBar.visibility= View.GONE
-
-                binding.txtNoData.text =
-                    response?.message
-                        ?: getString(R.string.no_data_found)
-            }
-        }
+        loadProofs()
     }
 
     private fun setupSearch() {
-
-        binding.txtSearch1.addTextChangedListener(
-            object : TextWatcher {
-
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int
-                ) {
-                }
-
-                override fun onTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    before: Int,
-                    count: Int
-                ) {
-
-                    if (!::paymentAdapter.isInitialized) {
-                        return
-                    }
-
-                    val searchText =
-                        s?.toString()?.trim() ?: ""
-
-                    paymentAdapter.filterByStatusAndSearch(
-                        selectedStatus,
-                        searchText
-                    )
-
-                    updateListVisibility()
-                }
-
-                override fun afterTextChanged(
-                    s: Editable?
-                ) {
-                }
-            }
-        )
+        val button = binding.toolbarLayout.imgSearchToolBar
+        button.contentDescription = getString(R.string.sc_fee_search_proofs)
+        button.isVisible = false
+        binding.search.openWith(button)
+        binding.search.edtSearch.setHint(R.string.sc_fee_search_proofs)
+        binding.search.edtSearch.doAfterTextChanged { if (proofs.isNotEmpty()) showProofs() }
     }
 
-
-    private fun loadfeepaymentproof() {
-
+    private fun loadProofs() {
+        showOnly(null)
         Constant.showLoading(this)
-
-        appViewModel?.isPaymentProof(
-            isAccessToken!!, country_id,
-            this
-        )
+        val accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
+        appViewModel?.isPaymentProof(accessToken, SharedPreference.getCountryId(this).toString(), this)
     }
 
-    private fun updateStatusCounts() {
-
-        val allCount =
-            paymentAdapter.getStatusCount("all")
-
-        val pendingCount =
-            paymentAdapter.getStatusCount("pending")
-
-        val approvedCount =
-            paymentAdapter.getStatusCount("approved")
-
-        val rejectedCount =
-            paymentAdapter.getStatusCount("rejected")
-
-        binding.btnAll.text =
-            "${getString(R.string.all)} ( $allCount )"
-
-        binding.btnPending.text =
-            "${getString(R.string.pending)} ( $pendingCount )"
-
-        binding.btnApproved.text =
-            "${getString(R.string.approved)} ( $approvedCount )"
-
-        binding.btnRejected.text =
-            "${getString(R.string.rejected)} ( $rejectedCount )"
-    }
-
-
-    private fun selectStatus(status: String) {
-
-        if (!::paymentAdapter.isInitialized) {
-            return
-        }
-
-        selectedStatus =
-            status.lowercase()
-
-        val searchText =
-            binding.txtSearch1.text
-                ?.toString()
-                ?.trim()
-                ?: ""
-
-        paymentAdapter.filterByStatusAndSearch(
-            selectedStatus,
-            searchText
-        )
-
-        resetStatusButtons()
-
-        when (selectedStatus) {
-
-            "all" -> {
-                setSelectedButton(binding.btnAll)
+    private fun onProofsLoaded(answer: PaymentProofResponse?) {
+        Constant.hideLoading(this)
+        proofs = answer?.takeIf { it.status == true }?.data?.firstOrNull()?.payment_details.orEmpty()
+        binding.toolbarLayout.imgSearchToolBar.isVisible = proofs.isNotEmpty()
+        binding.scrollStatus.isVisible = proofs.isNotEmpty()
+        when {
+            proofs.isNotEmpty() -> {
+                showStatuses()
+                showProofs()
             }
 
-            "pending" -> {
-                setSelectedButton(binding.btnPending)
+            answer != null -> {
+                val message = answer.message.takeUnless { it.isNullOrBlank() || answer.status == true }
+                showNothing(message ?: getString(R.string.no_data_found))
             }
 
-            "approved" -> {
-                setSelectedButton(binding.btnApproved)
+            else -> {
+                showOnly(binding.lytEmpty.root)
+                binding.lytEmpty.showSign(
+                    getString(R.string.Something_went_wrong_Please_try_again), onTryAgain = ::loadProofs
+                )
             }
-
-            "rejected" -> {
-                setSelectedButton(binding.btnRejected)
-            }
-        }
-
-        updateListVisibility()
-    }
-
-    private fun updateListVisibility() {
-
-        if (!::paymentAdapter.isInitialized) {
-            return
-        }
-
-        if (paymentAdapter.itemCount == 0) {
-
-            binding.rvPaymentProof.visibility =
-                View.GONE
-
-            binding.lytList.visibility =
-                View.VISIBLE
-
-            binding.txtNoData.text =
-                if (
-                    binding.txtSearch1.text
-                        ?.toString()
-                        ?.trim()
-                        ?.isNotEmpty() == true
-                ) {
-                    getString(R.string.no_data_found)
-                } else {
-                    getString(R.string.no_data_found)
-                }
-
-        } else {
-
-            binding.rvPaymentProof.visibility =
-                View.VISIBLE
-
-            binding.lytList.visibility =
-                View.GONE
         }
     }
 
-
-    private fun resetStatusButtons() {
-
-        val unselectedBackground =
-            ContextCompat.getDrawable(
-                this,
-                R.drawable.bg_payment_filter_unselected
-            )
-
-        binding.btnAll.background =
-            unselectedBackground
-
-        binding.btnPending.background =
-            ContextCompat.getDrawable(
-                this,
-                R.drawable.bg_payment_filter_unselected
-            )
-
-        binding.btnApproved.background =
-            ContextCompat.getDrawable(
-                this,
-                R.drawable.bg_payment_filter_unselected
-            )
-
-        binding.btnRejected.background =
-            ContextCompat.getDrawable(
-                this,
-                R.drawable.bg_payment_filter_unselected
-            )
-
-        val unselectedColor =
-            ContextCompat.getColor(
-                this,
-                R.color.light_gray_44
-            )
-
-        binding.btnAll.setTextColor(
-            unselectedColor
-        )
-
-        binding.btnPending.setTextColor(
-            unselectedColor
-        )
-
-        binding.btnApproved.setTextColor(
-            unselectedColor
-        )
-
-        binding.btnRejected.setTextColor(
-            unselectedColor
-        )
-    }
-
-
-    private fun setSelectedButton(
-        textView: TextView
-    ) {
-
-        textView.background =
-            ContextCompat.getDrawable(
-                this,
-                R.drawable.bg_payment_filter_selected
-            )
-
-        textView.setTextColor(
-            ContextCompat.getColor(
-                this,
-                android.R.color.white
-            )
-        )
-    }
-
-
-    override fun onClick(v: View?) {
-
-        when (v?.id) {
-
-            R.id.imgBack -> {
-                onBackPressed()
-            }
-
-            R.id.btnAll -> {
-                selectStatus("all")
-            }
-
-            R.id.btnPending -> {
-                selectStatus("pending")
-            }
-
-            R.id.btnApproved -> {
-                selectStatus("approved")
-            }
-
-            R.id.btnRejected -> {
-                selectStatus("rejected")
-            }
+    /** All and each status, with its number of proofs. */
+    private fun showStatuses() {
+        binding.lytStatus.removeAllViews()
+        Status.values().forEach { item ->
+            val chip = ItemLessonPlanStatusBinding.inflate(layoutInflater, binding.lytStatus, true).root
+            chip.text = getString(R.string.sc_lp_status_count, getString(item.label), proofs.count { it.has(item) })
+            chip.tag = item
+            chip.isSelected = item == status
+            chip.setOnClickListener { choose(item) }
         }
+    }
+
+    private fun choose(chosen: Status) {
+        status = chosen
+        binding.lytStatus.children.forEach { it.isSelected = it.tag == chosen }
+        showProofs()
+        binding.rvPaymentProof.scrollToPosition(0)
+    }
+
+    /** A proof the school has not looked at yet is pending. */
+    private fun PaymentDetails.has(status: Status): Boolean {
+        val own = is_payment_validated.orEmpty().trim().ifEmpty { Status.PENDING.value }
+        return status.value == null || status.value.equals(own, ignoreCase = true)
+    }
+
+    /** The proofs with the chosen status that fit the search. */
+    private fun showProofs() {
+        val query = binding.search.edtSearch.text.trim()
+        val found = proofs.filter { proof ->
+            val texts = listOf(
+                proof.user_enter_amount, proof.ai_detected_amount, proof.total_amount,
+                proof.created_on, proof.is_payment_validated
+            )
+            proof.has(status) && (query.isEmpty() || texts.any { it.orEmpty().contains(query, ignoreCase = true) })
+        }
+        proofAdapter.show(found)
+        if (found.isNotEmpty()) showOnly(binding.rvPaymentProof) else showNothing(getString(R.string.no_data_found))
+    }
+
+    private fun showNothing(message: String) {
+        binding.lytNothing.lblNothing.text = message
+        binding.lytNothing.ghostRows.show(GhostRows.PAGES)
+        showOnly(binding.lytNothing.root)
+    }
+
+    private fun showOnly(part: View?) {
+        listOf(binding.rvPaymentProof, binding.lytNothing.root, binding.lytEmpty.root)
+            .forEach { it.isVisible = it === part }
+    }
+
+    private fun openProof(proof: PaymentDetails) {
+        startActivity(
+            Intent(this, ViewIndividualFeePaymentProofDetails::class.java)
+                .putExtra(ViewIndividualFeePaymentProofDetails.EXTRA_PROOF, proof)
+        )
     }
 }

@@ -1,101 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One payment proof: the amount, its state, when it was sent and how many files. A tap opens it -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cardPayment"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/eight"
-    android:layout_marginEnd="@dimen/eight"
-    android:layout_marginTop="@dimen/six"
-    android:layout_marginBottom="@dimen/six"
-    app:cardCornerRadius="@dimen/fourteen"
-    app:cardElevation="@dimen/one"
-    app:cardBackgroundColor="@android:color/white">
+    android:background="@drawable/sc_dash_row_press"
+    android:orientation="vertical">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="@dimen/twele"
-        android:paddingEnd="@dimen/ten"
-        android:paddingTop="@dimen/ten"
-        android:paddingBottom="@dimen/ten">
-
-        <View
-            android:layout_centerVertical="true"
-            android:id="@+id/viewStatusDot"
-            android:layout_width="@dimen/nine"
-            android:layout_height="@dimen/nine"
-            android:layout_alignParentStart="true"
-            android:layout_marginEnd="@dimen/five"
-            android:background="@drawable/bg_payment_pending_dot" />
+        android:minHeight="@dimen/eighty"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/fourteen">
 
         <LinearLayout
-            android:layout_centerVertical="true"
-            android:layout_marginHorizontal="@dimen/five"
-            android:id="@+id/lnrProofDetails"
-            android:layout_toStartOf="@+id/lblStatus"
-            android:layout_toEndOf="@+id/viewStatusDot"
-            android:layout_width="match_parent"
+            android:id="@+id/lytTexts"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/lblAmount"
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="₹11,230.00"
-                    android:drawablePadding="@dimen/ten"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:textColor="@color/color_172033"
+                    android:fontFeatureSettings="tnum"
                     android:textSize="@dimen/seventeen_sp"
-                  />
+                    tools:text="₹11,230.00" />
+
+                <TextView
+                    android:id="@+id/lblCreated"
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/four"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp"
+                    tools:text="13 Apr 2026  |  06:20 PM" />
+
+                <TextView
+                    android:id="@+id/lblFiles"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:paddingBottom="@dimen/three"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_sp"
+                    tools:text="2 Proofs" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/lblDate"
+            <include
+                android:id="@+id/tagStatus"
+                layout="@layout/item_fee_tag"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/three"
-                android:text="02-09"
-                android:textColor="@color/color_596579"
-                android:textSize="@dimen/eleven_sp" />
-
-            <TextView
-                android:id="@+id/lblProofCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/three"
-                android:text="2 photos"
-                android:textColor="@color/color_596579"
-                android:textSize="@dimen/eleven_sp" />
-
+                android:layout_marginStart="@dimen/twele" />
         </LinearLayout>
 
-        <TextView
-            android:layout_centerVertical="true"
-            android:layout_alignParentEnd="true"
-            android:id="@+id/lblStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="@dimen/four"
-            android:paddingEnd="@dimen/two"
-            android:text="Pending"
-            android:textAlignment="viewStart"
-            android:drawablePadding="@dimen/five"
-            android:drawableEnd="@drawable/right_ic_arrow_gray"
-            android:textColor="@color/color_e87500"
-            android:textSize="@dimen/eleven_sp"
-            android:textStyle="bold" />
+        <ImageView
+            android:layout_width="@dimen/sixteen"
+            android:layout_height="@dimen/sixteen"
+            android:layout_marginStart="@dimen/fourteen"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_right_bold"
+            app:tint="@color/sc_ink_muted" />
+    </LinearLayout>
 
-    </RelativeLayout>
-
-</androidx.cardview.widget.CardView>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

@@ -1414,7 +1414,7 @@
     <string name="principal">Principal</string>
     <string name="class_teacher">Class Teacher</string>
     <string name="actual_amount">Actual Amount</string>
-    <string name="view_payment_proof"><u>View Payment Proof</u></string>
+    <string name="view_payment_proof">View Payment Proof</string>
     <string name="refresh">Refresh</string>
     <string name="behavioural_remark">Behavioral Remark</string>
     <string name="update_profile">Update Profile</string>
@@ -2653,4 +2653,10 @@
     <string name="sc_ex_not_found">No exam found</string>
     <string name="sc_ex_fact">%1$s : %2$s</string>
     <string name="sc_ex_overall_grade">Overall grade</string>
+
+    <!-- Fees of the parent -->
+    <string name="sc_fee_search_receipts">Search receipts</string>
+    <string name="sc_fee_search_transactions">Search transactions</string>
+    <string name="sc_fee_search_proofs">Search payment proofs</string>
+    <string name="sc_fee_check_status">Check payment status</string>
 </resources>

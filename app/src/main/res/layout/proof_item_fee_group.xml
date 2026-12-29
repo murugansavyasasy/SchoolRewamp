@@ -1,145 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One fee with months or parts below it, in the breakdown of a payment proof -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lytGroup"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-  >
-
-<LinearLayout
-    android:paddingStart="@dimen/twenty_four"
-    android:paddingTop="@dimen/fourteen"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/fifteen"
     android:paddingEnd="@dimen/sixteen"
-    android:paddingBottom="@dimen/six"
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-    <LinearLayout
-        android:layout_width="match_parent"
+    android:paddingBottom="@dimen/two">
+
+    <TextView
+        android:id="@+id/lblGroup"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:weightSum="1"
-        android:orientation="horizontal">
+        android:layout_weight="1"
+        tools:text="Van fee" />
 
-        <TextView
-            android:textAlignment="viewStart"
-            android:id="@+id/group_label"
-            android:layout_width="@dimen/zero"
-            android:gravity="start"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.65"
-            android:textColor="@color/black"
-            android:textSize="@dimen/fifteen_sp"
-            android:textStyle="bold"
-            tools:text="Arrear fees" />
-
-        <TextView
-            android:id="@+id/group_amount"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:textColor="@color/black"
-            android:textAlignment="viewEnd"
-            android:gravity="end"
-            android:textSize="@dimen/fifteen_sp"
-            android:layout_weight="0.35"
-            android:textStyle="bold"
-            tools:text="₹2,000.00" />
-
-    </LinearLayout>
-
-    <!-- Breakdown row — hidden entirely when the mapper has no data for it (e.g. Quantity) -->
-    <LinearLayout
-        android:visibility="gone"
-        android:id="@+id/breakdown_row"
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/lblGroupAmount"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/six"
-        android:orientation="horizontal"
-        android:weightSum="3">
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/fee_amount"
-                android:textAllCaps="true"
-                android:textAlignment="viewStart"
-                android:textColor="@color/light_gray_44"
-                android:textSize="@dimen/ten_sp" />
-
-            <TextView
-                android:id="@+id/fee_amount_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                android:textAlignment="viewStart"
-                tools:text="₹2,000.00" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/discount"
-                android:textAllCaps="true"
-                android:textAlignment="viewStart"
-                android:textColor="@color/light_gray_44"
-                android:textSize="@dimen/ten_sp" />
-
-            <TextView
-                android:id="@+id/discount_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                android:textAlignment="viewStart"
-                tools:text="₹0.00" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/paid"
-                android:textAllCaps="true"
-                android:textAlignment="viewStart"
-                android:textColor="@color/light_gray_44"
-                android:textSize="@dimen/ten_sp" />
-
-            <TextView
-                android:id="@+id/paid_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                android:textAlignment="viewStart"
-                tools:text="₹0.00" />
-        </LinearLayout>
-
-    </LinearLayout>
-
-</LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_marginTop="@dimen/five"
-        android:visibility="gone"
-        android:background="@color/light_gray_44"
-        android:layout_height="@dimen/zero_point_three">
-    </View>
+        android:layout_marginStart="@dimen/twele"
+        android:fontFeatureSettings="tnum"
+        tools:text="₹2,000.00" />
 </LinearLayout>

@@ -59,32 +59,12 @@
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/exam_time_table_item" />
 
-        <LinearLayout
+        <include
             android:id="@+id/lytNothing"
+            layout="@layout/layout_nothing_yet"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <TextView
-                android:id="@+id/lblNothing"
-                style="@style/SC.Text.Semibold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:accessibilityLiveRegion="polite"
-                android:paddingStart="@dimen/sixteen"
-                android:paddingTop="@dimen/twenty_six"
-                android:paddingEnd="@dimen/sixteen"
-                android:paddingBottom="@dimen/twenty_two"
-                android:textSize="@dimen/eighteen_sp"
-                tools:text="No report statuses found." />
-
-            <com.vs.schoolmessenger.Parent.ExamMarks.GhostRowsView
-                android:id="@+id/ghostRows"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:importantForAccessibility="no" />
-        </LinearLayout>
+            android:visibility="gone" />
 
         <include
             android:id="@+id/lytEmpty"

@@ -1411,7 +1411,7 @@
     <string name="principal">प्रधानाचार्य</string>
     <string name="class_teacher">कक्षा शिक्षक</string>
     <string name="actual_amount">वास्तविक राशि</string>
-    <string name="view_payment_proof"><u>भुगतान प्रमाण देखें</u></string>
+    <string name="view_payment_proof">भुगतान प्रमाण देखें</string>
     <string name="refresh">रीफ़्रेश करें</string>
     <string name="behavioural_remark">व्यवहार संबंधी टिप्पणी</string>
     <string name="update_profile">प्रोफ़ाइल अपडेट करें</string>
@@ -2620,4 +2620,10 @@
     <string name="sc_ex_not_found">कोई परीक्षा नहीं मिली</string>
     <string name="sc_ex_fact">%1$s : %2$s</string>
     <string name="sc_ex_overall_grade">कुल ग्रेड</string>
+
+    <!-- Fees of the parent -->
+    <string name="sc_fee_search_receipts">रसीदें खोजें</string>
+    <string name="sc_fee_search_transactions">लेन-देन खोजें</string>
+    <string name="sc_fee_search_proofs">भुगतान प्रमाण खोजें</string>
+    <string name="sc_fee_check_status">भुगतान की स्थिति जाँचें</string>
 </resources>

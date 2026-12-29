@@ -1,58 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One file of a payment proof. A tap opens it -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/rootCard"
-    android:layout_width="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
+    android:background="@drawable/sc_dash_row_press"
     android:gravity="center_vertical"
-    android:layout_marginEnd="@dimen/fifteen"
-    android:background="@drawable/bg_file_card"
-    android:padding="@dimen/twele">
+    android:minHeight="@dimen/fifty_six"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/sixteen"
+    android:paddingBottom="@dimen/eight">
 
-    <FrameLayout
-        android:id="@+id/iconBox"
-        android:layout_width="@dimen/fourty"
-        android:layout_height="@dimen/fourty"
-        android:background="@drawable/bg_icon_box">
+    <ImageView
+        android:id="@+id/imgFile"
+        android:layout_width="@dimen/twenty_eight"
+        android:layout_height="@dimen/twenty_eight"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ic_sc_file_pdf" />
 
-        <TextView
-            android:id="@+id/tvIconType"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="IMG"
-            android:textSize="@dimen/ten_sp"
-            android:textStyle="bold"
-            android:textColor="@color/dark_blue_11" />
-    </FrameLayout>
-
-    <LinearLayout
-        android:layout_width="@dimen/zero"
+    <TextView
+        android:id="@+id/lblFile"
+        style="@style/SC.Text.Medium"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/twele"
         android:layout_weight="1"
-        android:layout_marginStart="@dimen/ten"
-        android:orientation="vertical">
+        tools:text="payment.jpeg" />
 
-        <TextView
-            android:id="@+id/tvFileName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Sample.jpeg"
-            android:textAlignment="viewStart"
-            android:textColor="@color/color_111111"
-            android:textSize="@dimen/fourteen_sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:visibility="gone"
-            android:id="@+id/tvFileMeta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/two"
-            android:text="46 KB.IMAGE"
-            android:textColor="@color/light_gray_2"
-            android:textSize="@dimen/twele_sp" />
-    </LinearLayout>
-
+    <ImageView
+        android:layout_width="@dimen/sixteen"
+        android:layout_height="@dimen/sixteen"
+        android:layout_marginStart="@dimen/fourteen"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sc_caret_right_bold"
+        app:tint="@color/sc_ink_muted" />
 </LinearLayout>

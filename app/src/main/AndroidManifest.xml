@@ -585,11 +585,6 @@
             android:windowSoftInputMode="adjustPan|adjustResize" />
 
         <activity
-            android:name=".Parent.FeeDetails.FeeReceiptViewActivity"
-            android:configChanges="uiMode|orientation|screenSize"
-            android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan|adjustResize" />
-        <activity
             android:name=".Parent.Communication.CommunicationParent"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"

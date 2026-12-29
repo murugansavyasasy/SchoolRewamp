@@ -1,253 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One online payment: its order id, day, amount and state. One that is not paid can be checked again -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="@dimen/five"
-    android:background="@color/grey_mild_color">
+    android:orientation="vertical">
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardPayment"
-        android:layout_width="@dimen/zero"
+    <LinearLayout
+        android:id="@+id/lytPayment"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/five"
-        app:cardCornerRadius="@dimen/ten"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/eighty"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/fourteen">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="@color/splash_start">
-
-            <View
-                android:id="@+id/topBg"
-                android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/eighty"
-                android:background="@color/color_e0f0ff"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <ImageView
-                android:id="@+id/imgRefresh"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:layout_marginEnd="@dimen/twenty"
-                android:background="@drawable/bg_light_blue1"
-                android:padding="@dimen/five"
-                android:visibility="gone"
-                android:src="@drawable/ic_refresh"
-                app:layout_constraintBottom_toBottomOf="@id/topBg"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/topBg" />
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                android:id="@+id/txtPaidAmountLabel"
-                android:layout_width="wrap_content"
+                android:id="@+id/lblOrder"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_marginTop="@dimen/fifteen"
-                android:text="Paid Amount"
-                android:textColor="@color/dark_very_blue_3"
-                android:textSize="@dimen/thirteen_sp"
-                android:textStyle="normal"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@id/topBg" />
+                tools:text="Invoicemnx6xb4p" />
 
             <TextView
-                android:id="@+id/txtAmount"
-                android:layout_width="wrap_content"
+                android:id="@+id/lblCreated"
+                style="@style/SC.Text.Medium"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
-                android:text=""
-                android:textColor="@color/dark_very_blue_3"
-                android:textSize="@dimen/fifteen_sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@id/txtPaidAmountLabel"
-                app:layout_constraintTop_toBottomOf="@id/txtPaidAmountLabel" />
+                android:layout_marginTop="@dimen/four"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="13 Apr 2026  |  06:20 PM" />
+        </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/lytAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:gravity="end"
+            android:orientation="vertical">
 
             <TextView
-                android:id="@+id/txtPaymentStatus"
+                android:id="@+id/lblAmount"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/fifteen"
-                android:text="@string/payment_status"
-                android:textColor="@color/color_555555"
-                android:textSize="@dimen/thirteen_sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/topBg" />
+                android:fontFeatureSettings="tnum"
+                tools:text="₹800.00" />
 
-            <LinearLayout
-                android:id="@+id/layoutSuccess"
+            <include
+                android:id="@+id/tagStatus"
+                layout="@layout/item_fee_tag"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="@dimen/eight"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:paddingVertical="@dimen/five"
-                android:layout_marginEnd="@dimen/fifteen"
-                app:layout_constraintTop_toTopOf="@id/txtPaymentStatus"
-                app:layout_constraintBottom_toBottomOf="@id/txtPaymentStatus"
-                app:layout_constraintEnd_toEndOf="parent">
+                android:layout_marginTop="@dimen/six" />
+        </LinearLayout>
+    </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/imgSuccess"
-                    android:layout_width="@dimen/sixteen"
-                    android:layout_height="@dimen/sixteen"
-                    android:src="@drawable/checked_green" />
+    <TextView
+        android:id="@+id/lblUpdated"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/fourteen"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        android:visibility="gone"
+        tools:text="Last Updated On : 14 Apr 2026  |  09:00 AM"
+        tools:visibility="visible" />
 
-                <TextView
-                    android:id="@+id/txtSuccess"
-                    style="@style/CustomTextStylePoppinsRegular"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/five"
-                    android:text=""
-                    android:textColor="@color/green"
-                    android:textSize="@dimen/thirteen_sp" />
+    <TextView
+        android:id="@+id/btnCheckStatus"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/eight"
+        android:layout_marginTop="@dimen/minus_eight"
+        android:layout_marginBottom="@dimen/four"
+        android:background="?attr/selectableItemBackground"
+        android:drawablePadding="@dimen/seven"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/fourty_eight"
+        android:paddingStart="@dimen/eight"
+        android:paddingEnd="@dimen/eight"
+        android:text="@string/sc_fee_check_status"
+        android:textColor="@color/sc_primary_strong"
+        android:textSize="@dimen/fifteen_sp" />
 
-            </LinearLayout>
-
-
-            <View
-                android:id="@+id/divider1"
-                android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/one"
-                android:layout_marginTop="@dimen/ten"
-                android:background="@color/stoke_gray"
-                app:layout_constraintTop_toBottomOf="@id/layoutSuccess"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-
-            <TextView
-                android:id="@+id/txtOrderLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/ten"
-                android:text="@string/transation_id"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/divider1" />
-
-            <TextView
-                android:id="@+id/txtOrderValue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/twenty"
-                android:layout_marginTop="@dimen/ten"
-                android:text=""
-                android:textColor="@color/gnt_gray"
-                android:textSize="@dimen/twele_sp"
-                app:layout_constraintBaseline_toBaselineOf="@id/txtOrderLabel"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-
-            <TextView
-                android:id="@+id/txtStudentLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/ten"
-                android:text="@string/created_on"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtOrderLabel" />
-
-            <TextView
-                android:id="@+id/txtStudentValue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/twenty"
-                android:text=""
-                android:textColor="@color/gnt_gray"
-                android:textSize="@dimen/twele_sp"
-                android:layout_marginTop="@dimen/ten"
-                app:layout_constraintBaseline_toBaselineOf="@id/txtStudentLabel"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-
-            <TextView
-                android:id="@+id/txtCreatedLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginTop="@dimen/ten"
-                android:paddingBottom="@dimen/ten"
-                android:text="@string/last_updated_on"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtStudentLabel" />
-
-            <TextView
-                android:id="@+id/txtCreatedValue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/twenty"
-                android:text=""
-                android:paddingBottom="@dimen/ten"
-                android:textColor="@color/gnt_gray"
-                android:textSize="@dimen/twele_sp"
-                app:layout_constraintBaseline_toBaselineOf="@id/txtCreatedLabel"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-
-            <View
-                android:id="@+id/divider2"
-                android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/one"
-                android:layout_marginTop="@dimen/ten"
-                android:background="@color/stoke_gray"
-                app:layout_constraintTop_toBottomOf="@id/txtCreatedLabel"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-
-            <LinearLayout
-                android:id="@+id/layoutCompleted"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginBottom="@dimen/ten"
-                android:gravity="center"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/divider2">
-
-                <ImageView
-                    android:layout_width="@dimen/twenty"
-                    android:layout_height="@dimen/twenty"
-                    android:src="@drawable/tick_icon_5"
-                    />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/ten"
-                    android:text="Payment Completed"
-                    android:textColor="@color/green"
-                    android:textSize="@dimen/fifteen_sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.cardview.widget.CardView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

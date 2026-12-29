@@ -1,238 +1,62 @@
 package com.vs.schoolmessenger.Parent.FeeDetails
 
-import android.annotation.SuppressLint
+import android.text.TextUtils
+import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.orDash
 import com.vs.schoolmessenger.Parent.FeeDetails.Model.OnlinePaymentData
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.QuizExam.showStartIcon
+import com.vs.schoolmessenger.databinding.AllPaymentItemBinding
 
-class OnlinePaymentAdapter(
-    private val originalList: ArrayList<OnlinePaymentData>,
-    private val onRefreshClick: (OnlinePaymentData, Int) -> Unit,
-    private val filterResultListener: FeeDetails.OnFilterResultListener? = null
-) : RecyclerView.Adapter<OnlinePaymentAdapter.ViewHolder>(), android.widget.Filterable {
+/** The online payments of the child. The state of one that is not paid can be checked again. */
+class OnlinePaymentAdapter(private val onCheckStatus: (OnlinePaymentData) -> Unit) :
+    RecyclerView.Adapter<OnlinePaymentAdapter.PaymentHolder>() {
 
-    private var filteredList: List<OnlinePaymentData> = originalList
+    private var payments = emptyList<OnlinePaymentData>()
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-
-        val txtAmount: TextView = itemView.findViewById(R.id.txtAmount)
-        val txtOrderValue: TextView = itemView.findViewById(R.id.txtOrderValue)
-        val txtStudentValue: TextView = itemView.findViewById(R.id.txtStudentValue)
-        val txtCreatedValue: TextView = itemView.findViewById(R.id.txtCreatedValue)
-
-        val imgRefresh: ImageView = itemView.findViewById(R.id.imgRefresh)
-        val imgSuccess: ImageView = itemView.findViewById(R.id.imgSuccess)
-        val divider2: View = itemView.findViewById(R.id.divider2)
-
-        val txtSuccess: TextView = itemView.findViewById(R.id.txtSuccess)
-        val layoutSuccess: LinearLayout = itemView.findViewById(R.id.layoutSuccess)
-
-        val layoutCompleted: LinearLayout = itemView.findViewById(R.id.layoutCompleted)
-    }
-
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): ViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.all_payment_item, parent, false)
-        return ViewHolder(view)
-    }
-
-    override fun getItemCount(): Int {
-        return filteredList.size
-    }
-
-    @SuppressLint("SetTextI18n")
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
-        val item = filteredList[position]
-
-        holder.txtAmount.text = item.total_amount
-        holder.txtOrderValue.text = item.order_id
-        holder.txtStudentValue.text = item.created_on
-        holder.txtCreatedValue.text = item.order_status_update_on
-
-        val status = item.order_status
-        holder.txtSuccess.text = status
-        if (status == "PAID") {
-
-            holder.imgRefresh.visibility = View.GONE
-            holder.divider2.visibility = View.VISIBLE
-            holder.layoutCompleted.visibility = View.VISIBLE
-            holder.txtSuccess.setTextColor(
-                ContextCompat.getColor(holder.itemView.context, R.color.green)
-            )
-            holder.layoutSuccess.setBackgroundResource(R.drawable.bg_light_green_radious)
-            holder.imgSuccess.setImageResource(R.drawable.checked_green)
-
-        } else {
-
-            holder.imgRefresh.visibility = View.VISIBLE
-            holder.divider2.visibility = View.GONE
-            holder.layoutCompleted.visibility = View.GONE
-            holder.txtSuccess.setTextColor(
-                ContextCompat.getColor(holder.itemView.context, R.color.red)
-            )
-            holder.layoutSuccess.setBackgroundResource(R.drawable.rect_bg_light_red_absent)
-            holder.imgSuccess.setImageResource(R.drawable.close_red_color)
-        }
-
-        holder.imgRefresh.setOnClickListener {
-            // Use the item's real index in the underlying (unfiltered) list,
-            // so refresh still targets the right record while a filter is active.
-            val realPos = originalList.indexOf(item)
-            onRefreshClick(item, if (realPos != -1) realPos else position)
-        }
-    }
-
-    override fun getFilter(): android.widget.Filter {
-        return object : android.widget.Filter() {
-            override fun performFiltering(constraint: CharSequence?): FilterResults {
-                val query = constraint?.toString()?.lowercase()?.trim() ?: ""
-                val results: List<OnlinePaymentData> = if (query.isEmpty()) {
-                    originalList
-                } else {
-                    originalList.filter {
-                        it.order_id?.lowercase()?.contains(query) == true ||
-                                it.total_amount?.lowercase()?.contains(query) == true ||
-                                it.student_id?.lowercase()?.contains(query) == true ||
-                                it.order_status?.lowercase()?.contains(query) == true
-                    }
-                }
-                return FilterResults().apply { values = results }
-            }
-
-            @Suppress("UNCHECKED_CAST")
-            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
-                filteredList = results?.values as? List<OnlinePaymentData> ?: listOf()
-                notifyDataSetChanged()
-                filterResultListener?.onFilterResult(filteredList.isEmpty())
-            }
-        }
-    }
-
-    @SuppressLint("NotifyDataSetChanged")
-    fun updateList(list: List<OnlinePaymentData>) {
-        originalList.clear()
-        originalList.addAll(list)
-        filteredList = originalList
+    fun show(payments: List<OnlinePaymentData>) {
+        this.payments = payments
         notifyDataSetChanged()
     }
-}
 
-//package com.vs.schoolmessenger.Parent.FeeDetails
-//
-//import android.annotation.SuppressLint
-//import android.graphics.Color
-//import android.view.LayoutInflater
-//import android.view.View
-//import android.view.ViewGroup
-//import android.widget.ImageView
-//import android.widget.LinearLayout
-//import android.widget.TextView
-//import androidx.core.content.ContextCompat
-//import androidx.recyclerview.widget.RecyclerView
-//import com.vs.schoolmessenger.Parent.FeeDetails.Model.OnlinePaymentData
-//import com.vs.schoolmessenger.R
-//
-//class OnlinePaymentAdapter(
-//    private val paymentList: ArrayList<OnlinePaymentData>,
-//    private val onRefreshClick: (OnlinePaymentData, Int) -> Unit
-//) : RecyclerView.Adapter<OnlinePaymentAdapter.ViewHolder>() {
-//
-//    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-//
-//        val txtAmount: TextView =
-//            itemView.findViewById(R.id.txtAmount)
-//
-//        val txtOrderValue: TextView =
-//            itemView.findViewById(R.id.txtOrderValue)
-//
-//        val txtStudentValue: TextView =
-//            itemView.findViewById(R.id.txtStudentValue)
-//
-//        val txtCreatedValue: TextView =
-//            itemView.findViewById(R.id.txtCreatedValue)
-//
-//        val imgRefresh: ImageView = itemView.findViewById(R.id.imgRefresh)
-//        val imgSuccess: ImageView = itemView.findViewById(R.id.imgSuccess)
-//        val divider2: View = itemView.findViewById(R.id.divider2)
-//
-//        val txtSuccess: TextView = itemView.findViewById(R.id.txtSuccess)
-//        val layoutSuccess: LinearLayout = itemView.findViewById(R.id.layoutSuccess)
-//
-//        val layoutCompleted: LinearLayout =
-//            itemView.findViewById(R.id.layoutCompleted)
-//    }
-//
-//    override fun onCreateViewHolder(
-//        parent: ViewGroup,
-//        viewType: Int
-//    ): ViewHolder {
-//
-//        val view = LayoutInflater.from(parent.context)
-//            .inflate(R.layout.all_payment_item, parent, false)
-//
-//        return ViewHolder(view)
-//    }
-//
-//    override fun getItemCount(): Int {
-//        return paymentList.size
-//    }
-//
-//    @SuppressLint("SetTextI18n")
-//    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-//
-//        val item = paymentList[position]
-//
-//        holder.txtAmount.text = item.total_amount
-//        holder.txtOrderValue.text = item.order_id
-//        holder.txtStudentValue.text = item.student_id
-//        holder.txtStudentValue.text = item.created_on
-//        holder.txtCreatedValue.text = item.order_status_update_on
-//
-//        val status = item.order_status
-//        holder.txtSuccess.text = status
-//        if (status == "PAID") {
-//
-//            holder.imgRefresh.visibility = View.GONE
-//            holder.divider2.visibility = View.VISIBLE
-//            holder.layoutCompleted.visibility = View.VISIBLE
-//            holder.txtSuccess.setTextColor(
-//                ContextCompat.getColor(holder.itemView.context, R.color.green)
-//            )
-//            holder.layoutSuccess.setBackgroundResource(R.drawable.bg_light_green_radious)
-//            holder.imgSuccess.setImageResource(R.drawable.checked_green)
-//
-//        } else {
-//
-//            holder.imgRefresh.visibility = View.VISIBLE
-//            holder.divider2.visibility = View.GONE
-//            holder.layoutCompleted.visibility = View.GONE
-//            holder.txtSuccess.setTextColor(
-//                ContextCompat.getColor(holder.itemView.context, R.color.red)
-//            )
-//            holder.layoutSuccess.setBackgroundResource(R.drawable.rect_bg_light_red_absent)
-//            holder.imgSuccess.setImageResource(R.drawable.close_red_color)
-//        }
-//
-//        holder.imgRefresh.setOnClickListener {
-//            onRefreshClick(item, position)
-//        }
-//    }
-//
-//    @SuppressLint("NotifyDataSetChanged")
-//    fun updateList(list: List<OnlinePaymentData>) {
-//        paymentList.clear()
-//        paymentList.addAll(list)
-//        notifyDataSetChanged()
-//    }
-//}
+    override fun getItemCount(): Int = payments.size
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PaymentHolder {
+        val binding = AllPaymentItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        binding.lytPayment.stackOnLargeText()
+        if (parent.context.isLargeText) binding.lytAmount.gravity = Gravity.START
+        binding.btnCheckStatus.showStartIcon(R.drawable.ic_sc_arrows_clockwise_bold)
+        return PaymentHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: PaymentHolder, position: Int) = holder.bind(payments[position])
+
+    inner class PaymentHolder(private val binding: AllPaymentItemBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(payment: OnlinePaymentData) = with(binding) {
+            val context = root.context
+            val isPaid = payment.order_status == PAID
+            lblOrder.text = payment.order_id.orDash()
+            lblAmount.text = leftToRight(payment.total_amount).orDash()
+            lblCreated.text = context.dayAndTime(payment.created_on)
+            tagStatus.root.showTag(payment.order_status, if (isPaid) FeeState.GOOD else FeeState.BAD)
+
+            val updatedOn = payment.order_status_update_on
+            lblUpdated.isVisible = !updatedOn.isNullOrBlank() && updatedOn != payment.created_on
+            lblUpdated.text =
+                TextUtils.concat(context.getString(R.string.last_updated_on), " : ", context.dayAndTime(updatedOn))
+            btnCheckStatus.isVisible = !isPaid
+            btnCheckStatus.setOnClickListener { onCheckStatus(payment) }
+        }
+    }
+
+    private companion object {
+        const val PAID = "PAID"
+    }
+}

@@ -2,7 +2,6 @@ package com.vs.schoolmessenger.Parent.CertificateRequest
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.annotation.StringRes
@@ -12,14 +11,13 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.CommonScreens.CommonFileData
 import com.vs.schoolmessenger.CommonScreens.FilesViewActivity
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.Homework.isLargeText
 import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.School.LeaveRequests.colourWith
 import com.vs.schoolmessenger.School.LeaveRequests.tintWith
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.addFact
 import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.CertificateViewActivityBinding
-import com.vs.schoolmessenger.databinding.ItemCertificateFactBinding
 
 /** One request, sent along in [Constant.isCertificateData]: how far it is, and its file once it is issued. */
 class CertificateViewActivity : BaseActivity<CertificateViewActivityBinding>() {
@@ -87,12 +85,7 @@ class CertificateViewActivity : BaseActivity<CertificateViewActivityBinding>() {
     }
 
     private fun showFact(@StringRes name: Int, value: String?) {
-        if (value.isNullOrBlank()) return
-        val row = ItemCertificateFactBinding.inflate(layoutInflater, binding.lytFacts, true)
-        row.lytFact.stackOnLargeText()
-        if (isLargeText) row.lblValue.textAlignment = View.TEXT_ALIGNMENT_VIEW_START // under its name
-        row.lblName.setText(name)
-        row.lblValue.text = value.trim()
+        if (!value.isNullOrBlank()) binding.lytFacts.addFact(getString(name), value.trim())
     }
 
     private fun openFile(url: String) {

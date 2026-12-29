@@ -1,157 +1,97 @@
 package com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.Adapter
 
-import android.content.res.ColorStateList
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import androidx.viewbinding.ViewBinding
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.orDash
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.FeeBreakDownCustom.FeeItem
-import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.FeeBreakDownCustom.FeeSection
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.databinding.ProofItemFeeChildBinding
 import com.vs.schoolmessenger.databinding.ProofItemFeeGroupBinding
 import com.vs.schoolmessenger.databinding.ProofItemFeeHeaderBinding
 
+/** The fees of a payment proof. One section is open at a time, at first the top one. */
+class FeeAdapter(private val sections: List<FeeSection>) : RecyclerView.Adapter<FeeAdapter.FeeHolder>() {
 
-private const val VIEW_TYPE_HEADER = 0
-private const val VIEW_TYPE_GROUP = 1
-private const val VIEW_TYPE_CHILD = 2
+    private var opened: FeeSection? = sections.firstOrNull()
+    private var rows = rows()
 
-class FeeAdapter(
-    private val onHeaderClicked: (sectionId: String) -> Unit
-) : ListAdapter<FeeItem, RecyclerView.ViewHolder>(DIFF_CALLBACK) {
+    /** Each section, with its fees below the one that is open. */
+    private fun rows(): List<Any> = sections.flatMap { listOf(it) + if (it === opened) it.rows else emptyList() }
 
-    override fun getItemViewType(position: Int): Int =
-        when (getItem(position)) {
-            is FeeItem.SectionHeader -> VIEW_TYPE_HEADER
-            is FeeItem.GroupRow -> VIEW_TYPE_GROUP
-            is FeeItem.ChildRow -> VIEW_TYPE_CHILD
-        }
+    private fun toggle(section: FeeSection) {
+        opened = section.takeUnless { it === opened }
+        rows = rows()
+        notifyDataSetChanged()
+    }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+    override fun getItemCount(): Int = rows.size
+
+    override fun getItemViewType(position: Int): Int = when (rows[position]) {
+        is FeeSection -> SECTION
+        is FeeItem.Group -> GROUP
+        else -> FEE
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FeeHolder {
         val inflater = LayoutInflater.from(parent.context)
-        return when (viewType) {
-            VIEW_TYPE_HEADER -> HeaderViewHolder(
-                ProofItemFeeHeaderBinding.inflate(inflater, parent, false), onHeaderClicked
-            )
-            VIEW_TYPE_GROUP -> GroupViewHolder(
-                ProofItemFeeGroupBinding.inflate(inflater, parent, false)
-            )
-            else -> ChildViewHolder(
-                ProofItemFeeChildBinding.inflate(inflater, parent, false)
-            )
-        }
-    }
+        return FeeHolder(
+            when (viewType) {
+                SECTION -> ProofItemFeeHeaderBinding.inflate(inflater, parent, false)
+                    .also { it.lytTexts.stackOnLargeText() }
 
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        when (holder) {
-            is HeaderViewHolder -> holder.bind(getItem(position) as FeeItem.SectionHeader)
-            is GroupViewHolder -> holder.bind(getItem(position) as FeeItem.GroupRow)
-            is ChildViewHolder -> holder.bind(getItem(position) as FeeItem.ChildRow)
-        }
-    }
+                GROUP -> ProofItemFeeGroupBinding.inflate(inflater, parent, false)
+                    .also { it.lytGroup.stackOnLargeText() }
 
-    class HeaderViewHolder(
-        private val binding: ProofItemFeeHeaderBinding,
-        private val onHeaderClicked: (String) -> Unit
-    ) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(item: FeeItem.SectionHeader) {
-            binding.icon.text = item.iconRes
-            binding.title.text = item.title
-            binding.amount.text = item.totalAmount
-            binding.arrow.rotation = if (item.isExpanded) 180f else 0f
-            binding.arrow.imageTintList = ColorStateList.valueOf(
-                ContextCompat.getColor(
-                    binding.root.context,
-                    if (item.isExpanded) R.color.PrimaryColor else R.color.black
-                )
-            )
-            binding.root.setOnClickListener { onHeaderClicked(item.sectionId) }
-        }
-    }
-
-    class GroupViewHolder(
-        private val binding: ProofItemFeeGroupBinding
-    ) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(item: FeeItem.GroupRow) {
-            binding.groupLabel.text = item.label
-            binding.groupAmount.text = item.amount
-            bindBreakdown(
-                container = binding.breakdownRow,
-                feeAmountLabel = binding.feeAmountValue,
-                discountLabel = binding.discountValue,
-                paidLabel = binding.paidValue,
-                feeAmount = item.feeAmount,
-                discount = item.discountAmount,
-                paid = item.paidAmount
-            )
-//            Right now we no need to show the group header's Fee amount,Discount,Paid amount so that's why goned!
-            binding.breakdownRow.visibility= View.GONE
-        }
-    }
-
-    class ChildViewHolder(
-        private val binding: ProofItemFeeChildBinding
-    ) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(item: FeeItem.ChildRow) {
-            binding.label.text = item.label
-            binding.amount.text = item.amount
-            bindBreakdown(
-                container = binding.breakdownRow,
-                feeAmountLabel = binding.feeAmountValue,
-                discountLabel = binding.discountValue,
-                paidLabel = binding.paidValue,
-                feeAmount = item.actualAmount,
-                discount = item.pending,
-                paid = item.paidAmount
-            )
-        }
-    }
-
-    companion object {
-
-        /**
-         * Shared by both GroupViewHolder and ChildViewHolder. If all three
-         * values are missing (e.g. Quantity rows, whose API payload has no
-         * discount/paid fields), the whole breakdown line is hidden rather
-         * than showing a fabricated "₹0.00".
-         */
-        private fun bindBreakdown(
-            container: View,
-            feeAmountLabel: android.widget.TextView,
-            discountLabel: android.widget.TextView,
-            paidLabel: android.widget.TextView,
-            feeAmount: String?,
-            discount: String?,
-            paid: String?
-        ) {
-            if (feeAmount.isNullOrBlank() && discount.isNullOrBlank() && paid.isNullOrBlank()) {
-                container.visibility = View.GONE
-                return
-            }
-            container.visibility = View.VISIBLE
-            feeAmountLabel.text = feeAmount ?: "-"
-            discountLabel.text = discount ?: "-"
-            paidLabel.text = paid ?: "-"
-        }
-
-        private val DIFF_CALLBACK = object : DiffUtil.ItemCallback<FeeItem>() {
-            override fun areItemsTheSame(old: FeeItem, new: FeeItem): Boolean =
-                when {
-                    old is FeeItem.SectionHeader && new is FeeItem.SectionHeader ->
-                        old.sectionId == new.sectionId
-                    old is FeeItem.GroupRow && new is FeeItem.GroupRow ->
-                        old.parentSectionId == new.parentSectionId && old.groupId == new.groupId
-                    old is FeeItem.ChildRow && new is FeeItem.ChildRow ->
-                        old.parentSectionId == new.parentSectionId &&
-                                old.groupId == new.groupId &&
-                                old.label == new.label
-                    else -> false
+                else -> ProofItemFeeChildBinding.inflate(inflater, parent, false).also {
+                    it.lytName.stackOnLargeText()
+                    it.lytAmounts.stackOnLargeText()
                 }
+            }
+        )
+    }
 
-            override fun areContentsTheSame(old: FeeItem, new: FeeItem): Boolean = old == new
+    override fun onBindViewHolder(holder: FeeHolder, position: Int) {
+        val row = rows[position]
+        when (val binding = holder.binding) {
+            is ProofItemFeeHeaderBinding -> bind(binding, row as FeeSection)
+            is ProofItemFeeGroupBinding -> bind(binding, row as FeeItem.Group)
+            is ProofItemFeeChildBinding -> bind(binding, row as FeeItem.Fee)
         }
+    }
+
+    private fun bind(binding: ProofItemFeeHeaderBinding, section: FeeSection) = with(binding) {
+        lblSection.text = section.title
+        lblSectionTotal.showOrHide(leftToRight(section.total))
+        imgArrow.rotation = if (section === opened) HALF_TURN else 0f
+        root.setOnClickListener { toggle(section) }
+    }
+
+    private fun bind(binding: ProofItemFeeGroupBinding, group: FeeItem.Group) = with(binding) {
+        lblGroup.text = group.name
+        lblGroupAmount.showOrHide(leftToRight(group.amount))
+    }
+
+    private fun bind(binding: ProofItemFeeChildBinding, fee: FeeItem.Fee) = with(binding) {
+        lblFee.text = fee.name
+        lblFeeAmount.showOrHide(leftToRight(fee.amount.takeIf { it != fee.pending })) // else it stands below
+        lytAmounts.isVisible = listOf(fee.actual, fee.pending, fee.paid).any { !it.isNullOrBlank() }
+        lblActual.text = leftToRight(fee.actual).orDash()
+        lblPending.text = leftToRight(fee.pending).orDash()
+        lblPaid.text = leftToRight(fee.paid).orDash()
+    }
+
+    class FeeHolder(val binding: ViewBinding) : RecyclerView.ViewHolder(binding.root)
+
+    private companion object {
+        const val SECTION = 0
+        const val GROUP = 1
+        const val FEE = 2
+        const val HALF_TURN = 180f
     }
 }

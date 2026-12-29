@@ -11,10 +11,10 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class PaymentProofFeeDetails(
-    val term: List<Term>,
-    val others: List<GenericFee>,
-    val carryover: List<CarryOverFee>,
-    val transport: List<TransportFee>,
-    val hostel: List<HostelFee>,
-    val quantity: List<Quantity>
+    val term: List<Term>?,
+    val others: List<GenericFee>?,
+    val carryover: List<CarryOverFee>?,
+    val transport: List<TransportFee>?,
+    val hostel: List<HostelFee>?,
+    val quantity: List<Quantity>?
 ): Parcelable

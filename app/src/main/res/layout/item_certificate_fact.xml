@@ -30,7 +30,6 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:lineHeight="@dimen/twenty_one_sp"
             android:textAlignment="viewEnd"
             android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
             tools:text="@string/today" />

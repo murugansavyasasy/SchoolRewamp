@@ -1411,7 +1411,7 @@
     <string name="principal">المدير</string>
     <string name="class_teacher">معلم الفصل</string>
     <string name="actual_amount">المبلغ الفعلي</string>
-    <string name="view_payment_proof"><u>عرض إثبات الدفع</u></string>
+    <string name="view_payment_proof">عرض إثبات الدفع</string>
     <string name="refresh">تحديث</string>
     <string name="behavioural_remark">ملاحظة سلوكية</string>
     <string name="update_profile">تحديث الملف الشخصي</string>
@@ -2740,4 +2740,10 @@
     <string name="sc_ex_not_found">لم يتم العثور على امتحان</string>
     <string name="sc_ex_fact">%1$s : %2$s</string>
     <string name="sc_ex_overall_grade">التقدير العام</string>
+
+    <!-- Fees of the parent -->
+    <string name="sc_fee_search_receipts">البحث في الإيصالات</string>
+    <string name="sc_fee_search_transactions">البحث في المعاملات</string>
+    <string name="sc_fee_search_proofs">البحث في إثباتات الدفع</string>
+    <string name="sc_fee_check_status">التحقق من حالة الدفع</string>
 </resources>

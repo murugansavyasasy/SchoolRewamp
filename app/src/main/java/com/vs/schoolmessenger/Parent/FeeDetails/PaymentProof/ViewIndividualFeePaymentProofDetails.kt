@@ -1,274 +1,153 @@
 package com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof
 
-
-import android.os.Build
-import android.view.View
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
-
-import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.core.content.IntentCompat
+import androidx.core.view.isVisible
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
+import com.vs.schoolmessenger.CommonScreens.CommonFileData
+import com.vs.schoolmessenger.CommonScreens.FilesViewActivity
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
+import com.vs.schoolmessenger.Parent.ExamMarks.ExamTimeTable.orDash
+import com.vs.schoolmessenger.Parent.FeeDetails.FeeState
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.Adapter.FeeAdapter
-import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.Adapter.PaymentProofFileAdapter
-import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.Adapter.TransactionReceiptsAdapter
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProof.FeeBreakDownCustom.FeeItemMapper
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProofModel.PaymentProofDataModel.PaymentDetails
-import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProofModel.PaymentProofDataModel.PaymentProofFeeDetails
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProofModel.ProofDetails
 import com.vs.schoolmessenger.Parent.FeeDetails.PaymentProofModel.ProofUploaded
+import com.vs.schoolmessenger.Parent.FeeDetails.dayAndTime
+import com.vs.schoolmessenger.Parent.FeeDetails.showProofStatus
+import com.vs.schoolmessenger.Parent.FeeDetails.showTag
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Event.eventLook
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.addFact
+import com.vs.schoolmessenger.Utils.joinWithLine
+import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.databinding.PaymentProofFileItemBinding
+import com.vs.schoolmessenger.databinding.PaymentProofTransactionReceiptItemBinding
 import com.vs.schoolmessenger.databinding.ViewIndividualFeePaymentProofDetailsBinding
 
-class ViewIndividualFeePaymentProofDetails :
-    BaseActivity<ViewIndividualFeePaymentProofDetailsBinding>(),
-    View.OnClickListener {
+/** One payment proof: its amounts, the fees it pays, how the school checked it, and its files. */
+class ViewIndividualFeePaymentProofDetails : BaseActivity<ViewIndividualFeePaymentProofDetailsBinding>() {
 
-    override fun getViewBinding(): ViewIndividualFeePaymentProofDetailsBinding {
-        return ViewIndividualFeePaymentProofDetailsBinding.inflate(layoutInflater)
-    }
-
-    private var isAccessToken: String? = null
-    private var isChildDetails: ChildDetails? = null
-
-    private var paymentDetails: PaymentDetails? = null
-
-
-    private var appViewModel: App? = null
-
-    private var feeDetails: PaymentProofFeeDetails? = null
-
-    private var hasBeenInitialized = false
-    private var expandedSectionId: String? = null   // the ONLY expand/collapse state for the whole list
-
-    private val feeAdapter: FeeAdapter by lazy {
-        FeeAdapter { clickedSectionId ->
-            expandedSectionId = if (expandedSectionId == clickedSectionId) null else clickedSectionId
-            refreshFeeBreakdownList()
-        }
-    }
-
+    override fun getViewBinding(): ViewIndividualFeePaymentProofDetailsBinding =
+        ViewIndividualFeePaymentProofDetailsBinding.inflate(layoutInflater)
 
     override fun setupViews() {
-
         super.setupViews()
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, getString(R.string.payment_proof))
+        val proof = IntentCompat.getParcelableExtra(intent, EXTRA_PROOF, PaymentDetails::class.java)
+        binding.scrollProof.isVisible = proof != null
+        if (proof == null) {
+            binding.lytEmpty.showSign(getString(R.string.no_data_found))
+            return
+        }
+        showAmounts(proof)
+        showBreakdown(proof)
+        showValidation(proof)
+        showFiles(proof.proof_uploaded.orEmpty())
+        showTransactions(proof.proof_details.orEmpty())
+    }
 
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
+    private fun showAmounts(proof: PaymentDetails) {
+        binding.lytTotal.stackOnLargeText()
+        binding.lblTotal.text = leftToRight(proof.total_amount).orDash()
+        binding.tagStatus.root.showProofStatus(proof.is_payment_validated)
+        binding.lytAmounts.addFact(getString(R.string.user_entered), leftToRight(proof.user_enter_amount).orDash())
+        binding.lytAmounts.addFact(
+            getString(R.string.proof_detected_amount), leftToRight(proof.ai_detected_amount).orDash()
         )
-
-        appViewModel =
-            ViewModelProvider(this)[App::class.java]
-
-        appViewModel?.init()
-
-        isChildDetails =
-            SharedPreference.getChildDetails(this)
-
-
-        binding.toolbarLayout.lblStudentName.text = isChildDetails!!.name
-        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblStudentSection.text =
-            isChildDetails!!.standard_name + " - " + isChildDetails!!.section_name
-
-        isAccessToken =
-            isChildDetails?.access_token
-
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-
-        paymentDetails =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                intent.getParcelableExtra(
-                    "individual_fee_payment_proof_details",
-                    PaymentDetails::class.java
-                )
-            } else {
-                @Suppress("DEPRECATION")
-                intent.getParcelableExtra(
-                    "individual_fee_payment_proof_details"
-                )
-            }
-
-
-        if (paymentDetails == null) {
-
-            binding.lytList.visibility = View.VISIBLE
-            binding.lnrMainFeeProof.visibility = View.GONE
-            binding.txtNoData.text = getString(R.string.no_data_found)
-
-        } else {
-
-            binding.lytList.visibility = View.GONE
-            binding.lnrMainFeeProof.visibility = View.VISIBLE
-
-            val data = paymentDetails!!
-
-            binding.lblUserEntered.text=data.user_enter_amount?:"-"
-            binding.lblTotalPayment.text=displayValue(data.total_amount?:"")
-            binding.lblAIDeteched.text=displayValue(data.ai_detected_amount?:"")
-            binding.lblValidatedBy.text=displayValue(data.validated_by?:"")
-            binding.lblValidatedOn.text=displayValue(data.validated_on?:"")
-            binding.lblPaymentID.text=displayValue(data.payment_id?:"")
-            binding.lblCreatedOn.text=displayValue(data.created_on?:"")
-            binding.lblRemarks.text=displayValue(data.remarks?:"")
-
-            setupPaymentProofList(data.proof_uploaded)
-            setupTransactionReceiptList(data.proof_details)
-            setupFeeBreakdownList(data.fee_details)
-            val transactionDetailsCount=data.proof_details?.size?:0
-            val transactionWord=if(transactionDetailsCount>1) getString(R.string.details) else getString(R.string.detail)
-            val reciptWord=if(transactionDetailsCount>1)  getString(R.string.receipts) else getString(R.string.receipt)
-            binding.lblTransactionDetailsAndCount.text="${getString(R.string.transaction)} ${transactionWord} (${transactionDetailsCount} ${reciptWord} ${getString(R.string.detected)}) "
-
-            val status = data.is_payment_validated
-                ?.trim()
-                ?.lowercase()
-                ?: "pending"
-
-            binding.lblStatus.text = data.is_payment_validated
-
-            when (status) {
-                "approved" -> {
-                    binding.lblStatus.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            R.color.green
-                        )
-                    )
-                }
-
-                "rejected" -> {
-                    binding.lblStatus.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            R.color.red
-                        )
-                    )
-                }
-                "pending" -> {
-                    binding.lblStatus.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            R.color.dark_brown_3
-                        )
-                    )
-                }
-
-                else -> {
-                    binding.lblStatus.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            R.color.black
-                        )
-                    )
-                }
-            }
-
-        }
-
     }
 
-    private fun setupFeeBreakdownList(details: PaymentProofFeeDetails?) {
-
-        feeDetails = details
-
-        if (details == null) {
-            binding.cardLnrFeeBreakDownDetails.visibility = View.GONE
-            binding.lblFeeBreakDown.visibility = View.GONE
-            return
-        }
-
-        val hasNoFeeDetails =
-            details.term.isEmpty() &&
-                    details.others.isEmpty() &&
-                    details.carryover.isEmpty() &&
-                    details.transport.isEmpty() &&
-                    details.hostel.isEmpty() &&
-                    details.quantity.isEmpty()
-
-        if (hasNoFeeDetails) {
-            binding.cardLnrFeeBreakDownDetails.visibility = View.GONE
-            binding.lblFeeBreakDown.visibility = View.GONE
-            return
-        }
-
-        binding.cardLnrFeeBreakDownDetails.visibility = View.VISIBLE
-        binding.lblFeeBreakDown.visibility = View.VISIBLE
-
-        binding.rcFeesBreakDown.layoutManager = LinearLayoutManager(this)
-        binding.rcFeesBreakDown.setHasFixedSize(false)
-        binding.rcFeesBreakDown.itemAnimator = null
-
-        binding.rcFeesBreakDown.adapter = feeAdapter
-
-        // Default-expand the first card, but only on initial load — if the user
-        // has already toggled something (expandedSectionId no longer null, or
-        // was explicitly collapsed to null by tapping the open section again),
-        // don't override their choice on a later call to this function.
-        if (expandedSectionId == null && !hasBeenInitialized) {
-            expandedSectionId = FeeItemMapper.firstSectionId(this, details)
-        }
-        hasBeenInitialized = true
-
-        refreshFeeBreakdownList()
+    private fun showBreakdown(proof: PaymentDetails) {
+        val sections = proof.fee_details?.let(FeeItemMapper(this)::sections).orEmpty()
+        binding.lytBreakdown.isVisible = sections.isNotEmpty()
+        binding.rvBreakdown.itemAnimator = null
+        binding.rvBreakdown.adapter = FeeAdapter(sections)
     }
 
-    private fun refreshFeeBreakdownList() {
-        val details = feeDetails ?: return
-        val newList = FeeItemMapper.buildFlatList(this,details, expandedSectionId)
+    private fun showValidation(proof: PaymentDetails) = with(binding.lytValidation) {
+        addFactIfSent(R.string.validated_by, proof.validated_by)
+        addFactIfSent(R.string.validated_on, dayAndTime(proof.validated_on))
+        addFactIfSent(R.string.payment_id, leftToRight(proof.payment_id))
+        addFactIfSent(R.string.created_on, dayAndTime(proof.created_on))
+        addFactIfSent(R.string.remarks, proof.remarks)
+    }
 
-        feeAdapter.submitList(newList) {
-            binding.rcFeesBreakDown.requestLayout()
+    private fun showFiles(files: List<ProofUploaded>) {
+        binding.lblNoFiles.isVisible = files.isEmpty()
+        files.forEachIndexed { index, file ->
+            val row = PaymentProofFileItemBinding.inflate(layoutInflater, binding.lytFiles, true)
+            val look = NoticeBoardUi.fileType(file.type).eventLook
+            row.imgFile.setImageResource(look.icon)
+            row.imgFile.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, look.tint))
+            row.lblFile.text = file.original_file_name.takeUnless { it.isNullOrBlank() }
+                ?: file.url.orEmpty().substringAfterLast('/')
+            row.root.setOnClickListener { openFile(files, index) }
         }
     }
 
-    private fun setupPaymentProofList(proofUploaded: List<ProofUploaded>?) {
-        if (proofUploaded.isNullOrEmpty()){
-            binding.rcPaymentProofAttachments.visibility= View.GONE
-            binding.lblNoDataFoundForFeeUploadAttachment.visibility= View.VISIBLE
-        }else{
-
-            binding.rcPaymentProofAttachments.visibility= View.VISIBLE
-            binding.lblNoDataFoundForFeeUploadAttachment.visibility= View.GONE
-            binding.rcPaymentProofAttachments.layoutManager =
-                LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-            binding.rcPaymentProofAttachments.adapter =
-                PaymentProofFileAdapter(this, proofUploaded)
+    private fun openFile(files: List<ProofUploaded>, index: Int) {
+        Constant.commonFileList.clear()
+        files.mapTo(Constant.commonFileList) {
+            CommonFileData(
+                type = it.type.orEmpty(), path = it.url.orEmpty(),
+                file_name = it.file_name, original_file_name = it.original_file_name
+            )
         }
-    }
-    private fun setupTransactionReceiptList(tranaction: List<ProofDetails>?) {
-        if (tranaction.isNullOrEmpty()){
-            binding.rcTransactionReceipts.visibility= View.GONE
-            binding.lblNoDataFoundForTransactionReceipts.visibility= View.VISIBLE
-        }else{
-
-            binding.rcTransactionReceipts.visibility= View.VISIBLE
-            binding.lblNoDataFoundForTransactionReceipts.visibility= View.GONE
-            binding.rcTransactionReceipts.layoutManager =
-                LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-            binding.rcTransactionReceipts.adapter =
-                TransactionReceiptsAdapter(this, tranaction)
-        }
+        Constant.selectedFileIndex = index
+        startActivity(Intent(this, FilesViewActivity::class.java))
     }
 
-
-
-
-    private fun displayValue(value: String?): String {
-        return value?.takeIf { it.isNotBlank() } ?: "-"
+    /** What the server read in the files. */
+    private fun showTransactions(transactions: List<ProofDetails>) {
+        val title = "${getString(R.string.transaction)} ${getString(R.string.details)}"
+        binding.lblTransactions.text =
+            if (transactions.isEmpty()) title else getString(R.string.sc_lp_status_count, title, transactions.size)
+        binding.lblNoTransactions.isVisible = transactions.isEmpty()
+        transactions.forEach(::addTransaction)
     }
 
-    override fun onClick(v: View?) {
+    private fun addTransaction(transaction: ProofDetails) {
+        val card = PaymentProofTransactionReceiptItemBinding.inflate(layoutInflater, binding.lytTransactions, true)
+        card.lytTitle.stackOnLargeText()
+        val paidWith = joinWithLine(listOf(transaction.upi_provider, transaction.bank_name))
+        card.lblPaidWith.text = paidWith.ifEmpty { transaction.payment_method.orDash() }
+        card.lblMethod.showOrHide(transaction.payment_method.takeIf { paidWith.isNotEmpty() })
 
-        when (v?.id) {
-
-            R.id.imgBack -> {
-                onBackPressed()
-            }
+        val state = when (transaction.payment_status.orEmpty().lowercase()) {
+            "success" -> FeeState.GOOD
+            "failed", "unknown" -> FeeState.BAD
+            else -> FeeState.WAITING
         }
+        card.tagStatus.root.showTag(transaction.payment_status, state)
+        card.lblFailure.isVisible = state != FeeState.GOOD && !transaction.failure_reason.isNullOrBlank()
+        card.lblFailure.text =
+            getString(R.string.sc_ex_fact, getString(R.string.failed_reason), transaction.failure_reason.orEmpty())
+
+        with(card.lytFacts) {
+            addFactIfSent(R.string.amount, leftToRight(transaction.paid_amount))
+            addFactIfSent(R.string.date, leftToRight(transaction.receipt_date))
+            addFactIfSent(R.string.time, leftToRight(transaction.receipt_time))
+            addFactIfSent(R.string.transaction_id, leftToRight(transaction.transaction_id))
+            addFactIfSent(R.string.ref_number, leftToRight(transaction.reference_number))
+            addFactIfSent(R.string.payer, transaction.payer_name)
+            addFactIfSent(R.string.payee, transaction.payee_name)
+        }
+    }
+
+    private fun LinearLayout.addFactIfSent(name: Int, value: CharSequence?) {
+        if (!value.isNullOrBlank()) addFact(context.getString(name), value)
+    }
+
+    companion object {
+        const val EXTRA_PROOF = "individual_fee_payment_proof_details"
     }
 }

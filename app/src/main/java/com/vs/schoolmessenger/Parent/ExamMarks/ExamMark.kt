@@ -25,6 +25,7 @@ import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.GhostRows
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.close
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
@@ -162,15 +163,15 @@ class ExamMark : BaseActivity<ExamMarkBinding>() {
     }
 
     private fun showNothing(message: String, isSearch: Boolean = false) {
-        binding.lblNothing.text = message
-        binding.lblNothing.textAlignment =
+        binding.lytNothing.lblNothing.text = message
+        binding.lytNothing.lblNothing.textAlignment =
             if (isSearch) View.TEXT_ALIGNMENT_CENTER else View.TEXT_ALIGNMENT_VIEW_START
-        binding.ghostRows.show(isTimetable)
-        showOnly(binding.lytNothing)
+        binding.lytNothing.ghostRows.show(if (isTimetable) GhostRows.TIMETABLE else GhostRows.MARKS)
+        showOnly(binding.lytNothing.root)
     }
 
     private fun showOnly(part: View?) {
-        listOf(binding.rvExams, binding.lytNothing, binding.lytEmpty.root).forEach { it.isVisible = it === part }
+        listOf(binding.rvExams, binding.lytNothing.root, binding.lytEmpty.root).forEach { it.isVisible = it === part }
     }
 
     private fun openSchedule(exam: ExamTimetable) {

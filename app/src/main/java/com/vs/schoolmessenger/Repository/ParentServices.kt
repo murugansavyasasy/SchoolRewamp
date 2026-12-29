@@ -1840,12 +1840,7 @@ class ParentServices {
                         "SubmitQuizResponse Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isOnlinePaymentResponse.postValue(response.body())
-                        }
-                    }
+                    isOnlinePaymentResponse.postValue(response.body()) // null for an error
                 }
 
                 override fun onFailure(

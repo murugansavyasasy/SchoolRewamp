@@ -1,139 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One fee or month in the breakdown of a payment proof: what it costs, what is open and what is paid -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-   >
+    android:orientation="vertical">
+
     <LinearLayout
-        android:paddingVertical="@dimen/eight"
-        android:paddingStart="@dimen/thirty_two"
-        android:paddingEnd="@dimen/sixteen"
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/fourteen">
+
         <LinearLayout
+            android:id="@+id/lytName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:weightSum="1"
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/label"
-                android:textAlignment="viewStart"
-                android:gravity="start"
-                android:layout_width="@dimen/zero"
+                android:id="@+id/lblFee"
+                style="@style/SC.Text.Medium"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.65"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fourteen_sp"
-                tools:text="– Term 2" />
+                android:layout_weight="1"
+                tools:text="Term 1 - School Fee" />
 
             <TextView
-                android:id="@+id/amount"
-                android:layout_weight="0.35"
-                android:layout_width="@dimen/zero"
-                android:gravity="end"
+                android:id="@+id/lblFeeAmount"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fourteen_sp"
-                android:textAlignment="viewEnd"
+                android:layout_marginStart="@dimen/twele"
+                android:fontFeatureSettings="tnum"
                 tools:text="₹1,000.00" />
-
         </LinearLayout>
 
-        <!-- Breakdown row — hidden entirely when the mapper has no data for it (e.g. Quantity) -->
         <LinearLayout
-            android:id="@+id/breakdown_row"
+            android:id="@+id/lytAmounts"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/four"
-            android:orientation="horizontal"
-            android:weightSum="4">
+            android:layout_marginTop="@dimen/nine"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.5"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/actual_amount"
-                    android:textAllCaps="true"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/light_gray_44"
-                    android:textSize="@dimen/ten_sp" />
-
-                <TextView
-                    android:id="@+id/fee_amount_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textAlignment="viewStart"
-                    tools:text="₹1,000.00" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_marginHorizontal="@dimen/three"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.5"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/pending"
-                    android:textAllCaps="true"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/light_gray_44"
-                    android:textSize="@dimen/ten_sp" />
-
-                <TextView
-                    android:id="@+id/discount_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textAlignment="viewStart"
-                    tools:text="₹0.00" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/paid"
-                    android:textAllCaps="true"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/light_gray_44"
-                    android:textSize="@dimen/ten_sp" />
+                    android:text="@string/actual_amount"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
 
                 <TextView
-                    android:id="@+id/paid_value"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/lblActual"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textAlignment="viewStart"
-                    tools:text="₹0.00" />
+                    android:layout_marginTop="@dimen/two"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/sc_ink"
+                    android:textSize="@dimen/fifteen_sp"
+                    tools:text="₹1,000.00" />
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/one_view_pending"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblPending"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/two"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/sc_danger"
+                    android:textSize="@dimen/fifteen_sp"
+                    tools:text="₹1,000.00" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/one_view_paid"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
+
+                <TextView
+                    android:id="@+id/lblPaid"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/two"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fifteen_sp"
+                    tools:text="₹1,000.00" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
+
     <View
         android:layout_width="match_parent"
-        android:layout_marginTop="@dimen/five"
-        android:background="@color/light_gray_44"
-        android:layout_height="@dimen/zero_point_three">
-    </View>
-
+        android:layout_height="@dimen/one"
+        android:layout_marginStart="@dimen/sixteen"
+        android:layout_marginEnd="@dimen/sixteen"
+        android:background="@color/sc_nav_hairline" />
 </LinearLayout>
