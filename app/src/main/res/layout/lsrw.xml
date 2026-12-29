@@ -1,102 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- LSRW skills of the child (LSRW) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:orientation="vertical">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/twenty_four"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/parent_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-    <LinearLayout
-        android:id="@+id/headerview"
-        android:layout_width="@dimen/zero"
+    <include
+        android:id="@+id/search"
+        layout="@layout/layout_search_row"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/twenty"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/twenty"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
-
-        <TextView
-            android:id="@+id/lblHeaderTitle"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:textColor="@color/black"
-            android:textSize="@dimen/twenty_sp" />
-    </LinearLayout>
-
-    <RelativeLayout
-        android:id="@+id/rlRecyclerContainer"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:layout_marginStart="@dimen/five"
-        android:layout_marginEnd="@dimen/five"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/four"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
         android:layout_marginBottom="@dimen/ten"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerview">
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/sc_tablet_inset"
+        android:layout_marginEnd="@dimen/sc_tablet_inset"
+        android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rcyrecyclerview"
+            android:id="@+id/rvSkills"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:visibility="visible" />
-    </RelativeLayout>
+            android:overScrollMode="never"
+            android:paddingBottom="@dimen/twenty_eight"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_skill"
+            tools:visibility="visible" />
 
-    <RelativeLayout
-        android:id="@+id/rlNoDataContainer"
-        android:layout_width="@dimen/zero"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerview">
+        <include
+            android:id="@+id/lytNothing"
+            layout="@layout/layout_nothing_yet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
-        <LinearLayout
-            android:id="@+id/lytNoDataFound"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:orientation="vertical">
-
-            <ImageView
-                android:id="@+id/noDataImage"
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:src="@drawable/no_lsrw_message" />
-
-            <TextView
-                android:id="@+id/noDataFound"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/no_data_found"
-                android:textSize="@dimen/fifteen_sp" />
-        </LinearLayout>
-    </RelativeLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <include
+            android:id="@+id/lytEmpty"
+            layout="@layout/layout_quiz_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

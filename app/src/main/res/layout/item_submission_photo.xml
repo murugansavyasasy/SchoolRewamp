@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A photo or video the child sent, as wide as the page (MySubmissionView) -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ten"
+    android:foreground="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/imgPhoto"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/sc_nb_skel_tile"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        app:layout_constraintDimensionRatio="4:3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgPlay"
+        android:layout_width="@dimen/fifty_six"
+        android:layout_height="@dimen/fifty_six"
+        android:background="@drawable/sc_nb_round_white"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/sixteen"
+        android:src="@drawable/ic_sc_play_fill"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/imgPhoto"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/imgPhoto"
+        app:tint="@color/sc_primary_strong" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashed box to add a file, 8dp corners. activated = a file is missing -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape><corners android:radius="@dimen/eight" /><solid android:color="@color/sc_tp_dashed_bg" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_danger" android:dashWidth="@dimen/five" android:dashGap="@dimen/four" /></shape>
+    </item>
+    <item>
+        <shape><corners android:radius="@dimen/eight" /><solid android:color="@color/sc_tp_dashed_bg" />
+            <stroke android:width="@dimen/one_point_five" android:color="@color/sc_tp_dashed" android:dashWidth="@dimen/five" android:dashGap="@dimen/four" /></shape>
+    </item>
+</selector>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Letter and name of one of the four skills (SkillTask) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/sc_art_r6"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/two"
+    android:paddingTop="@dimen/nine"
+    android:paddingEnd="@dimen/two"
+    android:paddingBottom="@dimen/eight"
+    tools:backgroundTint="@color/sc_nb_skel_tile">
+
+    <TextView
+        android:id="@+id/lblLetter"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineHeight="@dimen/twenty_one_sp"
+        android:textAlignment="center"
+        android:textSize="@dimen/seventeen_sp"
+        tools:text="L" />
+
+    <TextView
+        android:id="@+id/lblName"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="true"
+        android:lineHeight="@dimen/sixteen_sp"
+        android:textAlignment="center"
+        android:textSize="@dimen/twele_point_five_sp"
+        tools:text="@string/listening" />
+</LinearLayout>

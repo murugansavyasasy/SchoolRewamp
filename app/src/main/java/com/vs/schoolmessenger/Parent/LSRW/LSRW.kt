@@ -1,267 +1,157 @@
 package com.vs.schoolmessenger.Parent.LSRW
 
-import android.content.Intent
-import android.os.Handler
-import android.os.Looper
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
 import android.view.View
-import android.view.inputmethod.InputMethodManager
+import androidx.activity.addCallback
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
-import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
+import com.vs.schoolmessenger.Parent.LSRW.Model.LsrwSkillResponse
 import com.vs.schoolmessenger.Parent.LSRW.Model.SkillData
-import com.vs.schoolmessenger.Parent.LSRW.Model.lsrwitemclicklistener
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.QuizExam.showNoMatch
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.GhostRows
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.backToParentDashboard
+import com.vs.schoolmessenger.Utils.close
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
+import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.Utils.takeChildOfNotification
 import com.vs.schoolmessenger.databinding.LsrwBinding
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
+/** The listening, speaking, reading and writing skills the chosen child got. */
+class LSRW : BaseActivity<LsrwBinding>() {
 
-class LSRW : BaseActivity<LsrwBinding>(), View.OnClickListener, lsrwitemclicklistener {
+    override fun getViewBinding(): LsrwBinding = LsrwBinding.inflate(layoutInflater)
 
-    private lateinit var adapter: LSRWAdapter
-    private lateinit var appViewModel: App
-    private var isAccessToken: String? = null
-    private var allItems: List<SkillData> = emptyList()
-
-    private var msg_id: Int = -1
-    private var headerId: String? = null
-    private var receiverId: String? = null
-    private var menu_name: String? = null
-    private var fromNotification: Boolean = false
-    var userDetails: UserDetails? = null
-
-
-    override fun getViewBinding(): LsrwBinding {
-        return LsrwBinding.inflate(layoutInflater)
-    }
+    private var appViewModel: App? = null
+    private var accessToken = ""
+    private var skills = emptyList<SkillData>()
+    private val skillAdapter = LSRWAdapter(::openSkill)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+        takeChildOfNotification()
+        Constant.SELECTED_MENU_ID = Constant.M_LSRW // a notification does not set it; the upload folder depends on it
+        // the name of the tapped menu; empty when a notification brings none
+        val title = Constant.isSelectedMenuName.ifBlank { getString(R.string.lsrw) }
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, title)
+        keepContentAboveKeyboard()
+        onBackPressedDispatcher.addCallback(this) { backToParentDashboard() }
+        accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
+        setupSearch()
+        binding.rvSkills.adapter = skillAdapter
+        binding.lytNothing.ghostRows.show(GhostRows.SKILLS)
 
-        userDetails = SharedPreference.getUserDetails(this)
-        fromNotification = intent.getBooleanExtra(Constant.fromNotification, false)
-
-        if (fromNotification) {
-            Constant.isParentChoose = true
-            msg_id = intent.getIntExtra(Constant.msg_id, -1)
-            headerId = intent.getStringExtra(Constant.header_id)
-            receiverId = intent.getStringExtra(Constant.receiverid)
-            menu_name = intent.getStringExtra(Constant.menu_name)
-
-            Log.d(
-                "NoticeBoard_EXTRAS",
-                "Raw extras - headerId: $headerId, receiverId: $receiverId, menu_name: $menu_name"
-            )
-
-            val matchedChild = userDetails?.child_details?.find { it.child_id == receiverId }
-            SharedPreference.putChildDetails(this, matchedChild!!)
-            Constant.isSelectedMenuName = menu_name!!
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.islsrwSkilllist?.observe(this, ::onLoaded)
         }
-
-
-
-        binding.toolbarLayout.lblParentToolBar.text = getString(R.string.lsrw)
-
-        binding.root.post {
-            val finalName =
-                Constant.isSelectedMenuName?.takeIf { it.isNotEmpty() } ?: menu_name ?: ""
-            Log.d("NoticeBoard_HeaderFinal", "Setting headerview text: $finalName")
-            binding.lblHeaderTitle.text = finalName
-            binding.lblHeaderTitle.visibility = View.VISIBLE
-        }
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener(this)
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.toolbarLayout.rytSearch.visibility == View.VISIBLE) {
-                binding.toolbarLayout.rytSearch.visibility = View.GONE
-                binding.toolbarLayout.txtVideoMenu.setText("")
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.toolbarLayout.txtVideoMenu.windowToken, 0)
-            } else {
-                binding.toolbarLayout.rytSearch.visibility = View.VISIBLE
-                binding.toolbarLayout.txtVideoMenu.setText("")
-                binding.toolbarLayout.txtVideoMenu.requestFocus()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.showSoftInput(
-                    binding.toolbarLayout.txtVideoMenu,
-                    InputMethodManager.SHOW_IMPLICIT
-                )
-            }
-        }
-        val childDetails = SharedPreference.getChildDetails(this)
-        isAccessToken = childDetails?.access_token
-        binding.toolbarLayout.lblStudentName.text = childDetails?.name ?: ""
-        binding.toolbarLayout.lblStudentSection.text =
-            "${childDetails?.standard_name ?: ""} - ${childDetails?.section_name ?: ""}"
-
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel.init()
-
-        binding.rcyrecyclerview.layoutManager = LinearLayoutManager(this)
-        adapter = LSRWAdapter(emptyList(), this, this)
-        binding.rcyrecyclerview.adapter = adapter
-
-        fetchLsrwSkillReportData()
-
-        binding.toolbarLayout.txtVideoMenu.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {
-                filterList(s.toString())
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-        })
-
-
-        appViewModel.islsrwSkilllist?.observe(this) { response ->
-            Constant.hideLoading(this)
-            if (response != null) {
-                if (response?.status == true && !response.data.isNullOrEmpty()) {
-                    binding.rcyrecyclerview.visibility = View.VISIBLE
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-                    binding.rlNoDataContainer.visibility = View.GONE
-                    allItems = response.data
-                    adapter.updateList(allItems)
-                    if (fromNotification) {
-                        scrollToMessageId(headerId)
-                    }
-
-                    val mobileNumber = SharedPreference.getMobileNumber(this)
-                    val jsonObject = JsonObject().apply {
-                        addProperty(APIKeyNames.mobile_number, mobileNumber)
-                        addProperty(APIKeyNames.activity, Constant.add_points_view_lsrw)
-                        addProperty(APIKeyNames.user_type, Constant.user_type_as_parent)
-                        addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
-                    }
-                    appViewModel?.isAddRewardPoints("" ?: "", jsonObject, this)
-
-                } else {
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                    binding.rcyrecyclerview.visibility = View.GONE
-                    binding.toolbarLayout.rytSearch.visibility = View.GONE
-                    binding.rlNoDataContainer.visibility = View.VISIBLE
-                    binding.noDataFound.text = response.message ?: getString(R.string.no_data_found)
-                }
-            }
-        }
-
+        loadSkills()
     }
 
-
-    private fun scrollToMessageId(headerId: String?) {
-        if (msg_id == -1) return
-
-        allItems?.let { list ->
-            val index = list.indexOfFirst { it.id == headerId }
-            if (index != -1) {
-                Log.d("ScrollDebug", "Scrolling to index $index in ongoing")
-                binding.rcyrecyclerview.post {
-                    binding.rcyrecyclerview.smoothScrollToPosition(index)
-                    highlightItemTemporarily(binding.rcyrecyclerview, index)
-                }
-            } else {
-                Log.d("ScrollDebug", "No item found with headerId: $headerId")
-            }
-        }
-        Log.d("ScrollDebug", "No index found for headerId $headerId")
+    private fun setupSearch() {
+        val button = binding.toolbarLayout.imgSearchToolBar
+        button.isVisible = false
+        button.contentDescription = getString(R.string.sc_ls_search)
+        binding.search.openWith(button)
+        binding.search.edtSearch.setHint(R.string.sc_ls_search)
+        binding.search.edtSearch.doAfterTextChanged { if (skills.isNotEmpty()) showSkills() }
     }
 
-
-    private fun highlightItemTemporarily(recyclerView: RecyclerView, position: Int) {
-        recyclerView.post {
-            val viewHolder = recyclerView.findViewHolderForAdapterPosition(position)
-            viewHolder?.itemView?.let { itemView ->
-                val originalBackground = itemView.background
-
-                itemView.setBackgroundColor(resources.getColor(R.color.light_yellow_5, null))
-
-                Handler(Looper.getMainLooper()).postDelayed({
-                    itemView.background = originalBackground
-                }, Constant.TIME_OUT)
-            }
-        }
-    }
-
-
-    private fun fetchLsrwSkillReportData() {
+    private fun loadSkills() {
+        binding.search.close()
+        showOnly(null)
         Constant.showLoading(this)
-        binding.rcyrecyclerview.visibility = View.VISIBLE
-        binding.rcyrecyclerview.isNestedScrollingEnabled = false
-        appViewModel.islsrwSkilllist(isAccessToken ?: "", this)
+        appViewModel?.islsrwSkilllist(accessToken, this)
     }
 
-    private fun filterList(query: String) {
-        val filteredList = if (query.isEmpty()) {
-            allItems
-        } else {
-            allItems.filter { item ->
-                item.subject?.contains(query, ignoreCase = true) == true ||
-                        item.activity_type?.contains(query, ignoreCase = true) == true ||
-                        item.title?.contains(query, ignoreCase = true) == true ||
-                        item.description?.contains(query, ignoreCase = true) == true ||
-                        item.sent_by?.contains(query, ignoreCase = true) == true
-            }
+    private fun onLoaded(answer: LsrwSkillResponse?) {
+        Constant.hideLoading(this)
+        if (answer == null) {
+            showOnly(binding.lytEmpty.root)
+            binding.lytEmpty.showSign(
+                getString(R.string.Something_went_wrong_Please_try_again), onTryAgain = ::loadSkills
+            )
+            return
         }
-
-        adapter.updateList(filteredList)
-
-        if (filteredList.isNotEmpty()) {
-            binding.rcyrecyclerview.visibility = View.VISIBLE
-            binding.rlRecyclerContainer.visibility = View.VISIBLE
-            binding.rlNoDataContainer.visibility = View.GONE
-        } else {
-            binding.rcyrecyclerview.visibility = View.GONE
-            binding.rlRecyclerContainer.visibility = View.GONE
-            binding.rlNoDataContainer.visibility = View.VISIBLE
-            binding.noDataFound.text = getString(R.string.no_data_found)
+        skills = if (answer.status) answer.data.orEmpty() else emptyList()
+        binding.toolbarLayout.imgSearchToolBar.isVisible = skills.isNotEmpty()
+        if (skills.isEmpty()) {
+            val message = answer.message?.takeUnless { it.isBlank() }
+            binding.lytNothing.lblNothing.text = message ?: getString(R.string.sc_ls_not_found)
+            showOnly(binding.lytNothing.root)
+            return
         }
-
-        binding.rcyrecyclerview.scrollToPosition(0)
+        showSkills()
+        highlightSkillOfNotification()
+        addRewardPoints()
     }
 
-    override fun onBackPressed() {
-        Constant.selectedFiles.clear()
-        super.onBackPressed()
-        val intent = Intent(this, ParentDashboard::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(intent)
-        finish()
+    /** The skills that fit the search. */
+    private fun showSkills() {
+        val search = binding.search.edtSearch.text.trim()
+        val found = skills.filter { skill ->
+            listOf(skill.subject, skill.activity_type, skill.title, skill.description, skill.sent_by)
+                .any { it.orEmpty().contains(search, ignoreCase = true) }
+        }
+        skillAdapter.show(found)
+        showOnly(if (found.isEmpty()) binding.lytEmpty.root else binding.rvSkills)
+        if (found.isEmpty()) binding.lytEmpty.showNoMatch(getString(R.string.sc_ls_not_found))
     }
 
-    override fun onClick(view: View?) {
-        when (view?.id) {
-            R.id.imgBack -> {
-                Constant.selectedFiles.clear()
-                onBackPressed()
-            }
+    private fun showOnly(part: View?) {
+        listOf(binding.rvSkills, binding.lytNothing.root, binding.lytEmpty.root).forEach { it.isVisible = it === part }
+    }
 
+    private fun openSkill(skill: SkillData) {
+        if (skill.is_unread) markAsRead(skill)
+        SkillTask.open(this, skill)
+    }
 
+    private fun markAsRead(skill: SkillData) {
+        skill.is_unread = false
+        showSkills()
+        val request = JsonObject().apply {
+            addProperty(APIKeyNames.type, READ_TYPE)
+            addProperty(APIKeyNames.detail_id, skill.detail_id)
+        }
+        appViewModel?.isUpdateStatusCommunication(accessToken, request, this)
+    }
+
+    private fun addRewardPoints() {
+        val request = JsonObject().apply {
+            addProperty(APIKeyNames.mobile_number, SharedPreference.getMobileNumber(this@LSRW))
+            addProperty(APIKeyNames.activity, Constant.add_points_view_lsrw)
+            addProperty(APIKeyNames.user_type, Constant.user_type_as_parent)
+            addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
+        }
+        appViewModel?.isAddRewardPoints(accessToken, request, this)
+    }
+
+    /** The skill a notification is about gets a colour for a moment. */
+    private fun highlightSkillOfNotification() {
+        val skillId = intent.getStringExtra(Constant.header_id) ?: return
+        val index = skills.indexOfFirst { it.id == skillId }
+        if (index < 0) return
+        binding.rvSkills.scrollToPosition(index)
+        skillAdapter.highlight(skills[index])
+        lifecycleScope.launch {
+            delay(Constant.TIME_OUT)
+            skillAdapter.highlight(null)
         }
     }
 
-    override fun onReadStatusClick(
-        isData: SkillData,
-        isPosition: Int
-    ) {
-        val jsonObject = JsonObject().apply {
-            addProperty(APIKeyNames.type, "LSRW")
-            addProperty(APIKeyNames.detail_id, isData.detail_id)
-        }
-        appViewModel?.isUpdateStatusCommunication(isAccessToken!!, jsonObject, this)
+    private companion object {
+        const val READ_TYPE = "LSRW" // type of the read-status API
     }
-
 }

@@ -2606,4 +2606,11 @@
 
     <!-- Homework of the parent -->
     <string name="sc_hw_mark_completed">முடிந்ததாகக் குறிக்கவும்</string>
+
+    <!-- LSRW skills of the parent -->
+    <string name="sc_ls_search">திறன்களைத் தேடு</string>
+    <string name="sc_ls_not_found">திறன்கள் எதுவும் இல்லை</string>
+    <string name="sc_ls_file_missing">ஒரு இணைப்பைச் சேர்க்கவும்</string>
+    <string name="sc_ls_text_missing">ஒரு விளக்கத்தைச் சேர்க்கவும்</string>
+    <string name="sc_ls_completed">முடிந்தது !</string>
 </resources>

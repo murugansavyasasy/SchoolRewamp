@@ -2573,4 +2573,11 @@
 
     <!-- Homework of the parent -->
     <string name="sc_hw_mark_completed">ทำเครื่องหมายว่าเสร็จแล้ว</string>
+
+    <!-- LSRW skills of the parent -->
+    <string name="sc_ls_search">ค้นหาทักษะ</string>
+    <string name="sc_ls_not_found">ไม่พบทักษะ</string>
+    <string name="sc_ls_file_missing">เพิ่มไฟล์แนบ</string>
+    <string name="sc_ls_text_missing">เพิ่มคำอธิบาย</string>
+    <string name="sc_ls_completed">เสร็จสิ้น !</string>
 </resources>

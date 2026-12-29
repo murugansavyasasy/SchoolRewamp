@@ -1510,16 +1510,7 @@ class ParentServices {
                     call: Call<LsrwSkillResponse?>,
                     response: Response<LsrwSkillResponse?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            islsrwSkilllist.postValue(response.body())
-                        }
-                    }
+                    islsrwSkilllist.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1608,16 +1599,7 @@ class ParentServices {
                     call: Call<ActivityResponse?>,
                     response: Response<ActivityResponse?>
                 ) {
-                    Log.d(
-                        "SubmitQuizResponse Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            islsrwmysubmission.postValue(response.body())
-                        }
-                    }
+                    islsrwmysubmission.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(

@@ -2606,4 +2606,11 @@
 
     <!-- Homework of the parent -->
     <string name="sc_hw_mark_completed">पूर्ण के रूप में चिह्नित करें</string>
+
+    <!-- LSRW skills of the parent -->
+    <string name="sc_ls_search">कौशल खोजें</string>
+    <string name="sc_ls_not_found">कोई कौशल नहीं मिला</string>
+    <string name="sc_ls_file_missing">एक अटैचमेंट जोड़ें</string>
+    <string name="sc_ls_text_missing">एक विवरण जोड़ें</string>
+    <string name="sc_ls_completed">पूर्ण !</string>
 </resources>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the child sent for an LSRW skill (MySubmissionView) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/statusBarBackground"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrPage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/sc_tablet_inset"
+            android:layout_marginEnd="@dimen/sc_tablet_inset"
+            android:scrollbars="none"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/twenty_eight">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/twenty_four"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/twenty_eight"
+                        android:layout_height="@dimen/twenty_eight"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_ob_check_circle"
+                        app:tint="@color/sc_success" />
+
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="true"
+                        android:layout_marginStart="@dimen/ten"
+                        android:layout_weight="1"
+                        android:text="@string/sc_ls_completed"
+                        android:textSize="@dimen/twenty_two_sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/lblDescription"
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="true"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/twele"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:lineHeight="@dimen/twenty_four_sp"
+                    android:textColor="@color/sc_ink_secondary"
+                    tools:text="Testing purpose only" />
+
+                <!-- remark of the teacher -->
+                <LinearLayout
+                    android:id="@+id/lytScore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/sixteen"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <com.vs.schoolmessenger.School.LSRW.Utils.LsrwScoreFace
+                        android:id="@+id/faceScore"
+                        android:layout_width="@dimen/fourty_four"
+                        android:layout_height="@dimen/fourty_four"
+                        android:layout_marginEnd="@dimen/twele"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/lblScore"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="true"
+                        android:layout_weight="1"
+                        tools:text="Scored 68%" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lytVoices"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/ten"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
+                <!-- every print has its own gap after it -->
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/lytDocuments"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/ten"
+                    android:visibility="gone"
+                    app:flexWrap="wrap" />
+
+                <!-- photos and videos, as wide as the page -->
+                <LinearLayout
+                    android:id="@+id/lytPhotos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ten"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/lblNoFiles"
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="true"
+                    android:layout_marginStart="@dimen/sixteen"
+                    android:layout_marginTop="@dimen/twenty"
+                    android:layout_marginEnd="@dimen/sixteen"
+                    android:text="@string/no_attachments"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fifteen_sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/lytEmpty"
+            layout="@layout/layout_quiz_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

@@ -47,6 +47,9 @@ enum class GhostRows(
         listOf(0.62f, 0.48f, 0.7f, 0.55f, 0.64f, 0.5f, 0.6f), listOf(0.4f, 0.34f, 0.46f, 0.3f, 0.42f, 0.36f, 0.4f)
     ),
 
+    /** LSRW: the four letters of a skill before the lines. */
+    SKILLS(R.dimen.eighty_eight, listOf(0.7f, 0.56f, 0.8f, 0.62f, 0.74f), listOf(0.42f, 0.34f, 0.48f, 0.38f, 0.44f)),
+
     /** Fees: two rows of three pages. */
     PAGES(R.dimen.zero, emptyList())
 }
@@ -97,6 +100,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
             GhostRows.TASKS -> drawTickBox(canvas, middle)
             GhostRows.BOOKS -> drawSpine(canvas, middle)
             GhostRows.LOANS -> drawMove(canvas, middle, isBack = row % 2 == 1)
+            GhostRows.SKILLS -> drawLetterTiles(canvas, middle)
             else -> gutter
         }
         val room = drawEnd(canvas, middle, end = width - gutter) - start
@@ -165,7 +169,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                 start - gap
             }
 
-            GhostRows.FILES, GhostRows.TASKS, GhostRows.STOPS, GhostRows.PAGES -> end
+            GhostRows.FILES, GhostRows.TASKS, GhostRows.SKILLS, GhostRows.STOPS, GhostRows.PAGES -> end
         }
     }
 
@@ -203,6 +207,17 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         canvas.drawCircle(center, middle, radius, outline)
         canvas.withRotation(if (isBack) HALF_TURN else 0f, center, middle) { drawSign(this, moveSign, center, middle) }
         return center + radius + resources.getDimension(R.dimen.fourteen)
+    }
+
+    /** Four small boxes, two by two. Returns where the lines after them start. */
+    private fun drawLetterTiles(canvas: Canvas, middle: Float): Float {
+        val tile = resources.getDimension(R.dimen.twenty)
+        val step = resources.getDimension(R.dimen.twenty_four)
+        for (start in listOf(gutter, gutter + step)) {
+            drawBox(canvas, start, middle - step / 2, start + tile, R.dimen.twenty, R.dimen.four)
+            drawBox(canvas, start, middle + step / 2, start + tile, R.dimen.twenty, R.dimen.four)
+        }
+        return gutter + step + tile + resources.getDimension(R.dimen.fourteen)
     }
 
     private fun drawBox(

@@ -455,4 +455,7 @@
     <dimen name="sc_tp_minus_five">-5dp</dimen>
     <dimen name="sc_tp_minus_sixteen">-16dp</dimen>
     <dimen name="sc_tp_att_h">112dp</dimen>
+
+    <!-- LSRW skills of the parent -->
+    <dimen name="sc_ls_file_w">136dp</dimen>
 </resources>

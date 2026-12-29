@@ -2639,4 +2639,11 @@
 
     <!-- Homework of the parent -->
     <string name="sc_hw_mark_completed">Mark as completed</string>
+
+    <!-- LSRW skills of the parent -->
+    <string name="sc_ls_search">Search skills</string>
+    <string name="sc_ls_not_found">No skills found</string>
+    <string name="sc_ls_file_missing">Add an attachment</string>
+    <string name="sc_ls_text_missing">Add a description</string>
+    <string name="sc_ls_completed">Completed !</string>
 </resources>

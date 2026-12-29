@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- LSRW student's submission (school side), same look as lsrw_task_detail: which task it answers, the student's
-     note, voice answers, files, and the score at the bottom. (studentlist_remarksubmit stays for the parent side.) -->
+     note, voice answers, files, and the score at the bottom. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"

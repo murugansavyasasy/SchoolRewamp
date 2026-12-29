@@ -2726,4 +2726,11 @@
 
     <!-- Homework of the parent -->
     <string name="sc_hw_mark_completed">وضع علامة مكتمل</string>
+
+    <!-- LSRW skills of the parent -->
+    <string name="sc_ls_search">البحث في المهارات</string>
+    <string name="sc_ls_not_found">لم يتم العثور على مهارات</string>
+    <string name="sc_ls_file_missing">أضف مرفقًا</string>
+    <string name="sc_ls_text_missing">أضف وصفًا</string>
+    <string name="sc_ls_completed">اكتمل !</string>
 </resources>
