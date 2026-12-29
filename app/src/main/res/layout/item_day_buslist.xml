@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A day on which the bus runs; today is the selected one (BusLook.kt) -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/SC.Text.Semibold"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_marginEnd="@dimen/eight"
-    android:paddingHorizontal="@dimen/twele"
-    android:paddingVertical="@dimen/six"
-    android:text=""
-    android:textStyle="bold"
-    android:textColor="@color/white"
-    android:background="@drawable/background_primary_radius_button"/>
+    android:layout_marginBottom="@dimen/eight"
+    android:background="@drawable/sc_chip_toggle_r8"
+    android:paddingStart="@dimen/ten"
+    android:paddingTop="@dimen/six"
+    android:paddingEnd="@dimen/ten"
+    android:paddingBottom="@dimen/six"
+    android:textColor="@color/sc_chip_toggle_text"
+    android:textSize="@dimen/fourteen_sp"
+    tools:text="Mon" />

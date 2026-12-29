@@ -1307,6 +1307,13 @@
     <string name="Thank_you_for_traveling_with_us">हमारे साथ यात्रा करने के लिए धन्यवाद!</string>
     <string name="live">लाइव</string>
     <string name="next_stop">अगला स्टॉप</string>
+    <string name="bus_pickup_bus">पिकअप बस</string>
+    <string name="bus_drop_bus">ड्रॉप बस</string>
+    <string name="bus_pickup_route">पिकअप रूट का विवरण</string>
+    <string name="bus_drop_route">ड्रॉप रूट का विवरण</string>
+    <string name="bus_route_progress">रूट की प्रगति</string>
+    <string name="bus_show_bus">मानचित्र पर बस दिखाएँ</string>
+    <string name="bus_trip_completed">यात्रा पूरी हुई</string>
     <string name="sections">अनुभाग</string>
     <string name="details">विवरण</string>
     <string name="fills_all_tests_from_that_subject_into_this_section">उस विषय के सभी टेस्ट इस अनुभाग में भरता है</string>

@@ -1,141 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- item_route_stop.xml -->
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- One stop: its time, the line of the route, and its name. Route details and the live map (BusLook.kt) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="@dimen/ten"
-    android:paddingEnd="@dimen/ten"
-    android:paddingTop="@dimen/five"
-    android:paddingBottom="@dimen/five">
+    android:baselineAligned="false"
+    android:minHeight="@dimen/seventy_six"
+    android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/tvStopNumber"
-        android:layout_width="@dimen/thirty_two"
-        android:layout_height="@dimen/thirty_two"
-        android:gravity="center"
-        android:textColor="@color/white"
-        android:textSize="@dimen/fourteen_sp"
-        android:background="@drawable/circle_bg"
-        android:backgroundTint="@color/PrimaryColor"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/cardStop"
-        app:layout_constraintBottom_toBottomOf="@+id/cardStop" />
-
-    <View
-        android:id="@+id/viewLine"
-        android:layout_width="@dimen/two"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
-        android:alpha="0.3"
-        app:layout_constraintStart_toStartOf="@+id/tvStopNumber"
-        app:layout_constraintEnd_toEndOf="@+id/tvStopNumber"
-        app:layout_constraintTop_toBottomOf="@+id/tvStopNumber"
-        app:layout_constraintBottom_toBottomOf="parent" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardStop"
-        android:layout_width="@dimen/zero"
+    <LinearLayout
+        android:id="@+id/lytTime"
+        android:layout_width="@dimen/sixty_two"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/four"
-        android:layout_marginBottom="@dimen/four"
-        app:cardBackgroundColor="@android:color/white"
-        app:cardCornerRadius="@dimen/fourteen"
-        app:cardElevation="@dimen/six"
-        app:strokeWidth="@dimen/one"
-        app:strokeColor="@color/light_gray"
-        app:layout_constraintStart_toEndOf="@+id/tvStopNumber"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-        <androidx.constraintlayout.widget.ConstraintLayout
+        android:gravity="end"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/four">
+
+        <TextView
+            android:id="@+id/tvTime"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewEnd"
+            tools:text="07:40" />
+
+        <TextView
+            android:id="@+id/tvTimeHalf"
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textAlignment="viewEnd"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="AM" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/lytLine"
+        android:layout_width="@dimen/fifty_four"
+        android:layout_height="match_parent">
+
+        <com.vs.schoolmessenger.Parent.BusTracking.RouteLineView
+            android:id="@+id/vLine"
+            android:layout_width="@dimen/two"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal" />
+
+        <ImageView
+            android:id="@+id/imgStop"
+            android:layout_width="@dimen/twenty_eight"
+            android:layout_height="@dimen/twenty_eight"
+            android:layout_gravity="center_horizontal"
+            android:importantForAccessibility="no"
+            tools:padding="@dimen/six"
+            tools:src="@drawable/sc_timeline_ring" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/four"
+        android:paddingBottom="@dimen/twenty">
+
+        <TextView
+            android:id="@+id/tvTimeOverName"
+            style="@style/SC.Text.Semibold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/ten">
+            android:layout_marginBottom="@dimen/three"
+            android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/tvStopName"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:textSize="@dimen/fifteen_sp"
-                android:textColor="@color/black"
-                style="@style/CustomTextStylePoppinsBold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/tvYourStop"
-                app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/tvStop"
+            style="@style/SC.Text.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Gandhi Nagar 2nd Street" />
 
-            <TextView
-                android:id="@+id/tvYourStop"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Your Stop"
-                android:textColor="@color/white"
-                android:textSize="@dimen/eleven_sp"
-                android:paddingStart="@dimen/eight"
-                android:paddingEnd="@dimen/eight"
-                android:paddingTop="@dimen/three"
-                android:paddingBottom="@dimen/three"
-                android:visibility="gone"
-                android:background="@drawable/background_primary_radius_button"
-                style="@style/CustomTextStylePoppinsBold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
+        <TextView
+            android:id="@+id/tvLandmark"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/three"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="Near the post office" />
 
-            <LinearLayout
-                android:id="@+id/lnrTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/five"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvStopName">
-
-                <ImageView
-                    android:layout_width="@dimen/fourteen"
-                    android:layout_height="@dimen/fourteen"
-                    android:src="@drawable/time_icon"
-                    android:tint="@color/PrimaryColor" />
-
-                <TextView
-                    android:id="@+id/tvStopTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/five"
-                    android:textSize="@dimen/thirteen_sp"
-                    android:textColor="@color/PrimaryColor"
-                    style="@style/CustomTextStylePoppinsRegular" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/three"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/lnrTime">
-
-                <ImageView
-                    android:layout_width="@dimen/fourteen"
-                    android:layout_height="@dimen/fourteen"
-                    android:src="@drawable/location_fill_icon"
-                    android:tint="@color/light_gray" />
-
-                <TextView
-                    android:id="@+id/tvLandmark"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/five"
-                    android:textSize="@dimen/twele_sp"
-                    android:textColor="@color/light_gray"
-                    style="@style/CustomTextStylePoppinsRegular" />
-            </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <include
+            android:id="@+id/tagStop"
+            layout="@layout/item_fee_tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/six" />
+    </LinearLayout>
+</LinearLayout>

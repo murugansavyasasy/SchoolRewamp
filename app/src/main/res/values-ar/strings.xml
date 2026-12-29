@@ -1307,6 +1307,13 @@
     <string name="Thank_you_for_traveling_with_us">شكرًا لسفرك معنا!</string>
     <string name="live">مباشر</string>
     <string name="next_stop">المحطة التالية</string>
+    <string name="bus_pickup_bus">حافلة الذهاب</string>
+    <string name="bus_drop_bus">حافلة العودة</string>
+    <string name="bus_pickup_route">تفاصيل مسار الذهاب</string>
+    <string name="bus_drop_route">تفاصيل مسار العودة</string>
+    <string name="bus_route_progress">تقدم المسار</string>
+    <string name="bus_show_bus">عرض الحافلة على الخريطة</string>
+    <string name="bus_trip_completed">اكتملت الرحلة</string>
     <string name="sections">الأقسام</string>
     <string name="details">التفاصيل</string>
     <string name="fills_all_tests_from_that_subject_into_this_section">يملأ جميع الاختبارات من تلك المادة في هذا القسم</string>

@@ -1,157 +1,107 @@
 package com.vs.schoolmessenger.Parent.BusTracking
 
 import android.content.Intent
-import android.util.Log
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
-import com.vs.schoolmessenger.Parent.BusTracking.Adapter.BusListAdapter
 import com.vs.schoolmessenger.Parent.BusTracking.Model.BusList.BusListData
 import com.vs.schoolmessenger.Parent.BusTracking.Model.BusList.getBusList
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.Hostel.Model.HostelList.selctedHotelDetails
-import com.vs.schoolmessenger.School.Hostel.SchoolHostelDashboard
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.GhostRows
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.Utils.takeChildOfNotification
 import com.vs.schoolmessenger.databinding.BusListActivityBinding
-import kotlin.toString
+import com.vs.schoolmessenger.databinding.BusListItemBinding
 
-class BusList : BaseActivity<BusListActivityBinding>(), View.OnClickListener, BusClickListner {
+/** The bus routes of the child, or of the staff member (transport/api/get-student-route-list). */
+class BusList : BaseActivity<BusListActivityBinding>() {
 
-    override fun getViewBinding(): BusListActivityBinding {
-        return BusListActivityBinding.inflate(layoutInflater)
-    }
-    private var msg_id: Int = -1
-    private var headerId: String? = null
-    private var receiverId: String? = null
-    private var menu_name: String? = null
-    private var fromNotification: Boolean = false
-
-    private var isAccessToken: String? = null
     private var appViewModel: App? = null
-    lateinit var mAdapter: BusListAdapter
-    var isToolBarTitle = ""
-    var isToolBarDescription = ""
+    private var routes: List<BusListData> = emptyList()
 
-    var isVendor: String? = ""
-    var isChildDetails: ChildDetails? = null
-
-    var userDetails: UserDetails? = null
-
+    override fun getViewBinding(): BusListActivityBinding = BusListActivityBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         super.setupViews()
-
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground
+        takeChildOfNotification()
+        showParentHeader(
+            binding.toolbarLayout, binding.statusBarBackground, getString(R.string.live_bus_tracking),
+            isParent = Constant.isParentChoose
         )
-
-        isChildDetails = SharedPreference.getChildDetails(this)
-        isVendor  = isChildDetails?.gps_type
-
-        Log.d("isVendorValue", isVendor.toString())
-
-        if (fromNotification) {
-            Constant.isParentChoose = true
-            msg_id = intent.getIntExtra(Constant.msg_id, -1)
-            headerId = intent.getStringExtra(Constant.header_id)
-            receiverId = intent.getStringExtra(Constant.receiverid)
-            menu_name = intent.getStringExtra(Constant.menu_name)
-            Constant.isSelectedMenuName = menu_name.toString()
-            userDetails= SharedPreference.getUserDetails(this)
-            val matchedChild = userDetails?.child_details?.find { it.child_id == receiverId }
-            SharedPreference.putChildDetails(this, matchedChild!!)
+        binding.ghostRoute.show(GhostRows.STOPS)
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isGetBusList?.observe(this, ::onLoaded)
         }
-
-        if (Constant.isParentChoose) {
-            isAccessToken = isChildDetails?.access_token
-            isToolBarTitle = isChildDetails?.name.toString()
-            isToolBarDescription = isChildDetails?.standard_name + " - " + isChildDetails?.section_name
-        } else {
-            val isStaffDetails = SharedPreference.getStaffDetails(this)
-            isAccessToken = isStaffDetails?.access_token
-            isToolBarTitle = Constant.isSelectedMenuName
-            isToolBarDescription = isStaffDetails?.school_name.toString()
-        }
-
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
-        binding.toolbarLayout.lblStudentName.text = isToolBarTitle
-//        binding.lblHeaderTitle.text= Constant.isSelectedMenuName
-//        binding.toolbarLayout.lblParentToolBar.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblStudentSection.text = isToolBarDescription
-
-        appViewModel = ViewModelProvider(this)[App::class.java].apply { init() }
-
-        appViewModel?.isGetBusList?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    if (response.data.isNotEmpty()) {
-
-                        binding.rvBusList.visibility = View.VISIBLE
-                        binding.lytList.visibility = View.GONE
-                        isLoadBusList(response.data)
-                    } else {
-                        binding.rvBusList.visibility = View.GONE
-                        binding.lytList.visibility = View.VISIBLE
-                        binding.txtNoData.text = getString(R.string.no_data_found)
-                    }
-                } else {
-
-                    binding.rvBusList.visibility = View.GONE
-                    binding.lytList.visibility = View.VISIBLE
-                    binding.txtNoData.text = response.message
-                }
-            } else {
-                binding.rvBusList.visibility = View.GONE
-                binding.lytList.visibility = View.VISIBLE
-                binding.txtNoData.text = getString(R.string.Something_went_wrong_Please_try_again)
-            }
-        }
-    }
-
-    private fun isLoadBusList(newData: List<BusListData>?) {
-        mAdapter = BusListAdapter(newData, this, this, Constant.isShimmerViewDisable,isVendor)
-        binding.rvBusList.adapter = mAdapter
-    }
-
-    private fun isGetBusList() {
-        mAdapter = BusListAdapter(null, this, this, Constant.isShimmerViewShow,isVendor)
-
-        binding.rvBusList.layoutManager = LinearLayoutManager(this)
-        binding.rvBusList.isNestedScrollingEnabled = false
-        binding.rvBusList.adapter = mAdapter
-
-        appViewModel!!.isGetBusList(isAccessToken!!, this)
-
-    }
-
-    override fun onClick(p0: View?) {
-
     }
 
     override fun onResume() {
         super.onResume()
-        isGetBusList()
+        load()
     }
 
-    override fun OnBusClick(data: BusListData,status: String) {
-        val intent = Intent(this, LiveBusTracking::class.java)
-        intent.putExtra("bus_data", data)
-        intent.putExtra("status", status)
-        Log.d("LiveBusTracking", "BusListStatus = $status")
-        startActivity(intent)
+    private fun load() {
+        Constant.showLoading(this)
+        appViewModel?.isGetBusList(busAccessToken().orEmpty(), this)
     }
 
-    override fun onCustomClick(data: BusListData, status: String) {
-        val intent = Intent(this, LiveBusTracking::class.java)
-        intent.putExtra("bus_data", data)
-        intent.putExtra("status", status)
-        Log.d("LiveBusTracking", "BusListStatus = $status")
-        startActivity(intent)
+    private fun onLoaded(answer: getBusList?) {
+        Constant.hideLoading(this)
+        val found = answer?.takeIf { it.status }?.data.orEmpty()
+        when {
+            answer == null -> {
+                binding.lytEmpty.showSign(
+                    getString(R.string.Something_went_wrong_Please_try_again), icon = R.drawable.ic_sc_bus_duo,
+                    onTryAgain = ::load
+                )
+                showOnly(binding.lytEmpty.root)
+            }
+
+            found.isEmpty() -> {
+                binding.tvNothing.text =
+                    answer.message.takeUnless { it.isNullOrBlank() } ?: getString(R.string.no_data_found)
+                showOnly(binding.lytNothing)
+            }
+
+            else -> {
+                showRoutes(found)
+                showOnly(binding.lytRoutes)
+            }
+        }
     }
 
+    /** The page loads again after every return: the same routes stay as the user left them. */
+    private fun showRoutes(found: List<BusListData>) {
+        if (found == routes) return
+        routes = found
+        binding.lytRoutes.removeAllViews()
+        // the tracking company of the school; only the own tracking of the app has stops
+        val hasStops = SharedPreference.getChildDetails(this)?.gps_type.equals(OWN_TRACKING, ignoreCase = true)
+        found.forEach { route ->
+            BusListItemBinding.inflate(layoutInflater, binding.lytRoutes, true)
+                .show(route, hasStops) { journey -> track(route, journey) }
+        }
+    }
+
+    private fun showOnly(part: View) {
+        binding.scrollRoutes.isVisible = part !== binding.lytEmpty.root
+        binding.lytEmpty.root.isVisible = part === binding.lytEmpty.root
+        binding.lytRoutes.isVisible = part === binding.lytRoutes
+        binding.lytNothing.isVisible = part === binding.lytNothing
+    }
+
+    private fun track(route: BusListData, journey: String) = startActivity(
+        Intent(this, LiveBusTracking::class.java)
+            .putExtra(LiveBusTracking.EXTRA_BUS, route)
+            .putExtra(LiveBusTracking.EXTRA_JOURNEY, journey)
+    )
+
+    private companion object {
+        const val OWN_TRACKING = "school_chimes" // gps_type of the child
+    }
 }

@@ -1307,6 +1307,13 @@
     <string name="Thank_you_for_traveling_with_us">எங்களுடன் பயணம் செய்ததற்கு நன்றி!</string>
     <string name="live">நேரலை</string>
     <string name="next_stop">அடுத்த நிறுத்தம்</string>
+    <string name="bus_pickup_bus">ஏற்றும் பேருந்து</string>
+    <string name="bus_drop_bus">இறக்கும் பேருந்து</string>
+    <string name="bus_pickup_route">ஏற்றும் வழித்தட விவரங்கள்</string>
+    <string name="bus_drop_route">இறக்கும் வழித்தட விவரங்கள்</string>
+    <string name="bus_route_progress">வழித்தட முன்னேற்றம்</string>
+    <string name="bus_show_bus">வரைபடத்தில் பேருந்தைக் காட்டு</string>
+    <string name="bus_trip_completed">பயணம் முடிந்தது</string>
     <string name="sections">பிரிவுகள்</string>
     <string name="details">விவரங்கள்</string>
     <string name="fills_all_tests_from_that_subject_into_this_section">அந்தப் பாடத்தின் அனைத்து தேர்வுகளையும் இந்தப் பிரிவில் நிரப்புகிறது</string>

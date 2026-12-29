@@ -41,6 +41,12 @@ enum class GhostRows(
     /** Library: a book that went out or came back, and its day. */
     LOANS(R.dimen.seventy_four, listOf(0.86f, 0.66f, 0.92f, 0.74f, 0.8f), listOf(0.44f, 0.36f, 0.5f, 0.4f, 0.34f)),
 
+    /** Bus: the time, the line of the route, and the stop. */
+    STOPS(
+        R.dimen.seventy_six,
+        listOf(0.62f, 0.48f, 0.7f, 0.55f, 0.64f, 0.5f, 0.6f), listOf(0.4f, 0.34f, 0.46f, 0.3f, 0.42f, 0.36f, 0.4f)
+    ),
+
     /** Fees: two rows of three pages. */
     PAGES(R.dimen.zero, emptyList())
 }
@@ -71,6 +77,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         super.onDraw(canvas)
         if (layoutDirection == LAYOUT_DIRECTION_RTL) canvas.scale(-1f, 1f, width / 2f, 0f)
         if (rows == GhostRows.PAGES) return drawPages(canvas)
+        if (rows == GhostRows.STOPS) return drawRoute(canvas)
         val rowHeight = resources.getDimension(rows.rowHeight)
         if (rows in ROWS_WITH_TOP_LINE) {
             use(R.color.sc_nav_hairline, alpha = 1f)
@@ -158,7 +165,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                 start - gap
             }
 
-            GhostRows.FILES, GhostRows.TASKS, GhostRows.PAGES -> end
+            GhostRows.FILES, GhostRows.TASKS, GhostRows.STOPS, GhostRows.PAGES -> end
         }
     }
 
@@ -234,6 +241,34 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         outline.pathEffect = null
     }
 
+    private fun drawRoute(canvas: Canvas) {
+        val rowHeight = resources.getDimension(rows.rowHeight)
+        val radius = resources.getDimension(R.dimen.seven)
+        val first = resources.getDimension(R.dimen.seven)
+        val second = resources.getDimension(R.dimen.twenty_two)
+        val timeEnd = gutter + resources.getDimension(R.dimen.sixty_two)
+        val stop = timeEnd + resources.getDimension(R.dimen.twenty_seven)
+        val start = timeEnd + resources.getDimension(R.dimen.fifty_four)
+        val room = width - gutter - start
+        rows.names.indices.forEach { row ->
+            val top = row * rowHeight
+            val alpha = 1f - row * MOST_FADED_STOP / rows.names.lastIndex
+            use(R.color.sc_radio_ring, alpha)
+            canvas.drawLine(timeEnd - resources.getDimension(R.dimen.fourty_six), top + first, timeEnd, top + first, outline)
+            canvas.drawLine(start, top + first, start + room * rows.names[row], top + first, outline)
+            canvas.drawCircle(stop, top + radius + outline.strokeWidth, radius, outline)
+            page.rewind()
+            page.moveTo(stop, top + 2 * (radius + outline.strokeWidth))
+            page.lineTo(stop, top + rowHeight)
+            outline.pathEffect = dashes
+            canvas.drawPath(page, outline)
+            outline.pathEffect = null
+            use(R.color.sc_nav_hairline, alpha)
+            canvas.drawLine(timeEnd - resources.getDimension(R.dimen.twenty_eight), top + second, timeEnd, top + second, outline)
+            canvas.drawLine(start, top + second, start + room * rows.details[row], top + second, outline)
+        }
+    }
+
     private fun use(color: Int, alpha: Float) {
         outline.color = ContextCompat.getColor(context, color)
         outline.alpha = (alpha * OPAQUE).toInt()
@@ -242,6 +277,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
     private companion object {
         const val OPAQUE = 255
         const val MOST_FADED = 0.75f // of the last row
+        const val MOST_FADED_STOP = 0.87f
         const val PAGES_IN_ROW = 3
         const val HALF_TURN = 180f
         val ROWS_WITH_TOP_LINE = setOf(GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS)

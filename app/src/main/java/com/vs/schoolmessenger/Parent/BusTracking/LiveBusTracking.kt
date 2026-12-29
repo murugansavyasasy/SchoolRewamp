@@ -1,9 +1,8 @@
 package com.vs.schoolmessenger.Parent.BusTracking
 
-import com.vs.schoolmessenger.Utils.AppColors
-
 import android.Manifest
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -16,9 +15,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.Log
-import android.view.Gravity
-import android.annotation.SuppressLint
 import android.view.View
 import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
@@ -26,32 +22,33 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.createBitmap
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
 import com.vs.schoolmessenger.Parent.BusTracking.Model.BusList.BusListData
-import androidx.core.content.res.ResourcesCompat
-import com.vs.schoolmessenger.R
-import org.maplibre.android.location.LocationComponentActivationOptions
-import org.maplibre.android.location.LocationComponentOptions
-import org.maplibre.android.location.modes.CameraMode
-import org.maplibre.android.location.modes.RenderMode
-import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Parent.BusTracking.Model.LiveBus.BusStop
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
+import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Homework.HomeworkPopups
+import com.vs.schoolmessenger.School.Library.LibUtils
+import com.vs.schoolmessenger.School.QuizExam.showSign
+import com.vs.schoolmessenger.Utils.AppColors
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.LiveBusTrackingBinding
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlin.concurrent.thread
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
 import org.json.JSONObject
 import org.maplibre.android.MapLibre
 import org.maplibre.android.annotations.IconFactory
@@ -61,43 +58,35 @@ import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.location.LocationComponentActivationOptions
+import org.maplibre.android.location.LocationComponentOptions
+import org.maplibre.android.location.modes.CameraMode
+import org.maplibre.android.location.modes.RenderMode
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.OnMapReadyCallback
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.layers.LineLayer
-import org.maplibre.android.style.layers.PropertyFactory.lineColor
-import org.maplibre.android.style.layers.PropertyFactory.lineCap
-import org.maplibre.android.style.layers.PropertyFactory.lineJoin
-import org.maplibre.android.style.layers.PropertyFactory.lineWidth
-import org.maplibre.android.style.layers.PropertyFactory.lineOpacity
-import org.maplibre.android.style.layers.PropertyFactory.lineBlur
 import org.maplibre.android.style.layers.Property
+import org.maplibre.android.style.layers.PropertyFactory.lineBlur
+import org.maplibre.android.style.layers.PropertyFactory.lineCap
+import org.maplibre.android.style.layers.PropertyFactory.lineColor
+import org.maplibre.android.style.layers.PropertyFactory.lineJoin
+import org.maplibre.android.style.layers.PropertyFactory.lineOpacity
+import org.maplibre.android.style.layers.PropertyFactory.lineWidth
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.LineString
 import org.maplibre.geojson.Point
-import java.net.HttpURLConnection
-import java.net.URL
-import kotlin.concurrent.thread
-import kotlin.math.atan2
-import kotlin.math.cos
-import kotlin.math.sin
 
-class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
-    View.OnClickListener, OnMapReadyCallback {
+class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(), OnMapReadyCallback {
 
     private lateinit var map: MapLibreMap
     private lateinit var mapView: MapView
 
-    private lateinit var bottomSheetBehavior: BottomSheetBehavior<LinearLayout>
+    private lateinit var sheet: BusProgressSheet
+    private val icons by lazy { BusMapIcons(this) }
 
-    private var msg_id: Int = -1
-    private var headerId: String? = null
-    private var receiverId: String? = null
-    private var menu_name: String? = null
-    private var fromNotification: Boolean = false
     private var isApiCalled = false
-    var userDetails: UserDetails? = null
     private var isSettingsOpened = false
     private var isAccessToken: String? = null
     private var appViewModel: App? = null
@@ -124,8 +113,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
 
     private val POLL_INTERVAL_MS = 3_000L
 
-    private var lastStopReachedCount = 0
-    private val LAST_STOP_CONFIRM_COUNT = 1
     private val locationPollHandler = Handler(Looper.getMainLooper())
     private val locationPollRunnable = object : Runnable {
         override fun run() {
@@ -135,9 +122,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
     }
     private var isMapReady = false
 
-    private val Int.dp: Int get() = (this * resources.displayMetrics.density).toInt()
-    private val Float.dp: Float get() = (this * resources.displayMetrics.density)
-
     private val STOP_RADIUS_METERS = 150.0
     private val LAST_STOP_RADIUS_METERS = 200.0
     private var isTripCompleted = false
@@ -146,22 +130,12 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
 
     private var savedInstanceStateRef: Bundle? = null
 
-    private val myStop: BusStop?
-        get() = stops.firstOrNull { it.isMyStop }
-
     // Road-polyline index nearest to each stop, used to floor/anchor progress
     private val stopRoadIndices = mutableListOf<Int>()
 
-    // Bus icon rotation tracking
-    private var lastIconBearing = -1f
-    private val MIN_BEARING_DELTA = 5f      // degrees — ignore tiny GPS-noise heading changes
+    // Driving direction, the map turns to it
+    private var lastBearing = 0f
     private val MIN_MOVE_DISTANCE_M = 3.0   // meters — ignore bearing calc if bus barely moved
-
-    // If ic_bus_svg_maker artwork doesn't point "north" by default, adjust this offset
-    private val BUS_ICON_ROTATION_OFFSET = 0f
-
-    var isChildDetails: ChildDetails? = null
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         MapLibre.getInstance(this)
@@ -177,46 +151,27 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         super.setupViews()
 
         busData = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableExtra("bus_data", BusListData::class.java)
+            intent.getParcelableExtra(EXTRA_BUS, BusListData::class.java)
         } else {
             @Suppress("DEPRECATION")
-            intent.getParcelableExtra("bus_data")
+            intent.getParcelableExtra(EXTRA_BUS)
         }
 
-        journeyStatus = intent.getStringExtra("status")?.uppercase()
-
-        Log.d("LiveBusTracking", "━━━ onCreate ━━━")
-        Log.d("LiveBusTracking", "vehicleId  = ${busData?.vehicle_id}")
-        Log.d("LiveBusTracking", "vehicleNo  = ${busData?.vehicle_no}")
-        Log.d("LiveBusTracking", "routeId    = ${busData?.route_id}")
-        Log.d("LiveBusTracking", "journeyStatus = $journeyStatus")
-        Log.d("LiveBusTracking", "stoppingPoints count = ${busData?.stopping_points?.size}")
-
+        journeyStatus = intent.getStringExtra(EXTRA_JOURNEY)?.uppercase()
         buildStopsFromBusData()
-        Log.d("LiveBusTracking", "stops.size after build = ${stops.size}")
 
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
+        showParentHeader(
+            binding.toolbarLayout, binding.statusBarBackground, getString(R.string.live_bus_tracking),
+            isParent = Constant.isParentChoose
         )
-
-        isChildDetails = SharedPreference.getChildDetails(this)
-        isVendor  = isChildDetails?.gps_type
-
-        Log.d("LiveBusTracking", "isVendor = $isVendor")
-
-        isAccessToken = if (Constant.isParentChoose)
-            SharedPreference.getChildDetails(this)?.access_token
-        else
-            SharedPreference.getStaffDetails(this)?.access_token
-
-        binding.toolbarLayout.lblStudentName.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
+        isVendor = SharedPreference.getChildDetails(this)?.gps_type
+        isAccessToken = busAccessToken()
 
         mapView = binding.mapView
         appViewModel = ViewModelProvider(this)[App::class.java].apply { init() }
 
-        setupBottomSheet()
+        sheet = BusProgressSheet(binding, stops)
+        sheet.show(busData, onRefresh = ::isGetLatestGeoLocation)
         setupMapGestureListeners()
         setupScreen()
 
@@ -226,7 +181,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 val lat = loc.latitude.toDoubleOrNull() ?: return@observe
                 val lng = loc.longitude.toDoubleOrNull() ?: return@observe
 
-                Log.d("LiveBusTracking", "Bus update → lat=$lat, lng=$lng, speed=${loc.speed}")
 
                 if (isMapReady) {
                     val newLatLng = LatLng(lat, lng)
@@ -234,8 +188,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                     smoothMoveBusToLocation(newLatLng)
                     checkStopReached(Point.fromLngLat(lng, lat))
                 }
-            } else {
-                Log.w("LiveBusTracking", "Geo-location response empty/failed: ${response?.message}")
             }
         }
     }
@@ -273,23 +225,13 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
 
         if (alreadyCompletedIndex >= 0) {
             currentStopIndex = alreadyCompletedIndex
-            Log.d(
-                "LiveBusTracking",
-                "syncInitialStopProgress: bus near stop[$cappedClosestIndex] " +
-                        "→ marking stops 0..$alreadyCompletedIndex as completed"
-            )
-            renderStopTimeline(currentStopIndex)
+            sheet.showProgress(currentStopIndex)
 
             // Snap polyline floor too, so the route line isn't stuck at 0
             // until roadCoords + the first poll settle.
             if (currentStopIndex in stopRoadIndices.indices) {
                 busIndex = busIndex.coerceAtLeast(stopRoadIndices[currentStopIndex])
             }
-        } else {
-            Log.d(
-                "LiveBusTracking",
-                "syncInitialStopProgress: bus near first stop, nothing to pre-mark"
-            )
         }
     }
 
@@ -301,47 +243,24 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
     }
     private fun buildStopsFromBusData() {
         val points = busData?.stopping_points
-        if (points.isNullOrEmpty()) {
-            Log.w("LiveBusTracking", "No stopping_points in BusListData – stops list is empty")
-            return
-        }
+        if (points.isNullOrEmpty()) return
+        val matchedPoint = points.firstOrNull { it.journey_type.equals(journeyStatus, ignoreCase = true) }
+            ?: points.first()
+        val journeyStops = matchedPoint.stops.orEmpty()
 
-        val matchedPoint = if (!journeyStatus.isNullOrEmpty()) {
-            points.firstOrNull { it.journey_type.equals(journeyStatus, ignoreCase = true) }
-                ?: run {
-                    Log.w(
-                        "LiveBusTracking",
-                        "No stopping_point matched journeyStatus='$journeyStatus'. " +
-                                "Available types: ${points.map { it.journey_type }}. " +
-                                "Falling back to first entry."
-                    )
-                    points.first()
-                }
-        } else {
-            Log.w("LiveBusTracking", "journeyStatus is null/empty – using first stopping_point")
-            points.first()
-        }
-
-        stops = matchedPoint.stops.mapIndexed { idx, s ->
+        stops = journeyStops.mapIndexed { idx, s ->
             BusStop(
-                id = s.stop_id,
-                name = s.stop_name,
-                time = s.stop_time,
+                id = s.stop_id.orEmpty(),
+                name = s.stop_name.orEmpty(),
+                time = s.stop_time.orEmpty(),
                 lat = parseCoordinate(s.latitude) ?: 0.0,
                 lng = parseCoordinate(s.longitude) ?: 0.0,
                 isFirst = idx == 0,
-                isLast = idx == matchedPoint.stops.lastIndex,
+                isLast = idx == journeyStops.lastIndex,
                 isMyStop = s.is_my_stop
             )
         }
 
-        Log.d(
-            "LiveBusTracking",
-            "myStop = ${stops.firstOrNull { it.isMyStop }?.name ?: "NOT FOUND"}"
-        )
-        stops.forEachIndexed { i, s ->
-            Log.d("LiveBusTracking", "  stop[$i] ${s.name} → (${s.lat}, ${s.lng})")
-        }
     }
 
 
@@ -363,8 +282,8 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
 
 
     private fun isGetLatestGeoLocation() {
-        appViewModel!!.isgetgeolocation(
-            isAccessToken!!,
+        appViewModel?.isgetgeolocation(
+            isAccessToken.orEmpty(),
             Constant.getAndroidSecureId(this),
             busData?.vehicle_reg_no.toString(),
             busData?.route_id.toString(),
@@ -397,216 +316,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 )
             }
         }
-    }
-
-
-    private fun setupBottomSheet() {
-        bottomSheetBehavior = BottomSheetBehavior.from(binding.bottomSheet)
-        bottomSheetBehavior.peekHeight = resources.getDimensionPixelSize(R.dimen.three_twenty)
-        bottomSheetBehavior.isHideable = false
-        bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
-
-        populateBusInfoCard()
-
-        binding.imgRefresh.setOnClickListener {
-
-            binding.imgRefresh.startAnimation(
-                android.view.animation.RotateAnimation(
-                    0f, 360f,
-                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f,
-                    android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f
-                ).apply {
-                    duration = 600
-                    interpolator = android.view.animation.DecelerateInterpolator()
-                }
-            )
-            isGetLatestGeoLocation()
-        }
-
-        renderStopTimeline(-1)
-    }
-
-
-
-
-    private fun populateBusInfoCard() {
-        Log.d("BottomSheet", "populateBusInfoCard: busData=$busData stops=${stops.size}")
-        val data = busData ?: run { Log.e("BottomSheet", "❌ busData NULL"); return }
-
-        binding.tvBusNumber.text = data.vehicle_no?.let { "Bus - $it" } ?: "Bus"
-        binding.tvRouteName.text = buildString {
-            val from = stops.firstOrNull()?.name ?: data.stop_name ?: ""
-            val to = stops.lastOrNull()?.name ?: ""
-            if (from.isNotBlank() && to.isNotBlank()) append("$from  →  $to")
-            else append(data.route_name ?: "")
-        }
-
-        binding.tvFromStop.text = stops.firstOrNull()?.name ?: "—"
-        binding.tvFromTime.text = stops.firstOrNull()?.time ?: ""
-        binding.tvToStop.text = stops.lastOrNull()?.name ?: "—"
-        binding.tvToTime.text = stops.lastOrNull()?.time ?: ""
-
-        Log.d("BottomSheet", "✅ tvBusNumber=${binding.tvBusNumber.text}")
-        Log.d("BottomSheet", "✅ tvFromStop =${binding.tvFromStop.text}")
-        Log.d("BottomSheet", "✅ tvToStop   =${binding.tvToStop.text}")
-
-        updateNextStopLabel(-1)
-    }
-
-    private fun updateNextStopLabel(reachedIndex: Int) {
-        val nextIdx = reachedIndex + 1
-        binding.tvNextStop.text =
-            if (nextIdx < stops.size) stops[nextIdx].name
-            else stops.lastOrNull()?.name ?: "—"
-    }
-
-
-    private fun renderStopTimeline(reachedIndex: Int) {
-        Log.d("BottomSheet", "━━━ renderStopTimeline(reachedIndex=$reachedIndex) ━━━")
-        Log.d("BottomSheet", "stops.size = ${stops.size}")
-
-        val container = binding.routeStopsContainer
-
-        fun cancelAnimatorsInView(view: View) {
-            (view.tag as? ValueAnimator)?.cancel()
-            if (view is android.view.ViewGroup) {
-                for (i in 0 until view.childCount) cancelAnimatorsInView(view.getChildAt(i))
-            }
-        }
-        for (i in 0 until container.childCount) cancelAnimatorsInView(container.getChildAt(i))
-        container.removeAllViews()
-
-        if (stops.isEmpty()) {
-            Log.e("BottomSheet", "❌ stops is EMPTY — timeline will not render!")
-            return
-        }
-
-        updateNextStopLabel(reachedIndex)
-
-        stops.forEachIndexed { index, stop ->
-            val isReached = index <= reachedIndex
-            val isCurrent = index == reachedIndex
-            val isLast = index == stops.lastIndex
-
-            Log.d(
-                "BottomSheet",
-                "  stop[$index] '${stop.name}' isReached=$isReached isCurrent=$isCurrent"
-            )
-
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-            }
-
-            val indicatorSize = 32.dp
-
-            val indicatorView: View = when {
-                isCurrent -> ImageView(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(indicatorSize, indicatorSize)
-                    setImageResource(R.drawable.bussvg)
-                    startPulseAnimation(this)
-                }
-
-                isReached -> ImageView(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(indicatorSize, indicatorSize)
-                    setImageResource(R.drawable.ic_stop_reached)
-                }
-
-                else -> View(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(indicatorSize, indicatorSize)
-                    background = ContextCompat.getDrawable(
-                        this@LiveBusTracking, R.drawable.stop_circle_bg
-                    )
-                }
-            }
-            row.addView(indicatorView)
-
-            row.addView(TextView(this).apply {
-                layoutParams = LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                ).also { it.marginStart = 14.dp }
-                text = stop.name
-                textSize = if (isCurrent) 16f else 15f
-                setTextColor(
-                    when {
-                        isCurrent -> ContextCompat.getColor(
-                            this@LiveBusTracking,
-                            R.color.PrimaryColor
-                        )
-                        isReached -> ContextCompat.getColor(
-                            this@LiveBusTracking,
-                            android.R.color.black
-                        )
-                        else -> AppColors.get(R.color.light_gray_6)
-                    }
-                )
-                setTypeface(
-                    typeface,
-                    if (isCurrent) android.graphics.Typeface.BOLD
-                    else android.graphics.Typeface.NORMAL
-                )
-            })
-
-            if (isCurrent) {
-                row.addView(TextView(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.WRAP_CONTENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                    )
-                    text = context.getString(R.string.now)
-                    textSize = 12f
-                    setTextColor(Color.WHITE)
-                    setTypeface(typeface, android.graphics.Typeface.BOLD)
-                    background = createNowBadgeBackground()
-                    setPadding(0, 4.dp, 0, 4.dp)
-                })
-            }
-
-            container.addView(row)
-
-            if (!isLast) {
-                container.addView(View(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(3.dp, 32.dp).also {
-                        it.marginStart = ((indicatorSize / 2) - 1).dp
-                        it.topMargin = 0
-                    }
-                    setBackgroundColor(
-                        if (isReached) AppColors.get(R.color.green_pass)
-                        else AppColors.get(R.color.very_dark_gray3)
-                    )
-                })
-            }
-        }
-
-        Log.d("BottomSheet", "Timeline rendered: ${container.childCount} views added")
-    }
-
-
-    private fun createNowBadgeBackground(): android.graphics.drawable.Drawable =
-        android.graphics.drawable.GradientDrawable().apply {
-            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-            cornerRadius = 20f
-            setColor(AppColors.get(R.color.green_pass))
-        }
-
-
-    private fun startPulseAnimation(view: View) {
-        val animator = ValueAnimator.ofFloat(1f, 1.2f, 1f).apply {
-            duration = 900
-            repeatCount = ValueAnimator.INFINITE
-            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
-            addUpdateListener {
-                val scale = it.animatedValue as Float
-                view.scaleX = scale
-                view.scaleY = scale
-            }
-        }
-        animator.start()
-        view.tag = animator
     }
 
 
@@ -662,38 +371,41 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
     }
 
-    private fun showGpsEnableDialog() {
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.enable_location))
-            .setMessage(getString(R.string.location_services_must_be_enabled_to_track_the_bus))
-            .setCancelable(false)
-            .setPositiveButton(getString(R.string.enable)) { _, _ ->
-                isSettingsOpened = true
-                startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
-            }.show()
+    private fun showGpsEnableDialog() = askForLocation(
+        R.string.enable_location, R.string.location_services_must_be_enabled_to_track_the_bus, R.string.enable
+    ) {
+        isSettingsOpened = true
+        startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
     }
 
-    private fun showRetryPermissionDialog() {
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.permission_required))
-            .setMessage(getString(R.string.location_permission_is_required_for_live_bus_tracking))
-            .setCancelable(false)
-            .setPositiveButton(getString(R.string.retry)) { _, _ -> requestLocationPermission() }.show()
+    private fun showRetryPermissionDialog() = askForLocation(
+        R.string.permission_required, R.string.location_permission_is_required_for_live_bus_tracking, R.string.retry,
+        ::requestLocationPermission
+    )
+
+    private fun showPermissionSettingsDialog() = askForLocation(
+        R.string.permission_required, R.string.location_permission_is_permanently_denied_allow_it_in_settings,
+        R.string.open_settings
+    ) {
+        isSettingsOpened = true
+        startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(Uri.fromParts("package", packageName, null))
+        )
     }
 
-    private fun showPermissionSettingsDialog() {
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.permission_required))
-            .setMessage(getString(R.string.location_permission_is_permanently_denied_allow_it_in_settings))
-            .setCancelable(false)
-            .setPositiveButton(getString(R.string.open_settings)) { _, _ ->
-                isSettingsOpened = true
-                startActivity(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                        data = Uri.fromParts("package", packageName, null)
-                    }
-                )
-            }.show()
+    private fun askForLocation(
+        @StringRes title: Int, @StringRes text: Int, @StringRes button: Int, onButton: () -> Unit
+    ) = HomeworkPopups.show(this) { popup, dialog ->
+        dialog.setCancelable(false)
+        EventPopups.showSign(popup, R.drawable.ic_sc_map_pin_fill)
+        popup.lblPopupTitle.setText(title)
+        popup.lblPopupText.setText(text)
+        popup.btnPopupCancel.isVisible = false
+        popup.btnPopupYes.setText(button)
+        popup.btnPopupYes.setOnClickListener {
+            dialog.dismiss()
+            onButton()
+        }
     }
 
 
@@ -701,14 +413,14 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         appViewModel?.isGetLiveBusData?.observe(this) { response ->
             Constant.hideLoading(this)
             if (response?.status == true && !response.data.isNullOrEmpty()) {
-                binding.lytList.visibility = View.GONE
+                binding.lytEmpty.root.isVisible = false
                 binding.WVLiveBus.visibility = View.VISIBLE
-                binding.toolbarLayout.lblStudentSection.text = response.data[0].thing_id ?: ""
+                response.data[0].thing_id?.let { binding.toolbarLayout.lblSchoolName.showOrHide(it) }
                 setupWebView(response.data[0].tracking_url ?: "")
+            } else if (response == null) {
+                showError(getString(R.string.Something_went_wrong_Please_try_again), onTryAgain = ::isLiveBus)
             } else {
-                binding.WVLiveBus.visibility = View.GONE
-                binding.lytList.visibility = View.VISIBLE
-                binding.txtNoData.text = response?.message ?: getString(R.string.no_data_found)
+                showError(response.message.takeUnless { it.isNullOrBlank() } ?: getString(R.string.no_data_found))
             }
         }
     }
@@ -757,12 +469,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
             override fun onConsoleMessage(
                 consoleMessage: android.webkit.ConsoleMessage?
             ): Boolean {
-                Log.d(
-                    "WebViewConsole",
-                    "[${consoleMessage?.messageLevel()}] " +
-                            "${consoleMessage?.message()} " +
-                            "@ line ${consoleMessage?.lineNumber()}"
-                )
                 return true
             }
 
@@ -785,7 +491,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                         request: WebResourceRequest?
                     ): Boolean {
                         request?.url?.toString()?.let { newUrl ->
-                            Log.d("WebViewConsole", "window.open → $newUrl")
                             binding.WVLiveBus.loadUrl(newUrl)
                         }
                         return true
@@ -814,7 +519,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                     url.startsWith("http://")
                 ) {
                     val httpsUrl = url.replace("http://", "https://")
-                    Log.d("WebViewConsole", "Rewriting HTTP → HTTPS: $httpsUrl")
 
                     return try {
                         val connection =
@@ -847,11 +551,9 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                                 connection.inputStream
                             )
                         } else {
-                            Log.w("WebViewConsole", "HTTPS rewrite got $responseCode for $httpsUrl")
                             null
                         }
                     } catch (e: Exception) {
-                        Log.e("WebViewConsole", "HTTP→HTTPS rewrite failed: ${e.message}")
                         null
                     }
                 }
@@ -864,7 +566,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 request: WebResourceRequest?
             ): Boolean {
                 val url = request?.url?.toString() ?: return false
-                Log.d("WebViewConsole", "shouldOverrideUrlLoading → $url")
 
                 return when {
                     url.startsWith("intent://") -> {
@@ -874,7 +575,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                                 startActivity(intent)
                             }
                         } catch (e: Exception) {
-                            Log.e("WebViewConsole", "Intent parse failed: ${e.message}")
                         }
                         true
                     }
@@ -897,12 +597,10 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
             }
 
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
-                Log.d("WebViewConsole", "onPageStarted → $url")
                 Constant.showLoading(this@LiveBusTracking)
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
-                Log.d("WebViewConsole", "onPageFinished → $url")
                 Constant.hideLoading(this@LiveBusTracking)
 
                 view?.postDelayed({
@@ -970,10 +668,8 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 error: WebResourceError?
             ) {
                 if (request?.isForMainFrame == true) {
-                    Log.e("WebViewConsole",
-                        "Main frame error: ${error?.description} for ${request.url}")
                     Constant.hideLoading(this@LiveBusTracking)
-                    showWebViewError()
+                    showError(getString(R.string.Something_went_wrong_Please_try_again), onTryAgain = ::isLiveBus)
                 }
             }
 
@@ -982,8 +678,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 request: WebResourceRequest?,
                 errorResponse: android.webkit.WebResourceResponse?
             ) {
-                Log.w("WebViewConsole",
-                    "HTTP ${errorResponse?.statusCode} for ${request?.url}")
             }
         }
 
@@ -991,33 +685,15 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
     }
 
 
-    private fun showWebViewError() {
+    private fun showError(message: String, onTryAgain: (() -> Unit)? = null) {
         binding.WVLiveBus.visibility = View.GONE
-        binding.lytList.visibility = View.VISIBLE
-        binding.txtNoData.text = getString(R.string.Something_went_wrong_Please_try_again)
+        binding.lytEmpty.showSign(message, icon = R.drawable.ic_sc_bus_duo, onTryAgain = onTryAgain)
     }
 
     private fun isLiveBus() {
-        Log.d("LiveBus", "isLiveBus() called")
-        Log.d("LiveBus", "AccessToken: $isAccessToken")
-        Log.d("LiveBus", "JourneyStatus: ${journeyStatus.toString()}")
-
         Constant.showLoading(this)
-
-        appViewModel?.isLiveBus(
-            isAccessToken!!,
-            journeyStatus.toString(),
-            this
-        )
-
-        Log.d("LiveBus", "isLiveBus API request initiated")
+        appViewModel?.isLiveBus(isAccessToken.orEmpty(), journeyStatus.toString(), this)
     }
-
-    override fun onClick(v: View?) {
-
-    }
-
-
 
     override fun onMapReady(mapLibreMap: MapLibreMap) {
         map = mapLibreMap
@@ -1025,7 +701,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         map.uiSettings.isAttributionEnabled = false
         map.uiSettings.isCompassEnabled = true
 
-        Log.d("MapLibre", "onMapReady called — loading style")
 
         map.addOnCameraMoveStartedListener { reason ->
             if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) {
@@ -1037,7 +712,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         map.setStyle(
             Style.Builder().fromUri("https://tiles.openfreemap.org/styles/bright"),
             Style.OnStyleLoaded { style ->
-                Log.d("MapLibre", "✅ Style loaded successfully")
                 isMapReady = true
                 addStopPins()
                 setupRouteLayers()
@@ -1045,52 +719,16 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 isFirstFit = true
                 startLocationPolling()
                 enableUserLocationDisplay()
-                Log.d("LiveBusTracking", "locationComponentActive=$isLocationComponentActive")   // safe — reads our own flag, not the SDK's internal state
             }
         )
     }
-
-    private fun vectorToBitmap(
-        drawableRes: Int,
-        width: Int,
-        height: Int,
-        rotationDegrees: Float = 0f
-    ): Bitmap {
-        val drawable = ContextCompat.getDrawable(this, drawableRes)
-            ?: return createBitmap(width, height)
-        drawable.setBounds(0, 0, width, height)
-
-        val bmp = createBitmap(width, height)
-        val canvas = android.graphics.Canvas(bmp)
-
-        if (rotationDegrees != 0f) {
-            canvas.save()
-            canvas.rotate(rotationDegrees, width / 2f, height / 2f)
-            drawable.draw(canvas)
-            canvas.restore()
-        } else {
-            drawable.draw(canvas)
-        }
-
-        return bmp
-    }
-
-    private fun scaledBusIcon(bearing: Float = 0f) = IconFactory.getInstance(this)
-        .fromBitmap(
-            vectorToBitmap(
-                R.drawable.ic_bus_svg_maker,
-                50.dp, 50.dp,
-                bearing + BUS_ICON_ROTATION_OFFSET
-            )
-        )
-
 
     private fun addStopPins() {
         if (stops.isEmpty()) return
 
         stops.forEach { stop ->
             val icon = IconFactory.getInstance(this)
-                .fromBitmap(createStopMarkerBitmap(stop.name))
+                .fromBitmap(icons.stop(stop.name, stop.isMyStop))
 
             map.addMarker(
                 MarkerOptions()
@@ -1108,100 +746,15 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
     }
 
 
-    private fun createStopMarkerBitmap(stopName: String): Bitmap {
-        val density = resources.displayMetrics.density
-
-        val textSizePx = 36f
-        val horizontalPadding = (20 * density)
-        val verticalPadding = (10 * density)
-        val cornerRadius = 14f * density
-        val pinWidth = (28 * density).toInt()
-        val pinHeight = (34 * density).toInt()
-        val bubbleBottomMargin = (4 * density)
-
-        val textPaint = android.graphics.Paint().apply {
-            color = AppColors.get(R.color.notification_body)
-            textSize = textSizePx
-            isAntiAlias = true
-            textAlign = android.graphics.Paint.Align.CENTER
-            typeface = ResourcesCompat.getFont(this@LiveBusTracking, R.font.app_font_bold)
-        }
-
-        val textWidth = textPaint.measureText(stopName)
-        val bubbleWidth = textWidth + horizontalPadding * 2
-        val bubbleHeight = textSizePx + verticalPadding * 2
-
-        val totalWidth = bubbleWidth.toInt().coerceAtLeast(pinWidth)
-        val totalHeight = (bubbleHeight + bubbleBottomMargin + pinHeight).toInt()
-
-        val bitmap = Bitmap.createBitmap(totalWidth, totalHeight, Bitmap.Config.ARGB_8888)
-        val canvas = android.graphics.Canvas(bitmap)
-
-        val shadowPaint = android.graphics.Paint().apply {
-            color = AppColors.get(R.color.color_33000000)
-            isAntiAlias = true
-        }
-        canvas.drawRoundRect(
-            android.graphics.RectF(
-                horizontalPadding / 2,
-                verticalPadding / 2 + 3 * density,
-                bubbleWidth - horizontalPadding / 2,
-                bubbleHeight + 3 * density
-            ),
-            cornerRadius,
-            cornerRadius,
-            shadowPaint
-        )
-
-        val bgPaint = android.graphics.Paint().apply {
-            color = Color.WHITE
-            isAntiAlias = true
-        }
-        canvas.drawRoundRect(
-            android.graphics.RectF(0f, 0f, bubbleWidth, bubbleHeight),
-            cornerRadius,
-            cornerRadius,
-            bgPaint
-        )
-
-        val borderPaint = android.graphics.Paint().apply {
-            color = AppColors.get(R.color.color_bdbdbd)
-            style = android.graphics.Paint.Style.STROKE
-            strokeWidth = 1.5f * density
-            isAntiAlias = true
-        }
-        canvas.drawRoundRect(
-            android.graphics.RectF(0f, 0f, bubbleWidth, bubbleHeight),
-            cornerRadius,
-            cornerRadius,
-            borderPaint
-        )
-
-        val fontMetrics = textPaint.fontMetrics
-        val textY = bubbleHeight / 2f - (fontMetrics.ascent + fontMetrics.descent) / 2f
-        canvas.drawText(stopName, bubbleWidth / 2f, textY, textPaint)
-
-        val pin = ContextCompat.getDrawable(this, R.drawable.ic_location)
-        val pinLeft = ((totalWidth - pinWidth) / 2)
-        val pinTop = (bubbleHeight + bubbleBottomMargin).toInt()
-        pin?.setBounds(pinLeft, pinTop, pinLeft + pinWidth, pinTop + pinHeight)
-        pin?.draw(canvas)
-
-        return bitmap
-    }
-
-
     @SuppressLint("MissingPermission")
     private fun enableUserLocationDisplay() {
         val style = map.style ?: return
 
         if (!hasLocationPermission()) {
-            Log.w("LiveBusTracking", "Location permission not granted — skipping user dot")
             return
         }
 
         if (isLocationComponentActive) {
-            Log.d("LiveBusTracking", "LocationComponent already active — skipping re-activation")
             return
         }
 
@@ -1231,11 +784,9 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
             }
 
             isLocationComponentActive = true
-            Log.d("LiveBusTracking", "User location component enabled")
 
         } catch (e: Exception) {
             isLocationComponentActive = false
-            Log.w("LiveBusTracking", "Could not enable location component: ${e.message}")
         }
     }
 
@@ -1264,13 +815,17 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         map.setMaxZoomPreference(20.0)
     }
 
+    /** The pins and the bus stay readable on top of the route line. */
+    private fun Style.addBelowPins(layer: LineLayer) =
+        if (getLayer(PINS_LAYER) != null) addLayerBelow(layer, PINS_LAYER) else addLayer(layer)
+
     private fun setupRouteLayers() {
         val style = map.style ?: return
 
         style.addSource(GeoJsonSource("shadow-src"))
-        style.addLayer(
+        style.addBelowPins(
             LineLayer("shadow-layer", "shadow-src").withProperties(
-                lineColor("#000000"),
+                lineColor(AppColors.get(R.color.black)),
                 lineWidth(10f),
                 lineOpacity(0.15f),
                 lineBlur(4f),
@@ -1280,9 +835,9 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         )
 
         style.addSource(GeoJsonSource("completed-src"))
-        style.addLayer(
+        style.addBelowPins(
             LineLayer("completed-layer", "completed-src").withProperties(
-                lineColor("#BDBDBD"),
+                lineColor(AppColors.get(R.color.sc_radio_ring)),
                 lineWidth(6f),
                 lineCap(Property.LINE_CAP_ROUND),
                 lineJoin(Property.LINE_JOIN_ROUND)
@@ -1290,9 +845,9 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         )
 
         style.addSource(GeoJsonSource("remaining-src"))
-        style.addLayer(
+        style.addBelowPins(
             LineLayer("remaining-layer", "remaining-src").withProperties(
-                lineColor("#4CAF50"),
+                lineColor(AppColors.get(R.color.sc_primary_strong)),
                 lineWidth(6f),
                 lineCap(Property.LINE_CAP_ROUND),
                 lineJoin(Property.LINE_JOIN_ROUND)
@@ -1316,17 +871,14 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
             }
             stopRoadIndices.add(closest)
         }
-        Log.d("LiveBusTracking", "stopRoadIndices computed: $stopRoadIndices")
     }
 
     private fun fetchRoute() {
         if (stops.size < 2) {
-            Log.w("LiveBusTracking", "fetchRoute: need ≥2 stops, have ${stops.size}")
             return
         }
         val path = stops.joinToString(";") { "${it.lng},${it.lat}" }
         val url = "${busData?.map_url_schoolchimes}$path?overview=full&geometries=geojson"
-        Log.d("LiveBusTracking", "Fetching OSRM route: $url")
 
         thread {
             try {
@@ -1344,20 +896,17 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 val response = stream.bufferedReader().use { it.readText() }
 
                 if (responseCode != HttpURLConnection.HTTP_OK) {
-                    Log.e("LiveBusTracking", "OSRM HTTP $responseCode: $response")
                     return@thread
                 }
 
                 val json = JSONObject(response)
                 val code = json.optString("code", "")
                 if (code != "Ok") {
-                    Log.e("LiveBusTracking", "OSRM error code: $code")
                     return@thread
                 }
 
                 val routesArray = json.optJSONArray("routes")
                 if (routesArray == null || routesArray.length() == 0) {
-                    Log.e("LiveBusTracking", "OSRM returned no routes")
                     return@thread
                 }
 
@@ -1371,7 +920,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                     val c = coords.getJSONArray(i)
                     fetchedCoords.add(Point.fromLngLat(c.getDouble(0), c.getDouble(1)))
                 }
-                Log.d("LiveBusTracking", "Route fetched: ${fetchedCoords.size} road coords")
 
                 runOnUiThread {
 
@@ -1391,9 +939,8 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 }
 
             } catch (e: Exception) {
-                Log.e("LiveBusTracking", "Route fetch error: ${e.message}", e)
                 runOnUiThread {
-                    Toast.makeText(this, "Route error: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.Something_went_wrong_Please_try_again, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -1411,10 +958,10 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         val bearing = if (movedDistance >= MIN_MOVE_DISTANCE_M) {
             bearingBetween(from, target).toFloat()
         } else {
-            lastIconBearing.takeIf { it >= 0f } ?: 0f
+            lastBearing
         }
 
-        val bearingChanged = kotlin.math.abs(bearing - lastIconBearing) >= MIN_BEARING_DELTA
+        lastBearing = bearing
 
         busAnimator?.cancel()
         busAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
@@ -1427,23 +974,15 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
                 val interpolated = LatLng(lat, lng)
 
                 if (busMarker == null) {
-                    lastIconBearing = bearing
                     busMarker = map.addMarker(
                         MarkerOptions()
                             .position(interpolated)
-                            .title("🚌 ${busData?.vehicle_no ?: getString(R.string.bus)}")
+                            .title(LibUtils.clean(busData?.vehicle_no) ?: getString(R.string.bus))
                             .snippet("${getString(R.string.Route)}: ${busData?.route_name ?: "—"}")
-                            .icon(scaledBusIcon(bearing))
+                            .icon(IconFactory.getInstance(this@LiveBusTracking).fromBitmap(icons.bus()))
                     )
                 } else {
                     busMarker!!.position = interpolated
-
-                    // Rotate the marker icon to face the direction of travel
-                    if (bearingChanged) {
-                        busMarker!!.icon = scaledBusIcon(bearing)
-                        map.updateMarker(busMarker!!)
-                        lastIconBearing = bearing
-                    }
                 }
 
                 if (isCameraFollowingBus) {
@@ -1501,7 +1040,6 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
     }
 
 
-
     private fun checkStopReached(busPoint: Point) {
         if (isTripCompleted) return
         if (stops.isEmpty()) return
@@ -1517,15 +1055,10 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         val radius = if (isLastStop || nextStop.isMyStop) LAST_STOP_RADIUS_METERS else STOP_RADIUS_METERS
 
         val distance = busLatLng.distanceTo(nextStopLatLng)
-        Log.d(
-            "LiveBusTracking",
-            "checkStopReached: next='${nextStop.name}' isMyStop=${nextStop.isMyStop} " +
-                    "distance=${distance}m radius=$radius"
-        )
 
         if (distance <= radius) {
             currentStopIndex = nextIndex
-            renderStopTimeline(currentStopIndex)
+            sheet.showProgress(currentStopIndex)
 
             // Snap the route line to this stop right away, instead of waiting
             // for the next animation frame / next poll to catch up.
@@ -1535,7 +1068,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
             updatePolylineSplit()
 
             if (currentStopIndex == 1) {
-                bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+                sheet.open()
             }
 
             // Unified completion check for BOTH PICKING and DROPPING
@@ -1550,32 +1083,16 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
         if (isFinishing || isDestroyed) return
         stopLocationPolling()
 
-        runOnUiThread {
-            binding.mapCoordinatorLayout.visibility = View.GONE
-            val dialogView = layoutInflater.inflate(R.layout.dialog_trip_completed, null)
-            val tvDescription = dialogView.findViewById<TextView>(R.id.tvDescription)
-            val btnDone = dialogView.findViewById<Button>(R.id.btnDone)
-
-            tvDescription.text = if (journeyStatus?.equals("DROPPING", ignoreCase = true) == true) {
-                getString(R.string.successfully_completed_thank_you_for_traveling_with_us_this_trip_has_been_completed_and_no_further_tracking_updates_are_available)
-            } else {
-                "${getString(R.string.Successfully_completed)} ${stops.size} ${getString(R.string.stops)}\n ${getString(R.string.Thank_you_for_traveling_with_us)}"
-            }
-
-            val dialog = AlertDialog.Builder(this)
-                .setView(dialogView)
-                .setCancelable(false)
-                .create()
-
-            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-
-            btnDone.setOnClickListener {
-                dialog.dismiss()
-                finish()
-            }
-
-            dialog.show()
+        binding.mapCoordinatorLayout.visibility = View.GONE
+        val message = if (journeyStatus == BusJourney.DROP) {
+            getString(R.string.successfully_completed_thank_you_for_traveling_with_us_this_trip_has_been_completed_and_no_further_tracking_updates_are_available)
+        } else {
+            "${getString(R.string.Successfully_completed)} ${stops.size} ${getString(R.string.stops)}\n${getString(R.string.Thank_you_for_traveling_with_us)}"
         }
+        HomeworkPopups.success(this, message, decorate = { popup ->
+            EventPopups.showSign(popup, R.drawable.ic_sc_bus_duo)
+            popup.lblPopupTitle.setText(R.string.bus_trip_completed)
+        }, onOk = ::finish)
     }
 
     private fun bearingBetween(from: LatLng, to: LatLng): Double {
@@ -1626,6 +1143,7 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
 
     override fun onDestroy() {
         stopLocationPolling()
+        sheet.stopPulse()
         busAnimator?.cancel()
         if (isVendor == "dhundhoo") {
             binding.WVLiveBus.apply {
@@ -1649,5 +1167,11 @@ class LiveBusTracking : BaseActivity<LiveBusTrackingBinding>(),
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         if (isVendor != "dhundhoo") mapView.onSaveInstanceState(outState)
+    }
+
+    companion object {
+        const val EXTRA_BUS = "bus_data"
+        const val EXTRA_JOURNEY = "status" // journey_type of the API
+        private const val PINS_LAYER = "org.maplibre.annotations.points" // the marker layer of the map library
     }
 }

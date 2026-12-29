@@ -18,5 +18,5 @@ data class BusListData(
     val tentative_pickup_time: String?,
     val tentative_drop_time: String?,
     val map_url_schoolchimes: String?,
-    val stopping_points: List<StoppingPoint>
+    val stopping_points: List<StoppingPoint>?
 ) : Parcelable

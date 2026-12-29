@@ -17,15 +17,18 @@ import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.databinding.SchoolSideToolBarBinding
 
-/** The light header of a parent page: [title] with the child's name and class under it. */
-fun BaseActivity<*>.showParentHeader(toolbar: SchoolSideToolBarBinding, statusBar: View, title: String) {
+/** The light header of a page: [title] with the child's name and class under it, or the school for the staff. */
+fun BaseActivity<*>.showParentHeader(
+    toolbar: SchoolSideToolBarBinding, statusBar: View, title: String, isParent: Boolean = true
+) {
     isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = statusBar)
     applyScLightHeader(statusBar)
     toolbar.imgBack.setOnClickListener { onBackPressed() }
     toolbar.lblParentToolBar.text = title
-    val child = SharedPreference.getChildDetails(this)?.nameAndClass(this)
-    toolbar.lblSchoolName.text = child
-    toolbar.lblSchoolName.isVisible = !child.isNullOrEmpty()
+    val owner = if (isParent) SharedPreference.getChildDetails(this)?.nameAndClass(this)
+    else SharedPreference.getStaffDetails(this)?.school_name
+    toolbar.lblSchoolName.text = owner
+    toolbar.lblSchoolName.isVisible = !owner.isNullOrBlank()
     toolbar.lblSchoolName.typeface = ResourcesCompat.getFont(this, R.font.app_font_medium)
     toolbar.lytTitleAndName.updateLayoutParams<ViewGroup.MarginLayoutParams> {
         marginEnd = resources.getDimensionPixelSize(R.dimen.fourty) // a long name stays clear of the search icon

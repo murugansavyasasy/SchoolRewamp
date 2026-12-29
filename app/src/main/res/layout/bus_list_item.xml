@@ -1,484 +1,192 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One route of the child: bus, own stop with its times, the live map of both journeys, and all stops (BusLook.kt) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/ten"
-    android:elevation="@dimen/five"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="@dimen/ten">
+    android:orientation="vertical">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/fifteen">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/ten"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/eighteen">
+
+        <ImageView
+            android:layout_width="@dimen/fifty_two"
+            android:layout_height="@dimen/fifty_two"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:background="@drawable/sc_soft_box"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/twele"
+            android:src="@drawable/ic_sc_bus_duo" />
 
         <LinearLayout
-            android:id="@+id/lnrBusDetails"
-            android:layout_width="@dimen/zero"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:weightSum="1"
-            app:layout_constraintBottom_toTopOf="@+id/lnrCurrentBusStop"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-            <ImageView
-                android:layout_width="@dimen/thirty_five"
-                android:layout_height="@dimen/thirty_five"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:backgroundTint="@color/PrimaryColor"
-                android:padding="@dimen/ten"
-                android:src="@drawable/bus_icon"
-                android:tint="@color/white" />
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
+            <TextView
+                android:id="@+id/tvRoute"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:textSize="@dimen/twenty_sp"
+                tools:text="Adyar – Velachery" />
 
-                <TextView
-                    android:id="@+id/lblPlace"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Place"
-                    android:textAlignment="viewStart"
-                    android:textSize="@dimen/fifteen_sp" />
-
-                <TextView
-                    android:id="@+id/lblRouteNo"
-                    style="@style/CustomTextStylePoppinsRegular"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Route #00"
-                    android:visibility="gone" />
-            </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/lblBusNo"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="@dimen/zero"
+            <TextView
+                android:id="@+id/tvBus"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:clickable="false"
-                android:focusable="false"
-                android:minWidth="@dimen/zero"
-                android:padding="@dimen/five"
-                android:text="Sample"
-                android:textColor="@color/PrimaryColor"
-                android:visibility="gone"
-                app:backgroundTint="@color/light_blue_8"
-                app:cornerRadius="@dimen/fifteen" />
+                android:layout_marginTop="@dimen/three"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_point_five_sp"
+                tools:text="Bus | TN 01 AB 1234" />
         </LinearLayout>
+    </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/lnrCurrentBusStop"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@drawable/rect_bg_light_green_radius"
-            android:backgroundTint="@color/light_blue_14"
-            android:gravity="center"
-            android:padding="@dimen/fifteen"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/lnrBusDetails">
-
-            <ImageView
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:background="@drawable/circle_bg"
-                android:backgroundTint="@color/PrimaryColor"
-                android:padding="@dimen/six"
-                android:src="@drawable/map_icon_5"
-                android:tint="@color/white" />
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/eight"
-                android:layout_weight="0.7"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/your_stop"
-                    android:textColor="@color/PrimaryColor" />
-
-                <TextView
-                    android:id="@+id/lblCurrentStop"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/three"
-                    android:text="Current Stop"
-                    android:textAlignment="viewStart"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="@dimen/twenty_five"
-                android:layout_height="@dimen/twenty_five"
-                android:layout_marginStart="@dimen/five"
-                android:src="@drawable/location_fill_icon"
-                android:tint="@color/PrimaryColor" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/lnrPickUpAndDrop"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:weightSum="1"
-            app:layout_constraintEnd_toEndOf="@+id/lnrCurrentBusStop"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/lnrCurrentBusStop">
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/ten"
-                android:layout_weight="0.5"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:backgroundTint="@color/mild_green"
-                android:orientation="vertical"
-                android:padding="@dimen/eight">
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:drawablePadding="@dimen/five"
-                    android:drawableStart="@drawable/carwavesup"
-                    android:drawableTint="@color/dark_milk_green"
-                    android:text="@string/pickup"
-                    android:textColor="@color/dark_milk_green" />
-
-                <TextView
-                    android:id="@+id/lblPickUpTime"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/eight"
-                    android:textAlignment="viewStart"
-                    android:drawablePadding="@dimen/five" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_weight="0.5"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:backgroundTint="@color/light_voilet_2"
-                android:orientation="vertical"
-                android:padding="@dimen/eight">
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:drawablePadding="@dimen/five"
-                    android:drawableStart="@drawable/carwavesdown"
-                    android:drawableTint="@color/dark_voilet_4"
-                    android:text="@string/drop"
-                    android:textAllCaps="true"
-                    android:textColor="@color/dark_voilet_4" />
-
-                <TextView
-                    android:id="@+id/lblDropTime"
-                    style="@style/CustomTextStylePoppinsBold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/eight"
-                    android:textAlignment="viewStart"
-                    android:drawablePadding="@dimen/five" />
-            </LinearLayout>
-        </LinearLayout>
+    <LinearLayout
+        android:id="@+id/lytMyStop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:orientation="vertical">
 
         <View
-            android:id="@+id/View1"
-            android:layout_width="@dimen/zero"
+            android:layout_width="match_parent"
             android:layout_height="@dimen/one"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@color/gray4"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/lnrPickUpAndDrop" />
+            android:layout_marginBottom="@dimen/sixteen"
+            android:background="@color/sc_nav_hairline" />
+
+        <TextView
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/four"
+            android:text="@string/your_stop"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_point_five_sp" />
+
+        <TextView
+            android:id="@+id/tvMyStop"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/six"
+            android:paddingBottom="@dimen/sixteen"
+            android:textSize="@dimen/eighteen_sp"
+            tools:text="Gandhi Nagar 2nd Street" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytTimes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/eighteen">
 
         <LinearLayout
-            android:id="@+id/lnrBusRoteNumber"
-            android:layout_width="@dimen/zero"
+            android:id="@+id/lytPickup"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@drawable/rect_bg_light_green_radius"
-            android:backgroundTint="@color/light_blue_14"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="@dimen/fifteen"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/View1">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                style="@style/CustomTextStylePoppinsMedium"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Bus Number"
-                android:textAlignment="viewStart"
-                android:textColor="@color/light_gray" />
+                android:paddingBottom="@dimen/four"
+                android:text="@string/pickup"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_point_five_sp" />
 
             <TextView
-                android:id="@+id/lblBusRouteNumber"
-                style="@style/CustomTextStylePoppinsBold"
+                android:id="@+id/tvPickupTime"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAlignment="viewStart"
-                android:layout_marginTop="@dimen/five"
-                android:text="#00" />
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="07:40 AM" />
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/pickuproutelabel"
-            android:layout_width="@dimen/zero"
+            android:id="@+id/lytDrop"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@drawable/rect_bg_light_green_radius"
-            android:backgroundTint="@color/mild_green"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="@dimen/fifteen"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/lnrBusRoteNumber">
-
-            <ImageView
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:src="@drawable/carwavesup"
-                android:tint="@color/dark_milk_green" />
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_weight="1"
-                android:text="Pickup Route Details"
-                android:textColor="@color/dark_milk_green"
-                android:textStyle="bold" />
-
-            <ImageView
-                android:id="@+id/imgPickupArrow"
-                android:layout_width="@dimen/twele"
-                android:layout_height="@dimen/twele"
-                android:src="@drawable/blue_down_arrow_"
-                android:tint="@color/Blue" />
-        </LinearLayout>
-
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/pickupDaysContainer"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/eight"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="@dimen/sixteen"
-            app:cardElevation="@dimen/six"
-            app:strokeColor="@color/light_gray"
-            app:strokeWidth="@dimen/one"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/pickuproutelabel">
-
-            <LinearLayout
-                android:id="@+id/lnrPickupDays"
+                style="@style/SC.Text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/twele"/>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <LinearLayout
-            android:id="@+id/dropuproutelabel"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@drawable/rect_bg_light_green_radius"
-            android:backgroundTint="@color/mild_purple"
-            android:gravity="center_vertical"
-            android:visibility="gone"
-            android:orientation="horizontal"
-            android:padding="@dimen/fifteen"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/pickupDaysContainer">
-
-            <ImageView
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:src="@drawable/carwavesdown"
-                android:tint="@color/dark_purple_color" />
+                android:paddingBottom="@dimen/four"
+                android:text="@string/drop"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_point_five_sp" />
 
             <TextView
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/ten"
-                android:layout_weight="1"
-                android:text="Drop Route Details"
-                android:textColor="@color/dark_purple_color"
-                android:textStyle="bold" />
-
-            <ImageView
-                android:id="@+id/imgDropArrow"
-                android:layout_width="@dimen/twele"
-                android:layout_height="@dimen/twele"
-                android:src="@drawable/blue_down_arrow_"
-                android:tint="@color/dark_purple_color" />
-        </LinearLayout>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/dropDaysContainer"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/eight"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="@dimen/sixteen"
-            app:cardElevation="@dimen/six"
-            app:strokeColor="@color/light_gray"
-            app:strokeWidth="@dimen/one"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/dropuproutelabel">
-
-            <LinearLayout
-                android:id="@+id/lnrDropDays"
+                android:id="@+id/tvDropTime"
+                style="@style/SC.Text.Semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/twele"/>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <LinearLayout
-            android:id="@+id/lnrTrackLive"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:background="@drawable/rect_bg_light_green_radius"
-            android:backgroundTint="@color/PrimaryColor"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="@dimen/ten"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dropDaysContainer">
-
-            <TextView
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:drawableEnd="@drawable/ic_right_arrow_"
-                android:drawablePadding="@dimen/ten"
-                android:gravity="center"
-                android:text="@string/find_my_bus"
-                android:textColor="@color/white" />
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="07:40 AM" />
         </LinearLayout>
+    </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/lytButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty_two">
 
-        <LinearLayout
-            android:id="@+id/lnrPickupDropBus"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:orientation="horizontal"
-            android:weightSum="2"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/lnrTrackLive"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+        <TextView
+            android:id="@+id/btnPickup"
+            style="@style/SC.Button"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/bus_pickup_bus"
+            android:textAlignment="center" />
 
-            <TextView
-                android:id="@+id/btnPickupBus"
-                android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fourty"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:backgroundTint="@color/PrimaryColor"
-                android:layout_weight="1"
-                android:layout_marginEnd="@dimen/eight"
-                android:gravity="center"
-                android:text="Pickup Bus"
-                android:textColor="@color/white"
-                style="@style/CustomTextStylePoppinsBold" />
+        <TextView
+            android:id="@+id/btnDrop"
+            style="@style/SC.Button"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            android:text="@string/bus_drop_bus"
+            android:textAlignment="center" />
+    </LinearLayout>
 
-            <TextView
-                android:id="@+id/btnDropBus"
-                android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fourty"
-                android:layout_weight="1"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:backgroundTint="@color/PrimaryColor"
-                android:layout_marginStart="@dimen/eight"
-                android:text="Drop Bus"
-                android:gravity="center"
-                android:textColor="@color/white"
-                style="@style/CustomTextStylePoppinsBold" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/eight"
+        android:background="@color/color_f2f4f7" />
 
-        </LinearLayout>
+    <include
+        android:id="@+id/lytPickupStops"
+        layout="@layout/item_bus_journey" />
 
-
-
-        <LinearLayout
-            android:id="@+id/lnrCustomPickupDropBus"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/ten"
-            android:orientation="horizontal"
-            android:weightSum="2"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/lnrTrackLive"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <TextView
-                android:id="@+id/btnCustomPickupBus"
-                android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fourty"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:backgroundTint="@color/PrimaryColor"
-                android:layout_weight="1"
-                android:layout_marginEnd="@dimen/eight"
-                android:gravity="center"
-                android:text="Pickup Bus"
-                android:textColor="@color/white"
-                style="@style/CustomTextStylePoppinsBold" />
-
-            <TextView
-                android:id="@+id/btnCustomDropBus"
-                android:layout_width="@dimen/zero"
-                android:layout_height="@dimen/fourty"
-                android:layout_weight="1"
-                android:background="@drawable/rect_bg_light_green_radius"
-                android:backgroundTint="@color/PrimaryColor"
-                android:layout_marginStart="@dimen/eight"
-                android:text="Drop Bus"
-                android:gravity="center"
-                android:textColor="@color/white"
-                style="@style/CustomTextStylePoppinsBold" />
-
-        </LinearLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</com.google.android.material.card.MaterialCardView>
+    <include
+        android:id="@+id/lytDropStops"
+        layout="@layout/item_bus_journey" />
+</LinearLayout>

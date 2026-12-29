@@ -1147,7 +1147,7 @@
     <string name="select_staff_with_man">Select Staff *</string>
     <string name="absent_progress">Absent progress</string>
     <string name="all_transaction">All Transactions</string>
-    <string name="pickup">PICKUP</string>
+    <string name="pickup">Pickup</string>
     <string name="drop">Drop</string>
     <string name="track_live">Track Live</string>
     <string name="find_my_bus">Find My Bus</string>
@@ -1261,7 +1261,7 @@
     <string name="marks">MARKS</string>
     <string name="total_1">TOTAL</string>
     <string name="submit_remark">Submit Remark</string>
-    <string name="your_stop">Your Stop</string>
+    <string name="your_stop">Your stop</string>
     <string name="configure_each_test">Configure each test</string>
     <string name="view_mark_analysis"><![CDATA[View Mark Analysis >]]></string>
     <string name="select_one_or_more">select one or more</string>
@@ -1310,8 +1310,15 @@
     <string name="Successfully_completed">Successfully completed</string>
     <string name="stops">stops</string>
     <string name="Thank_you_for_traveling_with_us">Thank you for traveling with us!</string>
-    <string name="live">LIVE</string>
-    <string name="next_stop">NEXT STOP</string>
+    <string name="live">Live</string>
+    <string name="next_stop">Next stop</string>
+    <string name="bus_pickup_bus">Pickup bus</string>
+    <string name="bus_drop_bus">Drop bus</string>
+    <string name="bus_pickup_route">Pickup route details</string>
+    <string name="bus_drop_route">Drop route details</string>
+    <string name="bus_route_progress">Route progress</string>
+    <string name="bus_show_bus">Show the bus on the map</string>
+    <string name="bus_trip_completed">Trip completed</string>
     <string name="sections">Sections</string>
     <string name="details">Details</string>
     <string name="fills_all_tests_from_that_subject_into_this_section">Fills all tests from that subject into this section</string>

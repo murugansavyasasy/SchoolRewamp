@@ -24,7 +24,6 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Homework.isLargeText
 import com.vs.schoolmessenger.School.Library.TransactionhistoryModel.LibraryTransactionData
 import com.vs.schoolmessenger.Utils.ScPickerSheet
-import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.addFact
 import com.vs.schoolmessenger.Utils.format
 import com.vs.schoolmessenger.Utils.joinWithLine
@@ -36,8 +35,7 @@ import com.vs.schoolmessenger.databinding.SchoolSideToolBarBinding
 fun BaseActivity<*>.showLibraryHeader(
     toolbar: SchoolSideToolBarBinding, statusBar: View, @StringRes title: Int, isParent: Boolean
 ) {
-    showParentHeader(toolbar, statusBar, getString(title))
-    if (!isParent) toolbar.lblSchoolName.showOrHide(SharedPreference.getStaffDetails(this)?.school_name)
+    showParentHeader(toolbar, statusBar, getString(title), isParent)
 }
 
 /** The button at the end of the header, which stays as high as without it. */

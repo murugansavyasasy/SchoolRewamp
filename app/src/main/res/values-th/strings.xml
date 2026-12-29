@@ -1307,6 +1307,13 @@
     <string name="Thank_you_for_traveling_with_us">ขอบคุณที่เดินทางกับเรา!</string>
     <string name="live">สด</string>
     <string name="next_stop">ป้ายถัดไป</string>
+    <string name="bus_pickup_bus">รถรับ</string>
+    <string name="bus_drop_bus">รถส่ง</string>
+    <string name="bus_pickup_route">รายละเอียดเส้นทางรับ</string>
+    <string name="bus_drop_route">รายละเอียดเส้นทางส่ง</string>
+    <string name="bus_route_progress">ความคืบหน้าของเส้นทาง</string>
+    <string name="bus_show_bus">แสดงรถบัสบนแผนที่</string>
+    <string name="bus_trip_completed">การเดินทางเสร็จสิ้น</string>
     <string name="sections">ห้องเรียน</string>
     <string name="details">รายละเอียด</string>
     <string name="fills_all_tests_from_that_subject_into_this_section">เติมแบบทดสอบทั้งหมดจากวิชานั้นลงในห้องเรียนนี้</string>
