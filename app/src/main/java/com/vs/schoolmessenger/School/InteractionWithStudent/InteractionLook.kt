@@ -8,11 +8,14 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DimenRes
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import com.google.android.flexbox.FlexboxLayout
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Assignment.Utils.TpPalette
-import com.vs.schoolmessenger.School.InteractionWithStudent.Model.QuesFilePath
+import com.vs.schoolmessenger.School.Attachment.showPrints
 import com.vs.schoolmessenger.School.InteractionWithStudent.Model.QuestionData
 import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
+import com.vs.schoolmessenger.School.QuizExam.showStartIcon
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FileItem
 import java.text.ParseException
@@ -49,8 +52,12 @@ fun View.showAsBubble(
 }
 
 /** The same [id] always gets the same colours. */
-fun TextView.showInitials(name: String?, id: String?) {
-    val (textColor, circleColor) = TpPalette.avatarAt(context, id.hashCode())
+fun TextView.showInitials(name: String?, id: String?) =
+    showInitials(name, TpPalette.avatarAt(context, id.hashCode()))
+
+/** [colours]: of the letters and of the circle behind them. */
+fun TextView.showInitials(name: String?, colours: Pair<Int, Int>) {
+    val (textColor, circleColor) = colours
     text = Constant.getNameInitials(name.orEmpty())
     setTextColor(textColor)
     backgroundTintList = ColorStateList.valueOf(circleColor)
@@ -86,17 +93,44 @@ fun className(name: String?, section: String?): String =
     if (section.isNullOrBlank()) name.orEmpty() else "${name.orEmpty()} ($section)"
 
 /** The API sends "Not answered yet" as the answer of an open question. */
+val String?.isAnswer: Boolean
+    get() = !isNullOrBlank() && this != Constant.Not_answered_yet
+
 val QuestionData.isAnswered: Boolean
-    get() = !answer.isNullOrBlank() && answer != Constant.Not_answered_yet
+    get() = answer.isAnswer
 
 val QuestionData.questionFiles: List<FileItem>
-    get() = ques_file_path.orEmpty().mapNotNull { it.asFile() }
+    get() = ques_file_path.orEmpty().mapNotNull { fileOf(it.url, it.type) }
 
 /** The files of an answer have no fixed form in the API model, so only a url with a type is used. */
 val QuestionData.answerFiles: List<FileItem>
     get() = ans_file_path.orEmpty().mapNotNull { file ->
-        (file as? Map<*, *>)?.let { QuesFilePath(it["url"] as? String, it["type"] as? String).asFile() }
+        (file as? Map<*, *>)?.let { fileOf(it["url"] as? String, it["type"] as? String) }
     }
 
-private fun QuesFilePath.asFile(): FileItem? =
+fun fileOf(url: String?, type: String?): FileItem? =
     url?.takeIf { it.isNotBlank() }?.let { FileItem(it, NoticeBoardUi.fileType(type)) }
+
+fun FlexboxLayout.showFiles(files: List<FileItem>) {
+    isVisible = files.isNotEmpty()
+    showPrints(
+        files, resources.getDimensionPixelSize(R.dimen.ninety_six),
+        onOpen = { NoticeBoardUi.openFile(context, files, files[it]) }
+    )
+}
+
+fun TextView.showText(value: String?) {
+    text = value?.trim()
+    isVisible = !value.isNullOrBlank()
+}
+
+/** Who can read a reply. [type] of the API: 1 is public, 2 is private. */
+fun TextView.showReplyType(type: String?) {
+    val isPrivate = type == Constant.two
+    isVisible = isPrivate || type == Constant.one
+    setText(if (isPrivate) R.string.private_reply else R.string.public_reply)
+    showStartIcon(
+        if (isPrivate) R.drawable.ic_sc_lock_simple_bold else R.drawable.ic_sc_globe_hemisphere_bold,
+        size = R.dimen.fourteen
+    )
+}

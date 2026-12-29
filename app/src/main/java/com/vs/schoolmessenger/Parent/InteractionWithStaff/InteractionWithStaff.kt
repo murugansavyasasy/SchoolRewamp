@@ -1,230 +1,154 @@
 package com.vs.schoolmessenger.Parent.InteractionWithStaff
 
 import android.content.Intent
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
-import android.view.View
-import android.view.inputmethod.InputMethodManager
+import androidx.activity.addCallback
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.ChildDetails
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.UserDetails
 import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
 import com.vs.schoolmessenger.Parent.InteractionWithStaff.Adapter.InteractionWithStaffAdapter
-import com.vs.schoolmessenger.Parent.InteractionWithStaff.Listener.InteractionWithStaffListener
+import com.vs.schoolmessenger.Parent.InteractionWithStaff.Model.InteractionWithStaffResponse
 import com.vs.schoolmessenger.Parent.InteractionWithStaff.Model.Staff
 import com.vs.schoolmessenger.Parent.InteractionWithStaff.Model.StaffDataSending
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.InteractionWithStudent.timeAgo
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.IntectionWithStaffBinding
 
-class InteractionWithStaff : BaseActivity<IntectionWithStaffBinding>(), View.OnClickListener,
-    InteractionWithStaffListener {
+/** The teachers a parent can chat with, each with the last message. */
+class InteractionWithStaff : BaseActivity<IntectionWithStaffBinding>() {
 
-    private var isChildDetails: ChildDetails? = null
+    override fun getViewBinding(): IntectionWithStaffBinding = IntectionWithStaffBinding.inflate(layoutInflater)
 
-    private var isAccessToken: String? = null
     private var appViewModel: App? = null
+    private var accessToken = ""
+    private var staffs = emptyList<Staff>()
 
-
-    private var msg_id: Int = -1
-    private var headerId: String? = null
-    private var receiverId: String? = null
-    private var menu_name: String? = null
-    private var fromNotification: Boolean = false
-    var userDetails: UserDetails? = null
-
-    private lateinit var interactionWithStaffAdapter: InteractionWithStaffAdapter
-
-    override fun getViewBinding(): IntectionWithStaffBinding {
-        return IntectionWithStaffBinding.inflate(layoutInflater)
-    }
+    private val staffAdapter = InteractionWithStaffAdapter(::open)
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
+        if (intent.getBooleanExtra(Constant.fromNotification, false)) openedFromNotification()
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, Constant.isSelectedMenuName)
+        keepContentAboveKeyboard()
+        onBackPressedDispatcher.addCallback(this) { backToDashboard() }
+        setupSearch()
+        binding.rcyStaffs.adapter = staffAdapter
 
-        userDetails = SharedPreference.getUserDetails(this)
-        fromNotification = intent.getBooleanExtra(Constant.fromNotification, false)
-
-        if (fromNotification) {
-            Constant.isParentChoose = true
-            msg_id = intent.getIntExtra(Constant.msg_id, -1)
-            headerId = intent.getStringExtra(Constant.header_id)
-            receiverId = intent.getStringExtra(Constant.receiverid)
-            menu_name = intent.getStringExtra(Constant.menu_name)
-
-            Log.d(
-                "NoticeBoard_EXTRAS",
-                "Raw extras - headerId: $headerId, receiverId: $receiverId, menu_name: $menu_name"
-            )
-
-            val matchedChild = userDetails?.child_details?.find { it.child_id == receiverId }
-            SharedPreference.putChildDetails(this, matchedChild!!)
-            Constant.isSelectedMenuName = menu_name!!
-        }
-
-
-
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressed() }
-
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener {
-            if (binding.rytsearch.isVisible) {
-                binding.rytsearch.visibility = View.GONE
-                binding.txtVideoMenuBox.setText("")
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.hideSoftInputFromWindow(binding.txtVideoMenuBox.windowToken, 0)
-            } else {
-                binding.rytsearch.visibility = View.VISIBLE
-                binding.txtVideoMenuBox.setText("")
-                binding.txtVideoMenuBox.requestFocus()
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                imm.showSoftInput(binding.txtVideoMenuBox, InputMethodManager.SHOW_IMPLICIT)
-            }
-        }
-
-        isChildDetails = SharedPreference.getChildDetails(this)
-        binding.toolbarLayout.lblStudentName.text = isChildDetails?.name
-        binding.toolbarLayout.lblStudentSection.text =
-            isChildDetails?.standard_name + " - " + isChildDetails?.section_name
-
-        isAccessToken = isChildDetails?.access_token
-
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel?.init()
-        binding.lblHeaderTitle.visibility = View.VISIBLE
-        binding.lblHeaderTitle.text = Constant.isSelectedMenuName
-
-        fetchstaffdata()
-
-        binding.txtVideoMenuBox.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                if (::interactionWithStaffAdapter.isInitialized) {
-                    interactionWithStaffAdapter.filter.filter(s)
-                }
-            }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
-
-
-        appViewModel?.getdetailsforchat?.observe(this) { response ->
-            Log.d("response++", response.toString())
-            if (response == null) {
-                showErrorUI(getString(R.string.Something_went_wrong_Please_try_again))
-                binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                return@observe
-            }
-            if (response.status) {
-                isLoadStaffData(response.data)
-            } else {
-                showErrorUI(response.message ?: getString(R.string.no_data_available))
-                binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-            }
+        accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.getdetailsforchat?.observe(this, ::onLoaded)
         }
     }
 
-
-    private fun fetchstaffdata() {
-        appViewModel?.getdetailsforchat(
-            isAccessToken ?: "", this
-        )
+    /** The child of the notification becomes the chosen child. */
+    private fun openedFromNotification() {
+        Constant.isParentChoose = true
+        val childId = intent.getStringExtra(Constant.receiverid)
+        SharedPreference.getUserDetails(this)?.child_details?.find { it.child_id == childId }
+            ?.let { SharedPreference.putChildDetails(this, it) }
+        intent.getStringExtra(Constant.menu_name)?.let { Constant.isSelectedMenuName = it }
     }
 
-    private fun showErrorUI(message: String) {
-        binding.nomessage.visibility = View.VISIBLE
-        binding.txtNoData.text = message
-        binding.txtNoData.visibility = View.VISIBLE
-        binding.rcystaffdata.visibility = View.GONE
-    }
-
-
-    private fun isLoadStaffData(data: List<Staff>?) {
-        if (data.isNullOrEmpty()) {
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-            showErrorUI(getString(R.string.no_staff_data_available))
-            return
-        }
-        binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-        binding.nomessage.visibility = View.GONE
-        binding.txtNoData.visibility = View.GONE
-        binding.rcystaffdata.visibility = View.VISIBLE
-        binding.rcystaffdata.layoutManager = LinearLayoutManager(this)
-        binding.rcystaffdata.layoutManager = GridLayoutManager(this, 1)
-        interactionWithStaffAdapter = InteractionWithStaffAdapter(data, this, this, false)
-        binding.rcystaffdata.adapter = interactionWithStaffAdapter
-    }
-
-
-    override fun onClick(v: View?) {
-        when (v?.id) {
-        }
-    }
-
-    override fun onSearchResultEmpty(isEmpty: Boolean) {
-        if (isEmpty) {
-            binding.nomessage.visibility = View.VISIBLE
-            binding.txtNoData.visibility = View.VISIBLE
-            binding.txtNoData.text = (getString(R.string.no_matching_list_found))
-            binding.rcystaffdata.visibility = View.GONE
-        } else {
-            binding.nomessage.visibility = View.GONE
-            binding.txtNoData.visibility = View.GONE
-            binding.rcystaffdata.visibility = View.VISIBLE
-        }
-    }
-
-    override fun onClickItem(data: Staff) {
-        val intent = Intent(this@InteractionWithStaff, InteractionwithStaffChatScreen::class.java)
-        val saveStaffData = StaffDataSending(
-            name = data.name,
-            subject_id = data.subject_id!!,
-            unread_count = data.unread_count!!,
-            subject_name = data.subject_name,
-            is_class_teacher = data.is_class_teacher,
-            id = data.id,
-            is_blocked = data.is_blocked,
-            blocked_on = data.blocked_on,
-            reason = data.reason,
-            is_assigned = data.is_assigned
-        )
-        Constant.StaffDataSending = saveStaffData
-        startActivity(intent)
-    }
-
-    override fun onReadStatusClick(
-        data: Staff,
-        isPosition: Int
-    ) {
-        val jsonObject = JsonObject().apply {
-            addProperty(APIKeyNames.type, "STUDENTCHAT")
-            addProperty(APIKeyNames.detail_id, data.id)
-        }
-        appViewModel?.isUpdateStatusCommunication(isAccessToken!!, jsonObject, this)
+    private fun setupSearch() {
+        val button = binding.toolbarLayout.imgSearchToolBar
+        button.contentDescription = getString(R.string.sc_chat_search)
+        binding.search.openWith(button)
+        binding.search.edtSearch.setHint(R.string.sc_chat_search)
+        binding.search.edtSearch.doAfterTextChanged { if (staffs.isNotEmpty()) showStaffs() }
     }
 
     override fun onResume() {
         super.onResume()
-        fetchstaffdata()
+        loadStaffs() // also after a conversation, for its last message
     }
 
-    override fun onBackPressed() {
-        super.onBackPressed()
-        val intent = Intent(this, ParentDashboard::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(intent)
+    private fun loadStaffs() {
+        if (staffs.isEmpty()) Constant.showLoading(this)
+        appViewModel?.getdetailsforchat(accessToken, this)
+    }
+
+    private fun onLoaded(answer: InteractionWithStaffResponse?) {
+        Constant.hideLoading(this)
+        staffs = answer?.takeIf { it.status }?.data.orEmpty()
+        binding.toolbarLayout.imgSearchToolBar.isVisible = staffs.isNotEmpty()
+        when {
+            staffs.isNotEmpty() -> showStaffs()
+            answer == null -> showNothing(getString(R.string.Something_went_wrong_Please_try_again), ::loadStaffs)
+            else -> showNothing(
+                answer.message.takeUnless { answer.status || it.isNullOrBlank() }
+                    ?: getString(R.string.no_staff_data_available)
+            )
+        }
+    }
+
+    private fun showNothing(message: String, onTryAgain: (() -> Unit)? = null) {
+        binding.search.root.isVisible = false
+        binding.rcyStaffs.isVisible = false
+        binding.lytEmpty.showSign(message, icon = R.drawable.ic_sc_chats_circle_duo, onTryAgain = onTryAgain)
+    }
+
+    /** The teachers that fit every word of the search. */
+    private fun showStaffs() {
+        val words = binding.search.edtSearch.text.trim().split(Regex("\\s+"))
+        val found = staffs.filter { staff ->
+            val texts = listOf(staff.name, staff.subject_name, staff.last_msg, timeAgo(this, staff.last_msg_time))
+            words.all { word -> texts.any { it.orEmpty().contains(word, ignoreCase = true) } }
+        }
+        staffAdapter.show(found)
+        binding.rcyStaffs.isVisible = found.isNotEmpty()
+        binding.lytEmpty.root.isVisible = false
+        if (found.isEmpty()) {
+            binding.lytEmpty.showSign(getString(R.string.sc_chat_not_found), getString(R.string.sc_chat_not_found_help))
+        }
+    }
+
+    /** A teacher who is not assigned can not be asked, so that conversation stays closed. */
+    private fun open(staff: Staff) {
+        if (staff.hasUnread) markAsRead(staff)
+        if (!staff.is_assigned) return
+        Constant.StaffDataSending = StaffDataSending(
+            id = staff.id.orEmpty(),
+            name = staff.name.orEmpty(),
+            subject_id = staff.subject_id.orEmpty(),
+            subject_name = staff.subject_name.orEmpty(),
+            is_assigned = staff.is_assigned,
+            is_class_teacher = staff.is_class_teacher,
+            is_blocked = staff.is_blocked,
+            blocked_on = staff.blocked_on.orEmpty(),
+            reason = staff.reason.orEmpty(),
+            unread_count = staff.unread_count.orEmpty()
+        )
+        startActivity(Intent(this, InteractionwithStaffChatScreen::class.java))
+    }
+
+    private fun markAsRead(staff: Staff) {
+        val read = JsonObject().apply {
+            addProperty(APIKeyNames.type, READ_TYPE)
+            addProperty(APIKeyNames.detail_id, staff.id)
+        }
+        appViewModel?.isUpdateStatusCommunication(accessToken, read, this)
+    }
+
+    private fun backToDashboard() {
+        startActivity(
+            Intent(this, ParentDashboard::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
         finish()
+    }
+
+    private companion object {
+        const val READ_TYPE = "STUDENTCHAT"
     }
 }

@@ -2608,4 +2608,10 @@
     <string name="sc_cert_received">Received</string>
     <string name="sc_cert_being_processed">Being processed</string>
     <string name="sc_cert_issued">Issued</string>
+
+    <!-- Chats of the parent -->
+    <string name="sc_chat_search">Search chats</string>
+    <string name="sc_chat_not_found">No chat found</string>
+    <string name="sc_chat_not_found_help">Search by teacher, subject, date or message.</string>
+    <string name="sc_chat_asked_by">Asked by %1$s</string>
 </resources>

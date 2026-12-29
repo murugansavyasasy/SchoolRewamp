@@ -4,19 +4,14 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.flexbox.FlexboxLayout
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.Attachment.showPrints
 import com.vs.schoolmessenger.School.InteractionWithStudent.Model.QuestionData
-import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
 import com.vs.schoolmessenger.School.QuizExam.showStartIcon
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.databinding.InteractionWithQuestionStaffChatBinding
 
 /** The questions of a class. [onOptions] gets the button that was tapped, to open the menu at it. */
@@ -71,13 +66,8 @@ class InteractionWithQuestionAdapter(
         private fun showReply(item: QuestionData, isAnswered: Boolean) {
             val isPrivate = isAnswered && item.reply_type == Constant.two
             row.lineReply.isDashed = isPrivate
-            row.lblReplyType.isVisible = isAnswered && (isPrivate || item.reply_type == Constant.one)
+            row.lblReplyType.showReplyType(item.reply_type.takeIf { isAnswered })
             if (!isAnswered) return
-            row.lblReplyType.setText(if (isPrivate) R.string.private_reply else R.string.public_reply)
-            row.lblReplyType.showStartIcon(
-                if (isPrivate) R.drawable.ic_sc_lock_simple_bold else R.drawable.ic_sc_globe_hemisphere_bold,
-                size = R.dimen.fourteen
-            )
             row.lytAnswer.showAsBubble(if (isPrivate) ThreadBubble.PRIVATE else ThreadBubble.PUBLIC)
             row.lblAnswer.text = item.answer?.trim()
             row.lytAnswerFiles.showFiles(item.answerFiles)
@@ -90,19 +80,6 @@ class InteractionWithQuestionAdapter(
                 topToTop = target.id
                 bottomToBottom = target.id
             }
-        }
-
-        private fun FlexboxLayout.showFiles(files: List<FileItem>) {
-            isVisible = files.isNotEmpty()
-            showPrints(
-                files, resources.getDimensionPixelSize(R.dimen.ninety_six),
-                onOpen = { NoticeBoardUi.openFile(context, files, files[it]) }
-            )
-        }
-
-        private fun TextView.showText(value: String?) {
-            text = value?.trim()
-            isVisible = !value.isNullOrBlank()
         }
     }
 }

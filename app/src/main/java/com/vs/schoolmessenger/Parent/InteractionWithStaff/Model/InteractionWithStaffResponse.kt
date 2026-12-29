@@ -7,9 +7,9 @@ data class InteractionWithStaffResponse(
     @SerializedName(APIKeyNames.status)
     val status: Boolean,
     @SerializedName(APIKeyNames.message)
-    val message: String,
+    val message: String?,
     @SerializedName(APIKeyNames.data)
-    val data: List<Staff>
+    val data: List<Staff>?
 )
 
 

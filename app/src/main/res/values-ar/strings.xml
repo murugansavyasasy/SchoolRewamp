@@ -2683,4 +2683,10 @@
     <string name="sc_cert_received">تم الاستلام</string>
     <string name="sc_cert_being_processed">قيد المعالجة</string>
     <string name="sc_cert_issued">تم الإصدار</string>
+
+    <!-- Chats of the parent -->
+    <string name="sc_chat_search">ابحث في المحادثات</string>
+    <string name="sc_chat_not_found">لم يتم العثور على محادثة</string>
+    <string name="sc_chat_not_found_help">ابحث بالمعلم أو المادة أو التاريخ أو الرسالة.</string>
+    <string name="sc_chat_asked_by">سأل %1$s</string>
 </resources>

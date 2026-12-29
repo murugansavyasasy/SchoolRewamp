@@ -1,101 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/relative_layout"
+<!-- One teacher: the subject and the last message, in its own speech bubble -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/ten"
-    android:background="@drawable/rect_white"
-    android:padding="@dimen/ten">
+    android:background="@drawable/sc_dash_row_press"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sixteen"
+    android:paddingTop="@dimen/eighteen"
+    android:paddingEnd="@dimen/sixteen">
 
     <TextView
-        android:id="@+id/lblLogo"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="@dimen/fifty"
-        android:layout_height="@dimen/fifty"
-        android:layout_alignParentStart="true"
-        android:layout_centerVertical="true"
-        android:background="@drawable/circle_bg_violet"
+        android:id="@+id/lblInitials"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="@dimen/fourty_six"
+        android:layout_height="@dimen/fourty_six"
+        android:background="@drawable/sc_ob_oval"
         android:gravity="center"
-        android:text="SA"
-        android:textColor="@color/white"
-        android:textSize="@dimen/sixteen_sp" />
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:padding="@dimen/four"
+        android:textAlignment="center"
+        app:autoSizeMaxTextSize="@dimen/sixteen_sp"
+        app:autoSizeMinTextSize="@dimen/eight_sp"
+        app:autoSizeTextType="uniform"
+        tools:text="VI" />
 
     <LinearLayout
-        android:id="@+id/lytHeader"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_toEndOf="@id/lblLogo"
-        android:orientation="horizontal">
+        android:layout_marginStart="@dimen/fourteen"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-        <!-- Left Side: Details -->
         <LinearLayout
-            android:layout_width="@dimen/zero"
+            android:id="@+id/lytTitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/nameheader"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
+                android:id="@+id/lblStaff"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Saran Raj"
-                android:textColor="@color/black" />
+                android:layout_marginEnd="@dimen/ten"
+                android:layout_weight="1"
+                android:lineHeight="@dimen/twenty_two_sp"
+                tools:text="VIJAYALAKSHMI" />
 
             <TextView
-                android:id="@+id/subjectheader"
-                style="@style/CustomTextStylePoppinsMedium"
+                android:id="@+id/lblTime"
+                style="@style/SC.Text.Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
-                android:text="TAMIL"
-                android:textColor="@color/PrimaryColor" />
-
-            <TextView
-                android:id="@+id/lblDesc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
-                android:text="A common messages"
-                android:textColor="@color/grey"
-                android:textSize="@dimen/twele_sp" />
+                android:lineHeight="@dimen/eighteen_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                tools:text="20 Jul 2026" />
         </LinearLayout>
 
         <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/one"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblSubject"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineHeight="@dimen/nineteen_sp"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="TAMIL"
+                tools:textColor="@color/sc_tp_sub3" />
+
+            <TextView
+                android:id="@+id/lblUnread"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/eight"
+                android:background="@drawable/sc_msg_cta"
+                android:minWidth="@dimen/twenty_two"
+                android:paddingStart="@dimen/seven"
+                android:paddingTop="@dimen/two"
+                android:paddingEnd="@dimen/seven"
+                android:paddingBottom="@dimen/two"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/twele_sp"
+                android:visibility="gone"
+                tools:text="3"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblLastMessage"
+            style="@style/SC.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="end|center_vertical"
-            android:orientation="vertical">
+            android:layout_marginTop="@dimen/nine"
+            android:lineHeight="@dimen/twenty_one_sp"
+            android:paddingStart="@dimen/fourteen"
+            android:paddingTop="@dimen/seven"
+            android:paddingEnd="@dimen/fourteen"
+            android:paddingBottom="@dimen/six"
+            android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+            tools:text="Hi" />
 
-            <TextView
-                android:id="@+id/yesterdayheader"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Yesterday"
-                android:textColor="@color/Emerald1" />
-
-            <TextView
-                android:id="@+id/unreadcount"
-                android:layout_width="@dimen/fourty"
-                android:layout_height="@dimen/fourty"
-                android:layout_marginTop="@dimen/ten"
-                android:background="@drawable/circle_bg_red"
-                android:gravity="center"
-                android:text="1"
-                android:textColor="@color/white" />
-        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/one"
+            android:layout_marginTop="@dimen/eighteen"
+            android:background="@color/sc_nav_hairline" />
     </LinearLayout>
-
-    <View
-        android:id="@+id/viewline"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/one"
-        android:layout_below="@id/lytHeader"
-        android:layout_marginTop="@dimen/twenty"
-        android:background="@color/light_white_4"
-        android:visibility="visible" />
-
-</RelativeLayout>
+</LinearLayout>

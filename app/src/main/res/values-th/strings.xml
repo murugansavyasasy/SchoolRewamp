@@ -2545,4 +2545,10 @@
     <string name="sc_cert_received">ได้รับแล้ว</string>
     <string name="sc_cert_being_processed">กำลังดำเนินการ</string>
     <string name="sc_cert_issued">ออกแล้ว</string>
+
+    <!-- Chats of the parent -->
+    <string name="sc_chat_search">ค้นหาแชต</string>
+    <string name="sc_chat_not_found">ไม่พบแชต</string>
+    <string name="sc_chat_not_found_help">ค้นหาด้วยครู วิชา วันที่ หรือข้อความ</string>
+    <string name="sc_chat_asked_by">ถามโดย %1$s</string>
 </resources>

@@ -2575,4 +2575,10 @@
     <string name="sc_cert_received">प्राप्त हुआ</string>
     <string name="sc_cert_being_processed">प्रक्रिया जारी है</string>
     <string name="sc_cert_issued">जारी किया गया</string>
+
+    <!-- Chats of the parent -->
+    <string name="sc_chat_search">चैट खोजें</string>
+    <string name="sc_chat_not_found">कोई चैट नहीं मिली</string>
+    <string name="sc_chat_not_found_help">शिक्षक, विषय, तारीख या संदेश से खोजें।</string>
+    <string name="sc_chat_asked_by">%1$s ने पूछा</string>
 </resources>

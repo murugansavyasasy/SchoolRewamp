@@ -513,12 +513,7 @@ class ParentServices {
                         "GetChildAttendanceReportData Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getdetailsforchat.postValue(response.body())
-                        }
-                    }
+                    getdetailsforchat.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -589,12 +584,7 @@ class ParentServices {
                         "GetChildAttendanceReportData Response",
                         response.code().toString() + " - " + response.toString()
                     )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getstaffanswers.postValue(response.body())
-                        }
-                    }
+                    getstaffanswers.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(

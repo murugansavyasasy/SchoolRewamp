@@ -127,7 +127,7 @@ class NewLeaveRequest : BaseActivity<ActivityNewLeaveRequestBinding>() {
         binding.lblToHalf.setOnClickListener { field ->
             pickHalf(field, period.toHalf) { period = period.copy(toHalf = it) }
         }
-        binding.btnDone.setOnClickListener { closeCalendar() }
+        binding.btnCalendarDone.setOnClickListener { closeCalendar() }
         binding.btnSend.setOnClickListener { send() }
     }
 

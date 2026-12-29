@@ -2575,4 +2575,10 @@
     <string name="sc_cert_received">பெறப்பட்டது</string>
     <string name="sc_cert_being_processed">செயல்பாட்டில் உள்ளது</string>
     <string name="sc_cert_issued">வழங்கப்பட்டது</string>
+
+    <!-- Chats of the parent -->
+    <string name="sc_chat_search">உரையாடல்களைத் தேடுங்கள்</string>
+    <string name="sc_chat_not_found">உரையாடல் எதுவும் கிடைக்கவில்லை</string>
+    <string name="sc_chat_not_found_help">ஆசிரியர், பாடம், தேதி அல்லது செய்தி மூலம் தேடுங்கள்.</string>
+    <string name="sc_chat_asked_by">கேட்டவர்: %1$s</string>
 </resources>
