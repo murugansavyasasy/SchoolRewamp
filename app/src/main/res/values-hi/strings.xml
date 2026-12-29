@@ -2626,4 +2626,7 @@
     <string name="sc_fee_search_transactions">लेन-देन खोजें</string>
     <string name="sc_fee_search_proofs">भुगतान प्रमाण खोजें</string>
     <string name="sc_fee_check_status">भुगतान की स्थिति जाँचें</string>
+
+    <!-- Homework of the parent -->
+    <string name="sc_hw_mark_completed">पूर्ण के रूप में चिह्नित करें</string>
 </resources>

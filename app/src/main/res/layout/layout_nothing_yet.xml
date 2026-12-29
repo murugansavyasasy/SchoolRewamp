@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The message of the API over pale outlines of the rows to come (GhostRowsView). Exams, Fees and Files of the parent -->
+<!-- The message of the API over pale outlines of the rows to come (GhostRowsView). Exams, Fees, Files and Homework of the parent -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"

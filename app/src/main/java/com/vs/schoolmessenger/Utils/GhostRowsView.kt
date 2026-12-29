@@ -30,6 +30,9 @@ enum class GhostRows(
     /** Files: a page with a folded corner before the lines. */
     FILES(R.dimen.seventy_six, listOf(0.74f, 0.58f, 0.82f, 0.64f, 0.7f), listOf(0.38f, 0.3f, 0.44f, 0.34f, 0.3f)),
 
+    /** Homework: a box to tick before the lines. */
+    TASKS(R.dimen.seventy_four, listOf(0.74f, 0.58f, 0.82f, 0.66f, 0.76f), listOf(0.34f, 0.28f, 0.4f, 0.3f, 0.36f)),
+
     /** Fees: two rows of three pages. */
     PAGES(R.dimen.zero, emptyList())
 }
@@ -60,7 +63,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         if (layoutDirection == LAYOUT_DIRECTION_RTL) canvas.scale(-1f, 1f, width / 2f, 0f)
         if (rows == GhostRows.PAGES) return drawPages(canvas)
         val rowHeight = resources.getDimension(rows.rowHeight)
-        if (rows == GhostRows.FILES) {
+        if (rows == GhostRows.FILES || rows == GhostRows.TASKS) {
             use(R.color.sc_nav_hairline, alpha = 1f)
             canvas.drawLine(gutter, 0f, width - gutter, 0f, outline)
         }
@@ -73,7 +76,11 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         val middle = top + rowHeight / 2
         val bottom = top + rowHeight
         use(R.color.sc_radio_ring, alpha)
-        val start = if (rows == GhostRows.FILES) drawFoldedPage(canvas, middle) else gutter
+        val start = when (rows) {
+            GhostRows.FILES -> drawFoldedPage(canvas, middle)
+            GhostRows.TASKS -> drawTickBox(canvas, middle)
+            else -> gutter
+        }
         val room = drawEnd(canvas, middle, end = width - gutter) - start
         val name = start + room * rows.names[row]
         if (rows.details.isEmpty()) {
@@ -128,7 +135,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                 start - gap
             }
 
-            GhostRows.FILES, GhostRows.PAGES -> end
+            GhostRows.FILES, GhostRows.TASKS, GhostRows.PAGES -> end
         }
     }
 
@@ -143,6 +150,13 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         page.addRoundRect(gutter, middle - half, end, middle + half, corners, Path.Direction.CW)
         canvas.drawPath(page, outline)
         return end + resources.getDimension(R.dimen.sixteen)
+    }
+
+    /** Returns where the lines after it start. */
+    private fun drawTickBox(canvas: Canvas, middle: Float): Float {
+        val end = gutter + resources.getDimension(R.dimen.twenty_two)
+        drawBox(canvas, gutter, middle, end, R.dimen.twenty_two, R.dimen.six)
+        return end + resources.getDimension(R.dimen.fourteen)
     }
 
     private fun drawBox(

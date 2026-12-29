@@ -57,9 +57,9 @@ object HomeworkPopups {
         activity: Activity, message: String, decorate: (HomeworkPopupBinding) -> Unit = {}, onOk: () -> Unit
     ) = show(activity) { popup, dialog ->
         dialog.setCancelable(false)
+        popup.lblPopupTitle.setText(R.string.sc_tp_success_title)
         decorate(popup)
         popup.imgSent.isVisible = true
-        popup.lblPopupTitle.setText(R.string.sc_tp_success_title)
         popup.lblPopupText.text = message
         popup.btnPopupCancel.isVisible = false
         popup.btnPopupYes.setText(R.string.OK_2)

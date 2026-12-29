@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the day strip (DayStrip) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/fourty_eight"
+    android:layout_height="match_parent"
+    android:layout_marginStart="@dimen/two"
+    android:background="@drawable/sc_day_cell"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center"
+    android:minHeight="@dimen/sixty_two"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/eight"
+    android:paddingBottom="@dimen/eight">
+
+    <TextView
+        android:id="@+id/lblWeekday"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:textColor="@color/sc_msg_date_label"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="Tue" />
+
+    <TextView
+        android:id="@+id/lblDay"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:textAlignment="center"
+        android:textColor="@color/sc_msg_chip_content"
+        android:textSize="@dimen/eighteen_sp"
+        tools:text="15" />
+</LinearLayout>

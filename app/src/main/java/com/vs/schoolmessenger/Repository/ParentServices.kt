@@ -853,6 +853,7 @@ class ParentServices {
 
                 override fun onFailure(call: Call<StatusMessageModel?>, t: Throwable) {
                     t.printStackTrace()
+                    isUpdateCompleteHomeWork.postValue(null)
                 }
             })
     }

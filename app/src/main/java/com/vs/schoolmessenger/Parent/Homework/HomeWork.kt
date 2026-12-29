@@ -1,352 +1,187 @@
 package com.vs.schoolmessenger.Parent.Homework
 
-import android.content.Intent
-import android.graphics.Color
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
 import android.view.View
-import android.view.inputmethod.InputMethodManager
+import androidx.activity.addCallback
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Dashboard.Parent.ParentDashboard
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkAdapter.CalendarAdapter
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkAdapter.ChildHomeWork
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkAdapter.HomeworkParentAdapter
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.CalendarDate
-import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.FilePreview
+import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetHomeworkData
 import com.vs.schoolmessenger.Parent.Homework.HomeWorkModelClass.GetHomeworkDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.DayStrip
+import com.vs.schoolmessenger.Utils.GhostRows
+import com.vs.schoolmessenger.Utils.LatestRequest
+import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.backToParentDashboard
+import com.vs.schoolmessenger.Utils.close
+import com.vs.schoolmessenger.Utils.format
+import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
+import com.vs.schoolmessenger.Utils.openWith
+import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.Utils.takeChildOfNotification
 import com.vs.schoolmessenger.databinding.ParentHomeworkActivityBinding
-import java.text.SimpleDateFormat
-import java.util.Calendar
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.time.LocalDate
 import java.util.Locale
 
-class HomeWork : BaseActivity<ParentHomeworkActivityBinding>(), View.OnClickListener,
-    HomeWorkDateClickListener {
-    private var isAccessToken: String? = null
+/** The homework of the chosen child, one day at a time. */
+class HomeWork : BaseActivity<ParentHomeworkActivityBinding>() {
+
+    override fun getViewBinding(): ParentHomeworkActivityBinding = ParentHomeworkActivityBinding.inflate(layoutInflater)
+
     private var appViewModel: App? = null
-    private var isHomeWorkDate = ""
-    private var mAdapter: HomeworkParentAdapter? = null
-    var isHomeWorkData: List<GetHomeworkDetails> = emptyList()
-    private lateinit var dateList: List<CalendarDate>
-    private lateinit var calendarAdapter: CalendarAdapter
+    private var accessToken = ""
+    private var homeworks = emptyList<GetHomeworkDetails>()
 
-    private var msg_id: Int = -1
-
-    private var fromNotification: Boolean = false
-
-    override fun getViewBinding(): ParentHomeworkActivityBinding {
-        return ParentHomeworkActivityBinding.inflate(layoutInflater)
+    private lateinit var dayStrip: DayStrip
+    private val homeworkAdapter = HomeworkAdapter(::openHomework)
+    private val homeworkRequest = LatestRequest<LocalDate> { day ->
+        Constant.showLoading(this)
+        appViewModel?.isHomeWorkDetails(accessToken, this, day.format(Constant.ddMMyyyy, Locale.ENGLISH))
     }
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-        appViewModel = ViewModelProvider(this)[App::class.java].apply { init() }
-        val childDetails = SharedPreference.getChildDetails(this)
-        isAccessToken = childDetails?.access_token
+        takeChildOfNotification()
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, Constant.isSelectedMenuName)
+        keepContentAboveKeyboard()
+        onBackPressedDispatcher.addCallback(this) { backToParentDashboard() }
+        accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
+        setupSearch()
+        binding.rvHomework.adapter = homeworkAdapter
+        binding.lytNothing.ghostRows.show(GhostRows.TASKS)
 
-        binding.toolbarLayout.lblStudentName.text = childDetails!!.name
-        binding.lblHomeWork.text = Constant.isSelectedMenuName
-        binding.toolbarLayout.lblStudentSection.text =
-            childDetails!!.standard_name + " - " + childDetails.section_name
-        binding.toolbarLayout.imgBack.setOnClickListener(this)
-        binding.toolbarLayout.imgSearchToolBar.setOnClickListener(this)
-        binding.recyclerViewCalendar.layoutManager =
-            LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
-
-        msg_id = intent.getIntExtra(Constant.msg_id, -1)
-
-        fromNotification = intent.getBooleanExtra(Constant.fromNotification, false)
-        if (fromNotification) {
-            Constant.isParentChoose = true
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isHomeWorkDetailsList?.observe(this, ::onLoaded)
         }
-        dateList = generateCalendarDates()
-
-        val todayDate =
-            SimpleDateFormat(
-                Constant.ddMMyyyy,
-                Locale.ENGLISH
-            ).format(Calendar.getInstance().time)
-        isHomeWorkDate = todayDate
-        calendarAdapter = CalendarAdapter(dateList, todayDate) {
-            isHomeWorkDate = it.fullDate
-
-            // hide keyboard & search
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(binding.edtSearch.windowToken, 0)
-            binding.lytSearch.visibility = View.GONE
-            binding.edtSearch.setText("")
-
-            // reset UI
-            binding.recyclerView.visibility = View.VISIBLE
-            binding.cytNoDataFound.visibility = View.GONE
-            binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-
-            isHomeWorkList(isHomeWorkDate)
-        }
-
-        isHomeWorkList(isHomeWorkDate)
-        binding.recyclerViewCalendar.adapter = calendarAdapter
-
-        binding.recyclerViewCalendar.post {
-            val todayDate = SimpleDateFormat(Constant.ddMMyyyy, Locale.ENGLISH)
-                .format(Calendar.getInstance().time)
-
-            val todayPos = dateList.indexOfFirst { it.fullDate == todayDate }
-            if (todayPos != -1) {
-                val centerOffset = binding.recyclerViewCalendar.width / 2 - 35
-                (binding.recyclerViewCalendar.layoutManager as LinearLayoutManager)
-                    .scrollToPositionWithOffset(todayPos, centerOffset)
-            }
-        }
-
-
-        binding.edtSearch.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {
-                val query = s.toString()
-                mAdapter?.filter(query)
-
-                binding.recyclerView.post {
-                    if (mAdapter?.itemCount == 0) {
-                        binding.recyclerView.visibility = View.GONE
-                        binding.cytNoDataFound.visibility = View.VISIBLE
-                    } else {
-                        binding.recyclerView.visibility = View.VISIBLE
-                        binding.cytNoDataFound.visibility = View.GONE
-                    }
-                }
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-        })
-
-
-        appViewModel?.isHomeWorkDetailsList?.observe(this) { response ->
-            if (response != null) {
-                if (response!!.status) {
-                    val mobileNumber = SharedPreference.getMobileNumber(this)
-                    val jsonObject = JsonObject().apply {
-                        addProperty(APIKeyNames.mobile_number, mobileNumber)
-                        addProperty(APIKeyNames.activity, Constant.add_points_homework)
-                        addProperty(APIKeyNames.user_type, Constant.user_type_as_parent)
-                        addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
-                    }
-                    appViewModel?.isAddRewardPoints(isAccessToken ?: "", jsonObject, this)
-
-                    isHomeWorkData = response.data
-                    if (isHomeWorkData != null) {
-                        binding.lytSearch.visibility = View.GONE
-                        binding.edtSearch.setText("")
-                        Log.d("isHomeWorkData", isHomeWorkData.toString())
-                        binding.toolbarLayout.imgSearchToolBar.visibility = View.VISIBLE
-                        binding.cytNoDataFound.visibility = View.GONE
-                        binding.recyclerView.visibility = View.VISIBLE
-
-                        isLoadHomeWorkData(isHomeWorkData, isHomeWorkDate)
-                        scrollToMessageId(msg_id)
-                    } else {
-                        binding.lytSearch.visibility = View.GONE
-                        binding.edtSearch.setText("")
-                        Log.d("isHomeWorkData", isHomeWorkData.toString())
-                        binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                        binding.cytNoDataFound.visibility = View.VISIBLE
-                        binding.recyclerView.visibility = View.GONE
-                        isLoadHomeWorkData(emptyList(), "")
-                    }
-                } else {
-                    binding.lytSearch.visibility = View.GONE
-                    binding.edtSearch.setText("")
-                    binding.toolbarLayout.imgSearchToolBar.visibility = View.GONE
-                    binding.cytNoDataFound.visibility = View.VISIBLE
-                    binding.lblNoData.text =
-                        response.message ?: getString(R.string.no_homework_found)
-                    binding.recyclerView.visibility = View.GONE
-                    isLoadHomeWorkData(emptyList(), "")
-                }
-            }
-        }
+        val today = LocalDate.now()
+        val days = generateSequence(today.minusMonths(MONTHS_BACK)) { it.plusDays(1) }.takeWhile { it <= today }
+        dayStrip = DayStrip(binding.lytDays, days.toList()) { loadHomework() }
+        loadHomework()
     }
 
-    fun isLoadHomeWorkData(
-        data: List<GetHomeworkDetails>,
-        isHomeWorkDate: String
-    ) {
-        mAdapter = HomeworkParentAdapter(
-            data,
-            this,
-            Constant.isShimmerViewDisable,
-            isHomeWorkDate,
-            this
-        )
-        binding.recyclerView.layoutManager =
-            GridLayoutManager(this, 2, RecyclerView.VERTICAL, false)
-        binding.recyclerView.adapter = mAdapter
+    private fun setupSearch() {
+        val button = binding.toolbarLayout.imgSearchToolBar
+        button.contentDescription = getString(R.string.sc_hw_search_hint)
+        binding.search.openWith(button)
+        binding.search.edtSearch.setHint(R.string.sc_hw_search_hint)
+        binding.search.edtSearch.doAfterTextChanged { if (homeworks.isNotEmpty()) showHomework() }
     }
 
-    fun generateCalendarDates(): List<CalendarDate> {
-        val list = mutableListOf<CalendarDate>()
-        val calendar = Calendar.getInstance()
+    private fun loadHomework() {
+        homeworks = emptyList()
+        binding.search.close()
+        binding.toolbarLayout.imgSearchToolBar.isVisible = false
+        binding.lblDate.text = dayStrip.chosen.format("EEEE, dd MMM", ScPickerSheet.localeOf(this))
+        showOnly(null)
+        homeworkRequest.ask(dayStrip.chosen)
+    }
 
-        val today = calendar.time
-
-        calendar.add(Calendar.MONTH, -6)
-
-        val dayFormatter = SimpleDateFormat(Constant.EEE, Locale.ENGLISH)
-        val dateFormatter = SimpleDateFormat(Constant.dd, Locale.ENGLISH)
-        val fullFormatter = SimpleDateFormat(Constant.ddMMyyyy, Locale.ENGLISH)
-        val monthFormatter = SimpleDateFormat(Constant.MMM_, Locale.ENGLISH)
-
-        while (!calendar.time.after(today)) {
-            val date = calendar.time
-            list.add(
-                CalendarDate(
-                    day = dayFormatter.format(date),
-                    date = dateFormatter.format(date),
-                    fullDate = fullFormatter.format(date),
-                    month = monthFormatter.format(date)
-                )
+    private fun onLoaded(answer: GetHomeworkData?) {
+        Constant.hideLoading(this)
+        if (!homeworkRequest.isAnswered()) return
+        if (answer == null) {
+            showOnly(binding.lytEmpty.root)
+            binding.lytEmpty.showSign(
+                getString(R.string.Something_went_wrong_Please_try_again), onTryAgain = ::loadHomework
             )
-            calendar.add(Calendar.DATE, 1)
+            return
         }
-        return list
+        if (answer.status) addRewardPoints()
+        // Gson leaves a list or text that the API did not send as null
+        homeworks = if (answer.status) (answer.data as List<GetHomeworkDetails>?).orEmpty() else emptyList()
+        if (homeworks.isEmpty()) {
+            val message = (answer.message as String?).takeUnless { it.isNullOrBlank() }
+            showNothing(message ?: getString(R.string.no_homework_found))
+            return
+        }
+        binding.toolbarLayout.imgSearchToolBar.isVisible = true
+        showHomework()
+        highlightHomeworkOfNotification()
     }
 
-    fun updateList(homeworkId: String) {
-        val data = mAdapter?.isHomeWorkData?.find { it.id == homeworkId }
-        data?.let {
-            val updatedData = it.copy(is_completed = true)
-            mAdapter?.updateItem(updatedData)
+    /** The homework of the day that fits the search. */
+    private fun showHomework() {
+        val search = binding.search.edtSearch.text.trim()
+        val found = homeworks.filter { homework ->
+            listOf<String?>(homework.subject_name, homework.title, homework.description)
+                .any { it.orEmpty().contains(search, ignoreCase = true) }
         }
+        homeworkAdapter.show(found)
+        if (found.isEmpty()) showNothing(getString(R.string.no_matching_homework_found)) else showOnly(binding.rvHomework)
     }
 
+    private fun showNothing(message: String) {
+        binding.lytNothing.lblNothing.text = message
+        showOnly(binding.lytNothing.root)
+    }
+
+    private fun showOnly(part: View?) {
+        listOf(binding.rvHomework, binding.lytNothing.root, binding.lytEmpty.root)
+            .forEach { it.isVisible = it === part }
+    }
+
+    private fun openHomework(homework: GetHomeworkDetails) {
+        if (homework.is_unread) markAsRead(homework)
+        HomeworkDetail.open(this, homework)
+    }
+
+    private fun markAsRead(homework: GetHomeworkDetails) {
+        homework.is_unread = false
+        showHomework()
+        val request = JsonObject().apply {
+            addProperty(APIKeyNames.type, Constant.HOMEWORK)
+            addProperty(APIKeyNames.detail_id, homework.detail_id)
+        }
+        appViewModel?.isUpdateStatusCommunication(accessToken, request, this)
+    }
+
+    /** Back from the page of a homework that was marked as completed there. */
     override fun onResume() {
         super.onResume()
-        Constant.isCompletedHomeworkId?.let {
-            updateList(it)
-            Constant.isCompletedHomeworkId = null
+        val id = Constant.isCompletedHomeworkId ?: return
+        Constant.isCompletedHomeworkId = null
+        val completed = homeworks.find { it.id == id } ?: return
+        completed.is_completed = true
+        showHomework()
+    }
+
+    private fun addRewardPoints() {
+        val request = JsonObject().apply {
+            addProperty(APIKeyNames.mobile_number, SharedPreference.getMobileNumber(this@HomeWork))
+            addProperty(APIKeyNames.activity, Constant.add_points_homework)
+            addProperty(APIKeyNames.user_type, Constant.user_type_as_parent)
+            addProperty(APIKeyNames.menu_id, Constant.SELECTED_MENU_ID)
+        }
+        appViewModel?.isAddRewardPoints(accessToken, request, this)
+    }
+
+    /** The homework a notification is about gets a colour for a moment. */
+    private fun highlightHomeworkOfNotification() {
+        val messageId = intent.getIntExtra(Constant.msg_id, NO_MESSAGE)
+        if (messageId == NO_MESSAGE) return
+        val index = homeworks.indexOfFirst { (it.id as String?)?.toIntOrNull() == messageId }
+        if (index < 0) return
+        binding.rvHomework.scrollToPosition(index)
+        homeworkAdapter.highlight(homeworks[index])
+        lifecycleScope.launch {
+            delay(Constant.TIME_OUT)
+            homeworkAdapter.highlight(null)
         }
     }
 
-
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.imgBack -> onBackPressed()
-
-            R.id.imgSearchToolBar -> {
-                if (binding.lytSearch.visibility == View.VISIBLE) {
-                    binding.lytSearch.visibility = View.GONE
-                    binding.edtSearch.setText("")
-                    val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                    imm.hideSoftInputFromWindow(binding.edtSearch.windowToken, 0)
-                } else {
-                    binding.lytSearch.visibility = View.VISIBLE
-                    binding.edtSearch.setText("")
-                    binding.edtSearch.requestFocus()
-                    val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-                    imm.showSoftInput(binding.edtSearch, InputMethodManager.SHOW_IMPLICIT)
-                }
-            }
-        }
-    }
-
-
-    fun isHomeWorkList(isHomeWorkDate: String) {
-        mAdapter = HomeworkParentAdapter(
-            emptyList(), this, Constant.isShimmerViewShow, isHomeWorkDate, this
-        )
-        binding.recyclerView.layoutManager =
-            GridLayoutManager(this, 2, RecyclerView.VERTICAL, false)
-        binding.recyclerView.adapter = mAdapter
-        binding.recyclerView.setHasFixedSize(true)
-        Log.d("HWFinalDate",isHomeWorkDate.toString())
-        appViewModel?.isHomeWorkDetails(isAccessToken!!, this, isHomeWorkDate)
-    }
-
-    override fun onItemClick(data: GetHomeworkDetails, isHomeWorkDate: String) {
-        Log.d("flag", data.is_unread.toString())
-        if (data.is_unread) {
-            val jsonObject = JsonObject().apply {
-                addProperty(APIKeyNames.type, Constant.HOMEWORK)
-                addProperty(APIKeyNames.detail_id, data.detail_id)
-            }
-            isAccessToken?.let {
-                appViewModel?.isUpdateStatusCommunication(it, jsonObject, this)
-            }
-            // locally mark as read (before/after API success)
-            val updatedData = data.copy(is_unread = false)
-            mAdapter?.updateItem(updatedData)
-        }
-        Constant.isVideoPostedDate = data.created_on
-
-        val isHomeWorkData = FilePreview(
-            id = data.id,
-            title = data.title,
-            description = data.description,
-            subjectName = data.subject_name,
-            sentBy = data.sent_by,
-            thumbnail = data.thumbnail,
-            created_date = isHomeWorkDate,
-            isUnread = data.is_unread,
-            isCompleted = data.is_completed,
-            isMenuType = Constant.M_HOMEWORK,
-            fileList = data.file_path,
-        )
-        val intent = Intent(this@HomeWork, ChildHomeWork::class.java)
-        intent.putExtra(Constant.isPreViewData, isHomeWorkData)
-        intent.putExtra(Constant.isHomeWorkDate, isHomeWorkDate)
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        startActivity(intent)
-    }
-
-    private fun scrollToMessageId(msg_id: Int) {
-        if (msg_id == -1) return
-
-        val index = isHomeWorkData.indexOfFirst {
-            it.id.toIntOrNull() == msg_id
-        }
-
-        if (index != -1) {
-            binding.recyclerView.post {
-                binding.recyclerView.smoothScrollToPosition(index)
-                highlightItemTemporarily(binding.recyclerView, index)
-            }
-        }
-    }
-
-    private fun highlightItemTemporarily(recyclerView: RecyclerView, position: Int) {
-        recyclerView.post {
-            val viewHolder = recyclerView.findViewHolderForAdapterPosition(position)
-            viewHolder?.itemView?.setBackgroundColor(
-                resources.getColor(
-                    R.color.light_yellow_5,
-                    null
-                )
-            )
-            recyclerView.postDelayed({
-                viewHolder?.itemView?.setBackgroundColor(Color.TRANSPARENT)
-            }, Constant.TIME_OUT)
-        }
-    }
-
-    override fun onBackPressed() {
-        super.onBackPressed()
-        val intent = Intent(this, ParentDashboard::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(intent)
-        finish()
+    private companion object {
+        const val MONTHS_BACK = 6L
+        const val NO_MESSAGE = -1
     }
 }

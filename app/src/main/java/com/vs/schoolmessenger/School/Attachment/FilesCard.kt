@@ -28,16 +28,18 @@ private fun TextView.showOrHide(value: String?) {
     isVisible = !text.isNullOrBlank()
 }
 
-fun ItemFilesHistoryBinding.showFiles(
-    record: AttachmentDataReport, size: Int, height: Int = size, onOpen: () -> Unit = {}
-) {
+fun ItemFilesHistoryBinding.showFiles(record: AttachmentDataReport, size: Int, onOpen: () -> Unit) {
     val files = record.files
     lytPrints.isVisible = files.isNotEmpty()
-    lytPrints.showPrints(files, size, height, onOpen = {
+    lytPrints.showPrints(files, size, onOpen = {
         onOpen()
-        Constant.isVideoPostedDate = record.date // read by the file viewer
-        NoticeBoardUi.openFile(root.context, files, files[it])
+        record.openFile(root.context, it)
     })
+}
+
+fun AttachmentDataReport.openFile(context: Context, index: Int) {
+    Constant.isVideoPostedDate = date // read by the file viewer
+    NoticeBoardUi.openFile(context, files, files[index])
 }
 
 /** The day it was sent; the API sends dd-MM-yyyy, with or without a time after it. */

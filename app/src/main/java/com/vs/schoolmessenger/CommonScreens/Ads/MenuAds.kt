@@ -68,7 +68,7 @@ object MenuAds {
      * screen -> id of the view the ad should sit under.
      */
     private val adBelowViewId: Map<Class<out Activity>, Int> = mapOf(
-        HomeWork::class.java to R.id.cltDateSelection,
+        HomeWork::class.java to R.id.lytDays,
         // PTM: toolbarLayout wraps the whole screen, so the ad goes under the
         // Meetings / Booked Slots tabs; the lists and no-data image are layout_below lnrTabsContainer
         PTM::class.java to R.id.lnrTabsContainer

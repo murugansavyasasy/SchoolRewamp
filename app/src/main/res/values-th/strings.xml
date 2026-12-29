@@ -2593,4 +2593,7 @@
     <string name="sc_fee_search_transactions">ค้นหาธุรกรรม</string>
     <string name="sc_fee_search_proofs">ค้นหาหลักฐานการชำระเงิน</string>
     <string name="sc_fee_check_status">ตรวจสอบสถานะการชำระเงิน</string>
+
+    <!-- Homework of the parent -->
+    <string name="sc_hw_mark_completed">ทำเครื่องหมายว่าเสร็จแล้ว</string>
 </resources>

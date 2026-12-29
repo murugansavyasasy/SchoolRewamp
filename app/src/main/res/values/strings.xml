@@ -2659,4 +2659,7 @@
     <string name="sc_fee_search_transactions">Search transactions</string>
     <string name="sc_fee_search_proofs">Search payment proofs</string>
     <string name="sc_fee_check_status">Check payment status</string>
+
+    <!-- Homework of the parent -->
+    <string name="sc_hw_mark_completed">Mark as completed</string>
 </resources>

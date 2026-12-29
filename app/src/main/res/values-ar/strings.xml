@@ -2746,4 +2746,7 @@
     <string name="sc_fee_search_transactions">البحث في المعاملات</string>
     <string name="sc_fee_search_proofs">البحث في إثباتات الدفع</string>
     <string name="sc_fee_check_status">التحقق من حالة الدفع</string>
+
+    <!-- Homework of the parent -->
+    <string name="sc_hw_mark_completed">وضع علامة مكتمل</string>
 </resources>

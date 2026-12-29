@@ -2626,4 +2626,7 @@
     <string name="sc_fee_search_transactions">பரிவர்த்தனைகளைத் தேடு</string>
     <string name="sc_fee_search_proofs">கட்டணச் சான்றுகளைத் தேடு</string>
     <string name="sc_fee_check_status">கட்டண நிலையைச் சரிபார்</string>
+
+    <!-- Homework of the parent -->
+    <string name="sc_hw_mark_completed">முடிந்ததாகக் குறிக்கவும்</string>
 </resources>

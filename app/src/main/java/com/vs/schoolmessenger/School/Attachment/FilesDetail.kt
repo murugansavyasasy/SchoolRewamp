@@ -20,7 +20,6 @@ import com.vs.schoolmessenger.School.Event.ChildHomeWorkStandard.TargetData
 import com.vs.schoolmessenger.School.Event.ChildHomeWorkStandard.receiverNames
 import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.showParentHeader
@@ -82,24 +81,9 @@ class FilesDetail : BaseActivity<FilesDetailBinding>() {
         sheet.lblDescription.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(R.dimen.sixteen_sp))
         val time = (record.date as String?).orEmpty().substringAfter(' ', "")
         sheet.lblPostedOn.text = listOf(record.postedDay(this), time).filter(String::isNotBlank).joinToString(", ").orDash()
-        // the prints share the width of the sheet, which is known after the first layout
-        sheet.lytPrints.doOnLayout { it.post { showPrints(record) } }
-    }
-
-    /** One photo or video as wide as the sheet; more files as equal squares, as many in a row as fit. */
-    private fun showPrints(record: AttachmentDataReport) {
-        val sheet = binding.lytSheet
-        val gap = px(R.dimen.twele) // after every print, see item_files_print
-        val room = sheet.lytPrints.width - sheet.lytPrints.paddingStart - sheet.lytPrints.paddingEnd
-        val only = record.files.singleOrNull()
-        when (only?.type) {
-            FileType.IMAGE, FileType.VIDEO -> {
-                val width = minOf(room - gap, px(R.dimen.four_hundred))
-                sheet.showFiles(record, width, width * 3 / 4)
-            }
-
-            else -> sheet.showFiles(record, room / maxOf(2, room / px(R.dimen.one_fourty)) - gap)
-        }
+        sheet.lblDescription.makeLinksTappable()
+        sheet.lytPrints.isVisible = record.files.isNotEmpty()
+        sheet.lytPrints.showLargePrints(record.files) { record.openFile(this, it) }
     }
 
     /** The access token, file id and target type are those the old preview page sent. */
@@ -155,8 +139,6 @@ class FilesDetail : BaseActivity<FilesDetailBinding>() {
             ItemFilesPlateBinding.inflate(LayoutInflater.from(this), binding.lytNames, true).root.text = it
         }
     }
-
-    private fun px(id: Int) = resources.getDimensionPixelSize(id)
 
     companion object {
         private const val EXTRA_RECORD = "record"

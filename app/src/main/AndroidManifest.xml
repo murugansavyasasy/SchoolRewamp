@@ -438,6 +438,9 @@
             android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
 
         <activity
+            android:name=".Parent.Homework.HomeworkDetail"
+            android:theme="@style/AppTheme" />
+        <activity
             android:name=".Parent.Homework.HomeWork"
             android:configChanges="uiMode|orientation|screenSize"
             android:screenOrientation="portrait"
