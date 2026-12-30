@@ -2637,4 +2637,8 @@
     <string name="sc_ptm_no_phone">फ़ोन नंबर उपलब्ध नहीं है</string>
     <string name="sc_ptm_no_dialer">डायलर नहीं खुल सका</string>
     <string name="sc_ptm_link_failed">मीटिंग लिंक नहीं खुल सका</string>
+
+    <!-- Tasks and projects of the parent -->
+    <string name="sc_tk_search">कार्य खोजें</string>
+    <string name="sc_tk_not_found">कोई कार्य नहीं मिला</string>
 </resources>

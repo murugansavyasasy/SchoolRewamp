@@ -1,248 +1,120 @@
 package com.vs.schoolmessenger.Parent.Assignment.MyAssignmentSubmission
 
-import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.PopupWindow
-import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Parent.Assignment.Assignment
-import com.vs.schoolmessenger.Parent.Assignment.AssignmentAdapter
-import com.vs.schoolmessenger.Parent.Assignment.AssignmentClickListener
+import com.vs.schoolmessenger.Parent.Assignment.Model.MySubmissionDeleteResponse
 import com.vs.schoolmessenger.Parent.Assignment.Model.ParentAssignmentData
+import com.vs.schoolmessenger.Parent.Assignment.MySubmissionModel.MySubmittedAssignmentsResponse
 import com.vs.schoolmessenger.Parent.Assignment.MySubmissionModel.SubmittedAssignment
+import com.vs.schoolmessenger.Parent.LSRW.openSkillFile
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.Assignment.DataClass.AssignmentData
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.FileItem
+import com.vs.schoolmessenger.Utils.GhostRows
 import com.vs.schoolmessenger.Utils.SharedPreference
-import com.vs.schoolmessenger.databinding.MysubmissionAssignmentBinding
+import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.databinding.ParentReceivedBinding
 
-class Mysubmission : BaseActivity<MysubmissionAssignmentBinding>(), AssignmentClickListener,
-    View.OnClickListener {
+/** What the child sent for one task. It can be changed or deleted here. */
+class Mysubmission : BaseActivity<ParentReceivedBinding>() {
 
-    override fun getViewBinding(): MysubmissionAssignmentBinding {
-        return MysubmissionAssignmentBinding.inflate(layoutInflater)
+    override fun getViewBinding(): ParentReceivedBinding = ParentReceivedBinding.inflate(layoutInflater)
+
+    private var appViewModel: App? = null
+    private var accessToken = ""
+    private val submissionAdapter by lazy {
+        SubmissionAdapter(
+            intent.getStringExtra(Constant.title_), intent.getStringExtra(Constant.subject),
+            onOpenFile = ::openFile, onEdit = { MyAssignmentSubmit.edit(this, it) }, onDelete = ::askToDelete
+        )
     }
 
-    private var isAccessToken: String? = null
-    private var appViewModel: App? = null
-
-    private var assignmentId: String? = null
-    private var titleName: String? = null
-    private var subjectName: String? = null
-
-    var isMySubmissionId = ""
-
-    var isMySubmissionPosition = 0
-
-    lateinit var mAdapter: MySubmissionAdapter
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimaryParent(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
-        )
-        binding.toolbarLayout.imgBack.setOnClickListener {
-            onBackPressed()
+        showParentHeader(binding.toolbarLayout, binding.statusBarBackground, getString(R.string.my_submission))
+        accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
+        binding.rvReceived.adapter = submissionAdapter
+        binding.lytNothing.ghostRows.show(GhostRows.TASKS)
+
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.getassignmentmysubmission?.observe(this, ::onLoaded)
+            it.ismysubmissiondelete?.observe(this, ::onDeleted)
         }
-        val isChildDetails = SharedPreference.getChildDetails(this)
-
-        binding.toolbarLayout.lblParentToolBar.text = resources.getText(R.string.Assignment)
-        binding.toolbarLayout.rytSearch.visibility = View.GONE
-
-        binding.toolbarLayout.lblStudentName.text = isChildDetails?.name
-        binding.toolbarLayout.lblStudentSection.text =
-            isChildDetails?.standard_name + " - " + isChildDetails?.section_name
-
-        binding.lblHeaderTitle.text = "My Submission"
-
-        val childDetails = SharedPreference.getChildDetails(this)
-        isAccessToken = childDetails?.access_token
-
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        assignmentId = intent.getStringExtra(Constant.assignment_id)
-        titleName = intent.getStringExtra(Constant.title_)
-        subjectName = intent.getStringExtra(Constant.subject)
-
-
-        binding.rcyAssignment.layoutManager = LinearLayoutManager(this)
-
-        appViewModel?.getassignmentmysubmission?.observe(this) { response ->
-            if (response?.status == true && !response.data.isNullOrEmpty()) {
-                binding.rcyAssignment.visibility = View.VISIBLE
-                mAdapter.updateList(response.data)
-            } else {
-                showEmptyState(response?.message ?: getString(R.string.no_data_found))
-            }
-        }
-
-
-        appViewModel!!.ismysubmissiondelete?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    Constant.hideLoading(this@Mysubmission)
-                    mAdapter!!.removeItemAt(isMySubmissionPosition)
-                    val intent = Intent(this, Assignment::class.java)
-                    startActivity(intent)
-
-                } else {
-                    Constant.showDataValidation(
-                        resources.getString(R.string.fail), response.message, this
-                    )
-                }
-            }
-        }
-
-        fetchAssignmentReportData()
     }
-
-    private fun fetchAssignmentReportData() {
-        binding.rcyAssignment.visibility = View.VISIBLE
-        mAdapter = MySubmissionAdapter(
-            mutableListOf(),
-            this,
-            this,
-            Constant.isShimmerViewDisable,
-            titleName,
-            subjectName
-        )
-
-        binding.rcyAssignment.adapter = mAdapter
-
-        if (!assignmentId.isNullOrEmpty() && !isAccessToken.isNullOrEmpty()) {
-            appViewModel?.isGetAssignmentSubList(isAccessToken!!, assignmentId!!, this)
-        } else {
-            Log.d("Assignment Id", "Issue in API Call")
-        }
-
-    }
-
-
-    private fun showEmptyState(message: String) {
-        binding.rcyAssignment.visibility = View.GONE
-        binding.nomessage.visibility = View.VISIBLE
-        binding.txtNoData.text = message
-        binding.txtNoData.visibility = View.VISIBLE
-    }
-
-
-    override fun onClick(v: View?) {
-        TODO("Not yet implemented")
-    }
-
-    override fun onSubmittedClick(data: AssignmentData) {
-        TODO("Not yet implemented")
-    }
-
-    override fun onEditAndDeleteClick(
-        data: AssignmentData,
-        anchorView: View,
-        adapterPosition: Int
-    ) {
-        TODO("Not yet implemented")
-    }
-
-    override fun onNotSubmittedClick(data: AssignmentData) {
-        TODO("Not yet implemented")
-    }
-
-    override fun onItemClick(
-        data: AssignmentData,
-        holder: AssignmentAdapter.DataViewHolder
-    ) {
-        TODO("Not yet implemented")
-    }
-
-    override fun onReadStatusClick(
-        isData: ParentAssignmentData,
-        isPosition: Int
-    ) {
-        TODO("Not yet implemented")
-    }
-
-
-    fun showEditDeletePopup(data: SubmittedAssignment, anchor: View) {
-        val popupView = LayoutInflater.from(this).inflate(R.layout.popup_edit_delete, null)
-        val popupWindow = PopupWindow(
-            popupView,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        popupWindow.elevation = 10f
-
-        val layoutEdit = popupView.findViewById<LinearLayout>(R.id.layout_edit)
-        val layoutDelete = popupView.findViewById<LinearLayout>(R.id.layout_delete)
-
-        layoutEdit.setOnClickListener {
-            Log.d("PopupClick", "Edit clicked ✅")
-            Log.d("My Submission Data String", "Assignment data: $data")
-            Constant.isClickEdit = true
-            val intent = Intent(this, MyAssignmentSubmit::class.java)
-            intent.putExtra(Constant.mysubmission_data, data)
-            startActivity(intent)
-            popupWindow.dismiss()
-        }
-
-
-        layoutDelete.setOnClickListener {
-            showSendConfirmationDialog(false)
-            popupWindow.dismiss()
-        }
-        popupWindow.showAsDropDown(anchor, 0, 10)
-    }
-
-
-    override fun onClickListener(
-        data: SubmittedAssignment,
-        anchorView: View,
-        adapterPosition: Int
-    ) {
-        isMySubmissionId = data.id
-        isMySubmissionPosition = adapterPosition
-        showEditDeletePopup(data, anchorView)
-    }
-
-
-    fun showSendConfirmationDialog(isMySubmissionUpdate: Boolean) {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.alert_popup, null)
-        val alertDialog = AlertDialog.Builder(this).setView(dialogView).create()
-        alertDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        alertDialog.show()
-
-        val okButton = dialogView.findViewById<TextView>(R.id.btnOk)
-        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancel)
-        val alertMessage = dialogView.findViewById<TextView>(R.id.alertMessage)
-        val lblSelectTarget = dialogView.findViewById<TextView>(R.id.lblSelectTarget)
-        alertMessage.text = getString(R.string.are_you_sure_you_want_to_delete_this_assignment)
-
-        lblSelectTarget.visibility = View.GONE
-
-        okButton.setOnClickListener {
-            alertDialog.dismiss()
-            val jsonObject = JsonObject()
-            jsonObject.addProperty(APIKeyNames.id, isMySubmissionId)
-            appViewModel?.ismysubmissiondelete(isAccessToken!!, jsonObject, this)
-        }
-        btnCancel.setOnClickListener { alertDialog.dismiss() }
-    }
-
 
     override fun onResume() {
         super.onResume()
-        fetchAssignmentReportData()
+        loadSubmissions()
     }
 
+    private fun loadSubmissions() {
+        if (!binding.rvReceived.isVisible) {
+            showOnly(null)
+            Constant.showLoading(this)
+        }
+        // header_id of the task in the list
+        appViewModel?.isGetAssignmentSubList(accessToken, intent.getStringExtra(Constant.assignment_id).orEmpty(), this)
+    }
+
+    private fun onLoaded(answer: MySubmittedAssignmentsResponse?) {
+        Constant.hideLoading(this)
+        if (answer == null) {
+            if (binding.rvReceived.isVisible) return // the list from before stays
+            showOnly(binding.lytEmpty.root)
+            binding.lytEmpty.showSign(
+                getString(R.string.Something_went_wrong_Please_try_again), onTryAgain = ::loadSubmissions
+            )
+            return
+        }
+        val submissions = if (answer.status) answer.data.orEmpty() else emptyList()
+        submissionAdapter.show(submissions)
+        binding.lytNothing.lblNothing.text =
+            answer.message?.takeUnless { it.isBlank() } ?: getString(R.string.no_data_found)
+        showOnly(if (submissions.isEmpty()) binding.lytNothing.root else binding.rvReceived)
+    }
+
+    private fun showOnly(part: View?) {
+        listOf(binding.rvReceived, binding.lytNothing.root, binding.lytEmpty.root).forEach { it.isVisible = it === part }
+    }
+
+    private fun openFile(submission: SubmittedAssignment, files: List<FileItem>, index: Int) =
+        openSkillFile(files, index, submission.submitted_on?.let(Constant::removeSeconds))
+
+    private fun askToDelete(submission: SubmittedAssignment) = EventPopups.confirm(
+        this, R.string.are_you_sure_you_want_to_delete_this_assignment, R.drawable.ic_sc_trash
+    ) {
+        Constant.showLoading(this)
+        val request = JsonObject().apply { addProperty(APIKeyNames.id, submission.id) }
+        appViewModel?.ismysubmissiondelete(accessToken, request, this)
+    }
+
+    private fun onDeleted(answer: MySubmissionDeleteResponse?) {
+        Constant.hideLoading(this)
+        if (answer?.status != true) {
+            EventPopups.failed(this, answer?.message) {}
+            return
+        }
+        startActivity(Intent(this, Assignment::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+        finish()
+    }
+
+    companion object {
+        fun open(context: Context, task: ParentAssignmentData) = context.startActivity(
+            Intent(context, Mysubmission::class.java)
+                .putExtra(Constant.assignment_id, task.header_id)
+                .putExtra(Constant.title_, task.title)
+                .putExtra(Constant.subject, task.subject)
+        )
+    }
 }

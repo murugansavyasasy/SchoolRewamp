@@ -1,4 +1,4 @@
-package com.vs.schoolmessenger.Parent.LSRW
+package com.vs.schoolmessenger.Utils
 
 import android.Manifest
 import android.app.AlertDialog
@@ -6,6 +6,7 @@ import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.media.MediaRecorder
@@ -29,24 +30,27 @@ import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import com.google.android.flexbox.FlexboxLayout
 import com.google.gson.Gson
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.LSRW.CreateNewTask
-import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.FileItem
-import com.vs.schoolmessenger.Utils.FileType
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
 import com.vs.schoolmessenger.databinding.DialogVoiceRecordingBinding
 import com.vs.schoolmessenger.databinding.FilepickBottomSheetBinding
+import com.vs.schoolmessenger.databinding.ItemPickedFileBinding
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.IOException
 
 /**
- * The files the child picks for a skill: photos, the camera, documents, videos, a voice file or a recording.
- * Made before the [activity] starts, because of its result launchers. [onChanged] runs when a file came or went.
+ * The files the child picks for a skill or a task: photos, the camera, documents and videos, and [withVoice]
+ * also a voice file or a recording. Made before the [activity] starts, because of its result launchers.
+ * [onChanged] runs when a file came or went.
  */
-class SkillFiles(private val activity: BaseActivity<*>, private val onChanged: () -> Unit) {
+class PickedFiles(
+    private val activity: BaseActivity<*>, private val withVoice: Boolean = true, private val onChanged: () -> Unit
+) {
 
     var files = emptyList<FileItem>()
         private set
@@ -113,8 +117,10 @@ class SkillFiles(private val activity: BaseActivity<*>, private val onChanged: (
         sheet.rlaCamera.opens(::openCamera)
         sheet.rlaVideo.opens { documents.launch(Constant.mimeTypes) } // the id of the documents tile
         sheet.rlaVideoPick.opens(::pickVideos)
-        sheet.rlaVoice.opens { voice.launch("audio/*") }
-        sheet.rlavoicerecorder.opens(::record)
+        if (withVoice) {
+            sheet.rlaVoice.opens { voice.launch("audio/*") }
+            sheet.rlavoicerecorder.opens(::record)
+        }
         dialog.window?.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -124,9 +130,48 @@ class SkillFiles(private val activity: BaseActivity<*>, private val onChanged: (
         dialog.show()
     }
 
-    fun remove(file: FileItem) {
+    /** Begins with the files that were sent before. */
+    fun startWith(sent: List<FileItem>) {
+        files = sent
+        onChanged()
+    }
+
+    private fun remove(file: FileItem) {
         files = files - file
         onChanged()
+    }
+
+    /** Fills [box] with the files, and [btnAdd] after them. */
+    fun showIn(box: FlexboxLayout, btnAdd: View) {
+        box.removeAllViews()
+        files.forEachIndexed { index, file ->
+            val item = ItemPickedFileBinding.inflate(activity.layoutInflater, box, true)
+            NoticeBoardUi.bindFileTile(item.imgFile, item.imgType, file.type, file.path)
+            item.lytType.isVisible = !item.imgFile.isVisible
+            item.lblType.text = file.type.name
+            item.imgPlay.isVisible = file.type == FileType.VIDEO
+            item.lytFile.contentDescription = activity.getString(R.string.sc_nb_open_attachment, index + 1)
+            item.lytFile.setOnClickListener {
+                NoticeBoardUi.openFile(activity, files, file, setOf(FileType.IMAGE, FileType.VIDEO, FileType.AUDIO))
+            }
+            item.btnRemove.setOnClickListener { remove(file) }
+        }
+        box.addView(btnAdd)
+    }
+
+    /** The files to upload: large photos smaller, everything else as it is. */
+    fun makeSmaller(onReady: (List<FileItem>) -> Unit) {
+        val folder = File(activity.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "CompressedOutput")
+        folder.mkdirs()
+        val (sent, picked) = files.partition { it.path.startsWith("http") }
+        val ready = sent.toMutableList()
+        Constant.compressImageFilesOnly(
+            context = activity, files = picked, outputDir = folder.absolutePath,
+            format = Bitmap.CompressFormat.JPEG, quality = PHOTO_QUALITY,
+            maxWidth = LARGEST_PHOTO, maxHeight = LARGEST_PHOTO,
+            onEachProcessed = { file, path, isDone -> ready += if (isDone && path != null) file.copy(path = path) else file },
+            onComplete = { if (!activity.isDestroyed) onReady(ready) }
+        )
     }
 
     private fun add(more: List<FileItem>) {
@@ -291,6 +336,8 @@ class SkillFiles(private val activity: BaseActivity<*>, private val onChanged: (
 
     private companion object {
         const val MAX_VIDEOS = 2
+        const val PHOTO_QUALITY = 80
+        const val LARGEST_PHOTO = 1280
         const val STATE_FILES = "picked_files"
         const val STATE_CAMERA = "camera_photo"
     }

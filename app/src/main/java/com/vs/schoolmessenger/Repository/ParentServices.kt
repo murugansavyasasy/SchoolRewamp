@@ -905,18 +905,7 @@ class ParentServices {
                     call: Call<ParentAssignmentResponse?>,
                     response: Response<ParentAssignmentResponse?>
                 ) {
-                    Log.d(
-                        "certificate list Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isAssignmentlist.postValue(response.body())
-                        }
-                    } else {
-                        isAssignmentlist.postValue(null)
-                    }
+                    isAssignmentlist.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1004,16 +993,7 @@ class ParentServices {
                     call: Call<MySubmittedAssignmentsResponse?>,
                     response: Response<MySubmittedAssignmentsResponse?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getassignmentmysubmissionlist.postValue(response.body())
-                        }
-                    }
+                    getassignmentmysubmissionlist.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1616,16 +1596,7 @@ class ParentServices {
                     call: Call<MySubmissionEditResponse?>,
                     response: Response<MySubmissionEditResponse?>
                 ) {
-                    Log.d(
-                        "SubmitQuizResponse Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getmysubmissionedit.postValue(response.body())
-                        }
-                    }
+                    getmysubmissionedit.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1651,16 +1622,7 @@ class ParentServices {
                     call: Call<MySubmissionDeleteResponse?>,
                     response: Response<MySubmissionDeleteResponse?>
                 ) {
-                    Log.d(
-                        "GetMessagesStaff Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            ismysubmissiondelete.postValue(response.body())
-                        }
-                    }
+                    ismysubmissiondelete.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(

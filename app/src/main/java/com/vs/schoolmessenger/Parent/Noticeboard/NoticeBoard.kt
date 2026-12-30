@@ -36,7 +36,7 @@ class NoticeBoard : BaseActivity<ParentReceivedBinding>() {
     private var appViewModel: App? = null
     private var accessToken = ""
     private var notices = emptyList<NoticeStaffData>()
-    private val noticeAdapter = NoticeAdapter { ParentNoticeDetail.open(this, it) }
+    private val noticeAdapter = NoticeAdapter(::openNotice)
 
     override fun setupViews() {
         super.setupViews()
@@ -106,6 +106,10 @@ class NoticeBoard : BaseActivity<ParentReceivedBinding>() {
         showOnly(if (found.isEmpty()) binding.lytEmpty.root else binding.rvReceived)
         if (found.isEmpty()) binding.lytEmpty.showNoMatch(getString(R.string.sc_nt_not_found))
     }
+
+    private fun openNotice(notice: NoticeStaffData) = ParentNoticeDetail.open(
+        this, NoticePage(notice.title, notice.description, notice.created_on, notice.sent_by, notice.files)
+    )
 
     private fun showOnly(part: View?) {
         listOf(binding.rvReceived, binding.lytNothing.root, binding.lytEmpty.root).forEach { it.isVisible = it === part }

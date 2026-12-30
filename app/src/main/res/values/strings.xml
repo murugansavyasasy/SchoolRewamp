@@ -2670,4 +2670,8 @@
     <string name="sc_ptm_no_phone">Phone number not available</string>
     <string name="sc_ptm_no_dialer">Cannot open dialer</string>
     <string name="sc_ptm_link_failed">Unable to open meeting link</string>
+
+    <!-- Tasks and projects of the parent -->
+    <string name="sc_tk_search">Search tasks</string>
+    <string name="sc_tk_not_found">No tasks found</string>
 </resources>

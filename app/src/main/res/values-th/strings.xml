@@ -2603,4 +2603,8 @@
     <string name="sc_ptm_no_phone">ไม่มีหมายเลขโทรศัพท์</string>
     <string name="sc_ptm_no_dialer">ไม่สามารถเปิดแป้นโทรศัพท์ได้</string>
     <string name="sc_ptm_link_failed">ไม่สามารถเปิดลิงก์การประชุมได้</string>
+
+    <!-- Tasks and projects of the parent -->
+    <string name="sc_tk_search">ค้นหางาน</string>
+    <string name="sc_tk_not_found">ไม่พบงาน</string>
 </resources>

@@ -6,6 +6,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.core.text.bold
 import androidx.core.text.buildSpannedString
@@ -31,13 +32,20 @@ object EventPopups {
             popup.lblPopupQuestion.text = question
         }
 
-    fun confirmUpdate(activity: Activity, onYes: () -> Unit) = ask(activity, onYes) { popup ->
-        popup.lblPopupText.setText(R.string.are_you_sure_want_to_update_this_event)
-    }
+    fun confirmUpdate(activity: Activity, onYes: () -> Unit) =
+        confirm(activity, R.string.are_you_sure_want_to_update_this_event, onYes = onYes)
 
-    private fun ask(activity: Activity, onYes: () -> Unit, fill: (HomeworkPopupBinding) -> Unit) =
+    fun confirm(
+        activity: Activity, @StringRes question: Int, @DrawableRes icon: Int = R.drawable.ic_sc_paper_plane_tilt_bold,
+        onYes: () -> Unit
+    ) = ask(activity, onYes, icon) { popup -> popup.lblPopupText.setText(question) }
+
+    private fun ask(
+        activity: Activity, onYes: () -> Unit, @DrawableRes icon: Int = R.drawable.ic_sc_paper_plane_tilt_bold,
+        fill: (HomeworkPopupBinding) -> Unit
+    ) =
         HomeworkPopups.show(activity) { popup, dialog ->
-            showPlane(popup)
+            showSign(popup, icon)
             popup.lblPopupTitle.setText(R.string.confirmation)
             fill(popup)
             popup.btnPopupCancel.setOnClickListener { dialog.dismiss() }

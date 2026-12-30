@@ -2761,4 +2761,8 @@
     <string name="sc_ptm_no_phone">رقم الهاتف غير متوفر</string>
     <string name="sc_ptm_no_dialer">تعذر فتح لوحة الاتصال</string>
     <string name="sc_ptm_link_failed">تعذر فتح رابط الاجتماع</string>
+
+    <!-- Tasks and projects of the parent -->
+    <string name="sc_tk_search">البحث في المهام</string>
+    <string name="sc_tk_not_found">لم يتم العثور على مهام</string>
 </resources>

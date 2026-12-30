@@ -4,10 +4,8 @@ import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
-import android.os.Environment
 import android.view.inputmethod.InputMethodManager
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -32,14 +30,13 @@ import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
 import com.vs.schoolmessenger.Utils.AwsUploadedFiles
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FileItem
-import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.Utils.FilesUpload
+import com.vs.schoolmessenger.Utils.PickedFiles
 import com.vs.schoolmessenger.Utils.ProgressDialogHelper
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.Utils.showAsScSheet
 import com.vs.schoolmessenger.Utils.showParentHeader
-import com.vs.schoolmessenger.databinding.ItemPickedFileBinding
 import com.vs.schoolmessenger.databinding.ItemSkillTileBinding
 import com.vs.schoolmessenger.databinding.SheetCertificateSentBinding
 import com.vs.schoolmessenger.databinding.SkillTaskBinding
@@ -54,7 +51,7 @@ class SkillTask : BaseActivity<SkillTaskBinding>() {
     private var appViewModel: App? = null
     private var accessToken = ""
     private var hasTriedToSend = false
-    private val picked = SkillFiles(this, ::showPickedFiles)
+    private val picked = PickedFiles(this, onChanged = ::showPickedFiles)
     private val upload by lazy {
         FilesUpload(this, SharedPreference.getChildDetails(this)?.school_id) { EventPopups.failed(this, null) {} }
     }
@@ -151,20 +148,7 @@ class SkillTask : BaseActivity<SkillTaskBinding>() {
 
     /** The picked files, with the box to add one after them. */
     private fun showPickedFiles() {
-        binding.lytFiles.removeAllViews()
-        picked.files.forEachIndexed { index, file ->
-            val item = ItemPickedFileBinding.inflate(layoutInflater, binding.lytFiles, true)
-            NoticeBoardUi.bindFileTile(item.imgFile, item.imgType, file.type, file.path)
-            item.lytType.isVisible = !item.imgFile.isVisible
-            item.lblType.text = file.type.name
-            item.imgPlay.isVisible = file.type == FileType.VIDEO
-            item.lytFile.contentDescription = getString(R.string.sc_nb_open_attachment, index + 1)
-            item.lytFile.setOnClickListener {
-                NoticeBoardUi.openFile(this, picked.files, file, setOf(FileType.IMAGE, FileType.VIDEO, FileType.AUDIO))
-            }
-            item.btnRemove.setOnClickListener { picked.remove(file) }
-        }
-        binding.lytFiles.addView(binding.btnAddFile)
+        picked.showIn(binding.lytFiles, binding.btnAddFile)
         showWhatIsMissing()
     }
 
@@ -183,21 +167,7 @@ class SkillTask : BaseActivity<SkillTaskBinding>() {
         if (picked.files.isEmpty() || answer().isEmpty()) return
         hideKeyboard()
         ProgressDialogHelper.show(this)
-        makeSmaller(picked.files) { files -> upload.start(files) { send(skill, files) } }
-    }
-
-    /** Large photos are sent smaller, everything else as it is. */
-    private fun makeSmaller(files: List<FileItem>, onReady: (List<FileItem>) -> Unit) {
-        val folder = File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), "CompressedOutput")
-        folder.mkdirs()
-        val ready = mutableListOf<FileItem>()
-        Constant.compressImageFilesOnly(
-            context = this, files = files, outputDir = folder.absolutePath,
-            format = Bitmap.CompressFormat.JPEG, quality = PHOTO_QUALITY,
-            maxWidth = LARGEST_PHOTO, maxHeight = LARGEST_PHOTO,
-            onEachProcessed = { file, path, isDone -> ready += if (isDone && path != null) file.copy(path = path) else file },
-            onComplete = { if (!isDestroyed) onReady(ready) }
-        )
+        picked.makeSmaller { files -> upload.start(files) { send(skill, files) } }
     }
 
     private fun send(skill: SkillData, files: List<FileItem>) {
@@ -264,8 +234,6 @@ class SkillTask : BaseActivity<SkillTaskBinding>() {
 
     companion object {
         private const val EXTRA_SKILL = "skill"
-        private const val PHOTO_QUALITY = 80
-        private const val LARGEST_PHOTO = 1280
         private const val BYTES_IN_KB = 1024
 
         /** Sent as JSON, not Parcelable: a field the API leaves out is null and would crash the parcel code. */

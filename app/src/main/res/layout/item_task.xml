@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One task of the child, with the days it runs as a line (TaskAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/lytTask"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:foreground="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/twenty"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty_four">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblTitle"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:includeFontPadding="true"
+                android:textSize="@dimen/twenty_sp"
+                tools:text="Water cycle model" />
+
+            <TextView
+                android:id="@+id/lblNew"
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ten"
+                android:layout_marginTop="@dimen/four"
+                android:background="@drawable/sc_am_new_tag"
+                android:includeFontPadding="true"
+                android:paddingStart="@dimen/nine"
+                android:paddingTop="@dimen/two"
+                android:paddingEnd="@dimen/nine"
+                android:paddingBottom="@dimen/two"
+                android:text="@string/sc_am_new"
+                android:textColor="@color/white"
+                android:textSize="@dimen/twele_sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblSubject"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/three"
+            android:includeFontPadding="true"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+            tools:text="ENGLISH  |  General" />
+
+        <TextView
+            android:id="@+id/lblDescription"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fourteen"
+            android:lineHeight="@dimen/twenty_three_sp"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fifteen_sp"
+            tools:text="Build a small model of the water cycle and explain each step." />
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/lytFiles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:alignItems="center"
+            app:flexWrap="wrap" />
+
+        <!-- from the day it was given to the last day -->
+        <LinearLayout
+            android:id="@+id/lytDays"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/eighteen"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="@dimen/eleven"
+                    android:layout_height="@dimen/eleven"
+                    android:background="@drawable/sc_nb_dot_end" />
+
+                <View
+                    android:id="@+id/lineDays"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/one_point_five"
+                    android:layout_weight="1" />
+
+                <View
+                    android:id="@+id/dotDeadline"
+                    android:layout_width="@dimen/eleven"
+                    android:layout_height="@dimen/eleven"
+                    android:background="@drawable/sc_art_oval"
+                    android:backgroundTint="@color/one_view_waiting_text" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/seven"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SC.Text.Medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="true"
+                        android:text="@string/Assigned"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+                    <TextView
+                        android:id="@+id/lblAssigned"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="true"
+                        android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+                        tools:text="23 Jul 2026" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lytDeadline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/twele"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SC.Text.Medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="true"
+                        android:text="@string/Deadline"
+                        android:textAlignment="viewEnd"
+                        android:textColor="@color/one_view_waiting_text"
+                        android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+                    <TextView
+                        android:id="@+id/lblDeadline"
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="true"
+                        android:textAlignment="viewEnd"
+                        android:textSize="@dimen/sc_atr_fifteen_point_five_sp"
+                        tools:text="30 Jul 2026" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lytButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/twenty"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnSubmissions"
+                style="@style/SC.Button.Outline"
+                android:layout_width="0dp"
+                android:layout_marginEnd="@dimen/ten"
+                android:layout_weight="1"
+                android:background="@drawable/sc_btn_outline_state"
+                android:text="@string/my_submissions"
+                android:textColor="@color/sc_btn_outline_text" />
+
+            <TextView
+                android:id="@+id/btnSubmit"
+                style="@style/SC.Button"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/submit" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/eight"
+        android:background="@color/color_f2f4f7" />
+</LinearLayout>

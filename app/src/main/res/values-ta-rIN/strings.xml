@@ -2637,4 +2637,8 @@
     <string name="sc_ptm_no_phone">தொலைபேசி எண் இல்லை</string>
     <string name="sc_ptm_no_dialer">டயலரைத் திறக்க முடியவில்லை</string>
     <string name="sc_ptm_link_failed">சந்திப்பு இணைப்பைத் திறக்க முடியவில்லை</string>
+
+    <!-- Tasks and projects of the parent -->
+    <string name="sc_tk_search">பணிகளைத் தேடுங்கள்</string>
+    <string name="sc_tk_not_found">பணிகள் எதுவும் இல்லை</string>
 </resources>

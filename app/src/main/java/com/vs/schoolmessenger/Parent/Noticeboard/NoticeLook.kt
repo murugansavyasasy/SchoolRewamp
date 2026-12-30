@@ -17,16 +17,16 @@ import java.time.LocalDate
 
 // Gson leaves a field that the API did not send as null, also where the model says it cannot be.
 
-/** created_on is "11-11-2026 12:25 PM". Null when the API sends no date, or one in another form. */
-val NoticeStaffData.postedDay: LocalDate?
-    get() = (created_on as String?)?.trim()?.substringBefore(' ').toLocalDate(Constant.ddMMyyyy)
+/** The day of "11-11-2026 12:25 PM". Null when the API sends no date, or one in another form. */
+fun postedDay(createdOn: String?): LocalDate? =
+    createdOn?.trim()?.substringBefore(' ').toLocalDate(Constant.ddMMyyyy)
 
 val NoticeStaffData.postedTime: String
     get() = (created_on as String?)?.trim().orEmpty().substringAfter(' ', missingDelimiterValue = "")
 
 /** "Today", "Yesterday" or "Nov 11", or the text of the API when it is not a date. */
 fun NoticeStaffData.dayText(context: Context): String {
-    val day = postedDay ?: return (created_on as String?).orEmpty()
+    val day = postedDay(created_on as String?) ?: return (created_on as String?).orEmpty()
     val today = LocalDate.now()
     return when (day) {
         today -> context.getString(R.string.today)
