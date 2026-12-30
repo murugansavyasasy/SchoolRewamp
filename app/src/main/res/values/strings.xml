@@ -2650,4 +2650,9 @@
     <!-- Messages of the parent -->
     <string name="sc_msg_not_found">No messages found</string>
     <string name="sc_msg_pause_recording">Pause recording</string>
+
+    <!-- Notice board of the parent -->
+    <string name="sc_nt_not_found">No notices found</string>
+    <string name="sc_nt_word">WORD</string>
+    <string name="sc_nt_xls">XLS</string>
 </resources>

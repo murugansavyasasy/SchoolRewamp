@@ -2737,4 +2737,9 @@
     <!-- Messages of the parent -->
     <string name="sc_msg_not_found">لم يتم العثور على رسائل</string>
     <string name="sc_msg_pause_recording">إيقاف التسجيل مؤقتًا</string>
+
+    <!-- Notice board of the parent -->
+    <string name="sc_nt_not_found">لم يتم العثور على إشعارات</string>
+    <string name="sc_nt_word">WORD</string>
+    <string name="sc_nt_xls">XLS</string>
 </resources>

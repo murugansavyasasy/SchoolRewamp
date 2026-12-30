@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A file of a notice in the list: its short name or its icon, or how many more there are (NoticeAdapter) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/six"
+    android:layout_marginEnd="@dimen/six"
+    android:background="@drawable/sc_art_r6"
+    android:backgroundTint="@color/sc_nb_skel_back"
+    android:minWidth="@dimen/thirty_four"
+    android:minHeight="@dimen/thirty_four"
+    android:paddingStart="@dimen/ten"
+    android:paddingEnd="@dimen/ten">
+
+    <TextView
+        android:id="@+id/lblTag"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="PDF" />
+
+    <ImageView
+        android:id="@+id/imgTag"
+        android:layout_width="@dimen/twenty"
+        android:layout_height="@dimen/twenty"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        tools:ignore="ContentDescription"
+        tools:src="@drawable/ic_sc_file_picture" />
+</FrameLayout>

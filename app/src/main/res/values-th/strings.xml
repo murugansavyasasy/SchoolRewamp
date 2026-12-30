@@ -2584,4 +2584,9 @@
     <!-- Messages of the parent -->
     <string name="sc_msg_not_found">ไม่พบข้อความ</string>
     <string name="sc_msg_pause_recording">หยุดการบันทึกชั่วคราว</string>
+
+    <!-- Notice board of the parent -->
+    <string name="sc_nt_not_found">ไม่พบประกาศ</string>
+    <string name="sc_nt_word">WORD</string>
+    <string name="sc_nt_xls">XLS</string>
 </resources>

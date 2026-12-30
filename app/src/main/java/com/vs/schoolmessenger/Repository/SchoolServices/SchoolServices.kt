@@ -1086,17 +1086,7 @@ class SchoolServices {
                     call: Call<NoticeBoardStaffResponse?>,
                     response: Response<NoticeBoardStaffResponse?>
                 ) {
-                    Log.d(
-                        "isGetCountryList", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isNoticeBoardReport.postValue(response.body())
-                        }
-                    } else {
-                        isNoticeBoardReport.postValue(null)
-                    }
+                    isNoticeBoardReport.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<NoticeBoardStaffResponse?>, t: Throwable) {

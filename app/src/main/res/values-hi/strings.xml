@@ -2617,4 +2617,9 @@
     <!-- Messages of the parent -->
     <string name="sc_msg_not_found">कोई संदेश नहीं मिला</string>
     <string name="sc_msg_pause_recording">रिकॉर्डिंग रोकें</string>
+
+    <!-- Notice board of the parent -->
+    <string name="sc_nt_not_found">कोई सूचना नहीं मिली</string>
+    <string name="sc_nt_word">WORD</string>
+    <string name="sc_nt_xls">XLS</string>
 </resources>

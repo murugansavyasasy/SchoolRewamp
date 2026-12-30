@@ -6,14 +6,9 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.SeekBar
 import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
-import androidx.core.text.buildSpannedString
-import androidx.core.text.color
-import androidx.core.text.inSpans
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.vs.schoolmessenger.Dashboard.School.FontSpan
 import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
 import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
 import com.vs.schoolmessenger.Parent.LSRW.openLinksOnly
@@ -21,6 +16,7 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Attachment.makeLinksTappable
 import com.vs.schoolmessenger.School.Homework.stackOnLargeText
 import com.vs.schoolmessenger.School.QuizExam.showStartIcon
+import com.vs.schoolmessenger.Utils.postedBy
 import com.vs.schoolmessenger.databinding.ItemMessageBinding
 
 /**
@@ -73,7 +69,6 @@ class MessageAdapter(
     inner class MessageHolder(private val row: ItemMessageBinding) : RecyclerView.ViewHolder(row.root) {
 
         private val context = row.root.context
-        private val nameFont = ResourcesCompat.getFont(context, R.font.app_font_semibold)
         private val message: VoiceData?
             get() = messages.getOrNull(bindingAdapterPosition)
 
@@ -124,20 +119,14 @@ class MessageAdapter(
             row.lblText.showOrHide(message.content?.trim().takeUnless { message.isVoice })
             row.lblText.makeLinksTappable()
             row.lblText.openLinksOnly()
-            row.lblSentBy.showOrHide(message.sent_by?.takeUnless { it.isBlank() }?.let(::postedBy))
+            row.lblSentBy.showOrHide(message.sent_by?.takeUnless { it.isBlank() }?.let {
+                context.postedBy(it, separator = "-")
+            })
 
             val colour = if (message === highlighted) R.color.sc_primary_soft else R.color.white
             row.root.setBackgroundColor(ContextCompat.getColor(context, colour))
             row.root.setOnClickListener { if (!message.isVoice) read(message) } // a voice message is read by playing it
             row.root.isClickable = !message.isVoice && message.is_unread == true
-        }
-
-        /** "Posted By-PRIYA N", with the name darker and heavier. */
-        private fun postedBy(name: String) = buildSpannedString {
-            append(context.getString(R.string.posted_by)).append("-")
-            color(ContextCompat.getColor(context, R.color.sc_ink)) {
-                nameFont?.let { inSpans(FontSpan(it)) { append(name) } } ?: append(name)
-            }
         }
 
         fun showPlayer(message: VoiceData) {

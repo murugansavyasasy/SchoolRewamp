@@ -2617,4 +2617,9 @@
     <!-- Messages of the parent -->
     <string name="sc_msg_not_found">செய்திகள் எதுவும் இல்லை</string>
     <string name="sc_msg_pause_recording">பதிவை இடைநிறுத்து</string>
+
+    <!-- Notice board of the parent -->
+    <string name="sc_nt_not_found">அறிவிப்புகள் எதுவும் இல்லை</string>
+    <string name="sc_nt_word">WORD</string>
+    <string name="sc_nt_xls">XLS</string>
 </resources>

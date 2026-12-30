@@ -122,13 +122,8 @@ class NoticeBoardReport : BaseActivity<NoticeboardReportBinding>(), NoticeBoardC
             onBackPressedDispatcher.onBackPressed()
         }
 
-        noticeboardadapter = SchoolNoticeBoardAdapter(
-            emptyList(), this, this, false,
-            null, // empty / no-match states are shown by onSearchResultEmpty
-            null,
-            false,
-            schoolHistory = true
-        )
+        // empty / no-match states are shown by onSearchResultEmpty
+        noticeboardadapter = SchoolNoticeBoardAdapter(emptyList(), this, isLoading = false)
         NoticeStickyDay(binding.rcyNoticeBoard).attach()
         binding.rcyNoticeBoard.adapter = noticeboardadapter
         binding.rcyNoticeBoard.layoutManager = LinearLayoutManager(this)

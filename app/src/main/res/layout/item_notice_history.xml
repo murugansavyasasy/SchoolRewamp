@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Notice board history row (SchoolNoticeBoardAdapter, schoolHistory = true), Module 5 design, no card: the
+<!-- Notice board history row (SchoolNoticeBoardAdapter), Module 5 design, no card: the
      day in a column at the left (shown once per day and kept in view by NoticeStickyDay), then the notice with
      its time, description and up to two attachments + "+N". Everything comes from the notice-board report API. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

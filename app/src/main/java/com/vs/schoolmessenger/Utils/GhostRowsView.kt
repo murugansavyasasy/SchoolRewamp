@@ -53,6 +53,9 @@ enum class GhostRows(
     /** Messages: the time, then a voice message with its play button, or the two lines of a text. */
     MESSAGES(R.dimen.eighty_two, listOf(0.62f, 0.88f, 0.54f, 0.46f, 0.76f), listOf(0f, 0.62f, 0.38f, 0f, 0.48f)),
 
+    /** Notice board: the title of a notice and its text. */
+    NOTICES(R.dimen.eighty_eight, listOf(0.72f, 0.56f, 0.8f, 0.62f, 0.7f), listOf(0.46f, 0.36f, 0.52f, 0.4f, 0.44f)),
+
     /** Fees: two rows of three pages. */
     PAGES(R.dimen.zero, emptyList())
 }
@@ -175,7 +178,8 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                 start - gap
             }
 
-            GhostRows.FILES, GhostRows.TASKS, GhostRows.SKILLS, GhostRows.MESSAGES, GhostRows.STOPS, GhostRows.PAGES -> end
+            GhostRows.FILES, GhostRows.TASKS, GhostRows.SKILLS, GhostRows.MESSAGES, GhostRows.NOTICES,
+            GhostRows.STOPS, GhostRows.PAGES -> end
         }
     }
 
@@ -317,7 +321,8 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         const val PAGES_IN_ROW = 3
         const val HALF_TURN = 180f
         val ROWS_WITH_TOP_LINE = setOf(
-            GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS, GhostRows.MESSAGES
+            GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS, GhostRows.MESSAGES,
+            GhostRows.NOTICES
         )
         val PAGE_ALPHAS = listOf(1f, 0.9f, 0.8f, 0.55f, 0.42f, 0.3f)
     }

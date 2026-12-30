@@ -532,6 +532,9 @@
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".Parent.Noticeboard.ParentNoticeDetail"
+            android:theme="@style/AppTheme" />
+        <activity
             android:name=".Parent.Noticeboard.NoticeBoard"
             android:configChanges="uiMode|orientation|screenSize"
             android:theme="@style/AppTheme"

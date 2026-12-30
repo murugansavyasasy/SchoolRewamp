@@ -6,7 +6,7 @@ import com.vs.schoolmessenger.School.NoticeBoard.Model.NoticeStaffData
 import com.vs.schoolmessenger.databinding.ItemNoticeHistoryBinding
 
 /**
- * Notice board history row (Module 5 design), used by SchoolNoticeBoardAdapter when schoolHistory = true.
+ * Notice board history row (Module 5 design), used by SchoolNoticeBoardAdapter.
  * Day, time, title, description and files all come from NoticeStaffData (notice-board report API):
  * created_on is "dd-MM-yyyy hh:mm a".
  */

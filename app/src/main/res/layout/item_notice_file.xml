@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One file of an opened notice: the photo, or the kind of file in its colour (NoticeFileAdapter) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/four">
+
+    <FrameLayout
+        android:id="@+id/lytTile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_ob_r8"
+        android:foreground="?attr/selectableItemBackground"
+        android:minHeight="@dimen/seventy_eight"
+        tools:backgroundTint="@color/sc_pt_red_bg">
+
+        <TextView
+            android:id="@+id/lblName"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="@dimen/six"
+            android:textAlignment="center"
+            android:textSize="@dimen/seventeen_sp"
+            tools:text="PDF" />
+
+        <LinearLayout
+            android:id="@+id/lytSign"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/six"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/imgSign"
+                android:layout_width="@dimen/twenty_four"
+                android:layout_height="@dimen/twenty_four"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/lblSign"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/four"
+                android:includeFontPadding="true"
+                android:textAlignment="center"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Video" />
+        </LinearLayout>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/seventy_eight"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:shapeAppearanceOverlay="@style/SC.Shape.R8" />
+    </FrameLayout>
+</FrameLayout>
