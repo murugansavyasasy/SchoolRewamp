@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One concern of a parent, for the school (SchoolRaiseConcernAdapter) -->
+<!-- One concern of a parent, for the school and for the parent (ConcernAdapter) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -17,6 +17,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/ten"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -78,7 +79,7 @@
         style="@style/SC.Text.Bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/sixteen"
+        android:layout_marginTop="@dimen/six"
         android:textSize="@dimen/seventeen_sp"
         tools:text="Academic Performance" />
 
@@ -155,5 +156,35 @@
             android:layout_width="wrap_content"
             android:text="@string/take_action"
             app:layout_flexGrow="1" />
+
+        <LinearLayout
+            android:id="@+id/btnDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/sc_btn_danger_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/sc_btn_h"
+            android:orientation="horizontal"
+            android:padding="@dimen/eight"
+            app:layout_flexGrow="1">
+
+            <ImageView
+                android:layout_width="@dimen/sixteen"
+                android:layout_height="@dimen/sixteen"
+                android:layout_marginEnd="@dimen/six"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sc_trash"
+                app:tint="@color/sc_danger" />
+
+            <TextView
+                style="@style/SC.Text.Bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/delete_concern"
+                android:textColor="@color/sc_danger"
+                android:textSize="@dimen/sc_btn_sp" />
+        </LinearLayout>
     </com.google.android.flexbox.FlexboxLayout>
 </LinearLayout>

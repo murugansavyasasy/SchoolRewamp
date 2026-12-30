@@ -1,8 +1,6 @@
 package com.vs.schoolmessenger.School.SchoolRaiseConcern
 
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.view.isVisible
-import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
@@ -12,15 +10,10 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Event.EventPopups
 import com.vs.schoolmessenger.School.Homework.HomeworkPopups
-import com.vs.schoolmessenger.School.LeaveRequests.pointOut
-import com.vs.schoolmessenger.School.QuizExam.showNoMatch
-import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.askReason
-import com.vs.schoolmessenger.Utils.close
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
-import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.Utils.takeSchoolOfNotification
 import com.vs.schoolmessenger.databinding.SchoolRaiseConcernBinding
@@ -30,10 +23,15 @@ class SchoolRaiseConcernActivity : BaseActivity<SchoolRaiseConcernBinding>() {
 
     override fun getViewBinding(): SchoolRaiseConcernBinding = SchoolRaiseConcernBinding.inflate(layoutInflater)
 
-    private val concernAdapter = SchoolRaiseConcernAdapter(::acknowledge, ::takeAction, ::showConcernStep)
+    private val concernList by lazy {
+        val actions = mapOf(ConcernButton.ACKNOWLEDGE to ::acknowledge, ConcernButton.TAKE_ACTION to ::takeAction)
+        ConcernList(
+            binding.list, binding.search, binding.toolbarLayout.imgSearchToolBar,
+            ConcernAdapter(actions, ::showConcernStep), ::loadConcerns
+        )
+    }
     private var appViewModel: App? = null
     private var accessToken = ""
-    private var concerns: List<Concern> = emptyList()
     private var notifiedId: String? = null
     private val actionPage = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) loadConcerns()
@@ -47,10 +45,6 @@ class SchoolRaiseConcernActivity : BaseActivity<SchoolRaiseConcernBinding>() {
             binding.toolbarLayout, binding.statusBarBackground, Constant.isSelectedMenuName, isParent = false
         )
         keepContentAboveKeyboard()
-        binding.toolbarLayout.imgSearchToolBar.contentDescription = getString(R.string.sc_search)
-        binding.search.openWith(binding.toolbarLayout.imgSearchToolBar)
-        binding.search.edtSearch.doAfterTextChanged { if (concerns.isNotEmpty()) showConcerns() }
-        binding.rvConcernList.adapter = concernAdapter
 
         accessToken = SharedPreference.getStaffDetails(this)?.access_token.orEmpty()
         appViewModel = ViewModelProvider(this)[App::class.java].also {
@@ -62,7 +56,7 @@ class SchoolRaiseConcernActivity : BaseActivity<SchoolRaiseConcernBinding>() {
     }
 
     private fun loadConcerns() {
-        binding.lytEmpty.root.isVisible = false
+        concernList.hideEmpty()
         Constant.showLoading(this)
         appViewModel?.isParentConcernlist(accessToken, this)
     }
@@ -70,36 +64,11 @@ class SchoolRaiseConcernActivity : BaseActivity<SchoolRaiseConcernBinding>() {
     private fun onConcernsAnswered(answer: ParentConcernResponse?) {
         Constant.hideLoading(this)
         // Gson leaves the list null when the API does not send it
-        concerns = answer?.takeIf { it.status }?.data.orEmpty().map { it.asConcern() }
-        binding.toolbarLayout.imgSearchToolBar.isVisible = concerns.isNotEmpty()
-        if (concerns.isNotEmpty()) {
-            showConcerns(::pointOutNotified)
-            return
+        val loaded = answer?.let { it.data.takeIf { _ -> it.status }.orEmpty().map { data -> data.asConcern() } }
+        concernList.show(loaded, answer?.message) {
+            notifiedId?.let(concernList::pointOut)
+            notifiedId = null
         }
-        binding.search.close()
-        concernAdapter.submitList(emptyList())
-        if (answer == null) {
-            binding.lytEmpty.showSign(getString(R.string.Something_went_wrong_Please_try_again), onTryAgain = ::loadConcerns)
-        } else {
-            val message = answer.message.orEmpty().ifBlank { getString(R.string.no_data_found) }
-            binding.lytEmpty.showSign(message, icon = R.drawable.ic_sc_flag_duo)
-        }
-    }
-
-    /** The concerns that hold every word of the search. */
-    private fun showConcerns(onShown: () -> Unit = {}) {
-        val words = binding.search.edtSearch.text.toString().trim().split(" ")
-        val found = concerns.filter { it.matches(words) }
-        if (found.isEmpty()) binding.lytEmpty.showNoMatch(getString(R.string.no_data_found))
-        else binding.lytEmpty.root.isVisible = false
-        concernAdapter.submitList(found) { onShown() }
-    }
-
-    /** The concern of the notification. */
-    private fun pointOutNotified() {
-        val id = notifiedId ?: return
-        notifiedId = null
-        binding.rvConcernList.pointOut(concernAdapter.currentList.indexOfFirst { it.id == id })
     }
 
     /** With a note, which may stay empty. */

@@ -870,17 +870,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<ConcernTypeResponse?>, response: Response<ConcernTypeResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isRaiseConcernType.postValue(response.body())
-                        }
-                    } else {
-                        isRaiseConcernType.postValue(null)
-                    }
+                    isRaiseConcernType.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<ConcernTypeResponse?>, t: Throwable) {
@@ -923,17 +913,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<RaiseConcernResponse?>, response: Response<RaiseConcernResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isRaiseParentConcern.postValue(response.body())
-                        }
-                    } else {
-                        isRaiseParentConcern.postValue(null)
-                    }
+                    isRaiseParentConcern.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<RaiseConcernResponse?>, t: Throwable) {
@@ -974,17 +954,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<RemoveConcernResponse?>, response: Response<RemoveConcernResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isRemoveConcern.postValue(response.body())
-                        }
-                    } else {
-                        isRemoveConcern.postValue(null)
-                    }
+                    isRemoveConcern.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<RemoveConcernResponse?>, t: Throwable) {

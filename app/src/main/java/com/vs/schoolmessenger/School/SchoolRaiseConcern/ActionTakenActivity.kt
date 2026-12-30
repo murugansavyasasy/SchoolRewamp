@@ -3,7 +3,6 @@ package com.vs.schoolmessenger.School.SchoolRaiseConcern
 import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.ViewModelProvider
-import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
@@ -14,9 +13,13 @@ import com.vs.schoolmessenger.Utils.FilesAnswerForm
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.joinWithLine
 import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.databinding.AssignmentSubmitBinding
 
 /** Tells the parent what the school did about a concern. Answers RESULT_OK when it was sent. */
-class ActionTakenActivity : FilesAnswerForm(withVideo = false) {
+class ActionTakenActivity : FilesAnswerForm<AssignmentSubmitBinding>(withVideo = false) {
+
+    override fun getViewBinding() = AssignmentSubmitBinding.inflate(layoutInflater)
+    override val form get() = binding.form
 
     private var appViewModel: App? = null
     private var accessToken = ""
@@ -29,9 +32,9 @@ class ActionTakenActivity : FilesAnswerForm(withVideo = false) {
     override val question = R.string.are_you_sure_you_want_to_submit
 
     override fun setupViews() {
-        binding.lblDescriptionLabel.setText(R.string.action_taken)
-        binding.edtDescription.setHint(R.string.please_describe_the_action_taken)
-        binding.lblDescriptionError.setText(R.string.please_describe_the_action_taken)
+        form.lblDescriptionLabel.setText(R.string.action_taken)
+        form.edtDescription.setHint(R.string.please_describe_the_action_taken)
+        form.lblDescriptionError.setText(R.string.please_describe_the_action_taken)
         super.setupViews()
         Constant.SELECTED_MENU_ID = Constant.M_RAISECONCERN // the folder of the uploaded files
         showParentHeader(
@@ -59,18 +62,11 @@ class ActionTakenActivity : FilesAnswerForm(withVideo = false) {
         else null
 
     override fun send(files: List<FileItem>) {
-        val sentFiles = JsonArray()
-        files.forEach { file ->
-            sentFiles.add(JsonObject().apply {
-                addProperty("url", addressOf(file))
-                addProperty("type", file.type.name)
-            })
-        }
         val request = JsonObject().apply {
             addProperty("concern_id", concernId)
             addProperty("action", "action_taken")
             addProperty("action_taken", description)
-            add("action_file_path", sentFiles)
+            add("action_file_path", asJson(files))
             addProperty("student_id", studentId)
         }
         appViewModel?.isActionTakenConcern(accessToken, request, this)

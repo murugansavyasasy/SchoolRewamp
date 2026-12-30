@@ -1403,6 +1403,7 @@
     <string name="raise_concern">புகாரைப் பதிவு செய்க</string>
     <string name="raised_concern_list">பதிவு செய்யப்பட்ட புகார்களின் பட்டியல்</string>
     <string name="please_select_a_concern_type">புகார் வகையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="select_a_concern_type">புகார் வகையைத் தேர்வு செய்க</string>
     <string name="please_select_whom_to_raise_the_concern_to">புகாரை யாரிடம் தெரிவிக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
     <string name="please_enter_a_description">விளக்கத்தை உள்ளிடவும்</string>
     <string name="are_you_sure_you_want_to_raise_this_concern">இந்தப் புகாரைப் பதிவு செய்ய விரும்புகிறீர்களா?</string>

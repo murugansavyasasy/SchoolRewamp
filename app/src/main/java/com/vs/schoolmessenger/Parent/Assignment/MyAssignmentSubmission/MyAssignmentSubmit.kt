@@ -17,9 +17,13 @@ import com.vs.schoolmessenger.Utils.FileItem
 import com.vs.schoolmessenger.Utils.FilesAnswerForm
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.showParentHeader
+import com.vs.schoolmessenger.databinding.AssignmentSubmitBinding
 
 /** The answer of the child to a task: a new one, or a change of the one that was sent. */
-class MyAssignmentSubmit : FilesAnswerForm() {
+class MyAssignmentSubmit : FilesAnswerForm<AssignmentSubmitBinding>() {
+
+    override fun getViewBinding() = AssignmentSubmitBinding.inflate(layoutInflater)
+    override val form get() = binding.form
 
     private var appViewModel: App? = null
     private var accessToken = ""
@@ -38,7 +42,7 @@ class MyAssignmentSubmit : FilesAnswerForm() {
             else getString(R.string.my_submission)
         showParentHeader(binding.toolbarLayout, binding.statusBarBackground, title)
         showSubject(getString(R.string.Title), sent?.title ?: intent.getStringExtra(Constant.title_))
-        binding.edtDescription.setText(sent?.description?.trim())
+        form.edtDescription.setText(sent?.description?.trim())
         picked.startWith(sent?.file_path.toFileItems())
 
         accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()

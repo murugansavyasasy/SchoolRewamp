@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One person of the school who can get a concern (RaiseConcernActivity) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_marginStart="@dimen/eight"
+    android:layout_weight="1"
+    android:background="@drawable/sc_chip_toggle_r8"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/six"
+    android:paddingTop="@dimen/twele"
+    android:paddingEnd="@dimen/six"
+    android:paddingBottom="@dimen/twele">
+
+    <ImageView
+        android:id="@+id/imgPerson"
+        android:layout_width="@dimen/twenty_eight"
+        android:layout_height="@dimen/twenty_eight"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ic_sc_nb_buildings_duo" />
+
+    <TextView
+        android:id="@+id/lblPerson"
+        style="@style/SC.Text.Semibold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/six"
+        android:includeFontPadding="true"
+        android:textAlignment="center"
+        android:textColor="@color/sc_chip_toggle_text"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="@string/management" />
+</LinearLayout>

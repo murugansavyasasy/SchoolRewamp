@@ -11,12 +11,11 @@ import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.LeaveRequests.showInitials
 import com.vs.schoolmessenger.databinding.ItemSchoolConcernBinding
 
-/** The concerns of the parents; the buttons are there when the API allows them. */
-class SchoolRaiseConcernAdapter(
-    private val onAcknowledge: (Concern) -> Unit,
-    private val onTakeAction: (Concern) -> Unit,
+/** Concerns of parents. A button is there when the API allows it and the page has an [actions] entry for it. */
+class ConcernAdapter(
+    private val actions: Map<ConcernButton, (Concern) -> Unit>,
     private val onOpenStep: (ConcernStepKind, ConcernStep) -> Unit
-) : ListAdapter<Concern, SchoolRaiseConcernAdapter.Holder>(SameConcern) {
+) : ListAdapter<Concern, ConcernAdapter.Holder>(SameConcern) {
 
     class Holder(val binding: ItemSchoolConcernBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -46,11 +45,16 @@ class SchoolRaiseConcernAdapter(
         viewStepLine.isVisible = concern.acknowledgement != null && concern.action != null
         lytSteps.isVisible = concern.acknowledgement != null || concern.action != null
 
-        btnAcknowledge.isVisible = concern.canAcknowledge
-        btnAcknowledge.setOnClickListener { onAcknowledge(concern) }
-        btnTakeAction.isVisible = concern.canTakeAction
-        btnTakeAction.setOnClickListener { onTakeAction(concern) }
-        lytButtons.isVisible = concern.canAcknowledge || concern.canTakeAction
+        val buttons = mapOf(
+            ConcernButton.ACKNOWLEDGE to btnAcknowledge, ConcernButton.TAKE_ACTION to btnTakeAction,
+            ConcernButton.DELETE to btnDelete
+        )
+        buttons.forEach { (button, view) ->
+            val action = actions[button].takeIf { button in concern.buttons }
+            view.isVisible = action != null
+            view.setOnClickListener { action?.invoke(concern) }
+        }
+        lytButtons.isVisible = buttons.values.any { it.isVisible }
     }
 
     private object SameConcern : DiffUtil.ItemCallback<Concern>() {

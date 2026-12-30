@@ -1406,6 +1406,7 @@
     <string name="raise_concern">Raise concern</string>
     <string name="raised_concern_list">Raised concern list</string>
     <string name="please_select_a_concern_type">Please select a concern type</string>
+    <string name="select_a_concern_type">Select a concern type</string>
     <string name="please_select_whom_to_raise_the_concern_to">Please select whom to raise the concern to</string>
     <string name="please_enter_a_description">Please enter a description</string>
     <string name="are_you_sure_you_want_to_raise_this_concern">Are you sure you want to raise this concern?</string>

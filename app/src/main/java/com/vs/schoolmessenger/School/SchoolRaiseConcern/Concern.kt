@@ -7,7 +7,7 @@ import com.vs.schoolmessenger.Parent.RaiseConcern.ParentConcernlistModel.ParentC
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.FileItem
 
-/** A concern of a parent as the school sees it. */
+/** A concern of a parent as the pages show it. */
 data class Concern(
     val id: String,
     val studentId: String,
@@ -22,13 +22,15 @@ data class Concern(
     val acknowledgement: ConcernStep?,
     val action: ConcernStep?,
     /** The API decides what the person who is signed in may do. */
-    val canAcknowledge: Boolean,
-    val canTakeAction: Boolean
+    val buttons: Set<ConcernButton>
 ) {
     private val searchText = listOf(studentName, className, type, description, status, raisedOn).joinToString(" ")
 
     fun matches(words: List<String>) = words.all { searchText.contains(it, ignoreCase = true) }
 }
+
+/** What can be done with a concern. */
+enum class ConcernButton { ACKNOWLEDGE, TAKE_ACTION, DELETE }
 
 /** What the school did about a concern: acknowledged it, or took an action. */
 data class ConcernStep(val by: String, val on: String, val text: String, val files: List<FileItem>)
@@ -46,8 +48,11 @@ fun ParentConcern.asConcern() = Concern(
     files = file_path.asFileItems(),
     acknowledgement = stepOf(acknowledged_by, acknowledged_on, acknowledgement),
     action = stepOf(action_taken_by, action_taken_on, action_taken, action_file_path),
-    canAcknowledge = is_acknowledged,
-    canTakeAction = is_action
+    buttons = setOfNotNull(
+        ConcernButton.ACKNOWLEDGE.takeIf { is_acknowledged },
+        ConcernButton.TAKE_ACTION.takeIf { is_action },
+        ConcernButton.DELETE.takeIf { can_delete }
+    )
 )
 
 /** Null while nothing is known about it. */
