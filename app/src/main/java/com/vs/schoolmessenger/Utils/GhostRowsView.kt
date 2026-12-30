@@ -2,6 +2,7 @@ package com.vs.schoolmessenger.Utils
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
@@ -64,19 +65,24 @@ enum class GhostRows(
     SLOTS(R.dimen.fourty_eight, emptyList()),
 
     /** Quiz: a blank answer sheet, two columns of numbers with the bubbles A to D. */
-    ANSWERS(R.dimen.fifty_two, emptyList())
+    ANSWERS(R.dimen.fifty_two, emptyList()),
+
+    /** Timetable: the seven days of a week next to each other, the chosen one with a colour. */
+    WEEK(R.dimen.sixty, emptyList())
 }
 
 /** Pale outlines of the rows that will stand here once the school publishes something. */
 class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
     private var rows = GhostRows.TIMETABLE
+    private var column = 0
 
     private val gutter = resources.getDimension(R.dimen.sixteen)
     private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = resources.getDimension(R.dimen.one_point_five)
     }
+    private val fill = Paint()
     private val dashes = DashPathEffect(
         floatArrayOf(resources.getDimension(R.dimen.four), resources.getDimension(R.dimen.three)), 0f
     )
@@ -92,8 +98,10 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
     private val playSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_play_fill)?.mutate()
     private val moveSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_arrow_up_right)?.mutate()
 
-    fun show(rows: GhostRows) {
+    /** [column] is the chosen day of [GhostRows.WEEK]. */
+    fun show(rows: GhostRows, column: Int = 0) {
         this.rows = rows
+        this.column = column
         invalidate()
     }
 
@@ -106,6 +114,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
             return drawBoxes(canvas, R.dimen.ten, SLOT_ALPHAS) { resources.getDimension(rows.rowHeight) }
         }
         if (rows == GhostRows.STOPS) return drawRoute(canvas)
+        if (rows == GhostRows.WEEK) return drawWeek(canvas)
         val rowHeight = resources.getDimension(rows.rowHeight)
         if (rows in ROWS_WITH_TOP_LINE) {
             use(R.color.sc_nav_hairline, alpha = 1f)
@@ -197,7 +206,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
             }
 
             GhostRows.FILES, GhostRows.TASKS, GhostRows.SKILLS, GhostRows.MESSAGES, GhostRows.NOTICES,
-            GhostRows.STOPS, GhostRows.PAGES, GhostRows.SLOTS, GhostRows.ANSWERS -> end
+            GhostRows.STOPS, GhostRows.PAGES, GhostRows.SLOTS, GhostRows.ANSWERS, GhostRows.WEEK -> end
         }
     }
 
@@ -358,6 +367,22 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         }
     }
 
+    private fun drawWeek(canvas: Canvas) {
+        val rowHeight = resources.getDimension(rows.rowHeight)
+        val dayWidth = width.toFloat() / DAYS
+        val tint = ContextCompat.getColor(context, R.color.sc_primary_soft)
+        WEEK_ALPHAS.forEachIndexed { row, alpha ->
+            val top = row * rowHeight
+            val bottom = top + rowHeight
+            fill.color = tint
+            fill.alpha = (Color.alpha(tint) * alpha).toInt()
+            canvas.drawRect(column * dayWidth, top, (column + 1) * dayWidth, bottom, fill)
+            use(R.color.sc_nav_hairline, alpha)
+            for (day in 1 until DAYS) canvas.drawLine(day * dayWidth, top, day * dayWidth, bottom, outline)
+            canvas.drawLine(0f, bottom, width.toFloat(), bottom, outline)
+        }
+    }
+
     private fun use(color: Int, alpha: Float) {
         outline.color = ContextCompat.getColor(context, color)
         outline.alpha = (alpha * OPAQUE).toInt()
@@ -373,6 +398,8 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
             GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS, GhostRows.MESSAGES,
             GhostRows.NOTICES
         )
+        const val DAYS = 7
+        val WEEK_ALPHAS = listOf(1f, 0.9f, 0.76f, 0.6f, 0.43f, 0.27f, 0.13f) // one for each row
         const val OPTIONS = "ABCD"
         val SHEET_ALPHAS = listOf(1f, 0.88f, 0.74f, 0.6f, 0.45f, 0.3f, 0.16f) // one for each row
         val PAGE_ALPHAS = listOf(1f, 0.9f, 0.8f, 0.55f, 0.42f, 0.3f)

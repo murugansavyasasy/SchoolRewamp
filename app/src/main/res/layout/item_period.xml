@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One lesson or break of the timetable: its time, what it is and how long it takes (TimeTable) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/lytPeriod"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sixteen"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingEnd="@dimen/sixteen"
+        android:paddingBottom="@dimen/fourteen">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="@dimen/seventy_two"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblStart"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="true"
+                android:textSize="@dimen/fifteen_sp"
+                tools:text="09:30 AM" />
+
+            <TextView
+                android:id="@+id/lblEnd"
+                style="@style/SC.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="true"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fifteen_sp"
+                tools:text="10:30 AM" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/bar"
+            android:layout_width="@dimen/three"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/twele"
+            android:background="@drawable/sc_art_r6"
+            android:backgroundTint="@color/sc_primary_strong" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/fourteen"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblSubject"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="true"
+                android:textSize="@dimen/seventeen_sp"
+                tools:text="TAMIL" />
+
+            <TextView
+                android:id="@+id/lblDetail"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="true"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_point_five_sp"
+                tools:text="Hour 1  |  SEETHALAKSHMI V" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblDuration"
+            style="@style/SC.Text.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="true"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_point_five_sp"
+            tools:text="1h" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
+</LinearLayout>

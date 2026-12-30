@@ -1,194 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Timetable of the child, one day of the week at a time (TimeTable) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/PrimaryColor">
+    android:background="@color/white"
+    android:orientation="vertical">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/parent_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
-
-    <LinearLayout
+        layout="@layout/school_side_tool_bar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
+        android:layout_height="wrap_content" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sc_nav_hairline" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/sc_tablet_inset"
+        android:layout_marginEnd="@dimen/sc_tablet_inset"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/twenty">
-
-            <TextView
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/timetable"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/twenty_four_sp" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="end"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/ten"
-                    android:text="@string/today"
-                    android:textColor="@android:color/white"
-                    android:textSize="@dimen/fifteen" />
-
-                <TextView
-                    android:id="@+id/tvToday"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="mon 28 jul 25"
-                    android:textColor="@android:color/white"
-                    android:textSize="@dimen/fourteen_sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/linear_layout1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/fifteen"
-            android:layout_marginBottom="@dimen/twenty"
             android:orientation="vertical">
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerViewDays"
+            <com.google.android.flexbox.FlexboxLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty"
-                android:layout_marginEnd="@dimen/eight"
-                android:clipToPadding="false"
-                android:orientation="horizontal"
-                android:paddingBottom="@dimen/eight"
-                android:scrollbars="none"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                android:padding="@dimen/sixteen"
+                app:alignItems="baseline"
+                app:flexWrap="wrap"
+                app:justifyContent="space_between">
 
+                <TextView
+                    style="@style/SC.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/twele"
+                    android:includeFontPadding="true"
+                    android:text="@string/today"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/fourteen_point_five_sp" />
+
+                <TextView
+                    android:id="@+id/lblToday"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="true"
+                    android:textSize="@dimen/sixteen_sp"
+                    tools:text="Tue, 15 Dec 26" />
+            </com.google.android.flexbox.FlexboxLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/sc_tile_stroke" />
+
+            <!-- seven times item_timetable_day; the background is the line between two days -->
+            <LinearLayout
+                android:id="@+id/lytWeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/sr_panel_stroke"
+                android:baselineAligned="false"
+                android:orientation="horizontal" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/sc_tile_stroke" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingTop="@dimen/twenty"
+                android:paddingEnd="@dimen/sixteen"
+                android:paddingBottom="@dimen/twenty_two">
+
+                <TextView
+                    android:id="@+id/lblDay"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:includeFontPadding="true"
+                    android:textSize="@dimen/twenty_sp"
+                    tools:text="Tuesday" />
+
+                <TextView
+                    android:id="@+id/lblNothing"
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/two"
+                    android:accessibilityLiveRegion="polite"
+                    android:includeFontPadding="true"
+                    android:textColor="@color/sc_ink_secondary"
+                    tools:text="@string/no_timetable_available" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/sc_nav_hairline" />
+
+            <!-- the day: one item_period for each lesson or break -->
+            <LinearLayout
+                android:id="@+id/lytPeriods"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <com.vs.schoolmessenger.Utils.GhostRowsView
+                android:id="@+id/ghostWeek"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/four_hundred_sixteen"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/lytEmpty"
+                layout="@layout/layout_quiz_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
         </LinearLayout>
-
-        <include
-            android:id="@+id/bottomsheettimetable"
-            layout="@layout/bottom_sheet_timetable"
-            android:visibility="gone" />
-    </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-    <!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
-    <!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
-    <!--    android:layout_width="match_parent"-->
-    <!--    android:layout_height="match_parent"-->
-    <!--    android:background="@color/PrimaryColor"-->
-    <!--    android:orientation="vertical">-->
-
-    <!--    <include-->
-    <!--        android:id="@+id/toolbarLayout"-->
-    <!--        layout="@layout/parent_side_tool_bar"-->
-    <!--        app:layout_constraintTop_toBottomOf="@id/statusBarBackground"-->
-    <!--        app:layout_constraintStart_toStartOf="parent"-->
-    <!--        app:layout_constraintEnd_toEndOf="parent"-->
-    <!--        />-->
-
-    <!--    <LinearLayout-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="wrap_content"-->
-    <!--        android:gravity="center_vertical"-->
-    <!--        android:orientation="horizontal"-->
-    <!--        android:paddingHorizontal="@dimen/twenty">-->
-
-    <!--        <TextView-->
-    <!--            android:id="@+id/tvTimetableTitle"-->
-    <!--            style="@style/CustomTextStylePoppinsBold"-->
-    <!--            android:layout_width="@dimen/zero"-->
-    <!--            android:layout_height="wrap_content"-->
-    <!--            android:layout_weight="1"-->
-    <!--            android:text="@string/timetable"-->
-    <!--            android:textColor="@android:color/white"-->
-    <!--            android:textSize="@dimen/twenty_four" />-->
-
-    <!--        <LinearLayout-->
-    <!--            android:layout_width="wrap_content"-->
-    <!--            android:layout_height="wrap_content"-->
-    <!--            android:gravity="end"-->
-    <!--            android:orientation="vertical">-->
-
-    <!--            <TextView-->
-    <!--                style="@style/CustomTextStylePoppinsMedium"-->
-    <!--                android:layout_width="wrap_content"-->
-    <!--                android:layout_height="wrap_content"-->
-    <!--                android:layout_gravity="center"-->
-    <!--                android:layout_marginTop="@dimen/ten"-->
-    <!--                android:text="@string/today"-->
-    <!--                android:textColor="@android:color/white"-->
-    <!--                android:textSize="@dimen/fifteen" />-->
-
-    <!--            <TextView-->
-    <!--                android:id="@+id/tvToday"-->
-    <!--                style="@style/CustomTextStylePoppinsMedium"-->
-    <!--                android:layout_width="wrap_content"-->
-    <!--                android:layout_height="wrap_content"-->
-    <!--                android:text="mon 28 jul 25"-->
-    <!--                android:textColor="@android:color/white"-->
-    <!--                android:textSize="@dimen/fourteen_sp" />-->
-    <!--        </LinearLayout>-->
-    <!--    </LinearLayout>-->
-
-    <!--    <LinearLayout-->
-    <!--        android:id="@+id/linear_layout1"-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="wrap_content"-->
-    <!--        android:layout_marginTop="@dimen/fifteen"-->
-    <!--        android:layout_marginBottom="@dimen/twenty"-->
-    <!--        android:orientation="vertical">-->
-
-    <!--        <androidx.recyclerview.widget.RecyclerView-->
-    <!--            android:id="@+id/recyclerViewDays"-->
-    <!--            android:layout_width="match_parent"-->
-    <!--            android:layout_height="wrap_content"-->
-    <!--            android:layout_marginStart="@dimen/twenty"-->
-    <!--            android:layout_marginEnd="@dimen/eight"-->
-    <!--            android:clipToPadding="false"-->
-    <!--            android:orientation="horizontal"-->
-    <!--            android:paddingBottom="@dimen/eight"-->
-    <!--            android:scrollbars="none"-->
-    <!--            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />-->
-
-    <!--    </LinearLayout>-->
-
-    <!--    <include-->
-    <!--        android:id="@+id/bottomsheettimetable"-->
-    <!--        layout="@layout/bottom_sheet_timetable"-->
-    <!--        android:visibility="gone" />-->
-
-    <!--</LinearLayout>-->
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

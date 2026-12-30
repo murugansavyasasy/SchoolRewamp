@@ -460,18 +460,7 @@ class ParentServices {
                     call: Call<TimeTableResponse?>,
                     response: Response<TimeTableResponse?>
                 ) {
-                    Log.d(
-                        "Timetable list Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isTimeTable.postValue(response.body())
-                        }
-                    } else {
-                        isTimeTable.postValue(null)
-                    }
+                    isTimeTable.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
