@@ -859,6 +859,7 @@
     <string name="paste_the_meeting_link">วางลิงก์การประชุม</string>
     <string name="select_section_and_standard">เลือกหมวดหมู่และมาตรฐาน</string>
     <string name="kindly_select_the_date">กรุณาเลือกวันที่</string>
+    <string name="please_select_the_date">กรุณาเลือกวันที่</string>
     <string name="kindly_select_the_start_time">กรุณาเลือกเวลาเริ่มต้น</string>
     <string name="kindly_select_the_end_time">กรุณาเลือกเวลาเสร็จสิ้น</string>
     <string name="kindly_select_the_slot_duration">กรุณาเลือกระยะเวลาช่วงเวลา</string>
@@ -2449,6 +2450,10 @@
     <!-- Quiz -->
     <string name="sc_qz_search">ค้นหาแบบทดสอบ</string>
     <string name="sc_qz_no_match">ไม่มีแบบทดสอบที่ตรงกับ “%1$s”</string>
+    <string name="sc_qz_answered">ตอบแล้ว %1$s จาก %2$s ข้อ</string>
+    <plurals name="sc_qz_unanswered">
+        <item quantity="other">คุณยังไม่ได้ตอบ %1$s ข้อ ต้องการส่งแบบทดสอบหรือไม่</item>
+    </plurals>
     <string name="sc_qz_no_student">ไม่มีนักเรียนที่ตรงกับ “%1$s”</string>
     <string name="sc_qz_count_error">ป้อนจำนวนคำถาม</string>
     <string name="sc_qz_fewer">ลดหนึ่งคำถาม</string>
@@ -2589,4 +2594,13 @@
     <string name="sc_nt_not_found">ไม่พบประกาศ</string>
     <string name="sc_nt_word">WORD</string>
     <string name="sc_nt_xls">XLS</string>
+    <!-- PTM of the parent -->
+    <string name="sc_ptm_all_subjects">ทุกวิชา</string>
+    <string name="sc_ptm_minutes">%1$d นาที</string>
+    <string name="sc_ptm_with">กับ %1$s</string>
+    <string name="sc_ptm_to">ถึง %1$s</string>
+    <string name="sc_ptm_not_found">ไม่พบการประชุม</string>
+    <string name="sc_ptm_no_phone">ไม่มีหมายเลขโทรศัพท์</string>
+    <string name="sc_ptm_no_dialer">ไม่สามารถเปิดแป้นโทรศัพท์ได้</string>
+    <string name="sc_ptm_link_failed">ไม่สามารถเปิดลิงก์การประชุมได้</string>
 </resources>

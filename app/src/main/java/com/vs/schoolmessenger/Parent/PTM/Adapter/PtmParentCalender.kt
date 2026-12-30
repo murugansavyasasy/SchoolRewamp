@@ -1,114 +1,74 @@
 package com.vs.schoolmessenger.Parent.PTM.Adapter
 
-import android.graphics.Color
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
+import androidx.core.view.isInvisible
 import androidx.recyclerview.widget.RecyclerView
-import com.vs.schoolmessenger.Parent.PTM.DataClass.SlotCountData
 import com.vs.schoolmessenger.R
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
+import com.vs.schoolmessenger.Utils.ScPickerSheet
+import com.vs.schoolmessenger.Utils.format
+import com.vs.schoolmessenger.databinding.ParentPtmCalenderItemBinding
+import java.time.LocalDate
 
+/** The ruler of [days] to choose one from, with how many slots each day has. */
 class PtmParentCalender(
-    private val dates: List<Triple<String, Int, Int>>, // month, day, year
-    private val slotCounts: List<SlotCountData>,
-    private val onDateClick: (String) -> Unit
-) : RecyclerView.Adapter<PtmParentCalender.DateViewHolder>() {
-    private var selectedPos = -1
+    private val days: List<LocalDate>, private var chosen: LocalDate, private val onPick: (LocalDate) -> Unit
+) : RecyclerView.Adapter<PtmParentCalender.DayHolder>() {
 
-    class DateViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
-        val tvMonth: TextView = view.findViewById(R.id.tvMonth)
-        val tvDay: TextView = view.findViewById(R.id.tvDay)
-        val itemRoot: LinearLayout = view.findViewById(R.id.itemRoot)
-        val lblSlotCount: TextView = view.findViewById(R.id.lblSlotCount)
+    private var slotCounts = emptyMap<LocalDate, Int>()
+
+    @SuppressLint("NotifyDataSetChanged") // the counts of all days are new
+    fun show(slotCounts: Map<LocalDate, Int>) {
+        this.slotCounts = slotCounts
+        notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DateViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.parent_ptm_calender_item, parent, false)
-        return DateViewHolder(view)
+    override fun getItemCount() = days.size
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        DayHolder(ParentPtmCalenderItemBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(holder: DayHolder, position: Int) = holder.show(days[position], TICK_AT_ONCE)
+
+    override fun onBindViewHolder(holder: DayHolder, position: Int, payloads: List<Any>) =
+        holder.show(days[position], if (payloads.isEmpty()) TICK_AT_ONCE else TICK_MILLIS)
+
+    private fun choose(day: LocalDate) {
+        val before = days.indexOf(chosen)
+        chosen = day
+        notifyItemChanged(before, CHOICE)
+        notifyItemChanged(days.indexOf(day), CHOICE)
+        onPick(day)
     }
 
-    override fun onBindViewHolder(holder: DateViewHolder, position: Int) {
-        val (month, day, year) = dates[position]
+    inner class DayHolder(private val item: ParentPtmCalenderItemBinding) : RecyclerView.ViewHolder(item.root) {
 
-        holder.tvMonth.text = month
-        holder.tvDay.text = day.toString()
-
-        // Highlight selected
-        val isSelected = selectedPos == position
-        holder.itemView.isSelected = isSelected
-        holder.tvMonth.setTextColor(if (isSelected) Color.WHITE else Color.BLACK)
-
-        // Format this calendar item date
-        val formattedDate = formatDate(month, day, year) // dd-MM-yyyy
-
-        // Find if this date has a slot count
-        val countData = slotCounts.find { it.event_date == formattedDate }
-        if (countData != null && countData.count != "0") {
-            holder.lblSlotCount.visibility = View.VISIBLE
-            (holder.lblSlotCount as TextView).text = "Avl : " + countData.count
-        } else {
-            holder.lblSlotCount.text = ""
+        fun show(day: LocalDate, tickMillis: Long) {
+            val context = itemView.context
+            val count = slotCounts[day] ?: 0
+            item.tvMonth.text = day.format("MMM", ScPickerSheet.localeOf(context))
+            item.tvDay.text = day.dayOfMonth.toString()
+            item.tvSlotCount.text = context.resources.getQuantityString(R.plurals.sc_pt_slot_count, count, count)
+            item.tvSlotCount.isInvisible = count == 0 // keeps its room, so all days are as high
+            itemView.isSelected = day == chosen
+            itemView.setOnClickListener { choose(day) }
+            showTick(tickMillis)
         }
 
-        // Handle click
-        holder.itemRoot.setOnClickListener {
-            val prevPos = selectedPos
-            selectedPos = position
-            notifyItemChanged(prevPos)
-            notifyItemChanged(selectedPos)
-            notifyDataSetChanged()
-            onDateClick(formattedDate)
-        }
-    }
-
-
-    override fun getItemCount() = dates.size
-
-    /** Set default selected date by position */
-    fun setDefaultSelected(pos: Int) {
-        if (pos in dates.indices) {
-            selectedPos = pos
-            notifyItemChanged(selectedPos)
-
-            val (month, day, year) = dates[pos]
-            val formattedDate = formatDate(month, day, year)
-            onDateClick(formattedDate)
+        /** The tick of the chosen day grows out of the line under the days. */
+        private fun showTick(millis: Long) {
+            val size = if (itemView.isSelected) 1f else HALF
+            item.viewTick.pivotX = itemView.resources.getDimension(R.dimen.two)
+            item.viewTick.pivotY = itemView.resources.getDimension(R.dimen.eighteen)
+            item.viewTick.animate().scaleX(size).scaleY(size).setDuration(millis).start()
         }
     }
 
-
-    /** Optionally select today’s date if it exists in the list */
-    /** Helper: convert month string to index */
-    private fun monthToIndex(month: String): Int {
-        return when (month.lowercase(Locale.ENGLISH)) {
-            "jan", "january" -> 0
-            "feb", "february" -> 1
-            "mar", "march" -> 2
-            "apr", "april" -> 3
-            "may" -> 4
-            "jun", "june" -> 5
-            "jul", "july" -> 6
-            "aug", "august" -> 7
-            "sep", "sept", "september" -> 8
-            "oct", "october" -> 9
-            "nov", "november" -> 10
-            "dec", "december" -> 11
-            else -> 0
-        }
-    }
-
-    private fun formatDate(month: String, day: Int, year: Int): String {
-        val calendar = Calendar.getInstance()
-        calendar.set(Calendar.YEAR, year)
-        calendar.set(Calendar.MONTH, monthToIndex(month))
-        calendar.set(Calendar.DAY_OF_MONTH, day)
-        val outputFormat = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-        return outputFormat.format(calendar.time)
+    private companion object {
+        const val CHOICE = "choice"
+        const val HALF = 0.5f
+        const val TICK_AT_ONCE = 0L
+        const val TICK_MILLIS = 160L
     }
 }

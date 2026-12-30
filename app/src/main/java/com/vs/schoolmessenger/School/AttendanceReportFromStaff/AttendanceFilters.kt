@@ -11,6 +11,7 @@ import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.NameAndIds
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.ScPickerSheet
+import com.vs.schoolmessenger.Utils.ToastManager
 import com.vs.schoolmessenger.databinding.StaffAttendanceFiltersBinding
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -54,8 +55,8 @@ class AttendanceFilters(
         val side = context.resources.getDimensionPixelSize(R.dimen.sc_page_gutter) -
                 context.resources.getDimensionPixelSize(R.dimen.six)
         binding.rcyDays.setPaddingRelative(side, 0, side, 0)
-        binding.lnrFrom.setOnClickListener { showRange(range.copy(isPickingFrom = true)) }
-        binding.lnrTo.setOnClickListener { showRange(range.copy(isPickingFrom = false)) }
+        binding.lnrFrom.setOnClickListener { changeDate(isFrom = true) }
+        binding.lnrTo.setOnClickListener { changeDate(isFrom = false) }
         binding.lnrStaff.setOnClickListener { StaffMenu.show(it, staffList, staff, ::pickStaff) }
         showRange(range)
         showStaff()
@@ -78,7 +79,20 @@ class AttendanceFilters(
         ribbon.show(range)
     }
 
+    private fun changeDate(isFrom: Boolean) {
+        showRange(range.copy(isPickingFrom = isFrom))
+        openCalendar()
+    }
+
     private fun pickDay(daysAgo: Int) {
+        if (!range.allows(daysAgo)) {
+            ToastManager.showToast(
+                context,
+                if (range.isPickingFrom) R.string.from_date_cannot_be_after_to_date
+                else R.string.to_date_cannot_be_before_from_date
+            )
+            return
+        }
         showRange(range.pick(daysAgo))
         onChange(request)
     }
@@ -92,9 +106,12 @@ class AttendanceFilters(
                 pickDay(daysAgo)
                 binding.rcyDays.scrollToPosition(daysAgo)
             },
-            start.get(Calendar.YEAR), start.get(Calendar.MONTH), start.get(Calendar.DAY_OF_MONTH)
+            start.get(Calendar.YEAR), start.get(Calendar.MONTH), start.get(Calendar.DAY_OF_MONTH),
+            startsEmpty = true
         )
-        picker.datePicker.maxDate = days.at(0).timeInMillis
+        // the from date cannot come after the to date
+        if (!range.isPickingFrom) picker.datePicker.minDate = days.at(range.from).timeInMillis
+        picker.datePicker.maxDate = days.at(if (range.isPickingFrom) range.to else 0).timeInMillis
         picker.show()
     }
 

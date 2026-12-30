@@ -1040,16 +1040,7 @@ class ParentServices {
                     call: Call<StatusMessageModel?>,
                     response: Response<StatusMessageModel?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isSlotBookingStudent.postValue(response.body())
-                        }
-                    }
+                    isSlotBookingStudent.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1084,16 +1075,7 @@ class ParentServices {
                     call: Call<MeetingResponse?>,
                     response: Response<MeetingResponse?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isStudentSlotResponse.postValue(response.body())
-                        }
-                    }
+                    isStudentSlotResponse.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1118,16 +1100,7 @@ class ParentServices {
                     call: Call<SlotCountResponse?>,
                     response: Response<SlotCountResponse?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isSlotCountResponse.postValue(response.body())
-                        }
-                    }
+                    isSlotCountResponse.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1154,16 +1127,7 @@ class ParentServices {
                     call: Call<StatusMessageModel?>,
                     response: Response<StatusMessageModel?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isSlotCancelByStudent.postValue(response.body())
-                        }
-                    }
+                    isSlotCancelByStudent.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1189,16 +1153,7 @@ class ParentServices {
                     call: Call<MeetingHistoryResponse?>,
                     response: Response<MeetingHistoryResponse?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isSlotDetailsHistory.postValue(response.body())
-                        }
-                    }
+                    isSlotDetailsHistory.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1223,16 +1178,7 @@ class ParentServices {
                     call: Call<SubjectResponse?>,
                     response: Response<SubjectResponse?>
                 ) {
-                    Log.d(
-                        "GetChildAttendanceReportData Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isSubjectResponse.postValue(response.body())
-                        }
-                    }
+                    isSubjectResponse.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1260,16 +1206,7 @@ class ParentServices {
                     call: Call<GetQuizExamList?>,
                     response: Response<GetQuizExamList?>
                 ) {
-                    Log.d(
-                        "GetQuizExamList Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isQuizExamList.postValue(response.body())
-                        }
-                    }
+                    isQuizExamList.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1296,16 +1233,7 @@ class ParentServices {
                     call: Call<GetQuizQuestions?>,
                     response: Response<GetQuizQuestions?>
                 ) {
-                    Log.d(
-                        "GetQuizQuestions Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isGetQuestions.postValue(response.body())
-                        }
-                    }
+                    isGetQuestions.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1332,16 +1260,7 @@ class ParentServices {
                     call: Call<SubmitQuizResponse?>,
                     response: Response<SubmitQuizResponse?>
                 ) {
-                    Log.d(
-                        "SubmitQuizResponse Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isSubmitQuiz.postValue(response.body())
-                        }
-                    }
+                    isSubmitQuiz.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -1475,16 +1394,7 @@ class ParentServices {
                     call: Call<GetMySubmission?>,
                     response: Response<GetMySubmission?>
                 ) {
-                    Log.d(
-                        "GetMySubmission Response",
-                        response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isGetMySubmission.postValue(response.body())
-                        }
-                    }
+                    isGetMySubmission.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(

@@ -7,10 +7,9 @@ data class SlotData(
     val is_booked: Boolean,
     val staff_id: String,
     val staff_name: String,
-    val subject_name: ArrayList<String>,
+    val subject_name: List<String>?,
     val event_name: String,
-    val event_mode: String,
+    val event_mode: String?,
     val event_link: String,
-    val my_booking: Boolean,
-    var isSelected: Boolean = false
+    val my_booking: Boolean
 )

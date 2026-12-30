@@ -859,6 +859,7 @@
     <string name="paste_the_meeting_link">मीटिंग लिंक पेस्ट करें</string>
     <string name="select_section_and_standard">अनुभाग और मानक चुनें</string>
     <string name="kindly_select_the_date">कृपया तिथि चुनें</string>
+    <string name="please_select_the_date">कृपया तिथि चुनें</string>
     <string name="kindly_select_the_start_time">कृपया प्रारंभ समय चुनें</string>
     <string name="kindly_select_the_end_time">कृपया समाप्ति समय चुनें</string>
     <string name="kindly_select_the_slot_duration">कृपया स्लॉट अवधि चुनें</string>
@@ -2473,6 +2474,11 @@
     <!-- Quiz -->
     <string name="sc_qz_search">क्विज़ खोजें</string>
     <string name="sc_qz_no_match">“%1$s” से कोई क्विज़ मेल नहीं खाता</string>
+    <string name="sc_qz_answered">%2$s में से %1$s के उत्तर दिए</string>
+    <plurals name="sc_qz_unanswered">
+        <item quantity="one">आपने %1$s प्रश्न का उत्तर नहीं दिया है। क्या आप क्विज़ सबमिट करना चाहते हैं?</item>
+        <item quantity="other">आपने %1$s प्रश्नों के उत्तर नहीं दिए हैं। क्या आप क्विज़ सबमिट करना चाहते हैं?</item>
+    </plurals>
     <string name="sc_qz_no_student">“%1$s” से कोई छात्र मेल नहीं खाता</string>
     <string name="sc_qz_count_error">प्रश्नों की संख्या दर्ज करें</string>
     <string name="sc_qz_fewer">एक प्रश्न कम करें</string>
@@ -2622,4 +2628,13 @@
     <string name="sc_nt_not_found">कोई सूचना नहीं मिली</string>
     <string name="sc_nt_word">WORD</string>
     <string name="sc_nt_xls">XLS</string>
+    <!-- PTM of the parent -->
+    <string name="sc_ptm_all_subjects">सभी विषय</string>
+    <string name="sc_ptm_minutes">%1$d मिनट</string>
+    <string name="sc_ptm_with">%1$s के साथ</string>
+    <string name="sc_ptm_to">%1$s तक</string>
+    <string name="sc_ptm_not_found">कोई मीटिंग नहीं मिली</string>
+    <string name="sc_ptm_no_phone">फ़ोन नंबर उपलब्ध नहीं है</string>
+    <string name="sc_ptm_no_dialer">डायलर नहीं खुल सका</string>
+    <string name="sc_ptm_link_failed">मीटिंग लिंक नहीं खुल सका</string>
 </resources>

@@ -861,6 +861,7 @@
     <string name="paste_the_meeting_link">Paste the meeting link</string>
     <string name="select_section_and_standard">Select section and standard</string>
     <string name="kindly_select_the_date">Kindly select the date</string>
+    <string name="please_select_the_date">Please select the date</string>
     <string name="kindly_select_the_start_time">Kindly select the start time</string>
     <string name="kindly_select_the_end_time">Kindly select the end time</string>
     <string name="kindly_select_the_slot_duration">Kindly select the slot duration</string>
@@ -2506,6 +2507,11 @@
     <!-- Quiz -->
     <string name="sc_qz_search">Search quizzes</string>
     <string name="sc_qz_no_match">No quiz matches “%1$s”</string>
+    <string name="sc_qz_answered">%1$s of %2$s answered</string>
+    <plurals name="sc_qz_unanswered">
+        <item quantity="one">You have not answered %1$s question. Do you want to submit the quiz?</item>
+        <item quantity="other">You have not answered %1$s questions. Do you want to submit the quiz?</item>
+    </plurals>
     <string name="sc_qz_no_student">No student matches “%1$s”</string>
     <string name="sc_qz_count_error">Enter the number of questions</string>
     <string name="sc_qz_fewer">One question fewer</string>
@@ -2655,4 +2661,13 @@
     <string name="sc_nt_not_found">No notices found</string>
     <string name="sc_nt_word">WORD</string>
     <string name="sc_nt_xls">XLS</string>
+    <!-- PTM of the parent -->
+    <string name="sc_ptm_all_subjects">All Subjects</string>
+    <string name="sc_ptm_minutes">%1$d Min</string>
+    <string name="sc_ptm_with">with %1$s</string>
+    <string name="sc_ptm_to">to %1$s</string>
+    <string name="sc_ptm_not_found">No meetings found</string>
+    <string name="sc_ptm_no_phone">Phone number not available</string>
+    <string name="sc_ptm_no_dialer">Cannot open dialer</string>
+    <string name="sc_ptm_link_failed">Unable to open meeting link</string>
 </resources>

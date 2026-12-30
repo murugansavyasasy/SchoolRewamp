@@ -1,378 +1,141 @@
 package com.vs.schoolmessenger.Parent.PTM.Adapter
 
-import com.vs.schoolmessenger.Utils.AppColors
-
-import android.app.AlertDialog
-import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
-import android.net.Uri
-import android.util.Log
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
-import android.widget.Filter
-import android.widget.Filterable
-import android.widget.ImageView
-import android.widget.TextView
-import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
+import androidx.core.text.buildSpannedString
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.vs.schoolmessenger.Parent.PTM.DataClass.MeetingItem
-import com.vs.schoolmessenger.Parent.PTM.Listener.OnCancelClickListener
+import com.vs.schoolmessenger.Parent.PTM.MeetingMode
+import com.vs.schoolmessenger.Parent.PTM.inInk
+import com.vs.schoolmessenger.Parent.PTM.largeTime
+import com.vs.schoolmessenger.Parent.PTM.showMode
+import com.vs.schoolmessenger.Parent.PTM.staffAndSubjects
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.Homework.isLargeText
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.QuizExam.showStartIcon
+import com.vs.schoolmessenger.Utils.ScPickerSheet
+import com.vs.schoolmessenger.Utils.format
+import com.vs.schoolmessenger.Utils.toLocalDate
+import com.vs.schoolmessenger.databinding.HistoryMeetingItemBinding
 
-class MeetingHistoryAdapter(
-    private var items: MutableList<MeetingListItem>,
-    private val listener: OnCancelClickListener,
-    private val onEmptyList: (Boolean) -> Unit,
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
+/** The booked meetings in groups, each with its heading. */
+class MeetingHistoryAdapter(private val onCancel: (MeetingItem) -> Unit, private val onContact: (MeetingItem) -> Unit) :
+    RecyclerView.Adapter<MeetingHistoryAdapter.MeetingHolder>() {
 
-    private var fullList: MutableList<MeetingListItem> = ArrayList(items)
+    /** [heading] is only there for the first meeting of a group. */
+    private class Row(@StringRes val heading: Int?, val meeting: MeetingItem)
 
-    companion object {
-        private const val TYPE_HEADER = 0
-        private const val TYPE_ITEM = 1
-    }
+    private var rows = emptyList<Row>()
 
-    override fun getItemViewType(position: Int): Int {
-        return when (items[position]) {
-            is MeetingListItem.Header -> TYPE_HEADER
-            is MeetingListItem.Item -> TYPE_ITEM
+    @SuppressLint("NotifyDataSetChanged") // the headings move with the search
+    fun show(groups: List<Pair<Int, List<MeetingItem>>>) {
+        rows = groups.flatMap { (heading, meetings) ->
+            meetings.mapIndexed { index, meeting -> Row(heading.takeIf { index == 0 }, meeting) }
         }
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == TYPE_HEADER) {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.textview_item, parent, false)
-            HeaderViewHolder(view)
-        } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.history_meeting_item, parent, false)
-            ItemViewHolder(view)
-        }
-    }
-
-    override fun getItemCount() = items.size
-
-    fun getCurrentList(): List<MeetingListItem> {
-        return items
-    }
-
-
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        when (holder) {
-            is HeaderViewHolder -> holder.bind(items[position] as MeetingListItem.Header)
-            is ItemViewHolder -> holder.bind(items[position] as MeetingListItem.Item)
-        }
-    }
-
-    class HeaderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        private val tvHeader: TextView = view.findViewById(R.id.lblStatus)
-        fun bind(header: MeetingListItem.Header) {
-            tvHeader.text = header.title
-        }
-    }
-
-    inner class ItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        private val tvPurpose: TextView = view.findViewById(R.id.tvPurpose)
-        private val tvStaff: TextView = view.findViewById(R.id.tvStaff)
-        private val tvSubject: TextView = view.findViewById(R.id.tvSubject)
-        private val tvMode: TextView = view.findViewById(R.id.tvMode)
-        private val tvDuration: TextView = view.findViewById(R.id.tvDuration)
-        private val tvDate: TextView = view.findViewById(R.id.tvDate)
-        private val imgMeetingMode: ImageView = view.findViewById(R.id.imgMeetingMode)
-        private val tvTime: TextView = view.findViewById(R.id.tvTime)
-        private val tvStatus: TextView = view.findViewById(R.id.tvStatus)
-        private val cancelButton: TextView = view.findViewById(R.id.cancelButton)
-        private val callButton: TextView = view.findViewById(R.id.callButton)
-
-        fun bind(item: MeetingListItem.Item) {
-            val meeting = item.meeting
-            tvPurpose.text = meeting.purpose
-            tvStaff.text = "with ${meeting.staff_name}"
-            tvSubject.text = meeting.subject_name.joinToString(", ")
-            tvMode.text = meeting.mode
-            tvDuration.text = meeting.duration.toString() + " Min"
-            tvDate.text = formatDate(meeting.date)
-            tvTime.text = meeting.time
-
-            if (meeting.status.isNullOrBlank()) {
-                tvStatus.visibility = View.GONE
-            } else {
-                tvStatus.visibility = View.VISIBLE
-                tvStatus.text = meeting.status
-            }
-
-            val modeDrawable = when (meeting.mode.lowercase()) {
-                "In Person" -> R.drawable.person_2_black_bg
-                "Person" -> R.drawable.person_2_black_bg
-                "Phone Call" -> R.drawable.phone_icon_black
-                "Virtual" -> R.drawable.network_black_bg
-                else -> 0
-            }
-
-            if (meeting.mode.equals("Phone Call")) {
-                imgMeetingMode.setImageResource(R.drawable.phone_icon_black)
-            } else if (meeting.mode.equals("In Person")) {
-                imgMeetingMode.setImageResource(R.drawable.person_2_black_bg)
-            } else {
-                imgMeetingMode.setImageResource(R.drawable.network_black_bg)
-
-            }
-
-            if (modeDrawable != 0) {
-                val drawable = ContextCompat.getDrawable(itemView.context, modeDrawable)
-                drawable?.setBounds(0, 0, drawable.intrinsicWidth, drawable.intrinsicHeight)
-                tvMode.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, null, null, null)
-                tvMode.compoundDrawablePadding = 8
-            } else {
-                tvMode.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, null, null)
-            }
-
-            val bgDrawable = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = 16f
-                setColor(
-                    if (meeting.status.equals("Completed", true)) {
-                        AppColors.get(R.color.color_5cc885)
-                    } else {
-                        AppColors.get(R.color.PrimaryColor)
-                    }
-                )
-            }
-
-            tvStatus.background = bgDrawable
-
-            when {
-                meeting.status.equals("Completed", true) -> {
-                    cancelButton.visibility = View.GONE
-                    callButton.visibility = View.GONE
-                    itemView.findViewById<View>(R.id.joinButton).visibility = View.GONE
-                }
-
-                meeting.mode.equals("In Person", true) -> {
-                    cancelButton.visibility = View.VISIBLE
-                    callButton.visibility = View.GONE
-                    itemView.findViewById<View>(R.id.joinButton).visibility = View.GONE
-                }
-
-                meeting.mode.equals("Phone Call", true) -> {
-                    cancelButton.visibility = View.VISIBLE
-                    callButton.visibility = View.VISIBLE
-                    itemView.findViewById<View>(R.id.joinButton).visibility = View.GONE
-                }
-
-                meeting.mode.equals("Virtual", true) -> {
-                    cancelButton.visibility = View.VISIBLE
-                    callButton.visibility = View.GONE
-                    itemView.findViewById<View>(R.id.joinButton).visibility = View.VISIBLE
-                }
-
-                else -> {
-                    cancelButton.visibility = View.VISIBLE
-                    callButton.visibility = View.VISIBLE
-                    itemView.findViewById<View>(R.id.joinButton).visibility = View.GONE
-                }
-            }
-
-            cancelButton.setOnClickListener {
-                val context = itemView.context
-                val dialogView =
-                    LayoutInflater.from(context).inflate(R.layout.dialog_cancel_meeting, null)
-                val etReason = dialogView.findViewById<EditText>(R.id.etReason)
-                val btnCancelMeeting = dialogView.findViewById<Button>(R.id.btnCancelMeeting)
-                val ivClose = dialogView.findViewById<ImageView>(R.id.ivClose)
-                val alertDialog = AlertDialog.Builder(context).setView(dialogView).create()
-                ivClose.setOnClickListener { alertDialog.dismiss() }
-                btnCancelMeeting.setOnClickListener {
-                    val reason = etReason.text.toString().trim()
-                    if (reason.isEmpty()) {
-                        Toast.makeText(context, "Please enter a reason", Toast.LENGTH_SHORT).show()
-                    } else {
-                        alertDialog.dismiss()
-                        listener.onCancelClick(meeting, adapterPosition, reason)
-                    }
-                }
-                alertDialog.show()
-            }
-
-            callButton.setOnClickListener {
-                val context = itemView.context
-                val phoneNumber = meeting.staff_mobile_no?.trim()?.takeIf { it.isNotEmpty() } ?: ""
-                if (phoneNumber.isNotEmpty()) {
-                    try {
-                        val intent = Intent(Intent.ACTION_DIAL).apply {
-                            data = Uri.parse("tel:$phoneNumber")
-                        }
-                        context.startActivity(intent)
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        Toast.makeText(context, "Cannot open dialer", Toast.LENGTH_SHORT).show()
-                    }
-                } else {
-                    Toast.makeText(context, "Phone number not available", Toast.LENGTH_SHORT).show()
-                }
-            }
-
-            val joinButton: Button = itemView.findViewById(R.id.joinButton)
-            joinButton.setOnClickListener {
-                val context = itemView.context
-                val url = meeting.event_link
-                Log.d("isUrl", url)
-                if (!url.isNullOrEmpty()) {
-                    val formattedUrl =
-                        if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                            "https://$url"
-                        } else {
-                            url
-                        }
-
-                    try {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(formattedUrl))
-                        context.startActivity(intent)
-                    } catch (e: Exception) {
-                        Toast.makeText(context, "Unable to open meeting link", Toast.LENGTH_SHORT)
-                            .show()
-                    }
-                } else {
-                    Toast.makeText(context, "Meeting URL not available", Toast.LENGTH_SHORT).show()
-                }
-
-            }
-            if (meeting.is_cancelled_by_staff) {
-                cancelButton.visibility = View.GONE
-                callButton.visibility = View.GONE
-                tvStatus.text = "Cancelled"
-
-                val bgDrawable = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
-                    cornerRadius = 16f
-                    setColor(
-                        AppColors.get(R.color.color_ff1a1a)
-                    )
-                }
-
-                tvStatus.background = bgDrawable
-
-            }
-        }
-
-    }
-
-    fun removeItem(position: Int) {
-        if (position in items.indices) {
-            items.removeAt(position)
-            notifyItemRemoved(position)
-            cleanUpEmptyHeaders()
-        }
-    }
-
-
-    private fun cleanUpEmptyHeaders() {
-        val newList = mutableListOf<MeetingListItem>()
-        var currentHeader: MeetingListItem.Header? = null
-        var headerHasItems = false
-
-        items.forEach {
-            when (it) {
-                is MeetingListItem.Header -> {
-                    if (headerHasItems && currentHeader != null) {
-                        newList.add(currentHeader!!)
-                    }
-                    currentHeader = it
-                    headerHasItems = false
-                }
-
-                is MeetingListItem.Item -> {
-                    headerHasItems = true
-                    newList.add(it)
-                }
-            }
-        }
-
-        if (headerHasItems && currentHeader != null) {
-            newList.add(0, currentHeader!!)
-        }
-
-        items = newList
         notifyDataSetChanged()
     }
 
-    override fun getFilter(): Filter {
-        return object : Filter() {
-            override fun performFiltering(constraint: CharSequence?): FilterResults {
-                val query = constraint?.toString()?.lowercase()?.trim() ?: ""
-                val filteredList: MutableList<MeetingListItem> = mutableListOf()
+    override fun getItemCount() = rows.size
 
-                if (query.isEmpty()) {
-                    filteredList.addAll(fullList)
-                } else {
-                    var currentHeader: MeetingListItem.Header? = null
-                    val tempList: MutableList<MeetingListItem> = mutableListOf()
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        MeetingHolder(HistoryMeetingItemBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
-                    fullList.forEach { listItem ->
-                        when (listItem) {
-                            is MeetingListItem.Header -> {
-                                currentHeader = listItem
-                            }
+    override fun onBindViewHolder(holder: MeetingHolder, position: Int) {
+        val row = rows[position]
+        holder.show(row.meeting, row.heading)
+        holder.item.btnCancel.setOnClickListener { onCancel(row.meeting) }
+        holder.item.btnContact.setOnClickListener { onContact(row.meeting) }
+    }
 
-                            is MeetingListItem.Item -> {
-                                val meeting = listItem.meeting
-                                if (
-                                    meeting.purpose.lowercase().contains(query) ||
-                                    meeting.staff_name.lowercase().contains(query) ||
-                                    meeting.status.lowercase().contains(query) ||
-                                    meeting.date.lowercase().contains(query) ||
-                                    meeting.time.lowercase().contains(query) ||
-                                    meeting.subject_name.any { it.lowercase().contains(query) }
-                                ) {
-                                    currentHeader?.let {
-                                        if (!tempList.contains(it)) tempList.add(it)
-                                    }
-                                    tempList.add(listItem)
-                                }
-                            }
-                        }
-                    }
+    class MeetingHolder(val item: HistoryMeetingItemBinding) : RecyclerView.ViewHolder(item.root) {
 
-                    filteredList.addAll(tempList)
-                }
+        private val context: Context get() = itemView.context
 
-                val filterResults = FilterResults()
-                filterResults.values = filteredList
-                return filterResults
+        init {
+            item.lytTitle.stackOnLargeText()
+            item.lytTime.stackOnLargeText()
+            item.lytWhen.stackOnLargeText()
+        }
+
+        fun show(meeting: MeetingItem, @StringRes heading: Int?) {
+            val isCompleted = meeting.status.equals("Completed", ignoreCase = true)
+            item.tvHeading.isVisible = heading != null
+            heading?.let(item.tvHeading::setText)
+            item.tvPurpose.text = meeting.purpose
+            showStatus(meeting, isCompleted)
+            item.tvStaff.text = context.staffAndSubjects(meeting.staff_name, meeting.subject_name)
+            showTime(meeting)
+            item.tvMode.showMode(meeting.mode)
+            showDate(meeting.date)
+            showActions(meeting, isCompleted)
+        }
+
+        private fun showStatus(meeting: MeetingItem, isCompleted: Boolean) {
+            val isCancelled = meeting.is_cancelled_by_staff
+            val (color, back) = when {
+                isCancelled -> R.color.sc_danger to R.color.sc_danger_soft
+                isCompleted -> R.color.sc_success to R.color.sc_success_soft
+                else -> R.color.sc_primary_strong to R.color.sc_primary_soft
             }
-
-            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
-                items = (results?.values as? MutableList<MeetingListItem>) ?: mutableListOf()
-                notifyDataSetChanged()
-
-                val hasItem = items.any { it is MeetingListItem.Item }
-                onEmptyList(!hasItem)
+            item.tvStatus.text = if (isCancelled) context.getString(R.string.cancelled) else meeting.status
+            item.tvStatus.isVisible = !item.tvStatus.text.isNullOrBlank()
+            item.tvStatus.setTextColor(ContextCompat.getColor(context, color))
+            item.tvStatus.backgroundTintList =
+                ColorStateList.valueOf(ContextCompat.getColor(context, back))
+            when {
+                isCancelled -> item.tvStatus.showStartIcon(R.drawable.ic_sc_x_bold, color, R.dimen.eleven)
+                isCompleted -> item.tvStatus.showStartIcon(R.drawable.ic_sc_check_bold, color, R.dimen.fourteen)
+                else -> item.tvStatus.setCompoundDrawablesRelative(null, null, null, null)
             }
+        }
+
+        /** "10:00 AM - 10:30 AM" as a line from the start to the end; any other text of the API as it is. */
+        private fun showTime(meeting: MeetingItem) {
+            val times = meeting.time.orEmpty().split(" - ")
+            val hasEnd = times.size == 2
+            val hasLine = hasEnd && !context.isLargeText
+            item.tvTimeLabel.isVisible = !meeting.time.isNullOrBlank()
+            item.lytTime.isVisible = !meeting.time.isNullOrBlank()
+            item.tvStart.text = if (hasEnd) context.largeTime(times.first()) else meeting.time
+            item.tvEnd.text = if (hasEnd) context.largeTime(times.last()) else null
+            item.tvDuration.text = context.getString(R.string.sc_ptm_minutes, meeting.duration)
+            item.tvDuration.isVisible = meeting.duration > 0
+            item.tvEnd.isVisible = hasEnd
+            listOf(item.imgStart, item.lineStart, item.lineEnd, item.imgEnd).forEach { it.isVisible = hasLine }
+        }
+
+        private fun showDate(date: String?) {
+            val text = date.toLocalDate(API_DATE)?.format("dd MMM yyyy", ScPickerSheet.localeOf(context)) ?: date
+            item.tvDate.isVisible = !text.isNullOrBlank()
+            item.tvDate.text = buildSpannedString {
+                append(context.getString(R.string.date)).append("  ").append(context.inInk(text.orEmpty()))
+            }
+        }
+
+        private fun showActions(meeting: MeetingItem, isCompleted: Boolean) {
+            val mode = MeetingMode.of(meeting.mode)
+            val isCancelled = meeting.is_cancelled_by_staff
+            item.btnCancel.isVisible = !isCompleted && !isCancelled
+            item.btnContact.isVisible = when (mode) {
+                MeetingMode.IN_PERSON -> false
+                MeetingMode.PHONE_CALL -> !isCompleted && !isCancelled
+                MeetingMode.VIRTUAL -> !isCompleted
+            }
+            item.btnContact.setText(if (mode == MeetingMode.VIRTUAL) R.string.join else R.string.call)
+            item.spaceActions.isVisible = item.btnCancel.isVisible && item.btnContact.isVisible
+            item.lytActions.isVisible = item.btnCancel.isVisible || item.btnContact.isVisible
         }
     }
 
-    private fun formatDate(dateString: String?): String {
-        if (dateString.isNullOrEmpty()) return ""
-        return try {
-            val inputFormat =
-                java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.ENGLISH)
-            val outputFormat =
-                java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.ENGLISH)
-            val date = inputFormat.parse(dateString)
-            outputFormat.format(date!!)
-        } catch (e: Exception) {
-            dateString
-        }
+    companion object {
+        /** How the PTM API writes a date. */
+        const val API_DATE = "dd-MM-yyyy"
     }
-}
-
-sealed class MeetingListItem {
-    data class Header(val title: String) : MeetingListItem()
-    data class Item(val meeting: MeetingItem) : MeetingListItem()
 }

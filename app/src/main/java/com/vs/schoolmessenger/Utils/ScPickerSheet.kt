@@ -40,12 +40,16 @@ abstract class ScPickerSheet(
         chips = findViewById(R.id.flxPickerChips)
         findViewById<View>(R.id.btnPickerCancel).setOnClickListener { cancel() }
         findViewById<View>(R.id.btnPickerOk).setOnClickListener {
+            if (!isReady()) return@setOnClickListener
             onOk()
             dismiss()
         }
     }
 
     protected abstract fun onOk()
+
+    /** Asked when OK is tapped. On false the sheet stays open, and has told what is missing. */
+    protected open fun isReady() = true
 
     protected fun setBody(view: View) {
         findViewById<FrameLayout>(R.id.frmPickerBody).addView(view)

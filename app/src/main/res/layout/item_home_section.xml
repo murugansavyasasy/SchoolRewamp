@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Heading of a menu group on the parent home, on an ink line (DashboardMenuAdapter, Frequently used) -->
+<!-- Heading of a menu group on the parent home, on a dark grey line (DashboardMenuAdapter, Frequently used) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -22,6 +22,6 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="@dimen/one_point_five"
-        android:background="@color/sc_ink" />
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_ink_secondary" />
 </LinearLayout>

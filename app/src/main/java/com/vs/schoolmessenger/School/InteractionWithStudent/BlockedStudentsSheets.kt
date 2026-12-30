@@ -2,9 +2,7 @@ package com.vs.schoolmessenger.School.InteractionWithStudent
 
 import android.app.Activity
 import android.app.Dialog
-import android.view.WindowManager
 import androidx.core.view.isVisible
-import androidx.core.widget.doAfterTextChanged
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Event.EventPopups
 import com.vs.schoolmessenger.School.Homework.HomeworkPopups
@@ -13,9 +11,9 @@ import com.vs.schoolmessenger.School.InteractionWithStudent.Model.BlockedStudent
 import com.vs.schoolmessenger.School.InteractionWithStudent.Response.BlockedStudentsResponse
 import com.vs.schoolmessenger.School.PTM.Utils.PtmPopups
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.askReason
 import com.vs.schoolmessenger.Utils.showAsScSheet
 import com.vs.schoolmessenger.databinding.BlockInteractionStudentItemBinding
-import com.vs.schoolmessenger.databinding.DialogBlockStudentBinding
 import com.vs.schoolmessenger.databinding.SheetPunchLocationsBinding
 
 /** Bottom sheets to block a student and to unblock one again. */
@@ -64,29 +62,8 @@ object BlockedStudentsSheets {
         activity.getString(R.string.are_you_sure_you_want_to_unblock_this_student), onYes = onYes
     )
 
-    fun askReason(activity: Activity, studentName: String, onBlock: (reason: String) -> Unit) {
-        val dialog = Dialog(activity, R.style.ScPickerSheet)
-        val sheet = DialogBlockStudentBinding.inflate(activity.layoutInflater)
-        sheet.lblBlockTitle.text = "${activity.getString(R.string.block)} $studentName"
-        sheet.edtReason.doAfterTextChanged {
-            sheet.edtReason.isActivated = false
-            sheet.lblReasonError.isVisible = false
-        }
-        sheet.btnCancel.setOnClickListener { dialog.dismiss() }
-        sheet.btnBlock.setOnClickListener {
-            val reason = sheet.edtReason.text.trim().toString()
-            if (reason.isEmpty()) {
-                sheet.edtReason.isActivated = true
-                sheet.lblReasonError.isVisible = true
-            } else if (dialog.isShowing) { // a second tap must not send it twice
-                dialog.dismiss()
-                onBlock(reason)
-            }
-        }
-        @Suppress("DEPRECATION") // still the way to keep a dialog above the keyboard on every version
-        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
-        dialog.showAsScSheet(activity, sheet.root)
-    }
+    fun askReason(activity: Activity, studentName: String, onBlock: (reason: String) -> Unit) =
+        activity.askReason("${activity.getString(R.string.block)} $studentName", R.string.block, onReason = onBlock)
 
     /** What the API says after a student is blocked or unblocked. */
     fun showResult(activity: Activity, answer: BlockApiResponse?, onDone: () -> Unit = {}) {

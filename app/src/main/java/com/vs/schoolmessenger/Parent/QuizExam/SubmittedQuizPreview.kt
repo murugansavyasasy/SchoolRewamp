@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
 import com.vs.schoolmessenger.Parent.QuizExam.Adapter.QuizCompletedAdapter
 import com.vs.schoolmessenger.Parent.QuizExam.Model.MySubmission.GetMySubmission
 import com.vs.schoolmessenger.Parent.QuizExam.Model.MySubmission.GetMySubmissionData
@@ -17,6 +18,7 @@ import com.vs.schoolmessenger.School.LessonPlan.filledIn
 import com.vs.schoolmessenger.School.QuizExam.show
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.databinding.SubmittedQuizPreviewBinding
 
@@ -29,16 +31,16 @@ class SubmittedQuizPreview : BaseActivity<SubmittedQuizPreviewBinding>() {
     private var accessToken = ""
     private var studentId = "" // only sent by staff: the token of a parent already names the child
     private var quizId = ""
+    private val isStaff by lazy { intent.getBooleanExtra(Constant.isQuizScreenRole, false) }
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
-        applyScLightHeader(binding.statusBarBackground)
-        binding.toolbarLayout.lblParentToolBar.setText(R.string.quiz_submission)
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-        binding.lytScore.stackOnLargeText()
-
-        if (intent.getBooleanExtra(Constant.isQuizScreenRole, false)) {
+        if (isStaff) {
+            isToolBarPrimarySchool(mainViewId = R.id.main, statusBarBgView = binding.statusBarBackground)
+            applyScLightHeader(binding.statusBarBackground)
+            binding.toolbarLayout.lblParentToolBar.setText(R.string.quiz_submission)
+            binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+            binding.lytScore.stackOnLargeText()
             accessToken = SharedPreference.getStaffDetails(this)?.access_token.orEmpty()
             studentId = intent.getStringExtra(Constant.isSSStudentID).orEmpty()
             showStudent(
@@ -46,9 +48,10 @@ class SubmittedQuizPreview : BaseActivity<SubmittedQuizPreviewBinding>() {
                 intent.getStringExtra(Constant.isSectionName)
             )
         } else {
-            val child = SharedPreference.getChildDetails(this)
-            accessToken = child?.access_token.orEmpty()
-            showStudent(child?.name, child?.standard_name, child?.section_name)
+            showParentHeader(
+                binding.toolbarLayout, binding.statusBarBackground, getString(R.string.quiz_submission)
+            )
+            accessToken = SharedPreference.getChildDetails(this)?.access_token.orEmpty()
         }
         quizId = intent.getStringExtra(Constant.isRSSubmittedQuizId).orEmpty()
 
@@ -87,27 +90,32 @@ class SubmittedQuizPreview : BaseActivity<SubmittedQuizPreviewBinding>() {
     }
 
     private fun showAnswers(submission: GetMySubmissionData) {
+        val subject = intent.getStringExtra(Constant.isRSSubmittedSubject)
+        val completedAt = filledIn(intent.getStringExtra(Constant.isRSSubmittedSubmittedOn))
+            ?.let { "${getString(R.string.completed_at)} ${leftToRight(Constant.convertDateFormatType(it))}" }
+        binding.lytResult.root.isVisible = !isStaff
+        binding.lytScore.isVisible = isStaff
+        binding.lytStaffCounts.isVisible = isStaff
+        if (isStaff) showScore(submission, subject, completedAt)
+        else binding.lytResult.show(submission, subject, completedAt)
+        // the result of the parent already ends with a line
+        binding.rcyAnswers.adapter = QuizCompletedAdapter(submission.quiz_details.orEmpty(), startsWithLine = isStaff)
+    }
+
+    private fun showScore(submission: GetMySubmissionData, subject: String?, completedAt: String?) {
         binding.lblMessage.showIfFilled(submission.message)
-        binding.lblSubjectTitle.showIfFilled(intent.getStringExtra(Constant.isRSSubmittedSubject))
-        val submittedOn = filledIn(intent.getStringExtra(Constant.isRSSubmittedSubmittedOn))
-        binding.lblCompletedAt.showIfFilled(
-            submittedOn?.let { "${getString(R.string.completed_at)} ${Constant.convertDateFormatType(it)}" }
-        )
+        binding.lblSubjectTitle.showIfFilled(subject)
+        binding.lblCompletedAt.showIfFilled(completedAt)
         showPercent(submission.right_answer)
         binding.lblCorrectAnswer.showCount(R.string.correct, submission.right_answer)
         binding.lblWrongAnswer.showCount(R.string.wrong, submission.wrong_answer)
         binding.lblNotAnswer.showCount(R.string.not_answered1, submission.un_answer)
-        binding.rcyAnswers.adapter = QuizCompletedAdapter(submission.quiz_details.orEmpty())
     }
 
-    /** [rightAnswers] is "15/20"; without a total there is no percentage. */
     private fun showPercent(rightAnswers: String?) {
-        val parts = rightAnswers.orEmpty().split("/").map { it.trim().toIntOrNull() }
-        val right = parts.first()
-        val total = parts.getOrNull(1) ?: 0
-        binding.lytPercent.isVisible = right != null && total > 0
-        if (right == null || total <= 0) return
-        val percent = right * FULL / total
+        val percent = percentOf(rightAnswers)
+        binding.lytPercent.isVisible = percent != null
+        if (percent == null) return
         binding.lblQuizPercent.text = getString(R.string.one_view_percent, percent.toString())
         ObjectAnimator.ofInt(binding.quizPercent, Constant.progress, 0, percent).apply {
             duration = PERCENT_MILLIS
@@ -125,7 +133,6 @@ class SubmittedQuizPreview : BaseActivity<SubmittedQuizPreviewBinding>() {
     }
 
     private companion object {
-        const val FULL = 100
         const val PERCENT_MILLIS = 700L
     }
 }

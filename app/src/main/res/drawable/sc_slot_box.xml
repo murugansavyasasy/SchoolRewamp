@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PTM slot to book. selected = chosen, activated = booked by the parent, not enabled = cannot be booked -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/sc_pressed_overlay">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape><corners android:radius="@dimen/eight" /><solid android:color="@color/sc_primary_strong" /></shape>
+            </item>
+            <item android:state_activated="true">
+                <shape><corners android:radius="@dimen/eight" /><solid android:color="@color/sc_success_soft" />
+                    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_success_stroke" /></shape>
+            </item>
+            <item android:state_enabled="false">
+                <shape><corners android:radius="@dimen/eight" /><solid android:color="@color/sc_field" />
+                    <stroke android:width="@dimen/one" android:color="@color/sc_field_stroke" /></shape>
+            </item>
+            <item>
+                <shape><corners android:radius="@dimen/eight" /><solid android:color="@color/white" />
+                    <stroke android:width="@dimen/one_point_five" android:color="@color/sc_radio_ring" /></shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

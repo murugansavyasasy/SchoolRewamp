@@ -1,276 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One booked meeting (MeetingHistoryAdapter) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/ten"
-    android:layout_marginVertical="@dimen/five"
-    android:background="@drawable/bg_gradient"
     android:orientation="vertical"
-    android:padding="@dimen/ten">
+    android:paddingStart="@dimen/sixteen"
+    android:paddingEnd="@dimen/sixteen">
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvPurpose"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/report_card_meeting"
-                android:textSize="@dimen/thirteen_sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvStaff"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/two"
-                android:text="with Nicholas"
-                android:textSize="@dimen/twele_sp" />
-
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvStatus"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:background="@drawable/bg_orange"
-            android:paddingHorizontal="@dimen/fifteen"
-            android:paddingVertical="@dimen/five"
-            android:text="@string/upcoming"
-            android:textColor="@color/white"
-            android:textSize="@dimen/thirteen_sp" />
-
-    </RelativeLayout>
-
+    <!-- only over the first meeting of a group -->
     <TextView
-        android:id="@+id/tvSubject"
-        style="@style/CustomTextStylePoppinsBold"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/twele"
-        android:background="@drawable/bg_blue_radious"
-        android:backgroundTint="@color/violet_color"
-        android:paddingHorizontal="@dimen/fifteen"
-        android:paddingVertical="@dimen/five"
-        android:text="ENGLISH"
-        android:textColor="@android:color/white"
-        android:textSize="@dimen/twele_sp" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/sixteen"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/imgMeetingMode"
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:layout_marginEnd="@dimen/eight"
-                android:gravity="center"
-                android:src="@drawable/phone_icon" />
-
-            <TextView
-                android:id="@+id/tvMode"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/phone_call"
-                android:textSize="@dimen/thirteen_sp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:layout_marginEnd="@dimen/eight"
-                android:gravity="center"
-                android:src="@drawable/stopwatch_gray" />
-
-            <TextView
-                android:id="@+id/tvDuration"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="15 min"
-                android:textSize="@dimen/thirteen_sp" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/twele"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="@dimen/twenty"
-                    android:layout_height="@dimen/twenty"
-                    android:layout_marginEnd="@dimen/eight"
-                    android:gravity="center"
-                    android:src="@drawable/calendar_circle_fill_gray" />
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/date"
-                    android:textSize="@dimen/thirteen_sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvDate"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:textAlignment="viewStart"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty_five"
-                android:layout_marginTop="@dimen/four"
-                android:text="02 Sep 2025"
-                android:textSize="@dimen/thirteen_sp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="@dimen/twenty"
-                    android:layout_height="@dimen/twenty"
-                    android:layout_marginEnd="@dimen/eight"
-                    android:gravity="center"
-                    android:src="@drawable/clock_circle_fill_gray" />
-
-                <TextView
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/time"
-                    android:textSize="@dimen/thirteen_sp" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvTime"
-                style="@style/CustomTextStylePoppinsMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/twenty_five"
-                android:layout_marginTop="@dimen/four"
-                android:textAlignment="viewStart"
-                android:text="04:15 PM - 04:30 PM"
-                android:textSize="@dimen/thirteen_sp" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <LinearLayout
+        android:id="@+id/tvHeading"
+        style="@style/SC.Text.Semibold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/twenty"
-        android:orientation="horizontal"
-        android:padding="@dimen/five">
+        android:accessibilityHeading="true"
+        android:textSize="@dimen/seventeen_sp"
+        tools:text="Completed Meetings" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/cancelButton"
+    <LinearLayout
+        android:id="@+id/lytTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eighteen"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvPurpose"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twele"
+            android:layout_weight="1"
+            android:textSize="@dimen/seventeen_sp"
+            tools:text="Function Meeting" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            style="@style/SC.Text.Semibold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/eight"
-            android:background="@drawable/bg_red_radious"
-            android:drawableStart="@drawable/close_icon"
+            android:background="@drawable/sc_art_r4"
+            android:drawablePadding="@dimen/four"
             android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/six"
-            android:paddingVertical="@dimen/eight"
-            android:text="@string/cancel"
-            android:textColor="@color/white"
-            android:textSize="@dimen/ten_sp"
-            app:iconGravity="textStart"
-            app:iconTint="@color/white" />
-
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/callButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/eight"
-            android:background="@drawable/bg_blue_radious"
-            android:drawableStart="@drawable/phone_icon_bg"
-            android:drawablePadding="@dimen/five"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/fifteen"
-            android:paddingVertical="@dimen/ten"
-            android:text="@string/call"
-            android:textColor="@color/white"
-            android:textSize="@dimen/ten_sp"
-            app:iconGravity="textStart"
-            app:iconTint="@color/white" />
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/joinButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/eight"
-            android:background="@drawable/bg_blue_radious"
-            android:drawableStart="@drawable/network"
-            android:drawablePadding="@dimen/five"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/fifteen"
-            android:paddingVertical="@dimen/ten"
-            android:text="@string/join"
-            android:textColor="@color/white"
-            android:textSize="@dimen/ten_sp"
-            app:iconGravity="textStart"
-            app:iconTint="@color/white" />
-
+            android:minHeight="@dimen/twenty_four"
+            android:paddingStart="@dimen/eight"
+            android:paddingTop="@dimen/three"
+            android:paddingEnd="@dimen/eight"
+            android:paddingBottom="@dimen/three"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="Completed" />
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/tvStaff"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="with SUJI | ENGLISH" />
+
+    <TextView
+        android:id="@+id/tvTimeLabel"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        android:text="@string/time"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/thirteen_sp" />
+
+    <!-- from the start to the end of the meeting -->
+    <LinearLayout
+        android:id="@+id/lytTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/two"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvStart"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/ten"
+            android:textSize="@dimen/twenty_sp"
+            tools:text="10:00 AM" />
+
+        <ImageView
+            android:id="@+id/imgStart"
+            android:layout_width="@dimen/seven"
+            android:layout_height="@dimen/seven"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_nb_dot_end" />
+
+        <View
+            android:id="@+id/lineStart"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/one_point_five"
+            android:layout_weight="1"
+            android:background="@drawable/sc_art_r4"
+            android:backgroundTint="@color/sc_primary_disabled" />
+
+        <TextView
+            android:id="@+id/tvDuration"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/eight"
+            android:layout_marginEnd="@dimen/eight"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="30 Min" />
+
+        <View
+            android:id="@+id/lineEnd"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/one_point_five"
+            android:layout_weight="1"
+            android:background="@drawable/sc_art_r4"
+            android:backgroundTint="@color/sc_primary_disabled" />
+
+        <ImageView
+            android:id="@+id/imgEnd"
+            android:layout_width="@dimen/seven"
+            android:layout_height="@dimen/seven"
+            android:importantForAccessibility="no"
+            android:src="@drawable/sc_nb_dot_start" />
+
+        <TextView
+            android:id="@+id/tvEnd"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ten"
+            android:textSize="@dimen/twenty_sp"
+            tools:text="10:30 AM" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytWhen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ten"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvMode"
+            style="@style/SC.Text.Medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twele"
+            android:layout_weight="1"
+            android:drawablePadding="@dimen/six"
+            android:gravity="center_vertical"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="In Person" />
+
+        <TextView
+            android:id="@+id/tvDate"
+            style="@style/SC.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="Date 06 Sep 2025" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            style="@style/SC.Button.Outline"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/sc_btn_danger_outline"
+            android:text="@string/Cancel"
+            android:textColor="@color/sc_danger" />
+
+        <Space
+            android:id="@+id/spaceActions"
+            android:layout_width="@dimen/twele"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/btnContact"
+            style="@style/SC.Button"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            tools:text="Join" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/seventeen"
+        android:background="@color/sc_nav_hairline" />
 </LinearLayout>

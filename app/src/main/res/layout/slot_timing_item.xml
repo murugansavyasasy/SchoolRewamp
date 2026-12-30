@@ -1,31 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One slot to book (ParentSlotTimingAdapter) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/lnrHeader"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/two"
-    android:background="@drawable/outline_gray_card"
+    android:layout_margin="@dimen/five"
+    android:background="@drawable/sc_slot_box"
+    android:gravity="center"
+    android:minHeight="@dimen/seventy_two"
     android:orientation="vertical"
-    android:padding="@dimen/ten">
+    android:paddingStart="@dimen/four"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/four"
+    android:paddingBottom="@dimen/eight">
 
     <TextView
-        android:id="@+id/tvSlotTime"
+        android:id="@+id/tvSlotFrom"
+        style="@style/SC.Text.Semibold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="10:00 am - 10:10 am"
-        android:textColor="@android:color/black"
-        android:textSize="@dimen/ten_sp"
-        android:textStyle="bold" />
+        android:textAlignment="center"
+        tools:text="10:00 AM" />
+
+    <TextView
+        android:id="@+id/tvSlotTo"
+        style="@style/SC.Text.Medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/one"
+        android:textAlignment="center"
+        android:textSize="@dimen/twele_point_five_sp"
+        tools:text="to 10:15 AM" />
 
     <TextView
         android:id="@+id/tvSlotStatus"
+        style="@style/SC.Text.Semibold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/five"
-        android:gravity="center_horizontal"
-        android:text="@string/Available"
-        android:textColor="@color/green"
-        android:textSize="@dimen/eight" />
-
+        android:layout_marginTop="@dimen/four"
+        android:textAlignment="center"
+        android:textSize="@dimen/twele_sp"
+        tools:text="Available" />
 </LinearLayout>

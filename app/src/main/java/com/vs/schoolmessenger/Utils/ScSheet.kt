@@ -5,10 +5,15 @@ import android.app.Dialog
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
+import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.core.widget.doAfterTextChanged
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.databinding.DialogBlockStudentBinding
 
 /** Shows [content] as a bottom sheet above the navigation bar. The dialog needs the ScPickerSheet style. */
 fun Dialog.showAsScSheet(activity: Activity, content: View) {
@@ -30,4 +35,33 @@ fun Dialog.showAsScSheet(activity: Activity, content: View) {
         decorView.layoutDirection = activity.resources.configuration.layoutDirection
     }
     show()
+}
+
+/** Asks why, before [action] is done. [leave] closes the sheet without it. */
+fun Activity.askReason(
+    title: String, @StringRes action: Int, @StringRes leave: Int = R.string.Cancel, onReason: (String) -> Unit
+) {
+    val dialog = Dialog(this, R.style.ScPickerSheet)
+    val sheet = DialogBlockStudentBinding.inflate(layoutInflater)
+    sheet.lblBlockTitle.text = title
+    sheet.btnBlock.setText(action)
+    sheet.btnCancel.setText(leave)
+    sheet.edtReason.doAfterTextChanged {
+        sheet.edtReason.isActivated = false
+        sheet.lblReasonError.isVisible = false
+    }
+    sheet.btnCancel.setOnClickListener { dialog.dismiss() }
+    sheet.btnBlock.setOnClickListener {
+        val reason = sheet.edtReason.text.trim().toString()
+        if (reason.isEmpty()) {
+            sheet.edtReason.isActivated = true
+            sheet.lblReasonError.isVisible = true
+        } else if (dialog.isShowing) { // a second tap must not send it twice
+            dialog.dismiss()
+            onReason(reason)
+        }
+    }
+    @Suppress("DEPRECATION") // still the way to keep a dialog above the keyboard on every version
+    dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+    dialog.showAsScSheet(this, sheet.root)
 }

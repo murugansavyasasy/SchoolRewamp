@@ -57,7 +57,7 @@ fun BaseActivity<*>.backToParentDashboard() {
 fun ChildDetails.nameAndClass(context: Context): CharSequence = context.joinWithLine(listOf(name, className))
 
 /** The [texts] with a pale line between them. Gson leaves a text null when the API does not send it. */
-fun Context.joinWithLine(texts: List<String?>): CharSequence = buildSpannedString {
+fun Context.joinWithLine(texts: List<CharSequence?>): CharSequence = buildSpannedString {
     texts.filterNot { it.isNullOrBlank() }.forEachIndexed { index, text ->
         if (index > 0) color(ContextCompat.getColor(this@joinWithLine, R.color.sc_radio_ring)) { append("  |  ") }
         append(text)

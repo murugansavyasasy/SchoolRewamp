@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The result of a quiz for the parent: the percentage, and a bar split by result (SubmittedQuizPreview) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/lytTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/twenty_four"
+        android:paddingEnd="@dimen/sc_page_gutter">
+
+        <TextView
+            android:id="@+id/lblPercent"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twenty"
+            android:fontFeatureSettings="tnum"
+            android:letterSpacing="-0.036"
+            android:textSize="@dimen/fifty_four_sp"
+            tools:text="75%" />
+
+        <View
+            android:id="@+id/linePercent"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/twenty"
+            android:background="@color/sc_field_stroke" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblPraise"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="true"
+                android:textSize="@dimen/nineteen_sp"
+                tools:text="Great Job" />
+
+            <TextView
+                android:id="@+id/lblCompleted"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/twenty_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Completed at : 24, Dec 2026 10:22 AM" />
+
+            <TextView
+                android:id="@+id/lblSubject"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/three"
+                android:textColor="@color/sc_primary_strong"
+                android:textSize="@dimen/fourteen_point_five_sp"
+                tools:text="MATHS" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/fourteen"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/twenty_six"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:importantForAccessibility="no"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/barRight"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/three"
+            android:layout_weight="1"
+            android:background="@drawable/sc_art_r4"
+            android:backgroundTint="@color/sc_success" />
+
+        <View
+            android:id="@+id/barWrong"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/three"
+            android:layout_weight="1"
+            android:background="@drawable/sc_art_r4"
+            android:backgroundTint="@color/sc_danger" />
+
+        <View
+            android:id="@+id/barOpen"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/sc_art_r4"
+            android:backgroundTint="@color/sc_amber_dark" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytCounts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/sixteen"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twenty_six">
+
+        <LinearLayout
+            android:id="@+id/lytRight"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/six">
+
+            <TextView
+                android:id="@+id/lblRightName"
+                style="@style/SC.Text.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/seven"
+                android:text="@string/correct"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+            <TextView
+                android:id="@+id/lblRight"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:fontFeatureSettings="tnum"
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="15/20" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/lineWrong"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:background="@color/sc_field_stroke" />
+
+        <LinearLayout
+            android:id="@+id/lytWrong"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/six">
+
+            <TextView
+                android:id="@+id/lblWrongName"
+                style="@style/SC.Text.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/seven"
+                android:text="@string/wrong"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+            <TextView
+                android:id="@+id/lblWrong"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:fontFeatureSettings="tnum"
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="3/20" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/lineOpen"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/fourteen"
+            android:background="@color/sc_field_stroke" />
+
+        <LinearLayout
+            android:id="@+id/lytOpen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/six">
+
+            <TextView
+                android:id="@+id/lblOpenName"
+                style="@style/SC.Text.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/seven"
+                android:text="@string/not_answered1"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+
+            <TextView
+                android:id="@+id/lblOpen"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:fontFeatureSettings="tnum"
+                android:textSize="@dimen/twenty_two_sp"
+                tools:text="2/20" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/eight"
+        android:background="@color/sc_map_ground" />
+</LinearLayout>

@@ -1,218 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Quizzes of the parent: to take, and completed (Quiz) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/AthensGray">
-
+    android:background="@color/white"
+    android:orientation="vertical">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/parent_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-
-    <LinearLayout
-        android:id="@+id/headerview"
+    <include
+        android:id="@+id/search"
+        layout="@layout/layout_search_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/toolbarLayout"
-        android:layout_marginStart="@dimen/twenty"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/twenty"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout">
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/four"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:layout_marginBottom="@dimen/ten"
+        android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/lblHeaderTitle"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/quiz"
-            android:textAlignment="viewStart"
-            android:textColor="@color/black"
-            android:textSize="@dimen/twenty_sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/toolbarLayout2"
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabQuiz"
+        style="@style/SC.Tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten"
-        android:orientation="horizontal"
-        android:weightSum="1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/headerview">
+        app:tabIndicatorFullWidth="true" />
 
-        <LinearLayout
-            android:id="@+id/lnrTabOneName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.5"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tabOneName"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/five"
-                android:gravity="center"
-                android:text="@string/upcoming"
-                android:textColor="@color/PrimaryColor"></TextView>
-
-            <View
-                android:id="@+id/line1"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/three"
-                android:layout_below="@+id/groupheading"
-                android:layout_marginTop="@dimen/five"
-                android:layout_marginEnd="@dimen/five"
-                android:background="@color/PrimaryColor"></View>
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:id="@+id/lnrTabTwoName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.5"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tabTwoName"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:gravity="center"
-                android:text="@string/completed"></TextView>
-
-            <View
-                android:id="@+id/line2"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/three"
-                android:layout_below="@+id/groupheading"
-                android:layout_marginStart="@dimen/five"
-                android:layout_marginTop="@dimen/five"
-                android:background="@color/athens_gray"></View>
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <RelativeLayout
-        android:id="@+id/rytSearch1"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/sc_field_h"
-        android:layout_marginStart="@dimen/ten"
-        android:layout_marginTop="@dimen/ten"
-        android:layout_marginEnd="@dimen/ten"
-        android:background="@drawable/rect_grey"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout2">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/sc_tablet_inset"
+        android:paddingEnd="@dimen/sc_tablet_inset">
 
-        <ImageView
-            android:id="@+id/imgSearch1"
-            android:layout_width="@dimen/thirty"
-            android:layout_height="@dimen/thirty"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/ten"
-            android:src="@drawable/ic_search" />
-
-        <EditText
-            android:id="@+id/txtSearch1"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvQuizzes"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_toEndOf="@id/imgSearch1"
-            android:background="@android:color/transparent"
-            android:hint="@string/lblSearch"
-            android:textAlignment="viewStart"
-            android:imeOptions="actionDone"
-            android:maxLines="1"
-            android:scrollHorizontally="true"
-            android:singleLine="true"
-            android:textColor="@color/black"
-            android:textSize="@dimen/thirteen_sp" />
-    </RelativeLayout>
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="@dimen/twenty_eight"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/reciver_quiz_upcoming_item" />
 
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rcUpcoming"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:layout_below="@+id/rytSearch1"
-        android:layout_marginTop="@dimen/fifteen"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rytSearch1" />
-
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rcCompleted"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:layout_marginTop="@dimen/fifteen"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rytSearch1" />
-
-
-    <LinearLayout
-        android:id="@+id/lytList"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:orientation="vertical"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarLayout2">
-
-        <ImageView
-            android:id="@+id/nomessage"
-            android:layout_width="@dimen/two_fifty"
-            android:layout_height="@dimen/two_fifty"
-            android:layout_centerInParent="true"
-            android:layout_gravity="center"
-            android:src="@drawable/no_parent_quiz_message"
-            android:textColor="@color/black"
-            android:textSize="@dimen/fifteen_sp" />
-
-        <TextView
-            android:id="@+id/txtNoData"
-            style="@style/CustomTextStylePoppinsBold"
+        <include
+            android:id="@+id/lytNothing"
+            layout="@layout/layout_nothing_yet"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/no_list_found"
-            android:textSize="@dimen/fifteen_sp" />
-    </LinearLayout>
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <include
+            android:id="@+id/lytEmpty"
+            layout="@layout/layout_quiz_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

@@ -36,8 +36,9 @@ data class DayRange(val from: Int = 0, val to: Int = 0, val isPickingFrom: Boole
 
     val isOneDay get() = from == to
 
-    /** Sets the date that is being picked, moves the other one along when needed, and goes on to the other date. */
-    fun pick(daysAgo: Int): DayRange =
-        if (isPickingFrom) DayRange(daysAgo, minOf(to, daysAgo), isPickingFrom = false)
-        else DayRange(maxOf(from, daysAgo), daysAgo, isPickingFrom = true)
+    /** False when the from date would come after the to date. */
+    fun allows(daysAgo: Int) = if (isPickingFrom) daysAgo >= to else daysAgo <= from
+
+    /** Sets only the date that is being picked; the other one stays as it is. */
+    fun pick(daysAgo: Int) = if (isPickingFrom) copy(from = daysAgo) else copy(to = daysAgo)
 }

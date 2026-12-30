@@ -3,6 +3,8 @@ package com.vs.schoolmessenger
 import com.vs.schoolmessenger.School.AttendanceReportFromStaff.AttendanceDays
 import com.vs.schoolmessenger.School.AttendanceReportFromStaff.DayRange
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Calendar
 import java.util.GregorianCalendar
@@ -21,11 +23,18 @@ class AttendanceDaysTest {
     }
 
     @Test
-    fun `the from date goes first and the to date follows it`() {
-        val picked = DayRange().pick(5)
-        assertEquals(DayRange(5, 0, isPickingFrom = false), picked)
-        assertEquals(DayRange(5, 2, isPickingFrom = true), picked.pick(2))
-        assertEquals(DayRange(8, 8, isPickingFrom = true), picked.pick(8))
-        assertEquals(DayRange(1, 1, isPickingFrom = false), DayRange(5, 3).pick(1))
+    fun `picking one date leaves the other one as it is`() {
+        assertEquals(DayRange(5, 0, isPickingFrom = true), DayRange().pick(5))
+        assertEquals(DayRange(5, 2, isPickingFrom = false), DayRange(5, 0, isPickingFrom = false).pick(2))
+    }
+
+    @Test
+    fun `the from date cannot come after the to date`() {
+        val from = DayRange(5, 3, isPickingFrom = true)
+        assertTrue(from.allows(3))
+        assertFalse(from.allows(2))
+        val to = from.copy(isPickingFrom = false)
+        assertTrue(to.allows(5))
+        assertFalse(to.allows(6))
     }
 }

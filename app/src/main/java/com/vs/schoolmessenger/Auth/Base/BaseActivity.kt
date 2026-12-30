@@ -537,34 +537,6 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
     }
 
 
-    fun isPTMToolBarPrimarySchool(mainViewId: Int, statusBarBgView: View) {
-        enableEdgeToEdge()
-
-        findViewById<View>(mainViewId)
-        findViewById<View>(R.id.toolbarLayout)
-        val headerView = findViewById<View>(R.id.cltDateSelection)
-        WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = false // white icons
-        }
-
-        ViewCompat.setOnApplyWindowInsetsListener(headerView) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updatePadding(top = systemBars.top)
-
-            WindowInsetsCompat.CONSUMED
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            val window = this.window
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            window.statusBarColor = this.resources.getColor(R.color.PrimaryColor)
-            window.navigationBarColor = this.resources.getColor(R.color.bpWhite)
-            window.setBackgroundDrawableResource(R.drawable.gradient_theme_parent)
-        }
-    }
-
-
     fun isPrioritySelection(mainViewId: Int, statusBarBgView: View) {
         enableEdgeToEdge()
 

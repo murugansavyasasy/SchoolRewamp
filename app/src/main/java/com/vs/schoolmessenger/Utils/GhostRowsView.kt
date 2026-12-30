@@ -10,6 +10,7 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.annotation.DimenRes
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.withRotation
 import com.vs.schoolmessenger.R
 
@@ -53,11 +54,17 @@ enum class GhostRows(
     /** Messages: the time, then a voice message with its play button, or the two lines of a text. */
     MESSAGES(R.dimen.eighty_two, listOf(0.62f, 0.88f, 0.54f, 0.46f, 0.76f), listOf(0f, 0.62f, 0.38f, 0f, 0.48f)),
 
-    /** Notice board: the title of a notice and its text. */
+    /** Notice board and PTM: the title of a notice or a meeting, and its text. */
     NOTICES(R.dimen.eighty_eight, listOf(0.72f, 0.56f, 0.8f, 0.62f, 0.7f), listOf(0.46f, 0.36f, 0.52f, 0.4f, 0.44f)),
 
     /** Fees: two rows of three pages. */
-    PAGES(R.dimen.zero, emptyList())
+    PAGES(R.dimen.zero, emptyList()),
+
+    /** PTM: the slots of a day, three in a row. */
+    SLOTS(R.dimen.fourty_eight, emptyList()),
+
+    /** Quiz: a blank answer sheet, two columns of numbers with the bubbles A to D. */
+    ANSWERS(R.dimen.fifty_two, emptyList())
 }
 
 /** Pale outlines of the rows that will stand here once the school publishes something. */
@@ -74,6 +81,13 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         floatArrayOf(resources.getDimension(R.dimen.four), resources.getDimension(R.dimen.three)), 0f
     )
     private val page = Path()
+    private val letters by lazy {
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            textAlign = Paint.Align.CENTER
+            textSize = resources.getDimension(R.dimen.twele)
+            typeface = ResourcesCompat.getFont(context, R.font.app_font_medium)
+        }
+    }
     private val fileSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_download_simple_bold)?.mutate()
     private val playSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_play_fill)?.mutate()
     private val moveSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_arrow_up_right)?.mutate()
@@ -85,8 +99,12 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        if (rows == GhostRows.ANSWERS) return drawAnswerSheet(canvas) // letters cannot be mirrored
         if (layoutDirection == LAYOUT_DIRECTION_RTL) canvas.scale(-1f, 1f, width / 2f, 0f)
-        if (rows == GhostRows.PAGES) return drawPages(canvas)
+        if (rows == GhostRows.PAGES) return drawBoxes(canvas, R.dimen.twele, PAGE_ALPHAS) { width -> width * 4 / 3 }
+        if (rows == GhostRows.SLOTS) {
+            return drawBoxes(canvas, R.dimen.ten, SLOT_ALPHAS) { resources.getDimension(rows.rowHeight) }
+        }
         if (rows == GhostRows.STOPS) return drawRoute(canvas)
         val rowHeight = resources.getDimension(rows.rowHeight)
         if (rows in ROWS_WITH_TOP_LINE) {
@@ -179,7 +197,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
             }
 
             GhostRows.FILES, GhostRows.TASKS, GhostRows.SKILLS, GhostRows.MESSAGES, GhostRows.NOTICES,
-            GhostRows.STOPS, GhostRows.PAGES -> end
+            GhostRows.STOPS, GhostRows.PAGES, GhostRows.SLOTS, GhostRows.ANSWERS -> end
         }
     }
 
@@ -265,20 +283,51 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         sign?.draw(canvas)
     }
 
-    private fun drawPages(canvas: Canvas) {
-        val gap = resources.getDimension(R.dimen.twele)
+    /** Dashed boxes, three in a row, one for each of [alphas]. */
+    private fun drawBoxes(canvas: Canvas, @DimenRes space: Int, alphas: List<Float>, heightOf: (Float) -> Float) {
+        val gap = resources.getDimension(space)
         val radius = resources.getDimension(R.dimen.eight)
         val edge = outline.strokeWidth / 2 // the outline stays inside the view
-        val pageWidth = (width - 2 * gutter - (PAGES_IN_ROW - 1) * gap) / PAGES_IN_ROW
-        val pageHeight = pageWidth * 4 / 3
+        val boxWidth = (width - 2 * gutter - (BOXES_IN_ROW - 1) * gap) / BOXES_IN_ROW
+        val boxHeight = heightOf(boxWidth)
         outline.pathEffect = dashes
-        PAGE_ALPHAS.forEachIndexed { page, alpha ->
-            val start = gutter + page % PAGES_IN_ROW * (pageWidth + gap)
-            val top = edge + page / PAGES_IN_ROW * (pageHeight + gap)
+        alphas.forEachIndexed { box, alpha ->
+            val start = gutter + box % BOXES_IN_ROW * (boxWidth + gap)
+            val top = edge + box / BOXES_IN_ROW * (boxHeight + gap)
             use(R.color.sc_radio_ring, alpha)
-            canvas.drawRoundRect(start, top, start + pageWidth, top + pageHeight, radius, radius, outline)
+            canvas.drawRoundRect(start, top, start + boxWidth, top + boxHeight, radius, radius, outline)
         }
         outline.pathEffect = null
+    }
+
+    private fun drawAnswerSheet(canvas: Canvas) {
+        val rowHeight = resources.getDimension(rows.rowHeight)
+        val space = resources.getDimension(R.dimen.thirty_six)
+        val columnWidth = (width - 2 * gutter - space) / 2
+        val number = resources.getDimension(R.dimen.twenty)
+        val step = (columnWidth - number) / OPTIONS.length
+        val radius = minOf(resources.getDimension(R.dimen.twenty_seven), step - outline.strokeWidth * 2) / 2
+        val half = (letters.descent() + letters.ascent()) / 2 // from the middle of a letter to its line
+        use(R.color.sc_nav_hairline, alpha = 1f)
+        canvas.drawLine(gutter, 0f, width - gutter, 0f, outline)
+        SHEET_ALPHAS.forEachIndexed { row, alpha ->
+            val middle = row * rowHeight + rowHeight / 2
+            use(R.color.sc_radio_ring, alpha)
+            letters.color = ContextCompat.getColor(context, R.color.sc_ink_disabled)
+            letters.alpha = (alpha * OPAQUE).toInt()
+            for (column in 0..1) {
+                val start = gutter + column * (columnWidth + space)
+                val question = row + 1 + column * SHEET_ALPHAS.size
+                canvas.drawText(question.toString(), start + number / 2, middle - half, letters)
+                OPTIONS.forEachIndexed { option, letter ->
+                    val center = start + columnWidth - radius - outline.strokeWidth - (OPTIONS.lastIndex - option) * step
+                    canvas.drawCircle(center, middle, radius, outline)
+                    canvas.drawText(letter.toString(), center, middle - half, letters)
+                }
+            }
+            use(R.color.sc_nav_hairline, alpha)
+            canvas.drawLine(gutter, (row + 1) * rowHeight, width - gutter, (row + 1) * rowHeight, outline)
+        }
     }
 
     private fun drawRoute(canvas: Canvas) {
@@ -318,12 +367,15 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         const val OPAQUE = 255
         const val MOST_FADED = 0.75f // of the last row
         const val MOST_FADED_STOP = 0.87f
-        const val PAGES_IN_ROW = 3
+        const val BOXES_IN_ROW = 3
         const val HALF_TURN = 180f
         val ROWS_WITH_TOP_LINE = setOf(
             GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS, GhostRows.MESSAGES,
             GhostRows.NOTICES
         )
+        const val OPTIONS = "ABCD"
+        val SHEET_ALPHAS = listOf(1f, 0.88f, 0.74f, 0.6f, 0.45f, 0.3f, 0.16f) // one for each row
         val PAGE_ALPHAS = listOf(1f, 0.9f, 0.8f, 0.55f, 0.42f, 0.3f)
+        val SLOT_ALPHAS = listOf(1f, 0.8f, 0.58f, 0.36f, 0.17f).flatMap { listOf(it, it, it) } // one for each row
     }
 }

@@ -11,6 +11,7 @@
     android:paddingEnd="@dimen/sc_page_gutter">
 
     <View
+        android:id="@+id/viewLine"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="@dimen/twele"

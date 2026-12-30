@@ -10,11 +10,13 @@ import java.util.Calendar
 /**
  * The app's date picker. Used exactly like Android's DatePickerDialog (months count from 0, [datePicker] holds the
  * limits, cancel and dismiss listeners work the same), so each screen keeps its own date rules.
+ * With [startsEmpty] no day is chosen yet: it only opens at the given day, and OK asks for a day until one is tapped.
  */
 class ScDatePickerDialog(
     context: Context,
     private val onDateSet: (picker: Any?, year: Int, month: Int, day: Int) -> Unit,
-    year: Int, month: Int, day: Int
+    year: Int, month: Int, day: Int,
+    startsEmpty: Boolean = false
 ) : ScPickerSheet(context) {
 
     class Limits {
@@ -25,14 +27,16 @@ class ScDatePickerDialog(
     val datePicker = Limits()
 
     private var picked = day(Calendar.getInstance().apply { set(year, month, day) }.timeInMillis)
+    private var hasPicked = !startsEmpty
     private val grid = ScMonthGrid(getContext(), locale)
 
     init {
         setBody(grid)
-        grid.isPicked = { it.timeInMillis == picked.timeInMillis }
-        grid.isBand = { sunday(it) == sunday(picked) }
+        grid.isPicked = { hasPicked && it.timeInMillis == picked.timeInMillis }
+        grid.isBand = { hasPicked && sunday(it) == sunday(picked) }
         grid.onDay = {
             picked = it
+            hasPicked = true
             heading()
         }
     }
@@ -54,7 +58,14 @@ class ScDatePickerDialog(
 
     private fun heading() {
         lblTop.text = SimpleDateFormat("yyyy", locale).format(picked.time)
-        lblBig.text = SimpleDateFormat("EEE, d MMM", locale).format(picked.time)
+        lblBig.text =
+            if (hasPicked) SimpleDateFormat("EEE, d MMM", locale).format(picked.time)
+            else context.getString(R.string.select_date)
+    }
+
+    override fun isReady(): Boolean {
+        if (!hasPicked) ToastManager.showToast(context, R.string.please_select_the_date)
+        return hasPicked
     }
 
     override fun onOk() =

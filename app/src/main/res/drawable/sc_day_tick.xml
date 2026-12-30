@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mark under a day of the PTM ruler. selected = the chosen day -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape><corners android:topLeftRadius="@dimen/two" android:topRightRadius="@dimen/two" /><solid android:color="@color/sc_primary_strong" /></shape>
+    </item>
+    <item>
+        <shape><corners android:topLeftRadius="@dimen/two" android:topRightRadius="@dimen/two" /><solid android:color="@color/sc_pt_tick_major" /></shape>
+    </item>
+</selector>

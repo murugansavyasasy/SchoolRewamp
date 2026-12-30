@@ -44,6 +44,14 @@
             android:orientation="vertical"
             android:paddingBottom="@dimen/twenty">
 
+            <!-- the parent sees this result, the staff the score and the counts under it -->
+            <include
+                android:id="@+id/lytResult"
+                layout="@layout/layout_quiz_result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/lytScore"
                 android:layout_width="match_parent"
@@ -118,6 +126,7 @@
             </LinearLayout>
 
             <com.google.android.flexbox.FlexboxLayout
+                android:id="@+id/lytStaffCounts"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/sixteen"

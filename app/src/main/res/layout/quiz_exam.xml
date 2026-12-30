@@ -1,681 +1,174 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- A quiz to take, one question at a time (AttendQuiz). The answers are item_quiz_choice -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/very_light_grey">
+    android:background="@color/white"
+    android:orientation="vertical">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/parent_side_tool_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
-
-
-    <RelativeLayout
+        layout="@layout/school_side_tool_bar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:background="@drawable/white_bg_card"
-        android:padding="@dimen/sixteen"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
+        android:layout_height="wrap_content" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/sc_tablet_inset"
+        android:paddingEnd="@dimen/sc_tablet_inset">
 
         <LinearLayout
-            android:id="@+id/lnrMarkDetails"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/ten"
-            android:orientation="vertical">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:id="@+id/ivQuestionIcon"
-                    android:layout_width="@dimen/twenty"
-                    android:layout_height="@dimen/twenty"
-                    android:src="@drawable/ic_document"
-                    app:tint="@color/PrimaryColor" />
-
-                <TextView
-                    android:id="@+id/questionCounter"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity=""
-                    android:layout_marginStart="@dimen/three"
-                    android:layout_toEndOf="@+id/ivQuestionIcon"
-                    android:text="0/0"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/sixteen_sp" />
-            </RelativeLayout>
-
-            <ProgressBar
-                android:id="@+id/progressBar"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/ten"
-                android:layout_marginTop="@dimen/five"
-                android:max="100"
-                android:progress="0"
-                android:progressDrawable="@android:drawable/progress_horizontal"
-                android:progressTint="@color/azure_radiance"
-                android:visibility="gone" />
-        </LinearLayout>
-
-
-        <ScrollView
+            android:id="@+id/lytQuestion"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_above="@+id/lnrNextPreButtons"
-            android:layout_below="@+id/lnrMarkDetails"
-            android:scrollbars="none">
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
 
-            <LinearLayout
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/scrollQuestion"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_height="0dp"
+                android:layout_weight="1">
 
                 <LinearLayout
-                    android:id="@+id/lnrQuiz"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
+                    <TextView
+                        android:id="@+id/lblAnswered"
+                        style="@style/SC.Text.Medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:fontFeatureSettings="tnum"
+                        android:paddingStart="@dimen/sc_page_gutter"
+                        android:paddingTop="@dimen/ten"
+                        android:paddingEnd="@dimen/sc_page_gutter"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fourteen_sp"
+                        tools:text="@string/sc_qz_answered" />
+
+                    <!-- one part for each question; the open question is the tall one -->
+                    <LinearLayout
+                        android:id="@+id/lytSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/fourteen"
+                        android:layout_marginStart="@dimen/sc_page_gutter"
+                        android:layout_marginTop="@dimen/ten"
+                        android:layout_marginEnd="@dimen/sc_page_gutter"
+                        android:layout_marginBottom="@dimen/fourteen"
+                        android:gravity="center_vertical"
+                        android:importantForAccessibility="no"
+                        android:orientation="horizontal" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/sc_nav_hairline" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/sc_page_gutter"
+                        android:paddingTop="@dimen/twenty"
+                        android:paddingEnd="@dimen/sc_page_gutter"
+                        android:paddingBottom="@dimen/twenty_four">
 
                         <TextView
-                            android:id="@+id/questionText"
+                            android:id="@+id/lblQuestion"
+                            style="@style/SC.Text.Semibold"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="start"
-                            android:textAlignment="viewStart"
-                            android:text="@string/question_will_appear_here"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/fifteen_sp"
-                            android:textStyle="bold" />
+                            android:includeFontPadding="true"
+                            android:textSize="@dimen/twenty_sp"
+                            tools:text="1. What is the capital of India?" />
 
-                        <RelativeLayout
-                            android:id="@+id/rytAttchment"
-                            android:layout_width="@dimen/two_hundred_eighty"
-                            android:layout_height="@dimen/two_twenty"
-                            android:layout_gravity="center"
-                            android:layout_margin="@dimen/twenty"
-                            android:background="@drawable/bg_radius_colour"
-                            android:orientation="vertical"
-                            android:padding="@dimen/five">
-
-                            <androidx.recyclerview.widget.RecyclerView
-                                android:id="@+id/rcAttachement"
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/one_eighty"
-                                android:layout_centerHorizontal="true">
-
-                            </androidx.recyclerview.widget.RecyclerView>
-
-                            <me.relex.circleindicator.CircleIndicator2
-                                android:id="@+id/indicator"
-                                style="@style/IndicatorStyle"
-                                android:layout_width="wrap_content"
-                                android:layout_height="@dimen/twenty"
-                                android:layout_below="@+id/rcAttachement"
-                                android:layout_centerHorizontal="true"
-                                android:layout_marginTop="@dimen/five"
-                                android:elevation="@dimen/four" />
-                        </RelativeLayout>
-
+                        <com.google.android.flexbox.FlexboxLayout
+                            android:id="@+id/lytFiles"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/fourteen"
+                            app:flexWrap="wrap" />
 
                         <TextView
-                            style="@style/CustomTextStylePoppinsBold"
+                            style="@style/SC.Text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/ten"
-                            android:textAlignment="viewStart"
+                            android:layout_marginTop="@dimen/sixteen"
                             android:text="@string/select_the_correct_option"
-                            android:textSize="@dimen/fourteen_sp">
-
-                        </TextView>
+                            android:textColor="@color/sc_ink_secondary"
+                            android:textSize="@dimen/fourteen_sp" />
 
                         <LinearLayout
+                            android:id="@+id/lytOptions"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/ten"
-                            android:orientation="vertical"
-                            android:paddingHorizontal="@dimen/eight">
-
-                            <!--                            Option A-->
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                                <TextView
-                                    android:id="@+id/tvOptionBullet"
-                                    style="@style/CustomTextStylePoppinsBold"
-                                    android:layout_width="@dimen/twenty_five"
-                                    android:layout_height="@dimen/twenty_five"
-                                    android:layout_alignParentStart="true"
-                                    android:layout_centerVertical="true"
-                                    android:background="@drawable/bg_circle_dark_gray"
-                                    android:gravity="center"
-                                    android:text="a"
-                                    android:textColor="@color/white"
-                                    android:textSize="@dimen/fourteen_sp" />
-
-                                <RelativeLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentEnd="true"
-                                    android:layout_centerVertical="true"
-                                    android:layout_marginStart="@dimen/five"
-                                    android:layout_toEndOf="@+id/tvOptionBullet">
-
-                                    <androidx.cardview.widget.CardView
-                                        android:id="@+id/CardOption1"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_margin="@dimen/five"
-                                        app:cardCornerRadius="@dimen/five"
-                                        app:cardElevation="@dimen/five">
-
-                                        <LinearLayout
-                                            android:id="@+id/lnrChangeBgOptionA"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="match_parent"
-                                            android:orientation="horizontal"
-                                            android:paddingHorizontal="@dimen/ten"
-                                            android:paddingVertical="@dimen/ten">
-
-                                            <RelativeLayout
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content">
-
-                                                <RelativeLayout
-                                                    android:id="@+id/rightIconContainerA"
-                                                    android:layout_width="wrap_content"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_alignParentEnd="true"
-                                                    android:layout_centerVertical="true">
-
-                                                    <ImageView
-                                                        android:id="@+id/imgCheckmarkA"
-                                                        android:layout_width="@dimen/thirty_five"
-                                                        android:layout_height="@dimen/thirty_five"
-                                                        android:layout_alignParentStart="true"
-                                                        android:layout_centerVertical="true"
-                                                        android:src="@drawable/tick_icon_2"
-                                                        android:visibility="gone" />
-
-                                                    <ImageView
-                                                        android:id="@+id/imgOptionA"
-                                                        android:layout_width="@dimen/fourty"
-                                                        android:layout_height="@dimen/fourty"
-                                                        android:layout_centerVertical="true"
-                                                        android:layout_toEndOf="@+id/imgCheckmarkA"
-                                                        android:src="@drawable/default_image_icon"
-                                                        android:visibility="gone" />
-                                                </RelativeLayout>
-
-                                                <TextView
-                                                    android:id="@+id/option1"
-                                                    style="@style/CustomTextStylePoppinsRegular"
-                                                    android:layout_width="match_parent"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_alignParentStart="true"
-                                                    android:layout_centerVertical="true"
-                                                    android:layout_toStartOf="@id/rightIconContainerA"
-                                                    android:padding="@dimen/ten"
-                                                    android:textAlignment="viewStart"
-                                                    android:text="Option 1"
-                                                    android:textColor="@color/azure_radiance"
-                                                    android:textSize="@dimen/fourteen_sp" />
-
-                                            </RelativeLayout>
-
-                                        </LinearLayout>
-                                    </androidx.cardview.widget.CardView>
-
-                                </RelativeLayout>
-
-                            </RelativeLayout>
-
-                            <!--                            option b-->
-
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                                <TextView
-                                    android:id="@+id/tvOptionBullet1"
-                                    style="@style/CustomTextStylePoppinsBold"
-                                    android:layout_width="@dimen/twenty_five"
-                                    android:layout_height="@dimen/twenty_five"
-                                    android:layout_alignParentStart="true"
-                                    android:layout_centerVertical="true"
-                                    android:background="@drawable/bg_circle_dark_gray"
-                                    android:gravity="center"
-                                    android:text="b"
-                                    android:textColor="@color/white"
-                                    android:textSize="@dimen/fourteen_sp" />
-
-                                <RelativeLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentEnd="true"
-                                    android:layout_centerVertical="true"
-                                    android:layout_marginStart="@dimen/five"
-                                    android:layout_toEndOf="@+id/tvOptionBullet1">
-
-                                    <androidx.cardview.widget.CardView
-                                        android:id="@+id/CardOption2"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_margin="@dimen/five"
-                                        app:cardCornerRadius="@dimen/five"
-                                        app:cardElevation="@dimen/five">
-
-                                        <LinearLayout
-                                            android:id="@+id/lnrChangeBgOptionB"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="match_parent"
-                                            android:orientation="horizontal"
-                                            android:paddingHorizontal="@dimen/ten"
-                                            android:paddingVertical="@dimen/ten">
-
-                                            <RelativeLayout
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content">
-
-                                                <RelativeLayout
-                                                    android:id="@+id/rightIconContainerB"
-                                                    android:layout_width="wrap_content"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_alignParentEnd="true"
-                                                    android:layout_centerVertical="true">
-
-                                                    <ImageView
-                                                        android:id="@+id/imgCheckmarkB"
-                                                        android:layout_width="@dimen/thirty_five"
-                                                        android:layout_height="@dimen/thirty_five"
-                                                        android:src="@drawable/tick_icon_2"
-                                                        android:visibility="gone" />
-
-                                                    <ImageView
-                                                        android:id="@+id/imgOptionB"
-                                                        android:layout_width="@dimen/fourty"
-                                                        android:layout_height="@dimen/fourty"
-                                                        android:layout_toEndOf="@id/imgCheckmarkB"
-                                                        android:src="@drawable/default_image_icon"
-                                                        android:visibility="gone" />
-                                                </RelativeLayout>
-
-                                                <TextView
-                                                    android:id="@+id/option2"
-                                                    style="@style/CustomTextStylePoppinsRegular"
-                                                    android:layout_width="match_parent"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_centerVertical="true"
-                                                    android:layout_toStartOf="@id/rightIconContainerB"
-                                                    android:padding="@dimen/ten"
-                                                    android:textAlignment="viewStart"
-                                                    android:text="Option 2"
-                                                    android:textColor="@color/azure_radiance"
-                                                    android:textSize="@dimen/fourteen_sp" />
-                                            </RelativeLayout>
-
-                                        </LinearLayout>
-                                    </androidx.cardview.widget.CardView>
-
-                                </RelativeLayout>
-
-                            </RelativeLayout>
-
-                            <!--                            Option C-->
-
-
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                                <TextView
-                                    android:id="@+id/tvOptionBullet2"
-                                    style="@style/CustomTextStylePoppinsBold"
-                                    android:layout_width="@dimen/twenty_five"
-                                    android:layout_height="@dimen/twenty_five"
-                                    android:layout_alignParentStart="true"
-                                    android:layout_centerVertical="true"
-                                    android:background="@drawable/bg_circle_dark_gray"
-                                    android:gravity="center"
-                                    android:text="c"
-                                    android:textColor="@color/white"
-                                    android:textSize="@dimen/fourteen_sp" />
-
-                                <RelativeLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentEnd="true"
-                                    android:layout_centerVertical="true"
-                                    android:layout_marginStart="@dimen/five"
-                                    android:layout_toEndOf="@+id/tvOptionBullet2">
-
-                                    <androidx.cardview.widget.CardView
-                                        android:id="@+id/CardOption3"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_margin="@dimen/five"
-                                        app:cardCornerRadius="@dimen/five"
-                                        app:cardElevation="@dimen/five">
-
-                                        <LinearLayout
-                                            android:id="@+id/lnrChangeBgOptionC"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="match_parent"
-                                            android:orientation="horizontal"
-                                            android:paddingHorizontal="@dimen/ten"
-                                            android:paddingVertical="@dimen/ten">
-
-                                            <RelativeLayout
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content">
-
-                                                <RelativeLayout
-                                                    android:id="@+id/rightIconContainerC"
-                                                    android:layout_width="wrap_content"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_alignParentEnd="true"
-                                                    android:layout_centerVertical="true">
-
-                                                    <ImageView
-                                                        android:id="@+id/imgCheckmarkC"
-                                                        android:layout_width="@dimen/thirty_five"
-                                                        android:layout_height="@dimen/thirty_five"
-                                                        android:src="@drawable/tick_icon_2"
-                                                        android:visibility="gone" />
-
-                                                    <ImageView
-                                                        android:id="@+id/imgOptionC"
-                                                        android:layout_width="@dimen/fourty"
-                                                        android:layout_height="@dimen/fourty"
-                                                        android:layout_toEndOf="@id/imgCheckmarkC"
-                                                        android:src="@drawable/default_image_icon"
-                                                        android:visibility="gone" />
-                                                </RelativeLayout>
-
-                                                <TextView
-                                                    android:id="@+id/option3"
-                                                    style="@style/CustomTextStylePoppinsRegular"
-                                                    android:layout_width="match_parent"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_centerVertical="true"
-                                                    android:layout_toStartOf="@id/rightIconContainerC"
-                                                    android:padding="@dimen/ten"
-                                                    android:textAlignment="viewStart"
-                                                    android:text="Option 3"
-                                                    android:textColor="@color/azure_radiance"
-                                                    android:textSize="@dimen/fourteen_sp" />
-                                            </RelativeLayout>
-
-                                        </LinearLayout>
-                                    </androidx.cardview.widget.CardView>
-
-                                </RelativeLayout>
-
-                            </RelativeLayout>
-
-
-                            <!--                            Option D-->
-
-                            <RelativeLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                                <TextView
-                                    android:id="@+id/tvOptionBullet3"
-                                    style="@style/CustomTextStylePoppinsBold"
-                                    android:layout_width="@dimen/twenty_five"
-                                    android:layout_height="@dimen/twenty_five"
-                                    android:layout_alignParentStart="true"
-                                    android:layout_centerVertical="true"
-                                    android:background="@drawable/bg_circle_dark_gray"
-                                    android:gravity="center"
-                                    android:text="d"
-                                    android:textColor="@color/white"
-                                    android:textSize="@dimen/fourteen_sp" />
-
-                                <RelativeLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentEnd="true"
-                                    android:layout_centerVertical="true"
-                                    android:layout_marginStart="@dimen/five"
-                                    android:layout_toEndOf="@+id/tvOptionBullet3">
-
-                                    <androidx.cardview.widget.CardView
-                                        android:id="@+id/CardOption4"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_margin="@dimen/five"
-                                        app:cardCornerRadius="@dimen/five"
-                                        app:cardElevation="@dimen/five">
-
-                                        <LinearLayout
-                                            android:id="@+id/lnrChangeBgOptionD"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="match_parent"
-                                            android:orientation="horizontal"
-                                            android:paddingHorizontal="@dimen/ten"
-                                            android:paddingVertical="@dimen/ten">
-
-                                            <RelativeLayout
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content">
-
-                                                <RelativeLayout
-                                                    android:id="@+id/rightIconContainerD"
-                                                    android:layout_width="wrap_content"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_alignParentEnd="true"
-                                                    android:layout_centerVertical="true">
-
-                                                    <ImageView
-                                                        android:id="@+id/imgCheckmarkD"
-                                                        android:layout_width="@dimen/thirty_five"
-                                                        android:layout_height="@dimen/thirty_five"
-                                                        android:src="@drawable/tick_icon_2"
-                                                        android:visibility="gone" />
-
-                                                    <ImageView
-                                                        android:id="@+id/imgOptionD"
-                                                        android:layout_width="@dimen/fourty"
-                                                        android:layout_height="@dimen/fourty"
-                                                        android:layout_toEndOf="@id/imgCheckmarkD"
-                                                        android:src="@drawable/default_image_icon"
-                                                        android:visibility="gone" />
-                                                </RelativeLayout>
-
-                                                <TextView
-                                                    android:id="@+id/option4"
-                                                    style="@style/CustomTextStylePoppinsRegular"
-                                                    android:layout_width="match_parent"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_centerVertical="true"
-                                                    android:layout_toStartOf="@id/rightIconContainerD"
-                                                    android:padding="@dimen/ten"
-                                                    android:text="Option 4"
-                                                    android:textAlignment="viewStart"
-                                                    android:textColor="@color/azure_radiance"
-                                                    android:textSize="@dimen/fourteen_sp" />
-                                            </RelativeLayout>
-
-                                        </LinearLayout>
-                                    </androidx.cardview.widget.CardView>
-
-                                </RelativeLayout>
-
-                            </RelativeLayout>
-
-
-                        </LinearLayout>
-
-
+                            android:orientation="vertical" />
                     </LinearLayout>
-
-
                 </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
 
-                <LinearLayout
-                    android:id="@+id/lytList"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_centerInParent="true"
-                    android:orientation="vertical"
-                    android:visibility="gone">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/sc_nav_hairline" />
 
-                    <ImageView
-                        android:id="@+id/nomessage"
-                        android:layout_width="@dimen/two_fifty"
-                        android:layout_height="@dimen/two_fifty"
-                        android:layout_centerInParent="true"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:src="@drawable/no_question_message"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/fifteen_sp" />
-
-                    <TextView
-                        android:id="@+id/txtNoData"
-                        style="@style/CustomTextStylePoppinsBold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/twenty"
-                        android:gravity="center"
-                        android:text="@string/no_list_found"
-                        android:textSize="@dimen/fifteen_sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
-                    <ImageView
-                        android:layout_width="@dimen/fifty"
-                        android:layout_height="@dimen/fifty"
-                        android:src="@drawable/quiz_complete"></ImageView>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/ten"
-                        android:gravity="center"
-                        android:shadowColor="@color/black"
-                        android:shadowDx="2"
-                        android:shadowDy="1"
-                        android:shadowRadius="3"
-                        android:text="@string/submitted_the_quiz_successfully"
-                        android:textColor="@color/neon_green"
-                        android:textSize="@dimen/twenty_sp"
-                        android:textStyle="bold"></TextView>
-                </LinearLayout>
-
-            </LinearLayout>
-        </ScrollView>
-
-        <!--Next and Previous Button-->
-
-        <LinearLayout
-            android:id="@+id/lnrNextPreButtons"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_marginTop="@dimen/twenty"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:weightSum="1">
-
-            <RelativeLayout
-                android:id="@+id/prevButton"
+            <LinearLayout
+                android:id="@+id/lytButtons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/five"
-                android:layout_weight="0.5"
-                android:background="@drawable/primary_colour_bg_radius_bg"
-                android:gravity="center">
-
-                <ImageView
-                    android:id="@+id/ig_left_image"
-                    android:layout_width="@dimen/twenty_five"
-                    android:layout_height="@dimen/twenty_five"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:src="@drawable/ic_left_arrow"></ImageView>
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/sc_page_gutter"
+                android:paddingTop="@dimen/twele"
+                android:paddingEnd="@dimen/sc_page_gutter"
+                android:paddingBottom="@dimen/twele">
 
                 <TextView
-                    android:id="@+id/prevButton1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_toEndOf="@+id/ig_left_image"
-                    android:enabled="false"
-                    android:gravity="center_horizontal"
-                    android:padding="@dimen/ten"
+                    android:id="@+id/btnPrevious"
+                    style="@style/SC.Button.Outline"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="@dimen/twele"
+                    android:layout_weight="1"
+                    android:background="@drawable/sc_btn_outline_state"
                     android:text="@string/lblPrevious"
-                    android:textAllCaps="true"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/thirteen_sp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-
-                android:id="@+id/nextButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/five"
-                android:layout_weight="0.5"
-                android:background="@drawable/primary_colour_bg_radius_bg"
-                android:gravity="center">
+                    android:textColor="@color/sc_btn_outline_text" />
 
                 <TextView
-                    android:id="@+id/nextButton1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:padding="@dimen/ten"
-                    android:text="@string/NEXT"
-                    android:textAlignment="viewStart"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/thirteen_sp" />
-
-                <ImageView
-                    android:layout_width="@dimen/twenty_five"
-                    android:layout_height="@dimen/twenty_five"
-                    android:layout_centerVertical="true"
-                    android:layout_toEndOf="@+id/nextButton1"
-                    android:src="@drawable/right_arrow_ic"></ImageView>
-            </RelativeLayout>
-
-
+                    android:id="@+id/btnNext"
+                    style="@style/SC.Button"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/next" />
+            </LinearLayout>
         </LinearLayout>
 
-    </RelativeLayout>
+        <include
+            android:id="@+id/lytNothing"
+            layout="@layout/layout_nothing_yet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
 
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <include
+            android:id="@+id/lytEmpty"
+            layout="@layout/layout_quiz_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

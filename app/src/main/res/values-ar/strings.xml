@@ -859,6 +859,7 @@
     <string name="paste_the_meeting_link">ألصق رابط الاجتماع</string>
     <string name="select_section_and_standard">حدد القسم والمستوى</string>
     <string name="kindly_select_the_date">يرجى اختيار التاريخ</string>
+    <string name="please_select_the_date">يرجى اختيار التاريخ</string>
     <string name="kindly_select_the_start_time">يرجى اختيار وقت البدء</string>
     <string name="kindly_select_the_end_time">يرجى اختيار وقت الانتهاء</string>
     <string name="kindly_select_the_slot_duration">يرجى اختيار مدة الفترة</string>
@@ -2557,6 +2558,15 @@
     <!-- Quiz -->
     <string name="sc_qz_search">البحث في الاختبارات</string>
     <string name="sc_qz_no_match">لا يوجد اختبار يطابق "%1$s"</string>
+    <string name="sc_qz_answered">تمت الإجابة على %1$s من %2$s</string>
+    <plurals name="sc_qz_unanswered">
+        <item quantity="zero">لقد أجبت عن كل الأسئلة. هل تريد إرسال الاختبار؟</item>
+        <item quantity="one">لم تجب عن سؤال واحد. هل تريد إرسال الاختبار؟</item>
+        <item quantity="two">لم تجب عن سؤالين. هل تريد إرسال الاختبار؟</item>
+        <item quantity="few">لم تجب عن %1$s أسئلة. هل تريد إرسال الاختبار؟</item>
+        <item quantity="many">لم تجب عن %1$s سؤالاً. هل تريد إرسال الاختبار؟</item>
+        <item quantity="other">لم تجب عن %1$s سؤال. هل تريد إرسال الاختبار؟</item>
+    </plurals>
     <string name="sc_qz_no_student">لا يوجد طالب يطابق "%1$s"</string>
     <string name="sc_qz_count_error">أدخل عدد الأسئلة</string>
     <string name="sc_qz_fewer">سؤال أقل</string>
@@ -2742,4 +2752,13 @@
     <string name="sc_nt_not_found">لم يتم العثور على إشعارات</string>
     <string name="sc_nt_word">WORD</string>
     <string name="sc_nt_xls">XLS</string>
+    <!-- PTM of the parent -->
+    <string name="sc_ptm_all_subjects">جميع المواد</string>
+    <string name="sc_ptm_minutes">%1$d دقيقة</string>
+    <string name="sc_ptm_with">مع %1$s</string>
+    <string name="sc_ptm_to">إلى %1$s</string>
+    <string name="sc_ptm_not_found">لم يتم العثور على اجتماعات</string>
+    <string name="sc_ptm_no_phone">رقم الهاتف غير متوفر</string>
+    <string name="sc_ptm_no_dialer">تعذر فتح لوحة الاتصال</string>
+    <string name="sc_ptm_link_failed">تعذر فتح رابط الاجتماع</string>
 </resources>

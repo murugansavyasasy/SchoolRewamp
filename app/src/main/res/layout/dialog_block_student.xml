@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Block a student: the reason is sent with it (BlockedStudentsSheets) -->
+<!-- Asks for a reason (Activity.askReason): to block a student, to cancel a PTM meeting -->
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pale strip between two hairlines: the facts of a quiz -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/sc_nav_hairline" /></shape></item>
+    <item android:bottom="@dimen/one" android:top="@dimen/one">
+        <shape><solid android:color="@color/sc_pt_track" /></shape>
+    </item>
+</layer-list>

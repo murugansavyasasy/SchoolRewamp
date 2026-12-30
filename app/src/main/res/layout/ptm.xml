@@ -1,267 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- PTM of the parent: the slots of a day to book, and the booked meetings (PTM) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/AthensGray">
+    android:background="@color/white"
+    android:orientation="vertical">
 
     <View
         android:id="@+id/statusBarBackground"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@color/PrimaryColor"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
     <include
         android:id="@+id/toolbarLayout"
-        layout="@layout/ptm_toolbar_parent_side"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statusBarBackground" />
-
-    <RelativeLayout
-        android:id="@+id/cltDateSelection"
-        android:layout_width="@dimen/zero"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bottom_right_left_radious"
-        android:paddingBottom="@dimen/thirty"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbarLayout">
-
-        <LinearLayout
-
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginEnd="@dimen/ten"
-            android:orientation="horizontal"
-            android:weightSum="2">
-
-            <TextView
-                android:id="@+id/lblScheduleMeeting"
-                style="@style/CustomTextStylePoppinsBold1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@drawable/white_bg_card"
-                android:gravity="center"
-                android:padding="@dimen/ten"
-                android:text="@string/book_ptm_slots"
-                android:textColor="@color/black"></TextView>
-
-            <TextView
-                android:id="@+id/lblYourMeeting"
-                style="@style/CustomTextStylePoppinsBold1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:padding="@dimen/ten"
-                android:text="@string/your_meetings"
-                android:textColor="@color/black"></TextView>
-        </LinearLayout>
-
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:id="@+id/rytScheduleMeeting"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cltDateSelection">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerViewDates"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/ten" />
-
-        <RelativeLayout
-            android:id="@+id/rytSubjectList"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/recyclerViewDates"
-            android:layout_marginStart="@dimen/fifteen"
-            android:layout_marginTop="@dimen/ten"
-            android:layout_marginEnd="@dimen/fifteen"
-            android:background="@drawable/sc_msg_select_row"
-            android:gravity="center"
-            android:paddingStart="@dimen/six"
-            android:paddingEnd="@dimen/fourteen">
-
-            <Spinner
-                android:id="@+id/spinnerType"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/sc_field_h"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@+id/spinnerTypeimg"
-                android:background="@null"
-                android:drawSelectorOnTop="true"
-                android:paddingVertical="@dimen/five" />
-
-            <ImageView
-                android:id="@+id/spinnerTypeimg"
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:src="@drawable/ic_sr_caret_down"></ImageView>
-
-
-        </RelativeLayout>
-
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerViewSlots"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_above="@+id/lblBookSlots"
-            android:layout_below="@+id/rytSubjectList"
-            android:padding="@dimen/ten" />
-
-        <LinearLayout
-            android:id="@+id/rytNoDataFound"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/rytSubjectList"
-            android:layout_marginTop="@dimen/twenty"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <ImageView
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:src="@drawable/no_ptm_parent_message"></ImageView>
-
-            <TextView
-                android:id="@+id/NoData"
-                style="@style/CustomTextStylePoppinsBold1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
-                android:gravity="center"
-                android:text="@string/no_meeting_found"
-                android:textColor="@color/black"
-                android:textSize="@dimen/fifteen_sp">
-
-            </TextView>
-        </LinearLayout>
-
-
-        <TextView
-            android:id="@+id/lblBookSlots"
-            style="@style/CustomTextStylePoppinsBold1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:layout_marginStart="@dimen/twenty"
-            android:background="@drawable/bg_orange"
-            android:backgroundTint="@color/PrimaryColor"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:padding="@dimen/ten"
-            android:paddingHorizontal="@dimen/sixteen"
-            android:text="@string/book_slot"
-            android:textColor="@color/white"
-            android:textSize="@dimen/fifteen_sp"
-            android:visibility="gone">
-
-
-        </TextView>
-
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:id="@+id/rytYourMeeting"
+        layout="@layout/school_side_tool_bar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/zero"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cltDateSelection">
+        android:layout_height="wrap_content" />
 
-        <RelativeLayout
-            android:id="@+id/rytsearch"
+    <include
+        android:id="@+id/search"
+        layout="@layout/layout_search_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/sc_page_gutter"
+        android:layout_marginTop="@dimen/four"
+        android:layout_marginEnd="@dimen/sc_page_gutter"
+        android:layout_marginBottom="@dimen/ten"
+        android:visibility="gone" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabPtm"
+        style="@style/SC.Tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabIndicatorFullWidth="true" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- the days and the subject scroll away with the slots -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/lytAppBar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/sc_field_h"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginTop="@dimen/ten"
-            android:layout_marginEnd="@dimen/ten"
-            android:background="@drawable/rect_grey"
-            android:visibility="gone">
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:stateListAnimator="@null"
+            app:elevation="@dimen/zero"
+            app:liftOnScroll="false">
 
-            <ImageView
-                android:id="@+id/imgSearch1"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/ten"
-                android:src="@drawable/ic_search_grey" />
-
-            <EditText
-                android:id="@+id/txtSearchMeeting"
+            <LinearLayout
+                android:id="@+id/lytFilters"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_toEndOf="@id/imgSearch1"
-                android:background="@android:color/transparent"
-                android:hint="@string/search_meetings"
-                android:imeOptions="actionDone"
-                android:maxLines="1"
-                android:textAlignment="viewStart"
-                android:scrollHorizontally="true"
-                android:singleLine="true"
-                android:textColor="@color/black"
-                android:textSize="@dimen/thirteen_sp" />
-        </RelativeLayout>
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_scrollFlags="scroll|enterAlways">
 
-        <LinearLayout
-            android:id="@+id/lytList"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvDays"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal"
+                    android:overScrollMode="never"
+                    android:paddingStart="@dimen/eight"
+                    android:paddingEnd="@dimen/eight"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/parent_ptm_calender_item" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/sc_pt_tick_major" />
+
+                <TextView
+                    android:id="@+id/btnSubject"
+                    style="@style/SC.Text.FormField.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/sc_page_gutter"
+                    android:layout_marginTop="@dimen/twenty"
+                    android:layout_marginEnd="@dimen/sc_page_gutter"
+                    android:layout_marginBottom="@dimen/four"
+                    android:paddingStart="@dimen/sixteen"
+                    android:paddingEnd="@dimen/sixteen"
+                    tools:text="All Subjects" />
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@+id/rytsearch"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="@dimen/twenty_four"
-            android:visibility="gone">
+            android:paddingStart="@dimen/sc_tablet_inset"
+            android:paddingEnd="@dimen/sc_tablet_inset"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <ImageView
-                android:id="@+id/imgNoData"
-                android:layout_width="@dimen/two_fifty"
-                android:layout_height="@dimen/two_fifty"
-                android:contentDescription="@string/no_data"
-                android:src="@drawable/no_ptm_parent_message" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMeetings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingBottom="@dimen/twenty_eight"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/history_meeting_item" />
 
-            <TextView
-                android:id="@+id/txtNoData"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/no_meeting_found"
-                android:textColor="@color/black"
-                android:textSize="@dimen/sixteen_sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            <include
+                android:id="@+id/lytNothing"
+                layout="@layout/layout_nothing_yet"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rcyMeetingHistory"
+            <include
+                android:id="@+id/lytEmpty"
+                layout="@layout/layout_quiz_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <LinearLayout
+        android:id="@+id/lytBook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/rytsearch"
-            android:layout_marginStart="@dimen/ten"
-            android:layout_marginEnd="@dimen/ten" />
+            android:layout_height="1dp"
+            android:background="@color/sc_nav_hairline" />
 
-
-    </RelativeLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:id="@+id/btnBook"
+            style="@style/SC.Button"
+            android:layout_width="match_parent"
+            android:layout_marginStart="@dimen/sc_page_gutter"
+            android:layout_marginTop="@dimen/twele"
+            android:layout_marginEnd="@dimen/sc_page_gutter"
+            android:layout_marginBottom="@dimen/twele"
+            android:text="@string/book_slot" />
+    </LinearLayout>
+</LinearLayout>

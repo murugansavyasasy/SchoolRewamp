@@ -1,6 +1,7 @@
 package com.vs.schoolmessenger.School.QuizExam
 
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DimenRes
@@ -10,7 +11,12 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import androidx.core.view.updateLayoutParams
+import com.bumptech.glide.Glide
+import com.vs.schoolmessenger.Parent.Attachment.Model.AttachmentFile
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
+import com.vs.schoolmessenger.Utils.FileItem
+import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.databinding.LayoutQuizEmptyBinding
 
 /** An empty answer sheet with [message]. [onTryAgain] is for when the server gave no answer. */
@@ -75,4 +81,17 @@ fun TextView.showStartIcon(
     drawable.setTint(ContextCompat.getColor(context, color))
     drawable.setBounds(0, 0, pixels, pixels)
     setCompoundDrawablesRelative(drawable, null, null, null)
+}
+
+/** The files of a question. */
+fun List<AttachmentFile>?.toFileItems(): List<FileItem> =
+    orEmpty().map { FileItem(it.url, NoticeBoardUi.fileType(it.type)) }
+
+/** The picture of an answer; a tap opens it. */
+fun ImageView.showPicture(url: String?) {
+    isVisible = !url.isNullOrBlank()
+    if (url.isNullOrBlank()) return
+    Glide.with(this).load(url).placeholder(R.drawable.sc_nb_soft_r12).error(R.drawable.sc_nb_soft_r12).into(this)
+    val picture = FileItem(url, FileType.IMAGE)
+    setOnClickListener { NoticeBoardUi.openFile(context, listOf(picture), picture) }
 }

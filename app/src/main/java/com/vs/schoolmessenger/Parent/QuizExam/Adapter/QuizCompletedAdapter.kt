@@ -2,25 +2,23 @@ package com.vs.schoolmessenger.Parent.QuizExam.Adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.vs.schoolmessenger.Parent.QuizExam.Model.MySubmission.QuizDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Attachment.showPrints
 import com.vs.schoolmessenger.School.NoticeBoard.NoticeBoardUi
 import com.vs.schoolmessenger.School.QuizExam.optionLetter
+import com.vs.schoolmessenger.School.QuizExam.showPicture
+import com.vs.schoolmessenger.School.QuizExam.toFileItems
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.FileItem
-import com.vs.schoolmessenger.Utils.FileType
 import com.vs.schoolmessenger.databinding.ItemQuizAnswerBinding
 import com.vs.schoolmessenger.databinding.SubmittedQuizPreviewItemBinding
 
 /** The questions of a quiz with what the student answered. */
 class QuizCompletedAdapter(
-    private val questions: List<QuizDetails>
+    private val questions: List<QuizDetails>, private val startsWithLine: Boolean = true
 ) : RecyclerView.Adapter<QuizCompletedAdapter.AnswerHolder>() {
 
     override fun getItemCount() = questions.size
@@ -29,13 +27,15 @@ class QuizCompletedAdapter(
         SubmittedQuizPreviewItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
     )
 
-    override fun onBindViewHolder(holder: AnswerHolder, position: Int) = holder.bind(questions[position], position)
+    override fun onBindViewHolder(holder: AnswerHolder, position: Int) =
+        holder.bind(questions[position], position, hasLine = position > 0 || startsWithLine)
 
     class AnswerHolder(private val view: SubmittedQuizPreviewItemBinding) : RecyclerView.ViewHolder(view.root) {
 
         private val context = view.root.context
 
-        fun bind(item: QuizDetails, position: Int) {
+        fun bind(item: QuizDetails, position: Int, hasLine: Boolean) {
+            view.viewLine.isVisible = hasLine
             view.lblQuestion.text = "${position + 1}. ${item.question.orEmpty()}"
             view.lblNotAnswered.isVisible = item.student_answer.isSameAs(Constant.N_A)
             showFiles(item)
@@ -64,21 +64,12 @@ class QuizCompletedAdapter(
         }
 
         private fun showFiles(item: QuizDetails) {
-            val files = item.q_file_path.orEmpty().map { FileItem(it.url, NoticeBoardUi.fileType(it.type)) }
+            val files = item.q_file_path.toFileItems()
             view.lytFiles.isVisible = files.isNotEmpty()
             view.lytFiles.showPrints(
                 files, context.resources.getDimensionPixelSize(R.dimen.eighty_four),
                 onOpen = { NoticeBoardUi.openFile(context, files, files[it]) }
             )
-        }
-
-        private fun ImageView.showPicture(url: String?) {
-            isVisible = !url.isNullOrBlank()
-            if (url.isNullOrBlank()) return
-            Glide.with(this).load(url)
-                .placeholder(R.drawable.sc_nb_soft_r12).error(R.drawable.sc_nb_soft_r12).into(this)
-            val picture = FileItem(url, FileType.IMAGE)
-            setOnClickListener { NoticeBoardUi.openFile(context, listOf(picture), picture) }
         }
 
         private fun String?.isSameAs(other: String?) =

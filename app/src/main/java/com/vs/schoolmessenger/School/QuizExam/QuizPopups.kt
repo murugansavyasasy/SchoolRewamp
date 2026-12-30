@@ -68,6 +68,23 @@ object QuizPopups {
             }
         }
 
+    /** The child sends the answers; [unanswered] questions have none. */
+    fun askSubmit(activity: Activity, unanswered: Int, onSubmit: () -> Unit) =
+        HomeworkPopups.show(activity) { popup, dialog ->
+            dialog.setCancelable(false)
+            EventPopups.showSign(popup, R.drawable.ic_sc_paper_plane_tilt_bold)
+            popup.lblPopupTitle.setText(R.string.confirmation)
+            popup.lblPopupText.text =
+                if (unanswered == 0) activity.getString(R.string.Are_you_sure_you_want_to_submit_the_quiz)
+                else activity.resources.getQuantityString(R.plurals.sc_qz_unanswered, unanswered, "$unanswered")
+            popup.btnPopupYes.setText(if (unanswered == 0) R.string.submit else R.string.anyway_submit)
+            popup.btnPopupCancel.setOnClickListener { dialog.dismiss() }
+            popup.btnPopupYes.setOnClickListener {
+                dialog.dismiss()
+                onSubmit()
+            }
+        }
+
     /** Side by side with less space at their sides; below each other with a large text. */
     private fun HomeworkPopupBinding.fitThreeButtons() {
         val side = root.resources.getDimensionPixelSize(R.dimen.six)

@@ -859,6 +859,7 @@
     <string name="paste_the_meeting_link">சந்திப்பு இணைப்பை ஒட்டவும்</string>
     <string name="select_section_and_standard">பிரிவு மற்றும் தரத்தைத் தேர்வு செய்யவும்</string>
     <string name="kindly_select_the_date">தேதியைத் தேர்வு செய்யவும்</string>
+    <string name="please_select_the_date">தேதியைத் தேர்வு செய்யவும்</string>
     <string name="kindly_select_the_start_time">தொடக்க நேரத்தைத் தேர்வு செய்யவும்</string>
     <string name="kindly_select_the_end_time">முடிவு நேரத்தைத் தேர்வு செய்யவும்</string>
     <string name="kindly_select_the_slot_duration">ஸ்லாட் காலத்தைத் தேர்வு செய்யவும்</string>
@@ -2473,6 +2474,11 @@
     <!-- Quiz -->
     <string name="sc_qz_search">வினாடி வினாக்களைத் தேடவும்</string>
     <string name="sc_qz_no_match">“%1$s” உடன் எந்த வினாடி வினாவும் பொருந்தவில்லை</string>
+    <string name="sc_qz_answered">%2$s இல் %1$s பதில் அளித்தவை</string>
+    <plurals name="sc_qz_unanswered">
+        <item quantity="one">%1$s கேள்விக்கு நீங்கள் பதில் அளிக்கவில்லை. வினாடி வினாவைச் சமர்ப்பிக்க விரும்புகிறீர்களா?</item>
+        <item quantity="other">%1$s கேள்விகளுக்கு நீங்கள் பதில் அளிக்கவில்லை. வினாடி வினாவைச் சமர்ப்பிக்க விரும்புகிறீர்களா?</item>
+    </plurals>
     <string name="sc_qz_no_student">“%1$s” உடன் எந்த மாணவரும் பொருந்தவில்லை</string>
     <string name="sc_qz_count_error">கேள்விகளின் எண்ணிக்கையை உள்ளிடவும்</string>
     <string name="sc_qz_fewer">ஒரு கேள்வியைக் குறைக்கவும்</string>
@@ -2622,4 +2628,13 @@
     <string name="sc_nt_not_found">அறிவிப்புகள் எதுவும் இல்லை</string>
     <string name="sc_nt_word">WORD</string>
     <string name="sc_nt_xls">XLS</string>
+    <!-- PTM of the parent -->
+    <string name="sc_ptm_all_subjects">அனைத்து பாடங்கள்</string>
+    <string name="sc_ptm_minutes">%1$d நிமிடம்</string>
+    <string name="sc_ptm_with">%1$s உடன்</string>
+    <string name="sc_ptm_to">%1$s வரை</string>
+    <string name="sc_ptm_not_found">சந்திப்புகள் எதுவும் இல்லை</string>
+    <string name="sc_ptm_no_phone">தொலைபேசி எண் இல்லை</string>
+    <string name="sc_ptm_no_dialer">டயலரைத் திறக்க முடியவில்லை</string>
+    <string name="sc_ptm_link_failed">சந்திப்பு இணைப்பைத் திறக்க முடியவில்லை</string>
 </resources>
