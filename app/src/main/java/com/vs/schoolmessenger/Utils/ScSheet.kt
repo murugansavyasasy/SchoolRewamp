@@ -37,15 +37,20 @@ fun Dialog.showAsScSheet(activity: Activity, content: View) {
     show()
 }
 
-/** Asks why, before [action] is done. [leave] closes the sheet without it. */
+/**
+ * Asks why, before [action] is done. [leave] closes the sheet without it. [isRequired] false also takes no text,
+ * and [adapt] can change the texts and the look.
+ */
 fun Activity.askReason(
-    title: String, @StringRes action: Int, @StringRes leave: Int = R.string.Cancel, onReason: (String) -> Unit
+    title: String, @StringRes action: Int, @StringRes leave: Int = R.string.Cancel, isRequired: Boolean = true,
+    adapt: (DialogBlockStudentBinding) -> Unit = {}, onReason: (String) -> Unit
 ) {
     val dialog = Dialog(this, R.style.ScPickerSheet)
     val sheet = DialogBlockStudentBinding.inflate(layoutInflater)
     sheet.lblBlockTitle.text = title
     sheet.btnBlock.setText(action)
     sheet.btnCancel.setText(leave)
+    adapt(sheet)
     sheet.edtReason.doAfterTextChanged {
         sheet.edtReason.isActivated = false
         sheet.lblReasonError.isVisible = false
@@ -53,7 +58,7 @@ fun Activity.askReason(
     sheet.btnCancel.setOnClickListener { dialog.dismiss() }
     sheet.btnBlock.setOnClickListener {
         val reason = sheet.edtReason.text.trim().toString()
-        if (reason.isEmpty()) {
+        if (isRequired && reason.isEmpty()) {
             sheet.edtReason.isActivated = true
             sheet.lblReasonError.isVisible = true
         } else if (dialog.isShowing) { // a second tap must not send it twice

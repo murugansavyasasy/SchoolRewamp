@@ -6,9 +6,11 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.flexbox.FlexboxLayout
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Library.LibUtils
@@ -35,6 +37,18 @@ enum class LeaveDayLook(@ColorRes val soft: Int, @ColorRes val strong: Int) {
     }
 }
 
+/** What can be done with an application that waits: decide about it, or change the own one. */
+enum class LeaveButtons(
+    @StringRes val firstLabel: Int, @DrawableRes val firstIcon: Int,
+    @StringRes val mainLabel: Int, @DrawableRes val mainIcon: Int, @DrawableRes val mainLook: Int
+) {
+    DECIDE(R.string.reject, R.drawable.ic_sc_x_bold, R.string.approve, R.drawable.ic_sc_check_bold, R.drawable.sc_btn_success),
+    CHANGE(
+        R.string.sc_lv_cancel_request, R.drawable.ic_sc_trash,
+        R.string.sc_lv_edit_request, R.drawable.ic_sc_pencil_simple, R.drawable.sc_btn_primary
+    )
+}
+
 private const val MAX_DAYS = 31
 
 fun View.softenWith(@ColorRes color: Int) {
@@ -45,13 +59,25 @@ fun ImageView.tintWith(@ColorRes color: Int) {
     imageTintList = ContextCompat.getColorStateList(context, color)
 }
 
+/** Moves to the card at [position] and marks it for a moment; -1 when the list does not have it. */
+fun RecyclerView.pointOut(position: Int) {
+    if (position == -1) return
+    scrollToPosition(position)
+    post {
+        val card = findViewHolderForAdapterPosition(position)?.itemView ?: return@post
+        card.softenWith(R.color.light_yellow_5)
+        card.postDelayed({ card.backgroundTintList = null }, Constant.TIME_OUT)
+    }
+}
+
 fun TextView.colourWith(@ColorRes color: Int) = setTextColor(ContextCompat.getColor(context, color))
 
-/** The whole card: the application, with Reject and Approve or its status. */
+/** The whole card: the application, with its [buttons] while it waits or its status. */
 fun LeaveRequestListItemBinding.show(
     leave: LeaveApplication,
-    onDecide: (LeaveApplication, Boolean) -> Unit,
-    onOpen: ((LeaveApplication) -> Unit)? = null
+    buttons: LeaveButtons,
+    onButton: (LeaveApplication, Boolean) -> Unit,
+    onOpen: ((LeaveApplication) -> Unit)?
 ) {
     application.show(leave, LeaveDayLook.of(leave.tab))
     if (leave.canDecide) application.pill.root.isVisible = false else application.pill.showStatus(leave)
@@ -60,23 +86,32 @@ fun LeaveRequestListItemBinding.show(
     lblReason.text = leave.reason
     lytTypeReason.isVisible = leave.reason.isNotEmpty() || leave.type.isNotEmpty()
     lytDecide.isVisible = leave.canDecide
-    btnReject.setOnClickListener { onDecide(leave, false) }
-    btnApprove.setOnClickListener { onDecide(leave, true) }
+    lblFirst.setText(buttons.firstLabel)
+    imgFirst.setImageResource(buttons.firstIcon)
+    btnFirst.setOnClickListener { onButton(leave, false) }
+    lblMain.setText(buttons.mainLabel)
+    imgMain.setImageResource(buttons.mainIcon)
+    btnMain.setBackgroundResource(buttons.mainLook)
+    btnMain.setOnClickListener { onButton(leave, true) }
     lblDetails.isVisible = onOpen != null
     lblDetails.setOnClickListener { onOpen?.invoke(leave) }
     // the link brings its own room
     root.updatePadding(bottom = root.resources.getDimensionPixelSize(if (onOpen == null) R.dimen.fourteen else R.dimen.four))
 }
 
+/** "Sathish G" is SG, "Lakshmi" is LA */
+fun TextView.showInitials(name: String) {
+    val isPink = (name.firstOrNull()?.code ?: 0) % 2 == 0 // two colours, so neighbours are easier to tell apart
+    text = if (name.contains(" ")) LibUtils.initials(name) else Constant.getNameInitials(name)
+    softenWith(if (isPink) R.color.sc_leave_sick_bg else R.color.sc_primary_soft)
+    colourWith(if (isPink) R.color.sc_leave_sick else R.color.sc_primary_strong)
+}
+
 /** Who asks, number of days, dates and the day strip. The pill is filled by the caller. */
 fun LeaveApplicationBinding.show(leave: LeaveApplication, look: LeaveDayLook) {
     val context = root.context
     val name = leave.name
-    val isPink = (name.firstOrNull()?.code ?: 0) % 2 == 0 // two colours, so neighbours are easier to tell apart
-    // "Sathish G" is SG, "Lakshmi" is LA
-    lblInitials.text = if (name.contains(" ")) LibUtils.initials(name) else Constant.getNameInitials(name)
-    lblInitials.softenWith(if (isPink) R.color.sc_leave_sick_bg else R.color.sc_primary_soft)
-    lblInitials.colourWith(if (isPink) R.color.sc_leave_sick else R.color.sc_primary_strong)
+    lblInitials.showInitials(name)
     lblName.text = if (leave.isOwn) "$name (${context.getString(R.string.you)})" else name
     lblRole.isVisible = leave.role.isNotEmpty()
     lblRole.text = leave.role

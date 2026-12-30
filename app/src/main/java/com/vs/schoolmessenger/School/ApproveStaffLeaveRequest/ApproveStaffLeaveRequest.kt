@@ -7,13 +7,13 @@ import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRe
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRequestHistory.StaffMonthWiseLeaveData
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRequestHistory.asApplication
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveApplication
-import com.vs.schoolmessenger.School.LeaveRequests.LeaveListActivity
+import com.vs.schoolmessenger.School.LeaveRequests.LeaveDecisionActivity
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveMonth
 import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveApproveRequest
 import com.vs.schoolmessenger.databinding.StaffLeaveNoneBinding
 
 /** Approve staff leave: the requests of all staff, with a link to the staff member and their earlier requests. */
-class ApproveStaffLeaveRequest : LeaveListActivity() {
+class ApproveStaffLeaveRequest : LeaveDecisionActivity() {
 
     private var requests: List<StaffLeaveData> = emptyList()
     private var nonePage: StaffLeaveNoneBinding? = null

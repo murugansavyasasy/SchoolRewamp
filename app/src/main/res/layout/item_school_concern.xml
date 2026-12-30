@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One concern of a parent, for the school (SchoolRaiseConcernAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/twele"
+    android:background="@drawable/sc_pt_card"
+    android:elevation="@dimen/two"
+    android:orientation="vertical"
+    android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+    android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+    android:padding="@dimen/fourteen"
+    tools:targetApi="p">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblInitials"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty_two"
+            android:layout_height="@dimen/fourty_two"
+            android:background="@drawable/sc_ob_oval"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textAlignment="center"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="BM" />
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
+            android:layout_weight="1"
+            app:alignItems="center"
+            app:dividerDrawable="@drawable/sc_gap_8"
+            app:flexWrap="wrap"
+            app:justifyContent="space_between"
+            app:showDivider="middle">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lblName"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/sixteen_sp"
+                    tools:text="Bharath Mayan" />
+
+                <TextView
+                    android:id="@+id/lblClass"
+                    style="@style/SC.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp"
+                    tools:text="III - A" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/status"
+                layout="@layout/item_leave_pill" />
+        </com.google.android.flexbox.FlexboxLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblType"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/sixteen"
+        android:textSize="@dimen/seventeen_sp"
+        tools:text="Academic Performance" />
+
+    <TextView
+        android:id="@+id/lblDescription"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/four"
+        android:lineSpacingExtra="@dimen/two"
+        android:textSize="@dimen/fourteen_point_five_sp"
+        tools:text="I have a concern regarding my child's class." />
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:id="@+id/lytFiles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:flexWrap="wrap" />
+
+    <TextView
+        android:id="@+id/lblRaisedOn"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ten"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/thirteen_sp"
+        tools:text="Raised on 22 Aug 2026, 10:22 AM" />
+
+    <LinearLayout
+        android:id="@+id/lytSteps"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/twele"
+        android:background="@drawable/sc_nb_period"
+        android:clipToOutline="true"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/acknowledgement"
+            layout="@layout/item_concern_step" />
+
+        <View
+            android:id="@+id/viewStepLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="@dimen/fourty_eight"
+            android:background="@color/sc_tile_stroke" />
+
+        <include
+            android:id="@+id/action"
+            layout="@layout/item_concern_step" />
+    </LinearLayout>
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:id="@+id/lytButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fourteen"
+        app:dividerDrawable="@drawable/sc_gap_8"
+        app:flexWrap="wrap"
+        app:showDivider="middle">
+
+        <TextView
+            android:id="@+id/btnAcknowledge"
+            style="@style/SC.Button.Outline"
+            android:layout_width="wrap_content"
+            android:text="@string/acknowledge"
+            app:layout_flexGrow="1" />
+
+        <TextView
+            android:id="@+id/btnTakeAction"
+            style="@style/SC.Button"
+            android:layout_width="wrap_content"
+            android:text="@string/take_action"
+            app:layout_flexGrow="1" />
+    </com.google.android.flexbox.FlexboxLayout>
+</LinearLayout>

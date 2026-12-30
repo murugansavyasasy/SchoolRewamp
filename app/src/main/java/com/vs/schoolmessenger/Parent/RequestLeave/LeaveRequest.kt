@@ -18,15 +18,16 @@ import com.vs.schoolmessenger.Parent.RequestLeave.LeaveRequestModel.LeaveRequest
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.Event.EventPopups
-import com.vs.schoolmessenger.School.Homework.HomeworkPopups
 import com.vs.schoolmessenger.School.Homework.isLargeText
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveApplication
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveMonth
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveRow
+import com.vs.schoolmessenger.School.LeaveRequests.LeaveSheets
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveTab
 import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveData
 import com.vs.schoolmessenger.School.LeaveRequests.Response.LeaveRequestResponse
 import com.vs.schoolmessenger.School.LeaveRequests.months
+import com.vs.schoolmessenger.School.LeaveRequests.putLeave
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.close
@@ -179,14 +180,9 @@ class LeaveRequest : BaseActivity<ParentLeaveRequestsBinding>() {
 
     private fun edit(data: LeaveData) = startActivity(
         Intent(this, NewLeaveRequest::class.java)
-            .putExtra(Constant.isReason, data.reason)
-            .putExtra(Constant.isIdValue, data.id)
-            .putExtra(Constant.isLeaveTo, data.leave_to)
-            .putExtra(Constant.isLeaveFrom, data.leave_from)
-            .putExtra(Constant.isFromSession, data.from_session)
-            .putExtra(Constant.isToSession, data.to_session)
-            .putExtra(Constant.isLeaveType, data.leave_type)
-            .putExtra(Constant.isLeaveTypeID, data.leave_type_id)
+            .putLeave(
+                data.id, data.reason, data.leave_from, data.leave_to, data.from_session, data.to_session, data.leave_type_id
+            )
             .putExtra(Constant.isRequestEdit, true)
     )
 
@@ -195,18 +191,10 @@ class LeaveRequest : BaseActivity<ParentLeaveRequestsBinding>() {
         startActivity(Intent(this, OutPass::class.java))
     }
 
-    private fun askToCancel(leaveId: String) = HomeworkPopups.show(this) { popup, dialog ->
-        EventPopups.showSign(popup, R.drawable.ic_sc_trash, R.color.sc_danger)
-        popup.lblPopupTitle.setText(R.string.sc_lv_cancel_request)
-        popup.lblPopupText.setText(R.string.are_you_sure_you_want_to_cancel_leave_request)
-        popup.btnPopupCancel.setText(R.string.no)
-        popup.btnPopupCancel.setOnClickListener { dialog.dismiss() }
-        popup.btnPopupYes.setOnClickListener {
-            dialog.dismiss()
-            cancelledLeaveId = leaveId
-            Constant.showLoading(this)
-            appViewModel?.isleaverequestdelete(accessToken, LeaveRequestDelete(id = leaveId), this)
-        }
+    private fun askToCancel(leaveId: String) = LeaveSheets.askToCancel(this) {
+        cancelledLeaveId = leaveId
+        Constant.showLoading(this)
+        appViewModel?.isleaverequestdelete(accessToken, LeaveRequestDelete(id = leaveId), this)
     }
 
     private fun onCancelAnswered(answer: LeaveRequestDeleteResponse?) {
@@ -219,7 +207,7 @@ class LeaveRequest : BaseActivity<ParentLeaveRequestsBinding>() {
             .filter { it.applications.isNotEmpty() }
         showTools(months.isNotEmpty())
         showLeaves()
-        HomeworkPopups.success(this, answer.message.orEmpty(), { EventPopups.showSign(it, R.drawable.ic_sc_trash) }) {}
+        LeaveSheets.cancelled(this, answer.message)
     }
 
     /** Moves to the application of the notification and marks it for a moment. */

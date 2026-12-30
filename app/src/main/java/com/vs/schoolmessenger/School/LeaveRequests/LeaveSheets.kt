@@ -6,6 +6,8 @@ import android.view.View
 import android.view.animation.OvershootInterpolator
 import androidx.core.view.isVisible
 import com.vs.schoolmessenger.R
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Homework.HomeworkPopups
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.ScPickerSheet
 import com.vs.schoolmessenger.Utils.showAsScSheet
@@ -13,7 +15,7 @@ import com.vs.schoolmessenger.databinding.ItemLeaveDayDoneBinding
 import com.vs.schoolmessenger.databinding.SheetLeaveConfirmBinding
 import com.vs.schoolmessenger.databinding.SheetLeaveDoneBinding
 
-/** Bottom sheets of a decision: the question before it is sent, and the result. */
+/** The question before a leave application is decided or cancelled, and the result. */
 object LeaveSheets {
 
     private const val MAX_DONE_DAYS = 6 // one row on a small phone
@@ -78,6 +80,21 @@ object LeaveSheets {
         }
         dialog.showAsScSheet(activity, sheet.root)
     }
+
+    fun askToCancel(activity: Activity, onYes: () -> Unit) = HomeworkPopups.show(activity) { popup, dialog ->
+        EventPopups.showSign(popup, R.drawable.ic_sc_trash, R.color.sc_danger)
+        popup.lblPopupTitle.setText(R.string.sc_lv_cancel_request)
+        popup.lblPopupText.setText(R.string.are_you_sure_you_want_to_cancel_leave_request)
+        popup.btnPopupCancel.setText(R.string.no)
+        popup.btnPopupCancel.setOnClickListener { dialog.dismiss() }
+        popup.btnPopupYes.setOnClickListener {
+            dialog.dismiss()
+            onYes()
+        }
+    }
+
+    fun cancelled(activity: Activity, message: String?) =
+        HomeworkPopups.success(activity, message.orEmpty(), { EventPopups.showSign(it, R.drawable.ic_sc_trash) }) {}
 
     private fun View.popIn(index: Int) {
         alpha = 0f

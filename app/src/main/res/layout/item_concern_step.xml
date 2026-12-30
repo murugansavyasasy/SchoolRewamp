@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the school did about a concern, with who and when (ConcernLook.kt) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/fifty_six"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/twele"
+    android:paddingTop="@dimen/eight"
+    android:paddingEnd="@dimen/twele"
+    android:paddingBottom="@dimen/eight">
+
+    <ImageView
+        android:id="@+id/imgStep"
+        android:layout_width="@dimen/twenty_four"
+        android:layout_height="@dimen/twenty_four"
+        android:layout_marginEnd="@dimen/twele"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ic_sc_handshake_duo" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblStep"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="@string/view_acknowledgement" />
+
+        <TextView
+            android:id="@+id/lblByAndOn"
+            style="@style/SC.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/two"
+            android:textColor="@color/sc_ink_secondary"
+            android:textSize="@dimen/thirteen_sp"
+            tools:text="Principal  |  23 Aug 2026, 11:15 AM" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="@dimen/eighteen"
+        android:layout_height="@dimen/eighteen"
+        android:layout_marginStart="@dimen/eight"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_sc_tp_caret_right"
+        app:tint="@color/sc_ink_secondary" />
+</LinearLayout>

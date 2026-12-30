@@ -13,6 +13,7 @@ import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRe
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRequestHistory.asApplication
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.Model.StaffLeaveRequestHistory.getStaffLeaveRequestHistory
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveApplication
+import com.vs.schoolmessenger.School.LeaveRequests.LeaveButtons
 import com.vs.schoolmessenger.School.LeaveRequests.LeaveSheets
 import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveApproveRequest
 import com.vs.schoolmessenger.School.LeaveRequests.show
@@ -70,7 +71,8 @@ class PreviewStaffLeaveRequest : BaseActivity<PreviewStaffLeaveRequestBinding>()
         lblSchoolName.typeface = ResourcesCompat.getFont(this@PreviewStaffLeaveRequest, R.font.app_font_semibold)
     }
 
-    private fun showRequest(request: LeaveApplication) = binding.request.show(request, ::askToDecide)
+    private fun showRequest(request: LeaveApplication) =
+        binding.request.show(request, LeaveButtons.DECIDE, ::askToDecide, onOpen = null)
 
     private fun showContact(request: StaffLeaveData) {
         val phone = request.mobile_no.known()

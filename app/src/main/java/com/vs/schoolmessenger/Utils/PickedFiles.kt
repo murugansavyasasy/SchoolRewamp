@@ -45,11 +45,12 @@ import java.io.IOException
 
 /**
  * The files the child picks for a skill or a task: photos, the camera, documents and videos, and [withVoice]
- * also a voice file or a recording. Made before the [activity] starts, because of its result launchers.
+ * also a voice file or a recording. [withVideo] false leaves the videos out. Made before the [activity] starts, because of its result launchers.
  * [onChanged] runs when a file came or went.
  */
 class PickedFiles(
-    private val activity: BaseActivity<*>, private val withVoice: Boolean = true, private val onChanged: () -> Unit
+    private val activity: BaseActivity<*>, private val withVoice: Boolean = true,
+    private val withVideo: Boolean = true, private val onChanged: () -> Unit
 ) {
 
     var files = emptyList<FileItem>()
@@ -116,7 +117,7 @@ class PickedFiles(
         sheet.rlaGallery.opens { photos.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
         sheet.rlaCamera.opens(::openCamera)
         sheet.rlaVideo.opens { documents.launch(Constant.mimeTypes) } // the id of the documents tile
-        sheet.rlaVideoPick.opens(::pickVideos)
+        if (withVideo) sheet.rlaVideoPick.opens(::pickVideos)
         if (withVoice) {
             sheet.rlaVoice.opens { voice.launch("audio/*") }
             sheet.rlavoicerecorder.opens(::record)

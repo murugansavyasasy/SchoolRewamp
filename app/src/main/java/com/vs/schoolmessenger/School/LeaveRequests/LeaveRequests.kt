@@ -5,15 +5,15 @@ import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.ApproveStaffLeaveRequest.ApproveStaffLeaveRequest
 import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveApproveRequest
 import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.takeSchoolOfNotification
 
 /** Approve student leave; a notification opens it at its own application. */
-class LeaveRequests : LeaveListActivity() {
+class LeaveRequests : LeaveDecisionActivity() {
 
     private var notifiedLeaveId: String? = null
 
     override fun setupViews() {
-        if (intent.getBooleanExtra(Constant.fromNotification, false)) readNotification()
+        readNotification()
         super.setupViews()
         binding.toolbarLayout.lblSchoolName.setOnClickListener {
             startActivity(Intent(this, ApproveStaffLeaveRequest::class.java))
@@ -22,11 +22,7 @@ class LeaveRequests : LeaveListActivity() {
     }
 
     private fun readNotification() {
-        Constant.isParentChoose = false
-        val schoolId = intent.getStringExtra(Constant.institute_id)
-        SharedPreference.getUserDetails(this)?.staff_details?.find { it.school_id == schoolId }
-            ?.let { SharedPreference.putStaffDetails(this, it) }
-        intent.getStringExtra(Constant.menu_name)?.let { Constant.isSelectedMenuName = it }
+        takeSchoolOfNotification()
         if (intent.getIntExtra(Constant.msg_id, -1) != -1) {
             notifiedLeaveId = intent.getStringExtra(Constant.header_id)
         }

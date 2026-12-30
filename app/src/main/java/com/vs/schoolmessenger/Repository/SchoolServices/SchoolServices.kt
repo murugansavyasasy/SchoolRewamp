@@ -4378,17 +4378,7 @@ class SchoolServices {
                     call: Call<StaffLeaveRequestApplyRespone?>,
                     response: Response<StaffLeaveRequestApplyRespone?>
                 ) {
-                    Log.d(
-                        "", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isStaffLeaveApply.postValue(response.body())
-                        }
-                    } else {
-                        isStaffLeaveApply.postValue(null)
-                    }
+                    isStaffLeaveApply.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<StaffLeaveRequestApplyRespone?>, t: Throwable) {
@@ -4412,15 +4402,7 @@ class SchoolServices {
                     call: Call<GetStaffLeaveCategoriesData?>,
                     response: Response<GetStaffLeaveCategoriesData?>
                 ) {
-
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isStaffLeaveCatorgies.postValue(response.body())
-                        }
-                    } else {
-                        isStaffLeaveCatorgies.postValue(null)
-                    }
+                    isStaffLeaveCatorgies.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -4447,17 +4429,7 @@ class SchoolServices {
                 override fun onResponse(
                     call: Call<StaffLeaveUpdateRespone?>, response: Response<StaffLeaveUpdateRespone?>
                 ) {
-                    Log.d(
-                        "isGetCountryList", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isStaffleaverequestupdate.postValue(response.body())
-                        }
-                    } else {
-                        isStaffleaverequestupdate.postValue(null)
-                    }
+                    isStaffleaverequestupdate.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(
@@ -4516,17 +4488,7 @@ class SchoolServices {
                 override fun onResponse(
                     call: Call<StaffLeaveRequestDeleteResponse?>, response: Response<StaffLeaveRequestDeleteResponse?>
                 ) {
-                    Log.d(
-                        "isGetCountryList", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isStaffleaverequestdelete.postValue(response.body())
-                        }
-                    } else {
-                        isStaffleaverequestdelete.postValue(null)
-                    }
+                    isStaffleaverequestdelete.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<StaffLeaveRequestDeleteResponse?>, t: Throwable) {
@@ -4548,17 +4510,7 @@ class SchoolServices {
                 override fun onResponse(
                     call: Call<getStaffLeaveRequestHistory?>, response: Response<getStaffLeaveRequestHistory?>
                 ) {
-                    Log.d(
-                        "isGetCountryList", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            getstaffleaverequesthistory.postValue(response.body())
-                        }
-                    } else {
-                        getstaffleaverequesthistory.postValue(null)
-                    }
+                    getstaffleaverequesthistory.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<getStaffLeaveRequestHistory?>, t: Throwable) {

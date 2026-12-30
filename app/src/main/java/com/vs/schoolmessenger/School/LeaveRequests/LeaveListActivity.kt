@@ -12,38 +12,39 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Dashboard.School.SchoolDashboard
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
-import com.vs.schoolmessenger.School.LeaveRequests.Model.LeaveApproveRequest
 import com.vs.schoolmessenger.Utils.Constant
 import com.vs.schoolmessenger.Utils.SharedPreference
 import com.vs.schoolmessenger.Utils.applyScLightHeader
 import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.databinding.LeaveRequestsBinding
 
-/**
- * Leave applications by month, filtered by status and search, to approve or reject. The student page and the
- * staff page add their own API calls.
- */
+/** Leave applications by month, filtered by status and search. Every page adds its own API calls and buttons. */
 abstract class LeaveListActivity : BaseActivity<LeaveRequestsBinding>() {
 
-    /** A decision that was sent and waits for its answer. */
-    private class Decision(val leave: LeaveApplication, val isApprove: Boolean)
-
     private lateinit var tabs: LeaveTabs
-    private val leaveAdapter by lazy { LeaveRequestAdapter(::askToDecide, onOpen) }
-    private var appViewModel: App? = null
-    private var accessToken = ""
+    private val leaveAdapter by lazy { LeaveRequestAdapter(buttons, ::onButton, onOpen) }
+    protected var appViewModel: App? = null
+        private set
+    protected var accessToken = ""
+        private set
     private var months: List<LeaveMonth> = emptyList()
-    private var sentDecision: Decision? = null
 
     /** Opens the details of an application; null when the page has none. */
     protected open val onOpen: ((LeaveApplication) -> Unit)? = null
 
-    /** Observes the two answers and hands them to [onLeavesLoaded] and [onDecisionAnswered]. */
+    /** The two buttons of an application that waits. */
+    protected abstract val buttons: LeaveButtons
+
+    /** The page behind this one. */
+    protected open val pageBefore: Class<*> = SchoolDashboard::class.java
+
+    /** A button of a card: [isMain] for the second one, the filled one. */
+    protected abstract fun onButton(leave: LeaveApplication, isMain: Boolean)
+
+    /** Observes the answers and hands the applications to [onLeavesLoaded]. */
     protected abstract fun observeAnswers(app: App)
 
     protected abstract fun requestLeaves(app: App, accessToken: String)
-
-    protected abstract fun sendDecision(app: App, accessToken: String, decision: LeaveApproveRequest)
 
     override fun getViewBinding() = LeaveRequestsBinding.inflate(layoutInflater)
 
@@ -157,42 +158,18 @@ abstract class LeaveListActivity : BaseActivity<LeaveRequestsBinding>() {
 
     /** Moves to an application and marks it for a moment. */
     protected fun pointOut(leaveId: String) {
-        val position = leaveAdapter.currentList.indexOfFirst { it is LeaveRow.Application && it.leave.id == leaveId }
-        if (position == -1) return
-        binding.rcyleaverequest.scrollToPosition(position)
-        binding.rcyleaverequest.post {
-            val card = binding.rcyleaverequest.findViewHolderForAdapterPosition(position)?.itemView ?: return@post
-            card.softenWith(R.color.light_yellow_5)
-            card.postDelayed({ card.backgroundTintList = null }, Constant.TIME_OUT)
-        }
+        binding.rcyleaverequest.pointOut(
+            leaveAdapter.currentList.indexOfFirst { it is LeaveRow.Application && it.leave.id == leaveId }
+        )
     }
 
-    private fun askToDecide(leave: LeaveApplication, isApprove: Boolean) {
-        val app = appViewModel ?: return
-        LeaveSheets.confirm(this, leave, isApprove) {
-            Constant.showLoading(this)
-            sentDecision = Decision(leave, isApprove)
-            sendDecision(app, accessToken, LeaveApproveRequest(leave.id, isApprove))
-        }
-    }
-
-    protected fun onDecisionAnswered(isDone: Boolean, message: String?) {
-        val decision = sentDecision ?: return
-        sentDecision = null
-        Constant.hideLoading(this)
-        if (isDone) {
-            val decided = decision.leave.decided(decision.isApprove)
-            months = months.map { month ->
-                LeaveMonth(month.name, month.applications.map { if (it.id == decided.id) decided else it })
-            }
-            showLeaves()
-        }
-        LeaveSheets.answer(this, decision.leave, decision.isApprove, isDone, message)
-    }
+    /** [change] gives every application in its new form, or null when it is gone. */
+    protected fun changeLeaves(change: (LeaveApplication) -> LeaveApplication?) =
+        onLeavesLoaded(months.map { LeaveMonth(it.name, it.applications.mapNotNull(change)) }, message = null)
 
     override fun onBackPressed() {
         super.onBackPressed()
-        val intent = Intent(this, SchoolDashboard::class.java)
+        val intent = Intent(this, pageBefore)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivity(intent)
         finish()

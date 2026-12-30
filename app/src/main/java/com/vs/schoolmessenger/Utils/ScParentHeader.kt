@@ -45,6 +45,16 @@ fun BaseActivity<*>.takeChildOfNotification() {
     intent.getStringExtra(Constant.menu_name)?.let { Constant.isSelectedMenuName = it }
 }
 
+/** Opened from a notification: the school that sent it becomes the chosen school. */
+fun BaseActivity<*>.takeSchoolOfNotification() {
+    if (!intent.getBooleanExtra(Constant.fromNotification, false)) return
+    Constant.isParentChoose = false
+    val schoolId = intent.getStringExtra(Constant.institute_id)
+    SharedPreference.getUserDetails(this)?.staff_details?.find { it.school_id == schoolId }
+        ?.let { SharedPreference.putStaffDetails(this, it) }
+    intent.getStringExtra(Constant.menu_name)?.let { Constant.isSelectedMenuName = it }
+}
+
 fun BaseActivity<*>.backToParentDashboard() {
     startActivity(
         Intent(this, ParentDashboard::class.java)

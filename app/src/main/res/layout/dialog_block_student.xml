@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Asks for a reason (Activity.askReason): to block a student, to cancel a PTM meeting -->
+<!-- Asks for a reason (Activity.askReason): to block a student, to cancel a PTM meeting, to acknowledge a concern -->
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -32,6 +32,7 @@
             tools:text="Block Sathish G" />
 
         <TextView
+            android:id="@+id/lblReason"
             style="@style/SC.Text.Label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

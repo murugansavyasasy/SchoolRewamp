@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The answer of the child to a task, new or changed (MyAssignmentSubmit) -->
+<!-- A description with files (FilesAnswerForm): the answer of the child to a task, the action of the school on a concern -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -43,7 +43,7 @@
             android:paddingEnd="@dimen/sixteen"
             android:paddingBottom="@dimen/twenty_eight">
 
-            <!-- the name of the task, which cannot be changed -->
+            <!-- what is answered, which cannot be changed -->
             <LinearLayout
                 android:id="@+id/lytTitle"
                 android:layout_width="match_parent"
@@ -52,13 +52,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/lblTitleLabel"
                     style="@style/SC.Text.Medium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:includeFontPadding="true"
-                    android:text="@string/Title"
                     android:textColor="@color/sc_ink_secondary"
-                    android:textSize="@dimen/sc_lw_thirteen_point_five_sp" />
+                    android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                    tools:text="@string/Title" />
 
                 <TextView
                     android:id="@+id/lblTitle"

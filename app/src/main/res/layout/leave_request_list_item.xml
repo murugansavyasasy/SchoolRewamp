@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One leave application with its status, or with Reject and Approve while it waits -->
+<!-- One leave application with its status, or with two buttons while it waits (LeaveButtons) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -67,7 +67,7 @@
         app:showDivider="middle">
 
         <LinearLayout
-            android:id="@+id/btnReject"
+            android:id="@+id/btnFirst"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/sc_btn_danger_outline"
@@ -80,27 +80,29 @@
             app:layout_flexGrow="1">
 
             <ImageView
+                android:id="@+id/imgFirst"
                 android:layout_width="@dimen/sixteen"
                 android:layout_height="@dimen/sixteen"
                 android:layout_marginEnd="@dimen/six"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_sc_x_bold"
+                tools:src="@drawable/ic_sc_x_bold"
                 app:tint="@color/sc_danger" />
 
             <TextView
+                android:id="@+id/lblFirst"
                 style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/reject"
+                tools:text="@string/reject"
                 android:textColor="@color/sc_danger"
                 android:textSize="@dimen/sc_btn_sp" />
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/btnApprove"
+            android:id="@+id/btnMain"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/sc_btn_success"
+            tools:background="@drawable/sc_btn_success"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -110,18 +112,20 @@
             app:layout_flexGrow="1.46">
 
             <ImageView
+                android:id="@+id/imgMain"
                 android:layout_width="@dimen/sixteen"
                 android:layout_height="@dimen/sixteen"
                 android:layout_marginEnd="@dimen/six"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_sc_check_bold"
+                tools:src="@drawable/ic_sc_check_bold"
                 app:tint="@color/white" />
 
             <TextView
+                android:id="@+id/lblMain"
                 style="@style/SC.Text.Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/approve"
+                tools:text="@string/approve"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sc_btn_sp" />
         </LinearLayout>
