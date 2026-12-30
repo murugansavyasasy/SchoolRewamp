@@ -34,7 +34,7 @@
 
     <TextView
         android:id="@+id/itemTitle"
-        style="@style/SC.Text.Bold"
+        style="@style/SC.Text.Medium"
         android:layout_width="@dimen/zero"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/eleven"

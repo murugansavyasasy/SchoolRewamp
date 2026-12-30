@@ -2733,4 +2733,8 @@
     <string name="sc_ls_file_missing">أضف مرفقًا</string>
     <string name="sc_ls_text_missing">أضف وصفًا</string>
     <string name="sc_ls_completed">اكتمل !</string>
+
+    <!-- Messages of the parent -->
+    <string name="sc_msg_not_found">لم يتم العثور على رسائل</string>
+    <string name="sc_msg_pause_recording">إيقاف التسجيل مؤقتًا</string>
 </resources>

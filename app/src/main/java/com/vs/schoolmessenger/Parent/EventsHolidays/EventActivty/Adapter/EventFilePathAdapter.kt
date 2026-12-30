@@ -8,10 +8,10 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.android.material.imageview.ShapeableImageView
-import com.vs.schoolmessenger.Parent.Communication.UnifiedVoiceAdapter
 import com.vs.schoolmessenger.Parent.EventsHolidays.EventActivty.RewampModelEvent.FilePath
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.ShimmerViewHolder
 import com.vs.schoolmessenger.Utils.ShimmerUtil
 
 class EventFilePathAdapter(
@@ -33,7 +33,7 @@ class EventFilePathAdapter(
         return if (viewType == TYPE_SHIMMER) {
             val shimmerView =
                 ShimmerUtil.wrapWithShimmer(parent, R.layout.attachement_rewamp_recycler)
-            UnifiedVoiceAdapter.ShimmerViewHolder(shimmerView)
+            ShimmerViewHolder(shimmerView)
         } else {
             val view = LayoutInflater.from(parent.context)
                 .inflate(R.layout.attachement_rewamp_recycler, parent, false)
@@ -110,6 +110,4 @@ class EventFilePathAdapter(
             }
         }
     }
-
-    class ShimmerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 }

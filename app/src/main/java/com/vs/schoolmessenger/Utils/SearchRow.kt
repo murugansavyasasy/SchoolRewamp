@@ -6,10 +6,14 @@ import androidx.core.content.getSystemService
 import androidx.core.view.isVisible
 import com.vs.schoolmessenger.databinding.LayoutSearchRowBinding
 
-/** [button] of the header opens and closes the search field under it. */
-fun LayoutSearchRowBinding.openWith(button: View) {
-    button.setOnClickListener { if (root.isVisible) close() else open() }
-    imgCloseSearch.setOnClickListener { close() }
+/** [button] of the header opens and closes the search field under it, and tells [onToggle] when that is done. */
+fun LayoutSearchRowBinding.openWith(button: View, onToggle: (isOpen: Boolean) -> Unit = {}) {
+    fun toggle() {
+        if (root.isVisible) close() else open()
+        onToggle(root.isVisible)
+    }
+    button.setOnClickListener { toggle() }
+    imgCloseSearch.setOnClickListener { toggle() }
 }
 
 private fun LayoutSearchRowBinding.open() {

@@ -155,7 +155,6 @@ object Constant {
     val delayTime = 1500
     var scrollX = 0
     var isParentChoose = false
-    var isParentArchieveErrMsg = ""
     var country_details: Country? = null
     var user_details: UserDetails? = null
     var user_data: List<UserValidationData>? = null
@@ -249,8 +248,6 @@ object Constant {
     var isGroup = 4
     var isStudent = 5
     var isStaff = 6
-    var isArchiveMessageClick = false
-    var isCommunicationArchiveMessage = false
 
     //from notification intent values
 

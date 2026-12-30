@@ -634,17 +634,7 @@ class SchoolServices {
                 override fun onResponse(
                     call: Call<VoiceDataResponse?>, response: Response<VoiceDataResponse?>
                 ) {
-                    Log.d(
-                        "isGetCountryList", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isGetCommmunicationlist.postValue(response.body())
-                        }
-                    } else {
-                        isGetCommmunicationlist.postValue(null)
-                    }
+                    isGetCommmunicationlist.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<VoiceDataResponse?>, t: Throwable) {
@@ -663,17 +653,7 @@ class SchoolServices {
                 override fun onResponse(
                     call: Call<VoiceDataResponse?>, response: Response<VoiceDataResponse?>
                 ) {
-                    Log.d(
-                        "isGetCountryList", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isGetCommmunicationlistload.postValue(response.body())
-                        }
-                    } else {
-                        isGetCommmunicationlistload.postValue(null)
-                    }
+                    isGetCommmunicationlistload.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<VoiceDataResponse?>, t: Throwable) {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sound wave of a voice message. Tint it where used (sc_voice_wave_track). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="190dp"
+    android:height="32dp"
+    android:viewportWidth="190"
+    android:viewportHeight="32">
+    <path
+        android:pathData="M2,14.5v3M7,12.5v7M12,10v12M17,13v6M22,8v16M27,5v22M32,10.5v11M37,13.5v5M42,11.5v9M47,7v18M52,3v26M57,9v14M62,12.5v7M67,6v20M72,2v28M77,7.5v17M82,11.5v9M87,14v4M92,9.5v13M97,4v24M102,6.5v19M107,11v10M112,13v6M117,8.5v15M122,4.5v23M127,10v12M132,13.5v5M137,12v8M142,7.5v17M147,3.5v25M152,9.5v13M157,12.5v7M162,10.5v11M167,6.5v19M172,11.5v9M177,14v4M182,12.5v7M187,14.5v3"
+        android:strokeWidth="2"
+        android:strokeColor="@color/white"
+        android:strokeLineCap="round" />
+</vector>

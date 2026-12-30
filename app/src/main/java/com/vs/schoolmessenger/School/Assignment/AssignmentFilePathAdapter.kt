@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.google.android.material.imageview.ShapeableImageView
-import com.vs.schoolmessenger.Parent.Communication.UnifiedVoiceAdapter.ShimmerViewHolder
+import com.vs.schoolmessenger.Utils.ShimmerViewHolder
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.Assignment.Model.FilePath
 import com.vs.schoolmessenger.Utils.Constant

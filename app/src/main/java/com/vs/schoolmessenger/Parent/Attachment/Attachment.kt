@@ -30,14 +30,14 @@ import com.vs.schoolmessenger.Utils.keepContentAboveKeyboard
 import com.vs.schoolmessenger.Utils.openWith
 import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.Utils.takeChildOfNotification
-import com.vs.schoolmessenger.databinding.ParentAttachmentBinding
+import com.vs.schoolmessenger.databinding.ParentReceivedBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** The files the school sent for the chosen child; older ones come from the archive. */
-class Attachment : BaseActivity<ParentAttachmentBinding>() {
+class Attachment : BaseActivity<ParentReceivedBinding>() {
 
-    override fun getViewBinding(): ParentAttachmentBinding = ParentAttachmentBinding.inflate(layoutInflater)
+    override fun getViewBinding(): ParentReceivedBinding = ParentReceivedBinding.inflate(layoutInflater)
 
     private var appViewModel: App? = null
     private var accessToken = ""
@@ -78,7 +78,7 @@ class Attachment : BaseActivity<ParentAttachmentBinding>() {
 
     private fun setupList() {
         filter = ReadAndDateFilter(binding.lytFilter, onChange = ::showFiles)
-        binding.rvFiles.adapter = ConcatAdapter(fileAdapter, olderAdapter)
+        binding.rvReceived.adapter = ConcatAdapter(fileAdapter, olderAdapter)
         binding.lytNothing.lblNothing.updatePadding(bottom = resources.getDimensionPixelSize(R.dimen.eighteen))
         binding.lytNothing.ghostRows.show(GhostRows.FILES)
         binding.lytNothing.btnOlder.root.setOnClickListener { loadOlder() }
@@ -147,7 +147,7 @@ class Attachment : BaseActivity<ParentAttachmentBinding>() {
         binding.lytFilter.root.isVisible = files.isNotEmpty()
         showCounts()
         fileAdapter.show(found)
-        if (found.isNotEmpty()) showOnly(binding.rvFiles)
+        if (found.isNotEmpty()) showOnly(binding.rvReceived)
         else showNothing(if (files.isEmpty()) emptyMessage else getString(R.string.no_data_found))
     }
 
@@ -160,7 +160,7 @@ class Attachment : BaseActivity<ParentAttachmentBinding>() {
     }
 
     private fun showOnly(part: View?) {
-        listOf(binding.rvFiles, binding.lytNothing.root, binding.lytEmpty.root).forEach { it.isVisible = it === part }
+        listOf(binding.rvReceived, binding.lytNothing.root, binding.lytEmpty.root).forEach { it.isVisible = it === part }
     }
 
     private fun openFile(file: AttachmentDataReport) = FilesDetail.open(this, file, isForChild = true)
@@ -190,7 +190,7 @@ class Attachment : BaseActivity<ParentAttachmentBinding>() {
         val headerId = intent.getStringExtra(Constant.header_id) ?: return
         val index = files.indexOfFirst { it.header_id == headerId }
         if (index < 0) return
-        binding.rvFiles.scrollToPosition(index)
+        binding.rvReceived.scrollToPosition(index)
         fileAdapter.highlight(files[index])
         lifecycleScope.launch {
             delay(Constant.TIME_OUT)

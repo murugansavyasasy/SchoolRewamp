@@ -2613,4 +2613,8 @@
     <string name="sc_ls_file_missing">एक अटैचमेंट जोड़ें</string>
     <string name="sc_ls_text_missing">एक विवरण जोड़ें</string>
     <string name="sc_ls_completed">पूर्ण !</string>
+
+    <!-- Messages of the parent -->
+    <string name="sc_msg_not_found">कोई संदेश नहीं मिला</string>
+    <string name="sc_msg_pause_recording">रिकॉर्डिंग रोकें</string>
 </resources>

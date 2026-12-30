@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="172d07d2-764e-426a-baeb-caad9c6e1e86" />
+    <option name="activeSessionId" value="34f19e45-7805-479d-8958-3f7f8314a8fb" />
     <option name="openSessionIds">
       <list>
         <option value="77d6eeb1-d91e-4b63-96f1-a6893f5d5ff9" />
@@ -11,14 +11,14 @@
         <option value="1b49609f-b648-40c1-9131-d703f286916c" />
         <option value="154b3f33-c5e8-4c1b-81db-f374e74de0db" />
         <option value="8e24a424-054f-41ee-b859-cf803342d3fb" />
-        <option value="172d07d2-764e-426a-baeb-caad9c6e1e86" />
+        <option value="34f19e45-7805-479d-8958-3f7f8314a8fb" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
         <entry key="154b3f33-c5e8-4c1b-81db-f374e74de0db" value="/sessions/b12134ba-dfef-4f27-bb5a-8862115cd821" />
-        <entry key="172d07d2-764e-426a-baeb-caad9c6e1e86" value="/sessions/b634a496-107e-455e-adbf-ae5a4b53ee49" />
         <entry key="1b49609f-b648-40c1-9131-d703f286916c" value="/sessions/new" />
+        <entry key="34f19e45-7805-479d-8958-3f7f8314a8fb" value="/sessions/b634a496-107e-455e-adbf-ae5a4b53ee49" />
         <entry key="5b01dc61-a014-4423-a60c-c55eea549b7e" value="/sessions/3bffb586-d7cd-481f-b21a-04c18ad57410" />
         <entry key="77d6eeb1-d91e-4b63-96f1-a6893f5d5ff9" value="/sessions/d7884758-9931-457c-b5ca-efe33f5ba57f" />
         <entry key="8e24a424-054f-41ee-b859-cf803342d3fb" value="/sessions/d5bad59c-ba34-4ff9-9646-bed7a76a9891" />
@@ -29,8 +29,8 @@
     <option name="sessionTitles">
       <map>
         <entry key="154b3f33-c5e8-4c1b-81db-f374e74de0db" value="School and parent app screens" />
-        <entry key="172d07d2-764e-426a-baeb-caad9c6e1e86" value="SchoolChimes Android re-verification and UI modern" />
         <entry key="1b49609f-b648-40c1-9131-d703f286916c" value="Claude Code" />
+        <entry key="34f19e45-7805-479d-8958-3f7f8314a8fb" value="SchoolChimes Android re-verification and UI modern" />
         <entry key="5b01dc61-a014-4423-a60c-c55eea549b7e" value="AndroidManifest.xml library activity path error" />
         <entry key="77d6eeb1-d91e-4b63-96f1-a6893f5d5ff9" value="FeeDiscount.kt type dropdown and labels" />
         <entry key="8e24a424-054f-41ee-b859-cf803342d3fb" value="SchoolChimes Android re-verification and UI modern" />

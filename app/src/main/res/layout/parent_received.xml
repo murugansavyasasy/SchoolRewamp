@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Files of the parent: what the school sent for the child (Attachment) -->
+<!-- What the school sent for the child: Files (Attachment) and Messages (CommunicationParent) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -51,7 +51,7 @@
         android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvFiles"
+            android:id="@+id/rvReceived"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
@@ -59,7 +59,7 @@
             android:paddingBottom="@dimen/twenty_eight"
             android:visibility="gone"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_files_history"
+            tools:listitem="@layout/item_message"
             tools:visibility="visible" />
 
         <include

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Messages "Select from history" voice row (VoiceHistoryAdapter), redesign. The parent inbox keeps
-     history_from_voice_message.xml; this row carries the ids the staff adapter reads.
+<!-- Messages "Select from history" voice row (VoiceHistoryAdapter), redesign. This row carries the ids the staff adapter reads.
      Rows of the same month share one card: the adapter shows lblHistoryMonth on the first row of a month,
      sets lnrHistoryCard's top / middle / bottom / single background and hides the divider on the last row. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

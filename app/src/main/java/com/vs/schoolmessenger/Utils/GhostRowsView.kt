@@ -50,6 +50,9 @@ enum class GhostRows(
     /** LSRW: the four letters of a skill before the lines. */
     SKILLS(R.dimen.eighty_eight, listOf(0.7f, 0.56f, 0.8f, 0.62f, 0.74f), listOf(0.42f, 0.34f, 0.48f, 0.38f, 0.44f)),
 
+    /** Messages: the time, then a voice message with its play button, or the two lines of a text. */
+    MESSAGES(R.dimen.eighty_two, listOf(0.62f, 0.88f, 0.54f, 0.46f, 0.76f), listOf(0f, 0.62f, 0.38f, 0f, 0.48f)),
+
     /** Fees: two rows of three pages. */
     PAGES(R.dimen.zero, emptyList())
 }
@@ -69,6 +72,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
     )
     private val page = Path()
     private val fileSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_download_simple_bold)?.mutate()
+    private val playSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_play_fill)?.mutate()
     private val moveSign = ContextCompat.getDrawable(context, R.drawable.ic_sc_arrow_up_right)?.mutate()
 
     fun show(rows: GhostRows) {
@@ -94,6 +98,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
     private fun drawRow(canvas: Canvas, row: Int, top: Float, rowHeight: Float, alpha: Float) {
         val middle = top + rowHeight / 2
         val bottom = top + rowHeight
+        val hasDetail = rows.details.getOrElse(row) { 0f } > 0f
         use(R.color.sc_radio_ring, alpha)
         val start = when (rows) {
             GhostRows.FILES -> drawFoldedPage(canvas, middle)
@@ -101,11 +106,12 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
             GhostRows.BOOKS -> drawSpine(canvas, middle)
             GhostRows.LOANS -> drawMove(canvas, middle, isBack = row % 2 == 1)
             GhostRows.SKILLS -> drawLetterTiles(canvas, middle)
+            GhostRows.MESSAGES -> drawTime(canvas, middle, alpha, isVoice = !hasDetail)
             else -> gutter
         }
         val room = drawEnd(canvas, middle, end = width - gutter) - start
         val name = start + room * rows.names[row]
-        if (rows.details.isEmpty()) {
+        if (!hasDetail) {
             canvas.drawLine(start, middle, name, middle, outline)
         } else {
             val half = resources.getDimension(R.dimen.eight)
@@ -169,7 +175,7 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
                 start - gap
             }
 
-            GhostRows.FILES, GhostRows.TASKS, GhostRows.SKILLS, GhostRows.STOPS, GhostRows.PAGES -> end
+            GhostRows.FILES, GhostRows.TASKS, GhostRows.SKILLS, GhostRows.MESSAGES, GhostRows.STOPS, GhostRows.PAGES -> end
         }
     }
 
@@ -218,6 +224,21 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
             drawBox(canvas, start, middle + step / 2, start + tile, R.dimen.twenty, R.dimen.four)
         }
         return gutter + step + tile + resources.getDimension(R.dimen.fourteen)
+    }
+
+    /** The time in two lines, and the play button of a voice message. Returns where the lines after them start. */
+    private fun drawTime(canvas: Canvas, middle: Float, alpha: Float, isVoice: Boolean): Float {
+        val half = resources.getDimension(R.dimen.eight)
+        val start = gutter + resources.getDimension(R.dimen.fifty_eight)
+        canvas.drawLine(gutter, middle - half, gutter + resources.getDimension(R.dimen.thirty_eight), middle - half, outline)
+        use(R.color.sc_nav_hairline, alpha)
+        canvas.drawLine(gutter, middle + half, gutter + resources.getDimension(R.dimen.twenty_two), middle + half, outline)
+        use(R.color.sc_radio_ring, alpha)
+        if (!isVoice) return start
+        val radius = resources.getDimension(R.dimen.nineteen)
+        canvas.drawCircle(start + radius, middle, radius, outline)
+        drawSign(canvas, playSign, start + radius, middle)
+        return start + 2 * radius + resources.getDimension(R.dimen.twele)
     }
 
     private fun drawBox(
@@ -295,7 +316,9 @@ class GhostRowsView(context: Context, attrs: AttributeSet?) : View(context, attr
         const val MOST_FADED_STOP = 0.87f
         const val PAGES_IN_ROW = 3
         const val HALF_TURN = 180f
-        val ROWS_WITH_TOP_LINE = setOf(GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS)
+        val ROWS_WITH_TOP_LINE = setOf(
+            GhostRows.FILES, GhostRows.TASKS, GhostRows.BOOKS, GhostRows.LOANS, GhostRows.MESSAGES
+        )
         val PAGE_ALPHAS = listOf(1f, 0.9f, 0.8f, 0.55f, 0.42f, 0.3f)
     }
 }

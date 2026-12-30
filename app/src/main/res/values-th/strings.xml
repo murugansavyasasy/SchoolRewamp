@@ -2580,4 +2580,8 @@
     <string name="sc_ls_file_missing">เพิ่มไฟล์แนบ</string>
     <string name="sc_ls_text_missing">เพิ่มคำอธิบาย</string>
     <string name="sc_ls_completed">เสร็จสิ้น !</string>
+
+    <!-- Messages of the parent -->
+    <string name="sc_msg_not_found">ไม่พบข้อความ</string>
+    <string name="sc_msg_pause_recording">หยุดการบันทึกชั่วคราว</string>
 </resources>

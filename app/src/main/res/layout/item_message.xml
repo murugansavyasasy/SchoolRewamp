@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One voice or text message of the school, with its day above when it is the first of that day (MessageAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/sc_page_gutter"
+    android:paddingEnd="@dimen/sc_page_gutter">
+
+    <LinearLayout
+        android:id="@+id/lytDay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/eighteen"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/lblDay"
+            style="@style/SC.Text.Semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/twele"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="true"
+            android:textColor="@color/sc_primary_strong"
+            android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+            tools:text="01 Dec 2026" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="@dimen/one"
+            android:layout_weight="1"
+            android:background="@color/sc_nav_hairline" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/fourteen"
+        android:paddingBottom="@dimen/ten">
+
+        <LinearLayout
+            android:id="@+id/lytTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="@dimen/fifty_eight"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/eight"
+            tools:ignore="RtlSymmetry">
+
+            <TextView
+                android:id="@+id/lblClock"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="true"
+                android:lineHeight="@dimen/twenty_two_sp"
+                android:textSize="@dimen/fifteen_sp"
+                tools:text="09:30" />
+
+            <TextView
+                android:id="@+id/lblHalfOfDay"
+                style="@style/SC.Text.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineHeight="@dimen/sixteen_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/twele_point_five_sp"
+                tools:text="AM" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblEmergency"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/three"
+                android:drawablePadding="@dimen/six"
+                android:gravity="center_vertical"
+                android:includeFontPadding="true"
+                android:text="@string/emergency_voice"
+                android:textColor="@color/sc_danger"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/lytTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/lblTitle"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:includeFontPadding="true"
+                    android:lineHeight="@dimen/twenty_two_sp"
+                    tools:text="Fee reminder circular" />
+
+                <TextView
+                    android:id="@+id/lblNew"
+                    style="@style/SC.Text.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/ten"
+                    android:background="@drawable/sc_am_new_tag"
+                    android:includeFontPadding="true"
+                    android:paddingStart="@dimen/nine"
+                    android:paddingTop="@dimen/two"
+                    android:paddingEnd="@dimen/nine"
+                    android:paddingBottom="@dimen/two"
+                    android:text="@string/sc_am_new"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/twele_sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lblText"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/three"
+                android:lineHeight="@dimen/twenty_two_sp"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fifteen_sp"
+                tools:text="Dear Parent/Guardian, Kindly make the payment for the pending fee at the earliest." />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/lytVoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/eleven">
+
+                <FrameLayout
+                    android:id="@+id/btnPlay"
+                    android:layout_width="@dimen/fourty_eight"
+                    android:layout_height="@dimen/fourty_eight"
+                    android:background="@drawable/sc_lw_round"
+                    android:backgroundTint="@color/sc_primary_strong"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/imgPlay"
+                        android:layout_width="@dimen/eighteen"
+                        android:layout_height="@dimen/eighteen"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sc_play_fill"
+                        app:tint="@color/white" />
+
+                    <ProgressBar
+                        android:id="@+id/pbLoading"
+                        android:layout_width="@dimen/twenty_four"
+                        android:layout_height="@dimen/twenty_four"
+                        android:layout_gravity="center"
+                        android:indeterminateTint="@color/white"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <SeekBar
+                    android:id="@+id/skWave"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/fourty_eight"
+                    android:layout_marginStart="@dimen/fourteen"
+                    android:background="@null"
+                    android:contentDescription="@string/sc_msg_recording"
+                    android:maxHeight="@dimen/thirty_two"
+                    android:minHeight="@dimen/thirty_two"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:progressBackgroundTint="@color/sc_primary_disabled"
+                    android:progressDrawable="@drawable/sc_voice_wave_track"
+                    android:progressTint="@color/sc_primary_strong"
+                    android:splitTrack="false"
+                    android:thumb="@null"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0"
+                    app:layout_constraintStart_toEndOf="@id/btnPlay"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_max="@dimen/one_ninety"
+                    tools:progress="40" />
+
+                <TextView
+                    android:id="@+id/lblLength"
+                    style="@style/SC.Text.Medium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/five"
+                    android:fontFeatureSettings="tnum"
+                    android:lineHeight="@dimen/eighteen_sp"
+                    android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/skWave"
+                    app:layout_constraintTop_toBottomOf="@id/btnPlay"
+                    tools:text="00:04/00:10" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/lblSentBy"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/nine"
+                android:includeFontPadding="true"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/sc_lw_thirteen_point_five_sp"
+                tools:text="Posted By-bio_bharath" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

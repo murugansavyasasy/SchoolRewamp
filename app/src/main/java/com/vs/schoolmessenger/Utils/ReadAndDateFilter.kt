@@ -56,6 +56,14 @@ class ReadAndDateFilter(private val binding: LayoutReadDateFilterBinding, privat
         return day != null && from?.isAfter(day) != true && to?.isBefore(day) != true
     }
 
+    /** Shows all days, read and unread, again. */
+    fun reset() {
+        state = State.ALL
+        showState()
+        openDates(false)
+        onChange()
+    }
+
     fun showCounts(all: Int, unread: Int) = chips.forEach { (item, chip) ->
         val count = when (item) {
             State.ALL -> all
