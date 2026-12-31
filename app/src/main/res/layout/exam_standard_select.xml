@@ -1,375 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Class set analysis: year, class and student (ExamStandardActivity) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorPrimaryRadiant">
+    android:background="@color/white"
+    android:orientation="vertical">
 
-    <LinearLayout
-        android:id="@+id/lytHeader"
-        android:layout_width="@dimen/zero"
-        android:layout_height="wrap_content"
-        android:background="@color/PrimaryColor"
-        android:orientation="vertical"
-        android:paddingBottom="@dimen/fourty"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+    <View
+        android:id="@+id/statusBarBackground"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/white" />
 
-        <View
-            android:id="@+id/statusBarBackground"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/zero" />
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/school_side_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="@dimen/fifty"
-            android:paddingHorizontal="@dimen/ten">
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
 
-            <ImageView
-                android:id="@+id/imgBack"
-                android:layout_width="@dimen/fourty"
-                android:layout_height="@dimen/fourty"
-                android:layout_centerVertical="true"
-                android:padding="@dimen/eight"
-                android:src="@drawable/arrow_left_white" />
-
-            <RelativeLayout
-                android:id="@+id/rlaSpinner"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/sc_field_h"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:background="@drawable/bg_white_stroke">
-
-                <Spinner
-                    android:id="@+id/isAcademicSpinner"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:background="@null" />
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="@dimen/three"
-                    android:layout_toEndOf="@id/isAcademicSpinner"
-                    android:src="@drawable/ic_drop_down"
-                    app:tint="@color/white" />
-
-            </RelativeLayout>
-
-            <ImageView
-                android:id="@+id/toolbarSearchIcon"
-                android:layout_width="@dimen/thirty"
-                android:layout_height="@dimen/thirty"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/four"
-                android:layout_toStartOf="@id/rlaSpinner"
-                android:padding="@dimen/four"
-                android:visibility="invisible"
-                android:src="@drawable/ic_search" />
-
-            <TextView
-                android:id="@+id/txtTitle"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/eight"
-                android:layout_toEndOf="@id/imgBack"
-                android:layout_toStartOf="@id/toolbarSearchIcon"
-                android:textAlignment="viewStart"
-                android:text="@string/class_set_analysis"
-                android:textColor="@color/white"
-                android:textSize="@dimen/sixteen_sp" />
-
-        </RelativeLayout>
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="@dimen/ten"
-            android:paddingTop="@dimen/eight">
+            android:paddingStart="@dimen/sc_tablet_inset"
+            android:paddingEnd="@dimen/sc_tablet_inset"
+            android:paddingBottom="@dimen/twenty">
 
             <TextView
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/class_set_analysis"
-                android:textColor="@color/white"
-                android:textSize="@dimen/twenty_four_sp" />
-
-            <TextView
-                style="@style/CustomTextStylePoppinsRegular"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/two"
+                android:background="@color/communication_player_bg"
+                android:paddingStart="@dimen/sixteen"
+                android:paddingTop="@dimen/twele"
+                android:paddingEnd="@dimen/sixteen"
+                android:paddingBottom="@dimen/twele"
                 android:text="@string/select_the_class_and_student_to_get_started"
-                android:textColor="@color/white"
-                android:textSize="@dimen/thirteen_sp" />
-
-            <TextView
-                android:id="@+id/viewreporttext"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/eight"
-                android:text="@string/view_created_test"
-                android:textColor="@color/white"
-                android:visibility="gone"
+                android:textColor="@color/sc_ink_secondary"
                 android:textSize="@dimen/fourteen_sp" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/lytContent"
-        android:layout_width="@dimen/zero"
-        android:layout_height="@dimen/zero"
-        android:background="@drawable/rect_white_top_rounded"
-        android:layout_marginStart="@dimen/twenty"
-        android:layout_marginEnd="@dimen/twenty"
-        android:layout_marginBottom="@dimen/twenty"
-        android:layout_marginTop="@dimen/minus_twenty"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/lytHeader">
-
-        <include
-            android:id="@+id/stepIndicator"
-            layout="@layout/layout_step_indicator"
-            android:layout_width="@dimen/zero"
-            android:visibility="gone"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/sixteen"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/zero"
-            app:layout_constraintBottom_toTopOf="@id/btnContinue"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/stepIndicator">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/sixteen">
+                android:paddingStart="@dimen/sixteen"
+                android:paddingTop="@dimen/twele"
+                android:paddingEnd="@dimen/sixteen">
 
-                <!-- ===== Card 1: Select Standard & Section ===== -->
-                <androidx.cardview.widget.CardView
+                <include
+                    android:id="@+id/lytYear"
+                    layout="@layout/layout_year_row" />
+
+                <LinearLayout
+                    android:id="@+id/lytClass"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="@dimen/sixteen"
-                    app:cardElevation="@dimen/two">
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
-                    <LinearLayout
+                    <TextView
+                        style="@style/SC.Text.FormLabel"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/five">
+                        android:text="@string/select_standard_section" />
 
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                style="@style/CustomTextStylePoppinsBold"
-                                android:layout_width="@dimen/twenty_four"
-                                android:layout_height="@dimen/twenty_four"
-                                android:background="@drawable/circle_black"
-                                android:gravity="center"
-                                android:text="1"
-                                android:textColor="@color/white"
-                                android:textSize="@dimen/twele_sp" />
-
-                            <TextView
-                                style="@style/CustomTextStylePoppinsBold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/eight"
-                                android:text="@string/select_standard_amp_section"
-                                android:textColor="@color/black"
-                                android:textSize="@dimen/fifteen_sp" />
-                        </LinearLayout>
-
-                        <RelativeLayout
-                            android:id="@+id/lytStandardSectionDropdown"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/sc_field_h"
-                            android:layout_marginTop="@dimen/twele"
-                            android:background="@drawable/bg_dropdown_stroke_primary"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:paddingHorizontal="@dimen/fourteen">
-
-                            <TextView
-                                android:id="@+id/txtSelectedStandardSection"
-                                style="@style/CustomTextStylePoppinsMedium"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_centerVertical="true"
-                                android:textAlignment="viewStart"
-                                android:layout_toStartOf="@+id/imgDropdownChevron"
-                                android:text="@string/select_standard_section"
-                                android:textColor="@color/PrimaryColor"
-                                android:textSize="@dimen/fifteen_sp" />
-
-                            <ImageView
-                                android:id="@+id/imgDropdownChevron"
-                                android:layout_width="@dimen/eighteen"
-                                android:layout_height="@dimen/eighteen"
-                                android:layout_alignParentEnd="true"
-                                android:layout_centerVertical="true"
-                                android:src="@drawable/ic_drop_down"
-                                app:tint="@color/PrimaryColor" />
-
-                        </RelativeLayout>
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/sixteen"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="@dimen/sixteen"
-                    app:cardElevation="@dimen/two">
-
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/lblClass"
+                        style="@style/SC.Text.FormField.Dropdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/five">
+                        tools:text="III - A" />
 
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                style="@style/CustomTextStylePoppinsBold"
-                                android:layout_width="@dimen/twenty_four"
-                                android:layout_height="@dimen/twenty_four"
-                                android:background="@drawable/circle_black"
-                                android:gravity="center"
-                                android:text="2"
-                                android:textColor="@color/white"
-                                android:textSize="@dimen/twele_sp" />
-
-                            <TextView
-                                style="@style/CustomTextStylePoppinsBold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/eight"
-                                android:text="@string/select_student"
-                                android:textColor="@color/black"
-                                android:textSize="@dimen/fifteen_sp" />
-                        </LinearLayout>
-
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rcStudentList"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/twele"
-                            android:nestedScrollingEnabled="false" />
-
-                        <LinearLayout
-                            android:id="@+id/lytStudentEmpty"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/twele"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            android:visibility="gone">
-
-                            <TextView
-                                android:id="@+id/txtStudentNoData"
-                                style="@style/CustomTextStylePoppinsBold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textSize="@dimen/fifteen_sp" />
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
+                    <TextView
+                        style="@style/SC.Text.FormLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_student" />
+                </LinearLayout>
             </LinearLayout>
 
-        </androidx.core.widget.NestedScrollView>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvStudents"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_analysis_student" />
+
+            <include
+                android:id="@+id/lytEmpty"
+                layout="@layout/layout_quiz_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/sc_page_gutter"
+        android:paddingTop="@dimen/twele"
+        android:paddingEnd="@dimen/sc_page_gutter"
+        android:paddingBottom="@dimen/twele">
 
         <TextView
-            android:id="@+id/btnContinue"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fourty"
-            android:layout_marginStart="@dimen/sixteen"
-            android:layout_marginEnd="@dimen/sixteen"
-            android:layout_marginBottom="@dimen/eight"
-            android:background="@drawable/rect_primary_rounded"
-            android:gravity="center"
+            android:id="@+id/btnSelectSet"
+            style="@style/SC.Button"
+            android:layout_width="match_parent"
+            android:background="@drawable/sc_btn_primary_state"
             android:text="@string/select_set"
-            android:textColor="@color/white"
-            android:textSize="@dimen/fifteen_sp"
-            app:layout_constraintBottom_toTopOf="@id/btnAddTestMarks"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <LinearLayout
-            android:id="@+id/btnAddTestMarks"
-            android:layout_width="@dimen/zero"
-            android:layout_height="@dimen/fourty"
-            android:layout_marginStart="@dimen/sixteen"
-            android:layout_marginEnd="@dimen/sixteen"
-            android:layout_marginBottom="@dimen/ten"
-            android:background="@drawable/rect_primary_rounded"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <ImageView
-                android:layout_width="@dimen/eighteen"
-                android:layout_height="@dimen/eighteen"
-                android:layout_marginEnd="@dimen/eight"
-                android:src="@drawable/ic_add_circle_outline"
-                app:tint="@color/white" />
-
-            <TextView
-                android:id="@+id/tvAddTestMarks"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/add_test_marks"
-                android:textColor="@color/white"
-                android:textSize="@dimen/fifteen_sp" />
-
-        </LinearLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+            android:textColor="@color/sc_btn_primary_text" />
+    </FrameLayout>
+</LinearLayout>

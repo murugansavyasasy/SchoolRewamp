@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One activity of a class test, to read (ClassTestCardAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:layout_marginEnd="@dimen/fourteen"
+        android:background="@color/sc_nav_hairline" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/two"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/fourteen"
+            android:paddingBottom="@dimen/fourteen">
+
+            <TextView
+                android:id="@+id/lblName"
+                style="@style/SC.Text.Semibold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="1. Formula Test" />
+
+            <TextView
+                android:id="@+id/lblWhen"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="26-06-2026 | Forenoon" />
+
+            <TextView
+                android:id="@+id/lblMarks"
+                style="@style/SC.Text.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Max marks: 50 | Min marks: 18" />
+
+            <TextView
+                android:id="@+id/lblSyllabus"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/six"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Syllabus: Lesson 1 to Lesson 2" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btnRemove"
+            android:layout_width="@dimen/fourty_eight"
+            android:layout_height="@dimen/fourty_eight"
+            android:background="@drawable/sc_msg_round_ghost"
+            android:contentDescription="@string/remove"
+            android:padding="@dimen/fourteen"
+            android:src="@drawable/ic_sc_trash"
+            app:tint="@color/sc_danger" />
+    </LinearLayout>
+</LinearLayout>

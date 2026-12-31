@@ -1,75 +1,72 @@
 package com.vs.schoolmessenger.School.ClassTest.Report
 
-
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.ExamlistModel
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.SectionModeldata
+import com.vs.schoolmessenger.Utils.joinWithLine
 import com.vs.schoolmessenger.databinding.ItemExamReportBinding
-import com.vs.schoolmessenger.databinding.ItemSectionChipBinding
+import com.vs.schoolmessenger.databinding.ItemExamReportSectionBinding
 
+/** A card for each created class test, with its sections to open. */
 class ExamReportAdapter(
-    private val list: MutableList<ExamlistModel>,
-    private val context: Context,
-    private val onSectionClick: (ExamlistModel, SectionModeldata) -> Unit,
-    private val onDeleteClick: (ExamlistModel, Int) -> Unit
+    private val onOpen: (ExamlistModel, SectionModeldata) -> Unit,
+    private val onDelete: (ExamlistModel) -> Unit
 ) : RecyclerView.Adapter<ExamReportAdapter.ViewHolder>() {
 
-    inner class ViewHolder(val binding: ItemExamReportBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    class ViewHolder(val binding: ItemExamReportBinding) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemExamReportBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
-        return ViewHolder(binding)
-    }
+    private var tests = emptyList<ExamlistModel>()
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = list[position]
-
-        holder.binding.txtExamName.text = item.examName
-        holder.binding.txtsection.text =
-            "${context.getString(R.string.Standard)} : ${item.sections.firstOrNull()?.className ?: "-"}"
-        holder.binding.txtSentBy.text = "${context.getString(R.string.send_by)}: ${item.sentBy}"
-
-        holder.binding.imgDelete.visibility =
-            if (item.candelete) View.VISIBLE else View.GONE
-
-        holder.binding.flexSections.removeAllViews()
-        item.sections.forEach { section ->
-            val chipBinding = ItemSectionChipBinding.inflate(
-                LayoutInflater.from(holder.itemView.context),
-                holder.binding.flexSections,
-                false
-            )
-            chipBinding.txtSectionChip.text = "${context.getString(R.string.Section)} ${section.sectionName}"
-            chipBinding.txtSectionChip.setOnClickListener {
-                onSectionClick(item, section)
-            }
-            holder.binding.flexSections.addView(chipBinding.root)
-        }
-
-        holder.binding.imgDelete.setOnClickListener {
-            onDeleteClick(item, holder.bindingAdapterPosition)
-        }
-    }
-
-    override fun getItemCount(): Int = list.size
-    fun updateList(newList: List<ExamlistModel>) {
-        list.clear()
-        list.addAll(newList)
+    @SuppressLint("NotifyDataSetChanged") // the list is loaded as a whole
+    fun show(tests: List<ExamlistModel>) {
+        this.tests = tests
         notifyDataSetChanged()
     }
 
-    fun removeAt(position: Int) {
-        if (position in list.indices) {
-            list.removeAt(position)
-            notifyItemRemoved(position)
+    override fun getItemCount() = tests.size
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        ViewHolder(ItemExamReportBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.binding.run {
+        val test = tests[position]
+        val context = root.context
+        // Gson leaves the list null when the API does not send it
+        val sections = (test.sections as List<SectionModeldata>?).orEmpty()
+        lblTestName.text = test.examName
+        lblClass.showOrHide(
+            sections.firstOrNull()?.className?.let { "${context.getString(R.string.Standard).trim()} $it" }
+        )
+        val sender = test.sentBy?.takeIf { it.isNotBlank() }?.let { "${context.getString(R.string.send_by)}: $it" }
+        lblSent.showOrHide(context.joinWithLine(listOf(sender, leftToRight(test.sentOn))))
+        btnDelete.isVisible = test.candelete
+        btnDelete.setOnClickListener { onDelete(test) }
+
+        lytSections.removeAllViews()
+        sections.forEach { section ->
+            val row = ItemExamReportSectionBinding.inflate(LayoutInflater.from(context), lytSections, true)
+            row.lblSection.text = context.getString(R.string.section, section.sectionName)
+            row.lblInside.text = context.countsOf(section)
+            row.root.setOnClickListener { onOpen(test, section) }
         }
+    }
+
+    /** "2 subjects, 3 activities" */
+    private fun Context.countsOf(section: SectionModeldata): String {
+        val subjects = section.subjects.orEmpty()
+        val activities = subjects.sumOf { it.activities.orEmpty().size }
+        return getString(
+            R.string.sc_ct_subjects_and_tests,
+            resources.getQuantityString(R.plurals.sc_ct_subjects, subjects.size, subjects.size),
+            resources.getQuantityString(R.plurals.sc_ct_activities, activities, activities)
+        )
     }
 }

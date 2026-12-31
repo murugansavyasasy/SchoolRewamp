@@ -1,339 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One activity to test: name, date, session, marks and syllabus (ClassAdapter) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/eight"
-    android:background="@drawable/bg_test_form_inner"
     android:orientation="vertical"
-    android:padding="@dimen/ten">
+    android:paddingBottom="@dimen/sixteen">
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/one"
+        android:background="@color/sc_nav_hairline" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/fourteen"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="@dimen/twenty_eight"
-            android:layout_height="@dimen/twenty_eight"
-            app:cardBackgroundColor="@color/PrimaryColor"
-            app:cardCornerRadius="@dimen/fourteen"
-            app:cardElevation="@dimen/zero">
-
-            <TextView
-                android:id="@+id/txtTestNumber"
-                style="@style/CustomTextStylePoppinsBold"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="1"
-                android:textColor="@color/white"
-                android:textSize="@dimen/twele_sp" />
-        </androidx.cardview.widget.CardView>
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/four">
 
         <TextView
-            android:id="@+id/testlabel"
-            style="@style/CustomTextStylePoppinsBold"
-            android:layout_width="@dimen/zero"
+            android:id="@+id/lblNumber"
+            style="@style/SC.Text.Bold"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/eight"
             android:layout_weight="1"
-            android:text=""
-            android:textAlignment="viewStart"
-            android:textColor="@color/PrimaryColor"
-            android:textSize="@dimen/fourteen_sp" />
-
-        <ImageView
-            android:id="@+id/imgDeleteTest"
-            android:layout_width="@dimen/twenty"
-            android:layout_height="@dimen/twenty"
-            android:src="@drawable/delete_bin_12"
-            android:visibility="gone" />
+            android:textColor="@color/sc_primary_strong"
+            tools:text="Activity 1" />
 
         <TextView
-            android:id="@+id/removetext"
+            android:id="@+id/btnRemove"
+            style="@style/SC.Text.Semibold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/red"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:drawablePadding="@dimen/four"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/fourty_eight"
+            android:paddingStart="@dimen/twele"
             android:text="@string/remove"
-            android:visibility="gone"
-            style="@style/CustomTextStylePoppinsMedium"/>
-
-
+            tools:ignore="RtlSymmetry"
+            android:textColor="@color/sc_danger"
+            android:textSize="@dimen/fourteen_sp" />
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="wrap_content"
+    <TextView
+        style="@style/SC.Text.FormLabel"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:layout_width="@dimen/thirteen"
-            android:layout_height="@dimen/thirteen"
-            android:src="@drawable/ic_document"
-            android:tint="@color/light_gray_6" />
-
-        <TextView
-            style="@style/FieldLabel"
-            android:layout_marginStart="@dimen/four"
-            android:text="@string/activity_name" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/two"
-            android:text="*"
-            android:textColor="@color/red"
-            android:textStyle="bold"
-            android:textSize="@dimen/thirteen_sp" />
-    </LinearLayout>
+        android:layout_marginTop="@dimen/zero"
+        android:text="@string/sc_ct_activity_name" />
 
     <EditText
-        android:id="@+id/etExamName"
-        style="@style/FieldInput"
-        android:textAlignment="viewStart"
-        android:layout_marginBottom="@dimen/twele"
-        android:inputType="textCapSentences" />
+        android:id="@+id/edtName"
+        style="@style/SC.Text.FormField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_field_outline"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences|textMultiLine"
+        android:saveEnabled="false" />
+
+    <TextView
+        android:id="@+id/lblDateLabel"
+        style="@style/SC.Text.FormLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Date (Optional)" />
+
+    <TextView
+        android:id="@+id/lblDate"
+        style="@style/SC.Text.FormField.Dropdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/sc_field_outline"
+        android:hint="@string/select_date"
+        app:drawableEndCompat="@drawable/sc_atm_ic_calendar_blank" />
+
+    <TextView
+        style="@style/SC.Text.FormLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/session" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/twele"
+        android:background="@drawable/sc_segment_track"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:padding="@dimen/four">
+
+        <TextView
+            android:id="@+id/btnForenoon"
+            style="@style/SC.Text.SessionHalf"
+            android:text="@string/sc_ct_forenoon" />
+
+        <TextView
+            android:id="@+id/btnAfternoon"
+            style="@style/SC.Text.SessionHalf"
+            android:text="@string/sc_ct_afternoon" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytMarks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <LinearLayout
-            android:layout_width="@dimen/zero"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/eight"
             android:layout_weight="1"
             android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="@dimen/thirteen"
-                    android:layout_height="@dimen/thirteen"
-                    android:src="@drawable/ic_calendar"
-                    android:tint="@color/light_gray_6" />
-
-                <TextView
-                    style="@style/FieldLabel"
-                    android:layout_marginStart="@dimen/four"
-                    android:text="@string/activity_date" />
-            </LinearLayout>
 
             <TextView
-                android:id="@+id/tvTestDate"
+                style="@style/SC.Text.FormLabel"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fourty_one"
-                android:layout_marginTop="@dimen/four"
-                android:background="@drawable/input_field_bg"
-                android:gravity="center_vertical"
-                android:hint="@string/select_date"
-                android:textAlignment="viewStart"
-                android:paddingStart="@dimen/twele"
-                android:paddingEnd="@dimen/twele"
-                android:textColor="@color/color_1a1a2e"
-                android:textColorHint="@color/color_bdbdbd"
-                android:textSize="@dimen/thirteen_sp" />
+                android:layout_height="wrap_content"
+                android:text="@string/sc_ct_max_marks" />
+
+            <EditText
+                android:id="@+id/edtMax"
+                style="@style/SC.Text.FormField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sc_field_outline"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="9"
+                android:saveEnabled="false" />
         </LinearLayout>
 
-        <!-- Session column -->
         <LinearLayout
-            android:layout_width="@dimen/zero"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/twele"
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="@dimen/thirteen"
-                    android:layout_height="@dimen/thirteen"
-                    android:src="@drawable/clock_icon"
-                    android:tint="@color/light_gray_6" />
-
-                <TextView
-                    style="@style/FieldLabel"
-                    android:layout_marginStart="@dimen/four"
-                    android:text="@string/sessions_text" />
-            </LinearLayout>
-
-            <LinearLayout
+            <TextView
+                style="@style/SC.Text.FormLabel"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fourty_one"
-                android:layout_marginTop="@dimen/four"
-                android:orientation="horizontal">
+                android:layout_height="wrap_content"
+                android:text="@string/sc_ct_min_marks" />
 
-                <TextView
-                    android:id="@+id/btnSessionFN"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="@dimen/zero"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/session_toggle_bg"
-                    android:gravity="center"
-                    android:text="FN"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/eleven_sp" />
-
-                <View
-                    android:layout_width="@dimen/ten"
-                    android:layout_height="wrap_content" />
-
-                <TextView
-                    android:id="@+id/btnSessionAN"
-                    style="@style/CustomTextStylePoppinsMedium"
-                    android:layout_width="@dimen/zero"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/session_toggle_bg"
-                    android:gravity="center"
-                    android:text="AN"
-                    android:textColor="@color/clr_grey_dark"
-                    android:textSize="@dimen/eleven_sp" />
-            </LinearLayout>
+            <EditText
+                android:id="@+id/edtMin"
+                style="@style/SC.Text.FormField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sc_field_outline"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="9"
+                android:saveEnabled="false" />
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/lblError"
+        style="@style/SC.Text.FieldError"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/twele"
-        android:orientation="horizontal">
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle"
+        tools:visibility="visible"
+        tools:text="@string/min_marks_must_be_less_than_max_marks" />
 
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/eight"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="#"
-                    android:textColor="@color/light_gray_6"
-                    android:textSize="@dimen/twele_sp" />
-
-                <TextView
-                    style="@style/FieldLabel"
-                    android:layout_marginStart="@dimen/four"
-                    android:text="@string/max_marks_text" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/two"
-                    android:text="*"
-                    android:textColor="@color/red"
-                    android:textStyle="bold"
-                    android:textSize="@dimen/thirteen_sp" />
-            </LinearLayout>
-
-            <EditText
-                android:id="@+id/etMaxMarks"
-                style="@style/FieldInput"
-                android:textAlignment="viewStart"
-                android:layout_marginTop="@dimen/four"
-                android:inputType="numberDecimal"
-                android:text="" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="@dimen/zero"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="#"
-                    android:textColor="@color/light_gray_6"
-                    android:textSize="@dimen/twele_sp" />
-
-                <TextView
-                    style="@style/FieldLabel"
-                    android:layout_marginStart="@dimen/four"
-                    android:text="@string/min_marks" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/two"
-                    android:text="*"
-                    android:textColor="@color/red"
-                    android:textStyle="bold"
-                    android:textSize="@dimen/thirteen_sp" />
-            </LinearLayout>
-
-            <EditText
-                android:id="@+id/etMinMarks"
-                style="@style/FieldInput"
-                android:textAlignment="viewStart"
-                android:layout_marginTop="@dimen/four"
-                android:inputType="numberDecimal"
-                android:text="" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="wrap_content"
+    <TextView
+        android:id="@+id/lblSyllabusLabel"
+        style="@style/SC.Text.FormLabel"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:layout_width="@dimen/thirteen"
-            android:layout_height="@dimen/thirteen"
-            android:src="@drawable/book__2_"
-            android:tint="@color/light_gray_6"/>
-
-        <TextView
-            style="@style/FieldLabel"
-            android:layout_marginStart="@dimen/four"
-            android:text="@string/syllabus" />
-    </LinearLayout>
+        tools:text="Syllabus (Optional)" />
 
     <EditText
-        android:id="@+id/etSyllabus"
+        android:id="@+id/edtSyllabus"
+        style="@style/SC.Text.FormField"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/four"
-        android:background="@drawable/input_field_bg"
-        android:gravity="top|start"
-        android:minHeight="@dimen/seventy"
-        android:textAlignment="viewStart"
-        android:inputType="textMultiLine|textCapSentences"
-        android:paddingStart="@dimen/twele"
-        android:paddingTop="@dimen/eight"
-        android:paddingEnd="@dimen/twele"
-        android:textSize="@dimen/thirteen_sp" />
-
-
+        android:background="@drawable/sc_field_outline"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences|textMultiLine"
+        android:saveEnabled="false" />
 </LinearLayout>

@@ -1,184 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The activities to test in one subject of one section (ClassAdapter). A tap on the head opens it -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/twele"
+    android:background="@drawable/sc_pt_card"
+    android:elevation="@dimen/two"
     android:orientation="vertical"
-    android:layout_marginBottom="@dimen/eight">
+    android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+    android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+    tools:targetApi="p">
 
     <LinearLayout
+        android:id="@+id/lytHead"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/five"
-        android:layout_marginTop="@dimen/eight"
-        android:background="@drawable/bg_subject_card"
-        android:orientation="vertical">
+        android:background="?android:attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/fourteen">
 
         <LinearLayout
-            android:id="@+id/lytSubjectHeader"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/seventy_two"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/five">
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="@dimen/fourty_eight"
-                android:layout_height="@dimen/fourty_eight"
-                app:cardCornerRadius="@dimen/twenty_four"
-                app:cardElevation="@dimen/zero"
-                app:cardBackgroundColor="@color/PrimaryColor">
-                <ImageView
-                    android:layout_width="@dimen/twenty_two"
-                    android:layout_height="@dimen/twenty_two"
-                    android:layout_gravity="center"
-                    android:src="@drawable/bookimage" />
-            </androidx.cardview.widget.CardView>
-
-            <LinearLayout
-                android:layout_width="@dimen/zero"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/fourteen"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtSubjectName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="TAMIL"
-                    android:textColor="@color/color_202020"
-                    android:textSize="@dimen/fourteen_sp"
-                    style="@style/CustomTextStylePoppinsBold" />
-
-                <TextView
-                    android:id="@+id/txtSectionLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/two"
-                    android:text="Section B"
-                    android:textColor="@color/light_gray__2"
-                    android:textSize="@dimen/twele_sp" />
-            </LinearLayout>
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                android:id="@+id/txtActivityCount"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/thirty_four"
-                android:layout_marginEnd="@dimen/twele"
-                android:background="@drawable/bg_activity_badge"
-                android:gravity="center"
-                android:minWidth="@dimen/eighty_eight"
-                android:paddingHorizontal="@dimen/fourteen"
-                android:text=""
-                android:visibility="gone"
-                android:textColor="@color/color_5a66f5"
-                android:textSize="@dimen/twele_sp"
-                style="@style/CustomTextStylePoppinsBold" />
+                android:id="@+id/lblSubject"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/seventeen_sp"
+                tools:text="MATHS" />
 
-            <ImageView
-                android:id="@+id/imgCompleted"
-                android:layout_width="@dimen/twenty_four"
-                android:layout_height="@dimen/twenty_four"
-                android:layout_marginEnd="@dimen/twele"
-                android:src="@drawable/ic_check_circle_green"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/imgChevron"
-                android:layout_width="@dimen/twenty"
-                android:layout_height="@dimen/twenty"
-                android:src="@drawable/arrow_right_gray" />
+            <TextView
+                android:id="@+id/lblSection"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/three"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/fourteen_sp"
+                tools:text="Section A" />
         </LinearLayout>
 
-        <View
-            android:id="@+id/dividerExpanded"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/one"
-            android:background="@color/color_f0f0f0"
-            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/imgComplete"
+            android:layout_width="@dimen/twenty_two"
+            android:layout_height="@dimen/twenty_two"
+            android:layout_marginStart="@dimen/twele"
+            android:contentDescription="@string/completed"
+            android:src="@drawable/ic_sc_check_circle"
+            android:visibility="gone"
+            app:tint="@color/sc_success"
+            tools:visibility="visible" />
 
+        <ImageView
+            android:id="@+id/imgCaret"
+            android:layout_width="@dimen/eighteen"
+            android:layout_height="@dimen/eighteen"
+            android:layout_marginStart="@dimen/twele"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_sc_caret_down_bold"
+            app:tint="@color/sc_ink_secondary" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lytBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/fourteen"
+        android:paddingEnd="@dimen/fourteen"
+        android:paddingBottom="@dimen/fourteen">
+
+        <!-- the same subject of another section is filled already -->
         <LinearLayout
-            android:id="@+id/lytExpanded"
+            android:id="@+id/lytCopy"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_marginBottom="@dimen/twele"
+            android:background="@drawable/sc_nb_soft_r12"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/twele"
+            android:paddingTop="@dimen/four"
+            android:paddingEnd="@dimen/four"
+            android:paddingBottom="@dimen/four"
             android:visibility="gone"
-            android:paddingStart="@dimen/eight"
-            android:paddingEnd="@dimen/eight"
-            android:paddingBottom="@dimen/eight">
+            tools:visibility="visible">
 
             <LinearLayout
-                android:id="@+id/lytMergeBanner"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ten"
-                android:layout_marginBottom="@dimen/six"
-                android:background="@drawable/bg_merge_banner"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/twele"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="@dimen/zero"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/txtMergeTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text=""
-                        android:textColor="@color/lib_overdue_text"
-                        android:textSize="@dimen/thirteen_sp"
-                        style="@style/CustomTextStylePoppinsBold" />
-
-                    <TextView
-                        android:id="@+id/txtMergeSubtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/two"
-                        android:text="@string/fills_all_tests_from_that_subject_into_this_section"
-                        android:textColor="@color/color_92400e"
-                        android:textSize="@dimen/eleven_sp" />
-                </LinearLayout>
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/six"
+                android:paddingBottom="@dimen/six">
 
                 <TextView
-                    android:id="@+id/btnMerge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/thirty_six"
-                    android:layout_marginStart="@dimen/ten"
-                    android:background="@drawable/bg_merge_button"
-                    android:gravity="center"
-                    android:paddingStart="@dimen/sixteen"
-                    android:paddingEnd="@dimen/sixteen"
-                    android:text="@string/copy"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/thirteen_sp"
-                    style="@style/CustomTextStylePoppinsBold" />
+                    android:id="@+id/lblCopyFrom"
+                    style="@style/SC.Text.Semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/fourteen_sp"
+                    tools:text="Copy data from MATHS, Section A?" />
+
+                <TextView
+                    style="@style/SC.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/three"
+                    android:text="@string/fills_all_tests_from_that_subject_into_this_section"
+                    android:textColor="@color/sc_ink_secondary"
+                    android:textSize="@dimen/thirteen_sp" />
             </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/lytTestsContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-
             <TextView
-                android:id="@+id/btnAddTest"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/fourty_one"
-                android:layout_marginTop="@dimen/six"
-                android:layout_marginBottom="@dimen/four"
-                android:text="@string/add_activity"
-                android:gravity="center"
-                android:textColor="@color/PrimaryColor"
-                android:textSize="@dimen/fourteen_sp"
-                style="@style/CustomTextStylePoppinsBold"
-                android:background="@drawable/btn_dashed_border1" />
+                android:id="@+id/btnCopy"
+                style="@style/SC.Button"
+                android:layout_width="wrap_content"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:paddingStart="@dimen/fourteen"
+                android:paddingEnd="@dimen/fourteen"
+                android:text="@string/copy"
+                android:textColor="@color/sc_primary_strong" />
         </LinearLayout>
 
+        <!-- one item_test_form for each activity -->
+        <LinearLayout
+            android:id="@+id/lytActivities"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/btnAddActivity"
+            style="@style/SC.Button"
+            android:layout_width="match_parent"
+            android:background="@drawable/sc_pill_soft"
+            android:text="@string/add_activity"
+            android:textColor="@color/sc_primary_strong" />
     </LinearLayout>
 </LinearLayout>

@@ -1186,7 +1186,7 @@
     <string name="step_3_of_5">الخطوة 3 من 5</string>
     <string name="select_subject">اختر المادة</string>
     <string name="choose_subjects_to_include_in_the_test">اختر المواد التي تريد تضمينها في الاختبار</string>
-    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">**ملاحظة:** لن يتم احتساب هذه الاختبارات الصفية ودرجاتها في بطاقة التقرير والحسابات</string>
+    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">ملاحظة: لن يتم احتساب هذه الاختبارات الصفية ودرجاتها في بطاقة التقرير والحسابات</string>
     <string name="note_use_quot_ab_quot_for_absent_students_and_na_for_marks_that_are_not_applicable">ملاحظة: استخدم \"AB\" للطلاب الغائبين و NA للدرجات غير القابلة للتطبيق.</string>
     <string name="no_students_found">لم يتم العثور على طلاب</string>
     <string name="publish">نشر</string>
@@ -1330,7 +1330,7 @@
     <string name="select_the_class_and_student_to_get_started">اختر الصف والطالب للبدء.</string>
     <string name="select_standard_amp_section"><![CDATA[اختر الصف والقسم]]></string>
     <string name="select_student">اختر الطالب</string>
-    <string name="select_set">اختر المجموعة ›</string>
+    <string name="select_set">اختر المجموعة</string>
     <string name="please_select_a_standard_section"><![CDATA[يرجى اختيار الصف والقسم]]></string>
     <string name="please_select_a_student_to_continue">يرجى اختيار طالب للمتابعة</string>
     <string name="Admin_No">رقم الإدارة</string>
@@ -2698,6 +2698,11 @@
     <string name="sc_ct_pass">P</string>
     <string name="sc_ct_fail">F</string>
     <string name="sc_ct_absent">AB</string>
+    <string name="sc_ct_not_applicable">NA</string>
+    <string name="sc_ct_max_is">الدرجة القصوى هي %1$s</string>
+    <string name="sc_ct_not_a_mark">أدخل رقمًا أو AB أو NA</string>
+    <string name="sc_ct_activity_name">اسم النشاط</string>
+    <string name="sc_ct_all_dates">كل التواريخ</string>
     <plurals name="sc_ct_subjects">
         <item quantity="zero">%d مواد</item>
         <item quantity="one">مادة واحدة (%d)</item>

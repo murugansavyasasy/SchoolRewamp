@@ -1,299 +1,140 @@
 package com.vs.schoolmessenger.School.ClassTest.Report
 
-import android.view.View
+import android.content.Intent
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.School.ClassTest.Class.Models.ClassTestItem
 import com.vs.schoolmessenger.School.ClassTest.Class.Models.TestEntry
+import com.vs.schoolmessenger.School.ClassTest.ClassTestCardAdapter
+import com.vs.schoolmessenger.School.ClassTest.Report.DeleteClassTestExamModel.DeleteClassTestResponse
+import com.vs.schoolmessenger.School.ClassTest.Report.Model.ActivityModeldata
+import com.vs.schoolmessenger.School.ClassTest.Report.Model.ExamlistModelResponse
+import com.vs.schoolmessenger.School.ClassTest.Report.Model.SubjectModeldata
+import com.vs.schoolmessenger.School.ClassTest.UploadMarks.ClassUploadMarks
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Homework.HomeworkPopups
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.ExamMarksEnterBinding
 
-import android.app.AlertDialog
-import android.content.Intent
-import com.google.gson.JsonObject
-import com.vs.schoolmessenger.School.ClassTest.UploadMarks.ClassUploadMarks
-
-import com.vs.schoolmessenger.Utils.SharedPreference
-
+/** What is tested in one section of a created class test. Its button opens the marks of the students. */
 class ExamMarksEnterActivity : BaseActivity<ExamMarksEnterBinding>() {
 
+    override fun getViewBinding(): ExamMarksEnterBinding = ExamMarksEnterBinding.inflate(layoutInflater)
+
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    private var isStaffDetails: StaffDetails? = null
+    private var items = emptyList<ClassTestItem>()
+    private val cardAdapter = ClassTestCardAdapter { _, test -> askToDelete(test) }
 
-    private lateinit var adapter: ExamMarksEnterAdapter
-
-    private var pendingDeleteItemPos: Int = -1
-    private var pendingDeleteTestIndex: Int = -1
-
-    private var pendingDeleteWasLastTest: Boolean = false
-
-
-    override fun getViewBinding(): ExamMarksEnterBinding {
-        return ExamMarksEnterBinding.inflate(layoutInflater)
-    }
+    private val accessToken: String
+        get() = SharedPreference.getStaffDetails(this)?.access_token.orEmpty()
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
+        showParentHeader(
+            binding.toolbarLayout, binding.statusBarBackground, getString(R.string.view_test_enter_marks), isParent = false
         )
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-        binding.toolbarLayout.lblParentToolBar.text = getString(R.string.view_test_enter_marks)
+        binding.lblTestName.text = Constant.isExamName
+        binding.rvSubjects.adapter = cardAdapter
+        binding.btnEnterMarks.setOnClickListener { openMarks() }
 
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails?.access_token
-
-        loadSubjectData()
-        setupContinueButton()
-        observeDeleteResponse()
-        observeRefreshResponse()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (::adapter.isInitialized) {
-            adapter.notifyDataSetChanged()
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isputClassTestDelete?.observe(this, ::onDeleted)
+            it.isgetExamreportdetails?.observe(this, ::onLoaded)
         }
+        // the test and section were tapped in ExamReportActivity
+        showSubjects(Constant.isExamReportSubjects.orEmpty())
     }
 
-    private fun observeDeleteResponse() {
-        appViewModel!!.isputClassTestDelete?.observe(this) { response ->
-            if (response != null) {
-                if (response.status) {
-                    val wasLastTest = pendingDeleteWasLastTest
-                    showMessageDialog(response.message ?: "Deleted successfully") {
-                        if (wasLastTest) {
-                            onBackPressedDispatcher.onBackPressed()
-                        } else {
-                            refreshExamData()
-                        }
-                    }
-                } else {
-                    showMessageDialog(
-                        response.message
-                            ?: getString(R.string.something_went_wrong_please_try_again_later)
-                    )
-                }
-                pendingDeleteItemPos = -1
-                pendingDeleteTestIndex = -1
-                pendingDeleteWasLastTest = false
-            }
-        }
-    }
-
-    private fun refreshExamData() {
-        Constant.showLoading(this)
-        appViewModel!!.isgetExamreportdetails(
-            isToken = isAccessToken ?: "",
-            class_test_id = Constant.isSelectedClassTestId,
-            exam_date = "0",
-            academic_year_id = Constant.isUploadMarksSelectedAcademicID,
-            this
-        )
-    }
-
-    private fun observeRefreshResponse() {
-        appViewModel!!.isgetExamreportdetails?.observe(this) { response ->
-            Constant.hideLoading(this)
-
-            if (response == null || !response.status || response.data.isNullOrEmpty()) {
-                return@observe
-            }
-
-            val matchedExam = response.data.firstOrNull {
-                it.classTestId == Constant.isSelectedClassTestId
-            } ?: return@observe
-
-            val matchedSection = matchedExam.sections?.firstOrNull {
-                it.sectionId == Constant.isSelectedSectionId
-            } ?: return@observe
-
-            Constant.isExamReportSubjects = matchedSection.subjects
-
-            rebuildItemsFromSubjects(matchedSection.subjects)
-        }
-    }
-
-    private fun rebuildItemsFromSubjects(subjects: List<com.vs.schoolmessenger.School.ClassTest.Report.Model.SubjectModeldata>) {
-        if (subjects.isNullOrEmpty()) {
-            showError(getString(R.string.no_subjects_found_for_this_section))
-            return
-        }
-
-        val sectionLabel = getString(R.string.section, Constant.isSelectedSectionName)
-
-        val items = subjects.map { subject ->
+    private fun showSubjects(subjects: List<SubjectModeldata>) {
+        items = subjects.map { subject ->
             ClassTestItem(
-                subjectId = subject.subjectId,
-                subjectName = subject.subjectName,
-                sectionLabel = sectionLabel,
-                isExpanded = false,
-                tests = subject.activities.map { activity ->
-                    TestEntry(
-                        examName = activity.activityName,
-                        testDate = activity.examDate,
-                        session = activity.session,
-                        maxMarks = activity.maxMark,
-                        minMarks = activity.minMark,
-                        syllabus = activity.syllabus,
-                        classTestSubjectId = activity.classTestSubjectId,
-                        canDelete = activity.candelete
-                    )
-                }.toMutableList(),
+                subjectId = subject.subjectId, subjectName = subject.subjectName,
                 sectionId = Constant.isSelectedSectionId,
-                isMerged = false,
-                mergedSections = mutableListOf(),
-                mergedSectionIds = mutableListOf()
+                sectionLabel = getString(R.string.section, Constant.isSelectedSectionName),
+                tests = subject.activities.orEmpty().map(::toEntry).toMutableList()
             )
         }
-
-        if (::adapter.isInitialized) {
-            adapter.syncItems(items)
-            binding.rcClassList.visibility = View.VISIBLE
-            binding.lytList.visibility = View.GONE
-        } else {
-            buildAdapter(items)
+        cardAdapter.show(items)
+        binding.scrollTest.isVisible = items.isNotEmpty()
+        binding.btnEnterMarks.isEnabled = items.isNotEmpty()
+        binding.lytEmpty.root.isVisible = false
+        if (items.isEmpty()) {
+            binding.lytEmpty.showSign(getString(R.string.no_subjects_found_for_this_section), icon = R.drawable.ic_sc_exam_duo)
         }
     }
 
-    private fun onDeleteTestClicked(
-        item: ClassTestItem,
-        test: TestEntry,
-        testIndex: Int,
-        itemPos: Int
+    private fun toEntry(activity: ActivityModeldata) = TestEntry(
+        examName = activity.activityName.orEmpty(), testDate = activity.examDate.orEmpty(),
+        session = activity.session.orEmpty(), maxMarks = activity.maxMark.orEmpty(), minMarks = activity.minMark.orEmpty(),
+        syllabus = activity.syllabus.orEmpty(), classTestSubjectId = activity.classTestSubjectId, canDelete = activity.candelete
+    )
+
+    private fun openMarks() {
+        val activityIds = items.flatMap { it.tests }.mapNotNull { it.classTestSubjectId }.filter { it.isNotBlank() }
+        startActivity(
+            Intent(this, ClassUploadMarks::class.java)
+                .putExtra(Constant.CLASS_TEST_ID, Constant.isSelectedClassTestId)
+                .putExtra(Constant.SECTION_ID, Constant.isSelectedSectionId)
+                .putExtra(Constant.CLASS_TEST_SUBJECT_ID, activityIds.joinToString(","))
+                .putExtra(ClassUploadMarks.TEST_NAME, binding.lblTestName.text.toString())
+        )
+    }
+
+    // ------------------------------------------------------------- delete an activity
+
+    private fun askToDelete(test: TestEntry) = EventPopups.confirm(
+        this, R.string.are_you_sure_you_want_to_delete_this_activity, R.drawable.ic_sc_trash
     ) {
-        val activityId = test.classTestSubjectId
-
-        if (activityId.isNullOrBlank()) {
-            adapter.removeTestAt(itemPos, testIndex)
-            return
-        }
-
-        AlertDialog.Builder(this)
-            .setMessage(getString(R.string.are_you_sure_you_want_to_delete_this_activity))
-            .setCancelable(true)
-            .setPositiveButton(getString(R.string.delete)) { dialog, _ ->
-                dialog.dismiss()
-                pendingDeleteItemPos = itemPos
-                pendingDeleteTestIndex = testIndex
-                pendingDeleteWasLastTest = item.tests.count { it.examName.isNotBlank() } <= 1   // NEW
-
-                val jsonObject = JsonObject().apply {
-                    addProperty("class_test_subject_id", activityId)
-                }
-
-                appViewModel!!.isputClassTestDelete(
-                    isToken = isAccessToken ?: "",
-                    jsonObject = jsonObject,
-                    this
-                )
-            }
-            .setNegativeButton(getString(R.string.cancel)) { dialog, _ -> dialog.dismiss() }
-            .show()
+        Constant.showLoading(this)
+        val request = JsonObject().apply { addProperty("class_test_subject_id", test.classTestSubjectId) }
+        appViewModel?.isputClassTestDelete(accessToken, request, this)
     }
 
-    private fun showMessageDialog(message: String, onOkClick: (() -> Unit)? = null) {
-        AlertDialog.Builder(this)
-            .setMessage(message)
-            .setCancelable(false)
-            .setPositiveButton(getString(R.string.OK_2)) { dialog, _ ->
-                dialog.dismiss()
-                onOkClick?.invoke()
-            }
-            .show()
-    }
-
-    private fun loadSubjectData() {
-        binding.examHeader.text = Constant.isExamName
-
-        val subjects = Constant.isExamReportSubjects
-        if (subjects.isNullOrEmpty()) {
-            showError(getString(R.string.no_subjects_found_for_this_section))
+    private fun onDeleted(answer: DeleteClassTestResponse?) {
+        Constant.hideLoading(this)
+        if (answer?.status != true) {
+            EventPopups.failed(this, answer?.message) {}
             return
         }
+        val wasLast = items.sumOf { it.tests.size } <= 1
+        HomeworkPopups.success(this, answer.message, { EventPopups.showSign(it, R.drawable.ic_sc_trash) }) {
+            if (wasLast) onBackPressed() else loadTest()
+        }
+    }
 
-        val sectionLabel = getString(R.string.section, Constant.isSelectedSectionName)
+    private fun loadTest() {
+        Constant.showLoading(this)
+        appViewModel?.isgetExamreportdetails(
+            accessToken, Constant.isSelectedClassTestId, ANY_DATE, Constant.isUploadMarksSelectedAcademicID, this
+        )
+    }
 
-        val items = subjects.map { subject ->
-            ClassTestItem(
-                subjectId = subject.subjectId,
-                subjectName = subject.subjectName,
-                sectionLabel = sectionLabel,
-                isExpanded = false,
-                tests = subject.activities.map { activity ->
-                    TestEntry(
-                        examName = activity.activityName,
-                        testDate = activity.examDate,
-                        session = activity.session,
-                        maxMarks = activity.maxMark,
-                        minMarks = activity.minMark,
-                        syllabus = activity.syllabus,
-                        classTestSubjectId = activity.classTestSubjectId,
-                        canDelete = activity.candelete
-                    )
-                }.toMutableList(),
-                sectionId = Constant.isSelectedSectionId,
-                isMerged = false,
-                mergedSections = mutableListOf(),
-                mergedSectionIds = mutableListOf()
+    private fun onLoaded(answer: ExamlistModelResponse?) {
+        Constant.hideLoading(this)
+        if (answer == null) {
+            binding.scrollTest.isVisible = false
+            binding.btnEnterMarks.isEnabled = false
+            binding.lytEmpty.showSign(
+                getString(R.string.something_went_wrong_please_try_again_later), icon = R.drawable.ic_sc_exam_duo,
+                onTryAgain = ::loadTest
             )
+            return
         }
-
-        buildAdapter(items)
+        val section = answer.data.orEmpty().firstOrNull { it.classTestId == Constant.isSelectedClassTestId }
+            ?.sections?.firstOrNull { it.sectionId == Constant.isSelectedSectionId }
+        Constant.isExamReportSubjects = section?.subjects
+        showSubjects(section?.subjects.orEmpty())
     }
 
-    private fun buildAdapter(items: List<ClassTestItem>) {
-        items.firstOrNull()?.isExpanded = true
-
-        adapter = ExamMarksEnterAdapter(items.toMutableList(),this) { item, test, testIndex, itemPos ->
-            onDeleteTestClicked(item, test, testIndex, itemPos)
-        }
-        binding.rcClassList.apply {
-            layoutManager = LinearLayoutManager(context)
-            adapter = this@ExamMarksEnterActivity.adapter
-        }
-        binding.rcClassList.visibility = View.VISIBLE
-        binding.lytList.visibility = View.GONE
-    }
-
-    private fun setupContinueButton() {
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-
-        binding.btnContinue.setOnClickListener {
-            val classTestSubjectIds = getAllClassTestSubjectIds()
-            val globalexamname = Constant.isExamName
-
-            val intent = Intent(this, ClassUploadMarks::class.java).apply {
-                putExtra(Constant.CLASS_TEST_ID, Constant.isSelectedClassTestId)
-                putExtra(Constant.SECTION_ID, Constant.isSelectedSectionId)
-                putExtra(Constant.CLASS_TEST_SUBJECT_ID, classTestSubjectIds)
-                putExtra(Constant.isExamName, globalexamname)
-            }
-            startActivity(intent)
-        }
-    }
-
-    private fun getAllClassTestSubjectIds(): String {
-        val subjects = Constant.isExamReportSubjects ?: return ""
-
-        return subjects
-            .flatMap { it.activities }
-            .mapNotNull { it.classTestSubjectId }
-            .filter { it.isNotBlank() }
-            .joinToString(",")
-    }
-
-    private fun showError(message: String) {
-        binding.rcClassList.visibility = View.GONE
-        binding.lytList.visibility = View.VISIBLE
-        binding.txtNoData.text = message
+    private companion object {
+        const val ANY_DATE = "0"
     }
 }

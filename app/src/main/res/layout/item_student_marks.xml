@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One student with a field for each activity (ClassUploadMarksAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/twele"
+    android:background="@drawable/sc_pt_card"
+    android:elevation="@dimen/two"
+    android:orientation="vertical"
+    android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+    android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+    android:paddingStart="@dimen/eight"
+    android:paddingTop="@dimen/fourteen"
+    android:paddingEnd="@dimen/eight"
+    android:paddingBottom="@dimen/eight"
+    tools:targetApi="p">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/six"
+        android:paddingEnd="@dimen/six"
+        android:paddingBottom="@dimen/four">
+
+        <TextView
+            android:id="@+id/lblInitials"
+            style="@style/SC.Text.Bold"
+            android:layout_width="@dimen/fourty_two"
+            android:layout_height="@dimen/fourty_two"
+            android:layout_marginEnd="@dimen/twele"
+            android:background="@drawable/sc_ob_oval"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:textAlignment="center"
+            android:textSize="@dimen/fourteen_sp"
+            tools:text="SG" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Sathish G" />
+
+            <TextView
+                android:id="@+id/lblNumbers"
+                style="@style/SC.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/three"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                tools:text="Roll no: 5 | Admission no: SS-97" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.flexbox.FlexboxLayout
+        android:id="@+id/lytMarks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:alignItems="flex_start"
+        app:flexWrap="wrap" />
+</LinearLayout>

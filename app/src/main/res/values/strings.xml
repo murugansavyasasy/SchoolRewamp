@@ -1034,7 +1034,7 @@
     <string name="max_mark_exceeded_please_correct_the_marks">⚠️ Max mark exceeded:\n%1$s\n\nPlease correct the marks.</string>
     <string name="invalid_mark_values_found_please_correct_them">⚠️ Invalid mark values found:\n%1$s\n\nPlease correct them.</string>
     <string name="max_mark">"Max mark : "</string>
-    <string name="are_you_want_to_save_the_marks">Are you want to save the marks</string>
+    <string name="are_you_want_to_save_the_marks">Do you want to save the marks?</string>
     <string name="failed_to_process_marksheet">Failed to process marksheet</string>
     <string name="max_mark_is">Max mark is %1$d</string>
     <string name="existing_marks_differ_from_the_newly_uploaded_data">Existing marks differ from the newly uploaded data.</string>
@@ -1206,7 +1206,7 @@
     <string name="step_3_of_5">Step 3 of 5</string>
     <string name="select_subject">Select Subject</string>
     <string name="choose_subjects_to_include_in_the_test">Choose subjects to include in the test</string>
-    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">**Note:**These class tests and its marks will not be considered for report card and calculations</string>
+    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">Note: These class tests and its marks will not be considered for report card and calculations</string>
     <string name="note_use_quot_ab_quot_for_absent_students_and_na_for_marks_that_are_not_applicable">Note: Use \"AB\" for absent students and NA for marks that are not applicable.</string>
     <string name="no_students_found">No students found</string>
     <string name="publish">Publish</string>
@@ -1335,7 +1335,7 @@
     <string name="select_the_class_and_student_to_get_started">Select the class and student to get started.</string>
     <string name="select_standard_amp_section"><![CDATA[Select Standard & Section]]></string>
     <string name="select_student">Select Student</string>
-    <string name="select_set">Select set ›</string>
+    <string name="select_set">Select set</string>
     <string name="please_select_a_standard_section"><![CDATA[Please select a standard & section]]></string>
     <string name="please_select_a_student_to_continue">Please select a student to continue</string>
     <string name="Admin_No">Admin No</string>
@@ -2619,6 +2619,11 @@
     <string name="sc_ct_pass">P</string>
     <string name="sc_ct_fail">F</string>
     <string name="sc_ct_absent">AB</string>
+    <string name="sc_ct_not_applicable">NA</string>
+    <string name="sc_ct_max_is">Max mark is %1$s</string>
+    <string name="sc_ct_not_a_mark">Enter a number, AB or NA</string>
+    <string name="sc_ct_activity_name">Activity name</string>
+    <string name="sc_ct_all_dates">All dates</string>
     <plurals name="sc_ct_subjects">
         <item quantity="one">%d subject</item>
         <item quantity="other">%d subjects</item>

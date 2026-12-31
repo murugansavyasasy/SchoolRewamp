@@ -562,17 +562,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<Subjectlistresponse?>, response: Response<Subjectlistresponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isSectionwisesubjectsdetail.postValue(response.body())
-                        }
-                    } else {
-                        isSectionwisesubjectsdetail.postValue(null)
-                    }
+                    isSectionwisesubjectsdetail.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<Subjectlistresponse?>, t: Throwable) {
@@ -636,17 +626,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<CreateClassTestResponse?>, response: Response<CreateClassTestResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isCreateClasstest.postValue(response.body())
-                        }
-                    } else {
-                        isCreateClasstest.postValue(null)
-                    }
+                    isCreateClasstest.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<CreateClassTestResponse?>, t: Throwable) {
@@ -669,17 +649,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<ExamlistModelResponse?>, response: Response<ExamlistModelResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isgetExamreportdetails.postValue(response.body())
-                        }
-                    } else {
-                        isgetExamreportdetails.postValue(null)
-                    }
+                    isgetExamreportdetails.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<ExamlistModelResponse?>, t: Throwable) {
@@ -700,17 +670,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<ExamTestDeleteResponse?>, response: Response<ExamTestDeleteResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isputExamDelete.postValue(response.body())
-                        }
-                    } else {
-                        isputExamDelete.postValue(null)
-                    }
+                    isputExamDelete.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<ExamTestDeleteResponse?>, t: Throwable) {
@@ -731,17 +691,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<DeleteClassTestResponse?>, response: Response<DeleteClassTestResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isputClassTestDelete.postValue(response.body())
-                        }
-                    } else {
-                        isputClassTestDelete.postValue(null)
-                    }
+                    isputClassTestDelete.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<DeleteClassTestResponse?>, t: Throwable) {
@@ -763,17 +713,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<ClassEntryMarkResponse?>, response: Response<ClassEntryMarkResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isexamDetailsMark.postValue(response.body())
-                        }
-                    } else {
-                        isexamDetailsMark.postValue(null)
-                    }
+                    isexamDetailsMark.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<ClassEntryMarkResponse?>, t: Throwable) {
@@ -795,17 +735,7 @@ class SchoolServicesTwo {
                 override fun onResponse(
                     call: Call<UploadMarksClassEntryResponse?>, response: Response<UploadMarksClassEntryResponse?>
                 ) {
-                    Log.d(
-                        "getParentHostelDashboard", response.code().toString() + " - " + response.toString()
-                    )
-                    if (response.code() == 200) {
-                        if (response.body() != null) {
-                            val status = response.body()!!.status
-                            isexamdetailsmarkpost.postValue(response.body())
-                        }
-                    } else {
-                        isexamdetailsmarkpost.postValue(null)
-                    }
+                    isexamdetailsmarkpost.postValue(response.body().takeIf { response.code() == 200 })
                 }
 
                 override fun onFailure(call: Call<UploadMarksClassEntryResponse?>, t: Throwable) {

@@ -696,4 +696,40 @@
         <item name="drawableStartCompat">@drawable/sc_radio_hollow</item>
         <item name="android:foreground">?selectableItemBackground</item>
     </style>
+
+    <!-- One of the steps over a form; filled when it is reached (ClassTestStepActivity) -->
+    <style name="SC.StepBar" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/four</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/four</item>
+        <item name="android:layout_marginEnd">@dimen/four</item>
+        <item name="android:background">@drawable/sc_msg_step_bar</item>
+        <item name="android:backgroundTint">@color/sc_tile_stroke</item>
+    </style>
+
+    <!-- A link to another page, with an icon -->
+    <style name="SC.Text.PageLink" parent="SC.Text.Link">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">@dimen/twenty</item>
+        <item name="android:background">?selectableItemBackground</item>
+        <item name="android:drawablePadding">@dimen/six</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/fourty_eight</item>
+    </style>
+
+    <!-- Forenoon or afternoon inside sc_segment_track -->
+    <style name="SC.Text.SessionHalf" parent="SC.Text.Semibold">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/sc_segment_state</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/fourty_eight</item>
+        <item name="android:padding">@dimen/six</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textColor">@color/sc_segment_text</item>
+        <item name="android:textSize">@dimen/fifteen_sp</item>
+    </style>
 </resources>

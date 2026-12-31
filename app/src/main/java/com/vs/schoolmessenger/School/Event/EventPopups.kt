@@ -38,7 +38,10 @@ object EventPopups {
     fun confirm(
         activity: Activity, @StringRes question: Int, @DrawableRes icon: Int = R.drawable.ic_sc_paper_plane_tilt_bold,
         onYes: () -> Unit
-    ) = ask(activity, onYes, icon) { popup -> popup.lblPopupText.setText(question) }
+    ) = confirm(activity, activity.getString(question), icon, onYes)
+
+    fun confirm(activity: Activity, question: String, @DrawableRes icon: Int, onYes: () -> Unit) =
+        ask(activity, onYes, icon) { popup -> popup.lblPopupText.text = question }
 
     private fun ask(
         activity: Activity, onYes: () -> Unit, @DrawableRes icon: Int = R.drawable.ic_sc_paper_plane_tilt_bold,

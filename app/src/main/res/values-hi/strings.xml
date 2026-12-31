@@ -1186,7 +1186,7 @@
     <string name="step_3_of_5">चरण 3 / 5</string>
     <string name="select_subject">विषय चुनें</string>
     <string name="choose_subjects_to_include_in_the_test">परीक्षण में शामिल करने के लिए विषय चुनें</string>
-    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">**नोट:** ये कक्षा परीक्षण और उनके अंक रिपोर्ट कार्ड और गणनाओं में शामिल नहीं किए जाएंगे</string>
+    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">नोट: ये कक्षा परीक्षण और उनके अंक रिपोर्ट कार्ड और गणनाओं में शामिल नहीं किए जाएंगे</string>
     <string name="note_use_quot_ab_quot_for_absent_students_and_na_for_marks_that_are_not_applicable">नोट: अनुपस्थित छात्रों के लिए \"AB\" और लागू न होने वाले अंकों के लिए NA का उपयोग करें।</string>
     <string name="no_students_found">कोई छात्र नहीं मिला</string>
     <string name="publish">प्रकाशित करें</string>
@@ -1330,7 +1330,7 @@
     <string name="select_the_class_and_student_to_get_started">शुरू करने के लिए कक्षा और छात्र चुनें।</string>
     <string name="select_standard_amp_section"><![CDATA[कक्षा और अनुभाग चुनें]]></string>
     <string name="select_student">छात्र चुनें</string>
-    <string name="select_set">सेट चुनें ›</string>
+    <string name="select_set">सेट चुनें</string>
     <string name="please_select_a_standard_section"><![CDATA[कृपया कक्षा और अनुभाग चुनें]]></string>
     <string name="please_select_a_student_to_continue">जारी रखने के लिए कृपया एक छात्र चुनें</string>
     <string name="Admin_No">प्रशासन संख्या</string>
@@ -2586,6 +2586,11 @@
     <string name="sc_ct_pass">P</string>
     <string name="sc_ct_fail">F</string>
     <string name="sc_ct_absent">AB</string>
+    <string name="sc_ct_not_applicable">NA</string>
+    <string name="sc_ct_max_is">अधिकतम अंक %1$s है</string>
+    <string name="sc_ct_not_a_mark">संख्या, AB या NA दर्ज करें</string>
+    <string name="sc_ct_activity_name">गतिविधि का नाम</string>
+    <string name="sc_ct_all_dates">सभी तारीखें</string>
     <plurals name="sc_ct_subjects">
         <item quantity="one">%d विषय</item>
         <item quantity="other">%d विषय</item>

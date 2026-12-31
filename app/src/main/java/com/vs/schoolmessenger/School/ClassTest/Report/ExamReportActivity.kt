@@ -1,307 +1,167 @@
 package com.vs.schoolmessenger.School.ClassTest.Report
 
 import android.content.Intent
-import android.content.res.Configuration
-import android.graphics.Color
-import androidx.appcompat.app.AlertDialog
-import android.util.Log
-import android.view.View
-import android.widget.AdapterView
-import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.vs.schoolmessenger.Auth.Base.BaseActivity
-import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.StaffDetails
-import com.vs.schoolmessenger.CommonScreens.RecipientDataClasses.AcademicYear
-import com.vs.schoolmessenger.CommonScreens.SchoolList.NewAcademicYearAdapter
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.App
+import com.vs.schoolmessenger.School.ClassTest.Report.ExamTestDeleteModel.ExamTestDeleteResponse
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.ExamlistModel
+import com.vs.schoolmessenger.School.ClassTest.Report.Model.ExamlistModelResponse
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.SectionModeldata
-import com.vs.schoolmessenger.Utils.ScDatePickerDialog
+import com.vs.schoolmessenger.School.ClassTest.pickYear
+import com.vs.schoolmessenger.School.Event.EventPopups
+import com.vs.schoolmessenger.School.Homework.HomeworkPopups
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.QuizExam.showSign
 import com.vs.schoolmessenger.Utils.Constant
+import com.vs.schoolmessenger.Utils.LatestRequest
+import com.vs.schoolmessenger.Utils.ScDatePickerDialog
 import com.vs.schoolmessenger.Utils.SharedPreference
+import com.vs.schoolmessenger.Utils.showParentHeader
 import com.vs.schoolmessenger.databinding.ExamReportListBinding
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+/** The class tests that were created, of one year. A section opens its activities and marks. */
 class ExamReportActivity : BaseActivity<ExamReportListBinding>() {
 
+    private data class Filter(val yearId: Int, val day: Calendar?)
+
+    override fun getViewBinding(): ExamReportListBinding = ExamReportListBinding.inflate(layoutInflater)
+
     private var appViewModel: App? = null
-    private var isAccessToken: String? = null
-    var isAcademicYear: List<AcademicYear>? = null
-    var isAcademicYearId = -1
-    var isCurrentAcademicYear = true
-    private var isStaffDetails: StaffDetails? = null
+    private var filter: Filter? = null
+    private var tests = emptyList<ExamlistModel>()
+    private var deletedId: String? = null
+    private var wasPaused = false
 
-    private lateinit var adapter: ExamReportAdapter
-    private val examListData = mutableListOf<ExamlistModel>()
+    private val testAdapter = ExamReportAdapter(::openSection, ::askToDelete)
+    private val testsRequest = LatestRequest(::loadTests)
 
-    private var selectedExamDate: String = "0"
-
-    private var hasUserInteracted = false
-
-    private val defaultClassTestId = "0"
-
-    private var pendingDeleteId: String? = null
-    private val apiDateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH)
-    private val displayDateFormat = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
-
-    private var isFirstResume = true
-
-    override fun getViewBinding(): ExamReportListBinding {
-        return ExamReportListBinding.inflate(layoutInflater)
-    }
+    private val accessToken: String
+        get() = SharedPreference.getStaffDetails(this)?.access_token.orEmpty()
 
     override fun setupViews() {
         super.setupViews()
-        isToolBarPrimarySchool(
-            mainViewId = R.id.main,
-            statusBarBgView = binding.statusBarBackground
+        showParentHeader(
+            binding.toolbarLayout, binding.statusBarBackground, getString(R.string.view_created_test_list), isParent = false
         )
-        binding.toolbarLayout.imgBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
-        binding.toolbarLayout.lblParentToolBar.text = getString(R.string.view_created_test_list)
-        binding.toolbarLayout.lblExamCount.visibility = View.VISIBLE
-        setupRecyclerView()
-        setupViewModel()
-        setupDateFilter()
+        binding.rvTests.adapter = testAdapter
+        binding.lytDate.stackOnLargeText()
+        binding.lblDate.setOnClickListener { pickDay() }
+        binding.btnAllDates.setOnClickListener { showDay(null) }
 
-
-        appViewModel!!.isputExamDelete?.observe(this) { response ->
-            if (response != null) {
-
-                if (response.status) {
-
-                    val index = examListData.indexOfFirst {
-                        it.classTestId == pendingDeleteId
-                    }
-
-                    showMessageDialog(
-                        response.message ?: "Exam deleted successfully."
-                    ) {
-                        if (index != -1) {
-                            adapter.removeAt(index)
-                            updateExamCountBadge(examListData.size)
-                        }
-                    }
-
-                } else {
-
-                    showMessageDialog(
-                        response.message
-                            ?: getString(R.string.something_went_wrong_please_try_again_later)
-                    )
-                }
-
-                pendingDeleteId = null
-            }
+        appViewModel = ViewModelProvider(this)[App::class.java].also {
+            it.init()
+            it.isgetExamreportdetails?.observe(this, ::onLoaded)
+            it.isputExamDelete?.observe(this, ::onDeleted)
         }
-
+        val hasYear = binding.lytYear.pickYear { show(Filter(it.id, filter?.day)) }
+        if (!hasYear) binding.lytEmpty.showSign(getString(R.string.no_data_available), icon = R.drawable.ic_sc_exam_duo)
     }
 
-    private fun updateExamCountBadge(count: Int) {
-        binding.toolbarLayout.lblExamCount.text =
-            "$count ${if (count == 1) getString(R.string.test) else getString(R.string.tests)}"
+    /** Marks or activities may have changed on the pages behind this one. */
+    override fun onResume() {
+        super.onResume()
+        if (wasPaused) filter?.let(::show)
+        wasPaused = false
     }
 
-
-    private fun setupRecyclerView() {
-        adapter = ExamReportAdapter(
-            list = examListData,
-            this,
-            onSectionClick = { classTest, section ->
-                openMarksEntry(classTest, section)
-            },
-            onDeleteClick = { classTest, position ->
-                showDeleteConfirmationDialog(classTest, position)
-            }
-        )
-        binding.rcyexamlist.layoutManager = LinearLayoutManager(this)
-        binding.rcyexamlist.adapter = adapter
+    override fun onPause() {
+        super.onPause()
+        wasPaused = true
     }
 
-    private fun showDeleteConfirmationDialog(
-        classTest: ExamlistModel,
-        position: Int
-    ) {
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.delete_exam))
-            .setMessage(getString(R.string.are_you_sure_you_want_to_delete, classTest.examName))
-            .setCancelable(false)
-            .setPositiveButton(getString(R.string.yes)) { dialog, _ ->
-                dialog.dismiss()
-                deleteClassTest(classTest, position)
-            }
-            .setNegativeButton(getString(R.string.no)) { dialog, _ ->
-                dialog.dismiss()
-            }
-            .show()
+    private fun show(filter: Filter) {
+        this.filter = filter
+        testsRequest.ask(filter)
     }
 
-    private fun deleteClassTest(
-        classTest: ExamlistModel,
-        position: Int
-    ) {
-        pendingDeleteId = classTest.classTestId
+    private fun loadTests(filter: Filter) {
+        Constant.showLoading(this)
+        val date = filter.day?.let { SimpleDateFormat(API_DATE, Locale.ENGLISH).format(it.time) } ?: ALL
+        appViewModel?.isgetExamreportdetails(accessToken, ALL, date, filter.yearId.toString(), this)
+    }
 
-        val jsonObject = JsonObject().apply {
-            addProperty("class_test_id", classTest.classTestId)
+    private fun onLoaded(answer: ExamlistModelResponse?) {
+        Constant.hideLoading(this)
+        if (!testsRequest.isAnswered()) return
+        showTests(answer?.takeIf { it.status }?.data.orEmpty())
+        if (tests.isEmpty()) {
+            val message = answer?.message.takeUnless { it.isNullOrBlank() }
+                ?: getString(R.string.something_went_wrong_please_try_again_later)
+            val tryAgain = { filter?.let(::show) ?: Unit }
+            binding.lytEmpty.showSign(
+                message, icon = R.drawable.ic_sc_exam_duo, onTryAgain = tryAgain.takeIf { answer == null }
+            )
         }
-
-        appViewModel!!.isputExamDelete(
-            isToken = isAccessToken ?: "",
-            jsonObject = jsonObject,
-            this
-        )
     }
 
-    private fun openMarksEntry(classTest: ExamlistModel, section: SectionModeldata) {
-        Constant.isExamName = classTest.examName
-        Constant.isSelectedClassTestId = classTest.classTestId
+    private fun showTests(tests: List<ExamlistModel>) {
+        this.tests = tests
+        binding.lytEmpty.root.isVisible = false
+        testAdapter.show(tests)
+        binding.lytTests.isVisible = tests.isNotEmpty()
+        binding.lblCount.text = resources.getQuantityString(R.plurals.sc_ct_tests, tests.size, tests.size)
+    }
+
+    // ------------------------------------------------------------- date
+
+    private fun pickDay() {
+        val day = filter?.day ?: Calendar.getInstance()
+        ScDatePickerDialog(
+            this, { _, year, month, date -> showDay(Calendar.getInstance().apply { set(year, month, date) }) },
+            day.get(Calendar.YEAR), day.get(Calendar.MONTH), day.get(Calendar.DAY_OF_MONTH)
+        ).show()
+    }
+
+    /** [day] is null for all dates. */
+    private fun showDay(day: Calendar?) {
+        binding.btnAllDates.isVisible = day != null
+        binding.lblDate.text = day?.let { SimpleDateFormat(SHOWN_DATE, Locale.getDefault()).format(it.time) }
+            ?: getString(R.string.sc_ct_all_dates)
+        filter?.let { show(it.copy(day = day)) }
+    }
+
+    // ------------------------------------------------------------- one test
+
+    private fun openSection(test: ExamlistModel, section: SectionModeldata) {
+        Constant.isExamName = test.examName
+        Constant.isSelectedClassTestId = test.classTestId
         Constant.isSelectedSectionId = section.sectionId
         Constant.isSelectedSectionName = section.sectionName
         Constant.isExamReportSubjects = section.subjects
-
         startActivity(Intent(this, ExamMarksEnterActivity::class.java))
     }
 
-    private fun setupViewModel() {
-        appViewModel = ViewModelProvider(this)[App::class.java]
-        appViewModel!!.init()
-        isStaffDetails = SharedPreference.getStaffDetails(this)
-        isAccessToken = isStaffDetails!!.access_token
+    private fun askToDelete(test: ExamlistModel) = EventPopups.confirm(
+        this, getString(R.string.are_you_sure_you_want_to_delete, test.examName), R.drawable.ic_sc_trash
+    ) {
+        deletedId = test.classTestId
+        Constant.showLoading(this)
+        val request = JsonObject().apply { addProperty("class_test_id", test.classTestId) }
+        appViewModel?.isputExamDelete(accessToken, request, this)
+    }
 
-        isAcademicYear = Constant.isAcademicYearList
-        isLoadAcademicYear(isAcademicYear)
-
-        if (!isAcademicYear.isNullOrEmpty()) {
-            isAcademicYearId = isAcademicYear!![0].id
-            isCurrentAcademicYear = isAcademicYear!![0].current_academic_year
-            Constant.isUploadMarksSelectedAcademicID = isAcademicYearId.toString()
+    private fun onDeleted(answer: ExamTestDeleteResponse?) {
+        Constant.hideLoading(this)
+        if (answer?.status != true) {
+            EventPopups.failed(this, answer?.message) {}
+            return
         }
-
-        appViewModel!!.isgetExamreportdetails?.observe(this) { response ->
-            if (response != null) {
-                if (response.status && response.data.isNotEmpty()) {
-                    showData(response.data)
-                } else {
-                    showError(
-                        response.message
-                            ?: getString(R.string.something_went_wrong_please_try_again_later)
-                    )
-                }
-            }
+        HomeworkPopups.success(this, answer.message, { EventPopups.showSign(it, R.drawable.ic_sc_trash) }) {
+            showTests(tests.filterNot { it.classTestId == deletedId })
+            if (tests.isEmpty()) filter?.let(::show) // for the message of the API
         }
-        fetchExamReport()
     }
 
-
-    private fun showMessageDialog(message: String, onOkClick: (() -> Unit)? = null) {
-        AlertDialog.Builder(this)
-            .setMessage(message)
-            .setCancelable(false)
-            .setPositiveButton(getString(R.string.OK_2)) { dialog, _ ->
-                dialog.dismiss()
-                onOkClick?.invoke()
-            }
-            .show()
-    }
-
-    private fun isLoadAcademicYear(isAcademicYear: List<AcademicYear>?) {
-        val spinnerAdapter = ClassTestAcademicYearAdapter(this, isAcademicYear)
-        binding.academicyear.adapter = spinnerAdapter
-
-        binding.academicyear.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(
-                    parent: AdapterView<*>, view: View?, position: Int, id: Long
-                ) {
-                    (view as? TextView)?.setTextColor(Color.BLACK)
-                    spinnerAdapter.selectedPosition = position
-
-                    val selected = isAcademicYear?.getOrNull(position) ?: return
-                    isAcademicYearId = selected.id
-                    isCurrentAcademicYear = selected.current_academic_year
-                    Constant.isUploadMarksSelectedAcademicID = isAcademicYearId.toString()
-
-                    Log.d(
-                        "DropdownMenu",
-                        "Year: ID=${selected.id}, Year=${selected.year}, Current=${selected.current_academic_year}"
-                    )
-
-                    if (position != 0 || hasUserInteracted) {
-                        fetchExamReport()
-                    }
-                    hasUserInteracted = true
-                }
-
-                override fun onNothingSelected(parent: AdapterView<*>) {}
-            }
-    }
-    private fun setupDateFilter() {
-        binding.rytDateFilter.setOnClickListener { openDatePicker() }
-    }
-
-    private fun openDatePicker() {
-        val calendar = Calendar.getInstance()
-
-        val datePickerDialog = ScDatePickerDialog(
-            this,
-            { _, year, month, dayOfMonth ->
-
-                calendar.set(year, month, dayOfMonth)
-
-                selectedExamDate = apiDateFormat.format(calendar.time)
-
-                binding.txtDateLabel.text = getString(R.string.selected)
-                binding.txtSelectedDate.text =
-                    displayDateFormat.format(calendar.time)
-
-                fetchExamReport()
-            },
-            calendar.get(Calendar.YEAR),
-            calendar.get(Calendar.MONTH),
-            calendar.get(Calendar.DAY_OF_MONTH)
-        )
-
-        datePickerDialog.show()
-    }
-
-    private fun fetchExamReport() {
-        appViewModel!!.isgetExamreportdetails(
-            isToken = isAccessToken ?: "",
-            class_test_id = defaultClassTestId,
-            exam_date = selectedExamDate,
-            academic_year_id = isAcademicYearId.toString(),
-            this
-        )
-    }
-
-    private fun showData(data: List<ExamlistModel>) {
-        binding.rcyexamlist.visibility = View.VISIBLE
-        binding.lytList.visibility = View.GONE
-        adapter.updateList(data)
-        updateExamCountBadge(data.size)
-    }
-
-    private fun showError(message: String) {
-        binding.rcyexamlist.visibility = View.GONE
-        binding.lytList.visibility = View.VISIBLE
-        binding.nomessage.visibility = View.VISIBLE
-        binding.txtNoData.visibility = View.VISIBLE
-        binding.txtNoData.text = message
-        adapter.updateList(emptyList())
-        updateExamCountBadge(0)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (isFirstResume) {
-            isFirstResume = false
-        } else {
-            fetchExamReport()
-        }
+    private companion object {
+        const val ALL = "0"
+        const val API_DATE = "dd-MM-yyyy"
+        const val SHOWN_DATE = "dd MMM yyyy"
     }
 }

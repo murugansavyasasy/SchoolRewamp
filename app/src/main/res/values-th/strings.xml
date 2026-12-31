@@ -1186,7 +1186,7 @@
     <string name="step_3_of_5">ขั้นตอนที่ 3 จาก 5</string>
     <string name="select_subject">เลือกวิชา</string>
     <string name="choose_subjects_to_include_in_the_test">เลือกวิชาที่ต้องการรวมในแบบทดสอบ</string>
-    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">**หมายเหตุ:** แบบทดสอบในชั้นเรียนและคะแนนเหล่านี้จะไม่ถูกนำไปคำนวณในใบรายงานผล</string>
+    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">หมายเหตุ: แบบทดสอบในชั้นเรียนและคะแนนเหล่านี้จะไม่ถูกนำไปคำนวณในใบรายงานผล</string>
     <string name="note_use_quot_ab_quot_for_absent_students_and_na_for_marks_that_are_not_applicable">หมายเหตุ: ใช้ \"AB\" สำหรับนักเรียนที่ขาดเรียน และ NA สำหรับคะแนนที่ไม่สามารถใช้ได้</string>
     <string name="no_students_found">ไม่พบนักเรียน</string>
     <string name="publish">เผยแพร่</string>
@@ -1330,7 +1330,7 @@
     <string name="select_the_class_and_student_to_get_started">เลือกชั้นเรียนและนักเรียนเพื่อเริ่มต้น</string>
     <string name="select_standard_amp_section"><![CDATA[เลือกชั้นเรียนและห้อง]]></string>
     <string name="select_student">เลือกนักเรียน</string>
-    <string name="select_set">เลือกชุด ›</string>
+    <string name="select_set">เลือกชุด</string>
     <string name="please_select_a_standard_section"><![CDATA[โปรดเลือกชั้นเรียนและห้อง]]></string>
     <string name="please_select_a_student_to_continue">โปรดเลือกนักเรียนเพื่อดำเนินการต่อ</string>
     <string name="Admin_No">หมายเลขผู้ดูแลระบบ</string>
@@ -2555,6 +2555,11 @@
     <string name="sc_ct_pass">P</string>
     <string name="sc_ct_fail">F</string>
     <string name="sc_ct_absent">AB</string>
+    <string name="sc_ct_not_applicable">NA</string>
+    <string name="sc_ct_max_is">คะแนนเต็มคือ %1$s</string>
+    <string name="sc_ct_not_a_mark">กรอกตัวเลข AB หรือ NA</string>
+    <string name="sc_ct_activity_name">ชื่อกิจกรรม</string>
+    <string name="sc_ct_all_dates">ทุกวันที่</string>
     <plurals name="sc_ct_subjects">
         <item quantity="other">%d วิชา</item>
     </plurals>

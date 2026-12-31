@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Class set analysis: pick the set of tests to analyse (ParentSelectExamActivity) -->
+<!-- Class set analysis: pick the set of tests to analyse (AnalysisSetsActivity) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -26,124 +26,148 @@
         android:layout_height="@dimen/one"
         android:background="@color/sc_nav_hairline" />
 
-    <FrameLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/lytSets"
+        <!-- only for the school; scrolls away, so that a large text leaves room for the analysis -->
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingStart="@dimen/sc_tablet_inset"
-            android:paddingEnd="@dimen/sc_tablet_inset"
-            android:scrollbars="none"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:stateListAnimator="@null"
+            app:elevation="@dimen/zero"
+            app:liftOnScroll="false">
 
-            <LinearLayout
+            <include
+                android:id="@+id/lytStudent"
+                layout="@layout/layout_analysis_student"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:visibility="gone"
+                app:layout_scrollFlags="scroll" />
+        </com.google.android.material.appbar.AppBarLayout>
 
-                <TextView
-                    style="@style/SC.Text.Semibold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/communication_player_bg"
-                    android:paddingStart="@dimen/sixteen"
-                    android:paddingTop="@dimen/twele"
-                    android:paddingEnd="@dimen/sixteen"
-                    android:paddingBottom="@dimen/twele"
-                    android:text="@string/pick_a_set_to_view_analysis"
-                    android:textColor="@color/sc_ink_secondary"
-                    android:textSize="@dimen/fourteen_sp" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcExamList"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clipToPadding="false"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never"
-                    android:paddingBottom="@dimen/twenty_eight"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:listitem="@layout/item_parent_analysis_set" />
-            </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
-
-        <!-- No sets yet: the chart that waits for its first marks -->
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/lytNoSets"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scrollbars="none"
-            android:visibility="gone">
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <LinearLayout
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/lytSets"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/sc_page_gutter"
-                android:paddingTop="@dimen/twenty_eight"
-                android:paddingEnd="@dimen/sc_page_gutter"
-                android:paddingBottom="@dimen/twenty_eight">
-
-                <TextView
-                    style="@style/SC.Text.Semibold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/no_data_found"
-                    android:textSize="@dimen/eighteen_sp" />
-
-                <TextView
-                    android:id="@+id/lblNoSets"
-                    style="@style/SC.Text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/six"
-                    android:accessibilityLiveRegion="polite"
-                    android:textColor="@color/sc_ink_secondary"
-                    android:textSize="@dimen/fifteen_sp"
-                    tools:text="Analysis Sets not found." />
+                android:layout_height="match_parent"
+                android:paddingStart="@dimen/sc_tablet_inset"
+                android:paddingEnd="@dimen/sc_tablet_inset"
+                android:scrollbars="none"
+                android:visibility="gone"
+                tools:visibility="visible">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/three_hundred"
-                    android:layout_marginTop="@dimen/thirty_four"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <View style="@style/SC.ChartLine" />
-
-                    <Space style="@style/SC.ChartGap" />
-
-                    <View style="@style/SC.ChartLine" />
-
-                    <Space style="@style/SC.ChartGap" />
-
-                    <View style="@style/SC.ChartLine" />
-
-                    <Space style="@style/SC.ChartGap" />
-
-                    <View style="@style/SC.ChartLine" />
-
-                    <Space style="@style/SC.ChartGap" />
-
-                    <View
+                    <TextView
+                        style="@style/SC.Text.Semibold"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/one"
-                        android:background="@color/sc_radio_ring" />
-                </LinearLayout>
-            </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
+                        android:layout_height="wrap_content"
+                        android:background="@color/communication_player_bg"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingTop="@dimen/twele"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:paddingBottom="@dimen/twele"
+                        android:text="@string/pick_a_set_to_view_analysis"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fourteen_sp" />
 
-        <include
-            android:id="@+id/lytEmpty"
-            layout="@layout/layout_quiz_empty"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="gone" />
-    </FrameLayout>
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rcExamList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        android:paddingBottom="@dimen/twenty_eight"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:listitem="@layout/item_parent_analysis_set" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <!-- No sets yet: the chart that waits for its first marks -->
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/lytNoSets"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/sc_page_gutter"
+                    android:paddingTop="@dimen/twenty_eight"
+                    android:paddingEnd="@dimen/sc_page_gutter"
+                    android:paddingBottom="@dimen/twenty_eight">
+
+                    <TextView
+                        style="@style/SC.Text.Semibold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/no_data_found"
+                        android:textSize="@dimen/eighteen_sp" />
+
+                    <TextView
+                        android:id="@+id/lblNoSets"
+                        style="@style/SC.Text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/six"
+                        android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/sc_ink_secondary"
+                        android:textSize="@dimen/fifteen_sp"
+                        tools:text="Analysis Sets not found." />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/three_hundred"
+                        android:layout_marginTop="@dimen/thirty_four"
+                        android:orientation="vertical">
+
+                        <View style="@style/SC.ChartLine" />
+
+                        <Space style="@style/SC.ChartGap" />
+
+                        <View style="@style/SC.ChartLine" />
+
+                        <Space style="@style/SC.ChartGap" />
+
+                        <View style="@style/SC.ChartLine" />
+
+                        <Space style="@style/SC.ChartGap" />
+
+                        <View style="@style/SC.ChartLine" />
+
+                        <Space style="@style/SC.ChartGap" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/one"
+                            android:background="@color/sc_radio_ring" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <include
+                android:id="@+id/lytEmpty"
+                layout="@layout/layout_quiz_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <View
         android:layout_width="match_parent"

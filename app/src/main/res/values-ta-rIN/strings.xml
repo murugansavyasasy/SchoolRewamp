@@ -1186,7 +1186,7 @@
     <string name="step_3_of_5">படி 3 / 5</string>
     <string name="select_subject">பாடத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="choose_subjects_to_include_in_the_test">தேர்வில் சேர்க்க வேண்டிய பாடங்களைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">**குறிப்பு:** இந்த வகுப்புத் தேர்வுகளும் அவற்றின் மதிப்பெண்களும் அறிக்கை அட்டை மற்றும் கணக்கீடுகளுக்குப் பரிசீலிக்கப்படாது</string>
+    <string name="note_these_class_tests_and_its_marks_will_not_be_considered_for_report_card_and_calculations">குறிப்பு: இந்த வகுப்புத் தேர்வுகளும் அவற்றின் மதிப்பெண்களும் அறிக்கை அட்டை மற்றும் கணக்கீடுகளுக்குப் பரிசீலிக்கப்படாது</string>
     <string name="note_use_quot_ab_quot_for_absent_students_and_na_for_marks_that_are_not_applicable">குறிப்பு: வராத மாணவர்களுக்கு \"AB\" மற்றும் பொருந்தாத மதிப்பெண்களுக்கு NA எனக் குறிக்கவும்.</string>
     <string name="no_students_found">மாணவர்கள் யாரும் இல்லை</string>
     <string name="publish">வெளியிடு</string>
@@ -1330,7 +1330,7 @@
     <string name="select_the_class_and_student_to_get_started">தொடங்க வகுப்பு மற்றும் மாணவரைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="select_standard_amp_section"><![CDATA[வகுப்பு மற்றும் பிரிவைத் தேர்ந்தெடுக்கவும்]]></string>
     <string name="select_student">மாணவரைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="select_set">தொகுப்பைத் தேர்ந்தெடுக்கவும் ›</string>
+    <string name="select_set">தொகுப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="please_select_a_standard_section"><![CDATA[வகுப்பு மற்றும் பிரிவைத் தேர்ந்தெடுக்கவும்]]></string>
     <string name="please_select_a_student_to_continue">தொடர மாணவரைத் தேர்ந்தெடுக்கவும்</string>
     <string name="Admin_No">நிர்வாக எண்</string>
@@ -2586,6 +2586,11 @@
     <string name="sc_ct_pass">P</string>
     <string name="sc_ct_fail">F</string>
     <string name="sc_ct_absent">AB</string>
+    <string name="sc_ct_not_applicable">NA</string>
+    <string name="sc_ct_max_is">அதிகபட்ச மதிப்பெண் %1$s</string>
+    <string name="sc_ct_not_a_mark">எண், AB அல்லது NA உள்ளிடவும்</string>
+    <string name="sc_ct_activity_name">செயல்பாட்டின் பெயர்</string>
+    <string name="sc_ct_all_dates">எல்லா தேதிகளும்</string>
     <plurals name="sc_ct_subjects">
         <item quantity="one">%d பாடம்</item>
         <item quantity="other">%d பாடங்கள்</item>

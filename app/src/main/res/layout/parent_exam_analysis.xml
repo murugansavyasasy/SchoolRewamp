@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Analysis of one set: average, best and lowest exam, the trend and each subject (ParentExamAnalysisActivity) -->
+<!-- Analysis of one set: average, best and lowest exam, the trend and each subject (AnalysisActivity) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -26,117 +26,142 @@
         android:layout_height="@dimen/one"
         android:background="@color/sc_nav_hairline" />
 
-    <FrameLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/lytAnalysis"
+        <!-- only for the school; scrolls away, so that a large text leaves room for the analysis -->
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingBottom="@dimen/twenty_eight"
-            android:scrollbars="none"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:stateListAnimator="@null"
+            app:elevation="@dimen/zero"
+            app:liftOnScroll="false">
 
-            <LinearLayout
+            <include
+                android:id="@+id/lytStudent"
+                layout="@layout/layout_analysis_student"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/sc_tablet_inset"
-                android:paddingEnd="@dimen/sc_tablet_inset">
+                android:visibility="gone"
+                app:layout_scrollFlags="scroll" />
+        </com.google.android.material.appbar.AppBarLayout>
 
-                <include
-                    android:id="@+id/lytTotal"
-                    layout="@layout/layout_marks_total" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/lytAnalysis"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="@dimen/twenty_eight"
+                android:scrollbars="none"
+                android:visibility="gone"
+                tools:visibility="visible">
 
                 <LinearLayout
-                    android:id="@+id/lytFacts"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingStart="@dimen/sixteen"
-                    android:paddingEnd="@dimen/sixteen"
-                    android:paddingBottom="@dimen/six" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/eight"
-                    android:background="@color/communication_player_bg" />
-
-                <LinearLayout
-                    android:id="@+id/lytTrend"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/SC.Text.Semibold"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/sixteen"
-                        android:layout_marginTop="@dimen/twenty_two"
-                        android:layout_marginEnd="@dimen/sixteen"
-                        android:layout_marginBottom="@dimen/fourteen"
-                        android:text="@string/one_view_exam_score_trend"
-                        android:textSize="@dimen/seventeen_sp" />
-
-                    <HorizontalScrollView
-                        android:id="@+id/scrollTrend"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/sixteen"
-                        android:layout_marginEnd="@dimen/sixteen"
-                        android:fillViewport="true"
-                        android:scrollbars="none">
-
-                        <LinearLayout
-                            android:id="@+id/lytChart"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Chart.OneViewTrendChartView
-                                android:id="@+id/chartTrend"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
-                    </HorizontalScrollView>
+                    android:paddingStart="@dimen/sc_tablet_inset"
+                    android:paddingEnd="@dimen/sc_tablet_inset">
 
                     <include
-                        android:id="@+id/lytPickedExam"
-                        layout="@layout/item_analysis_fact"
+                        android:id="@+id/lytTotal"
+                        layout="@layout/layout_marks_total" />
+
+                    <LinearLayout
+                        android:id="@+id/lytFacts"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/sixteen"
-                        android:layout_marginTop="@dimen/eight"
-                        android:layout_marginEnd="@dimen/sixteen"
-                        android:layout_marginBottom="@dimen/six" />
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/sixteen"
+                        android:paddingEnd="@dimen/sixteen"
+                        android:paddingBottom="@dimen/six" />
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/eight"
                         android:background="@color/communication_player_bg" />
+
+                    <LinearLayout
+                        android:id="@+id/lytTrend"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SC.Text.Semibold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/sixteen"
+                            android:layout_marginTop="@dimen/twenty_two"
+                            android:layout_marginEnd="@dimen/sixteen"
+                            android:layout_marginBottom="@dimen/fourteen"
+                            android:text="@string/one_view_exam_score_trend"
+                            android:textSize="@dimen/seventeen_sp" />
+
+                        <HorizontalScrollView
+                            android:id="@+id/scrollTrend"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/sixteen"
+                            android:layout_marginEnd="@dimen/sixteen"
+                            android:fillViewport="true"
+                            android:scrollbars="none">
+
+                            <LinearLayout
+                                android:id="@+id/lytChart"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <com.vs.schoolmessenger.School.StudentReport.StudentOneViewReport.Chart.OneViewTrendChartView
+                                    android:id="@+id/chartTrend"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </HorizontalScrollView>
+
+                        <include
+                            android:id="@+id/lytPickedExam"
+                            layout="@layout/item_analysis_fact"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/sixteen"
+                            android:layout_marginTop="@dimen/eight"
+                            android:layout_marginEnd="@dimen/sixteen"
+                            android:layout_marginBottom="@dimen/six" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/eight"
+                            android:background="@color/communication_player_bg" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvSubjects"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_analysis_subject" />
                 </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvSubjects"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:itemCount="3"
-                    tools:listitem="@layout/item_analysis_subject" />
-            </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
-
-        <include
-            android:id="@+id/lytEmpty"
-            layout="@layout/layout_quiz_empty"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="gone" />
-    </FrameLayout>
+            <include
+                android:id="@+id/lytEmpty"
+                layout="@layout/layout_quiz_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </LinearLayout>

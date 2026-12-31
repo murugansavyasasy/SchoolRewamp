@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A standard or a section to choose (ClassTestChoiceAdapter). activated = chosen -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/five">
+
+    <LinearLayout
+        android:id="@+id/lytChoice"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/sc_tp_tile"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:minHeight="@dimen/fifty_six"
+        android:orientation="horizontal"
+        android:padding="@dimen/fourteen">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/eight"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblName"
+                style="@style/SC.Text.Bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/twenty_sp"
+                tools:text="VIII" />
+
+            <TextView
+                android:id="@+id/lblDetail"
+                style="@style/SC.Text.Medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:visibility="visible"
+                android:layout_marginTop="@dimen/three"
+                android:textColor="@color/sc_ink_secondary"
+                android:textSize="@dimen/thirteen_sp"
+                tools:text="3 sections" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/imgCheck"
+            android:layout_width="@dimen/sc_tp_check"
+            android:layout_height="@dimen/sc_tp_check"
+            android:background="@drawable/sc_tp_check"
+            android:importantForAccessibility="no"
+            android:scaleType="center"
+            android:src="@drawable/ic_sc_tp_check" />
+    </LinearLayout>
+</FrameLayout>

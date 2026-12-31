@@ -1,387 +1,127 @@
 package com.vs.schoolmessenger.School.ClassTest.UploadMarks.Adapter
 
-import android.content.Context
-import android.content.res.Resources
-import android.graphics.Color
-import android.text.InputType
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
-import android.view.Gravity
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
-import android.widget.HorizontalScrollView
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.PopupWindow
-import android.widget.TextView
-import androidx.core.content.ContextCompat
-import androidx.core.widget.addTextChangedListener
+import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.flexbox.FlexboxLayout
+import com.vs.schoolmessenger.Parent.ClassTestMark.leftToRight
+import com.vs.schoolmessenger.Parent.ClassTestMark.plain
+import com.vs.schoolmessenger.Parent.ClassTestMark.showOrHide
 import com.vs.schoolmessenger.R
-import com.vs.schoolmessenger.School.ExamMarkUpload.Interface.OnMarksChangedListener
-import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.MarkColumn
-import com.vs.schoolmessenger.School.ExamMarkUpload.ReviewAndEditMarks.Data.StudentMarkList
-import com.vs.schoolmessenger.Utils.Constant
-import com.vs.schoolmessenger.Utils.HorizontalScrollSync
+import com.vs.schoolmessenger.School.ClassTest.UploadMarks.ClassTestMarkSheet
+import com.vs.schoolmessenger.School.ClassTest.UploadMarks.MarkProblem
+import com.vs.schoolmessenger.School.ClassTest.UploadMarks.MarkStudent
+import com.vs.schoolmessenger.School.Homework.columnsOf
+import com.vs.schoolmessenger.School.Homework.stackOnLargeText
+import com.vs.schoolmessenger.School.LeaveRequests.showInitials
+import com.vs.schoolmessenger.Utils.joinWithLine
+import com.vs.schoolmessenger.databinding.ItemMarkFieldBinding
+import com.vs.schoolmessenger.databinding.ItemStudentMarksBinding
 
+/** A card for each student with a field for each activity of [sheet]. What is typed goes into the sheet. */
 class ClassUploadMarksAdapter(
-    private val students: MutableList<StudentMarkList>,
-    private val columns: List<MarkColumn>,
-    private val reviewFlagMap: Map<String, String>,
-    private val context: Context,
-    private val listener: OnMarksChangedListener,
-    private val onMarkFieldFocused: (EditText?) -> Unit
-) : RecyclerView.Adapter<ClassUploadMarksAdapter.MarksViewHolder>() {
+    private val sheet: ClassTestMarkSheet, private val onFocus: (EditText?) -> Unit
+) : RecyclerView.Adapter<ClassUploadMarksAdapter.ViewHolder>() {
 
-    private val SUBJECT_CELL_WIDTH = 200
-    private val SUBJECT_CELL_GAP = 40
+    private var students = sheet.students
+    private var isPublish = false
 
-    val Int.dp: Int
-        get() = (this * Resources.getSystem().displayMetrics.density).toInt()
-
-    class MarksViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val txtName: TextView = itemView.findViewById(R.id.txtName)
-        val txtRoll: TextView = itemView.findViewById(R.id.txtRoll)
-        val txtAdmissionNo: TextView = itemView.findViewById(R.id.txtAdmissionNo)
-        val subjectContainer: LinearLayout = itemView.findViewById(R.id.subjectContainer)
-        val subjectScroll: HorizontalScrollView = itemView.findViewById(R.id.subjectScroll)
+    @SuppressLint("NotifyDataSetChanged") // a search or another order changes the whole list
+    fun show(students: List<MarkStudent>) {
+        this.students = students
+        notifyDataSetChanged()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MarksViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.row_marks, parent, false)
-        return MarksViewHolder(view)
+    /** Before publishing, an empty mark is marked as missing too. */
+    @SuppressLint("NotifyDataSetChanged") // any student can have a problem
+    fun showProblems(isPublish: Boolean) {
+        this.isPublish = isPublish
+        notifyDataSetChanged()
     }
 
-    override fun onBindViewHolder(holder: MarksViewHolder, position: Int) {
+    fun positionOf(student: MarkStudent) = students.indexOf(student)
 
-        val student = students[position]
+    override fun getItemCount() = students.size
 
-        val genderShort = when (student.gender.lowercase()) {
-            "male" -> "M"
-            "female" -> "F"
-            else -> ""
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        ViewHolder(ItemStudentMarksBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.show(students[position])
+
+    inner class ViewHolder(private val binding: ItemStudentMarksBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        private var student: MarkStudent? = null
+        private val fields = sheet.activities.indices.map(::addField)
+
+        fun show(student: MarkStudent) {
+            this.student = null // the texts below are not typed
+            binding.lblInitials.showInitials(student.name)
+            binding.lblName.text = student.name
+            binding.lblNumbers.showOrHide(numbersOf(student))
+            fields.forEachIndexed { index, field ->
+                field.edtMark.setText(student.marks[index])
+                field.showProblem(student, index)
+            }
+            this.student = student
         }
 
-        val lblText = if (genderShort.isBlank()) {
-            student.name
-        } else {
-            "${student.name} ($genderShort)"
-        }
-
-        val span = SpannableString(lblText)
-
-        if (genderShort.isNotBlank()) {
-            val start = lblText.indexOf("(")
-            span.setSpan(
-                ForegroundColorSpan(Color.RED),
-                start,
-                lblText.length,
-                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+        private fun numbersOf(student: MarkStudent): CharSequence = binding.root.context.run {
+            joinWithLine(
+                listOf(
+                    student.rollNo.takeIf { it.isNotBlank() }?.let { getString(R.string.sc_atr_roll_no, it) },
+                    student.admissionNo.takeIf { it.isNotBlank() }?.let { getString(R.string.sc_atr_admn_no, it) }
+                )
             )
         }
 
-        holder.txtName.text = span
-
-        holder.txtRoll.visibility =
-            if (student.rollNo.isNullOrBlank()) View.GONE else View.VISIBLE
-        holder.txtRoll.text = student.rollNo
-
-        holder.txtAdmissionNo.visibility =
-            if (student.admission_no.isNullOrBlank()) View.GONE else View.VISIBLE
-        holder.txtAdmissionNo.text = student.admission_no
-
-        holder.subjectContainer.removeAllViews()
-
-        for (i in columns.indices) {
-
-            val column = columns[i]
-            val excelValue = student.markTexts[i].trim()
-            val oldValue = student.mockMarkTexts[i].trim()
-
-            val reviewKey =
-                "${student.student_id}_${normalize(column.selected_name)}"
-
-            val reviewReason = reviewFlagMap[reviewKey]
-
-            val columnLayout = LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(
-                    SUBJECT_CELL_WIDTH,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-                gravity = Gravity.CENTER_HORIZONTAL
+        private fun addField(index: Int): ItemMarkFieldBinding {
+            val context = binding.root.context
+            val activity = sheet.activities[index]
+            val field = ItemMarkFieldBinding.inflate(LayoutInflater.from(context), binding.lytMarks, true)
+            (field.root.layoutParams as FlexboxLayout.LayoutParams).flexBasisPercent = 1f / context.columnsOf(FIELD_DP, MOST_FIELDS)
+            field.lytRow.stackOnLargeText()
+            field.lblActivity.showOrHide(activity.name)
+            field.lblSubject.text = activity.subjectName
+            field.lblMax.showOrHide(activity.max?.let { "/ ${it.plain()}" })
+            field.lblMax.setOnClickListener { field.edtMark.startTyping() } // it looks like a part of the field
+            field.edtMark.id = View.generateViewId() // so that the label belongs to this field only
+            field.lblActivity.labelFor = field.edtMark.id
+            field.edtMark.setOnFocusChangeListener { _, hasFocus -> onFocus(field.edtMark.takeIf { hasFocus }) }
+            field.edtMark.doAfterTextChanged { text ->
+                val student = student ?: return@doAfterTextChanged
+                student.marks[index] = text?.toString().orEmpty().trim()
+                field.showProblem(student, index)
             }
+            return field
+        }
+    }
 
-            val topRow = LinearLayout(context).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-            }
+    private fun EditText.startTyping() {
+        requestFocus()
+        context.getSystemService(InputMethodManager::class.java)?.showSoftInput(this, 0)
+    }
 
-            val et = EditText(context).apply {
-                layoutParams = LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
-                )
-                gravity = Gravity.CENTER
-                textSize = 14f
-
-                inputType = InputType.TYPE_CLASS_TEXT
-
-                setPadding(10, 10, 10, 4)
-                hint = "--"
-
-                if (isAllowedValue(excelValue)) {
-                    setText(excelValue)
-                } else {
-                    setText("")
-                }
-            }
-
-
-            et.setOnFocusChangeListener { _, hasFocus ->
-                onMarkFieldFocused(if (hasFocus) et else null)
-            }
-
-            val icon = ImageView(context).apply {
-                layoutParams = LinearLayout.LayoutParams(22.dp, 22.dp)
-                visibility = View.GONE
-            }
-
-            validateMark(
-                et,
-                icon,
-                student,
-                column,
-                excelValue,
-                oldValue,
-                reviewReason
+    private fun ItemMarkFieldBinding.showProblem(student: MarkStudent, index: Int) {
+        val context = root.context
+        val problem = sheet.problemOf(student, index, isPublish)
+        lytField.isActivated = problem != null
+        val message = when (problem) {
+            MarkProblem.TOO_HIGH -> context.getString(
+                R.string.sc_ct_max_is, leftToRight(sheet.activities[index].max.plain())
             )
-
-            et.addTextChangedListener {
-
-                val input = it.toString().trim()
-
-                student.markTexts[i] = input
-                student.marks[i] = input.toDoubleOrNull()
-
-                validateMark(
-                    et,
-                    icon,
-                    student,
-                    column,
-                    input,
-                    oldValue,
-                    reviewReason
-                )
-            }
-
-            topRow.addView(et)
-            topRow.addView(icon)
-            columnLayout.addView(topRow)
-
-            if (
-                isAllowedValue(oldValue) &&
-                isAllowedValue(excelValue) &&
-                oldValue != excelValue
-            ) {
-                val prev = TextView(context).apply {
-                    text = "was: $oldValue"
-                    textSize = 11f
-                    gravity = Gravity.CENTER
-                    setTextColor(ContextCompat.getColor(context, R.color.mild_grey_dark))
-                }
-                columnLayout.addView(prev)
-            }
-
-            holder.subjectContainer.addView(columnLayout)
-
-            if (i != columns.lastIndex) {
-                holder.subjectContainer.addView(View(context).apply {
-                    layoutParams = LinearLayout.LayoutParams(
-                        SUBJECT_CELL_GAP,
-                        LinearLayout.LayoutParams.MATCH_PARENT
-                    )
-                })
-            }
-
-            val isEditable = student.isEditList[i]
-
-            et.isEnabled = isEditable
-            et.isFocusable = isEditable
-            et.isFocusableInTouchMode = isEditable
-            et.isCursorVisible = isEditable
-
-            if (!isEditable) {
-                et.setTextColor(
-                    ContextCompat.getColor(context, R.color.mild_grey_dark)
-                )
-                et.background =
-                    ContextCompat.getDrawable(context, R.drawable.rect_btn_grey)
-            }
+            MarkProblem.NOT_A_MARK -> context.getString(R.string.sc_ct_not_a_mark)
+            MarkProblem.MISSING, null -> null // the red field says enough
         }
-
-        HorizontalScrollSync.bind(holder.subjectScroll)
-
-        holder.setIsRecyclable(false)
-        listener.onMarksChanged()
+        lblError.showOrHide(message)
     }
 
-    override fun getItemCount(): Int = students.size
-
-    private fun validateMark(
-        et: EditText,
-        icon: ImageView,
-        student: StudentMarkList,
-        column: MarkColumn,
-        value: String,
-        oldValue: String,
-        reviewReason: String?
-    ) {
-
-        val trimmed = value.trim()
-        val doubleValue = trimmed.toDoubleOrNull()
-
-        if (trimmed.isNotEmpty() && !isAllowedValue(trimmed)) {
-            showError(et, icon, trimmed)
-            return
-        }
-
-        if (doubleValue != null && doubleValue > column.maxMark) {
-            showError(
-                et,
-                icon,
-                context.getString(R.string.max_mark_is, column.maxMark)
-            )
-            return
-        }
-
-        if (
-            !reviewReason.isNullOrEmpty() &&
-            trimmed == oldValue &&
-            isAllowedValue(trimmed)
-        ) {
-            showError(et, icon, reviewReason)
-            return
-        }
-
-        if (
-            isAllowedValue(oldValue) &&
-            isAllowedValue(trimmed) &&
-            oldValue != trimmed
-        ) {
-            if (Constant.isMarkUploadFromAi) {
-                showGreenInfo(
-                    et,
-                    icon,
-                    context.getString(
-                        R.string.existing_marks_differ_from_the_newly_uploaded_data
-                    )
-                )
-            }
-            return
-        }
-
-        clearError(et, icon)
+    private companion object {
+        const val FIELD_DP = 300
+        const val MOST_FIELDS = 3
     }
-
-    private fun clearError(et: EditText, icon: ImageView) {
-        icon.visibility = View.GONE
-        icon.layoutParams.width = 0
-        et.background =
-            ContextCompat.getDrawable(context, R.drawable.rect_bg_stroke_blue)
-    }
-
-    private fun showError(et: EditText, icon: ImageView, message: String) {
-
-        icon.visibility = View.VISIBLE
-        icon.layoutParams.width = 22.dp
-        icon.setImageResource(R.drawable.info_circle)
-
-        et.background =
-            ContextCompat.getDrawable(context, R.drawable.rect_bg_stroke_red)
-
-        icon.setOnClickListener {
-            showWarningPopup(icon, message, false)
-        }
-    }
-
-    private fun showGreenInfo(
-        et: EditText,
-        icon: ImageView,
-        message: String
-    ) {
-
-        icon.visibility = View.VISIBLE
-        icon.layoutParams.width = 22.dp
-        icon.setImageResource(R.drawable.info_circle_green)
-
-        et.background =
-            ContextCompat.getDrawable(context, R.drawable.rect_bg_stroke_green)
-
-        icon.setOnClickListener {
-            showWarningPopup(icon, message, true)
-        }
-    }
-
-    private fun showWarningPopup(
-        anchorView: View,
-        message: String,
-        isGreen: Boolean
-    ) {
-
-        val popupView = LayoutInflater.from(anchorView.context)
-            .inflate(R.layout.popup_warning, null)
-
-        val popupRoot = popupView.findViewById<LinearLayout>(R.id.header)
-        val txtWarning = popupView.findViewById<TextView>(R.id.txtWarning)
-        val imgWarning = popupView.findViewById<ImageView>(R.id.imgWarning)
-
-        txtWarning.text = message
-
-        if (isGreen) {
-
-            popupRoot.background =
-                ContextCompat.getDrawable(anchorView.context, R.drawable.rect_bg_stroke_green)
-
-            imgWarning.setImageResource(R.drawable.info_circle_green)
-
-            txtWarning.setTextColor(
-                ContextCompat.getColor(anchorView.context, R.color.green)
-            )
-
-        } else {
-
-            popupRoot.background =
-                ContextCompat.getDrawable(anchorView.context, R.drawable.rect_bg_stroke_red)
-
-            imgWarning.setImageResource(R.drawable.info_circle)
-
-            txtWarning.setTextColor(
-                ContextCompat.getColor(anchorView.context, R.color.black)
-            )
-        }
-
-        PopupWindow(
-            popupView,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            true
-        ).apply {
-            isOutsideTouchable = true
-            elevation = 12f
-            showAsDropDown(anchorView, 0, -anchorView.height - 20)
-        }
-    }
-
-    private fun isAllowedValue(value: String): Boolean {
-        return value.equals("AB", true) ||
-                value.equals("NA", true) ||
-                value.toDoubleOrNull() != null
-    }
-
-    private fun normalize(value: String?): String =
-        value?.lowercase()?.replace("[^a-z0-9]".toRegex(), "") ?: ""
 }

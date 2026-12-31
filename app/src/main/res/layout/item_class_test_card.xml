@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One subject with its activities, to read (ClassTestCardAdapter). Review and the created test -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/twele"
+    android:background="@drawable/sc_pt_card"
+    android:elevation="@dimen/two"
+    android:orientation="vertical"
+    android:outlineAmbientShadowColor="@color/sc_ob_card_shadow"
+    android:outlineSpotShadowColor="@color/sc_ob_card_shadow"
+    android:paddingStart="@dimen/fourteen"
+    android:paddingTop="@dimen/fourteen"
+    android:paddingBottom="@dimen/four"
+    tools:ignore="RtlSymmetry"
+    tools:targetApi="p">
+
+    <TextView
+        android:id="@+id/lblSubject"
+        style="@style/SC.Text.Bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/fourteen"
+        android:textSize="@dimen/seventeen_sp"
+        tools:text="MATHS" />
+
+    <TextView
+        android:id="@+id/lblSection"
+        style="@style/SC.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/three"
+        android:layout_marginEnd="@dimen/fourteen"
+        android:layout_marginBottom="@dimen/ten"
+        android:textColor="@color/sc_ink_secondary"
+        android:textSize="@dimen/fourteen_sp"
+        tools:text="Section A | 2 activities" />
+
+    <LinearLayout
+        android:id="@+id/lytActivities"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/lblNone"
+        style="@style/SC.Text.FieldError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/zero"
+        android:layout_marginBottom="@dimen/ten"
+        android:text="@string/no_activity_added"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_sc_nb_warning_circle" />
+</LinearLayout>
