@@ -26,6 +26,7 @@ import com.vs.schoolmessenger.Auth.Base.BaseActivity
 import com.vs.schoolmessenger.Auth.CreateResetChangePassword.PasswordGeneration
 import com.vs.schoolmessenger.Auth.MobilePasswordSignIn.Login
 import com.vs.schoolmessenger.Auth.TermsConditions.TermsAndConditions
+import com.vs.schoolmessenger.Dashboard.Settings.CcSettings.CcSettingsPopup
 import com.vs.schoolmessenger.Dashboard.Settings.ContactUs.ContactUs
 import com.vs.schoolmessenger.Dashboard.Settings.Faq.Faq
 import com.vs.schoolmessenger.Dashboard.Settings.Notification.Notification
@@ -35,6 +36,7 @@ import com.vs.schoolmessenger.Dashboard.Settings.ReportTheBug.ReportTheBug
 import com.vs.schoolmessenger.Dashboard.Settings.WhatsNew.WhatsNewActivity
 import com.vs.schoolmessenger.R
 import com.vs.schoolmessenger.Repository.APIKeyNames
+import com.vs.schoolmessenger.Repository.App
 import com.vs.schoolmessenger.Repository.Auth
 import com.vs.schoolmessenger.Utils.ChangeLanguage
 import com.vs.schoolmessenger.Utils.Constant
@@ -71,6 +73,10 @@ class SettingsFragment : Fragment(), View.OnClickListener {
 
     var authViewModel: Auth? = null
 
+    // CC Settings (school side only)
+    private var appViewModel: App? = null
+    private var ccSettingsPopup: CcSettingsPopup? = null
+
     private var isChecking = false
 
     private var popupWindow: PopupWindow? = null
@@ -94,6 +100,7 @@ class SettingsFragment : Fragment(), View.OnClickListener {
         binding.lnrAboutTheApp.setOnClickListener(this)
         binding.lnrHowToUseApp.setOnClickListener(this)
         binding.lnrwhatsnew.setOnClickListener(this)
+        binding.lnrCcSettings.setOnClickListener(this)
         val pInfo = requireContext().packageManager
             .getPackageInfo(requireActivity().packageName, 0)
 
@@ -171,7 +178,46 @@ class SettingsFragment : Fragment(), View.OnClickListener {
             binding.rlaLblSettings.setBackgroundResource(R.drawable.gradient_theme_school)
         }
 
+        setupCcSettings()
+
         return binding.root
+    }
+
+    // CC Settings: only on the school side (Constant.isParentChoose == false) and only when
+    // staff_details (saved from validate-user in SharedPreference) has at least one school
+    private fun setupCcSettings() {
+        val staffDetails = SharedPreference.getUserDetails(requireActivity())?.staff_details
+        if (Constant.isParentChoose || staffDetails.isNullOrEmpty()) {
+            binding.lnrCcSettingsGroup.visibility = View.GONE
+            return
+        }
+        binding.lnrCcSettingsGroup.visibility = View.VISIBLE
+
+        appViewModel = ViewModelProvider(this)[App::class.java]
+        appViewModel!!.init()
+        ccSettingsPopup = CcSettingsPopup(this, appViewModel!!) { updateCcSettingsValue() }
+        updateCcSettingsValue()
+    }
+
+    // "x of y on" on the Settings row, from the saved is_cc_enabled values
+    private fun updateCcSettingsValue() {
+        if (!isAdded) return
+        val staffDetails = SharedPreference.getUserDetails(requireActivity())?.staff_details.orEmpty()
+        binding.lblCcSettingsValue.text = getString(
+            R.string.cc_settings_summary, staffDetails.count { it.is_cc_enabled }, staffDetails.size
+        )
+    }
+
+    // Re-read the saved is_cc_enabled values whenever Settings is shown again
+    // (e.g. back from another screen / app), so the row never shows an old count
+    override fun onResume() {
+        super.onResume()
+        if (ccSettingsPopup != null) updateCcSettingsValue()
+    }
+
+    override fun onDestroyView() {
+        ccSettingsPopup?.release()
+        super.onDestroyView()
     }
 
     override fun onClick(p0: View?) {
@@ -246,6 +292,10 @@ class SettingsFragment : Fragment(), View.OnClickListener {
 
             R.id.lnrwhatsnew -> {
                 RedirectToWhatsnew()
+            }
+
+            R.id.lnrCcSettings -> {
+                ccSettingsPopup?.show()
             }
         }
     }

@@ -1,5 +1,6 @@
 package com.vs.schoolmessenger.School.PrincipalRequest.Utils
 
+import android.app.AlertDialog
 import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -114,10 +115,9 @@ class PrincipalRequestActions(
         }
         b.lblBoxBottom.visibility = if (b.lblBoxBottom.text.isNullOrBlank()) View.GONE else View.VISIBLE
 
-        // Acknowledge: message box, pre-filled as in the design
+        // Acknowledge: empty message box (only the hint is shown)
         if (action == K.ACTION_ACKNOWLEDGE) {
             b.lytDialogNote.visibility = View.VISIBLE
-            b.edtDialogNote.setText(R.string.pr_ack_default)
         }
 
         b.btnDialogConfirm.background = PrincipalRequestStyle.rounded(
@@ -128,7 +128,19 @@ class PrincipalRequestActions(
         b.btnDialogCancel.setOnClickListener { if (!inFlight) dismissDialog() }
         b.btnDialogConfirm.setOnClickListener {
             if (inFlight) return@setOnClickListener
-            submit(item, action, b.edtDialogNote.text?.toString()?.trim().orEmpty())
+            val note = b.edtDialogNote.text?.toString()?.trim().orEmpty()
+            if (action == K.ACTION_ACKNOWLEDGE) {
+                // Acknowledgement message is mandatory (EditText error, same as other screens)
+                if (note.isEmpty()) {
+                    b.edtDialogNote.error = activity.getString(R.string.This_field_required)
+                    b.edtDialogNote.requestFocus()
+                    return@setOnClickListener
+                }
+                // Ask for confirmation first (same as SchoolRaiseConcernAdapter); API only on Submit
+                confirmAcknowledge { submit(item, action, note) }
+            } else {
+                submit(item, action, note)
+            }
         }
 
         dialog = Dialog(activity).apply {
@@ -144,6 +156,21 @@ class PrincipalRequestActions(
             show()
             window?.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT)
         }
+    }
+
+    private fun confirmAcknowledge(onConfirmed: () -> Unit) {
+        AlertDialog.Builder(activity)
+            .setTitle(activity.getString(R.string.confirm_acknowledge))
+            .setMessage(activity.getString(R.string.are_you_sure_you_want_to_submit))
+            .setNegativeButton(activity.getString(R.string.Cancel)) { alertDialog, _ ->
+                alertDialog.dismiss()
+            }
+            .setPositiveButton(activity.getString(R.string.submit)) { alertDialog, _ ->
+                alertDialog.dismiss()
+                // The acknowledge popup may have been closed meanwhile
+                if (dialog?.isShowing == true && !inFlight) onConfirmed()
+            }
+            .show()
     }
 
     private fun submit(item: PrincipalRequestItem, action: String, note: String) {

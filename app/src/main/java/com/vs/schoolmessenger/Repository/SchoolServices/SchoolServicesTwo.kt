@@ -17,6 +17,7 @@ import com.vs.schoolmessenger.Parent.RaiseConcern.ParentConcernlistModel.ParentC
 import com.vs.schoolmessenger.Parent.RaiseConcern.RaiseParentModel.RaiseConcernResponse
 import com.vs.schoolmessenger.Parent.RaiseConcern.RemoveModel.RemoveConcernResponse
 import com.vs.schoolmessenger.Repository.RestClient
+import com.vs.schoolmessenger.Repository.StatusMessageModel
 import com.vs.schoolmessenger.School.ClassTest.Report.DeleteClassTestExamModel.DeleteClassTestResponse
 import com.vs.schoolmessenger.School.ClassTest.Report.ExamTestDeleteModel.ExamTestDeleteResponse
 import com.vs.schoolmessenger.School.ClassTest.Report.Model.ExamlistModelResponse
@@ -127,6 +128,7 @@ class SchoolServicesTwo {
     var oneViewOnlinePayments: MutableLiveData<OneViewOnlinePaymentsResponse?>
     var oneViewDiscounts: MutableLiveData<OneViewDiscountsResponse?>
     var principalRequestList: MutableLiveData<PrincipalRequestResponse?>
+    var updateCcSettings: MutableLiveData<StatusMessageModel?>
 
 
     init {
@@ -188,6 +190,7 @@ class SchoolServicesTwo {
         oneViewOnlinePayments = MutableLiveData()
         oneViewDiscounts = MutableLiveData()
         principalRequestList = MutableLiveData()
+        updateCcSettings = MutableLiveData()
 
     }
 
@@ -1708,5 +1711,33 @@ class SchoolServicesTwo {
 
     val principalRequestListLiveData: LiveData<PrincipalRequestResponse?>
         get() = principalRequestList
+
+
+    // ---------------- CC Settings ----------------
+
+    // 200 with a body -> post body, anything else -> post null (same rule as the other calls here)
+    fun updateCcSettings(isToken: String, jsonObject: JsonObject, activity: Activity) {
+        RestClient.Companion.apiInterfaces.updateCcSettings(isToken, jsonObject)
+            ?.enqueue(object : Callback<StatusMessageModel?> {
+                override fun onResponse(
+                    call: Call<StatusMessageModel?>, response: Response<StatusMessageModel?>
+                ) {
+                    Log.d("UpdateCcSettings", response.code().toString() + " - " + response.toString())
+                    if (response.code() == 200 && response.body() != null) {
+                        updateCcSettings.postValue(response.body())
+                    } else {
+                        updateCcSettings.postValue(null)
+                    }
+                }
+
+                override fun onFailure(call: Call<StatusMessageModel?>, t: Throwable) {
+                    updateCcSettings.postValue(null)
+                    t.printStackTrace()
+                }
+            })
+    }
+
+    val updateCcSettingsLiveData: LiveData<StatusMessageModel?>
+        get() = updateCcSettings
 
 }

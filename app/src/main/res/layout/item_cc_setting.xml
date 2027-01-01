@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CC Settings popup: one school (staff_details item) with its own switch -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Divider between rows (gone for the first row) -->
+    <View
+        android:id="@+id/viewCcRowDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/cc_row_divider" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/lblCcSchool"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_medium"
+                android:lineSpacingExtra="1sp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/cc_text"
+                android:textSize="13sp"
+                tools:text="SSS ATTENDANCE" />
+
+            <!-- name · role / Saving… / success or failure message -->
+            <TextView
+                android:id="@+id/lblCcNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:accessibilityLiveRegion="polite"
+                android:fontFamily="@font/inter_regular"
+                android:lineSpacingExtra="2sp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/cc_text_muted"
+                android:textSize="12sp"
+                tools:text="Sathishkumar G · Principal" />
+        </LinearLayout>
+
+        <!-- Switch: 60x46 touch area, 44x26 track, 20dp knob (spinner while saving) -->
+        <FrameLayout
+            android:id="@+id/lytCcSwitch"
+            android:layout_width="60dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <FrameLayout
+                android:id="@+id/lytCcTrack"
+                android:layout_width="44dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center_vertical|start"
+                android:background="@drawable/bg_cc_switch_track"
+                android:importantForAccessibility="no"
+                android:padding="3dp">
+
+                <FrameLayout
+                    android:id="@+id/lytCcKnob"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical|start"
+                    android:background="@drawable/bg_cc_switch_knob">
+
+                    <ProgressBar
+                        android:id="@+id/prgCcSaving"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="center"
+                        android:indeterminate="true"
+                        android:indeterminateTint="@color/cc_primary"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

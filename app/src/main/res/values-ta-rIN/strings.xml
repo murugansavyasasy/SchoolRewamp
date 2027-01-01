@@ -2039,7 +2039,6 @@
     <string name="pr_dialog_ack_title">புகாரை ஒப்புக்கொள்ளவா?</string>
     <string name="pr_reason_prefix">காரணம்: %1$s</string>
     <string name="pr_ack_message_label">ஒப்புதல் செய்தி</string>
-    <string name="pr_ack_default">புகார் பணியாளரால் ஒப்புக்கொள்ளப்பட்டது</string>
     <string name="pr_ack_hint">எ.கா. புகார் பணியாளரால் ஒப்புக்கொள்ளப்பட்டது</string>
     <string name="pr_approving">அங்கீகரிக்கப்படுகிறது…</string>
     <string name="pr_rejecting">நிராகரிக்கப்படுகிறது…</string>
@@ -2049,4 +2048,11 @@
     <string name="pr_action_taken_help">புகாரைத் தீர்க்க என்ன செய்யப்பட்டது என்பதை விவரிக்கவும்.</string>
     <string name="pr_upload_failed">இணைப்புகளைப் பதிவேற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="pr_max_files">அதிகபட்சம் %1$d கோப்புகளை இணைக்கலாம்.</string>
+    <string name="cc_settings">CC அமைப்புகள்</string>
+    <string name="cc_settings_summary">%2$d இல் %1$d இயக்கத்தில்</string>
+    <string name="cc_saving">சேமிக்கிறது…</string>
+    <string name="cc_save_failed">சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்க சுவிட்சைத் தட்டவும்.</string>
+    <string name="cc_turned_on">CC இயக்கப்பட்டது</string>
+    <string name="cc_turned_off">CC நிறுத்தப்பட்டது</string>
+    <string name="cc_switch_description">%1$s க்கான CC</string>
 </resources>

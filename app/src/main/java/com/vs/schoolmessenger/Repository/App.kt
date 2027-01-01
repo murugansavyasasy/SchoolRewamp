@@ -578,6 +578,7 @@ class App(application: Application) : AndroidViewModel(application) {
     var oneViewOnlinePayments: LiveData<OneViewOnlinePaymentsResponse?>? = null
     var oneViewDiscounts: LiveData<OneViewDiscountsResponse?>? = null
     var principalRequestList: LiveData<PrincipalRequestResponse?>? = null
+    var updateCcSettings: LiveData<StatusMessageModel?>? = null
 
     var isFirstLocationSynced = false
 
@@ -831,6 +832,7 @@ class App(application: Application) : AndroidViewModel(application) {
         oneViewOnlinePayments = apiSchoolRepositoriesTwo.oneViewOnlinePaymentsLiveData
         oneViewDiscounts = apiSchoolRepositoriesTwo.oneViewDiscountsLiveData
         principalRequestList = apiSchoolRepositoriesTwo.principalRequestListLiveData
+        updateCcSettings = apiSchoolRepositoriesTwo.updateCcSettingsLiveData
     }
 
     fun isDashBoardData(
@@ -2794,5 +2796,12 @@ class App(application: Application) : AndroidViewModel(application) {
         val base_url = SharedPreference.getBaseUrl(activity)
         RestClient.changeApiBaseUrl(base_url!!)
         apiSchoolRepositoriesTwo.getPrincipalRequestList(isToken, requestType, status, monthId, yearId, activity)
+    }
+
+    // CC Settings (enable / disable CC for one school): BASE URL
+    fun updateCcSettings(isToken: String, jsonObject: JsonObject, activity: Activity) {
+        val base_url = SharedPreference.getBaseUrl(activity)
+        RestClient.changeApiBaseUrl(base_url!!)
+        apiSchoolRepositoriesTwo.updateCcSettings(isToken, jsonObject, activity)
     }
 }

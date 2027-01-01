@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CC Settings popup (Settings > Preferences > CC Settings), school side only -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_cc_dialog"
+    android:maxHeight="640dp">
+
+    <!-- Header: title + "x of y on" -->
+    <LinearLayout
+        android:id="@+id/lytCcHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:baselineAligned="true"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/viewCcHeaderDivider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <TextView
+            android:id="@+id/lblCcTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/inter_bold"
+            android:lineSpacingExtra="3sp"
+            android:text="@string/cc_settings"
+            android:textAlignment="viewStart"
+            android:textColor="@color/cc_text"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/lblCcSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="@color/cc_text_header"
+            android:textSize="12sp"
+            tools:text="0 of 4 on" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/viewCcHeaderDivider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/cc_divider"
+        app:layout_constraintBottom_toTopOf="@+id/rcyCcSchools"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/lytCcHeader" />
+
+    <!-- One row per staff_details item; scrolls when the popup reaches its max height -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcyCcSchools"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="20dp"
+        android:paddingEnd="12dp"
+        android:scrollbars="none"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toTopOf="@+id/viewCcFooterDivider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewCcHeaderDivider"
+        tools:itemCount="4"
+        tools:listitem="@layout/item_cc_setting" />
+
+    <View
+        android:id="@+id/viewCcFooterDivider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/cc_divider"
+        app:layout_constraintBottom_toTopOf="@+id/btnCcDone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/rcyCcSchools" />
+
+    <TextView
+        android:id="@+id/btnCcDone"
+        android:layout_width="0dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_cc_done_button"
+        android:fontFamily="@font/inter_bold"
+        android:gravity="center"
+        android:text="@string/done"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/viewCcFooterDivider" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

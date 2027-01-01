@@ -309,6 +309,9 @@ object APIMethods {
     // Principal Request (base URL)
     const val principal_request_list = "admin/api/principal-request-list"
 
+    // CC Settings (base URL), PUT { is_enable }
+    const val update_cc_settings = "dashboard/api/dashboard/update-cc-settings"
+
 }
 
 

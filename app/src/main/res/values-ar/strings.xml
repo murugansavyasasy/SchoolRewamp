@@ -2071,7 +2071,6 @@
     <string name="pr_dialog_ack_title">الإقرار بالشكوى؟</string>
     <string name="pr_reason_prefix">السبب: %1$s</string>
     <string name="pr_ack_message_label">رسالة الإقرار</string>
-    <string name="pr_ack_default">تم الإقرار بالشكوى من قبل الموظفين</string>
     <string name="pr_ack_hint">مثال: تم الإقرار بالشكوى من قبل الموظفين</string>
     <string name="pr_approving">جارٍ الموافقة…</string>
     <string name="pr_rejecting">جارٍ الرفض…</string>
@@ -2081,4 +2080,11 @@
     <string name="pr_action_taken_help">صف ما تم فعله لحل الشكوى.</string>
     <string name="pr_upload_failed">تعذّر رفع المرفقات. يرجى المحاولة مرة أخرى.</string>
     <string name="pr_max_files">يمكنك إرفاق ما يصل إلى %1$d ملفات.</string>
+    <string name="cc_settings">إعدادات CC</string>
+    <string name="cc_settings_summary">%1$d من %2$d مفعّل</string>
+    <string name="cc_saving">جارٍ الحفظ…</string>
+    <string name="cc_save_failed">تعذّر الحفظ. اضغط على المفتاح لإعادة المحاولة.</string>
+    <string name="cc_turned_on">تم تشغيل CC</string>
+    <string name="cc_turned_off">تم إيقاف CC</string>
+    <string name="cc_switch_description">CC لـ %1$s</string>
 </resources>

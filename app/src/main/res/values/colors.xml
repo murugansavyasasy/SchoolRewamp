@@ -494,4 +494,17 @@
     <color name="pr_ack_bg">#E2ECFD</color>
     <color name="pr_ack_fg">#1F55B8</color>
     <color name="pr_ack_dot">#2D6BD6</color>
+
+    <!-- CC Settings popup -->
+    <color name="cc_text">#111114</color>
+    <color name="cc_text_header">#5B5858</color>
+    <color name="cc_text_muted">#5F5F69</color>
+    <color name="cc_icon">#1D1D20</color>
+    <color name="cc_divider">#DCDCE2</color>
+    <color name="cc_row_divider">#C9C9D0</color>
+    <color name="cc_track_on">#4085EF</color>
+    <color name="cc_track_off">#85858F</color>
+    <color name="cc_primary">#2468D4</color>
+    <color name="cc_error">#C4271B</color>
+    <color name="cc_success">#1F9D55</color>
 </resources>

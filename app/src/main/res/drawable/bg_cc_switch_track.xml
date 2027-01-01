@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CC Settings switch track (colour set from code: on / off) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/cc_track_off" />
+    <corners android:radius="13dp" />
+</shape>

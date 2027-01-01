@@ -2039,7 +2039,6 @@
     <string name="pr_dialog_ack_title">शिकायत स्वीकार करें?</string>
     <string name="pr_reason_prefix">कारण: %1$s</string>
     <string name="pr_ack_message_label">स्वीकृति संदेश</string>
-    <string name="pr_ack_default">कर्मचारी द्वारा शिकायत स्वीकार की गई</string>
     <string name="pr_ack_hint">उदा. कर्मचारी द्वारा शिकायत स्वीकार की गई</string>
     <string name="pr_approving">स्वीकृत किया जा रहा है…</string>
     <string name="pr_rejecting">अस्वीकार किया जा रहा है…</string>
@@ -2049,4 +2048,11 @@
     <string name="pr_action_taken_help">बताएं कि शिकायत के समाधान के लिए क्या किया गया।</string>
     <string name="pr_upload_failed">संलग्नक अपलोड नहीं हो सके। कृपया पुनः प्रयास करें।</string>
     <string name="pr_max_files">आप अधिकतम %1$d फ़ाइलें संलग्न कर सकते हैं।</string>
+    <string name="cc_settings">CC सेटिंग्स</string>
+    <string name="cc_settings_summary">%2$d में से %1$d चालू</string>
+    <string name="cc_saving">सहेजा जा रहा है…</string>
+    <string name="cc_save_failed">सहेजा नहीं जा सका। फिर से प्रयास करने के लिए स्विच टैप करें।</string>
+    <string name="cc_turned_on">CC चालू किया गया</string>
+    <string name="cc_turned_off">CC बंद किया गया</string>
+    <string name="cc_switch_description">%1$s के लिए CC</string>
 </resources>

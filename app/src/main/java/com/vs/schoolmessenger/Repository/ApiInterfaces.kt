@@ -1957,4 +1957,10 @@ interface ApiInterfaces {
         @Query("month_id") month_id: Int,              // 0 = all months, 1-12 = January to December
         @Query("year_id") year_id: Int,
     ): Call<PrincipalRequestResponse?>
+
+    // CC Settings: enable / disable CC for one school (token = that school's access_token)
+    @PUT(APIMethods.update_cc_settings)
+    fun updateCcSettings(
+        @Header(APIKeyNames.Authorization) token: String, @Body requestBody: JsonObject
+    ): Call<StatusMessageModel?>
 }

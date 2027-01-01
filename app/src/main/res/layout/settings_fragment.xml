@@ -296,6 +296,81 @@
 
                 </LinearLayout>
 
+                <!-- CC Settings: school side only (shown from SettingsFragment) -->
+                <LinearLayout
+                    android:id="@+id/lnrCcSettingsGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/lnrLanguage"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <View
+                        android:id="@+id/isViewCcSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/point_one"
+                        android:layout_marginStart="@dimen/thirty"
+                        android:layout_marginEnd="@dimen/thirty"
+                        android:background="@color/grey" />
+
+                    <LinearLayout
+                        android:id="@+id/lnrCcSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/thirty"
+                        android:layout_marginTop="@dimen/twenty"
+                        android:layout_marginEnd="@dimen/thirty"
+                        android:layout_marginBottom="@dimen/ten"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:weightSum="1">
+
+                        <ImageView
+                            android:layout_width="@dimen/thirty"
+                            android:layout_height="@dimen/thirty"
+                            android:layout_weight="0.1"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_cc_settings" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/thirty"
+                            android:layout_weight="0.8"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/CustomTextStylePoppinsRegular"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/cc_settings"
+                                android:textAlignment="viewStart"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/thirteen_sp" />
+
+                            <!-- "x of y on" from the saved staff_details -->
+                            <TextView
+                                android:id="@+id/lblCcSettingsValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/ten"
+                                android:fontFamily="@font/inter_regular"
+                                android:textColor="@color/cc_text_muted"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="@dimen/twenty_five_sp"
+                            android:layout_height="@dimen/twenty_five_sp"
+                            android:layout_weight="0.1"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/arrow_right_gray" />
+                    </LinearLayout>
+                </LinearLayout>
+
             </RelativeLayout>
 
 

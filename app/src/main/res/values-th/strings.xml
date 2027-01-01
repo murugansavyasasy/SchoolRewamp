@@ -2031,7 +2031,6 @@
     <string name="pr_dialog_ack_title">รับทราบข้อกังวลหรือไม่</string>
     <string name="pr_reason_prefix">เหตุผล: %1$s</string>
     <string name="pr_ack_message_label">ข้อความรับทราบ</string>
-    <string name="pr_ack_default">เจ้าหน้าที่รับทราบข้อกังวลแล้ว</string>
     <string name="pr_ack_hint">เช่น เจ้าหน้าที่รับทราบข้อกังวลแล้ว</string>
     <string name="pr_approving">กำลังอนุมัติ…</string>
     <string name="pr_rejecting">กำลังปฏิเสธ…</string>
@@ -2041,4 +2040,11 @@
     <string name="pr_action_taken_help">อธิบายสิ่งที่ทำเพื่อแก้ไขข้อกังวล</string>
     <string name="pr_upload_failed">อัปโหลดไฟล์แนบไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="pr_max_files">แนบไฟล์ได้สูงสุด %1$d ไฟล์</string>
+    <string name="cc_settings">การตั้งค่า CC</string>
+    <string name="cc_settings_summary">เปิด %1$d จาก %2$d</string>
+    <string name="cc_saving">กำลังบันทึก…</string>
+    <string name="cc_save_failed">บันทึกไม่สำเร็จ แตะสวิตช์เพื่อลองอีกครั้ง</string>
+    <string name="cc_turned_on">เปิด CC แล้ว</string>
+    <string name="cc_turned_off">ปิด CC แล้ว</string>
+    <string name="cc_switch_description">CC สำหรับ %1$s</string>
 </resources>

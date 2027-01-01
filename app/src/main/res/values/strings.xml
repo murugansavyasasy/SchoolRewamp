@@ -2056,7 +2056,6 @@
     <string name="pr_dialog_ack_title">Acknowledge concern?</string>
     <string name="pr_reason_prefix">Reason: %1$s</string>
     <string name="pr_ack_message_label">Acknowledgement message</string>
-    <string name="pr_ack_default">Concern acknowledged by staff</string>
     <string name="pr_ack_hint">e.g. Concern acknowledged by staff</string>
     <string name="pr_approving">Approving…</string>
     <string name="pr_rejecting">Rejecting…</string>
@@ -2066,4 +2065,11 @@
     <string name="pr_action_taken_help">Describe what was done to resolve the concern.</string>
     <string name="pr_upload_failed">Couldn\'t upload the attachments. Please try again.</string>
     <string name="pr_max_files">You can attach up to %1$d files.</string>
+    <string name="cc_settings">CC Settings</string>
+    <string name="cc_settings_summary">%1$d of %2$d on</string>
+    <string name="cc_saving">Saving…</string>
+    <string name="cc_save_failed">Couldn\'t save. Tap the switch to retry.</string>
+    <string name="cc_turned_on">CC turned on</string>
+    <string name="cc_turned_off">CC turned off</string>
+    <string name="cc_switch_description">CC for %1$s</string>
 </resources>
